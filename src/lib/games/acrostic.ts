@@ -139,6 +139,106 @@ export function longestWord(words: ReadonlyArray<ReadonlyArray<FactToken>>): num
   return Math.max(1, ...words.map((word) => word.length));
 }
 
+/** Smallest cell width in px; a word that cannot fit one line at this size is hyphenated instead (owner, 2026-12-06). */
+export const MIN_CELL = 18;
+const CELL_GAP = 3;
+
+/**
+ * How many cells (punctuation counted as a cell) fit one line of the given width at the smallest cell size.
+ *
+ * @param width - Content width of the line in px.
+ * @returns Cells per line, at least 2.
+ */
+export function capacityOf(width: number): number {
+  return Math.max(2, Math.floor((width + CELL_GAP) / (MIN_CELL + CELL_GAP)));
+}
+
+function isHyphen(token: FactToken | undefined): boolean {
+  return token?.kind === "glyph" && token.glyph === "-";
+}
+
+/**
+ * Places where a word may be broken across lines: the syllable breaks Russian rules allow (TeX ruhyph
+ * patterns from the `hyphen` package) and the spot right after a hyphen already in the word.
+ *
+ * @param word - Tokens of one word.
+ * @param hyphenate - Marks every allowed break in a text with "|".
+ * @returns Token indexes a new line may start at.
+ */
+export function breakPoints(
+  word: ReadonlyArray<FactToken>,
+  hyphenate: (text: string) => string,
+): Set<number> {
+  const text = word
+    .map((token) => (token.kind === "cell" ? token.letter.toLowerCase() : token.glyph))
+    .join("");
+  const points = new Set<number>();
+  let at = 0;
+  for (const char of hyphenate(text)) {
+    if (char === "|") {
+      points.add(at);
+    } else {
+      at += 1;
+    }
+  }
+  word.forEach((token, index) => {
+    if (isHyphen(token) && index > 0 && index < word.length - 1) {
+      points.add(index + 1);
+    }
+  });
+  return points;
+}
+
+function farthestCut(
+  word: ReadonlyArray<FactToken>,
+  start: number,
+  capacity: number,
+  points: ReadonlySet<number>,
+): number {
+  let cut = 0;
+  let atHyphen = 0;
+  for (const point of points) {
+    const hyphen = isHyphen(word[point - 1]);
+    const fits = point > start && point - start <= (hyphen ? capacity : capacity - 1);
+    if (fits && point > cut) {
+      cut = point;
+    }
+    if (fits && hyphen && point > atHyphen) {
+      atHyphen = point;
+    }
+  }
+  return atHyphen > 0 ? atHyphen : cut;
+}
+
+/**
+ * Splits a word too long for one line into pieces at allowed breaks, a hyphen already in the word first; every
+ * piece but the last ends with a hyphen. A word that fits, or has no break that helps, stays whole.
+ *
+ * @param word - Tokens of one word.
+ * @param capacity - Cells per line, from `capacityOf`.
+ * @param points - Allowed breaks, from `breakPoints`.
+ * @returns Pieces, each meant for its own line.
+ */
+export function splitWord(
+  word: ReadonlyArray<FactToken>,
+  capacity: number,
+  points: ReadonlySet<number>,
+): Array<Array<FactToken>> {
+  const pieces: Array<Array<FactToken>> = [];
+  let start = 0;
+  while (word.length - start > capacity) {
+    const cut = farthestCut(word, start, capacity, points);
+    if (cut === 0) {
+      break;
+    }
+    const piece = word.slice(start, cut);
+    pieces.push(isHyphen(piece.at(-1)) ? piece : [...piece, { glyph: "-", kind: "glyph" }]);
+    start = cut;
+  }
+  pieces.push(word.slice(start));
+  return pieces;
+}
+
 function cellsOf(word: ReadonlyArray<FactToken>): Array<number> {
   return word.flatMap((token) => (token.kind === "cell" ? [token.cell] : []));
 }

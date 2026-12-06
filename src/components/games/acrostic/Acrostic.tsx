@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { GameShell } from "@/components/games/GameShell";
@@ -15,6 +15,8 @@ import {
   acrosticDaySchema,
   acrosticStateSchema,
   answerWords,
+  breakPoints,
+  capacityOf,
   giveUp,
   shareSquares,
   guess,
@@ -22,6 +24,7 @@ import {
   longestWord,
   newAcrosticState,
   parseFact,
+  splitWord,
 } from "@/lib/games/acrostic";
 import type { AcrosticDay, AcrosticState, AcrosticVerdict, FactToken } from "@/lib/games/acrostic";
 import { gameDayQuery } from "@/lib/games/day-data";
@@ -73,7 +76,7 @@ function Glyphs(props: {
   word: ReadonlyArray<FactToken>;
   known: ReadonlyArray<number>;
   done: boolean;
-  initial?: number;
+  initial?: number | undefined;
 }): ReactElement {
   return (
     <>
@@ -106,14 +109,74 @@ function spoken(letters: ReadonlyArray<{ letter: string; open: boolean }>): stri
   return `${String(letters.length)} букв: ${cells}`;
 }
 
+type Hyphenate = (text: string) => string;
+
+interface Lines {
+  /** Callback ref for the element whose content width is one line. */
+  measure: (node: HTMLElement | null) => void;
+  /** Pieces of a word, one per line; one piece unless the word is too long for a line at the smallest cell. */
+  piecesOf: (word: ReadonlyArray<FactToken>) => Array<Array<FactToken>>;
+  /** Longest piece, for `--kr-acro-longest`. */
+  longest: number;
+}
+
+function useHyphenate(needed: boolean): Hyphenate | null {
+  const [loaded, setLoaded] = useState<{ run: Hyphenate } | null>(null);
+  useEffect(() => {
+    if (!needed || loaded !== null) {
+      return;
+    }
+    void import("hyphen/ru").then((module) => {
+      const run: Hyphenate = (text) => module.default.hyphenateSync(text, { hyphenChar: "|" });
+      setLoaded({ run });
+      return run;
+    });
+  }, [needed, loaded]);
+  return loaded?.run ?? null;
+}
+
+function useLines(words: ReadonlyArray<ReadonlyArray<FactToken>>): Lines {
+  const [node, setNode] = useState<HTMLElement | null>(null);
+  const [capacity, setCapacity] = useState<number | null>(null);
+  useEffect(() => {
+    const observer =
+      node === null
+        ? null
+        : new ResizeObserver((entries) => {
+            const width = entries[0]?.contentRect.width;
+            if (width !== undefined && width > 0) {
+              setCapacity(capacityOf(width));
+            }
+          });
+    if (node !== null) {
+      observer?.observe(node);
+    }
+    return () => {
+      observer?.disconnect();
+    };
+  }, [node]);
+  const hyphenate = useHyphenate(capacity !== null && words.some((word) => word.length > capacity));
+  const piecesOf = (word: ReadonlyArray<FactToken>): Array<Array<FactToken>> =>
+    capacity === null || hyphenate === null || word.length <= capacity
+      ? [[...word]]
+      : splitWord(word, capacity, breakPoints(word, hyphenate));
+  return {
+    longest: longestWord(words.flatMap((word) => piecesOf(word))),
+    measure: setNode,
+    piecesOf,
+  };
+}
+
 function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }): ReactElement {
   const words = parseFact(props.day.fact);
+  const lines = useLines(words);
   return (
     <div
+      ref={lines.measure}
       className="kr-acro__fact"
       role="group"
       aria-label="Скрытый текст"
-      style={cssVars({ "--kr-acro-longest": longestWord(words) })}
+      style={cssVars({ "--kr-acro-longest": lines.longest })}
     >
       {words.map((word) => {
         const letters = word.flatMap((token) =>
@@ -122,14 +185,23 @@ function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }):
             : [],
         );
         const first = word.find((token) => token.kind === "cell");
+        const pieces = lines.piecesOf(word);
         return (
           <span
             key={first?.kind === "cell" ? first.cell : word.length}
-            className="kr-acro__word"
+            className={pieces.length > 1 ? "kr-acro__split" : "kr-acro__word"}
             role="img"
             aria-label={spoken(letters)}
           >
-            <Glyphs word={word} known={props.state.known} done={props.done} />
+            {pieces.length > 1 ? (
+              pieces.map((piece, at) => (
+                <span key={at} className="kr-acro__word">
+                  <Glyphs word={piece} known={props.state.known} done={props.done} />
+                </span>
+              ))
+            ) : (
+              <Glyphs word={word} known={props.state.known} done={props.done} />
+            )}
           </span>
         );
       })}
@@ -165,13 +237,14 @@ function spokenKey(letters: ReadonlyArray<string>): string {
 
 function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement {
   const words = props.day.clues.flatMap((clue) => answerWords(clue));
+  const lines = useLines(words);
   return (
     <ol
       className="kr-stack kr-acro__clues"
       aria-label="Подсказки"
-      style={cssVars({ "--kr-acro-longest": longestWord(words) })}
+      style={cssVars({ "--kr-acro-longest": lines.longest })}
     >
-      {props.day.clues.map((clue) => {
+      {props.day.clues.map((clue, position) => {
         const letters = clue.cells.map((cell, index) => ({
           cell,
           letter: clue.answer[index] ?? "",
@@ -179,19 +252,25 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement 
         }));
         const solved = letters.every((each) => each.open);
         return (
-          <li key={clue.clue} className="kr-card kr-acro__clue">
+          <li
+            key={clue.clue}
+            ref={position === 0 ? lines.measure : undefined}
+            className="kr-card kr-acro__clue"
+          >
             <span className="pb-body">{clue.clue}</span>
             <span className="kr-acro__answer" role="img" aria-label={`Ответ, ${spoken(letters)}`}>
-              {answerWords(clue).map((word, at) => (
-                <span key={at} className="kr-acro__word">
-                  <Glyphs
-                    word={word}
-                    known={props.state.known}
-                    done={solved}
-                    initial={clue.cells[0]}
-                  />
-                </span>
-              ))}
+              {answerWords(clue)
+                .flatMap((word) => lines.piecesOf(word))
+                .map((word, at) => (
+                  <span key={at} className="kr-acro__word">
+                    <Glyphs
+                      word={word}
+                      known={props.state.known}
+                      done={solved}
+                      initial={clue.cells[0]}
+                    />
+                  </span>
+                ))}
             </span>
           </li>
         );

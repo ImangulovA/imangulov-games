@@ -1,7 +1,10 @@
+import ruHyphen from "hyphen/ru";
 import { describe, expect, it } from "vitest";
 
 import {
   answerWords,
+  breakPoints,
+  capacityOf,
   giveUp,
   guess,
   isComplete,
@@ -10,8 +13,9 @@ import {
   normalize,
   parseFact,
   shareSquares,
+  splitWord,
 } from "@/lib/games/acrostic";
-import type { AcrosticDay } from "@/lib/games/acrostic";
+import type { AcrosticDay, FactToken } from "@/lib/games/acrostic";
 
 // Fact "Ёж на ели": cells Е1 Ж2 Н3 А4 Е5 Л6 И7.
 const DAY: AcrosticDay = {
@@ -22,6 +26,16 @@ const DAY: AcrosticDay = {
   fact: "Ёж на ели",
   key: "еж",
 };
+
+function run(word: string): string {
+  return ruHyphen.hyphenateSync(word, { hyphenChar: "|" });
+}
+
+function spelled(pieces: ReadonlyArray<ReadonlyArray<FactToken>>): Array<string> {
+  return pieces.map((piece) =>
+    piece.map((token) => (token.kind === "cell" ? token.letter : token.glyph)).join(""),
+  );
+}
 
 describe("Акросстих", () => {
   it("ignores case, ё and punctuation", () => {
@@ -141,9 +155,9 @@ describe("Акросстих", () => {
     });
     expect(words.map((word) => word.length)).toEqual([3, 7]);
     expect(words[1]?.[0]).toEqual({ cell: 22, kind: "cell", letter: "Л" });
-    const hyphen = answerWords({ answer: "АБВ", cells: [1, 2, 3], clue: "x", display: "а-бв" });
-    expect(hyphen).toHaveLength(1);
-    expect(hyphen[0]?.[1]).toEqual({ glyph: "-", kind: "glyph" });
+    const hyphenated = answerWords({ answer: "АБВ", cells: [1, 2, 3], clue: "x", display: "а-бв" });
+    expect(hyphenated).toHaveLength(1);
+    expect(hyphenated[0]?.[1]).toEqual({ glyph: "-", kind: "glyph" });
     expect(longestWord(words)).toBe(7);
   });
 
@@ -151,5 +165,20 @@ describe("Акросстих", () => {
     const words = answerWords({ answer: "АБВ", cells: [1, 2, 3], clue: "x", display: "где" });
     expect(words).toHaveLength(1);
     expect(words[0]).toHaveLength(3);
+  });
+  it("hyphenates only a word too long for a line, by Russian syllables", () => {
+    const [long = []] = parseFact("Достопримечательностью");
+    expect(capacityOf(320)).toBe(15);
+    expect(spelled(splitWord(long, 15, breakPoints(long, run)))).toEqual([
+      "ДОСТОПРИМЕЧА-",
+      "ТЕЛЬНОСТЬЮ",
+    ]);
+    const [short = []] = parseFact("исследователей");
+    expect(splitWord(short, 15, breakPoints(short, run))).toHaveLength(1);
+    const [joined = []] = parseFact("аристократ-антифашист");
+    expect(spelled(splitWord(joined, 15, breakPoints(joined, run)))).toEqual([
+      "АРИСТОКРАТ-",
+      "АНТИФАШИСТ",
+    ]);
   });
 });

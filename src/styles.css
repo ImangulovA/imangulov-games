@@ -1871,6 +1871,9 @@ a.pb-btn:focus-visible {
   border-radius: var(--pb-r-lg);
   background: var(--pb-paper);
 }
+.kr-acro__split {
+  display: contents;
+}
 .kr-acro__answer {
   display: flex;
   flex-wrap: wrap;
