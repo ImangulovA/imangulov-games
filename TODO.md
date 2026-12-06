@@ -1,0 +1,65 @@
+# TODO: new design (imangulov-games)
+
+State on 2026-12-06: the Lovable prototype (ru-catfishing commit 28b23c9, `lovable-preview/`) is live at the root of
+imangulov.uk; the previous SvelteKit design is served unchanged under `imangulov.uk/alt/`. What the prototype does not
+do yet is listed below. Sources: `TRANSFER.md § Ограничения`, `AGENTS.md § Architecture`, `roadmap.md`, and the checks
+made during the move (noted per item).
+
+Each game item is one task for one agent: compare with the original repo, wire the real thing, keep tests green
+(`bun run lint && bun run test && bun run build`), render-check desktop + mobile.
+
+## P0: players lose nothing
+
+- [ ] **Progress carry-over.** The new app keeps progress in its own keys (`kotoryb_preview_v2` in
+      `src/lib/game/player.ts:5`, `games_preview_v1` in `src/lib/games/progress.ts:3`) and does not read the live keys
+      `<GAME.id>_day<N>`. Result: on the new root every returning player sees 0 streak / 0 played. Old data is intact
+      (old design at /alt/ still shows it). Read the old keys (one adapter per game, GAME.id table in each repo's
+      `app/src/lib/game/index.js`) and write finished days back in the same format.
+- [ ] **Real sign-in.** Sign-in is simulated in the browser (`AGENTS.md`: "Sign-in is simulated"). Wire the shared
+      accounts API (`/api/*` -> games-accounts Worker, same origin): `/api/me`, Google + mail sign-in, progress sync.
+- [ ] **Real results and stats.** Other players' numbers come from `src/lib/game/community.ts` (demo data, marked
+      «демонстрационные»). Replace with `/api/results` (daily table) and each game's stats Worker
+      (`STATS_API` in each repo's `app/src/lib/config.js`); send started/finished events like the old apps do.
+- [ ] **Rules parity per game.** Every game's rules were rewritten in TypeScript (`src/lib/games/<game>.ts`). Check each
+      against the original (answer normalisation, scoring, share text) so scores match what players saw before.
+      Which day is "today" must follow each repo's anchor date (DST fix of 2026-12-05 included).
+
+## P1: per game (one agent each)
+
+For every game: real day data instead of the snapshot in `public/games/<game>/` (decide: copy at build from the game repo,
+or fetch from the game's Pages site), archive + per-day results table + stats pages (roadmap: "без архива, статистики и
+таблицы дня" for the seven non-Kotoryb games), owner (`user.admin`) can open future days.
+
+- [ ] Которыб (ru-catfishing): data now `public/days/` snapshot up to the commit date; game id stays `rucatfish`.
+- [ ] Кругозор (krugozor)
+- [ ] Куда летим? (destination_unknown)
+- [ ] Акросстих (acrosstikh)
+- [ ] Рельсы-рельсы (train-tracks)
+- [ ] Морской бой (battleships)
+- [ ] Анаграмма дня (ru-anagram-daily)
+- [ ] Anagram Daily (anagram-daily, English): check the UI language of this one; the new app is Russian-only.
+
+## P1: site pages still on the old design
+
+Served from GitHub Pages through the fallback (new app 404 -> Pages), so they work but look old:
+`/account/`, `/friends/`, `/u/` (public profile), `/me/`, `/privacy/`, `/research/`. Roadmap: "ждут решения
+владельца". Also old subpages of games (`/battleships/archive`, `/krugozor/results`, ...) fall through to the old
+design at their old path until the new app has them.
+
+## P2: from the prototype's own roadmap (`roadmap.md`)
+
+- [ ] Pictures for answers in Кругозор, Акросстих, anagrams.
+- [ ] Hub game illustrations are 160 px; bigger sources for large screens.
+- [ ] «Как это сделано» (internals.html) page: owner's decision.
+- [ ] Three Sporcle links answer 403 to `bun run check:media`; check by hand.
+- [ ] Kotoryb answer descriptions in plain language: needs an approved rewriting source (owner's decision).
+
+## Housekeeping
+
+- [ ] Root `<head>` still says `author: Lovable`, `twitter:site: @Lovable` (`src/routes/__root.tsx`).
+- [x] `ScenarioBar` (preview-only state switcher) hidden on the live site; shown with `?scenarios=1` (2026-12-06).
+- [ ] Lovable error reporting (`src/lib/lovable-error-reporting.ts`) only calls `window.__lovableEvents` /
+      `__lovableReportRuntimeError` if present, so off Lovable it reports nothing: add own error reporting if wanted.
+- [ ] Google Fonts are loaded from fonts.googleapis.com: self-host Onest (no third-party CDN rule).
+- [ ] Old-design link (`src/components/site/OldDesignLink.tsx`): remove once the old design is retired.
+- [ ] If the wife connects this repo to her Lovable project: no force-push / history rewrite (`AGENTS.md`).

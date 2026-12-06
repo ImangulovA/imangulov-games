@@ -1,0 +1,10 @@
+// Cloudflare Worker for the new design. Nitro merges this into .output/server/wrangler.json at build time.
+// Deploy: bun run build && npx wrangler@4 deploy --config .output/server/wrangler.json
+// imangulov.uk itself is served by the imangulov-uk front-door Worker, which hands pages to this one
+// through a Service Binding (see personal_projects/imangulov-uk/src/index.js).
+{
+  "name": "imangulov-games",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true
+}
