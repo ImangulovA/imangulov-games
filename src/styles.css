@@ -2698,32 +2698,3 @@ a.pb-btn:focus-visible {
   }
 }
 
-/* Link back to the previous design (served under /alt/), on every page. */
-.kr-old-design {
-  position: fixed;
-  right: var(--pb-space-2);
-  bottom: var(--pb-space-2);
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--pb-space-4);
-  border: 1px solid var(--pb-border);
-  border-radius: var(--pb-r-sm);
-  background: var(--pb-paper);
-  color: var(--pb-muted);
-  font-size: var(--pb-fs-label);
-  text-decoration: none;
-}
-.kr-old-design:hover {
-  color: var(--pb-text);
-}
-.kr-old-design:focus-visible {
-  outline: 2px solid var(--pb-text);
-  outline-offset: 3px;
-}
-@media print {
-  .kr-old-design {
-    display: none;
-  }
-}

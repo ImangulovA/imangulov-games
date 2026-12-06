@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { OldDesignLink } from "../components/site/OldDesignLink";
 import { useAccount } from "../hooks/use-account";
 import { siteIconHref } from "../lib/site-icon";
 
@@ -134,7 +133,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <OldDesignLink />
     </QueryClientProvider>
   );
 }
