@@ -115,18 +115,6 @@ const STARTER_NOT_CLEAN = {
   "src/test/setup.ts": ["import/no-unassigned-import"],
 };
 
-/** The strict rules the files break that Lovable Cloud and Lovable Auth add once and the project then owns. */
-const SCAFFOLD_NOT_CLEAN = {
-  "src/integrations/auth/**": [
-    "curly",
-    "import/consistent-type-specifier-style",
-    "typescript/no-non-null-assertion",
-    "typescript/prefer-nullish-coalescing",
-    "typescript/strict-boolean-expressions",
-  ],
-  "src/routes/_authenticated/route.tsx": ["typescript/strict-boolean-expressions"],
-};
-
 function off(rules: ReadonlyArray<string>): DummyRuleMap {
   return Object.fromEntries(rules.map((rule) => [rule, "off"]));
 }
@@ -156,24 +144,15 @@ export default {
     ".windsurf/**",
     ".workspace/**",
     "tools/oxlint/**",
-    // Lovable Cloud, Lovable Auth and Lovable Emails write and rewrite these files, so a finding has no fix.
-    "src/integrations/supabase/**",
-    "src/integrations/lovable/**",
-    "src/integrations/lovable-client.ts",
-    "src/integrations/lovable.server.ts",
-    "src/routes/lovable/email/**",
-    "src/routes/email/unsubscribe.ts",
-    "src/lib/email-templates/**",
     // Companion apps and editor views are separate packages.
     "expo/**",
     "mobile/**",
     "desktop/**",
-    ".lovable/**",
   ],
   rules: { ...strict.rules, ...FRAMEWORK },
   overrides: [
     { files: ["src/components/ui/**"], rules: off(SHADCN_UI_NOT_CLEAN) },
-    ...Object.entries({ ...STARTER_NOT_CLEAN, ...SCAFFOLD_NOT_CLEAN }).map(([file, rules]) => ({
+    ...Object.entries(STARTER_NOT_CLEAN).map(([file, rules]) => ({
       files: [file],
       rules: off(rules),
     })),

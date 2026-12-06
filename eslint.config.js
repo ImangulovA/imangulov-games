@@ -13,7 +13,6 @@ export default tseslint.config(
       "expo",
       "mobile",
       "desktop",
-      ".lovable",
       ".agent",
       ".agents",
       ".claude",
@@ -27,14 +26,6 @@ export default tseslint.config(
       ".roo",
       ".windsurf",
       ".workspace",
-    ],
-  },
-  // Lovable Emails writes and rewrites these files.
-  {
-    ignores: [
-      "src/routes/lovable/email",
-      "src/routes/email/unsubscribe.ts",
-      "src/lib/email-templates",
     ],
   },
   {

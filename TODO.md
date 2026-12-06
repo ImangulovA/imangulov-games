@@ -124,4 +124,11 @@ design at their old path until the new app has them.
       `__lovableReportRuntimeError` if present, so off Lovable it reports nothing: add own error reporting if wanted.
 - [x] Google Fonts are loaded from fonts.googleapis.com: self-host Onest (no third-party CDN rule). Done 2026-12-06: `@fontsource/onest`, imported in `src/styles.css`.
 - [ ] Old-design link (`src/components/site/OldDesignLink.tsx`): remove once the old design is retired.
+- [ ] Untie the build from Lovable (next session): `vite.config.ts` builds through `defineConfig` from
+      `@lovable.dev/vite-tanstack-config` (`package.json`, `bun.lock`, the last entry in `bunfig.toml`
+      `minimumReleaseAgeExcludes`); replace it with an own Vite config (tanstack-start, react, tailwind,
+      tsconfig-paths), then drop the package. Same pass: the error-reporting item above.
+- [x] Lovable leftovers removed 2026-12-06: README template, `AGENTS.md` LOVABLE block, unused `@lovable.dev/*`
+      excludes in `bunfig.toml`, Lovable Cloud/Auth/Emails ignores in `eslint.config.js` / `oxlint.config.ts`,
+      Lovable Cloud comment in `src/start.ts`.
 - [ ] If the wife connects this repo to her Lovable project: no force-push / history rewrite (`AGENTS.md`).
