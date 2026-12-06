@@ -905,6 +905,9 @@ a.pb-btn:focus-visible {
   background: var(--pb-game);
   --pb-surface: var(--pb-paper);
 }
+.kr-gamecard--link {
+  cursor: pointer;
+}
 .kr-gamecard__head {
   flex: 1;
   display: grid;

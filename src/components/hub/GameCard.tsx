@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import type { ReactElement } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import type { MouseEvent, ReactElement } from "react";
 
 import { daysWord } from "@/components/game/SignInPrompt";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -52,6 +52,15 @@ function lastWeek(
   });
 }
 
+/**
+ * Clicks on the card's own buttons stay with them, so the card does not open the game a second time.
+ *
+ * @param event - The click.
+ */
+function keepOwnTarget(event: MouseEvent<HTMLDivElement>): void {
+  event.stopPropagation();
+}
+
 const STATE_WORDS = { done: "сыграно", progress: "начато", todo: "не сыграно" };
 
 export interface GameCardProps {
@@ -91,9 +100,26 @@ export function GameCard(props: GameCardProps): ReactElement {
     : Object.keys(progress.days[game.id] ?? {}).length;
   const playLabel = state === "todo" ? "Играть" : "Продолжить";
   const titleId = `game-${game.id}`;
+  const navigate = useNavigate();
+  const route = game.route;
+
+  /**
+   * A click anywhere on the card opens the game, as the Play button does.
+   */
+  function openGame(): void {
+    if (route === null) {
+      window.open(`${LIVE_SITE}${game.path}`, "_blank", "noopener,noreferrer");
+      return;
+    }
+    void navigate({ to: route });
+  }
 
   return (
-    <li className="kr-gamecard pb-grain" style={cssVars({ "--pb-game": game.color })}>
+    <li
+      className="kr-gamecard kr-gamecard--link pb-grain"
+      style={cssVars({ "--pb-game": game.color })}
+      onClick={openGame}
+    >
       <div className="kr-gamecard__head">
         <div className="kr-answer">
           <h2 id={titleId} className="kr-card__title">
@@ -135,7 +161,7 @@ export function GameCard(props: GameCardProps): ReactElement {
         Серия: <strong>{streak}</strong> {daysWord(streak)} · сыграно дней:{" "}
         <strong>{played}</strong>
       </p>
-      <div className="kr-row">
+      <div className="kr-row" onClick={keepOwnTarget}>
         {game.route === null ? (
           <>
             <a
