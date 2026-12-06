@@ -2372,7 +2372,18 @@ a.pb-btn:focus-visible {
 }
 .kr-streak {
   margin: 0;
+}
+.kr-streak strong {
   font-weight: 800;
+}
+.kr-streak__rec,
+.kr-streak__note {
+  color: var(--pb-muted);
+}
+.kr-streak__note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875em;
 }
 /* Interactive «Как играть». */
 .kr-tut__bar {

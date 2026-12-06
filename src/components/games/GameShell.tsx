@@ -21,8 +21,10 @@ import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
-import { entryOf, loadProgress, streakOf } from "@/lib/games/progress";
+import { entryOf, loadProgress } from "@/lib/games/progress";
 import type { HubGame } from "@/lib/hub/games";
+import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
+import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
 
 /** Words of the shell, so an English game gets an English shell. */
 export interface ShellWords {
@@ -60,6 +62,10 @@ export interface ShellWords {
   archiveStarted: string;
   /** The streak line of a finished day. */
   streak: (days: number) => string;
+  /** The best streak, shown when it is longer than the current one. */
+  record: (days: number) => string;
+  /** Note under the streak when the day was finished from the archive. */
+  notCounted: string;
   /** Button in the rules that starts the lesson again. */
   replay: string;
   /** Words of the interactive lesson. */
@@ -82,6 +88,8 @@ export const RU_WORDS: ShellWords = {
   following: "Следующий день →",
   previous: "← Предыдущий день",
   streak: (days) => `Серия: ${String(days)} ${daysWord(days)}`,
+  record: (days) => ` · рекорд ${String(days)}`,
+  notCounted: "Этот день пройден из архива и в серию не идёт.",
   replay: "Пройти обучение ещё раз",
   restart: "Начать этот день заново",
   tutorial: RU_TUTORIAL,
@@ -106,6 +114,8 @@ export const EN_WORDS: ShellWords = {
   following: "Next day →",
   previous: "← Previous day",
   streak: (days) => `Streak: ${String(days)}`,
+  record: (days) => ` · best ${String(days)}`,
+  notCounted: "This day was finished from the archive and does not count for the streak.",
   replay: "Take the tutorial again",
   restart: "Restart this day",
   tutorial: EN_TUTORIAL,
@@ -188,7 +198,11 @@ export function GameShell(props: GameShellProps): ReactElement {
   const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
   const dayDone =
     progress !== null && day !== null && entryOf(progress, game.id, day)?.finished === true;
-  const streak = progress === null || today === null ? 0 : streakOf(progress, game.id, today);
+  const legacyId = LEGACY_ADAPTERS.find((adapter) => adapter.game === game.id)?.legacyId;
+  const streak =
+    dayDone && today !== null && legacyId !== undefined && END_SCREEN_STREAK.has(game.id)
+      ? legacyStreak(legacyId, game.anchor, today)
+      : null;
 
   useEffect(() => {
     if (playing) {
@@ -279,10 +293,16 @@ export function GameShell(props: GameShellProps): ReactElement {
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
           {body}
-          {playing && dayDone && streak > 0 ? (
+          {playing && day !== null && streak !== null ? (
             <p className="kr-streak">
               <span aria-hidden="true">🔥 </span>
-              {words.streak(streak)}
+              <strong>{words.streak(streak.current)}</strong>
+              {streak.max > streak.current ? (
+                <span className="kr-streak__rec">{words.record(streak.max)}</span>
+              ) : null}
+              {streak.counted.includes(day) ? null : (
+                <span className="kr-streak__note">{words.notCounted}</span>
+              )}
             </p>
           ) : null}
         </div>

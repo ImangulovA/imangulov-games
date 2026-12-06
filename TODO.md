@@ -20,9 +20,14 @@ Where the new design assumes a new statistic, change the design to show what the
       `app/src/lib/game/index.js`) and write finished days back in the same format.
 - [ ] **Real sign-in.** Sign-in is simulated in the browser (`AGENTS.md`: "Sign-in is simulated"). Wire the shared
       accounts API (`/api/*` -> games-accounts Worker, same origin): `/api/me`, Google + mail sign-in, progress sync.
-- [ ] **Stats exactly as the old games.** Port each game's `app/src/lib/stats.js` / `platform/stats.js` formulas
-      over the old records instead of the prototype's own (`computeStats` in `src/lib/game/player.ts` etc.);
-      remove UI blocks for metrics the old game does not show.
+- [x] **Stats exactly as the old games.** Done 2026-12-06. End screen: the streak line now follows the originals'
+      `platform/streak.js` (finished on its date or the next one; archive catch-up does not count), read straight
+      from the original `<GAME.id>_day<N>` records (`src/lib/legacy/streak.ts`), with «рекорд N» and the archive
+      note; shown only in Кругозор, Куда летим, Акросстих, as in their `routes/+page.svelte`; Морской бой, Рельсы
+      and both anagrams never showed it, so it is gone there. Hub cards already match the old hub
+      (ImangulovA.github.io `index.html` `currentStreak` / `playedCount`). Которыб stats already match
+      game-designer `lib/stats.js`. Per-game stats pages of the seven games (finished, finish rate, streaks,
+      time, score) come with the P1 per-game items; time needs the play timer.
 - [x] **Answer acceptance parity (BEFORE RELEASE).** Done 2026-12-06, ported from each original:
       Кругозор Roman/ordinal numerals as digits + "a typo never changes the number" (krugozor logic.js `numeral`,
       `matches`); Акросстих parts of a hyphenated fact word open alone (acrosstikh engine.js `buildTargets`);
