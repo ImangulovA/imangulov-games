@@ -8,6 +8,10 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/500.css";
+@import "@fontsource/onest/800.css";
+@import "@fontsource/onest/900.css";
 @import "./design-system/reading-room/tokens.css";
 
 @custom-variant dark (&:is(.dark *));

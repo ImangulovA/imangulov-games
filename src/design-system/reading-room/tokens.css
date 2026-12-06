@@ -1,9 +1,6 @@
 /*
 Plush-butter tokens — import once: import "@/design-system/<slug>/ds/tokens.css".
-Consumer font setup: add these tags to the document head; do not replace them with a remote CSS @import.
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800;900&display=swap">
+Font: Onest 400/500/800/900 is self-hosted from @fontsource/onest, imported in src/styles.css.
 */
 :root {
   --pb-bg: #FBF1C7;

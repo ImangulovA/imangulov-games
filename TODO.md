@@ -121,6 +121,6 @@ design at their old path until the new app has them.
 - [x] `ScenarioBar` (preview-only state switcher) hidden on the live site; shown with `?scenarios=1` (2026-12-06).
 - [ ] Lovable error reporting (`src/lib/lovable-error-reporting.ts`) only calls `window.__lovableEvents` /
       `__lovableReportRuntimeError` if present, so off Lovable it reports nothing: add own error reporting if wanted.
-- [ ] Google Fonts are loaded from fonts.googleapis.com: self-host Onest (no third-party CDN rule).
+- [x] Google Fonts are loaded from fonts.googleapis.com: self-host Onest (no third-party CDN rule). Done 2026-12-06: `@fontsource/onest`, imported in `src/styles.css`.
 - [ ] Old-design link (`src/components/site/OldDesignLink.tsx`): remove once the old design is retired.
 - [ ] If the wife connects this repo to her Lovable project: no force-push / history rewrite (`AGENTS.md`).
