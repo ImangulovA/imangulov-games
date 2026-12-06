@@ -232,6 +232,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
     enabled: store.day !== null,
   });
   const [text, setText] = useState("");
+  const [held, setHeld] = useState("");
   const [message, setMessage] = useState("");
   const [confirming, setConfirming] = useState(false);
   const day = query.data;
@@ -239,8 +240,9 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
   const done = day !== undefined && isComplete(day, state);
 
   const attempt = (puzzle: AcrosticDay, typed: string, final: boolean): void => {
-    const result = guess(puzzle, state, typed, final);
-    setText(result.verdict === "wait" || result.verdict === "miss" ? typed : "");
+    const result = guess(puzzle, state, typed, final, held);
+    setText(result.text);
+    setHeld(result.held);
     if (result.verdict !== "wait") {
       setMessage(MESSAGES[result.verdict]);
     }

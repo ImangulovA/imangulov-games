@@ -82,6 +82,26 @@ describe("Акросстих", () => {
     expect(guess(day, newAcrosticState(), "риоде", true).state.known).toEqual([1, 2, 3, 4, 5]);
   });
 
+  it("a short word inside a longer one counts at once and stays in the box while typing goes on", () => {
+    // Fact "Рио-де ок": targets РИО, ДЕ, РИОДЕ, ОК, РОК, key Р.
+    const day: AcrosticDay = {
+      clues: [{ answer: "РОК", cells: [1, 6, 7], clue: "" }],
+      fact: "Рио-де ок",
+      key: "р",
+    };
+    const short = guess(day, newAcrosticState(), "рио", false);
+    expect(short.verdict).toBe("word");
+    expect(short.state.known).toEqual([1, 2, 3]);
+    expect(short).toMatchObject({ held: "РИО", text: "рио" });
+    const typing = guess(day, short.state, "риод", false, short.held);
+    expect(typing).toMatchObject({ held: "РИО", text: "риод", verdict: "wait" });
+    const whole = guess(day, typing.state, "риоде", false, typing.held);
+    expect(whole).toMatchObject({ held: "", text: "", verdict: "word" });
+    expect(whole.state.known).toEqual([1, 2, 3, 4, 5]);
+    const other = guess(day, short.state, "риоо", false, short.held);
+    expect(other).toMatchObject({ held: "", text: "О", verdict: "wait" });
+  });
+
   it("on Enter a clue answer with a typo still opens", () => {
     // Fact "Сосна": cells С1 О2 С3 Н4 А5; the five-letter answer allows one typo, four letters none.
     const day: AcrosticDay = {

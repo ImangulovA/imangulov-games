@@ -41,6 +41,10 @@ export interface GuessResult {
   state: AcrosticState;
   /** What the guess did. */
   verdict: AcrosticVerdict;
+  /** What the answer box shows now: the typed text, or empty after a hit that is not held. */
+  text: string;
+  /** Hit still kept in the box because a longer unopened target starts with it; pass it to the next guess. */
+  held: string;
 }
 
 /** What a guess did. */
@@ -195,44 +199,70 @@ export function isComplete(day: AcrosticDay, state: AcrosticState): boolean {
   );
 }
 
+function startsLonger(
+  targets: ReadonlyArray<Target>,
+  typed: string,
+  known: ReadonlyArray<number>,
+): boolean {
+  return targets.some(
+    (target) =>
+      target.text.length > typed.length &&
+      target.text.startsWith(typed) &&
+      target.cells.some((cell) => !known.includes(cell)),
+  );
+}
+
 /**
- * Checks one guess against every clue answer, every word of the fact and the key phrase.
+ * Checks one guess against every clue answer, every word of the fact and the key phrase. As in the
+ * original (acrosstikh `engine.js` `match`), matching runs on every keystroke, so a short target inside a
+ * longer one ("БОЛЬ" in "БОЛЬШЕ") is counted at once; its text stays in the box (`held`) while a longer
+ * unopened target starts with it, so the player keeps typing. When the next letters begin a new word
+ * instead, the held part is dropped and the rest is matched on its own.
  *
  * @param day - The puzzle.
  * @param state - Current state.
  * @param text - What the player typed.
- * @param final - True when the player pressed Enter; only then a wrong guess counts as a miss.
- * @returns New state and what happened.
+ * @param final - True when the player pressed Enter; only then a wrong guess counts as a miss and nothing
+ *   is held.
+ * @param held - `held` of the previous guess.
+ * @returns New state, what happened and what the box shows.
  */
 export function guess(
   day: AcrosticDay,
   state: AcrosticState,
   text: string,
   final: boolean,
+  held = "",
 ): GuessResult {
   const typed = normalize(text);
   const targets = targetsOf(day);
+  const isTarget = (value: string): boolean => targets.some((target) => target.text === value);
+  const kept = held !== "" && typed.startsWith(held) ? held : "";
+  const rest = typed.slice(kept.length);
+  if (
+    kept !== "" &&
+    rest !== "" &&
+    !isTarget(typed) &&
+    !startsLonger(targets, typed, state.known) &&
+    (isTarget(rest) || startsLonger(targets, rest, state.known))
+  ) {
+    return guess(day, state, rest, final);
+  }
   const exact = targets.filter((target) => target.text === typed);
   const hits = exact.length === 0 && final ? nearAnswers(targets, typed, state) : exact;
   const first = hits[0];
   if (typed === "" || first === undefined) {
     return final && typed !== ""
-      ? { state: { ...state, misses: state.misses + 1 }, verdict: "miss" }
-      : { state, verdict: "wait" };
+      ? { held: "", state: { ...state, misses: state.misses + 1 }, text, verdict: "miss" }
+      : { held: kept, state, text, verdict: "wait" };
   }
-  const isOpen = (target: Target): boolean =>
-    target.cells.every((cell) => state.known.includes(cell));
-  const longer = targets.some(
-    (target) =>
-      target.text.length > typed.length && target.text.startsWith(typed) && !isOpen(target),
-  );
-  if (!final && longer) {
-    return { state, verdict: "wait" };
-  }
-  const fresh = hits.filter((target) => !isOpen(target));
+  const fresh = hits.filter((target) => target.cells.some((cell) => !state.known.includes(cell)));
   const opened = fresh[0];
   if (opened === undefined) {
-    return { state, verdict: "already" };
+    const hold = !final && startsLonger(targets, typed, state.known);
+    return hold
+      ? { held: typed, state, text, verdict: "wait" }
+      : { held: "", state, text: "", verdict: "already" };
   }
   const known = [...new Set([...state.known, ...fresh.flatMap((target) => target.cells)])].toSorted(
     (left, right) => left - right,
@@ -243,7 +273,13 @@ export function guess(
     filled.push(...target.cells);
     how = markHow(day, how, filled, target.kind === "answer" ? "answer" : "text");
   }
-  return { state: { ...state, guesses: state.guesses + 1, how, known }, verdict: opened.kind };
+  const hold = !final && startsLonger(targets, typed, known);
+  return {
+    held: hold ? typed : "",
+    state: { ...state, guesses: state.guesses + 1, how, known },
+    text: hold ? text : "",
+    verdict: opened.kind,
+  };
 }
 
 /**
