@@ -1852,7 +1852,17 @@ a.pb-btn:focus-visible {
 .kr-reveal--whole img {
   object-fit: contain;
 }
-/* Акросстих. */
+/* Акросстих. A word never breaks across lines: cells shrink until the longest word (--kr-acro-longest) fits. */
+@property --kr-acro-base {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 30px;
+}
+.kr-acro__fact,
+.kr-acro__clue {
+  --kr-acro-base: clamp(26px, 7.2cqi, 38px);
+  container-type: inline-size;
+}
 .kr-acro__fact {
   display: flex;
   flex-wrap: wrap;
@@ -1861,25 +1871,35 @@ a.pb-btn:focus-visible {
   border-radius: var(--pb-r-lg);
   background: var(--pb-paper);
 }
-.kr-acro__word {
-  display: inline-flex;
+.kr-acro__answer {
+  display: flex;
   flex-wrap: wrap;
+  gap: var(--pb-space-1) var(--pb-space-3);
+}
+.kr-acro__word {
+  --kr-acro-cell: min(
+    var(--kr-acro-base),
+    (100cqi - (var(--kr-acro-longest, 1) - 1) * 3px) / var(--kr-acro-longest, 1)
+  );
+  display: inline-flex;
+  flex-wrap: nowrap;
   gap: 3px;
   align-items: flex-end;
 }
 .kr-acro__cell {
   position: relative;
   display: inline-flex;
+  flex: none;
   align-items: flex-end;
   justify-content: center;
-  width: clamp(26px, 7.2cqi, 38px);
-  height: clamp(36px, 9.6cqi, 48px);
-  padding-bottom: 3px;
+  width: var(--kr-acro-cell);
+  height: calc(var(--kr-acro-cell) * 1.26);
+  padding-bottom: calc(var(--kr-acro-cell) * 0.08);
   border: 1px solid var(--pb-border);
   border-radius: var(--pb-r-sm);
   background: var(--pb-surface);
   font-weight: 800;
-  font-size: clamp(15px, 4.4cqi, 20px);
+  font-size: calc(var(--kr-acro-cell) * 0.55);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -1896,13 +1916,14 @@ a.pb-btn:focus-visible {
   top: 2px;
   left: 3px;
   font-weight: 600;
-  font-size: 9px;
+  font-size: clamp(6px, calc(var(--kr-acro-cell) * 0.26), 9px);
   color: var(--pb-muted);
 }
 .kr-acro__glyph {
+  flex: none;
   align-self: flex-end;
   font-weight: 800;
-  font-size: var(--pb-fs-button);
+  font-size: min(var(--pb-fs-button), calc(var(--kr-acro-cell) * 0.6));
 }
 .kr-acro__cell.kr-acro__cell--initial {
   border-width: 2.5px;

@@ -99,6 +99,46 @@ export function parseFact(fact: string): Array<Array<FactToken>> {
   return words;
 }
 
+/**
+ * Splits a clue answer into its words as `display` writes it («Ада Лавлейс»), so a space shows on the board;
+ * a hyphen stays inside its word as a mark. Falls back to one word when `display` holds other letters.
+ *
+ * @param clue - One clue of the day.
+ * @returns Words, each a list of cells and punctuation marks; cells in answer order.
+ */
+export function answerWords(clue: AcrosticDay["clues"][number]): Array<Array<FactToken>> {
+  const display = clue.display ?? clue.answer;
+  if (normalize(display) !== normalize(clue.answer)) {
+    return [clue.cells.map((cell, at) => ({ cell, kind: "cell", letter: clue.answer[at] ?? "" }))];
+  }
+  const words: Array<Array<FactToken>> = [[]];
+  let at = 0;
+  for (const char of display) {
+    const letter = normalize(char);
+    if (letter !== "") {
+      words
+        .at(-1)
+        ?.push({ cell: clue.cells[at] ?? 0, kind: "cell", letter: clue.answer[at] ?? letter });
+      at += 1;
+    } else if (SPACE.test(char)) {
+      words.push([]);
+    } else {
+      words.at(-1)?.push({ glyph: char, kind: "glyph" });
+    }
+  }
+  return words.filter((word) => word.length > 0);
+}
+
+/**
+ * Length of the longest word in tokens, punctuation included: the board sizes its cells so that word fits one line.
+ *
+ * @param words - Words of the fact or of the answers.
+ * @returns Token count of the longest word, at least 1.
+ */
+export function longestWord(words: ReadonlyArray<ReadonlyArray<FactToken>>): number {
+  return Math.max(1, ...words.map((word) => word.length));
+}
+
 function cellsOf(word: ReadonlyArray<FactToken>): Array<number> {
   return word.flatMap((token) => (token.kind === "cell" ? [token.cell] : []));
 }

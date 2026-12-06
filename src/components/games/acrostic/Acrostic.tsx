@@ -7,20 +7,23 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
+import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import {
   acrosticDaySchema,
   acrosticStateSchema,
+  answerWords,
   giveUp,
   shareSquares,
   guess,
   isComplete,
+  longestWord,
   newAcrosticState,
   parseFact,
 } from "@/lib/games/acrostic";
-import type { AcrosticDay, AcrosticState, AcrosticVerdict } from "@/lib/games/acrostic";
+import type { AcrosticDay, AcrosticState, AcrosticVerdict, FactToken } from "@/lib/games/acrostic";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
@@ -66,6 +69,34 @@ function Cell(props: {
   );
 }
 
+function Glyphs(props: {
+  word: ReadonlyArray<FactToken>;
+  known: ReadonlyArray<number>;
+  done: boolean;
+  initial?: number;
+}): ReactElement {
+  return (
+    <>
+      {props.word.map((token, at) =>
+        token.kind === "cell" ? (
+          <Cell
+            key={token.cell}
+            cell={token.cell}
+            letter={token.letter}
+            open={props.known.includes(token.cell)}
+            done={props.done}
+            initial={token.cell === props.initial}
+          />
+        ) : (
+          <span key={`glyph-${String(at)}`} className="kr-acro__glyph">
+            {token.glyph}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 function spoken(letters: ReadonlyArray<{ letter: string; open: boolean }>): string {
   const open = letters.filter((each) => each.open).length;
   if (open === letters.length) {
@@ -76,9 +107,15 @@ function spoken(letters: ReadonlyArray<{ letter: string; open: boolean }>): stri
 }
 
 function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }): ReactElement {
+  const words = parseFact(props.day.fact);
   return (
-    <div className="kr-acro__fact" role="group" aria-label="Скрытый текст">
-      {parseFact(props.day.fact).map((word) => {
+    <div
+      className="kr-acro__fact"
+      role="group"
+      aria-label="Скрытый текст"
+      style={cssVars({ "--kr-acro-longest": longestWord(words) })}
+    >
+      {words.map((word) => {
         const letters = word.flatMap((token) =>
           token.kind === "cell"
             ? [{ letter: token.letter, open: props.state.known.includes(token.cell) }]
@@ -92,21 +129,7 @@ function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }):
             role="img"
             aria-label={spoken(letters)}
           >
-            {word.map((token) =>
-              token.kind === "cell" ? (
-                <Cell
-                  key={token.cell}
-                  cell={token.cell}
-                  letter={token.letter}
-                  open={props.state.known.includes(token.cell)}
-                  done={props.done}
-                />
-              ) : (
-                <span key={`glyph-${token.glyph}`} className="kr-acro__glyph">
-                  {token.glyph}
-                </span>
-              ),
-            )}
+            <Glyphs word={word} known={props.state.known} done={props.done} />
           </span>
         );
       })}
@@ -141,8 +164,13 @@ function spokenKey(letters: ReadonlyArray<string>): string {
 }
 
 function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement {
+  const words = props.day.clues.flatMap((clue) => answerWords(clue));
   return (
-    <ol className="kr-stack kr-acro__clues" aria-label="Подсказки">
+    <ol
+      className="kr-stack kr-acro__clues"
+      aria-label="Подсказки"
+      style={cssVars({ "--kr-acro-longest": longestWord(words) })}
+    >
       {props.day.clues.map((clue) => {
         const letters = clue.cells.map((cell, index) => ({
           cell,
@@ -153,16 +181,16 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement 
         return (
           <li key={clue.clue} className="kr-card kr-acro__clue">
             <span className="pb-body">{clue.clue}</span>
-            <span className="kr-acro__word" role="img" aria-label={`Ответ, ${spoken(letters)}`}>
-              {letters.map((each, index) => (
-                <Cell
-                  key={each.cell}
-                  cell={each.cell}
-                  letter={each.letter}
-                  open={each.open}
-                  done={solved}
-                  initial={index === 0}
-                />
+            <span className="kr-acro__answer" role="img" aria-label={`Ответ, ${spoken(letters)}`}>
+              {answerWords(clue).map((word, at) => (
+                <span key={at} className="kr-acro__word">
+                  <Glyphs
+                    word={word}
+                    known={props.state.known}
+                    done={solved}
+                    initial={clue.cells[0]}
+                  />
+                </span>
               ))}
             </span>
           </li>

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  answerWords,
   giveUp,
   guess,
   isComplete,
+  longestWord,
   newAcrosticState,
   normalize,
   parseFact,
@@ -129,5 +131,25 @@ describe("Акросстих", () => {
     const given = giveUp(DAY, typed);
     expect(given.knownBeforeGiveUp).toBe(3);
     expect(shareSquares(DAY, given)).toBe("🟩⬛");
+  });
+  it("splits a clue answer into words by its display form, hyphen kept as a mark", () => {
+    const words = answerWords({
+      answer: "АДАЛАВЛЕЙС",
+      cells: [70, 10, 46, 22, 33, 78, 8, 9, 74, 86],
+      clue: "Английский математик",
+      display: "Ада Лавлейс",
+    });
+    expect(words.map((word) => word.length)).toEqual([3, 7]);
+    expect(words[1]?.[0]).toEqual({ cell: 22, kind: "cell", letter: "Л" });
+    const hyphen = answerWords({ answer: "АБВ", cells: [1, 2, 3], clue: "x", display: "а-бв" });
+    expect(hyphen).toHaveLength(1);
+    expect(hyphen[0]?.[1]).toEqual({ glyph: "-", kind: "glyph" });
+    expect(longestWord(words)).toBe(7);
+  });
+
+  it("keeps the answer whole when the display form holds other letters", () => {
+    const words = answerWords({ answer: "АБВ", cells: [1, 2, 3], clue: "x", display: "где" });
+    expect(words).toHaveLength(1);
+    expect(words[0]).toHaveLength(3);
   });
 });
