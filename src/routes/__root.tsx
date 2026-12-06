@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "description",
         content: "Ежедневная игра: угадайте статью Википедии по её категориям.",
       },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Амаль Имангулов и Татьяна Придченко" },
       { property: "og:title", content: "Которыб" },
       {
         property: "og:description",
@@ -94,7 +94,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

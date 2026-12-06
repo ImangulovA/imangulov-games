@@ -117,7 +117,7 @@ design at their old path until the new app has them.
 
 ## Housekeeping
 
-- [ ] Root `<head>` still says `author: Lovable`, `twitter:site: @Lovable` (`src/routes/__root.tsx`).
+- [x] Root `<head>` still says `author: Lovable`, `twitter:site: @Lovable` (`src/routes/__root.tsx`). Done 2026-12-06: author = Амаль Имангулов и Татьяна Придченко, twitter:site removed.
 - [x] `ScenarioBar` (preview-only state switcher) hidden on the live site; shown with `?scenarios=1` (2026-12-06).
 - [ ] Lovable error reporting (`src/lib/lovable-error-reporting.ts`) only calls `window.__lovableEvents` /
       `__lovableReportRuntimeError` if present, so off Lovable it reports nothing: add own error reporting if wanted.
