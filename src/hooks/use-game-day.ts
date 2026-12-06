@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { z } from "zod";
 
+import { useAccountSynced } from "@/hooks/use-account";
 import { dayIndexSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import { entryOf, loadProgress, saveProgress, withEntry } from "@/lib/games/progress";
@@ -56,6 +57,11 @@ export function useGameDay<State>(
     setProgress(loadProgress());
     setDay(requested ?? dayIndexSince(anchor, Date.now()));
   }, [anchor, requested]);
+
+  const reload = useCallback((): void => {
+    setProgress(loadProgress());
+  }, []);
+  useAccountSynced(reload);
 
   const update = useCallback((change: (current: Progress) => Progress): void => {
     const next = change(loadProgress());

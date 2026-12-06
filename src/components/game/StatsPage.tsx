@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
 import { cssVars } from "@/design-system/reading-room/css-vars";
+import { useAccount } from "@/hooks/use-account";
 import { usePlayer } from "@/hooks/use-player";
 import { currentDay, formatDay } from "@/lib/game/calendar";
 import { dayAverage, shareAbove } from "@/lib/game/community";
@@ -162,6 +163,7 @@ function Community({ stats }: { stats: Stats }): ReactElement {
  */
 export function StatsPage(): ReactElement {
   const store = usePlayer();
+  const account = useAccount();
   const { player, now } = store;
   if (player === null || now === null) {
     return (
@@ -183,7 +185,7 @@ export function StatsPage(): ReactElement {
   return (
     <PageScreen title="Статистика" store={store}>
       <p className="pb-body pb-muted">
-        {player.user === null
+        {account.user === null
           ? "Пока хранится только в этом браузере."
           : "Сохраняется в вашем аккаунте."}
       </p>

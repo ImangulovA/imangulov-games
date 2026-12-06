@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { useAccountSynced } from "@/hooks/use-account";
 import { loadPlayer, savePlayer } from "@/lib/game/player";
 import type { Player } from "@/lib/game/player";
 
@@ -33,6 +34,11 @@ export function usePlayer(): PlayerStore {
       window.clearInterval(timer);
     };
   }, []);
+
+  const reload = useCallback((): void => {
+    setState(loadPlayer());
+  }, []);
+  useAccountSynced(reload);
 
   const setPlayer = useCallback((next: Player): void => {
     setState(savePlayer(next));

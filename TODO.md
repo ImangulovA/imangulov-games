@@ -18,8 +18,12 @@ Where the new design assumes a new statistic, change the design to show what the
       `<GAME.id>_day<N>`. Result: on the new root every returning player sees 0 streak / 0 played. Old data is intact
       (old design at /alt/ still shows it). Read the old keys (one adapter per game, GAME.id table in each repo's
       `app/src/lib/game/index.js`) and write finished days back in the same format.
-- [ ] **Real sign-in.** Sign-in is simulated in the browser (`AGENTS.md`: "Sign-in is simulated"). Wire the shared
-      accounts API (`/api/*` -> games-accounts Worker, same origin): `/api/me`, Google + mail sign-in, progress sync.
+- [x] **Real sign-in.** Done 2026-12-06. `src/lib/account/` (client, sync, merge) ports the originals'
+      `platform/account.js`: `/api/me`, Google + mail sign-in, logout, per-day sync of the original
+      `<GAME.id>_day<N>` records with the same `acct_*` keys. Sign-in is hidden where `/api/me` is not the API
+      (workers.dev preview). Checked locally with `wrangler dev` of games-accounts (mail link from the log):
+      sign-in, push, pull after clearing the browser, sign-out. Personal cabinet and friends stay old pages
+      (`/account/`, `/friends/`). Google sign-in not tried locally (needs the OAuth client secrets).
 - [x] **Stats exactly as the old games.** Done 2026-12-06. End screen: the streak line now follows the originals'
       `platform/streak.js` (finished on its date or the next one; archive catch-up does not count), read straight
       from the original `<GAME.id>_day<N>` records (`src/lib/legacy/streak.ts`), with «рекорд N» and the archive
@@ -59,9 +63,9 @@ Where the new design assumes a new statistic, change the design to show what the
       share the difficulty dot (`TIER_EMOJI`), Морской бой also «50/50»; anagrams share the result emoji
       (🐗🤯 / 🎊 / 👍) and the original layout. Board shares start with the link (AGENTS.md rule), not the
       English title of the original.
-      Left as is: no time in any share text (play timer, below); Акросстих counts a short fact word
-      that begins a longer open one only on Enter, the original counts it at once while you keep typing
-      (`engine.js` `held`); Которыб share text was changed on purpose by the owner.
+      Акросстих now counts a short fact word inside a longer one at once while typing, as the original
+      (`engine.js` `held`).
+      Left as is: no time in any share text (play timer, below); Которыб share text was changed on purpose by the owner.
 
 ## P1: per game (one agent each)
 

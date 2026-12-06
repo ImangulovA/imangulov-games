@@ -26,7 +26,6 @@ const playerSchema = z.object({
   playedDates: z.array(z.string()),
   rulesSeen: z.boolean(),
   snoozedAt: z.number().nullable(),
-  user: z.object({ email: z.string(), name: z.string() }).nullable(),
 });
 
 export type Result = z.infer<typeof resultSchema>;
@@ -106,7 +105,6 @@ export function newPlayer(): Player {
     playedDates: [],
     rulesSeen: false,
     snoozedAt: null,
-    user: null,
   };
 }
 
@@ -384,7 +382,6 @@ export function scenarioPlayer(scenario: Scenario, today: number, now: number): 
       ...base,
       ...longHistory(today, now),
       rulesSeen: true,
-      user: { email: "tanya@example.com", name: "Таня" },
     };
   }
   const returning: Player = {

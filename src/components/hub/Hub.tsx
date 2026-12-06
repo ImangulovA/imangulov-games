@@ -7,6 +7,8 @@ import { ScenarioBar } from "@/components/game/ScenarioBar";
 import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
 import { Button } from "@/design-system/reading-room/Button";
+import { useAccount } from "@/hooks/use-account";
+import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
 import { currentDay } from "@/lib/game/calendar";
 import { computeStats, scenarioPlayer } from "@/lib/game/player";
@@ -31,6 +33,7 @@ const FULL_DATE = new Intl.DateTimeFormat("ru-RU", {
  */
 export function Hub(): ReactElement {
   const { player, now, setPlayer } = usePlayer();
+  const account = useAccount();
   const [accountOpen, setAccountOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [fallback, setFallback] = useState<string | null>(null);
@@ -44,9 +47,11 @@ export function Hub(): ReactElement {
     refresh();
     window.addEventListener("focus", refresh);
     window.addEventListener("storage", refresh);
+    window.addEventListener(SYNCED_EVENT, refresh);
     return (): void => {
       window.removeEventListener("focus", refresh);
       window.removeEventListener("storage", refresh);
+      window.removeEventListener(SYNCED_EVENT, refresh);
     };
   }, []);
   const today = now === null ? null : currentDay(now);
@@ -81,8 +86,6 @@ export function Hub(): ReactElement {
             <p className="pb-body pb-muted">{now === null ? "\u00A0" : FULL_DATE.format(now)}</p>
           </div>
           <AccountControl
-            player={player}
-            setPlayer={setPlayer}
             open={accountOpen}
             onOpenChange={setAccountOpen}
           />
@@ -99,7 +102,7 @@ export function Hub(): ReactElement {
             now,
             playedDays: player.playedDates.length,
             rulesSeen: player.rulesSeen,
-            signedIn: player.user !== null,
+            signedIn: account.user !== null || account.available !== true,
             snoozedAt: player.snoozedAt,
           }) ? (
             <SignInPrompt

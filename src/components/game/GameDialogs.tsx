@@ -9,7 +9,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/design-system/reading-room/Button";
-import type { Player } from "@/lib/game/player";
+import { displayName, sendSignInLink, signInWithGoogle, siteUrl } from "@/lib/account/client";
+import type { AccountState } from "@/lib/account/client";
 
 import { RulesList } from "./RulesList";
 
@@ -83,65 +84,86 @@ function GoogleLogo(): ReactElement {
   );
 }
 
-function SignInForm({
-  onSignIn,
+type Sending = "idle" | "sending" | "sent" | "failed";
+
+function SentNote({
+  to,
+  resent,
+  busy,
+  onResend,
+  onOther,
 }: {
-  onSignIn: (user: NonNullable<Player["user"]>) => void;
+  to: string;
+  resent: boolean;
+  busy: boolean;
+  onResend: () => void;
+  onOther: () => void;
 }): ReactElement {
+  return (
+    <div className="kr-stack">
+      <p className="pb-body" role="status">
+        Проверьте почту: мы отправили ссылку для входа на <strong>{to}</strong>.
+      </p>
+      <p className="pb-body pb-muted">
+        {resent ? "Отправили ещё раз. " : ""}Письмо придёт в течение минуты. Нет письма? Загляните в
+        «Спам». Ссылка действует 15 минут.
+      </p>
+      <Button variant="secondary" fullWidth disabled={busy} onClick={onResend}>
+        Отправить ещё раз
+      </Button>
+      <Button variant="ghost" onClick={onOther}>
+        Другой адрес
+      </Button>
+    </div>
+  );
+}
+
+function SignInForm(): ReactElement {
   const [email, setEmail] = useState("");
   const [invalid, setInvalid] = useState(false);
-  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [sending, setSending] = useState<Sending>("idle");
+  const [resent, setResent] = useState(false);
+
+  const request = (to: string, again: boolean): void => {
+    setSending("sending");
+    void (async (): Promise<void> => {
+      const ok = await sendSignInLink(to);
+      setSending(ok ? "sent" : "failed");
+      setResent(ok && again);
+    })();
+  };
 
   const send = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     const value = email.trim();
     if (EMAIL.test(value)) {
-      setSentTo(value);
+      setEmail(value);
+      request(value, false);
     } else {
       setInvalid(true);
     }
   };
 
-  if (sentTo !== null) {
+  if (sending === "sent" || (sending === "sending" && resent)) {
     return (
-      <div className="kr-stack">
-        <p className="pb-body" role="status">
-          Проверьте почту: мы отправили ссылку для входа на <strong>{sentTo}</strong>. Письмо придёт
-          в течение минуты. Нет письма? Загляните в «Спам». Ссылка действует 15 минут.
-        </p>
-        <p className="kr-demo pb-body">
-          Это визуализация: письмо не отправляется. Нажмите кнопку ниже, чтобы увидеть экран после
-          входа.
-        </p>
-        <Button
-          fullWidth
-          onClick={() => {
-            onSignIn({ email: sentTo, name: sentTo.split("@")[0] ?? sentTo });
-          }}
-        >
-          Открыть ссылку из письма
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            setSentTo(null);
-          }}
-        >
-          Другой адрес
-        </Button>
-      </div>
+      <SentNote
+        to={email}
+        resent={resent}
+        busy={sending === "sending"}
+        onResend={() => {
+          request(email, true);
+        }}
+        onOther={() => {
+          setSending("idle");
+          setResent(false);
+        }}
+      />
     );
   }
 
   return (
     <div className="kr-stack">
-      <button
-        type="button"
-        className="kr-google"
-        onClick={() => {
-          onSignIn({ email: "tanya@example.com", name: "Таня" });
-        }}
-      >
+      <button type="button" className="kr-google" onClick={signInWithGoogle}>
         <GoogleLogo />
         Войти через Google
       </button>
@@ -169,49 +191,58 @@ function SignInForm({
             Введите адрес почты, например вы@example.com.
           </p>
         ) : null}
-        <Button type="submit" fullWidth>
+        {sending === "failed" ? (
+          <p className="kr-error" role="alert">
+            Не получилось отправить. Попробуйте позже.
+          </p>
+        ) : null}
+        <Button type="submit" fullWidth disabled={sending === "sending"}>
           Прислать ссылку
         </Button>
       </form>
-      <p className="kr-demo pb-body">
-        Это визуализация: вход не настоящий, данные никуда не отправляются.
-      </p>
     </div>
   );
 }
 
 export interface AccountDialogProps extends DialogProps {
-  /** Signed-in player, or null. */
-  user: Player["user"];
-  /** Signs the player in. */
-  onSignIn: (user: NonNullable<Player["user"]>) => void;
+  /** The player's account. */
+  account: AccountState;
   /** Signs the player out. */
   onSignOut: () => void;
 }
 
 /**
- * Sign-in for a signed-out player, account menu for a signed-in one.
+ * Sign-in for a signed-out player (Google or a link by mail, through the accounts API), account menu for a
+ * signed-in one, with the personal cabinet and friends of the original site.
  *
  * @param props - Dialog props.
  * @returns The dialog.
  */
 export function AccountDialog(props: AccountDialogProps): ReactElement {
-  const { user, onSignIn, onSignOut } = props;
-  if (user === null) {
+  const { account, onSignOut } = props;
+  if (account.user === null) {
     return (
       <Shell
         {...props}
         title="Войти"
         description="История и серии сохранятся на всех ваших устройствах."
       >
-        <SignInForm onSignIn={onSignIn} />
+        <SignInForm />
       </Shell>
     );
   }
   return (
-    <Shell {...props} title="Аккаунт" description={`Вы вошли как ${user.name} (${user.email}).`}>
+    <Shell {...props} title="Аккаунт" description={`Вы вошли как ${displayName(account)}.`}>
       <div className="kr-stack">
         <p className="pb-body">Прогресс и серии сохраняются на всех ваших устройствах.</p>
+        <div className="kr-links">
+          <a className="kr-link" href={siteUrl("/account/")}>
+            Личный кабинет
+          </a>
+          <a className="kr-link" href={siteUrl("/friends/")}>
+            Друзья
+          </a>
+        </div>
         <Button variant="secondary" onClick={onSignOut}>
           Выйти
         </Button>

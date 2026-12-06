@@ -39,8 +39,6 @@ export function PageScreen(props: PageScreenProps): ReactElement {
           К содержанию
         </a>
         <KotorybHeader
-          player={store.player}
-          setPlayer={store.setPlayer}
           open={accountOpen}
           onOpenChange={setAccountOpen}
         />

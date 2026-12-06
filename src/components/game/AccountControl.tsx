@@ -3,15 +3,12 @@ import type { ReactElement } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { IconAccount } from "@/design-system/reading-room/Icons";
-import type { Player } from "@/lib/game/player";
+import { useAccount } from "@/hooks/use-account";
+import { displayName, signOutAccount } from "@/lib/account/client";
 
 import { AccountDialog } from "./GameDialogs";
 
 export interface AccountControlProps {
-  /** Saved player, or null until this browser's storage has been read. */
-  player: Player | null;
-  /** Replaces the player and saves it. */
-  setPlayer: (next: Player) => void;
   /** Whether the sign-in window is open. */
   open: boolean;
   /** Opens or closes the sign-in window. */
@@ -19,20 +16,25 @@ export interface AccountControlProps {
 }
 
 /**
- * The account button of every header, with its sign-in window.
+ * The account button of every header, with its sign-in window. Renders nothing where the accounts API is
+ * missing or not yet known (as the original header does), unless a signed-in player is cached.
  *
- * @param props - Player state and the window state.
+ * @param props - The window state.
  * @returns The button and its window.
  */
-export function AccountControl(props: AccountControlProps): ReactElement {
-  const { player, setPlayer, open, onOpenChange } = props;
+export function AccountControl(props: AccountControlProps): ReactElement | null {
+  const { open, onOpenChange } = props;
+  const account = useAccount();
   const [announcement, setAnnouncement] = useState("");
-  const user = player?.user ?? null;
+  const { user } = account;
+  if (user === null && account.available !== true) {
+    return null;
+  }
   return (
     <>
       <Button
         variant="icon"
-        aria-label={user === null ? "Войти" : "Аккаунт"}
+        aria-label={user === null ? "Войти" : `Аккаунт: ${displayName(account)}`}
         onClick={() => {
           onOpenChange(true);
         }}
@@ -41,32 +43,27 @@ export function AccountControl(props: AccountControlProps): ReactElement {
           <IconAccount />
         ) : (
           <span className="kr-avatar" aria-hidden="true">
-            {user.name.charAt(0).toUpperCase()}
+            {user.initial}
           </span>
         )}
       </Button>
       <span className="sr-only" role="status" aria-live="polite">
         {announcement}
       </span>
-      {player === null ? null : (
-        <AccountDialog
-          open={open}
-          onClose={() => {
-            onOpenChange(false);
-          }}
-          user={user}
-          onSignIn={(next) => {
-            setPlayer({ ...player, user: next });
-            onOpenChange(false);
-            setAnnouncement(`Вы вошли как ${next.name}`);
-          }}
-          onSignOut={() => {
-            setPlayer({ ...player, user: null });
+      <AccountDialog
+        open={open}
+        onClose={() => {
+          onOpenChange(false);
+        }}
+        account={account}
+        onSignOut={() => {
+          void (async (): Promise<void> => {
+            await signOutAccount();
             onOpenChange(false);
             setAnnouncement("Вы вышли из аккаунта");
-          }}
-        />
-      )}
+          })();
+        }}
+      />
     </>
   );
 }

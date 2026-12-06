@@ -15,4 +15,6 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Dev only: the accounts API runs locally with `npx wrangler@4 dev` in personal_projects/games-accounts.
+  vite: { server: { proxy: { "/api": "http://127.0.0.1:8787" } } },
 });

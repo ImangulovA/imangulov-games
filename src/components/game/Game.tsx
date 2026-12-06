@@ -9,6 +9,8 @@ import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import hook from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
+import { useAccount } from "@/hooks/use-account";
+import { displayName } from "@/lib/account/client";
 import { usePlayer } from "@/hooks/use-player";
 import { decodeReveal, isAccepted } from "@/lib/game/answer";
 import { lenientMatch } from "@/lib/games/lenient";
@@ -78,6 +80,7 @@ function withResult(player: Readonly<Player>, answer: Readonly<Answer>): Player 
  */
 export function Game(props: { requestedDay: number | undefined }): ReactElement {
   const { player, now, setPlayer } = usePlayer();
+  const account = useAccount();
   const [revealed, setRevealed] = useState<number | null>(null);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -98,7 +101,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
         now,
         playedDays: player.playedDates.length,
         rulesSeen: player.rulesSeen,
-        signedIn: player.user !== null,
+        signedIn: account.user !== null || account.available !== true,
         snoozedAt: player.snoozedAt,
       }
     : null;
@@ -232,7 +235,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
           dayIndex={dayIndex}
           isToday={dayIndex === today}
           record={record}
-          userName={player.user?.name ?? null}
+          userName={account.user === null ? null : displayName(account)}
           stats={computeStats(player, today)}
           promptDays={shouldShowSignInPrompt(onboarding) ? onboarding.playedDays : null}
           now={now}
@@ -291,8 +294,6 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
         subtitle={subtitle}
         header={
           <KotorybHeader
-            player={player}
-            setPlayer={setPlayer}
             open={accountOpen}
             onOpenChange={setAccountOpen}
             onRules={() => {

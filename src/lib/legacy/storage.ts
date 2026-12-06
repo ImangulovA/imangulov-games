@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { queuePush } from "@/lib/account/sync";
+
 /**
  * One day as the original games keep it in localStorage under `<legacy id>_day<N>`.
  * Source: each game repo's `app/src/lib/platform/storage.js` (Которыб: `app/src/lib/acct.js`).
@@ -99,7 +101,8 @@ export function readLegacyDay(id: string, day: number): LegacyRecord | null {
 }
 
 /**
- * Writes one legacy day, stamping `updatedAt`.
+ * Writes one legacy day, stamping `updatedAt`, and queues it for the account sync (right away when the day
+ * was just finished).
  *
  * @param id - Legacy game id.
  * @param day - Day index.
@@ -112,11 +115,11 @@ export function writeLegacyDay(
   record: Readonly<LegacyRecord>,
 ): number | null {
   const updatedAt = Date.now();
+  const key = `${id}_day${String(day)}`;
   try {
-    window.localStorage.setItem(
-      `${id}_day${String(day)}`,
-      JSON.stringify({ ...record, updatedAt }),
-    );
+    const wasFinished = parseLegacy(window.localStorage.getItem(key))?.finished === true;
+    window.localStorage.setItem(key, JSON.stringify({ ...record, updatedAt }));
+    queuePush(id, day, record.finished === true && !wasFinished);
     return updatedAt;
   } catch {
     return null;

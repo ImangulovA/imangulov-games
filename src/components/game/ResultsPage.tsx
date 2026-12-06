@@ -4,6 +4,8 @@ import type { ReactElement } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cx } from "@/design-system/reading-room/cx";
+import { useAccount } from "@/hooks/use-account";
+import { displayName } from "@/lib/account/client";
 import { usePlayer } from "@/hooks/use-player";
 import { currentDay, FIRST_DAY, formatDay, resolveDay } from "@/lib/game/calendar";
 import { dayTable } from "@/lib/game/community";
@@ -82,6 +84,7 @@ function DayLink(props: {
  */
 export function ResultsPage(props: { requestedDay: number | undefined }): ReactElement {
   const store = usePlayer();
+  const account = useAccount();
   const { player, now } = store;
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
@@ -97,14 +100,14 @@ export function ResultsPage(props: { requestedDay: number | undefined }): ReactE
   const record = recordOf(player, day);
   const finished = record !== null && isFinished(record);
   const locked = day === today && !finished;
-  const signedIn = player.user !== null;
+  const signedIn = account.user !== null;
   const rows = dayTable(
     day,
     finished
       ? {
           anonymous: !signedIn,
           archive: !record.live,
-          name: player.user?.name ?? "Вы",
+          name: account.user === null ? "Вы" : displayName(account),
           results: record.results,
         }
       : null,
