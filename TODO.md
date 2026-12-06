@@ -10,13 +10,26 @@ Each game item is one task for one agent: compare with the original repo, wire t
 
 ## P0: players lose nothing
 
-- [ ] **Progress carry-over.** The new app keeps progress in its own keys (`kotoryb_preview_v2` in
+Owner's rule (2026-12-06): stats and everything else come straight from the old games' data, for continuity.
+Where the new design assumes a new statistic, change the design to show what the old game shows now.
+
+- [x] **Progress carry-over.** The new app keeps progress in its own keys (`kotoryb_preview_v2` in
       `src/lib/game/player.ts:5`, `games_preview_v1` in `src/lib/games/progress.ts:3`) and does not read the live keys
       `<GAME.id>_day<N>`. Result: on the new root every returning player sees 0 streak / 0 played. Old data is intact
       (old design at /alt/ still shows it). Read the old keys (one adapter per game, GAME.id table in each repo's
       `app/src/lib/game/index.js`) and write finished days back in the same format.
 - [ ] **Real sign-in.** Sign-in is simulated in the browser (`AGENTS.md`: "Sign-in is simulated"). Wire the shared
       accounts API (`/api/*` -> games-accounts Worker, same origin): `/api/me`, Google + mail sign-in, progress sync.
+- [ ] **Stats exactly as the old games.** Port each game's `app/src/lib/stats.js` / `platform/stats.js` formulas
+      over the old records instead of the prototype's own (`computeStats` in `src/lib/game/player.ts` etc.);
+      remove UI blocks for metrics the old game does not show.
+- [ ] **Answer acceptance parity (BEFORE RELEASE).** Every game with typed answers must accept what the
+      originals accept: Roman / Arabic / ordinal numerals as one answer (Кругозор `norm`), short forms
+      without titles («Виктория» for «королева Виктория»), English names for Russian ones, and typos
+      (the originals' fuzzy match). Port each original's `norm` / accept code, not a new one.
+- [ ] **Play timer** (low priority, owner 2026-12-06: not needed now, keep for later). The new app does not time play; the original keeps `elapsedMs` and `result.ms`, and
+      Кругозор / Акросстих rank and score by time. Days finished here are written back without `ms`
+      (`src/lib/legacy/games.ts` `withTime`) unless the original had timed them.
 - [ ] **Real results and stats.** Other players' numbers come from `src/lib/game/community.ts` (demo data, marked
       «демонстрационные»). Replace with `/api/results` (daily table) and each game's stats Worker
       (`STATS_API` in each repo's `app/src/lib/config.js`); send started/finished events like the old apps do.

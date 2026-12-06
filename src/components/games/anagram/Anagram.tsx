@@ -20,6 +20,7 @@ import {
   anagramMarks,
   anagramStateSchema,
   checkSource,
+  fitAnagramState,
   giveUp,
   MAX_SCORE,
   newAnagramState,
@@ -35,6 +36,8 @@ import type { AnagramDay, AnagramState, Which } from "@/lib/games/anagram";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { LIVE_SITE } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
+import { anagramDailyLegacyResult } from "@/lib/legacy/anagram-daily";
+import { anagrammaLegacyResult } from "@/lib/legacy/anagramma";
 
 /** Every string of the game, so the Russian and the English versions share one screen. */
 export interface AnagramWords {
@@ -262,10 +265,23 @@ export function Anagram(props: {
   const [confirming, setConfirming] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const day = query.data;
-  const state = day === undefined ? null : (store.state ?? newAnagramState(day));
+  const state =
+    day === undefined
+      ? null
+      : store.state === null
+        ? newAnagramState(day)
+        : fitAnagramState(store.state, day);
 
   const commit = (next: AnagramState): void => {
-    store.save(next, next.finished ? `${String(next.score)}/${String(MAX_SCORE)}` : undefined);
+    if (next.finished && day !== undefined) {
+      const result =
+        game.id === "anagramma"
+          ? anagrammaLegacyResult(next, day)
+          : anagramDailyLegacyResult(next, day);
+      store.save(next, `${String(next.score)}/${String(MAX_SCORE)}`, result);
+    } else {
+      store.save(next);
+    }
   };
 
   let body: ReactNode = (

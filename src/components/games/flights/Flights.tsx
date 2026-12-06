@@ -31,6 +31,7 @@ import { drawRouteImage, flightsWord } from "@/lib/games/route-image";
 import type { RoutePalette } from "@/lib/games/route-image";
 import { flightSquares } from "@/lib/games/share-rows";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { kudaLetimLegacyResult } from "@/lib/legacy/kuda-letim";
 
 import { WorldMap, worldSchema } from "./WorldMap";
 import type { World } from "./WorldMap";
@@ -398,7 +399,11 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
     } else if (after.lost) {
       summary = "не найден";
     }
-    store.save(next, summary);
+    store.save(
+      next,
+      summary,
+      summary === undefined ? undefined : kudaLetimLegacyResult(next, after),
+    );
   };
 
   let body: ReactNode = (
@@ -471,7 +476,8 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
                     setConfirming(false);
                     setPending(null);
                     setMessage(`Ответ: ${game.mystery.name}`);
-                    store.save({ events: state.events, gaveUp: true }, "не найден");
+                    const given: FlightsState = { events: state.events, gaveUp: true };
+                    store.save(given, "не найден", kudaLetimLegacyResult(given, game));
                   } else {
                     setConfirming(true);
                   }

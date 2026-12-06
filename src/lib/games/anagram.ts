@@ -360,3 +360,47 @@ export function poolLeft(
   });
   return left;
 }
+
+function fitSource(source: Readonly<Source>, word: string): Source {
+  const letters = Array.from(word.toUpperCase());
+  if (source.typed.length === letters.length) {
+    return source;
+  }
+  const revealed = source.fullReveal ? letters.map((_, index) => index) : source.revealed;
+  return {
+    ...source,
+    revealed,
+    typed: letters.map((letter, index) => (revealed.includes(index) ? letter : "")),
+  };
+}
+
+/**
+ * Fits a saved state to the day's words. A day carried over from the original app stores which letters
+ * were opened but not the letters, so its boxes are empty; this fills the opened letters in and rebuilds
+ * the pool. A state that already fits is returned as it is.
+ *
+ * @param state - Saved state.
+ * @param day - The day.
+ * @returns State whose boxes have the length of the day's words.
+ */
+export function fitAnagramState(
+  state: Readonly<AnagramState>,
+  day: Readonly<AnagramDay>,
+): AnagramState {
+  const finalLetters = Array.from(day.c.word.toUpperCase());
+  const a = fitSource(state.a, day.a.word);
+  const b = fitSource(state.b, day.b.word);
+  if (a === state.a && b === state.b && state.final.length === finalLetters.length) {
+    return state;
+  }
+  return {
+    ...state,
+    a,
+    b,
+    final:
+      state.final.length === finalLetters.length
+        ? state.final
+        : finalLetters.map((letter, index) => (state.revealedFinal.includes(index) ? letter : "")),
+    pool: reconcilePool(state.pool, [...a.typed, ...b.typed]),
+  };
+}

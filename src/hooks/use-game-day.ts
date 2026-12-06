@@ -5,6 +5,9 @@ import { dayIndexSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import { entryOf, loadProgress, saveProgress, withEntry } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
+import { seenKey, writeBack } from "@/lib/legacy/games";
+import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
+import type { LegacyJson } from "@/lib/legacy/storage";
 
 export interface GameDay<State> {
   /** Today's day index, or null until the page runs in the browser. */
@@ -17,8 +20,12 @@ export interface GameDay<State> {
   rulesSeen: boolean;
   /** Whether the browser's storage has been read. */
   ready: boolean;
-  /** Saves the state of today; pass a summary when the day is finished. */
-  save: (state: State, summary?: string) => void;
+  /**
+   * Saves the state of today; pass a summary when the day is finished, together with the original
+   * app's result blob (built by the game's file in `src/lib/legacy/`). The day is also written in the
+   * original format, so the old design and the account sync see it.
+   */
+  save: (state: State, summary?: string, result?: LegacyJson) => void;
   /** Marks the rules as seen. */
   dismissRules: () => void;
   /** Forgets today, so it can be played again. */
@@ -57,17 +64,25 @@ export function useGameDay<State>(
   }, []);
 
   const save = useCallback(
-    (state: State, summary?: string): void => {
+    (state: State, summary?: string, result?: LegacyJson): void => {
       if (day !== null) {
         const entry = {
           finished: summary !== undefined,
           state: jsonSchema.parse(state),
           summary: summary ?? "",
         };
-        update((current) => withEntry(current, game, day, entry));
+        update((current) => {
+          const next = withEntry(current, game, day, entry);
+          const adapter = LEGACY_ADAPTERS.find((each) => each.game === game);
+          const live = day === dayIndexSince(anchor, Date.now());
+          const stamp = adapter === undefined ? null : writeBack(adapter, day, entry, live, result ?? null);
+          return stamp === null
+            ? next
+            : { ...next, legacySeen: { ...next.legacySeen, [seenKey(game, day)]: stamp } };
+        });
       }
     },
-    [day, game, update],
+    [anchor, day, game, update],
   );
 
   const reset = useCallback((): void => {

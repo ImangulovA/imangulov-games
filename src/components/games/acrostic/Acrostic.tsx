@@ -22,6 +22,7 @@ import {
 import type { AcrosticDay, AcrosticState, AcrosticVerdict } from "@/lib/games/acrostic";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
 
 const GAME = hubGame("akrosstih");
 const RULES = [
@@ -243,7 +244,11 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
     }
     if (result.state !== state) {
       const finished = isComplete(puzzle, result.state);
-      store.save(result.state, finished ? "решён" : undefined);
+      store.save(
+        result.state,
+        finished ? "решён" : undefined,
+        finished ? akrosstihLegacyResult(result.state, puzzle) : undefined,
+      );
     }
   };
 
@@ -305,7 +310,8 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
                 if (confirming) {
                   setConfirming(false);
                   setMessage("Ответы открыты");
-                  store.save(giveUp(day, state), "ответы открыты");
+                  const given = giveUp(day, state);
+                  store.save(given, "ответы открыты", akrosstihLegacyResult(given, day));
                 } else {
                   setConfirming(true);
                 }

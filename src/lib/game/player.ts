@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { mergeKotorybLegacy, readKotorybLegacy, writeKotorybBack } from "@/lib/legacy/kotoryb";
+
 import { PUZZLES_PER_DAY } from "./day";
 
 const STORAGE_KEY = "kotoryb_preview_v2";
@@ -19,6 +21,8 @@ const recordSchema = z.object({
 });
 const playerSchema = z.object({
   days: z.record(z.string(), recordSchema),
+  /** Stamp of each original day already taken in, by day index (see `src/lib/legacy/kotoryb.ts`). */
+  legacySeen: z.record(z.string(), z.number()).default({}),
   playedDates: z.array(z.string()),
   rulesSeen: z.boolean(),
   snoozedAt: z.number().nullable(),
@@ -96,7 +100,14 @@ export function dateKey(time: number): string {
  * @returns Empty player state.
  */
 export function newPlayer(): Player {
-  return { days: {}, playedDates: [], rulesSeen: false, snoozedAt: null, user: null };
+  return {
+    days: {},
+    legacySeen: {},
+    playedDates: [],
+    rulesSeen: false,
+    snoozedAt: null,
+    user: null,
+  };
 }
 
 /**
@@ -125,11 +136,16 @@ export function recordOf(player: Readonly<Player>, index: number): DayRecord | n
 }
 
 /**
- * Reads the saved player from this browser.
+ * Reads the saved player from this browser, taking in the days the original Которыб saved here
+ * (`rucatfish_day<N>`), so returning players keep their history.
  *
  * @returns Saved state, or a first-time player when nothing valid is saved.
  */
 export function loadPlayer(): Player {
+  return mergeKotorybLegacy(loadOwnPlayer(), readKotorybLegacy());
+}
+
+function loadOwnPlayer(): Player {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === null) {
@@ -146,16 +162,20 @@ export function loadPlayer(): Player {
 }
 
 /**
- * Saves the player in this browser; private mode silently keeps it in memory only.
+ * Saves the player in this browser and writes the changed days in the original format too; private mode
+ * silently keeps it in memory only.
  *
  * @param player - State to save.
+ * @returns The state saved, with the stamps of the days written in the original format.
  */
-export function savePlayer(player: Readonly<Player>): void {
+export function savePlayer(player: Readonly<Player>): Player {
+  const saved = writeKotorybBack(player, loadOwnPlayer());
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(player));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
     /* Storage is unavailable: the game still works for this visit. */
   }
+  return saved;
 }
 
 /**

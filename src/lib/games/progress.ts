@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { mergeLegacy, readAllLegacy } from "@/lib/legacy/games";
+import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
+
 const STORAGE_KEY = "games_preview_v1";
 
 const entrySchema = z.object({
@@ -10,6 +13,8 @@ const entrySchema = z.object({
 
 const progressSchema = z.object({
   days: z.record(z.string(), z.record(z.string(), entrySchema)),
+  /** Stamp of each legacy day already taken in, by `game:day` (see `src/lib/legacy/games.ts`). */
+  legacySeen: z.record(z.string(), z.number()).default({}),
   rulesSeen: z.array(z.string()),
 });
 
@@ -24,15 +29,20 @@ export type Progress = z.infer<typeof progressSchema>;
  * @returns Empty progress.
  */
 export function emptyProgress(): Progress {
-  return { days: {}, rulesSeen: [] };
+  return { days: {}, legacySeen: {}, rulesSeen: [] };
 }
 
 /**
- * Reads the saved progress from this browser.
+ * Reads the saved progress from this browser, taking in days the original game apps saved here
+ * (`<legacy id>_day<N>`), so returning players keep their history.
  *
  * @returns Saved progress, or empty progress when nothing valid is saved.
  */
 export function loadProgress(): Progress {
+  return mergeLegacy(loadOwnProgress(), readAllLegacy(LEGACY_ADAPTERS), LEGACY_ADAPTERS);
+}
+
+function loadOwnProgress(): Progress {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved !== null) {

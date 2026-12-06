@@ -25,6 +25,7 @@ import {
 } from "@/lib/games/krugozor";
 import type { KrugozorDay, KrugozorState, OrbPart, Quiz, QuizState } from "@/lib/games/krugozor";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { krugozorLegacyResult } from "@/lib/legacy/krugozor";
 
 import { GroupsBody, ItemsBody, PairsBody } from "./QuizBodies";
 
@@ -321,9 +322,11 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
             } else if (right(next) > right(quizState)) {
               mascotReact("krugozor", "good");
             }
+            const allDone = quizzes.every((each) => each.done);
             store.save(
               { quizzes },
-              quizzes.every((each) => each.done) ? `${String(total)}/12` : undefined,
+              allDone ? `${String(total)}/12` : undefined,
+              allDone ? krugozorLegacyResult({ quizzes }, day) : undefined,
             );
           }}
         />

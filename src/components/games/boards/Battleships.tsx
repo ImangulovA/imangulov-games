@@ -22,6 +22,7 @@ import type { CellKind, FleetDay, FleetState } from "@/lib/games/battleships";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { battleshipsLegacyResult } from "@/lib/legacy/battleships";
 
 import { ClueNumber } from "./ClueNumber";
 
@@ -195,7 +196,11 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
           onCycle={(key) => {
             const next = cycleCell(state, day, key);
             setHistory([...history, state].slice(-MAX_HISTORY));
-            store.save(next, next.done ? "✓" : undefined);
+            store.save(
+              next,
+              next.done ? "✓" : undefined,
+              next.done ? battleshipsLegacyResult(next, day) : undefined,
+            );
             if (next.done) {
               setAnnouncement("Решено");
               mascotReact("battleships", "win");

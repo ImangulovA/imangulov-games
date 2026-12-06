@@ -35,8 +35,7 @@ export function usePlayer(): PlayerStore {
   }, []);
 
   const setPlayer = useCallback((next: Player): void => {
-    savePlayer(next);
-    setState(next);
+    setState(savePlayer(next));
   }, []);
 
   return { now, player, setPlayer };

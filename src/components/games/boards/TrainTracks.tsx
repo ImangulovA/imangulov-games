@@ -26,6 +26,7 @@ import {
 } from "@/lib/games/train-tracks";
 import type { Side, TrackDay, TrackState } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { trainTracksLegacyResult } from "@/lib/legacy/train-tracks";
 
 import { ClueNumber } from "./ClueNumber";
 import { RailPiece } from "./Rail";
@@ -295,7 +296,11 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
       setHistory((past) => [...past, current].slice(-MAX_HISTORY));
     }
     latest.current = next;
-    store.save(next, next.done ? "✓" : undefined);
+    store.save(
+      next,
+      next.done ? "✓" : undefined,
+      next.done && day !== undefined ? trainTracksLegacyResult(next, day) : undefined,
+    );
     if (next.done) {
       setAnnouncement("🚂 Решено.");
       mascotReact("train-tracks", "win");
