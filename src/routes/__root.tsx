@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -14,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { OldDesignLink } from "../components/site/OldDesignLink";
 import { useAccount } from "../hooks/use-account";
+import { siteIconHref } from "../lib/site-icon";
 
 function NotFoundComponent() {
   return (
@@ -100,7 +102,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,10 +111,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <html lang="ru">
       <head>
         <HeadContent />
+        <link rel="icon" href={siteIconHref(pathname)} type="image/svg+xml" />
       </head>
       <body>
         {children}
