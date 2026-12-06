@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:media": "bun scripts/check-media.ts"
+    "check:media": "bun scripts/check-media.ts",
+    "sync:days": "bun scripts/sync-days.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",
