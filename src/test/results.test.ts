@@ -156,6 +156,20 @@ describe("results client", () => {
     expect(page?.rows).toHaveLength(1);
     expect(cachedPlace("rucatfish", 9)).toEqual({ place: 2, players: 5 });
   });
+
+  it("reads extra columns the old design sent as numbers", async () => {
+    const old = { ...ROW, cols: { Подсказки: 3 } };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve(
+          reply(200, JSON.stringify({ me: null, next: null, players: 1, rows: [old], total: 1 })),
+        ),
+      ),
+    );
+    const page = await fetchResults("worldplay-ru", 1);
+    expect(page?.rows[0]?.cols).toEqual({ Подсказки: "3" });
+  });
 });
 
 describe("others", () => {

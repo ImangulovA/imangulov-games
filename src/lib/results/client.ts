@@ -48,7 +48,9 @@ const postReplySchema = z.object({
 const rowSchema = z.object({
   anon: z.boolean(),
   archive: z.boolean(),
-  cols: z.record(z.string(), z.string()).nullable(),
+  cols: z
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean()]).transform(String))
+    .nullable(),
   me: z.boolean(),
   ms: z.number(),
   name: z.string().nullable(),
