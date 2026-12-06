@@ -21,6 +21,8 @@ export interface ArchiveWords {
   done: string;
   /** Accessible note of a started day. */
   started: string;
+  /** Accessible note of a day after today (open only to the site owner). */
+  future: string;
 }
 
 export interface ArchiveProps {
@@ -32,12 +34,16 @@ export interface ArchiveProps {
   day: number;
   /** Today's day index. */
   today: number;
+  /** Last day that opens: today, or later for the site owner (`src/lib/games/day-ranges.ts`). */
+  last: number;
   /** Saved progress, for the colour of each day. */
   progress: Progress;
   /** Words. */
   words: ArchiveWords;
+  /** Whether to show links to the days next to the one on screen; true when left out. */
+  neighbours?: boolean;
   /** Called when a day is chosen. */
-  onPick: () => void;
+  onPick?: () => void;
 }
 
 const WEEKDAYS = 7;
@@ -52,7 +58,7 @@ const MONDAY = { day: 5, month: 0, year: 2026 };
  * @returns The archive.
  */
 export function Archive(props: ArchiveProps): ReactElement {
-  const { game, route, day, today, progress, words, onPick } = props;
+  const { game, route, day, today, last, progress, words, onPick } = props;
   const monthName = new Intl.DateTimeFormat(words.lang, { month: "long", year: "numeric" });
   const weekday = new Intl.DateTimeFormat(words.lang, { weekday: "short" });
   const full = new Intl.DateTimeFormat(words.lang, { day: "numeric", month: "long" });
@@ -61,29 +67,31 @@ export function Archive(props: ArchiveProps): ReactElement {
   );
   return (
     <div className="kr-archive">
-      <div className="kr-row">
-        {day > 0 ? (
-          <Link
-            className="pb-btn pb-btn--ghost"
-            to={route}
-            search={{ day: day - 1 }}
-            onClick={onPick}
-          >
-            {words.previous}
-          </Link>
-        ) : null}
-        {day < today ? (
-          <Link
-            className="pb-btn pb-btn--ghost"
-            to={route}
-            search={{ day: day + 1 }}
-            onClick={onPick}
-          >
-            {words.following}
-          </Link>
-        ) : null}
-      </div>
-      {archiveMonths(game.anchor, today).map((month) => (
+      {props.neighbours === false ? null : (
+        <div className="kr-row">
+          {day > 0 ? (
+            <Link
+              className="pb-btn pb-btn--ghost"
+              to={route}
+              search={{ day: day - 1 }}
+              onClick={onPick}
+            >
+              {words.previous}
+            </Link>
+          ) : null}
+          {day < last ? (
+            <Link
+              className="pb-btn pb-btn--ghost"
+              to={route}
+              search={{ day: day + 1 }}
+              onClick={onPick}
+            >
+              {words.following}
+            </Link>
+          ) : null}
+        </div>
+      )}
+      {archiveMonths(game.anchor, last).map((month) => (
         <section key={month.first.getTime()} className="kr-archive__month">
           <h3 className="pb-caption pb-muted">{monthName.format(month.first)}</h3>
           <div className="kr-archive__grid">
@@ -101,11 +109,12 @@ export function Archive(props: ArchiveProps): ReactElement {
                 const entry = entryOf(progress, game.id, cell.index);
                 const finished = entry?.finished === true;
                 const started = entry !== null && !finished;
-                let note = "";
+                const future = cell.index > today;
+                let note = future ? `, ${words.future}` : "";
                 if (finished) {
-                  note = `, ${words.done}`;
+                  note += `, ${words.done}`;
                 } else if (started) {
-                  note = `, ${words.started}`;
+                  note += `, ${words.started}`;
                 }
                 return (
                   <Link
@@ -115,6 +124,7 @@ export function Archive(props: ArchiveProps): ReactElement {
                       finished && "kr-archive__day--done",
                       started && "kr-archive__day--started",
                       cell.index === today && "kr-archive__day--today",
+                      future && "kr-archive__day--future",
                     )}
                     to={route}
                     search={{ day: cell.index }}

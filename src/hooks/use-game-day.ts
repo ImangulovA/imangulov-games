@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
-import { useAccountSynced } from "@/hooks/use-account";
+import { useAccount, useAccountSynced } from "@/hooks/use-account";
 import { dayIndexSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import { makeTimer } from "@/lib/game/timer";
+import { dayRangeOf, openDay } from "@/lib/games/day-ranges";
 import type { PlayTimer } from "@/lib/game/timer";
 import { entryOf, loadProgress, saveProgress, withEntry } from "@/lib/games/progress";
 import type { DayEntry, Progress } from "@/lib/games/progress";
@@ -65,7 +66,8 @@ function elapsedOf(
  * @param game - Game id.
  * @param anchor - Date of the game's day 0.
  * @param schema - Shape of the game's saved state.
- * @param requested - Day asked for in the address, for reviewing other days; today otherwise.
+ * @param requested - Day asked for in the address, for reviewing other days; today otherwise. A day after today
+ *   opens only for the site owner (`src/lib/games/day-ranges.ts`).
  * @returns Today's day, its state and the ways to change it.
  */
 export function useGameDay<State>(
@@ -76,11 +78,12 @@ export function useGameDay<State>(
 ): GameDay<State> {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [day, setDay] = useState<number | null>(null);
+  const unlocked = useAccount().user?.admin === true;
 
   useEffect(() => {
     setProgress(loadProgress());
-    setDay(requested ?? dayIndexSince(anchor, Date.now()));
-  }, [anchor, requested]);
+    setDay(openDay(dayRangeOf(game), requested, dayIndexSince(anchor, Date.now()), unlocked));
+  }, [anchor, game, requested, unlocked]);
 
   const reload = useCallback((): void => {
     setProgress(loadProgress());

@@ -18,8 +18,10 @@ import { daysWord } from "@/components/game/SignInPrompt";
 import { Button } from "@/design-system/reading-room/Button";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
+import { useAccount } from "@/hooks/use-account";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
+import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { entryOf, loadProgress } from "@/lib/games/progress";
@@ -65,6 +67,8 @@ export interface ShellWords {
   archiveDone: string;
   /** Accessible note of a started day in the archive. */
   archiveStarted: string;
+  /** Mark of a day after today, open only to the site owner (the original's "превью"). */
+  future: string;
   /** The streak line of a finished day. */
   streak: (days: number) => string;
   /** The best streak, shown when it is longer than the current one. */
@@ -90,6 +94,7 @@ export const RU_WORDS: ShellWords = {
   archive: "Архив",
   archiveDone: "пройден",
   archiveStarted: "начат",
+  future: "превью",
   following: "Следующий день →",
   previous: "← Предыдущий день",
   streak: (days) => `Серия: ${String(days)} ${daysWord(days)}`,
@@ -116,6 +121,7 @@ export const EN_WORDS: ShellWords = {
   archive: "Archive",
   archiveDone: "finished",
   archiveStarted: "started",
+  future: "preview",
   following: "Next day →",
   previous: "← Previous day",
   streak: (days) => `Streak: ${String(days)}`,
@@ -201,6 +207,8 @@ export function GameShell(props: GameShellProps): ReactElement {
   const playing = ready && !intro;
   const progress = ready ? loadProgress() : null;
   const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
+  const unlocked = useAccount().user?.admin === true;
+  const lastOpen = today === null ? null : lastOpenDay(dayRangeOf(game.id), today, unlocked);
   const dayEntry = progress === null || day === null ? null : entryOf(progress, game.id, day);
   const dayDone = dayEntry?.finished === true;
   const resultsSpec = RESULTS_GAMES.get(game.id);
@@ -234,7 +242,7 @@ export function GameShell(props: GameShellProps): ReactElement {
       month: "long",
       year: "numeric",
     }).format(dateSince(game.anchor, day));
-    subtitle = `${words.day} ${String(day)} · ${date}`;
+    subtitle = `${words.day} ${String(day)} · ${date}${today !== null && day > today ? ` · ${words.future}` : ""}`;
   }
 
   let body: ReactNode = <Loader label={words.loading} />;
@@ -353,12 +361,17 @@ export function GameShell(props: GameShellProps): ReactElement {
             <DialogTitle className="kr-dialog__title">{words.archive}</DialogTitle>
             <DialogDescription className="sr-only">{game.name}</DialogDescription>
           </DialogHeader>
-          {progress === null || today === null || day === null || game.route === null ? null : (
+          {progress === null ||
+          today === null ||
+          lastOpen === null ||
+          day === null ||
+          game.route === null ? null : (
             <Archive
               game={game}
               route={game.route}
               day={day}
               today={today}
+              last={lastOpen}
               progress={progress}
               words={{
                 day: words.day,
@@ -367,6 +380,7 @@ export function GameShell(props: GameShellProps): ReactElement {
                 lang: words.lang,
                 previous: words.previous,
                 started: words.archiveStarted,
+                future: words.future,
               }}
               onPick={() => {
                 setArchiveOpen(false);
