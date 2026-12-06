@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { storageGet, storageSet } from "@/lib/account/client";
 import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
-import { anonId, reportingAllowed } from "@/lib/results/client";
+import { anonId } from "@/lib/results/client";
 
 import { pointsOf } from "./player";
 import type { Result } from "./player";
@@ -50,7 +50,7 @@ type Payload = Readonly<Record<string, number | string | null | ReadonlyArray<st
 
 async function post(path: string, payload: Payload): Promise<boolean> {
   const api = statsApi();
-  if (api === null || !reportingAllowed()) {
+  if (api === null) {
     return false;
   }
   try {

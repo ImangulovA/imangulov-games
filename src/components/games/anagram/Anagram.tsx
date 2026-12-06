@@ -468,11 +468,6 @@ export function Anagram(props: {
       ready={store.ready && day !== undefined}
       rulesSeen={store.rulesSeen}
       onDismissRules={store.dismissRules}
-      onReset={() => {
-        setFeedback({ a: "", b: "", c: "" });
-        setConfirming(false);
-        store.reset();
-      }}
       rules={
         <ol className="kr-rules pb-body">
           {words.rules.map((rule) => (

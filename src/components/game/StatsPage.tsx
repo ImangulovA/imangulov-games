@@ -157,7 +157,7 @@ export function StatsPage(): ReactElement {
   const { player, now } = store;
   if (player === null || now === null) {
     return (
-      <PageScreen title="Статистика" store={store}>
+      <PageScreen title="Статистика">
         <PageLoading />
       </PageScreen>
     );
@@ -165,7 +165,7 @@ export function StatsPage(): ReactElement {
   const stats = computeStats(player, currentDay(now));
   if (stats.finished === 0) {
     return (
-      <PageScreen title="Статистика" store={store}>
+      <PageScreen title="Статистика">
         <p className="pb-body kr-lead">
           Вы ещё не закончили ни одного дня. Сыграйте — и здесь появятся цифры.
         </p>
@@ -173,7 +173,7 @@ export function StatsPage(): ReactElement {
     );
   }
   return (
-    <PageScreen title="Статистика" store={store}>
+    <PageScreen title="Статистика">
       <p className="pb-body pb-muted">
         {account.user === null
           ? "Пока хранится только в этом браузере."

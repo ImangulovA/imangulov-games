@@ -3,7 +3,6 @@ import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { AccountControl } from "@/components/game/AccountControl";
-import { ScenarioBar } from "@/components/game/ScenarioBar";
 import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
 import { Button } from "@/design-system/reading-room/Button";
@@ -11,7 +10,7 @@ import { useAccount } from "@/hooks/use-account";
 import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
 import { currentDay } from "@/lib/game/calendar";
-import { computeStats, scenarioPlayer } from "@/lib/game/player";
+import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
 import { HUB_GAMES, LIVE_SITE } from "@/lib/hub/games";
 import { completedToday, hubShareText } from "@/lib/hub/share";
@@ -204,14 +203,6 @@ export function Hub(): ReactElement {
           </a>
         </footer>
       </div>
-      <ScenarioBar
-        onPick={(scenario) => {
-          if (today !== null && now !== null) {
-            setPlayer(scenarioPlayer(scenario, today, now));
-            window.scrollTo({ top: 0 });
-          }
-        }}
-      />
     </div>
   );
 }

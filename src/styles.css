@@ -549,29 +549,6 @@ a.pb-btn:focus-visible {
   background: var(--pb-paper);
   text-align: left;
 }
-.kr-scenarios {
-  padding: var(--pb-space-6) var(--pb-space-5);
-  border-top: 1px dashed var(--pb-muted);
-  background: var(--pb-paper);
-}
-.kr-scenarios__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pb-space-3);
-  max-width: var(--pb-web-max);
-  margin: 0 auto;
-}
-.kr-scenarios__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pb-space-3);
-}
-.kr-scenarios__list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--pb-space-2) var(--pb-space-3);
-}
 /* Pages next to the game, the hub and their parts. */
 .kr-hero__text {
   display: flex;

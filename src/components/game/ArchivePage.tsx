@@ -157,7 +157,7 @@ export function ArchivePage(): ReactElement {
   const { player, now } = store;
   if (player === null || now === null) {
     return (
-      <PageScreen title="Архив" store={store}>
+      <PageScreen title="Архив">
         <PageLoading />
       </PageScreen>
     );
@@ -165,7 +165,7 @@ export function ArchivePage(): ReactElement {
   const today = currentDay(now);
   const stats = computeStats(player, today);
   return (
-    <PageScreen title="Архив" store={store}>
+    <PageScreen title="Архив">
       <p className="pb-body kr-lead">
         Каждый день — десять новых статей. Выберите день, чтобы сыграть его.
       </p>

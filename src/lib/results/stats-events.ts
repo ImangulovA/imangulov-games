@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { storageGet, storageSet } from "@/lib/account/client";
 
-import { anonId, reportingAllowed } from "./client";
+import { anonId } from "./client";
 
 /**
  * Start and finish events for the games with their own stats Worker (anagram, battleships, train-tracks), ported
@@ -54,7 +54,6 @@ async function once(
   const api = workerOf(target);
   if (
     api === null ||
-    !reportingAllowed() ||
     storageGet(sentKey(target.legacyId, kind, day)) !== null
   ) {
     return;

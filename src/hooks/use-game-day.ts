@@ -33,8 +33,6 @@ export interface GameDay<State> {
   save: (state: State, summary?: string, result?: LegacyJson) => void;
   /** Marks the rules as seen. */
   dismissRules: () => void;
-  /** Forgets today, so it can be played again. */
-  reset: () => void;
 }
 
 const jsonSchema = z.json();
@@ -135,14 +133,6 @@ export function useGameDay<State>(
     [anchor, day, game, update],
   );
 
-  const reset = useCallback((): void => {
-    if (day !== null) {
-      timer.current?.destroy();
-      timer.current = makeTimer(0);
-      update((current) => withEntry(current, game, day, null));
-    }
-  }, [day, game, update]);
-
   const dismissRules = useCallback((): void => {
     update((current) =>
       current.rulesSeen.includes(game)
@@ -158,7 +148,6 @@ export function useGameDay<State>(
     dismissRules,
     finished: entry?.finished ?? false,
     ready: progress !== null && day !== null,
-    reset,
     rulesSeen: progress?.rulesSeen.includes(game) ?? false,
     save,
     state: parsed !== null && parsed.success ? parsed.data : null,

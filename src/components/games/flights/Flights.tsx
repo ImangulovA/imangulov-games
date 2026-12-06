@@ -510,12 +510,6 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
       ready={store.ready && (loaded !== undefined || query.isError)}
       rulesSeen={store.rulesSeen}
       onDismissRules={store.dismissRules}
-      onReset={() => {
-        setPending(null);
-        setMessage("");
-        setConfirming(false);
-        store.reset();
-      }}
       rules={
         <ol className="kr-rules pb-body">
           {RULES.map((rule) => (

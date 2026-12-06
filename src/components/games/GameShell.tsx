@@ -51,12 +51,6 @@ export interface ShellWords {
   loading: string;
   /** Skip link. */
   skip: string;
-  /** Title of the preview-only block. */
-  previewTitle: string;
-  /** Explanation of the preview-only block. */
-  previewNote: string;
-  /** Button that forgets today's progress. */
-  restart: string;
   /** Link to the day before. */
   previous: string;
   /** Link to the day after. */
@@ -88,9 +82,6 @@ export const RU_WORDS: ShellWords = {
   lang: "ru",
   loading: "Загрузка…",
   play: "Играть",
-  previewNote:
-    "Этого блока в игре не будет: он нужен, чтобы пройти день заново при просмотре прототипа.",
-  previewTitle: "Для просмотра",
   archive: "Архив",
   archiveDone: "пройден",
   archiveStarted: "начат",
@@ -101,7 +92,6 @@ export const RU_WORDS: ShellWords = {
   record: (days) => ` · рекорд ${String(days)}`,
   notCounted: "Этот день пройден из архива и в серию не идёт.",
   replay: "Пройти обучение ещё раз",
-  restart: "Начать этот день заново",
   tutorial: RU_TUTORIAL,
   rules: "Как играть",
   rulesNote: "Одна игра в день.",
@@ -115,9 +105,6 @@ export const EN_WORDS: ShellWords = {
   lang: "en",
   loading: "Loading…",
   play: "Play",
-  previewNote:
-    "This block is not part of the game: it replays the day while reviewing the prototype.",
-  previewTitle: "For review",
   archive: "Archive",
   archiveDone: "finished",
   archiveStarted: "started",
@@ -128,7 +115,6 @@ export const EN_WORDS: ShellWords = {
   record: (days) => ` · best ${String(days)}`,
   notCounted: "This day was finished from the archive and does not count for the streak.",
   replay: "Take the tutorial again",
-  restart: "Restart this day",
   tutorial: EN_TUTORIAL,
   rules: "How to play",
   rulesNote: "One game a day.",
@@ -148,8 +134,6 @@ export interface GameShellProps {
   rulesSeen: boolean;
   /** Marks the rules as seen. */
   onDismissRules: () => void;
-  /** Forgets today's progress. */
-  onReset: () => void;
   /** The rules, shown on the first visit and in the dialog. */
   rules: ReactNode;
   /** Name of the current step; focus moves to the game when it changes. */
@@ -166,7 +150,7 @@ export interface GameShellProps {
 
 /**
  * The frame every game prototype shares: header, title with illustration, first-visit rules, sticky actions,
- * live announcements and the preview-only restart block.
+ * and live announcements.
  *
  * @param props - Shell props.
  * @returns The game page.
@@ -179,7 +163,6 @@ export function GameShell(props: GameShellProps): ReactElement {
     ready,
     rulesSeen,
     onDismissRules,
-    onReset,
     rules,
     phase,
     announcement,
@@ -189,10 +172,6 @@ export function GameShell(props: GameShellProps): ReactElement {
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
   const [replay, setReplay] = useState(false);
-  const [previewShown, setPreviewShown] = useState(false);
-  useEffect(() => {
-    setPreviewShown(new URLSearchParams(window.location.search).get("scenarios") === "1");
-  }, []);
   const intro = ready && (!rulesSeen || replay);
   const tutorial = useTutorial({
     active: intro,
@@ -340,27 +319,6 @@ export function GameShell(props: GameShellProps): ReactElement {
           {lessonShown ? tutorial.status : announcement}
         </p>
       </GameScreen>
-      {previewShown ? (
-        <aside className="pb-root kr-scenarios" aria-labelledby="preview-title">
-          <div className="kr-scenarios__inner">
-            <h2 id="preview-title" className="kr-card__title">
-              {words.previewTitle}
-            </h2>
-            <p className="pb-body pb-muted">{words.previewNote}</p>
-            <div className="kr-row">
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  onReset();
-                  window.scrollTo({ top: 0 });
-                }}
-              >
-                {words.restart}
-              </Button>
-            </div>
-          </div>
-        </aside>
-      ) : null}
       <Dialog open={archiveOpen} onOpenChange={setArchiveOpen}>
         <DialogContent className="pb-root kr-dialog" lang={words.lang}>
           <DialogHeader>

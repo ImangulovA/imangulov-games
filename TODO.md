@@ -119,6 +119,7 @@ design at their old path until the new app has them.
 
 - [x] Root `<head>` still says `author: Lovable`, `twitter:site: @Lovable` (`src/routes/__root.tsx`). Done 2026-12-06: author = Амаль Имангулов и Татьяна Придченко, twitter:site removed.
 - [x] `ScenarioBar` (preview-only state switcher) hidden on the live site; shown with `?scenarios=1` (2026-12-06).
+- [x] Scenario mode removed from the code: `ScenarioBar`, `scenarioPlayer`, the game-page «Для просмотра» restart panel, `reportingAllowed` (2026-12-06).
 - [ ] Lovable error reporting (`src/lib/lovable-error-reporting.ts`) only calls `window.__lovableEvents` /
       `__lovableReportRuntimeError` if present, so off Lovable it reports nothing: add own error reporting if wanted.
 - [x] Google Fonts are loaded from fonts.googleapis.com: self-host Onest (no third-party CDN rule). Done 2026-12-06: `@fontsource/onest`, imported in `src/styles.css`.

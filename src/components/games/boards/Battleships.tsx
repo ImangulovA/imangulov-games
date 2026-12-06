@@ -280,10 +280,6 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
       ready={store.ready && (day !== undefined || query.isError)}
       rulesSeen={store.rulesSeen}
       onDismissRules={store.dismissRules}
-      onReset={() => {
-        setHistory([]);
-        store.reset();
-      }}
       rules={
         <ol className="kr-rules pb-body">
           {RULES.map((rule) => (

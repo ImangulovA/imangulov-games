@@ -22,9 +22,8 @@ import {
   GREAT_SCORE,
   pointsOf,
   recordOf,
-  scenarioPlayer,
 } from "@/lib/game/player";
-import type { Player, Result, Scenario } from "@/lib/game/player";
+import type { Player, Result } from "@/lib/game/player";
 import { submitOpen } from "@/lib/game/stats-api";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
@@ -35,7 +34,6 @@ import { RulesDialog } from "./GameDialogs";
 import { KotorybHeader } from "./KotorybHeader";
 import { GUESS_FORM_ID, PuzzlePanel } from "./PuzzlePanel";
 import { RevealPanel, revealStatus } from "./RevealPanel";
-import { ScenarioBar } from "./ScenarioBar";
 
 interface Answer {
   /** Day being played. */
@@ -175,16 +173,6 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
     setAnnouncement(revealStatus(result));
   };
 
-  const pickScenario = (scenario: Scenario): void => {
-    if (today !== null && now !== null) {
-      setRevealed(null);
-      setCelebrate(false);
-      setPlayer(scenarioPlayer(scenario, today, now));
-      setAnnouncement("Сценарий переключён");
-      window.scrollTo({ top: 0 });
-    }
-  };
-
   let body: ReactNode = query.isError ? (
     <p className="pb-body" role="status">
       Не удалось загрузить этот день. Обновите страницу.
@@ -313,7 +301,6 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
           {phase === "intro" ? tutorial.status : announcement}
         </p>
       </GameScreen>
-      <ScenarioBar onPick={pickScenario} />
       <RulesDialog
         open={rulesOpen}
         onClose={() => {

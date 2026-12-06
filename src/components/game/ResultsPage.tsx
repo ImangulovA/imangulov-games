@@ -168,7 +168,7 @@ export function ResultsPage(props: { requestedDay: number | undefined }): ReactE
   );
   if (player === null || now === null || today === null || day === null) {
     return (
-      <PageScreen title="Таблица дня" store={store}>
+      <PageScreen title="Таблица дня">
         <PageLoading />
       </PageScreen>
     );
@@ -180,7 +180,7 @@ export function ResultsPage(props: { requestedDay: number | undefined }): ReactE
   const filters = signedIn ? FILTERS : FILTERS.filter((item) => item.id !== "friends");
 
   return (
-    <PageScreen title="Таблица дня" store={store}>
+    <PageScreen title="Таблица дня">
       <div className="kr-daynav">
         <DayLink day={day > FIRST_DAY ? day - 1 : null} today={today} label="Предыдущий день">
           ←

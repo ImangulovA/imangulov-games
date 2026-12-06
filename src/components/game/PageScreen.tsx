@@ -4,18 +4,12 @@ import type { ReactElement, ReactNode } from "react";
 
 import { Loader } from "@/components/games/Loader";
 import { cssVars } from "@/design-system/reading-room/css-vars";
-import type { PlayerStore } from "@/hooks/use-player";
-import { currentDay } from "@/lib/game/calendar";
-import { scenarioPlayer } from "@/lib/game/player";
 
 import { KotorybHeader } from "./KotorybHeader";
-import { ScenarioBar } from "./ScenarioBar";
 
 export interface PageScreenProps {
   /** Page heading. */
   title: string;
-  /** The player and the clock. */
-  store: PlayerStore;
   /** Page content. */
   children: ReactNode;
 }
@@ -23,11 +17,11 @@ export interface PageScreenProps {
 /**
  * A Которыб page next to the game (archive, table of the day, statistics): same pastel and header, one column.
  *
- * @param props - Heading, player state and content.
+ * @param props - Heading and content.
  * @returns The page.
  */
 export function PageScreen(props: PageScreenProps): ReactElement {
-  const { title, store, children } = props;
+  const { title, children } = props;
   const [accountOpen, setAccountOpen] = useState(false);
   return (
     <div className="pb-root">
@@ -55,14 +49,6 @@ export function PageScreen(props: PageScreenProps): ReactElement {
           {children}
         </main>
       </div>
-      <ScenarioBar
-        onPick={(scenario) => {
-          if (store.now !== null) {
-            store.setPlayer(scenarioPlayer(scenario, currentDay(store.now), store.now));
-            window.scrollTo({ top: 0 });
-          }
-        }}
-      />
     </div>
   );
 }

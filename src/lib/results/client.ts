@@ -72,16 +72,6 @@ export type ResultRow = z.infer<typeof rowSchema>;
 /** One page of the table. */
 export type ResultsPage = z.infer<typeof pageSchema>;
 
-/**
- * Whether this page may report results: not in the preview switcher of made-up players (`?scenarios=1`, see
- * `src/components/game/ScenarioBar.tsx`), whose days must never reach the shared tables.
- *
- * @returns Whether reporting is allowed.
- */
-export function reportingAllowed(): boolean {
-  return typeof location === "undefined" || !new URLSearchParams(location.search).has("scenarios");
-}
-
 const sentKey = (game: string, day: number): string => `${game}_sent_result_day${String(day)}`;
 const placeKey = (game: string, day: number): string => `${game}_place_day${String(day)}`;
 
@@ -158,7 +148,7 @@ export async function submitResult(
   day: number,
   result: Readonly<DayResult>,
 ): Promise<Place | null> {
-  if (typeof fetch === "undefined" || !reportingAllowed()) {
+  if (typeof fetch === "undefined") {
     return null;
   }
   if (storageGet(sentKey(game, day)) !== null) {
