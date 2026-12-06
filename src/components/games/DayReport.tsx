@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
+import { useAccount } from "@/hooks/use-account";
 import { useDayPlace } from "@/hooks/use-results";
 import { formatPlayTime } from "@/lib/game/timer";
 import { readLegacyDay } from "@/lib/legacy/storage";
@@ -43,7 +44,8 @@ export interface DayReportProps {
 
 /**
  * The end-screen lines the originals show under a finished day: the «время» tile and the place in the table of the
- * day with a link to it (`routes/+page.svelte`, `.place`).
+ * day with a link to it (`routes/+page.svelte`, `.place`). The site owner, whose rows some tables hide
+ * (games-accounts `OWNER_HIDDEN`), gets the link without a place.
  *
  * @param props - The game, the day and its time.
  * @returns The lines.
@@ -51,6 +53,7 @@ export interface DayReportProps {
 export function DayReport(props: DayReportProps): ReactElement {
   const { spec, day, elapsedMs, route, isToday } = props;
   const english = spec.lang === "en";
+  const owner = useAccount().user?.admin === true;
   const place = useDayPlace(
     spec.legacyId,
     day,
@@ -73,19 +76,17 @@ export function DayReport(props: DayReportProps): ReactElement {
           {english ? "Time" : "Время"}: <strong>{formatPlayTime(elapsedMs)}</strong>
         </p>
       ) : null}
-      {placeText === null ? null : (
+      {placeText !== null || (owner && route !== null) ? (
         <p className="kr-streak">
           {placeText}
+          {placeText !== null && route !== null ? " · " : null}
           {route === null ? null : (
-            <>
-              {" · "}
-              <Link className="kr-link" to={route} search={isToday ? {} : { day }}>
-                {english ? "Daily leaderboard" : "Таблица дня"}
-              </Link>
-            </>
+            <Link className="kr-link" to={route} search={isToday ? {} : { day }}>
+              {english ? "Daily leaderboard" : "Таблица дня"}
+            </Link>
           )}
         </p>
-      )}
+      ) : null}
     </>
   );
 }
