@@ -18,10 +18,17 @@ import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
+import { Route as AcrosstikhResultsRouteImport } from './routes/acrosstikh_.results'
+import { Route as AnagramDailyResultsRouteImport } from './routes/anagram-daily_.results'
+import { Route as BattleshipsResultsRouteImport } from './routes/battleships_.results'
+import { Route as Destination_unknownResultsRouteImport } from './routes/destination_unknown_.results'
 import { Route as KotorybIndexRouteImport } from './routes/kotoryb/index'
 import { Route as KotorybArchiveRouteImport } from './routes/kotoryb/archive'
 import { Route as KotorybResultsRouteImport } from './routes/kotoryb/results'
 import { Route as KotorybStatsRouteImport } from './routes/kotoryb/stats'
+import { Route as KrugozorResultsRouteImport } from './routes/krugozor_.results'
+import { Route as RuAnagramDailyResultsRouteImport } from './routes/ru-anagram-daily_.results'
+import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +75,27 @@ const TrainTracksRoute = TrainTracksRouteImport.update({
   path: '/train-tracks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcrosstikhResultsRoute = AcrosstikhResultsRouteImport.update({
+  id: '/acrosstikh_/results',
+  path: '/acrosstikh/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnagramDailyResultsRoute = AnagramDailyResultsRouteImport.update({
+  id: '/anagram-daily_/results',
+  path: '/anagram-daily/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BattleshipsResultsRoute = BattleshipsResultsRouteImport.update({
+  id: '/battleships_/results',
+  path: '/battleships/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Destination_unknownResultsRoute =
+  Destination_unknownResultsRouteImport.update({
+    id: '/destination_unknown_/results',
+    path: '/destination_unknown/results',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const KotorybIndexRoute = KotorybIndexRouteImport.update({
   id: '/kotoryb/',
   path: '/kotoryb/',
@@ -88,6 +116,21 @@ const KotorybStatsRoute = KotorybStatsRouteImport.update({
   path: '/kotoryb/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KrugozorResultsRoute = KrugozorResultsRouteImport.update({
+  id: '/krugozor_/results',
+  path: '/krugozor/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuAnagramDailyResultsRoute = RuAnagramDailyResultsRouteImport.update({
+  id: '/ru-anagram-daily_/results',
+  path: '/ru-anagram-daily/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainTracksResultsRoute = TrainTracksResultsRouteImport.update({
+  id: '/train-tracks_/results',
+  path: '/train-tracks/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -99,9 +142,16 @@ export interface FileRoutesByFullPath {
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/acrosstikh/results': typeof AcrosstikhResultsRoute
+  '/anagram-daily/results': typeof AnagramDailyResultsRoute
+  '/battleships/results': typeof BattleshipsResultsRoute
+  '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krugozor/results': typeof KrugozorResultsRoute
+  '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
+  '/train-tracks/results': typeof TrainTracksResultsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRoutesByTo {
@@ -114,9 +164,16 @@ export interface FileRoutesByTo {
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/acrosstikh/results': typeof AcrosstikhResultsRoute
+  '/anagram-daily/results': typeof AnagramDailyResultsRoute
+  '/battleships/results': typeof BattleshipsResultsRoute
+  '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krugozor/results': typeof KrugozorResultsRoute
+  '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
+  '/train-tracks/results': typeof TrainTracksResultsRoute
   '/kotoryb': typeof KotorybIndexRoute
 }
 export interface FileRoutesById {
@@ -130,9 +187,16 @@ export interface FileRoutesById {
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/acrosstikh_/results': typeof AcrosstikhResultsRoute
+  '/anagram-daily_/results': typeof AnagramDailyResultsRoute
+  '/battleships_/results': typeof BattleshipsResultsRoute
+  '/destination_unknown_/results': typeof Destination_unknownResultsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krugozor_/results': typeof KrugozorResultsRoute
+  '/ru-anagram-daily_/results': typeof RuAnagramDailyResultsRoute
+  '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRouteTypes {
@@ -147,9 +211,16 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/acrosstikh/results'
+    | '/anagram-daily/results'
+    | '/battleships/results'
+    | '/destination_unknown/results'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krugozor/results'
+    | '/ru-anagram-daily/results'
+    | '/train-tracks/results'
     | '/kotoryb/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -162,9 +233,16 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/acrosstikh/results'
+    | '/anagram-daily/results'
+    | '/battleships/results'
+    | '/destination_unknown/results'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krugozor/results'
+    | '/ru-anagram-daily/results'
+    | '/train-tracks/results'
     | '/kotoryb'
   id:
     | '__root__'
@@ -177,9 +255,16 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/acrosstikh_/results'
+    | '/anagram-daily_/results'
+    | '/battleships_/results'
+    | '/destination_unknown_/results'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krugozor_/results'
+    | '/ru-anagram-daily_/results'
+    | '/train-tracks_/results'
     | '/kotoryb/'
   fileRoutesById: FileRoutesById
 }
@@ -193,9 +278,16 @@ export interface RootRouteChildren {
   KrugozorRoute: typeof KrugozorRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
   TrainTracksRoute: typeof TrainTracksRoute
+  AcrosstikhResultsRoute: typeof AcrosstikhResultsRoute
+  AnagramDailyResultsRoute: typeof AnagramDailyResultsRoute
+  BattleshipsResultsRoute: typeof BattleshipsResultsRoute
+  Destination_unknownResultsRoute: typeof Destination_unknownResultsRoute
   KotorybArchiveRoute: typeof KotorybArchiveRoute
   KotorybResultsRoute: typeof KotorybResultsRoute
   KotorybStatsRoute: typeof KotorybStatsRoute
+  KrugozorResultsRoute: typeof KrugozorResultsRoute
+  RuAnagramDailyResultsRoute: typeof RuAnagramDailyResultsRoute
+  TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   KotorybIndexRoute: typeof KotorybIndexRoute
 }
 
@@ -264,6 +356,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainTracksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acrosstikh_/results': {
+      id: '/acrosstikh_/results'
+      path: '/acrosstikh/results'
+      fullPath: '/acrosstikh/results'
+      preLoaderRoute: typeof AcrosstikhResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anagram-daily_/results': {
+      id: '/anagram-daily_/results'
+      path: '/anagram-daily/results'
+      fullPath: '/anagram-daily/results'
+      preLoaderRoute: typeof AnagramDailyResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/battleships_/results': {
+      id: '/battleships_/results'
+      path: '/battleships/results'
+      fullPath: '/battleships/results'
+      preLoaderRoute: typeof BattleshipsResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destination_unknown_/results': {
+      id: '/destination_unknown_/results'
+      path: '/destination_unknown/results'
+      fullPath: '/destination_unknown/results'
+      preLoaderRoute: typeof Destination_unknownResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kotoryb/': {
       id: '/kotoryb/'
       path: '/kotoryb'
@@ -292,6 +412,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KotorybStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/krugozor_/results': {
+      id: '/krugozor_/results'
+      path: '/krugozor/results'
+      fullPath: '/krugozor/results'
+      preLoaderRoute: typeof KrugozorResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru-anagram-daily_/results': {
+      id: '/ru-anagram-daily_/results'
+      path: '/ru-anagram-daily/results'
+      fullPath: '/ru-anagram-daily/results'
+      preLoaderRoute: typeof RuAnagramDailyResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/train-tracks_/results': {
+      id: '/train-tracks_/results'
+      path: '/train-tracks/results'
+      fullPath: '/train-tracks/results'
+      preLoaderRoute: typeof TrainTracksResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -305,9 +446,16 @@ const rootRouteChildren: RootRouteChildren = {
   KrugozorRoute: KrugozorRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
   TrainTracksRoute: TrainTracksRoute,
+  AcrosstikhResultsRoute: AcrosstikhResultsRoute,
+  AnagramDailyResultsRoute: AnagramDailyResultsRoute,
+  BattleshipsResultsRoute: BattleshipsResultsRoute,
+  Destination_unknownResultsRoute: Destination_unknownResultsRoute,
   KotorybArchiveRoute: KotorybArchiveRoute,
   KotorybResultsRoute: KotorybResultsRoute,
   KotorybStatsRoute: KotorybStatsRoute,
+  KrugozorResultsRoute: KrugozorResultsRoute,
+  RuAnagramDailyResultsRoute: RuAnagramDailyResultsRoute,
+  TrainTracksResultsRoute: TrainTracksResultsRoute,
   KotorybIndexRoute: KotorybIndexRoute,
 }
 export const routeTree = rootRouteImport

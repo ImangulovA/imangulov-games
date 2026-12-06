@@ -18,6 +18,7 @@ import { daysWord } from "@/components/game/SignInPrompt";
 import { Button } from "@/design-system/reading-room/Button";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
+import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
@@ -25,6 +26,10 @@ import { entryOf, loadProgress } from "@/lib/games/progress";
 import type { HubGame } from "@/lib/hub/games";
 import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
+import { RESULTS_GAMES } from "@/lib/results/games";
+
+import { DayReport } from "./DayReport";
+import type { ResultsRoute } from "./GameResults";
 
 /** Words of the shell, so an English game gets an English shell. */
 export interface ShellWords {
@@ -196,8 +201,12 @@ export function GameShell(props: GameShellProps): ReactElement {
   const playing = ready && !intro;
   const progress = ready ? loadProgress() : null;
   const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
-  const dayDone =
-    progress !== null && day !== null && entryOf(progress, game.id, day)?.finished === true;
+  const dayEntry = progress === null || day === null ? null : entryOf(progress, game.id, day);
+  const dayDone = dayEntry?.finished === true;
+  const resultsSpec = RESULTS_GAMES.get(game.id);
+  const resultsRoute: ResultsRoute | null =
+    game.route === null || game.route === "/kotoryb" ? null : `${game.route}/results`;
+  useDayStatsEvents(resultsSpec, day, dayEntry !== null, dayDone);
   const legacyId = LEGACY_ADAPTERS.find((adapter) => adapter.game === game.id)?.legacyId;
   const streak =
     dayDone && today !== null && legacyId !== undefined && END_SCREEN_STREAK.has(game.id)
@@ -293,6 +302,15 @@ export function GameShell(props: GameShellProps): ReactElement {
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
           {body}
+          {playing && day !== null && dayDone && resultsSpec !== undefined ? (
+            <DayReport
+              spec={resultsSpec}
+              day={day}
+              elapsedMs={dayEntry?.elapsedMs ?? 0}
+              route={resultsRoute}
+              isToday={day === today}
+            />
+          ) : null}
           {playing && day !== null && streak !== null ? (
             <p className="kr-streak">
               <span aria-hidden="true">🔥 </span>

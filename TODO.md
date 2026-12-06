@@ -46,18 +46,20 @@ Where the new design assumes a new statistic, change the design to show what the
       Cost on Кругозор data: answers of the same quiz accepted for each other 6/3236 = 0.19%
       (леопард/гепард; the rest are arrow pairs nobody types). Owner 2026-12-06: стол/стон/сток must stay
       apart, so up to 4 letters (after doubled letters merge) must be exact.
-- [ ] **Play timer** (low priority, owner 2026-12-06: not needed now, keep for later). The new app does not time play; the original keeps `elapsedMs` and `result.ms`, and
-      Кругозор / Акросстих rank and score by time. Days finished here are written back without `ms`
-      (`src/lib/legacy/games.ts` `withTime`) unless the original had timed them.
 - [x] **Real results and stats: Которыб.** Done 2026-12-06. Table and end-screen place from `/api/results`
       (`src/lib/results/client.ts`), per-article shares, the stats page block and `/open` from the stats Worker
       (`src/lib/game/stats-api.ts`, used only on imangulov.uk or with `VITE_KOTORYB_STATS_API`). Same keys and wire
       format as the old app, so old and new designs share one table. Demo data (`community.ts`) removed.
-- [ ] **Play timer.** Record play time per day (`elapsedMs`, as the originals' `record.elapsedMs`) and write it back
-      to the legacy records. Needed before the next item: the server rejects "solved" under 3 s.
-- [ ] **Results for the other 7 games.** Send `/api/results` with each game's `GAME.scoreOf`, `outcomeOf`,
-      `resultCols` (each repo's `app/src/lib/game/index.js`); add their tables. Open: each game's own `STATS_API`
-      started/finished events (`app/src/lib/config.js`).
+- [x] **Play timer.** Done 2026-12-06. `src/lib/game/timer.ts` (the originals' `platform/timer.js`: counts only
+      while the tab is visible), started at the first save of a day, stopped on finish; `elapsedMs` lives in the
+      day entry and is written back to `record.elapsedMs` and `result.ms`. Shown only on the end screen
+      («Время: M:SS», owner 2026-12-06), no live clock. As in the original, a first-move win can be under 3 s.
+- [x] **Results for the other 7 games.** Done 2026-12-06. `src/lib/results/games.ts` ports each original
+      `GAME.scoreOf` / `outcomeOf` / `resultCols` / `scoreLabel`; the end screen sends the day and shows the place
+      (`DayReport.tsx`), tables at `/<game>/results` (`GameResults.tsx`). Stats Worker `/start` + `/finish` for
+      anagram, ru-anagram, battleships, train-tracks (`src/lib/results/stats-events.ts`, same `_sent_` keys and
+      `_cid`, imangulov.uk only or `VITE_GAME_STATS_API`). Local e2e 2026-12-06: battleships day 156 posted
+      (score 45 = 50 - (1 + 4)), place 1 of 1, table row and both stats events seen.
 - [x] **Rules parity per game.** Checked 2026-12-06 against each original `app/src/lib/game/` (index.js
       `shareLine`, engine / logic / scoring files). Day numbering: every anchor equals
       `platform/prompt.js` `ANCHORS`, and `dayIndexSince` is the DST-safe `platform/days.js` `todayIndex`.
