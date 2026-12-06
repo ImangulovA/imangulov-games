@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 
 const daySchema = z.object({
-  day: z.string(),
+  day: z.union([z.string(), z.number()]).transform(String),
   puzzles: z.array(
     z.object({
       accept: z.array(z.string()),

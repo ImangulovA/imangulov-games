@@ -5,6 +5,7 @@
  *
  * Run `bun run sync:days` after a game repo got new days; `bun run sync:days --check` only reports and fails when
  * the copy is out of date. The original repos are looked up next to this one (`../<repo>`) or under `DAYS_SRC`.
+ * Которыб days (`game-designer/app/src/lib/days/day<N>.json`) go to `public/days/`.
  * A file with no day left in the original is reported, never removed. Кругозор pictures (`img: "img/<quiz>/<n>.jpg"`,
  * served by the original from `app/static/img`) are copied to `public/games/krugozor/img` and the paths rewritten to
  * `/games/krugozor/img/...`, so they load on every host; the original's `_z<N>` zoom crops are not copied (the new
@@ -101,11 +102,10 @@ async function byField(repo: string): Promise<Days> {
   return new Map(DAYS.map((day) => [day.day, day]));
 }
 
-function byFile(repo: string): Promise<Days> {
-  const folder = path.join(SOURCE, repo, "app/src/lib/game/data/days");
+function byFile(repo: string, folder = path.join(SOURCE, repo, "app/src/lib/game/data/days")): Promise<Days> {
   const days: Days = new Map();
   for (const name of readdirSync(folder)) {
-    const match = /^(-?\d+)\.json$/u.exec(name);
+    const match = /^(?:day)?(-?\d+)\.json$/u.exec(name);
     if (match?.[1] !== undefined) {
       days.set(Number(match[1]), z.json().parse(JSON.parse(readFileSync(path.join(folder, name), "utf8"))));
     }
@@ -120,6 +120,11 @@ const GAMES = [
   { folder: "anagram-daily", id: "anagram-daily", read: () => byField("anagram-daily") },
   { folder: "ru-anagram-daily", id: "anagramma", read: () => byField("ru-anagram-daily") },
   { folder: "acrosstikh", id: "akrosstih", read: () => byFile("acrosstikh") },
+  {
+    folder: "../days",
+    id: "kotoryb",
+    read: () => byFile("game-designer", path.join(SOURCE, "game-designer/app/src/lib/days")),
+  },
 ];
 
 function readBytes(file: string): Buffer | null {

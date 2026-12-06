@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { dayRangeOf } from "@/lib/games/day-ranges";
+
 const MS_PER_DAY = 86_400_000;
 
 /** Calendar date of a game's day 0. */
@@ -16,8 +18,8 @@ export interface Anchor {
 export const KOTORYB_ANCHOR: Anchor = { day: 30, month: 5, year: 2026 };
 /** First day shown in the archive and the day table. */
 export const FIRST_DAY = 0;
-/** Last day that has articles prepared. */
-export const LAST_BUILT_DAY = 271;
+/** Last day that has articles prepared, as synced by `bun run sync:days`. */
+export const LAST_BUILT_DAY = dayRangeOf("kotoryb")?.last ?? FIRST_DAY;
 
 const MONTHS = [
   "января",

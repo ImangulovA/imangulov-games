@@ -91,7 +91,7 @@ opens days after today up to the last synced day, marked «превью» (`src/
 boards -1) open by `?day=` but are not in the archive calendar; Акросстих unfinished days are not written back, so
 they are missing from its stats.
 
-- [ ] Которыб (ru-catfishing): data now `public/days/` snapshot up to the commit date; game id stays `rucatfish`.
+- [x] Которыб (ru-catfishing): `sync:days` copies `game-designer/app/src/lib/days/` to `public/days/`; `LAST_BUILT_DAY` reads the synced range (2026-12-06).
 - [x] Кругозор (krugozor)
 - [x] Куда летим? (destination_unknown)
 - [x] Акросстих (acrosstikh)

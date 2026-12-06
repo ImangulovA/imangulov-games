@@ -7,7 +7,8 @@ const RANGE = { first: -3, last: 20 };
 describe("open days, as the originals' platform/unlock.js resolveDay", () => {
   it("reads the synced ranges", () => {
     expect(dayRangeOf("kuda-letim")).toEqual({ first: 0, last: 999 });
-    expect(dayRangeOf("kotoryb")).toBeNull();
+    expect(dayRangeOf("kotoryb")).toEqual({ first: -1, last: 271 });
+    expect(dayRangeOf("no-such-game")).toBeNull();
   });
 
   it("stops players at today or the last day, the owner at the last day", () => {
