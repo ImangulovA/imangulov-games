@@ -4,8 +4,10 @@ import type { ReactElement } from "react";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { useAccount } from "@/hooks/use-account";
 import { usePlayer } from "@/hooks/use-player";
+import { useAggregates } from "@/hooks/use-results";
 import { currentDay, formatDay } from "@/lib/game/calendar";
-import { dayAverage, shareAbove } from "@/lib/game/community";
+import { compare } from "@/lib/game/others";
+import type { AverageDay } from "@/lib/game/others";
 import { computeStats, formatPoints } from "@/lib/game/player";
 import type { DayScore, Stats } from "@/lib/game/player";
 
@@ -14,7 +16,6 @@ import { daysWord } from "./SignInPrompt";
 
 const PERCENT = 100;
 const MIN_BAR = 6;
-const TOP_DAYS = 5;
 
 function percent(part: number, whole: number): number {
   return whole === 0 ? 0 : Math.round((part / whole) * PERCENT);
@@ -82,77 +83,66 @@ function Answers({ stats }: { stats: Stats }): ReactElement {
   );
 }
 
-function Community({ stats }: { stats: Stats }): ReactElement {
-  const compared = stats.days.map((day) => ({
-    ...day,
-    above: shareAbove(day.index, day.points),
-    average: dayAverage(day.index),
-  }));
-  const overall = compared.reduce((sum, day) => sum + day.average, 0) / compared.length;
-  const beaten = compared
-    .toSorted((first, second) => first.above - second.above)
-    .slice(0, TOP_DAYS);
-  const easy = compared
-    .toSorted((first, second) => second.average - first.average)
-    .slice(0, TOP_DAYS);
-  const hard = compared
-    .toSorted((first, second) => first.average - second.average)
-    .slice(0, TOP_DAYS);
+function Community({ stats, today }: { stats: Stats; today: number }): ReactElement | null {
+  const agg = useAggregates(stats.days.map((day) => day.index));
+  if (agg === null) {
+    return null;
+  }
+  const { allTime, beaten, easy, hard } = compare(agg, stats.days, today);
   return (
     <section className="kr-card" aria-labelledby="community-title">
       <h2 id="community-title" className="kr-card__title">
         Среди всех игроков
       </h2>
-      <p className="pb-body">
-        Средний результат всех игроков в ваши дни: <strong>{one(overall)}</strong>. Ваш:{" "}
-        <strong>{one(stats.average)}</strong>.
-      </p>
-      <h3 className="pb-caption pb-muted">Дни, где вы обошли больше всего игроков</h3>
+      {allTime === null ? null : (
+        <p className="pb-body">
+          Средний результат всех игроков за всё время: <strong>{one(allTime)}</strong>. Ваш:{" "}
+          <strong>{one(stats.average)}</strong>.
+        </p>
+      )}
+      {beaten.length === 0 ? null : (
+        <>
+          <h3 className="pb-caption pb-muted">Дни, где вы обошли больше всего игроков</h3>
+          <ul className="kr-rows">
+            {beaten.map((day) => (
+              <li key={day.index}>
+                <Link className="kr-rowlink" to="/kotoryb" search={{ day: day.index }}>
+                  <span>{formatDay(day.index)}</span>
+                  <span>
+                    лучше {PERCENT - Math.round(day.above * PERCENT)}% игроков ·{" "}
+                    {formatPoints(day.points)} при среднем {one(day.average)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {easy.length === 0 || hard.length === 0 ? null : (
+        <div className="kr-columns">
+          <AverageList title="Самые лёгкие дни" days={easy} />
+          <AverageList title="Самые сложные дни" days={hard} />
+        </div>
+      )}
+    </section>
+  );
+}
+
+function AverageList(props: { title: string; days: ReadonlyArray<AverageDay> }): ReactElement {
+  return (
+    <div className="kr-answer">
+      <h3 className="pb-caption pb-muted">{props.title}</h3>
       <ul className="kr-rows">
-        {beaten.map((day) => (
+        {props.days.map((day) => (
           <li key={day.index}>
             <Link className="kr-rowlink" to="/kotoryb" search={{ day: day.index }}>
               <span>{formatDay(day.index)}</span>
-              <span>
-                лучше {PERCENT - Math.round(day.above * PERCENT)}% игроков ·{" "}
-                {formatPoints(day.points)} при среднем {one(day.average)}
-              </span>
+              <strong>{one(day.average)}</strong>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="kr-columns">
-        <div className="kr-answer">
-          <h3 className="pb-caption pb-muted">Самые лёгкие дни</h3>
-          <ul className="kr-rows">
-            {easy.map((day) => (
-              <li key={day.index}>
-                <Link className="kr-rowlink" to="/kotoryb" search={{ day: day.index }}>
-                  <span>{formatDay(day.index)}</span>
-                  <strong>{one(day.average)}</strong>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="kr-answer">
-          <h3 className="pb-caption pb-muted">Самые сложные дни</h3>
-          <ul className="kr-rows">
-            {hard.map((day) => (
-              <li key={day.index}>
-                <Link className="kr-rowlink" to="/kotoryb" search={{ day: day.index }}>
-                  <span>{formatDay(day.index)}</span>
-                  <strong>{one(day.average)}</strong>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <p className="kr-demo pb-body">
-        Это визуализация: результаты других игроков — демонстрационные.
-      </p>
-    </section>
+    </div>
   );
 }
 
@@ -238,7 +228,7 @@ export function StatsPage(): ReactElement {
           Каждый столбик — один сыгранный день, от первого к последнему.
         </p>
       </section>
-      <Community stats={stats} />
+      <Community stats={stats} today={currentDay(now)} />
     </PageScreen>
   );
 }

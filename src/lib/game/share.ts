@@ -1,4 +1,4 @@
-import { catchCells } from "./community";
+import { catchCells } from "./others";
 import { formatPoints, pointsOf } from "./player";
 import type { DayRecord, Result } from "./player";
 

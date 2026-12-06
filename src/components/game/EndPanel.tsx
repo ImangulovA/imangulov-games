@@ -6,11 +6,13 @@ import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { Reaction } from "@/design-system/reading-room/Reaction";
 import { decodeReveal, wikiUrl } from "@/lib/game/answer";
-import { articleShares, dayTable } from "@/lib/game/community";
+import { useDayAggregates, useDayPlace } from "@/hooks/use-results";
 import type { Day } from "@/lib/game/day";
+import { articleShares, kotorybDayResult } from "@/lib/game/others";
 import { formatPoints, GREAT_SCORE, pointsOf } from "@/lib/game/player";
 import type { DayRecord, Stats } from "@/lib/game/player";
 import { shareText } from "@/lib/game/share";
+import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
 
 import { resultLabel } from "./Progress";
 import { SignInPrompt } from "./SignInPrompt";
@@ -38,8 +40,6 @@ export interface EndPanelProps {
   isToday: boolean;
   /** What the player did on the day. */
   record: DayRecord;
-  /** Name of the signed-in player, or null when signed out. */
-  userName: string | null;
   /** The player's numbers. */
   stats: Stats;
   /** Days played, when the sign-in invitation should show; otherwise null. */
@@ -61,32 +61,16 @@ export interface EndPanelProps {
  * @returns The panel.
  */
 export function EndPanel(props: EndPanelProps): ReactElement {
-  const {
-    day,
-    dayIndex,
-    isToday,
-    record,
-    userName,
-    stats,
-    promptDays,
-    now,
-    onSignIn,
-    onLater,
-    onAnnounce,
-  } = props;
+  const { day, dayIndex, isToday, record, stats, promptDays, now, onSignIn, onLater, onAnnounce } =
+    props;
   const [copied, setCopied] = useState(false);
   const [fallback, setFallback] = useState(false);
   const points = pointsOf(record.results);
   const total = record.results.length;
   const text = shareText(dayIndex, record);
-  const table = dayTable(dayIndex, {
-    anonymous: userName === null,
-    archive: !record.live,
-    name: userName ?? "Вы",
-    results: record.results,
-  });
-  const place = table.find((row) => row.me)?.place ?? null;
-  const shares = articleShares(dayIndex);
+  const place = useDayPlace(KOTORYB_LEGACY_ID, dayIndex, kotorybDayResult(record));
+  const agg = useDayAggregates(dayIndex, record.results);
+  const shares = articleShares(agg, dayIndex, day.puzzles.length);
 
   const share = async (): Promise<void> => {
     try {
@@ -110,7 +94,9 @@ export function EndPanel(props: EndPanelProps): ReactElement {
         </h2>
         {place === null ? null : (
           <p className="pb-body">
-            Вы на {place}-м месте из {table.length}.{" "}
+            {place.place === null
+              ? `Игроков: ${String(place.players)}.`
+              : `Вы на ${String(place.place)}-м месте из ${String(place.players)}.`}{" "}
             <Link
               className="kr-link"
               to="/kotoryb/results"
@@ -191,7 +177,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
             const title = decodeReveal(puzzle.reveal);
             const result = record.results[index] ?? null;
             const guess = record.guesses[index] ?? "";
-            const others = shares[index];
+            const others = shares[index] ?? null;
             return (
               <li key={puzzle.reveal} className="kr-result">
                 <span className={`kr-badge kr-badge--${result ?? "skip"}`}>
@@ -209,7 +195,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
                 {result !== "win" && guess !== "" ? (
                   <span className="pb-body pb-muted">Ваш ответ: «{guess}»</span>
                 ) : null}
-                {others === undefined ? null : (
+                {others === null ? null : (
                   <span className="kr-share">
                     <span className="kr-share__bar" aria-hidden="true">
                       <span

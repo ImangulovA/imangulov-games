@@ -41,6 +41,8 @@ export interface RevealPanelProps {
   onClaim: () => void;
   /** Takes back an accepted answer. */
   onUnclaim: () => void;
+  /** Counts an opening of the article (the stats Worker's `/open`). */
+  onOpenArticle: () => void;
 }
 
 /**
@@ -50,7 +52,7 @@ export interface RevealPanelProps {
  * @returns The panel.
  */
 export function RevealPanel(props: RevealPanelProps): ReactElement {
-  const { puzzle, index, results, result, onClaim, onUnclaim } = props;
+  const { puzzle, index, results, result, onClaim, onUnclaim, onOpenArticle } = props;
   const title = decodeReveal(puzzle.reveal);
   return (
     <>
@@ -62,7 +64,13 @@ export function RevealPanel(props: RevealPanelProps): ReactElement {
         <AnswerAbout key={`about-${title}`} title={title} />
         <AnswerImage key={title} title={title} />
         <p className="pb-body">
-          <a className="kr-link" href={wikiUrl(title)} target="_blank" rel="noopener noreferrer">
+          <a
+            className="kr-link"
+            href={wikiUrl(title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onOpenArticle}
+          >
             Открыть в Википедии<span className="sr-only"> (в новой вкладке)</span>
             <span aria-hidden="true"> ↗</span>
           </a>

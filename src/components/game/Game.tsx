@@ -10,7 +10,6 @@ import { Confetti } from "@/design-system/reading-room/Confetti";
 import hook from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { useAccount } from "@/hooks/use-account";
-import { displayName } from "@/lib/account/client";
 import { usePlayer } from "@/hooks/use-player";
 import { decodeReveal, isAccepted } from "@/lib/game/answer";
 import { lenientMatch } from "@/lib/games/lenient";
@@ -26,6 +25,7 @@ import {
   scenarioPlayer,
 } from "@/lib/game/player";
 import type { Player, Result, Scenario } from "@/lib/game/player";
+import { submitOpen } from "@/lib/game/stats-api";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { shouldShowRules, shouldShowSignInPrompt } from "@/lib/onboarding";
@@ -213,6 +213,9 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
           onUnclaim={() => {
             change(revealed, "lose");
           }}
+          onOpenArticle={() => {
+            submitOpen(dayIndex, revealed);
+          }}
         />
       );
       footer = (
@@ -235,7 +238,6 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
           dayIndex={dayIndex}
           isToday={dayIndex === today}
           record={record}
-          userName={account.user === null ? null : displayName(account)}
           stats={computeStats(player, today)}
           promptDays={shouldShowSignInPrompt(onboarding) ? onboarding.playedDays : null}
           now={now}
