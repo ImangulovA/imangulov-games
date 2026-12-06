@@ -2658,7 +2658,6 @@ a.pb-btn:focus-visible {
     max-height: calc(100dvh - 260px);
     overflow-y: auto;
     padding: var(--pb-space-1);
-    overscroll-behavior: contain;
   }
 }
 /* On a wide and tall enough window the game page is exactly one screen high. */
@@ -2677,7 +2676,6 @@ a.pb-btn:focus-visible {
     .pb-game__body {
       min-height: 0;
       overflow-y: auto;
-      overscroll-behavior: contain;
     }
   }
 }

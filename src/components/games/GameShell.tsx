@@ -189,6 +189,10 @@ export function GameShell(props: GameShellProps): ReactElement {
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
   const [replay, setReplay] = useState(false);
+  const [previewShown, setPreviewShown] = useState(false);
+  useEffect(() => {
+    setPreviewShown(new URLSearchParams(window.location.search).get("scenarios") === "1");
+  }, []);
   const intro = ready && (!rulesSeen || replay);
   const tutorial = useTutorial({
     active: intro,
@@ -336,25 +340,27 @@ export function GameShell(props: GameShellProps): ReactElement {
           {lessonShown ? tutorial.status : announcement}
         </p>
       </GameScreen>
-      <aside className="pb-root kr-scenarios" aria-labelledby="preview-title">
-        <div className="kr-scenarios__inner">
-          <h2 id="preview-title" className="kr-card__title">
-            {words.previewTitle}
-          </h2>
-          <p className="pb-body pb-muted">{words.previewNote}</p>
-          <div className="kr-row">
-            <Button
-              variant="secondary"
-              onClick={() => {
-                onReset();
-                window.scrollTo({ top: 0 });
-              }}
-            >
-              {words.restart}
-            </Button>
+      {previewShown ? (
+        <aside className="pb-root kr-scenarios" aria-labelledby="preview-title">
+          <div className="kr-scenarios__inner">
+            <h2 id="preview-title" className="kr-card__title">
+              {words.previewTitle}
+            </h2>
+            <p className="pb-body pb-muted">{words.previewNote}</p>
+            <div className="kr-row">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  onReset();
+                  window.scrollTo({ top: 0 });
+                }}
+              >
+                {words.restart}
+              </Button>
+            </div>
           </div>
-        </div>
-      </aside>
+        </aside>
+      ) : null}
       <Dialog open={archiveOpen} onOpenChange={setArchiveOpen}>
         <DialogContent className="pb-root kr-dialog" lang={words.lang}>
           <DialogHeader>
