@@ -39,6 +39,8 @@ export interface FleetView {
   found: Array<number>;
 }
 
+/** Score of a day solved without hints in the original (`scoreOf`: 50 minus size squared per hint). */
+export const FULL_SCORE = 50;
 const ORTHOGONAL: ReadonlyArray<readonly [number, number]> = [
   [-1, 0],
   [1, 0],

@@ -14,12 +14,14 @@ import { useGameDay } from "@/hooks/use-game-day";
 import {
   cycleCell,
   fleetDaySchema,
+  FULL_SCORE,
   fleetStateSchema,
   fleetTray,
   fleetView,
 } from "@/lib/games/battleships";
 import type { CellKind, FleetDay, FleetState } from "@/lib/games/battleships";
 import { gameDayQuery } from "@/lib/games/day-data";
+import { tierEmoji } from "@/lib/games/share-rows";
 import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { battleshipsLegacyResult } from "@/lib/legacy/battleships";
@@ -182,13 +184,10 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
       <>
         {state.done ? (
           <p className="pb-status pb-status--lg pb-status--ok">
-            <span className="pb-status__dot" aria-hidden="true" />
-            ⚓ Решено
+            <span className="pb-status__dot" aria-hidden="true" />⚓ Решено
           </p>
         ) : (
-          <p className="pb-body">
-            Числа — сколько клеток с кораблями в столбце и строке.
-          </p>
+          <p className="pb-body">Числа — сколько клеток с кораблями в столбце и строке.</p>
         )}
         <Board
           day={day}
@@ -232,7 +231,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={`${GAME.name} #${String(store.day)}\n🚢✅ ${size}\n${LIVE_SITE}${GAME.path}`}
+              text={`${LIVE_SITE}${GAME.path} #${String(store.day)}\n🚢✅ ${tierEmoji("battleships", day.tier)} ${size} · ${String(FULL_SCORE)}/${String(FULL_SCORE)}`}
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { emojiRows, flightSquares } from "@/lib/games/share-rows";
+import { emojiRows, flightSquares, tierEmoji } from "@/lib/games/share-rows";
 
 describe("results shared as emoji cells", () => {
   it("breaks the cells into rows of five", () => {
@@ -13,5 +13,12 @@ describe("results shared as emoji cells", () => {
 
   it("ends a lost day with a cross", () => {
     expect(flightSquares([400, 5000], false)).toBe("🟩🟧❌");
+  });
+
+  it("marks difficulty as the original board games: master differs between them", () => {
+    expect(tierEmoji("train-tracks", "medium")).toBe("🟡");
+    expect(tierEmoji("train-tracks", "master")).toBe("⚫");
+    expect(tierEmoji("battleships", "master")).toBe("🔴");
+    expect(tierEmoji("battleships", "unknown")).toBe("");
   });
 });

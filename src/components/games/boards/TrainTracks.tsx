@@ -12,6 +12,7 @@ import { cx } from "@/design-system/reading-room/cx";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { gameDayQuery } from "@/lib/games/day-data";
+import { tierEmoji } from "@/lib/games/share-rows";
 import {
   cellKey,
   cellSides,
@@ -330,7 +331,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={`${GAME.name} #${String(store.day)}\n🚂✅ ${size}\n${LIVE_SITE}${GAME.path}`}
+              text={`${LIVE_SITE}${GAME.path} #${String(store.day)}\n🚂✅ ${tierEmoji("train-tracks", day.tier)} ${size}`}
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"

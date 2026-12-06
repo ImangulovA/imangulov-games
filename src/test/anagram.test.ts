@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  anagramShareText,
   checkSource,
   giveUp,
   newAnagramState,
@@ -61,8 +62,20 @@ describe("Anagram scoring", () => {
   it("takes a letter out of the pool once it stands in the final answer, one tile per letter", () => {
     const pool = ["С", "О", "Л", "О"];
 
-    expect(poolLeft(pool, ["", "", "", ""]).map((each) => each.letter)).toEqual(["С", "О", "Л", "О"]);
+    expect(poolLeft(pool, ["", "", "", ""]).map((each) => each.letter)).toEqual([
+      "С",
+      "О",
+      "Л",
+      "О",
+    ]);
     expect(poolLeft(pool, ["о", "", "", ""]).map((each) => each.index)).toEqual([0, 2, 3]);
     expect(poolLeft(pool, ["О", "О", "Ж", ""]).map((each) => each.letter)).toEqual(["С", "Л"]);
+  });
+
+  it("shares as the original: link alone, then score, result emoji and marks", () => {
+    expect(anagramShareText("https://x/a/", 5, 17.5, "🔍")).toBe(
+      "https://x/a/\n#5 -- 17.5/20 🐗🤯 🔍",
+    );
+    expect(anagramShareText("https://x/a/", 5, 0.4, "❌")).toBe("https://x/a/\n#5 -- 0.4/20 ❌");
   });
 });

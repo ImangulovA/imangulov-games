@@ -281,7 +281,7 @@ function Result(props: {
     headline = "Город не найден";
   }
   const dists = game.visited.slice(1).map((city) => Math.round(distanceKm(city, game.mystery)));
-  const verdict = game.won ? `${String(game.flights)} ${flightsWord(game.flights)}` : "не найден";
+  const verdict = game.won ? `${String(game.flights)} ${flightsWord(game.flights)}` : "не нашёл";
   const hints = game.hints > 0 ? `, подсказок ${String(game.hints)}` : "";
   const address = `${LIVE_SITE}${GAME.path}`;
 

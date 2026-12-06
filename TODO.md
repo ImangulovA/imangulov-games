@@ -48,9 +48,20 @@ Where the new design assumes a new statistic, change the design to show what the
 - [ ] **Real results and stats.** Other players' numbers come from `src/lib/game/community.ts` (demo data, marked
       «демонстрационные»). Replace with `/api/results` (daily table) and each game's stats Worker
       (`STATS_API` in each repo's `app/src/lib/config.js`); send started/finished events like the old apps do.
-- [ ] **Rules parity per game.** Every game's rules were rewritten in TypeScript (`src/lib/games/<game>.ts`). Check each
-      against the original (answer normalisation, scoring, share text) so scores match what players saw before.
-      Which day is "today" must follow each repo's anchor date (DST fix of 2026-12-05 included).
+- [x] **Rules parity per game.** Checked 2026-12-06 against each original `app/src/lib/game/` (index.js
+      `shareLine`, engine / logic / scoring files). Day numbering: every anchor equals
+      `platform/prompt.js` `ANCHORS`, and `dayIndexSince` is the DST-safe `platform/days.js` `todayIndex`.
+      Rules and scoring already matched: Кругозор (hearts, free play, orb thresholds 2/5/10, 6 of 12 wins),
+      Куда летим (15 flights, hint order length/letter/direction, clue choice), Рельсы and Морской бой
+      (win checks), both anagrams (20 points and every cost of `scoring.js`, hint marks).
+      Fixed to match: Акросстих give-up line showed all letters instead of `knownBeforeGiveUp`, and its
+      squares lost 🟦 (clue opened by fact words or the key); Куда летим «не нашёл»; Рельсы and Морской бой
+      share the difficulty dot (`TIER_EMOJI`), Морской бой also «50/50»; anagrams share the result emoji
+      (🐗🤯 / 🎊 / 👍) and the original layout. Board shares start with the link (AGENTS.md rule), not the
+      English title of the original.
+      Left as is: no time in any share text (play timer, below); Акросстих counts a short fact word
+      that begins a longer open one only on Enter, the original counts it at once while you keep typing
+      (`engine.js` `held`); Которыб share text was changed on purpose by the owner.
 
 ## P1: per game (one agent each)
 

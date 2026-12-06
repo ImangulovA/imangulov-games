@@ -18,6 +18,7 @@ import { useGameDay } from "@/hooks/use-game-day";
 import {
   anagramDaySchema,
   anagramMarks,
+  anagramShareText,
   anagramStateSchema,
   checkSource,
   fitAnagramState,
@@ -199,7 +200,7 @@ function EndPanel(props: {
 }): ReactElement {
   const { game, day, dayIndex, state, words, onAnnounce } = props;
   const marks = anagramMarks(state, words.clean, words.lost);
-  const text = `${LIVE_SITE}${game.path} #${String(dayIndex)} -- ${String(state.score)}/${String(MAX_SCORE)}\n${marks}`;
+  const text = anagramShareText(`${LIVE_SITE}${game.path}`, dayIndex, state.score, marks);
   return (
     <>
       <p className={cx("pb-status pb-status--lg", state.won ? "pb-status--ok" : "pb-status--bad")}>

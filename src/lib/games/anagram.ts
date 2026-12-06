@@ -9,6 +9,9 @@ const COST_FINAL_LETTER = 1.5;
 const COST_WRONG_FINAL = 1;
 const COST_FINAL_CLUE = 4;
 const TENTHS = 10;
+const GREAT_SCORE = 15;
+const GOOD_SCORE = 10;
+const SOME_SCORE = 0.5;
 
 const wordSchema = z.object({ clue: z.string(), word: z.string() });
 
@@ -307,6 +310,46 @@ export function submitFinal(
  */
 export function giveUp(state: Readonly<AnagramState>): AnagramState {
   return { ...state, finished: true, score: 0, won: false };
+}
+
+/**
+ * Picks the emoji the original puts after the score (`resultEmoji` in `app/src/lib/game/index.js`).
+ *
+ * @param score - Final score.
+ * @returns 🐗🤯 from 15, 🎊 from 10, 👍 from 0.5, else "".
+ */
+export function resultEmoji(score: number): string {
+  if (score >= GREAT_SCORE) {
+    return "🐗🤯";
+  }
+  if (score >= GOOD_SCORE) {
+    return "🎊";
+  }
+  return score >= SOME_SCORE ? "👍" : "";
+}
+
+/**
+ * Builds the original share text (`shareLine` in each anagram repo's `app/src/lib/game/index.js`):
+ * the link alone, then «#day -- score/20», the result emoji and the hint marks.
+ *
+ * @param link - Address of the game.
+ * @param dayIndex - Day index.
+ * @param score - Final score.
+ * @param marks - Hint marks from `anagramMarks`.
+ * @returns Text to copy.
+ */
+export function anagramShareText(
+  link: string,
+  dayIndex: number,
+  score: number,
+  marks: string,
+): string {
+  const parts = [
+    `#${String(dayIndex)} -- ${String(score)}/${String(MAX_SCORE)}`,
+    resultEmoji(score),
+    marks,
+  ];
+  return `${link}\n${parts.filter((part) => part !== "").join(" ")}`;
 }
 
 /**
