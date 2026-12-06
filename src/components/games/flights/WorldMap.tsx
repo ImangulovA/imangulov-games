@@ -63,6 +63,100 @@ export interface WorldMapProps {
   onPick: (city: City) => void;
 }
 
+const LABEL_CHAR_PX = 9;
+const LABEL_HEIGHT_PX = 16;
+const LABEL_ASCENT_PX = 13;
+const LABEL_GAP_PX = 9;
+const DOT_CLEAR_PX = 6;
+
+type Anchor = "start" | "middle" | "end";
+
+type Label = { city: City; x: number; y: number; anchor: Anchor };
+
+type Box = { left: number; top: number; right: number; bottom: number };
+
+const LABEL_SPOTS: ReadonlyArray<{ dx: number; dy: number; anchor: Anchor }> = [
+  { anchor: "start", dx: LABEL_GAP_PX, dy: 4 },
+  { anchor: "end", dx: -LABEL_GAP_PX, dy: 4 },
+  { anchor: "middle", dx: 0, dy: -LABEL_GAP_PX },
+  { anchor: "middle", dx: 0, dy: LABEL_GAP_PX + LABEL_ASCENT_PX - 2 },
+  { anchor: "start", dx: LABEL_GAP_PX, dy: -LABEL_GAP_PX },
+  { anchor: "start", dx: LABEL_GAP_PX, dy: LABEL_GAP_PX + LABEL_ASCENT_PX - 2 },
+  { anchor: "end", dx: -LABEL_GAP_PX, dy: -LABEL_GAP_PX },
+  { anchor: "end", dx: -LABEL_GAP_PX, dy: LABEL_GAP_PX + LABEL_ASCENT_PX - 2 },
+];
+
+function boxOf(label: Label): Box {
+  const width = label.city.name.length * LABEL_CHAR_PX;
+  let left = label.x;
+  if (label.anchor === "middle") {
+    left -= width / 2;
+  } else if (label.anchor === "end") {
+    left -= width;
+  }
+  const top = label.y - LABEL_ASCENT_PX;
+  return { bottom: top + LABEL_HEIGHT_PX, left, right: left + width, top };
+}
+
+function overlaps(one: Box, other: Box): boolean {
+  return (
+    one.left < other.right &&
+    other.left < one.right &&
+    one.top < other.bottom &&
+    other.top < one.bottom
+  );
+}
+
+function fits(box: Box, taken: ReadonlyArray<Box>): boolean {
+  return (
+    box.left >= 0 &&
+    box.right <= WIDTH &&
+    box.top >= 0 &&
+    box.bottom <= HEIGHT &&
+    !taken.some((each) => overlaps(box, each))
+  );
+}
+
+/**
+ * Puts each city name next to its dot, trying eight spots so names do not cover each other or the dots.
+ *
+ * @param points - The marked cities with their place on the map, in route order (the answer last).
+ * @returns Labels for the answer, the start and as many other stops as fit, latest first.
+ */
+function placeLabels(points: ReadonlyArray<{ city: City; xy: [number, number] }>): Array<Label> {
+  const taken: Array<Box> = points.map(({ xy }) => ({
+    bottom: xy[1] + DOT_CLEAR_PX,
+    left: xy[0] - DOT_CLEAR_PX,
+    right: xy[0] + DOT_CLEAR_PX,
+    top: xy[1] - DOT_CLEAR_PX,
+  }));
+  const placed: Array<Label> = [];
+  const last = points.length - 1;
+  const ranked = points
+    .map((each, order) => ({
+      ...each,
+      rank: order === last || order === 0 ? last + 1 + order : order,
+    }))
+    .toSorted((one, other) => other.rank - one.rank);
+  for (const { city, xy, rank } of ranked) {
+    const spots = [1, 2].flatMap((reach) =>
+      LABEL_SPOTS.map((spot) => ({
+        anchor: spot.anchor,
+        city,
+        x: xy[0] + spot.dx * reach,
+        y: xy[1] + spot.dy * reach,
+      })),
+    );
+    const free = spots.find((spot) => fits(boxOf(spot), taken));
+    const label = free ?? (rank > last ? spots[0] : undefined);
+    if (label !== undefined) {
+      taken.push(boxOf(label));
+      placed.push(label);
+    }
+  }
+  return placed;
+}
+
 /**
  * The world as a globe or a flat Equal Earth map, with the route and pickable city dots.
  *
@@ -183,8 +277,7 @@ export function WorldMap(props: WorldMapProps): ReactElement {
   }
 
   const place = (city: City): [number, number] | null => {
-    const hidden =
-      !flat && geoDistance([city.lon, city.lat], [lon, lat]) > QUARTER_TURN;
+    const hidden = !flat && geoDistance([city.lon, city.lat], [lon, lat]) > QUARTER_TURN;
     return hidden ? null : projection([city.lon, city.lat]);
   };
 
@@ -192,7 +285,13 @@ export function WorldMap(props: WorldMapProps): ReactElement {
     ...visited,
     ...(pending === null ? [] : [pending]),
     ...(answer === null ? [] : [answer]),
-  ];
+  ].filter((city, index, all) => all.findIndex((each) => each.idx === city.idx) === index);
+  const labels = placeLabels(
+    marked.flatMap((city) => {
+      const xy = place(city);
+      return xy === null ? [] : [{ city, xy }];
+    }),
+  );
   const names = marked.map((city) => city.name).join(" → ");
 
   return (
@@ -228,14 +327,17 @@ export function WorldMap(props: WorldMapProps): ReactElement {
               />
             );
           })}
-          {marked.map((city) => {
-            const xy = place(city);
-            return xy === null ? null : (
-              <text key={city.idx} className="kr-map__label" x={xy[0] + 9} y={xy[1] + 4}>
-                {city.name}
-              </text>
-            );
-          })}
+          {labels.map((label) => (
+            <text
+              key={label.city.idx}
+              className="kr-map__label"
+              x={label.x}
+              y={label.y}
+              textAnchor={label.anchor}
+            >
+              {label.city.name}
+            </text>
+          ))}
         </svg>
         <button
           type="button"

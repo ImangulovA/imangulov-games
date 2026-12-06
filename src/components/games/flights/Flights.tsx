@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { AnswerImage } from "@/components/game/AnswerImage";
@@ -285,34 +285,55 @@ function Result(props: {
   const hints = game.hints > 0 ? `, подсказок ${String(game.hints)}` : "";
   const address = `${LIVE_SITE}${GAME.path}`;
 
+  const [postcard, setPostcard] = useState<{ file: File; url: string } | null>(null);
+  const holder = useRef<HTMLDivElement>(null);
+  const subtitleDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(
+    dateSince(GAME.anchor, day),
+  );
+
+  useEffect(() => {
+    const root = holder.current?.closest(".pb-root") ?? null;
+    let off = false;
+    let url = "";
+    const canvas =
+      !game.won || root === null
+        ? null
+        : drawRouteImage(
+            {
+              address: address.replace("https://", ""),
+              dists: game.visited
+                .slice(1)
+                .map((city) => Math.round(distanceKm(city, game.mystery))),
+              hints: game.hints,
+              km: game.km,
+              stops: game.visited,
+              subtitle: `#${String(day)} · ${subtitleDate}`,
+            },
+            world,
+            paletteOf(root),
+          );
+    canvas?.toBlob((blob) => {
+      if (blob === null || off) {
+        return;
+      }
+      const file = new File([blob], `kuda-letim-${String(day)}.png`, { type: "image/png" });
+      url = URL.createObjectURL(file);
+      setPostcard({ file, url });
+    }, "image/png");
+    return () => {
+      off = true;
+      setPostcard(null);
+      setPictureNote("");
+      if (url !== "") {
+        URL.revokeObjectURL(url);
+      }
+    };
+  }, [game, day, world, address, subtitleDate]);
+
   const announce = async (file: File): Promise<void> => {
     const note = await sendPicture(file);
     setPictureNote(note);
     onAnnounce(note);
-  };
-
-  const picture = (root: Element): void => {
-    const date = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(
-      dateSince(GAME.anchor, day),
-    );
-    const canvas = drawRouteImage(
-      {
-        address: address.replace("https://", ""),
-        dists,
-        hints: game.hints,
-        km: game.km,
-        stops: game.visited,
-        subtitle: `#${String(day)} · ${date}`,
-      },
-      world,
-      paletteOf(root),
-    );
-    canvas?.toBlob((blob) => {
-      if (blob !== null) {
-        const file = new File([blob], `kuda-letim-${String(day)}.png`, { type: "image/png" });
-        void announce(file);
-      }
-    }, "image/png");
   };
 
   return (
@@ -338,18 +359,34 @@ function Result(props: {
         onAnnounce={onAnnounce}
       />
       {game.won ? (
-        <div className="kr-row">
+        <div className="kr-postcard" ref={holder}>
+          {postcard === null ? (
+            <div className="kr-postcard__image kr-postcard__image--empty" aria-hidden="true" />
+          ) : (
+            <img
+              className="kr-postcard__image"
+              src={postcard.url}
+              alt="Карта перелётов этого дня"
+              width={1080}
+              height={1350}
+            />
+          )}
           <Button
             variant="ghost"
-            onClick={(event) => {
-              const root = event.currentTarget.closest(".pb-root");
-              if (root !== null) {
-                picture(root);
+            disabled={postcard === null}
+            onClick={() => {
+              if (postcard !== null) {
+                void announce(postcard.file);
               }
             }}
           >
             {pictureNote === "" ? "Картинка маршрута (с ответом!)" : pictureNote}
           </Button>
+          {postcard === null ? null : (
+            <a className="kr-link" href={postcard.url} download={postcard.file.name}>
+              Скачать PNG
+            </a>
+          )}
         </div>
       ) : null}
     </>
@@ -430,7 +467,7 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
         ) : null}
         <WorldMap
           world={loaded.world}
-          dots={loaded.cities.slice(0, DOTS)}
+          dots={over ? [] : loaded.cities.slice(0, DOTS)}
           visited={game.visited}
           current={game.current}
           pending={pending}
