@@ -6,6 +6,8 @@ import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 const STORAGE_KEY = "games_preview_v1";
 
 const entrySchema = z.object({
+  /** Active play time in ms (`src/lib/game/timer.ts`); missing in days saved before the timer. */
+  elapsedMs: z.number().optional(),
   finished: z.boolean(),
   state: z.json(),
   summary: z.string(),

@@ -93,7 +93,11 @@ function takeIn(
   if (previous !== undefined && stamp <= previous) {
     return;
   }
-  const entry = adapter.toEntry(record);
+  const read = adapter.toEntry(record);
+  const entry =
+    read === null || record.elapsedMs === undefined
+      ? read
+      : { ...read, elapsedMs: record.elapsedMs };
   const current = gameDays[String(day)];
   if (entry !== null && !(current?.finished === true && !entry.finished)) {
     gameDays[String(day)] = entry;
@@ -125,10 +129,10 @@ const resultObject = z.record(z.string(), z.json());
 
 /**
  * Adds the play time to a result the way the original `handleFinish` does (`{ ...result, ms }`); several
- * games score by it. This app does not time play yet, so time known only from the original is added.
+ * games score by it.
  *
  * @param result - Result blob from the game.
- * @param elapsedMs - Active play time the original recorded.
+ * @param elapsedMs - Active play time of the day.
  * @returns The result with `ms`, or unchanged when there is no time or it already has one.
  */
 function withTime(result: LegacyJson, elapsedMs: number): LegacyJson {
@@ -144,6 +148,7 @@ function withTime(result: LegacyJson, elapsedMs: number): LegacyJson {
  *
  * @param blobs - The game's blobs.
  * @param finished - Whether the day is finished.
+ * @param elapsedMs - Active play time timed here, or undefined to keep the time stored before.
  * @param previous - The record stored before, if any.
  * @param live - Whether the day is played on its own date (used when there was no record).
  * @param now - Current time in ms since epoch.
@@ -152,18 +157,20 @@ function withTime(result: LegacyJson, elapsedMs: number): LegacyJson {
 export function legacyRecordOf(
   blobs: Readonly<LegacyBlobs>,
   finished: boolean,
+  elapsedMs: number | undefined,
   previous: Readonly<LegacyRecord> | null,
   live: boolean,
   now: number,
 ): LegacyRecord {
   const finishedAt = previous?.finishedAt ?? null;
+  const time = elapsedMs ?? previous?.elapsedMs ?? 0;
   return {
     ...previous,
-    elapsedMs: previous?.elapsedMs ?? 0,
+    elapsedMs: time,
     finished,
     finishedAt: finished ? (finishedAt ?? now) : finishedAt,
     live: previous?.live ?? live,
-    result: finished ? withTime(blobs.result, previous?.elapsedMs ?? 0) : (previous?.result ?? null),
+    result: finished ? withTime(blobs.result, time) : (previous?.result ?? null),
     started: true,
     startedAt: previous?.startedAt ?? now,
     state: blobs.state,
@@ -192,6 +199,6 @@ export function writeBack(
     return null;
   }
   const previous = readLegacyDay(adapter.legacyId, day);
-  const record = legacyRecordOf(blobs, entry.finished, previous, live, Date.now());
+  const record = legacyRecordOf(blobs, entry.finished, entry.elapsedMs, previous, live, Date.now());
   return writeLegacyDay(adapter.legacyId, day, record);
 }

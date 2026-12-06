@@ -38,7 +38,9 @@ const counter: LegacyAdapter = {
   },
 };
 
-function legacyOf(days: ReadonlyArray<[number, LegacyRecord]>): Map<string, Map<number, LegacyRecord>> {
+function legacyOf(
+  days: ReadonlyArray<[number, LegacyRecord]>,
+): Map<string, Map<number, LegacyRecord>> {
   return new Map([["counter", new Map(days)]]);
 }
 
@@ -82,7 +84,11 @@ describe("carrying over the original apps' days", () => {
       legacyOf([[3, { finished: true, state: { n: 5 }, updatedAt: 100 }]]),
       [counter],
     );
-    expect(merged.days["counter"]?.["3"]).toEqual({ finished: true, state: { count: 5 }, summary: "5" });
+    expect(merged.days["counter"]?.["3"]).toEqual({
+      finished: true,
+      state: { count: 5 },
+      summary: "5",
+    });
     expect(merged.legacySeen[seenKey("counter", 3)]).toBe(100);
   });
 
@@ -170,7 +176,14 @@ describe("carrying over the original apps' days", () => {
         extra: "kept",
       }),
     );
-    const record = legacyRecordOf({ result: { score: 3 }, state: { n: 3 } }, true, previous, false, NOW);
+    const record = legacyRecordOf(
+      { result: { score: 3 }, state: { n: 3 } },
+      true,
+      undefined,
+      previous,
+      false,
+      NOW,
+    );
     expect(record).toMatchObject({
       elapsedMs: 4000,
       extra: "kept",
@@ -181,8 +194,24 @@ describe("carrying over the original apps' days", () => {
       startedAt: 10,
       state: { n: 3 },
     });
-    const fresh = legacyRecordOf({ result: null, state: { n: 1 } }, false, null, true, NOW);
+    const fresh = legacyRecordOf(
+      { result: null, state: { n: 1 } },
+      false,
+      undefined,
+      null,
+      true,
+      NOW,
+    );
     expect(fresh).toMatchObject({ finished: false, finishedAt: null, live: true, startedAt: NOW });
+    const timed = legacyRecordOf(
+      { result: { score: 3 }, state: { n: 3 } },
+      true,
+      7000,
+      previous,
+      true,
+      NOW,
+    );
+    expect(timed).toMatchObject({ elapsedMs: 7000, result: { ms: 7000, score: 3 } });
   });
 });
 
