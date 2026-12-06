@@ -215,17 +215,53 @@ export function cycleCell(
   day: Readonly<FleetDay>,
   key: string,
 ): FleetState {
-  if (fleetView(day, state).locked.has(key)) {
+  const next = new Map<CellKind, CellKind>([
+    ["empty", "ship"],
+    ["ship", "water"],
+    ["water", "empty"],
+  ]);
+  return markCell(state, day, key, next.get(playerMark(state, key)) ?? "ship");
+}
+
+/**
+ * The player's own mark on a cell, leaving out givens and automatic water.
+ *
+ * @param state - The player's marks.
+ * @param key - The cell, as `cellKey` gives it.
+ * @returns Ship, water or empty.
+ */
+export function playerMark(state: Readonly<FleetState>, key: string): CellKind {
+  if (state.ship.includes(key)) {
+    return "ship";
+  }
+  return state.water.includes(key) ? "water" : "empty";
+}
+
+/**
+ * Sets one cell to a ship, water or nothing, as a drag across the board paints it.
+ *
+ * @param state - The player's marks.
+ * @param day - The day.
+ * @param key - The cell, as `cellKey` gives it.
+ * @param target - What the cell becomes.
+ * @returns The new marks; the same object when the cell is given or already that.
+ */
+export function markCell(
+  state: Readonly<FleetState>,
+  day: Readonly<FleetDay>,
+  key: string,
+  target: CellKind,
+): FleetState {
+  if (playerMark(state, key) === target || fleetView(day, state).locked.has(key)) {
     return state;
   }
   const ship = state.ship.filter((cell) => cell !== key);
   const water = state.water.filter((cell) => cell !== key);
-  let next: FleetState = { done: false, ship: [...ship, key], water };
-  if (state.ship.includes(key)) {
-    next = { done: false, ship, water: [...water, key] };
-  } else if (state.water.includes(key)) {
-    next = { done: false, ship, water };
-  }
+  const next: FleetState = {
+    done: false,
+    ship: target === "ship" ? [...ship, key] : ship,
+    water: target === "water" ? [...water, key] : water,
+  };
   return { ...next, done: isFleetSolved(day, fleetView(day, next)) };
 }
 

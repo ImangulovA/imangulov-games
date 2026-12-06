@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cycleCell, fleetTray, fleetView, isFleetSolved } from "@/lib/games/battleships";
+import { cycleCell, fleetTray, fleetView, isFleetSolved, markCell } from "@/lib/games/battleships";
 import type { FleetDay, FleetState } from "@/lib/games/battleships";
 import { cellKey } from "@/lib/games/train-tracks";
 
@@ -60,5 +60,19 @@ describe("Battleships", () => {
     expect(water.water).toEqual(["3,3"]);
     expect(cycleCell(water, DAY, "3,3")).toEqual(empty);
     expect(cycleCell(empty, DAY, "0,0")).toBe(empty);
+  });
+});
+
+describe("markCell", () => {
+  it("paints a cell to the asked mark and leaves given cells alone", () => {
+    const empty: FleetState = { done: false, ship: [], water: [] };
+    const ship = markCell(empty, DAY, "3,3", "ship");
+    const water = markCell(ship, DAY, "3,3", "water");
+
+    expect(ship.ship).toEqual(["3,3"]);
+    expect(markCell(ship, DAY, "3,3", "ship")).toBe(ship);
+    expect(water).toEqual({ done: false, ship: [], water: ["3,3"] });
+    expect(markCell(water, DAY, "3,3", "empty")).toEqual(empty);
+    expect(markCell(empty, DAY, "0,0", "water")).toBe(empty);
   });
 });

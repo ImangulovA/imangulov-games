@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
-import type { KeyboardEvent, ReactElement, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react";
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
@@ -18,6 +18,8 @@ import {
   fleetStateSchema,
   fleetTray,
   fleetView,
+  markCell,
+  playerMark,
 } from "@/lib/games/battleships";
 import type { CellKind, FleetDay, FleetState } from "@/lib/games/battleships";
 import { gameDayQuery } from "@/lib/games/day-data";
@@ -39,11 +41,39 @@ const MAX_HISTORY = 200;
 const RULES = [
   "На поле спрятан флот. Корабли прямые и не касаются друг друга, даже углами.",
   "Числа сверху и справа показывают, сколько клеток с кораблями в столбце и в строке.",
-  "Нажатие на клетку меняет отметку по кругу: корабль, вода, пусто.",
+  "Левая кнопка мыши меняет отметку по кругу: корабль, вода, пусто; протяжка левой кнопкой рисует корабли.",
+  "Правая кнопка мыши ставит или снимает воду, протяжкой тоже.",
+  "На телефоне выберите «Корабль» или «Вода» и ведите пальцем; долгое нажатие ставит воду.",
   "Когда в строке или столбце найдены все корабли, остальные клетки сами заполняются водой.",
   "Под полем — состав флота: корабль отмечается, когда он со всех сторон окружён водой.",
   "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку.",
 ];
+const LONG_PRESS_MS = 450;
+
+type Tool = "ship" | "water";
+
+interface Stroke {
+  /** The tool the stroke started with: right button always means water. */
+  tool: Tool;
+  /** What the stroke paints; null until a ship stroke leaves its first cell. */
+  target: CellKind | null;
+  /** The cell the stroke started on. */
+  start: string;
+  /** The last cell the pointer was over. */
+  last: string;
+  /** Whether the pointer has left the first cell. */
+  moved: boolean;
+  /** Whether the stroke has changed the board yet, so undo gets one step per stroke. */
+  changed: boolean;
+}
+
+function cellAt(x: number, y: number): string | null {
+  const element = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-row]") ?? null;
+  if (element === null) {
+    return null;
+  }
+  return cellKey(Number(element.dataset["row"]), Number(element.dataset["col"]));
+}
 
 function step(key: string): readonly [number, number] | null {
   switch (key) {
@@ -68,19 +98,99 @@ function step(key: string): readonly [number, number] | null {
 function Board(props: {
   day: FleetDay;
   state: FleetState;
-  onCycle: (key: string) => void;
+  tool: Tool;
+  onChange: (change: (current: FleetState) => FleetState, snapshot: boolean) => void;
 }): ReactElement {
-  const { day, state, onCycle } = props;
+  const { day, state, tool, onChange } = props;
   const grid = useRef<HTMLDivElement>(null);
+  const stroke = useRef<Stroke | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const view = fleetView(day, state);
 
+  const stopTimer = (): void => {
+    if (timer.current !== null) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+  };
+
+  const paint = (active: Stroke, cell: string, target: CellKind): void => {
+    onChange((current) => markCell(current, day, cell, target), !active.changed);
+    active.changed = true;
+  };
+
+  const down = (event: PointerEvent<HTMLDivElement>): void => {
+    const cell = cellAt(event.clientX, event.clientY);
+    if (cell === null || state.done || (event.button !== 0 && event.button !== 2)) {
+      return;
+    }
+    const strokeTool: Tool = event.button === 2 ? "water" : tool;
+    const active: Stroke = {
+      changed: false,
+      last: cell,
+      moved: false,
+      start: cell,
+      target: null,
+      tool: strokeTool,
+    };
+    stroke.current = active;
+    if (strokeTool === "water") {
+      active.target = playerMark(state, cell) === "water" ? "empty" : "water";
+      paint(active, cell, active.target);
+      return;
+    }
+    stopTimer();
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      if (stroke.current === active && !active.moved) {
+        const mark = playerMark(state, cell) === "water" ? "empty" : "water";
+        paint(active, cell, mark);
+        stroke.current = null;
+      }
+    }, LONG_PRESS_MS);
+  };
+
+  const move = (event: PointerEvent<HTMLDivElement>): void => {
+    const active = stroke.current;
+    const cell = cellAt(event.clientX, event.clientY);
+    if (active === null || cell === null || cell === active.last) {
+      return;
+    }
+    stopTimer();
+    active.moved = true;
+    if (active.target === null) {
+      active.target = playerMark(state, active.start) === "ship" ? "empty" : "ship";
+      paint(active, active.start, active.target);
+    }
+    paint(active, cell, active.target);
+    active.last = cell;
+  };
+
+  const up = (): void => {
+    stopTimer();
+    const active = stroke.current;
+    stroke.current = null;
+    if (active !== null && !active.moved && active.tool === "ship") {
+      onChange((current) => cycleCell(current, day, active.start), true);
+    }
+  };
+
+  useEffect(() => stopTimer, []);
+
   const key = (event: KeyboardEvent<HTMLButtonElement>, row: number, col: number): void => {
-    const move = step(event.key);
-    if (move !== null) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (!state.done) {
+        onChange((current) => cycleCell(current, day, cellKey(row, col)), true);
+      }
+      return;
+    }
+    const shift = step(event.key);
+    if (shift !== null) {
       event.preventDefault();
       grid.current
         ?.querySelector<HTMLElement>(
-          `[data-row="${String(row + move[0])}"][data-col="${String(col + move[1])}"]`,
+          `[data-row="${String(row + shift[0])}"][data-col="${String(col + shift[1])}"]`,
         )
         ?.focus();
     }
@@ -103,6 +213,16 @@ function Board(props: {
         className="kr-board__grid"
         role="group"
         aria-label={`Поле ${String(day.rows)} на ${String(day.cols)}`}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={() => {
+          stopTimer();
+          stroke.current = null;
+        }}
+        onContextMenu={(event) => {
+          event.preventDefault();
+        }}
       >
         {Array.from({ length: day.rows * day.cols }, (_, index) => {
           const row = Math.floor(index / day.cols);
@@ -119,11 +239,6 @@ function Board(props: {
               data-col={col}
               aria-label={`Строка ${String(row + 1)}, столбец ${String(col + 1)}: ${KIND_WORDS[kind]}${given ? ", дано" : ""}`}
               aria-disabled={given || state.done}
-              onClick={() => {
-                if (!given && !state.done) {
-                  onCycle(id);
-                }
-              }}
               onKeyDown={(event) => {
                 key(event, row, col);
               }}
@@ -169,8 +284,35 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
   });
   const [history, setHistory] = useState<Array<FleetState>>([]);
   const [announcement, setAnnouncement] = useState("");
+  const [tool, setTool] = useState<Tool>("ship");
   const day = query.data;
   const state = store.state ?? EMPTY;
+  const latest = useRef(state);
+
+  useEffect(() => {
+    latest.current = state;
+  });
+
+  const change = (update: (current: FleetState) => FleetState, snapshot: boolean): void => {
+    const current = latest.current;
+    const next = update(current);
+    if (next === current || day === undefined) {
+      return;
+    }
+    if (snapshot) {
+      setHistory((past) => [...past, current].slice(-MAX_HISTORY));
+    }
+    latest.current = next;
+    store.save(
+      next,
+      next.done ? "✓" : undefined,
+      next.done ? battleshipsLegacyResult(next, day) : undefined,
+    );
+    if (next.done) {
+      setAnnouncement("Решено");
+      mascotReact("battleships", "win");
+    }
+  };
 
   let body: ReactNode = (
     <p className="pb-body" role="status">
@@ -189,23 +331,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
         ) : (
           <p className="pb-body">Числа — сколько клеток с кораблями в столбце и строке.</p>
         )}
-        <Board
-          day={day}
-          state={state}
-          onCycle={(key) => {
-            const next = cycleCell(state, day, key);
-            setHistory([...history, state].slice(-MAX_HISTORY));
-            store.save(
-              next,
-              next.done ? "✓" : undefined,
-              next.done ? battleshipsLegacyResult(next, day) : undefined,
-            );
-            if (next.done) {
-              setAnnouncement("Решено");
-              mascotReact("battleships", "win");
-            }
-          }}
-        />
+        <Board day={day} state={state} tool={tool} onChange={change} />
         <section className="kr-answer" aria-labelledby="fleet-title">
           <h2 id="fleet-title" className="pb-caption pb-muted">
             Флот
@@ -244,7 +370,27 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
             </p>
           </>
         ) : (
-          <div className="kr-row">
+          <div className="kr-row" role="group" aria-label="Инструменты">
+            <Button
+              variant="secondary"
+              aria-pressed={tool === "ship"}
+              className={cx(tool === "ship" && "kr-solid")}
+              onClick={() => {
+                setTool("ship");
+              }}
+            >
+              Корабль
+            </Button>
+            <Button
+              variant="secondary"
+              aria-pressed={tool === "water"}
+              className={cx(tool === "water" && "kr-solid")}
+              onClick={() => {
+                setTool("water");
+              }}
+            >
+              Вода
+            </Button>
             <Button
               variant="ghost"
               disabled={history.length === 0}
@@ -252,6 +398,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                 const previous = history.at(-1);
                 if (previous !== undefined) {
                   setHistory(history.slice(0, -1));
+                  latest.current = previous;
                   store.save(previous);
                 }
               }}
@@ -261,8 +408,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
             <Button
               variant="ghost"
               onClick={() => {
-                setHistory([...history, state].slice(-MAX_HISTORY));
-                store.save(EMPTY);
+                change(() => EMPTY, true);
               }}
             >
               Сбросить
