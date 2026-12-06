@@ -137,4 +137,16 @@ describe("Кругозор", () => {
     expect(maskHint("Кот", 1)).toBe("_ _ _");
     expect(maskHint("Кот", 2)).toBe("К _ _");
   });
+
+  it("Roman numerals, ordinals and digits are one answer, as in the original", () => {
+    expect(matches("Пётр 1", "Пётр I")).toBe(true);
+    expect(matches("Петр первый", "Пётр I")).toBe(true);
+    expect(matches("Людовик XIV", "Людовик 14")).toBe(true);
+    expect(matches("Карл Великий", "Карл I Великий")).toBe(true);
+  });
+
+  it("a typo never changes the number", () => {
+    expect(matches("Пётр II", "Пётр I")).toBe(false);
+    expect(matches("Екатерина 2", "Екатерина I")).toBe(false);
+  });
 });

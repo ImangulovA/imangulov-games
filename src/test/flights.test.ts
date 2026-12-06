@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   fly,
+  matchExact,
+  nearestCity,
   MAX_FLIGHTS,
   nextHint,
   pattern,
@@ -118,5 +120,17 @@ describe("Куда летим?", () => {
   it("search needs two letters and puts name starts first", () => {
     expect(suggest("м", CITIES)).toEqual([]);
     expect(suggest("ма", CITIES).map((found) => found.name)).toEqual(["Макао", "Мадрид"]);
+  });
+
+  it("Latin-layout keys find the city, as in the original", () => {
+    // "vf" is «ма» typed on an English layout; "vflhbl" is «мадрид».
+    expect(suggest("vf", CITIES).map((found) => found.name)).toEqual(["Макао", "Мадрид"]);
+    expect(matchExact("vflhbl", CITIES)?.name).toBe("Мадрид");
+  });
+
+  it("on Enter a city name with a typo still finds the city", () => {
+    expect(nearestCity("Мадирд", CITIES)?.name).toBe("Мадрид");
+    expect(nearestCity("Мюнхин", CITIES)?.name).toBe("Мюнхен");
+    expect(nearestCity("Токио", CITIES)).toBeNull();
   });
 });

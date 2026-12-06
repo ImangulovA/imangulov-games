@@ -61,4 +61,28 @@ describe("Акросстих", () => {
     expect(isComplete(DAY, one)).toBe(false);
     expect(isComplete(DAY, guess(DAY, one, "жена", true).state)).toBe(true);
   });
+
+  it("each part of a hyphenated word opens alone, and the whole word too", () => {
+    // Fact "Рио-де ок": cells Р1 И2 О3 Д4 Е5 О6 К7.
+    const day: AcrosticDay = {
+      clues: [{ answer: "РОК", cells: [1, 6, 7], clue: "" }],
+      fact: "Рио-де ок",
+      key: "р",
+    };
+    expect(guess(day, newAcrosticState(), "рио", true).state.known).toEqual([1, 2, 3]);
+    expect(guess(day, newAcrosticState(), "де", true).state.known).toEqual([4, 5]);
+    expect(guess(day, newAcrosticState(), "риоде", true).state.known).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("on Enter a clue answer with a typo still opens", () => {
+    // Fact "Сосна": cells С1 О2 С3 Н4 А5; the five-letter answer allows one typo, four letters none.
+    const day: AcrosticDay = {
+      clues: [{ answer: "СОСНА", cells: [1, 2, 3, 4, 5], clue: "" }],
+      fact: "Сосна",
+      key: "с",
+    };
+    expect(guess(day, newAcrosticState(), "сасна", true).state.known).toEqual([1, 2, 3, 4, 5]);
+    expect(guess(day, newAcrosticState(), "сасна", false).verdict).toBe("wait");
+    expect(guess(DAY, newAcrosticState(), "жнеп", true).verdict).toBe("miss");
+  });
 });

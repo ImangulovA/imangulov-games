@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { lenientMatch, numeral } from "@/lib/games/lenient";
+
 /** Hearts every quiz starts with. */
 export const HEARTS = 3;
 /** Orbs needed to take the day, out of twelve. */
@@ -7,8 +9,6 @@ export const WIN_ORBS = 6;
 const LONG_QUIZ = 8;
 const THIRDS = 3;
 const LONG_THRESHOLDS = [2, 5, 10];
-const TYPO_ONE = 5;
-const TYPO_TWO = 9;
 
 const common = {
   id: z.string(),
@@ -97,7 +97,8 @@ export function newKrugozorState(day: Readonly<KrugozorDay>): KrugozorState {
 }
 
 /**
- * Normalises an answer the way the original does: case, ё/е, punctuation and spaces do not matter.
+ * Normalises an answer the way the original does (krugozor logic.js norm): case, ё/е, punctuation and spaces
+ * do not matter, Roman numerals and ordinals become digits.
  *
  * @param text - Answer.
  * @returns Normalised answer.
@@ -106,48 +107,22 @@ export function norm(text: string): string {
   return text
     .toLowerCase()
     .replaceAll("ё", "е")
-    .replaceAll(/[«»"“”'’.,!?:;()\-–—\s]/gu, "");
-}
-
-function variants(answer: string): Array<string> {
-  const parts = answer.split(/→|—|\/|\(|\)/u).map((part) => part.trim());
-  return [...new Set([answer, ...parts].map((part) => norm(part)))].filter((part) => part !== "");
-}
-
-function distance(a: string, b: string): number {
-  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= a.length; i += 1) {
-    const row = [i];
-    for (let j = 1; j <= b.length; j += 1) {
-      const swap = (previous[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1);
-      row.push(Math.min((previous[j] ?? 0) + 1, (row[j - 1] ?? 0) + 1, swap));
-    }
-    previous = row;
-  }
-  return previous[b.length] ?? 0;
+    .replaceAll(/[«»"“”'’.,!?:;()\-–—]/gu, " ")
+    .split(/\s+/u)
+    .filter((word) => word !== "")
+    .map((word) => numeral(word))
+    .join("");
 }
 
 /**
- * Checks a typed answer leniently: exact after normalising, one typo from five letters, two from nine.
+ * Checks a typed answer leniently (see `src/lib/games/lenient.ts`): wider than the original on purpose.
  *
  * @param guess - Typed answer.
  * @param answer - Right answer; either side of «→», «—», «/» or a bracket also counts.
  * @returns True when the answer is accepted.
  */
 export function matches(guess: string, answer: string): boolean {
-  const typed = norm(guess);
-  if (typed === "") {
-    return false;
-  }
-  return variants(answer).some((variant) => {
-    let tolerance = 0;
-    if (variant.length >= TYPO_TWO) {
-      tolerance = 2;
-    } else if (variant.length >= TYPO_ONE) {
-      tolerance = 1;
-    }
-    return variant === typed || (tolerance > 0 && distance(typed, variant) <= tolerance);
-  });
+  return lenientMatch(guess, answer);
 }
 
 /**

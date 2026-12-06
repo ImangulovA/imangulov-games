@@ -11,6 +11,7 @@ import hook from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { usePlayer } from "@/hooks/use-player";
 import { decodeReveal, isAccepted } from "@/lib/game/answer";
+import { lenientMatch } from "@/lib/games/lenient";
 import { currentDay, formatDay, resolveDay } from "@/lib/game/calendar";
 import { dayQuery } from "@/lib/game/day";
 import {
@@ -159,7 +160,10 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   };
 
   const guess = async (index: number, text: string): Promise<void> => {
-    const accepted = await isAccepted(text, day?.puzzles[index]?.accept ?? []);
+    const puzzle = day?.puzzles[index];
+    const accepted =
+      (await isAccepted(text, puzzle?.accept ?? [])) ||
+      (puzzle !== undefined && lenientMatch(text, decodeReveal(puzzle.reveal)));
     answer(index, accepted ? "win" : "lose", text);
   };
 

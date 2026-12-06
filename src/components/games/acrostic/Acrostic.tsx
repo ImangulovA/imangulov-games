@@ -21,6 +21,7 @@ import {
 } from "@/lib/games/acrostic";
 import type { AcrosticDay, AcrosticState, AcrosticVerdict } from "@/lib/games/acrostic";
 import { gameDayQuery } from "@/lib/games/day-data";
+import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
 
@@ -122,7 +123,10 @@ function KeyRow(props: { day: AcrosticDay; state: AcrosticState }): ReactElement
       <span className="pb-caption pb-muted">Ключ</span>
       <span className="kr-acro__keyline" role="img" aria-label={`Ключ: ${spokenKey(letters)}`}>
         {letters.map((letter, index) => (
-          <span key={index} className={cx("kr-acro__keycell", letter !== "" && "kr-acro__keycell--open")}>
+          <span
+            key={index}
+            className={cx("kr-acro__keycell", letter !== "" && "kr-acro__keycell--open")}
+          >
             {letter}
           </span>
         ))}
@@ -287,7 +291,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
                 spellCheck={false}
                 aria-describedby="acrostic-verdict"
                 onChange={(event) => {
-                  attempt(day, event.target.value, false);
+                  attempt(day, fromLatinKeys(event.target.value), false);
                 }}
               />
             </div>

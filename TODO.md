@@ -23,10 +23,20 @@ Where the new design assumes a new statistic, change the design to show what the
 - [ ] **Stats exactly as the old games.** Port each game's `app/src/lib/stats.js` / `platform/stats.js` formulas
       over the old records instead of the prototype's own (`computeStats` in `src/lib/game/player.ts` etc.);
       remove UI blocks for metrics the old game does not show.
-- [ ] **Answer acceptance parity (BEFORE RELEASE).** Every game with typed answers must accept what the
-      originals accept: Roman / Arabic / ordinal numerals as one answer (Кругозор `norm`), short forms
-      without titles («Виктория» for «королева Виктория»), English names for Russian ones, and typos
-      (the originals' fuzzy match). Port each original's `norm` / accept code, not a new one.
+- [x] **Answer acceptance parity (BEFORE RELEASE).** Done 2026-12-06, ported from each original:
+      Кругозор Roman/ordinal numerals as digits + "a typo never changes the number" (krugozor logic.js `numeral`,
+      `matches`); Акросстих parts of a hyphenated fact word open alone (acrosstikh engine.js `buildTargets`);
+      Latin-layout keys in Акросстих and Куда летим (`src/lib/games/latin-keys.ts`, originals' `LATIN`).
+      Already at parity: Кругозор typo tolerance and «→ — / ()» variants, Анаграмма `accept` list.
+      Short forms without titles and English names come from each item's `alt` data, not code.
+      Then widened on purpose (owner 2026-12-06: a false accept is far better than a false reject):
+      `src/lib/games/lenient.ts` -- й/и э/е ъ/ь, doubled letters, typos 1/2/3 from 5/7/11 letters with swaps,
+      any word order, extra words, first or last name alone, English layout, Latin spelling of Russian.
+      Used by Кругозор, Которыб (fallback on the article title after the hash check), Акросстих (closest
+      clue answer on Enter), Куда летим (closest city on Enter when nothing is suggested).
+      Cost on Кругозор data: answers of the same quiz accepted for each other 6/3236 = 0.19%
+      (леопард/гепард; the rest are arrow pairs nobody types). Owner 2026-12-06: стол/стон/сток must stay
+      apart, so up to 4 letters (after doubled letters merge) must be exact.
 - [ ] **Play timer** (low priority, owner 2026-12-06: not needed now, keep for later). The new app does not time play; the original keeps `elapsedMs` and `result.ms`, and
       Кругозор / Акросстих rank and score by time. Days finished here are written back without `ms`
       (`src/lib/legacy/games.ts` `withTime`) unless the original had timed them.

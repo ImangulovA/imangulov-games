@@ -17,6 +17,7 @@ import {
   isOver,
   lettersRu,
   matchExact,
+  nearestCity,
   MAX_FLIGHTS,
   MAX_HINTS,
   distanceKm,
@@ -30,6 +31,7 @@ import { dateSince } from "@/lib/game/calendar";
 import { drawRouteImage, flightsWord } from "@/lib/games/route-image";
 import type { RoutePalette } from "@/lib/games/route-image";
 import { flightSquares } from "@/lib/games/share-rows";
+import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { kudaLetimLegacyResult } from "@/lib/legacy/kuda-letim";
 
@@ -150,9 +152,7 @@ function Search(props: {
 
   const choose = (city: City): void => {
     if (visited(city)) {
-      onMessage(
-        city.idx === game.current.idx ? "Текущий город" : `${city.name} — уже посещён`,
-      );
+      onMessage(city.idx === game.current.idx ? "Текущий город" : `${city.name} — уже посещён`);
     } else {
       setQuery("");
       onFly(city);
@@ -165,7 +165,10 @@ function Search(props: {
       onSubmit={(event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         const city =
-          pending ?? matchExact(query, cities) ?? (found.length === 1 ? (found[0] ?? null) : null);
+          pending ??
+          matchExact(query, cities) ??
+          (found.length === 1 ? (found[0] ?? null) : null) ??
+          (found.length === 0 ? nearestCity(query, cities) : null);
         if (city === null) {
           onMessage(query.trim() === "" ? "Нет названия города" : "Нет такого города в списке");
         } else {
@@ -187,7 +190,7 @@ function Search(props: {
           aria-describedby="flight-count"
           onChange={(event) => {
             onPick(null);
-            setQuery(event.target.value);
+            setQuery(fromLatinKeys(event.target.value));
           }}
         />
         <Button type="submit" variant="primary">

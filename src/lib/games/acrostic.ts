@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { typoDistance, typoTolerance } from "@/lib/games/lenient";
+
 const clueSchema = z.object({
   alt_answers: z.array(z.string()).optional(),
   answer: z.string(),
@@ -95,6 +97,60 @@ function cellsOf(word: ReadonlyArray<FactToken>): Array<number> {
   return word.flatMap((token) => (token.kind === "cell" ? [token.cell] : []));
 }
 
+function wordTarget(tokens: ReadonlyArray<FactToken>): Target {
+  return {
+    cells: cellsOf(tokens),
+    kind: "word",
+    text: tokens.map((token) => (token.kind === "cell" ? token.letter : "")).join(""),
+  };
+}
+
+/**
+ * Targets of one fact word, as in the original (acrosstikh engine.js buildTargets): every run of letters
+ * between punctuation marks, plus the whole word when a mark sits inside it («Рио-де-Жанейро»).
+ *
+ * @param word - Tokens of one word.
+ * @returns Word targets, possibly one letter long.
+ */
+function wordTargets(word: ReadonlyArray<FactToken>): Array<Target> {
+  const runs: Array<Array<FactToken>> = [[]];
+  for (const token of word) {
+    if (token.kind === "cell") {
+      runs.at(-1)?.push(token);
+    } else {
+      runs.push([]);
+    }
+  }
+  const targets = runs.flatMap((run) => (run.length > 0 ? [wordTarget(run)] : []));
+  const inner = word.some((token, at) => token.kind === "glyph" && at > 0 && at < word.length - 1);
+  return inner ? [...targets, wordTarget(word)] : targets;
+}
+
+/**
+ * On Enter, a clue answer still closed that the text misses by a few typos (lenient matching, owner
+ * 2026-12-06): the closest one wins.
+ *
+ * @param targets - Everything that can be guessed.
+ * @param typed - Normalised text.
+ * @param state - Current state.
+ * @returns The closest closed answer, or nothing.
+ */
+function nearAnswers(
+  targets: ReadonlyArray<Target>,
+  typed: string,
+  state: AcrosticState,
+): Array<Target> {
+  const near = targets
+    .flatMap((target) => {
+      const closed =
+        target.kind === "answer" && !target.cells.every((cell) => state.known.includes(cell));
+      const distance = typoDistance(typed, target.text);
+      return closed && distance <= typoTolerance(target.text.length) ? [{ distance, target }] : [];
+    })
+    .toSorted((left, right) => left.distance - right.distance);
+  return near.slice(0, 1).map((hit) => hit.target);
+}
+
 function targetsOf(day: AcrosticDay): Array<Target> {
   const answers = day.clues.flatMap((clue) =>
     [clue.answer, ...(clue.alt_answers ?? [])].map((text): Target => ({
@@ -104,14 +160,7 @@ function targetsOf(day: AcrosticDay): Array<Target> {
     })),
   );
   const words = parseFact(day.fact)
-    .map((word): Target => {
-      const cells = cellsOf(word);
-      return {
-        cells,
-        kind: "word",
-        text: word.map((token) => (token.kind === "cell" ? token.letter : "")).join(""),
-      };
-    })
+    .flatMap((word) => wordTargets(word))
     .filter((target) => target.text.length > 1);
   const key: Target = {
     cells: day.clues.flatMap((clue) => clue.cells.slice(0, 1)),
@@ -161,7 +210,8 @@ export function guess(
 ): GuessResult {
   const typed = normalize(text);
   const targets = targetsOf(day);
-  const hits = targets.filter((target) => target.text === typed);
+  const exact = targets.filter((target) => target.text === typed);
+  const hits = exact.length === 0 && final ? nearAnswers(targets, typed, state) : exact;
   const first = hits[0];
   if (typed === "" || first === undefined) {
     return final && typed !== ""

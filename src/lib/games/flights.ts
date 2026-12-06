@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+import { fromLatinKeys } from "@/lib/games/latin-keys";
+import { typoDistance, typoTolerance } from "@/lib/games/lenient";
+
 /** At most this many flights a day; the game is lost when the last one misses. */
 export const MAX_FLIGHTS = 15;
 /** Free hints a day. */
@@ -510,7 +513,7 @@ export function puzzleKey(day: number): string {
  * @returns Matching cities, best first; empty under two letters.
  */
 export function suggest(query: string, cities: ReadonlyArray<City>): Array<City> {
-  const typed = norm(query);
+  const typed = norm(fromLatinKeys(query));
   if (typed.length < 2) {
     return [];
   }
@@ -538,6 +541,31 @@ export function suggest(query: string, cities: ReadonlyArray<City>): Array<City>
 }
 
 /**
+ * The city whose name the text misses by the fewest typos (lenient matching, owner 2026-12-06); ties go by fame.
+ *
+ * Used on Enter only when nothing matches exactly and no city is suggested.
+ *
+ * @param text - Typed text.
+ * @param cities - All cities, by fame.
+ * @returns The nearest city within the typo allowance, or null.
+ */
+export function nearestCity(text: string, cities: ReadonlyArray<City>): City | null {
+  const typed = norm(fromLatinKeys(text));
+  let best: City | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (const city of cities) {
+    for (const right of [...city.keys.map((key) => key.k), ...city.old]) {
+      const distance = typoDistance(typed, right);
+      if (distance <= typoTolerance(right.length) && distance < bestDistance) {
+        best = city;
+        bestDistance = distance;
+      }
+    }
+  }
+  return best;
+}
+
+/**
  * Finds the city typed in full: its name, another spelling or an old name.
  *
  * @param text - Typed text.
@@ -545,7 +573,7 @@ export function suggest(query: string, cities: ReadonlyArray<City>): Array<City>
  * @returns The most famous exact match, or null.
  */
 export function matchExact(text: string, cities: ReadonlyArray<City>): City | null {
-  const typed = norm(text);
+  const typed = norm(fromLatinKeys(text));
   if (typed === "") {
     return null;
   }
