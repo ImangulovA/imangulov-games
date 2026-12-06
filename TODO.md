@@ -43,7 +43,7 @@ Where the new design assumes a new statistic, change the design to show what the
       any word order, extra words, first or last name alone, English layout, Latin spelling of Russian.
       Used by Кругозор, Которыб (fallback on the article title after the hash check), Акросстих (closest
       clue answer on Enter), Куда летим (closest city on Enter when nothing is suggested).
-      Cost on Кругозор data: answers of the same quiz accepted for each other 6/3236 = 0.19%
+      Cost on Кругозор data: answers of the same quiz accepted for each other 6/3146 = 0.19% (re-measured 2026-12-06 after `sync:days`)
       (леопард/гепард; the rest are arrow pairs nobody types). Owner 2026-12-06: стол/стон/сток must stay
       apart, so up to 4 letters (after doubled letters merge) must be exact.
 - [x] **Real results and stats: Которыб.** Done 2026-12-06. Table and end-screen place from `/api/results`
@@ -81,14 +81,24 @@ For every game: real day data instead of the snapshot in `public/games/<game>/` 
 or fetch from the game's Pages site), archive + per-day results table + stats pages (roadmap: "без архива, статистики и
 таблицы дня" for the seven non-Kotoryb games), owner (`user.admin`) can open future days.
 
+Done 2026-12-06 for the seven non-Kotoryb games: `bun run sync:days` (`scripts/sync-days.ts`) copies the days from
+the game repos next to this one (`../<repo>`, or `DAYS_SRC`) into `public/games/<folder>/` and writes
+`src/lib/games/day-ranges.json`; `--check` fails when the copy is behind. Кругозор pictures are copied too
+(`public/games/krugozor/img`, about 28 MB) since the Lovable asset paths 404 on workers.dev. Owner (`user.admin`)
+opens days after today up to the last synced day, marked «превью» (`src/lib/games/day-ranges.ts`, port of
+`platform/unlock.js`; the `?unlock=` password is not ported). Pages `/<game>/archive` and `/<game>/stats`
+(`GameArchivePage`, `GameStatsPage`, port of `routes/stats/+page.svelte`). Left: days before 0 (anagrams from -34,
+boards -1) open by `?day=` but are not in the archive calendar; Акросстих unfinished days are not written back, so
+they are missing from its stats.
+
 - [ ] Которыб (ru-catfishing): data now `public/days/` snapshot up to the commit date; game id stays `rucatfish`.
-- [ ] Кругозор (krugozor)
-- [ ] Куда летим? (destination_unknown)
-- [ ] Акросстих (acrosstikh)
-- [ ] Рельсы-рельсы (train-tracks)
-- [ ] Морской бой (battleships)
-- [ ] Анаграмма дня (ru-anagram-daily)
-- [ ] Anagram Daily (anagram-daily, English): check the UI language of this one; the new app is Russian-only.
+- [x] Кругозор (krugozor)
+- [x] Куда летим? (destination_unknown)
+- [x] Акросстих (acrosstikh)
+- [x] Рельсы-рельсы (train-tracks)
+- [x] Морской бой (battleships)
+- [x] Анаграмма дня (ru-anagram-daily)
+- [x] Anagram Daily (anagram-daily, English): check the UI language of this one; the new app is Russian-only.
 
 ## P1: site pages still on the old design
 

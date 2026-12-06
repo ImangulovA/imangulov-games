@@ -468,6 +468,10 @@ a.pb-btn:focus-visible {
   border-radius: var(--pb-r-md);
   background: var(--pb-surface);
 }
+.kr-stat dt {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
 .kr-stat dd {
   font-size: var(--pb-fs-question);
   font-weight: 800;
@@ -2358,6 +2362,10 @@ a.pb-btn:focus-visible {
   border-color: var(--pb-ok);
   background: var(--pb-ok);
   color: var(--pb-on-accent);
+}
+.kr-archive__day--future {
+  border-style: dotted;
+  opacity: 0.7;
 }
 .kr-archive__day--today {
   box-shadow: 0 0 0 2px var(--pb-accent);

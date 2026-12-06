@@ -25,7 +25,13 @@ export interface StatsTarget {
   legacyId: string;
 }
 
-function workerOf(target: Readonly<StatsTarget>): string | null {
+/**
+ * The Worker address to talk to on this host.
+ *
+ * @param target - The game's Worker.
+ * @returns The address, or null where the Worker would refuse the origin.
+ */
+export function workerOf(target: Readonly<Pick<StatsTarget, "api">>): string | null {
   const local = localApiSchema.safeParse(import.meta.env["VITE_GAME_STATS_API"]);
   if (local.success) {
     return local.data;
@@ -95,4 +101,44 @@ export function submitFinish(
   score: number | null,
 ): Promise<void> {
   return once(target, "finish", day, { ms: Math.round(ms), score });
+}
+
+const countsSchema = z.object({
+  agg: z.record(z.string(), z.object({ finished: z.number(), started: z.number() })),
+});
+
+/** How many players started and finished a day, by the game's stats Worker. */
+export interface DayCounts {
+  /** Players who opened the day. */
+  started: number;
+  /** Players who finished it. */
+  finished: number;
+}
+
+/**
+ * Reads the Worker's counts for days, as the originals' stats page (`platform/api.js` `fetchAgg`). The query uses the
+ * key the events are counted under (`statsId`): the original anagram pages asked with `GAME.id` and got nothing back.
+ *
+ * @param target - The game's Worker and key.
+ * @param days - Day indexes.
+ * @returns Counts by day; empty when the Worker is off here or did not answer.
+ */
+export async function fetchDayCounts(
+  target: Readonly<Pick<StatsTarget, "api" | "game">>,
+  days: ReadonlyArray<number>,
+): Promise<ReadonlyMap<number, DayCounts>> {
+  const api = workerOf(target);
+  if (api === null || days.length === 0) {
+    return new Map();
+  }
+  try {
+    const query = encodeURIComponent(days.join(","));
+    const response = await fetch(`${api}/agg?game=${encodeURIComponent(target.game)}&days=${query}`);
+    const parsed = countsSchema.safeParse(response.ok ? await response.json() : null);
+    return parsed.success
+      ? new Map(Object.entries(parsed.data.agg).map(([day, counts]) => [Number(day), counts]))
+      : new Map();
+  } catch {
+    return new Map();
+  }
 }
