@@ -14,6 +14,7 @@ import {
   acrosticDaySchema,
   acrosticStateSchema,
   giveUp,
+  shareSquares,
   guess,
   isComplete,
   newAcrosticState,
@@ -179,8 +180,10 @@ function Result(props: {
 }): ReactElement {
   const { day, dayIndex, state, onAnnounce } = props;
   const letters = day.clues.reduce((sum, clue) => sum + clue.cells.length, 0);
-  const summary = state.gaveUp ? `🏳 ${String(state.known.length)}/${String(letters)} букв` : "✅";
-  const squares = (state.gaveUp ? "⬛" : "🟩").repeat(day.clues.length);
+  const summary = state.gaveUp
+    ? `🏳 ${String(state.knownBeforeGiveUp ?? 0)}/${String(letters)} букв`
+    : "✅";
+  const squares = shareSquares(day, state);
   return (
     <>
       <p

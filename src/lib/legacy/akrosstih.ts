@@ -40,7 +40,7 @@ const oldResultSchema = z.looseObject({
 
 /**
  * Builds the original `onfinish` blob of a finished day (without `ms`), plus the `entries` letters.
- * A day finished here carries no per-clue history: every clue counts as typed, or as given up.
+ * Per-clue marks come from this app's `how`; a clue without one (a day begun before marks existed) counts as typed.
  *
  * @param state - Finished state of this app.
  * @param day - The puzzle.
@@ -59,9 +59,12 @@ export function akrosstihLegacyResult(state: Readonly<AcrosticState>, day: Reado
   return {
     entries,
     gaveUp: state.gaveUp,
-    how: day.clues.map(() => (state.gaveUp ? "gave" : "answer")),
+    how: day.clues.map((_clue, index) => {
+      const mark = state.how[index] ?? "";
+      return mark === "" ? "answer" : mark;
+    }),
     helped: {},
-    knownBeforeGiveUp: state.gaveUp ? 0 : null,
+    knownBeforeGiveUp: state.gaveUp ? (state.knownBeforeGiveUp ?? 0) : null,
     letters,
     reveals: { letters: 0, words: 0 },
     won: !state.gaveUp,
@@ -93,7 +96,9 @@ export const akrosstihLegacy: LegacyAdapter = {
     const state: AcrosticState = {
       gaveUp: old.gaveUp,
       guesses: Math.trunc(old.guesses),
+      how: old.how,
       known,
+      knownBeforeGiveUp: old.knownBeforeGiveUp === null ? null : Math.trunc(old.knownBeforeGiveUp),
       misses: Math.trunc(old.misses),
     };
     let summary = "";

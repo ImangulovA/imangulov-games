@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { guess, isComplete, newAcrosticState, normalize, parseFact } from "@/lib/games/acrostic";
+import {
+  giveUp,
+  guess,
+  isComplete,
+  newAcrosticState,
+  normalize,
+  parseFact,
+  shareSquares,
+} from "@/lib/games/acrostic";
 import type { AcrosticDay } from "@/lib/games/acrostic";
 
 // Fact "Ёж на ели": cells Е1 Ж2 Н3 А4 Е5 Л6 И7.
@@ -84,5 +92,22 @@ describe("Акросстих", () => {
     expect(guess(day, newAcrosticState(), "сасна", true).state.known).toEqual([1, 2, 3, 4, 5]);
     expect(guess(day, newAcrosticState(), "сасна", false).verdict).toBe("wait");
     expect(guess(DAY, newAcrosticState(), "жнеп", true).verdict).toBe("miss");
+  });
+
+  it("share squares tell a typed answer from one opened by fact words", () => {
+    const typed = guess(DAY, newAcrosticState(), "еил", true).state;
+    const words = ["на", "ели", "еж"].reduce(
+      (state, text) => guess(DAY, state, text, true).state,
+      typed,
+    );
+    expect(words.how).toEqual(["answer", "text"]);
+    expect(shareSquares(DAY, words)).toBe("🟩🟦");
+  });
+
+  it("giving up keeps the letters open before it and marks unsolved clues", () => {
+    const typed = guess(DAY, newAcrosticState(), "еил", true).state;
+    const given = giveUp(DAY, typed);
+    expect(given.knownBeforeGiveUp).toBe(3);
+    expect(shareSquares(DAY, given)).toBe("🟩⬛");
   });
 });

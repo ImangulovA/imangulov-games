@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { acrosticDaySchema, acrosticStateSchema, guess, giveUp, isComplete, newAcrosticState } from "@/lib/games/acrostic";
+import {
+  acrosticDaySchema,
+  acrosticStateSchema,
+  guess,
+  giveUp,
+  isComplete,
+  newAcrosticState,
+} from "@/lib/games/acrostic";
 import { akrosstihLegacy, akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
 import type { LegacyRecord } from "@/lib/legacy/storage";
 
@@ -68,7 +75,9 @@ describe("akrosstih legacy adapter", () => {
     expect(acrosticStateSchema.parse(entry?.state)).toEqual({
       gaveUp: false,
       guesses: 1,
+      how: ["answer", ""],
       known: [1, 2, 3],
+      knownBeforeGiveUp: null,
       misses: 2,
     });
   });

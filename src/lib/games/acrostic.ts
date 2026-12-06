@@ -24,7 +24,9 @@ export type AcrosticDay = z.infer<typeof acrosticDaySchema>;
 export const acrosticStateSchema = z.object({
   gaveUp: z.boolean(),
   guesses: z.number().int(),
+  how: z.array(z.string()).default([]),
   known: z.array(z.number().int()),
+  knownBeforeGiveUp: z.number().int().nullable().default(null),
   misses: z.number().int(),
 });
 export type AcrosticState = z.infer<typeof acrosticStateSchema>;
@@ -176,7 +178,7 @@ function targetsOf(day: AcrosticDay): Array<Target> {
  * @returns Empty state.
  */
 export function newAcrosticState(): AcrosticState {
-  return { gaveUp: false, guesses: 0, known: [], misses: 0 };
+  return { gaveUp: false, guesses: 0, how: [], known: [], knownBeforeGiveUp: null, misses: 0 };
 }
 
 /**
@@ -235,7 +237,57 @@ export function guess(
   const known = [...new Set([...state.known, ...fresh.flatMap((target) => target.cells)])].toSorted(
     (left, right) => left - right,
   );
-  return { state: { ...state, guesses: state.guesses + 1, known }, verdict: opened.kind };
+  let how = [...state.how];
+  const filled = [...state.known];
+  for (const target of fresh) {
+    filled.push(...target.cells);
+    how = markHow(day, how, filled, target.kind === "answer" ? "answer" : "text");
+  }
+  return { state: { ...state, guesses: state.guesses + 1, how, known }, verdict: opened.kind };
+}
+
+/**
+ * Records how each clue that has just become fully open was solved, as the original `how` list:
+ * "answer" when typed as its answer, "text" when opened by fact words or the key.
+ *
+ * @param day - The puzzle.
+ * @param how - Marks so far, one per clue ("" while unsolved).
+ * @param known - Open cells after the move.
+ * @param mark - Mark for clues solved by this move.
+ * @returns Marks after the move.
+ */
+function markHow(
+  day: AcrosticDay,
+  how: ReadonlyArray<string>,
+  known: ReadonlyArray<number>,
+  mark: string,
+): Array<string> {
+  return day.clues.map((clue, index) => {
+    const previous = how[index] ?? "";
+    if (previous !== "") {
+      return previous;
+    }
+    return clue.cells.every((cell) => known.includes(cell)) ? mark : "";
+  });
+}
+
+/**
+ * Builds the spoiler-free emoji row of the original share text, one square per clue.
+ *
+ * @param day - The puzzle.
+ * @param state - Finished state.
+ * @returns ⬛ given up, 🟦 opened by fact words or the key, 🟩 typed.
+ */
+export function shareSquares(day: AcrosticDay, state: AcrosticState): string {
+  return day.clues
+    .map((_clue, index) => {
+      const mark = state.how[index] ?? "";
+      if (mark === "gave") {
+        return "⬛";
+      }
+      return mark === "text" ? "🟦" : "🟩";
+    })
+    .join("");
 }
 
 /**
@@ -247,5 +299,9 @@ export function guess(
  */
 export function giveUp(day: AcrosticDay, state: AcrosticState): AcrosticState {
   const known = day.clues.flatMap((clue) => clue.cells).toSorted((left, right) => left - right);
-  return { ...state, gaveUp: true, known };
+  const how = day.clues.map((_clue, index) => {
+    const mark = state.how[index] ?? "";
+    return mark === "" ? "gave" : mark;
+  });
+  return { ...state, gaveUp: true, how, known, knownBeforeGiveUp: state.known.length };
 }
