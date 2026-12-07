@@ -84,6 +84,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   const [accountOpen, setAccountOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [celebrate, setCelebrate] = useState(false);
+  const [introLatch, setIntroLatch] = useState<boolean | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
 
@@ -108,20 +109,29 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   if (onboarding !== null) {
     if (revealed !== null) {
       phase = `reveal-${String(revealed)}`;
-    } else if (shouldShowRules(onboarding)) {
+    } else if (introLatch ?? shouldShowRules(onboarding)) {
       phase = "intro";
     } else {
       phase = open === -1 ? "end" : `puzzle-${String(open)}`;
     }
   }
 
+  const onboardingReady = onboarding !== null;
+  const firstIntro = onboarding !== null && shouldShowRules(onboarding);
+  useEffect(() => {
+    if (onboardingReady && introLatch === null) {
+      setIntroLatch(firstIntro);
+      if (firstIntro && player !== null) {
+        setPlayer({ ...player, rulesSeen: true });
+      }
+    }
+  }, [onboardingReady, introLatch, firstIntro, player, setPlayer]);
+
   const tutorial = useTutorial({
     active: phase === "intro",
     lesson: lessonOf("kotoryb"),
     onDone: () => {
-      if (player !== null) {
-        setPlayer({ ...player, rulesSeen: true });
-      }
+      setIntroLatch(false);
     },
     words: RU_TUTORIAL,
   });

@@ -24,7 +24,8 @@ import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
-import { entryOf, loadProgress } from "@/lib/games/progress";
+import { entryOf, loadProgress, playedDaysOf } from "@/lib/games/progress";
+import { shouldShowGameIntro } from "@/lib/onboarding";
 import type { HubGame } from "@/lib/hub/games";
 import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
@@ -172,14 +173,28 @@ export function GameShell(props: GameShellProps): ReactElement {
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
   const [replay, setReplay] = useState(false);
-  const intro = ready && (!rulesSeen || replay);
+  const [firstVisit, setFirstVisit] = useState<boolean | null>(null);
+  const progress = ready ? loadProgress() : null;
+  const firstIntro =
+    firstVisit ??
+    (progress !== null && shouldShowGameIntro(rulesSeen, playedDaysOf(progress, game.id)));
+  const intro = ready && (firstIntro || replay);
+  useEffect(() => {
+    if (ready && firstVisit === null) {
+      setFirstVisit(firstIntro);
+      if (firstIntro) {
+        onDismissRules();
+      }
+    }
+  }, [ready, firstVisit, firstIntro, onDismissRules]);
+  const closeIntro = (): void => {
+    setReplay(false);
+    setFirstVisit(false);
+  };
   const tutorial = useTutorial({
     active: intro,
     lesson: lessonOf(game.id),
-    onDone: () => {
-      setReplay(false);
-      onDismissRules();
-    },
+    onDone: closeIntro,
     words: words.tutorial,
   });
   const lessonShown = intro && tutorial.body !== null;
@@ -188,7 +203,6 @@ export function GameShell(props: GameShellProps): ReactElement {
     shown = lessonShown ? tutorial.phase : "intro";
   }
   const playing = ready && !intro;
-  const progress = ready ? loadProgress() : null;
   const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
   const unlocked = useAccount().user?.admin === true;
   const lastOpen = today === null ? null : lastOpenDay(dayRangeOf(game.id), today, unlocked);
@@ -240,7 +254,7 @@ export function GameShell(props: GameShellProps): ReactElement {
       </>
     );
     footer = (
-      <Button fullWidth className="kr-bubbles" onClick={onDismissRules}>
+      <Button fullWidth className="kr-bubbles" onClick={closeIntro}>
         {words.play}
       </Button>
     );

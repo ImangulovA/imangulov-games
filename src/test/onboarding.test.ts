@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import day271 from "../../public/days/day271.json";
 import { isAccepted } from "@/lib/game/answer";
+import { emptyProgress, playedDaysOf } from "@/lib/games/progress";
 import {
+  shouldShowGameIntro,
   shouldShowRules,
   shouldShowSignInPrompt,
   SIGN_IN_PROMPT_SNOOZE_MS,
@@ -18,6 +20,27 @@ describe("«Как играть»", () => {
 
   it("does not open again once seen", () => {
     expect(shouldShowRules({ ...newcomer, rulesSeen: true })).toBe(false);
+  });
+});
+
+describe("game lesson", () => {
+  it("opens by itself for a newcomer to the game", () => {
+    expect(shouldShowGameIntro(false, 0)).toBe(true);
+  });
+
+  it("does not open again once shown", () => {
+    expect(shouldShowGameIntro(true, 0)).toBe(false);
+  });
+
+  it("does not open for a player who already has days of the game", () => {
+    expect(shouldShowGameIntro(false, 1)).toBe(false);
+  });
+
+  it("counts only the days of that game", () => {
+    const entry = { finished: true, state: null, summary: "" };
+    const progress = { ...emptyProgress(), days: { anagram: { "3": entry, "4": entry } } };
+    expect(playedDaysOf(progress, "anagram")).toBe(2);
+    expect(playedDaysOf(progress, "krugozor")).toBe(0);
   });
 });
 

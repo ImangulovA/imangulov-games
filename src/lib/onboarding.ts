@@ -31,6 +31,18 @@ export function shouldShowRules(input: OnboardingInput): boolean {
 }
 
 /**
+ * A game's lesson opens by itself once per player: only if it was never shown in this game and the player has
+ * no days of it yet (days from the old design or from the account count as played).
+ *
+ * @param rulesSeen - Whether the lesson of this game was already shown.
+ * @param playedDays - Days of this game with any play.
+ * @returns Whether to open the lesson automatically.
+ */
+export function shouldShowGameIntro(rulesSeen: boolean, playedDays: number): boolean {
+  return !rulesSeen && playedDays === 0;
+}
+
+/**
  * The sign-in invitation is hidden from newcomers: it appears from the third played day, only while signed out,
  * and stays hidden for a week after «Позже».
  *

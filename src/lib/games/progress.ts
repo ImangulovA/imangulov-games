@@ -85,6 +85,17 @@ export function entryOf(progress: Readonly<Progress>, game: string, day: number)
 }
 
 /**
+ * Counts the days of a game the player has opened in this browser, old-design and account days included.
+ *
+ * @param progress - Saved progress.
+ * @param game - Game id.
+ * @returns Number of days with any play.
+ */
+export function playedDaysOf(progress: Readonly<Progress>, game: string): number {
+  return Object.keys(progress.days[game] ?? {}).length;
+}
+
+/**
  * Stores what the player did on a day of a game.
  *
  * @param progress - Saved progress.
