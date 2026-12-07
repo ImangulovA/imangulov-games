@@ -216,13 +216,6 @@ function ListView(props: {
             {won ? "🏆 День взят!" : "В этот раз не хватило орбов"}
           </p>
           <h2 className="pb-question">{total} из 12 орбов</h2>
-          <ShareButton
-            text={`${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов\n${row}`}
-            label="Поделиться"
-            copied="Скопировано!"
-            manual="Скопируйте результат вручную:"
-            onAnnounce={onAnnounce}
-          />
         </>
       ) : (
         <p className="pb-body">
@@ -233,6 +226,14 @@ function ListView(props: {
           </strong>
         </p>
       )}
+      <ShareButton
+        key={row}
+        text={`${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов\n${row}`}
+        label="Поделиться"
+        copied="Скопировано!"
+        manual="Скопируйте результат вручную:"
+        onAnnounce={onAnnounce}
+      />
       <ul className="kr-stack">
         {day.puzzles.map((quiz, index) => {
           const quizState = state.quizzes[index];
