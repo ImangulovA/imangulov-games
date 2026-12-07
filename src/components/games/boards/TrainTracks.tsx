@@ -14,6 +14,7 @@ import { useGameDay } from "@/hooks/use-game-day";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { tierEmoji } from "@/lib/games/share-rows";
 import {
+  autoEmptyCells,
   cellKey,
   cellSides,
   edgeKey,
@@ -121,6 +122,7 @@ function Board(props: BoardProps): ReactElement {
   const edges = new Set(state.edges);
   const locked = lockedEdges(day);
   const counts = trackCounts(day, edges);
+  const autoEmpty = autoEmptyCells(day, edges);
 
   const down = (event: PointerEvent<HTMLDivElement>): void => {
     const cell = cellAt(event.clientX, event.clientY);
@@ -220,7 +222,7 @@ function Board(props: BoardProps): ReactElement {
           const row = Math.floor(index / day.cols);
           const col = index % day.cols;
           const { sides, stubs } = cellSides(day, edges, row, col);
-          const blocked = state.blocked.includes(cellKey(row, col));
+          const blocked = state.blocked.includes(cellKey(row, col)) || autoEmpty.has(cellKey(row, col));
           const fork = sides.length > 2;
           return (
             <button

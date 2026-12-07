@@ -178,6 +178,27 @@ export function trackCounts(day: Readonly<TrackDay>, edges: ReadonlySet<string>)
 }
 
 /**
+ * Lists the cells shown as empty automatically: no rails, in a row or column that already has all its track.
+ *
+ * @param day - The day.
+ * @param edges - Rails drawn.
+ * @returns Keys of the cells to cross out.
+ */
+export function autoEmptyCells(day: Readonly<TrackDay>, edges: ReadonlySet<string>): Set<string> {
+  const counts = trackCounts(day, edges);
+  const crossed = new Set<string>();
+  for (let row = 0; row < day.rows; row += 1) {
+    for (let col = 0; col < day.cols; col += 1) {
+      const full = counts.rows[row] === day.rowClues[row] || counts.cols[col] === day.colClues[col];
+      if (full && cellSides(day, edges, row, col).sides.length === 0) {
+        crossed.add(cellKey(row, col));
+      }
+    }
+  }
+  return crossed;
+}
+
+/**
  * Tells whether the drawn rails are exactly the solution.
  *
  * @param day - The day.

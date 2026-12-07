@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  autoEmptyCells,
   cellSides,
   isTrackSolved,
   lockedEdges,
@@ -48,6 +49,13 @@ describe("Train Tracks", () => {
 
     expect(cellSides(DAY, new Set(state.edges), 3, 0).sides).toEqual(["N", "S"]);
     expect(trackCounts(DAY, new Set(state.edges)).rows).toEqual([0, 0, 1, 3]);
+  });
+
+  it("crosses out the empty cells of a row or column that already has all its track", () => {
+    const state = setRail(newTrackState(DAY), DAY, [0, 1, "E"], true);
+
+    expect([...autoEmptyCells(DAY, new Set(state.edges))]).toEqual(["0,0", "0,3"]);
+    expect(autoEmptyCells(DAY, new Set(newTrackState(DAY).edges)).size).toBe(0);
   });
 
   it("never erases a given rail", () => {
