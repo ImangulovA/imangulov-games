@@ -9,6 +9,7 @@ import {
   leftInGroups,
   lostAt,
   maskHint,
+  openFirst,
   sortCard,
   submitAnswer,
   triedPartners,
@@ -145,6 +146,14 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
 
   return (
     <section className="kr-match" aria-label="Соберите пары">
+      {playable ? (
+        <>
+          <div className="kr-pairs" ref={board}>
+            {column("left")}
+            {column("right")}
+          </div>
+        </>
+      ) : null}
       <div className="kr-match__done">
         <p className="kr-match__count">
           {solvedCount} / {quiz.left.length}
@@ -174,14 +183,6 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
           </ul>
         ) : null}
       </div>
-      {playable ? (
-        <>
-          <div className="kr-pairs" ref={board}>
-            {column("left")}
-            {column("right")}
-          </div>
-        </>
-      ) : null}
       {!playable && open.length > 0 ? (
         <div className="kr-match__done">
           <p className="kr-match__count">Не собрано</p>
@@ -304,7 +305,11 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
 
   return (
     <ol className="kr-stack">
-      {quiz.items.map((item, index) => {
+      {openFirst(quiz.items.length, state).map((index) => {
+        const item = quiz.items[index];
+        if (item === undefined) {
+          return null;
+        }
         const key = String(index);
         const solved = state.ok[key] === true;
         const wrong = state.guesses[key] ?? [];
@@ -397,7 +402,11 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
         ))}
       </p>
       <ul className="kr-sort">
-        {quiz.cards.map((card, index) => {
+        {openFirst(quiz.cards.length, state).map((index) => {
+          const card = quiz.cards[index];
+          if (card === undefined) {
+            return null;
+          }
           const result = state.ok[String(index)];
           const answered = result !== undefined || !playable;
           const extra = answered ? cardExtra(quiz.id, card.t) : null;

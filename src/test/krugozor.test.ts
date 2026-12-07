@@ -4,6 +4,7 @@ import {
   matches,
   maskHint,
   newKrugozorState,
+  openFirst,
   leftInGroups,
   orbParts,
   orbsOf,
@@ -148,5 +149,16 @@ describe("Кругозор", () => {
   it("a typo never changes the number", () => {
     expect(matches("Пётр II", "Пётр I")).toBe(false);
     expect(matches("Екатерина 2", "Екатерина I")).toBe(false);
+  });
+});
+
+describe("openFirst", () => {
+  it("keeps the original order while nothing is answered", () => {
+    expect(openFirst(3, { ...fresh, ok: {} })).toEqual([0, 1, 2]);
+  });
+
+  it("moves answered items, right or wrong, to the end in their own order", () => {
+    const state = { ...fresh, ok: { "0": true, "2": false } };
+    expect(openFirst(4, state)).toEqual([1, 3, 0, 2]);
   });
 });

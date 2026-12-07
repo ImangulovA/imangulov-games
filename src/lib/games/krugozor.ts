@@ -345,6 +345,20 @@ export function leftInGroups(
   );
 }
 
+/**
+ * Indexes of a quiz's items in display order: the ones still to answer first, the answered ones
+ * after them, each part in its original order, so finished items sink to the bottom.
+ *
+ * @param count - Number of items.
+ * @param state - Quiz state; an item is answered once `ok` has its index.
+ * @returns Item indexes, open first.
+ */
+export function openFirst(count: number, state: Readonly<QuizState>): Array<number> {
+  const all = Array.from({ length: count }, (_value, index) => index);
+  const answered = (index: number): boolean => state.ok[String(index)] !== undefined;
+  return [...all.filter((index) => !answered(index)), ...all.filter((index) => answered(index))];
+}
+
 /** Outcome of a typed answer. */
 export type Verdict = "right" | "wrong" | "repeat" | "ignored";
 
