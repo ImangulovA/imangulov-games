@@ -11,6 +11,7 @@ import {
 } from "@/design-system/reading-room/Icons";
 
 import { AccountControl } from "./AccountControl";
+import { FeedbackButton } from "./FeedbackButton";
 import type { AccountControlProps } from "./AccountControl";
 
 export interface KotorybHeaderProps extends AccountControlProps {
@@ -19,7 +20,7 @@ export interface KotorybHeaderProps extends AccountControlProps {
 }
 
 /**
- * Header of every Которыб page: back to all games, then rules, table of the day, statistics, archive and account.
+ * Header of every Которыб page: back to all games, then rules, table of the day, statistics, archive, feedback and account.
  *
  * @param props - Account state and the optional rules handler.
  * @returns The header.
@@ -56,6 +57,7 @@ export function KotorybHeader(props: KotorybHeaderProps): ReactElement {
           <Link className="pb-btn pb-btn--icon kr-navlink" to="/kotoryb/archive" aria-label="Архив">
             <IconCalendar />
           </Link>
+          <FeedbackButton />
           <AccountControl {...account} />
         </nav>
       </div>

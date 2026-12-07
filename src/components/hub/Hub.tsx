@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { AccountControl } from "@/components/game/AccountControl";
+import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
 import { Button } from "@/design-system/reading-room/Button";
@@ -84,10 +85,10 @@ export function Hub(): ReactElement {
             <h1 className="pb-title">Игры дня</h1>
             <p className="pb-body pb-muted">{now === null ? "\u00A0" : FULL_DATE.format(now)}</p>
           </div>
-          <AccountControl
-            open={accountOpen}
-            onOpenChange={setAccountOpen}
-          />
+          <div className="kr-hub__actions">
+            <FeedbackButton />
+            <AccountControl open={accountOpen} onOpenChange={setAccountOpen} />
+          </div>
         </header>
         <main id="main" className="kr-hub__main" tabIndex={-1}>
           <p className="pb-body kr-lead">

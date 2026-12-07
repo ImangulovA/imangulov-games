@@ -561,6 +561,44 @@ a.pb-btn:focus-visible {
   color: var(--pb-paper);
 }
 .kr-page,
+.kr-hub__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-2);
+}
+/* Feedback form (FeedbackButton.tsx). */
+.kr-feedback__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pb-space-2);
+}
+.kr-feedback__kind {
+  flex: 1 1 12rem;
+}
+.kr-feedback__kind[aria-pressed="true"],
+.kr-feedback__kind[aria-pressed="true"]:hover {
+  background: var(--pb-text);
+  color: var(--pb-paper);
+}
+.kr-feedback__warn {
+  margin: 0;
+  padding: var(--pb-space-2) var(--pb-space-3);
+  border-radius: var(--pb-r-md);
+  background: var(--pb-tint);
+  color: var(--pb-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+.kr-feedback__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.kr-feedback__captcha:empty {
+  display: none;
+}
 .kr-hub__main {
   flex: 1;
   display: flex;

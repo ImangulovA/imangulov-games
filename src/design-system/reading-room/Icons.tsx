@@ -117,3 +117,19 @@ export function IconCalendar(props: IconProps): ReactElement {
     </Icon>
   );
 }
+
+/**
+ * Feedback: a bug.
+ *
+ * @param props - Icon size.
+ * @returns Decorative icon.
+ */
+export function IconBug(props: IconProps): ReactElement {
+  return (
+    <Icon {...props}>
+      <rect x="8" y="7" width="8" height="13" rx="4" />
+      <path d="M9.5 7.5a2.5 2.5 0 0 1 5 0" />
+      <path d="M12 11v9M8 11H4M16 11h4M8 15.5H4.5M16 15.5h3.5M8.5 19l-3 2M15.5 19l3 2M9 5L7 3M15 5l2-2" />
+    </Icon>
+  );
+}

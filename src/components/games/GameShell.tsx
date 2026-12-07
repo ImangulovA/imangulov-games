@@ -9,6 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { FeedbackButton } from "@/components/game/FeedbackButton";
+import { EN_FEEDBACK, RU_FEEDBACK } from "@/components/game/feedback-words";
 import { Archive } from "@/components/games/Archive";
 import { Loader } from "@/components/games/Loader";
 import { Mascot } from "@/components/games/Mascot";
@@ -298,6 +300,7 @@ export function GameShell(props: GameShellProps): ReactElement {
                 >
                   <IconRules />
                 </Button>
+                <FeedbackButton words={words.lang === "en" ? EN_FEEDBACK : RU_FEEDBACK} />
               </div>
             </div>
           </header>
