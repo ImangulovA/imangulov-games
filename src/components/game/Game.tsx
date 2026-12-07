@@ -10,6 +10,7 @@ import { Confetti } from "@/design-system/reading-room/Confetti";
 import hook from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { useAccount } from "@/hooks/use-account";
+import { useDayAnalytics } from "@/hooks/use-day-analytics";
 import { usePlayer } from "@/hooks/use-player";
 import { decodeReveal, isAccepted } from "@/lib/game/answer";
 import { lenientMatch } from "@/lib/games/lenient";
@@ -20,6 +21,8 @@ import {
   dateKey,
   emptyRecord,
   GREAT_SCORE,
+  isFinished,
+  isStarted,
   pointsOf,
   recordOf,
 } from "@/lib/game/player";
@@ -95,6 +98,14 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   const ready =
     player !== null && now !== null && today !== null && dayIndex !== null && day !== undefined;
   const record = ready ? (recordOf(player, dayIndex) ?? emptyRecord(dayIndex === today)) : null;
+  useDayAnalytics(
+    "kotoryb",
+    ready ? dayIndex : null,
+    dayIndex !== null && dayIndex === today,
+    isStarted(record),
+    isFinished(record),
+    () => ({ ms: null, score: record === null ? null : pointsOf(record.results) }),
+  );
   const onboarding = ready
     ? {
         now,

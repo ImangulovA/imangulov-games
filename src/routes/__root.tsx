@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { useAccount } from "../hooks/use-account";
+import { identifyUser } from "../lib/analytics";
 import { siteIconHref } from "../lib/site-icon";
 
 function NotFoundComponent() {
@@ -127,7 +128,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useAccount();
+  const { user } = useAccount();
+  const userId = user?.id ?? null;
+  const admin = user?.admin === true;
+  useEffect(() => {
+    identifyUser(userId === null ? null : { admin, id: userId });
+  }, [userId, admin]);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -21,6 +21,7 @@ import { Button } from "@/design-system/reading-room/Button";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { useAccount } from "@/hooks/use-account";
+import { dayOutcomeOf, useDayAnalytics } from "@/hooks/use-day-analytics";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
@@ -214,6 +215,14 @@ export function GameShell(props: GameShellProps): ReactElement {
   const resultsRoute: ResultsRoute | null =
     game.route === null || game.route === "/kotoryb" ? null : `${game.route}/results`;
   useDayStatsEvents(resultsSpec, day, dayEntry !== null, dayDone);
+  useDayAnalytics(
+    game.id,
+    progress === null ? null : day,
+    day !== null && day === today,
+    dayEntry !== null,
+    dayDone,
+    () => dayOutcomeOf(resultsSpec, day),
+  );
   const legacyId = LEGACY_ADAPTERS.find((adapter) => adapter.game === game.id)?.legacyId;
   const streak =
     dayDone && today !== null && legacyId !== undefined && END_SCREEN_STREAK.has(game.id)

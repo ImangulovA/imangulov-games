@@ -7,6 +7,7 @@ import { cssVars } from "@/design-system/reading-room/css-vars";
 import { Reaction } from "@/design-system/reading-room/Reaction";
 import { decodeReveal, wikiUrl } from "@/lib/game/answer";
 import { useDayAggregates, useDayPlace } from "@/hooks/use-results";
+import { track } from "@/lib/analytics";
 import type { Day } from "@/lib/game/day";
 import { articleShares, kotorybDayResult } from "@/lib/game/others";
 import { formatPoints, GREAT_SCORE, pointsOf } from "@/lib/game/player";
@@ -73,6 +74,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
 
   const share = async (): Promise<void> => {
+    track("result_shared", { kind: "text" });
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);

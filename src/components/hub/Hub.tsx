@@ -10,6 +10,7 @@ import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
+import { track } from "@/lib/analytics";
 import { currentDay } from "@/lib/game/calendar";
 import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
@@ -66,6 +67,7 @@ export function Hub(): ReactElement {
     if (text === "") {
       return;
     }
+    track("result_shared", { kind: "hub" });
     try {
       await navigator.clipboard.writeText(text);
       setMessage("Результаты скопированы.");

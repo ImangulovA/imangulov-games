@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactElement } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
+import { track } from "@/lib/analytics";
 
 export interface ShareButtonProps {
   /** Text to copy. */
@@ -28,6 +29,7 @@ export function ShareButton(props: ShareButtonProps): ReactElement {
   const [fallback, setFallback] = useState(false);
 
   const share = async (): Promise<void> => {
+    track("result_shared", { kind: "text" });
     try {
       await navigator.clipboard.writeText(text);
       setDone(true);

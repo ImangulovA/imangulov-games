@@ -8,6 +8,7 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
+import { track } from "@/lib/analytics";
 import { cx } from "@/design-system/reading-room/cx";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
@@ -241,6 +242,7 @@ function paletteOf(node: Element): RoutePalette {
 }
 
 async function sendPicture(file: File): Promise<string> {
+  track("result_shared", { kind: "postcard" });
   const phone = window.matchMedia("(pointer: coarse)").matches;
   if (phone && navigator.canShare({ files: [file] })) {
     try {
