@@ -582,3 +582,61 @@ export function matchExact(text: string, cities: ReadonlyArray<City>): City | nu
     null
   );
 }
+
+/** A city dot where it stands on the map, in map units. */
+export interface MapSpot {
+  /** The city. */
+  city: City;
+  /** Horizontal place on the map. */
+  x: number;
+  /** Vertical place on the map. */
+  y: number;
+  /** True for a city already on the route. */
+  been: boolean;
+}
+
+/** What a click on the map lands on. */
+export type MapHit = { kind: "pick"; city: City } | { kind: "been"; city: City } | { kind: "none" };
+
+/**
+ * Decides what a click on the map picks: the nearest city not yet on the route within reach.
+ * A click right on a route city, closer to it than to any other, reports that city instead,
+ * and so does a click with only route cities in reach, so the map can say why nothing was picked.
+ *
+ * @param spots - City dots on the visible side of the map.
+ * @param x - Horizontal place of the click, in map units.
+ * @param y - Vertical place of the click, in map units.
+ * @param reach - Farthest distance from the click to a dot that still counts, in map units.
+ * @param onDot - Distance within which a click counts as right on a dot, in map units.
+ * @returns The city to pick, the route city clicked again, or nothing.
+ */
+export function hitOnMap(
+  spots: ReadonlyArray<MapSpot>,
+  x: number,
+  y: number,
+  reach: number,
+  onDot: number,
+): MapHit {
+  let pick: MapSpot | null = null;
+  let pickAway = reach;
+  let been: MapSpot | null = null;
+  let beenAway = reach;
+  for (const spot of spots) {
+    const away = Math.hypot(spot.x - x, spot.y - y);
+    if (spot.been && away <= beenAway) {
+      been = spot;
+      beenAway = away;
+    } else if (!spot.been && away <= pickAway) {
+      pick = spot;
+      pickAway = away;
+    }
+  }
+  const onBeen = been !== null && beenAway <= onDot && beenAway < pickAway;
+  if (pick !== null && !onBeen) {
+    return { city: pick.city, kind: "pick" };
+  }
+  if (been !== null) {
+    return { city: been.city, kind: "been" };
+  }
+  return { kind: "none" };
+}

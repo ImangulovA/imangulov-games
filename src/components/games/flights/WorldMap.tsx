@@ -8,12 +8,13 @@ import {
 } from "d3-geo";
 import type { GeoProjection } from "d3-geo";
 import { useEffect, useMemo, useState } from "react";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { z } from "zod";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cx } from "@/design-system/reading-room/cx";
-import type { City } from "@/lib/games/flights";
+import { hitOnMap } from "@/lib/games/flights";
+import type { City, MapSpot } from "@/lib/games/flights";
 
 const point = z.tuple([z.number(), z.number()]);
 
@@ -32,7 +33,18 @@ const HEIGHT = 400;
 const GLOBE_SCALE = 192;
 const PAD = 4;
 const QUARTER_TURN = Math.PI / 2;
+/* A click picks a dot within this many map units, or within a fingertip on screen when that is farther. */
 const REACH_PX = 22;
+/* Radius of a fingertip in screen pixels: a 48 px target, above the 44 px minimum. */
+const FINGER_PX = 24;
+/* A click this close to a route city, in screen pixels, means that city: the map says so instead of picking a neighbour. */
+const ON_DOT_PX = 8;
+const MISS_SHOW_MS = 1600;
+const MISS_HINT_GAP = 22;
+const MISS_HINT_ROOM = 56;
+/* The note is at most 60% of the map wide, so its centre stays within 30-70% to keep it inside. */
+const MISS_HINT_EDGE_PCT = 70;
+const PERCENT = 100;
 /* The plane of the original game, nose to the right. */
 const PLANE =
   "M11 0L4 -2L-1 -10L-4 -10L-1 -2L-7 -2L-10 -5L-12 -5L-10 0L-12 5L-10 5L-7 2L-1 2L-4 10L-1 10L4 2Z";
@@ -74,6 +86,9 @@ type Anchor = "start" | "middle" | "end";
 type Label = { city: City; x: number; y: number; anchor: Anchor };
 
 type Box = { left: number; top: number; right: number; bottom: number };
+
+/* A click that picked nothing: where it landed, in map units, and what to say. */
+type Miss = { x: number; y: number; text: string; at: number };
 
 const LABEL_SPOTS: ReadonlyArray<{ dx: number; dy: number; anchor: Anchor }> = [
   { anchor: "start", dx: LABEL_GAP_PX, dy: 4 },
@@ -158,6 +173,26 @@ function placeLabels(points: ReadonlyArray<{ city: City; xy: [number, number] }>
 }
 
 /**
+ * Puts the note about a missed click just above the click, or below it near the top edge, kept inside the map.
+ *
+ * @param miss - The missed click.
+ * @returns Position of the note within the map frame.
+ */
+function hintPlace(miss: Miss): CSSProperties {
+  const above = miss.y > MISS_HINT_ROOM;
+  const left = Math.min(
+    MISS_HINT_EDGE_PCT,
+    Math.max(PERCENT - MISS_HINT_EDGE_PCT, (miss.x / WIDTH) * PERCENT),
+  );
+  const top = ((above ? miss.y - MISS_HINT_GAP : miss.y + MISS_HINT_GAP) / HEIGHT) * PERCENT;
+  return {
+    left: `${String(left)}%`,
+    top: `${String(top)}%`,
+    translate: above ? "-50% -100%" : "-50% 0",
+  };
+}
+
+/**
  * The world as a globe or a flat Equal Earth map, with the route and pickable city dots.
  *
  * @param props - Map data and the route.
@@ -168,6 +203,7 @@ export function WorldMap(props: WorldMapProps): ReactElement {
   const [flat, setFlat] = useState(false);
   const [settled, setSettled] = useState(current);
   const [progress, setProgress] = useState(0);
+  const [miss, setMiss] = useState<Miss | null>(null);
   const flying = settled.idx !== current.idx;
   const between = useMemo(
     () => geoInterpolate([settled.lon, settled.lat], [current.lon, current.lat]),
@@ -201,6 +237,19 @@ export function WorldMap(props: WorldMapProps): ReactElement {
       cancelAnimationFrame(frame);
     };
   }, [settled, current]);
+
+  /* The mark of a missed click fades on its own. */
+  useEffect(() => {
+    const timer =
+      miss === null
+        ? 0
+        : window.setTimeout(() => {
+            setMiss(null);
+          }, MISS_SHOW_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [miss]);
 
   const [lon, lat] = flying ? between(progress) : [current.lon, current.lat];
 
@@ -280,6 +329,10 @@ export function WorldMap(props: WorldMapProps): ReactElement {
     const hidden = !flat && geoDistance([city.lon, city.lat], [lon, lat]) > QUARTER_TURN;
     return hidden ? null : projection([city.lon, city.lat]);
   };
+  const spotOf = (city: City, been: boolean): Array<MapSpot> => {
+    const xy = place(city);
+    return xy === null ? [] : [{ been, city, x: xy[0], y: xy[1] }];
+  };
 
   const marked = [
     ...visited,
@@ -338,6 +391,17 @@ export function WorldMap(props: WorldMapProps): ReactElement {
               {label.city.name}
             </text>
           ))}
+          {miss === null ? null : (
+            <g key={miss.at}>
+              <circle className="kr-map__miss" cx={miss.x} cy={miss.y} r={6} />
+              <circle
+                className="kr-map__miss kr-map__miss--ripple"
+                cx={miss.x}
+                cy={miss.y}
+                r={14}
+              />
+            </g>
+          )}
         </svg>
         <button
           type="button"
@@ -350,21 +414,40 @@ export function WorldMap(props: WorldMapProps): ReactElement {
             const unit = WIDTH / box.width;
             const x = (event.clientX - box.left) * unit;
             const y = (event.clientY - box.top) * unit;
-            let nearest: City | null = null;
-            let reach = REACH_PX * unit;
-            for (const city of dots) {
-              const xy = place(city);
-              const away = xy === null ? Infinity : Math.hypot(xy[0] - x, xy[1] - y);
-              if (away < reach && !visited.some((each) => each.idx === city.idx)) {
-                nearest = city;
-                reach = away;
-              }
-            }
-            if (nearest !== null) {
-              onPick(nearest);
+            const spots = [
+              ...dots
+                .filter((city) => !visited.some((each) => each.idx === city.idx))
+                .flatMap((city) => spotOf(city, false)),
+              ...visited.flatMap((city) => spotOf(city, true)),
+            ];
+            const hit = hitOnMap(
+              spots,
+              x,
+              y,
+              Math.max(REACH_PX, FINGER_PX * unit),
+              ON_DOT_PX * unit,
+            );
+            if (hit.kind === "pick") {
+              setMiss(null);
+              onPick(hit.city);
+            } else {
+              setMiss({
+                at: event.timeStamp,
+                text:
+                  hit.kind === "been" ? `Здесь вы уже были: ${hit.city.name}` : "Рядом нет городов",
+                x,
+                y,
+              });
             }
           }}
         />
+        <p
+          className="kr-map__hint"
+          role="status"
+          style={miss === null ? undefined : hintPlace(miss)}
+        >
+          {miss?.text}
+        </p>
       </div>
       <Button
         variant="ghost"
