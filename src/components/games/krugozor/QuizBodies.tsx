@@ -108,11 +108,12 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
 
   const column = (side: Side): ReactElement => {
     const labels = side === "left" ? quiz.left : quiz.right;
+    const name = quiz.cols?.[side === "left" ? 0 : 1] ?? COLUMN[side].name;
     return (
-      <div className={cx("kr-col", `kr-col--${side}`)} role="group" aria-label={COLUMN[side].name}>
+      <div className={cx("kr-col", `kr-col--${side}`)} role="group" aria-label={name}>
         <p className="kr-col__head" aria-hidden="true">
           <span className="kr-col__tag">{COLUMN[side].tag}</span>
-          {COLUMN[side].name}
+          {name}
         </p>
         {(side === "left" ? quiz.lorder : quiz.rorder)
           .filter((index) => state.ok[String(index)] !== true)
