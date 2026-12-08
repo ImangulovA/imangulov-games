@@ -14,7 +14,7 @@ import { hubGame } from "@/lib/hub/games";
 import type { GameRoute } from "@/lib/hub/games";
 import { readLegacyDay } from "@/lib/legacy/storage";
 import type { ResultRow, ResultsFilter } from "@/lib/results/client";
-import { dayResultOf, RESULTS_GAMES } from "@/lib/results/games";
+import { dayResultOf, RESULTS_GAMES, tableColsOf } from "@/lib/results/games";
 import type { ResultsGame } from "@/lib/results/games";
 
 import { Loader } from "./Loader";
@@ -139,16 +139,6 @@ function rowKey(row: Readonly<ResultRow>, index: number): string {
   return `${row.tag}-${String(row.place ?? "x")}-${String(index)}`;
 }
 
-function colKeysOf(rows: ReadonlyArray<ResultRow>): Array<string> {
-  const keys = new Set<string>();
-  for (const row of rows) {
-    for (const key of Object.keys(row.cols ?? {})) {
-      keys.add(key);
-    }
-  }
-  return [...keys];
-}
-
 function Row(props: {
   row: ResultRow;
   spec: ResultsGame;
@@ -182,7 +172,7 @@ function Row(props: {
 function Table(props: TableProps): ReactElement {
   const { spec, words, day, rows, mine } = props;
   const pinned = mine !== null && !rows.some((row) => row.me) ? mine : null;
-  const cols = colKeysOf(pinned === null ? rows : [...rows, pinned]);
+  const cols = tableColsOf(spec, pinned === null ? rows : [...rows, pinned]);
   return (
     <div className="kr-tablewrap" role="region" aria-label={words.title} tabIndex={0}>
       <table className="kr-table">

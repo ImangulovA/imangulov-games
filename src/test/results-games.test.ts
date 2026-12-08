@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dayResultOf, RESULTS_GAMES } from "@/lib/results/games";
+import { dayResultOf, RESULTS_GAMES, tableColsOf } from "@/lib/results/games";
 
 function spec(game: string) {
   const found = RESULTS_GAMES.get(game);
@@ -52,5 +52,14 @@ describe("results of the seven games, as each original GAME.scoreOf / resultCols
       score: -5,
     });
     expect(dayResultOf(spec("kuda-letim"), { finished: false })).toBeNull();
+  });
+
+  it("hides the hints column of the acrostic table but keeps it for other games", () => {
+    const rows = [{ cols: { Подсказки: "0+0" } }, { cols: null }, { cols: { Подсказки: "1+0" } }];
+    expect(tableColsOf(spec("akrosstih"), rows)).toEqual([]);
+    expect(tableColsOf(spec("kuda-letim"), [{ cols: { Подсказки: "2" } }])).toEqual(["Подсказки"]);
+    expect(tableColsOf(spec("krugozor"), [{ cols: { Викторины: "3·2" } }, { cols: {} }])).toEqual([
+      "Викторины",
+    ]);
   });
 });
