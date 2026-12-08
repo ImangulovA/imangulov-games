@@ -53,13 +53,21 @@ describe("Battleships", () => {
 
   it("cycles a cell ship, water, empty and never changes a given cell", () => {
     const empty: FleetState = { done: false, ship: [], water: [] };
-    const ship = cycleCell(empty, DAY, "3,3");
-    const water = cycleCell(ship, DAY, "3,3");
+    const ship = cycleCell(empty, DAY, "3,1");
+    const water = cycleCell(ship, DAY, "3,1");
 
-    expect(ship.ship).toEqual(["3,3"]);
-    expect(water.water).toEqual(["3,3"]);
-    expect(cycleCell(water, DAY, "3,3")).toEqual(empty);
+    expect(ship.ship).toEqual(["3,1"]);
+    expect(water.water).toEqual(["3,1"]);
+    expect(cycleCell(water, DAY, "3,1")).toEqual(empty);
     expect(cycleCell(empty, DAY, "0,0")).toBe(empty);
+  });
+
+  it("skips the empty step where the cell would still show automatic water", () => {
+    // Row 1 needs no ships, so an empty cell there already shows water.
+    const water: FleetState = { done: false, ship: [], water: ["1,3"] };
+
+    expect(cycleCell(water, DAY, "1,3").ship).toEqual(["1,3"]);
+    expect(cycleCell(water, DAY, "1,3").water).toEqual([]);
   });
 });
 
