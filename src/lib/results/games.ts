@@ -32,8 +32,10 @@ export interface ResultsGame {
 }
 
 const blobSchema = z.looseObject({
+  correct: z.number().optional(),
   flights: z.number().optional(),
   gaveUp: z.boolean().optional(),
+  hearts: z.number().optional(),
   hints: z.number().optional(),
   hintsUsed: z.array(z.number()).optional(),
   marks: z.string().optional(),
@@ -52,6 +54,26 @@ const LETTER_PENALTY_S = 30;
 const WORD_PENALTY_S = 90;
 const SECOND = 1000;
 const BATTLESHIPS_MAX = 50;
+
+/**
+ * Кругозор table columns the server also ranks by (games-accounts `RANK['krugozor-ru'].ties`): after orbs, more
+ * hearts kept, then more right answers, then less time. Keep the captions in sync with the server.
+ */
+export const KRUGOZOR_TIES = { correct: "Верно", hearts: "Сердца" } as const;
+
+function krugozorCols(result: Readonly<Blob>): Record<string, string> | null {
+  if (result.per === undefined) {
+    return null;
+  }
+  const cols = new Map([["Викторины", result.per.join("·")]]);
+  if (result.hearts !== undefined) {
+    cols.set(KRUGOZOR_TIES.hearts, String(result.hearts));
+  }
+  if (result.correct !== undefined) {
+    cols.set(KRUGOZOR_TIES.correct, String(result.correct));
+  }
+  return Object.fromEntries(cols);
+}
 
 const defaultOutcome = (result: Readonly<Blob>): DayResult["outcome"] =>
   result.gaveUp === true || result.won === false ? "gave_up" : "solved";
@@ -118,8 +140,7 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       stats: { api: "https://battleships-stats.ru-catfishing.workers.dev", game: "battleships" },
     },
     krugozor: {
-      colsOf: (result: Readonly<Blob>) =>
-        result.per === undefined ? null : { Викторины: result.per.join("·") },
+      colsOf: krugozorCols,
       formatScore: String,
       lang: "ru",
       legacyId: "krugozor-ru",
