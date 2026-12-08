@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactElement, SubmitEvent } from "react";
+import type { AnimationEvent, ReactElement, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import {
+  forcedCards,
   isPlayable,
+  lastPair,
   leftInGroups,
   lostAt,
   maskHint,
   openFirst,
   sortCard,
+  sortForced,
   submitAnswer,
   triedPartners,
   tryPair,
@@ -76,6 +79,15 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
   const solvedCount = solved.length;
   const seen = useRef(solvedCount);
   const tried = picked === null ? [] : triedPartners(state, picked.side, picked.index);
+  const last = lastPair(quiz, state);
+  const join = (event: AnimationEvent<HTMLButtonElement>): void => {
+    if (last !== null && event.target === event.currentTarget) {
+      onChange(
+        tryPair(quiz, state, last, last),
+        `Последняя пара собрана: ${quiz.left[last] ?? ""}, ${quiz.right[last] ?? ""}`,
+      );
+    }
+  };
 
   useEffect(() => {
     if (seen.current !== solvedCount) {
@@ -85,6 +97,9 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
   }, [solvedCount]);
 
   const pick = (side: Side, index: number): void => {
+    if (last !== null) {
+      return;
+    }
     setMissed(null);
     if (picked === null || picked.side === side) {
       setPicked(picked?.side === side && picked.index === index ? null : { index, side });
@@ -127,7 +142,9 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
                   "pb-chip kr-option",
                   isTried && "kr-option--tried",
                   isMissed && "kr-option--miss",
+                  index === last && "kr-option--join",
                 )}
+                onAnimationEnd={side === "left" && index === last ? join : undefined}
                 aria-pressed={picked?.side === side && picked.index === index}
                 disabled={isTried}
                 onClick={() => {
@@ -392,6 +409,12 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
   const playable = isPlayable(state);
   const left = leftInGroups(quiz, state);
   const source = extrasSource(quiz.id);
+  const forced = forcedCards(quiz, state);
+  const settleForced = (event: AnimationEvent<HTMLLIElement>): void => {
+    if (event.target === event.currentTarget) {
+      onChange(sortForced(quiz, state), "Остальные карточки засчитаны");
+    }
+  };
   return (
     <>
       <p className="kr-left" aria-label="Осталось">
@@ -408,8 +431,9 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
             return null;
           }
           const result = state.ok[String(index)];
-          const answered = result !== undefined || !playable;
-          const extra = answered ? cardExtra(quiz.id, card.t) : null;
+          const isForced = forced.includes(index);
+          const answered = result !== undefined || !playable || isForced;
+          const extra = answered && !isForced ? cardExtra(quiz.id, card.t) : null;
           return (
             <li
               key={card.t}
@@ -417,7 +441,10 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
                 "kr-sortrow",
                 result === true && "kr-sortrow--win",
                 result === false && "kr-sortrow--miss",
+                isForced && "kr-sortrow--forced",
               )}
+              style={isForced ? cssVars({ "--kr-step": String(forced.indexOf(index)) }) : undefined}
+              onAnimationEnd={index === forced.at(-1) ? settleForced : undefined}
             >
               <span className="kr-sortrow__text">{card.t}</span>
               {answered ? (

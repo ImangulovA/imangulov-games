@@ -440,3 +440,96 @@ export function maskHint(answer: string, misses: number): string {
     return "_";
   }).join(" ");
 }
+
+/**
+ * Cards of a sorting quiz that need no choice any more: once every card still to sort belongs to one group,
+ * each of them can only go there.
+ *
+ * @param quiz - Sorting quiz.
+ * @param state - Quiz state.
+ * @returns Indexes of those cards; empty while two groups still have cards, before the first card is sorted,
+ *   or when the quiz takes no answers.
+ */
+export function forcedCards(
+  quiz: Readonly<Extract<Quiz, { engine: "groups" }>>,
+  state: Readonly<QuizState>,
+): Array<number> {
+  if (!isPlayable(state) || Object.keys(state.ok).length === 0) {
+    return [];
+  }
+  const open: Array<number> = [];
+  const groups = new Set<number>();
+  quiz.cards.forEach((card, index) => {
+    if (state.ok[String(index)] === undefined) {
+      open.push(index);
+      groups.add(card.g);
+    }
+  });
+  return groups.size === 1 ? open : [];
+}
+
+/**
+ * Puts every forced card (see {@link forcedCards}) into its group as a right answer, at no cost.
+ *
+ * @param quiz - Sorting quiz.
+ * @param state - Quiz state.
+ * @returns New state; unchanged when no card is forced.
+ */
+export function sortForced(
+  quiz: Readonly<Extract<Quiz, { engine: "groups" }>>,
+  state: Readonly<QuizState>,
+): QuizState {
+  const forced = forcedCards(quiz, state);
+  if (forced.length === 0) {
+    return state;
+  }
+  const ok = { ...state.ok };
+  for (const index of forced) {
+    ok[String(index)] = true;
+  }
+  return settle(quiz, { ...state, ok });
+}
+
+/**
+ * The pair of a matching quiz that is left when all others are found: it needs no choice.
+ *
+ * @param quiz - Matching quiz.
+ * @param state - Quiz state.
+ * @returns Its index (the same on both sides), or null while two or more pairs are open, before the first pair
+ *   is found, or when the quiz takes no answers.
+ */
+export function lastPair(
+  quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>,
+  state: Readonly<QuizState>,
+): number | null {
+  if (!isPlayable(state) || correctCount(state) === 0) {
+    return null;
+  }
+  const open = quiz.lorder.filter((index) => state.ok[String(index)] !== true);
+  return open.length === 1 ? (open[0] ?? null) : null;
+}
+
+/**
+ * Counts the orbs of a whole day.
+ *
+ * @param day - The day.
+ * @param state - What the player did.
+ * @returns Orbs, 0 to 12.
+ */
+export function dayOrbs(day: Readonly<KrugozorDay>, state: Readonly<KrugozorState>): number {
+  return day.puzzles.reduce((sum, quiz, index) => {
+    const each = state.quizzes[index];
+    return each === undefined ? sum : sum + orbsOf(quiz, each);
+  }, 0);
+}
+
+/**
+ * Tells whether the day is taken: enough orbs, whether or not every quiz is over.
+ *
+ * @param day - The day.
+ * @param state - What the player did.
+ * @returns True from {@link WIN_ORBS} orbs on.
+ */
+export function dayWon(day: Readonly<KrugozorDay>, state: Readonly<KrugozorState>): boolean {
+  return dayOrbs(day, state) >= WIN_ORBS;
+}

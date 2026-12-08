@@ -1850,6 +1850,45 @@ a.pb-btn:focus-visible {
     animation: none;
   }
 }
+/* A pair or cards that need no choice settle by themselves; the game saves them when the animation ends. */
+.kr-col .kr-option--join {
+  animation: kr-join-left 0.6s var(--pb-ease) 0.15s both;
+}
+.kr-col--right .kr-option--join {
+  animation-name: kr-join-right;
+}
+@keyframes kr-join-left {
+  to {
+    transform: translateX(calc(var(--pb-space-4) / 2));
+    border-color: var(--pb-ok);
+    background: color-mix(in oklab, var(--pb-ok) 30%, var(--pb-paper));
+  }
+}
+@keyframes kr-join-right {
+  to {
+    transform: translateX(calc(var(--pb-space-4) / -2));
+    border-color: var(--pb-ok);
+    background: color-mix(in oklab, var(--pb-ok) 30%, var(--pb-paper));
+  }
+}
+.kr-sortrow--forced {
+  animation: kr-forced 0.45s var(--pb-ease) calc(0.15s + var(--kr-step, 0) * 0.08s) both;
+}
+@keyframes kr-forced {
+  from {
+    background: var(--pb-surface);
+  }
+  to {
+    background: color-mix(in oklab, var(--pb-ok) 22%, var(--pb-surface));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-col .kr-option--join,
+  .kr-sortrow--forced {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
 .kr-option {
   width: 100%;
   min-height: 44px;

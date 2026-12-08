@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  dayOrbs,
+  dayWon,
+  forcedCards,
+  lastPair,
   matches,
   maskHint,
   newKrugozorState,
@@ -9,6 +13,7 @@ import {
   orbParts,
   orbsOf,
   sortCard,
+  sortForced,
   submitAnswer,
   thresholds,
   triedPartners,
@@ -160,5 +165,63 @@ describe("openFirst", () => {
   it("moves answered items, right or wrong, to the end in their own order", () => {
     const state = { ...fresh, ok: { "0": true, "2": false } };
     expect(openFirst(4, state)).toEqual([1, 3, 0, 2]);
+  });
+});
+
+describe("cards and pairs that need no choice", () => {
+  it("sorts the rest of the cards once one group is used up, as right answers at no cost", () => {
+    if (groups?.engine !== "groups" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    expect(forcedCards(groups, fresh)).toEqual([]);
+    let state = sortCard(groups, fresh, 1, false);
+    for (const index of [3, 5, 7, 9, 11]) {
+      state = sortCard(groups, state, index, true);
+    }
+    expect(leftInGroups(groups, state)).toEqual([6, 0]);
+    expect(forcedCards(groups, state)).toEqual([0, 2, 4, 6, 8, 10]);
+    const filled = sortForced(groups, state);
+    expect(filled.hearts).toBe(2);
+    expect(filled.done).toBe(true);
+    expect(Object.values(filled.ok).filter(Boolean)).toHaveLength(11);
+  });
+
+  it("forces nothing while both groups still have cards", () => {
+    if (groups?.engine !== "groups" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    const state = sortCard(groups, fresh, 0, true);
+    expect(forcedCards(groups, state)).toEqual([]);
+    expect(sortForced(groups, state)).toBe(state);
+  });
+
+  it("finds the last open pair only after the others are found", () => {
+    if (pairs?.engine !== "pairs" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    expect(lastPair(pairs, fresh)).toBeNull();
+    const one = tryPair(pairs, fresh, 0, 0);
+    expect(lastPair(pairs, one)).toBeNull();
+    const two = tryPair(pairs, one, 2, 2);
+    expect(lastPair(pairs, two)).toBe(1);
+    const all = tryPair(pairs, two, 1, 1);
+    expect(all.done).toBe(true);
+    expect(lastPair(pairs, all)).toBeNull();
+  });
+});
+
+describe("dayWon", () => {
+  it("takes the day from six orbs on, even with a quiz not over", () => {
+    const day: KrugozorDay = { puzzles: [DAY.puzzles[1], DAY.puzzles[1], DAY.puzzles[1]].flatMap((quiz) => (quiz === undefined ? [] : [quiz])) };
+    const start = newKrugozorState(day);
+    const ten = Object.fromEntries(Array.from({ length: 10 }, (_, index) => [String(index), true]));
+    const five = Object.fromEntries(Array.from({ length: 5 }, (_, index) => [String(index), true]));
+    const state = {
+      quizzes: start.quizzes.map((quiz, index) => ({ ...quiz, ok: index === 0 ? ten : five })),
+    };
+    expect(dayOrbs(day, state)).toBe(3 + 2 + 2);
+    expect(state.quizzes.every((quiz) => quiz.done)).toBe(false);
+    expect(dayWon(day, state)).toBe(true);
+    expect(dayWon(day, start)).toBe(false);
   });
 });

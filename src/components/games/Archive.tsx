@@ -38,6 +38,8 @@ export interface ArchiveProps {
   last: number;
   /** Saved progress, for the colour of each day. */
   progress: Progress;
+  /** Days coloured as finished although not finished: taken by score (`useTakenDays`). */
+  taken?: ReadonlySet<number>;
   /** Words. */
   words: ArchiveWords;
   /** Whether to show links to the days next to the one on screen; true when left out. */
@@ -52,7 +54,7 @@ const MONDAY = { day: 5, month: 0, year: 2026 };
 
 /**
  * The archive of a game: every day as a calendar, plus the days next to the one on screen.
- * Colour tells finished and started days apart.
+ * Colour tells finished (or taken) and started days apart.
  *
  * @param props - Game, days and progress.
  * @returns The archive.
@@ -107,7 +109,7 @@ export function Archive(props: ArchiveProps): ReactElement {
                   return <span key={key} />;
                 }
                 const entry = entryOf(progress, game.id, cell.index);
-                const finished = entry?.finished === true;
+                const finished = entry?.finished === true || props.taken?.has(cell.index) === true;
                 const started = entry !== null && !finished;
                 const future = cell.index > today;
                 let note = future ? `, ${words.future}` : "";
