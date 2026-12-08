@@ -508,3 +508,28 @@ export function lastPair(
   const open = quiz.lorder.filter((index) => state.ok[String(index)] !== true);
   return open.length === 1 ? (open[0] ?? null) : null;
 }
+
+/**
+ * Counts the orbs of a whole day.
+ *
+ * @param day - The day.
+ * @param state - What the player did.
+ * @returns Orbs, 0 to 12.
+ */
+export function dayOrbs(day: Readonly<KrugozorDay>, state: Readonly<KrugozorState>): number {
+  return day.puzzles.reduce((sum, quiz, index) => {
+    const each = state.quizzes[index];
+    return each === undefined ? sum : sum + orbsOf(quiz, each);
+  }, 0);
+}
+
+/**
+ * Tells whether the day is taken: enough orbs, whether or not every quiz is over.
+ *
+ * @param day - The day.
+ * @param state - What the player did.
+ * @returns True from {@link WIN_ORBS} orbs on.
+ */
+export function dayWon(day: Readonly<KrugozorDay>, state: Readonly<KrugozorState>): boolean {
+  return dayOrbs(day, state) >= WIN_ORBS;
+}

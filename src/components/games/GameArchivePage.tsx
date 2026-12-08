@@ -5,6 +5,7 @@ import { Archive } from "@/components/games/Archive";
 import { GamePage } from "@/components/games/GamePage";
 import { Loader } from "@/components/games/Loader";
 import { useAccount } from "@/hooks/use-account";
+import { useTakenDays } from "@/hooks/use-taken-days";
 import { dayIndexSince } from "@/lib/game/calendar";
 import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
 import { loadProgress } from "@/lib/games/progress";
@@ -67,6 +68,7 @@ export function GameArchivePage(props: GameArchivePageProps): ReactElement {
   useEffect(() => {
     setState({ progress: loadProgress(), today: dayIndexSince(game.anchor, Date.now()) });
   }, [game.anchor]);
+  const taken = useTakenDays(game.id, state?.progress ?? null);
   if (words === undefined) {
     throw new Error(`No archive words for ${lang}`);
   }
@@ -83,6 +85,7 @@ export function GameArchivePage(props: GameArchivePageProps): ReactElement {
           today={state.today}
           last={last}
           progress={state.progress}
+          taken={taken}
           words={words}
           neighbours={false}
         />

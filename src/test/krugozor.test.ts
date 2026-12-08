@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  dayOrbs,
+  dayWon,
   forcedCards,
   lastPair,
   matches,
@@ -205,5 +207,21 @@ describe("cards and pairs that need no choice", () => {
     const all = tryPair(pairs, two, 1, 1);
     expect(all.done).toBe(true);
     expect(lastPair(pairs, all)).toBeNull();
+  });
+});
+
+describe("dayWon", () => {
+  it("takes the day from six orbs on, even with a quiz not over", () => {
+    const day: KrugozorDay = { puzzles: [DAY.puzzles[1], DAY.puzzles[1], DAY.puzzles[1]].flatMap((quiz) => (quiz === undefined ? [] : [quiz])) };
+    const start = newKrugozorState(day);
+    const ten = Object.fromEntries(Array.from({ length: 10 }, (_, index) => [String(index), true]));
+    const five = Object.fromEntries(Array.from({ length: 5 }, (_, index) => [String(index), true]));
+    const state = {
+      quizzes: start.quizzes.map((quiz, index) => ({ ...quiz, ok: index === 0 ? ten : five })),
+    };
+    expect(dayOrbs(day, state)).toBe(3 + 2 + 2);
+    expect(state.quizzes.every((quiz) => quiz.done)).toBe(false);
+    expect(dayWon(day, state)).toBe(true);
+    expect(dayWon(day, start)).toBe(false);
   });
 });
