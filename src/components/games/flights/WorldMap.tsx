@@ -434,7 +434,7 @@ export function WorldMap(props: WorldMapProps): ReactElement {
               setMiss({
                 at: event.timeStamp,
                 text:
-                  hit.kind === "been" ? `Здесь вы уже были: ${hit.city.name}` : "Рядом нет городов",
+                  hit.kind === "been" ? `Уже в маршруте: ${hit.city.name}` : "Рядом нет городов",
                 x,
                 y,
               });
