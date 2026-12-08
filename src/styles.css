@@ -1791,12 +1791,18 @@ a.pb-btn:focus-visible {
   display: flex;
   align-items: center;
   gap: var(--pb-space-2);
+  min-height: 2.4em;
+  margin: 0;
   font-size: var(--pb-fs-label);
   font-weight: 800;
+  line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 .kr-col__tag {
+  flex: none;
   display: grid;
   place-items: center;
   width: 24px;
@@ -2077,26 +2083,12 @@ a.pb-btn:focus-visible {
 .kr-acro__keyblock {
   display: flex;
   flex-direction: column;
-  gap: var(--pb-space-2);
-  padding: var(--pb-space-3);
-  border: 2.5px solid var(--pb-accent);
-  border-radius: var(--pb-r-lg);
-  background: color-mix(in oklab, var(--pb-accent) 10%, var(--pb-paper));
-}
-.kr-acro__keylabel {
-  color: var(--pb-accent);
-  font-weight: 800;
+  gap: var(--pb-space-1);
 }
 .kr-acro__keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--pb-space-2) var(--pb-space-4);
-}
-.kr-acro__keyblock .kr-acro__keycell {
-  width: 30px;
-  height: 36px;
-  border-width: 2px;
-  font-size: 20px;
+  gap: var(--pb-space-1) var(--pb-space-3);
 }
 .kr-acro__clues {
   gap: var(--pb-space-2);
