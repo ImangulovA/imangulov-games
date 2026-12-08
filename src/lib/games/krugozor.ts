@@ -440,3 +440,52 @@ export function maskHint(answer: string, misses: number): string {
     return "_";
   }).join(" ");
 }
+
+/**
+ * Cards of a sorting quiz that need no choice any more: once every card still to sort belongs to one group,
+ * each of them can only go there.
+ *
+ * @param quiz - Sorting quiz.
+ * @param state - Quiz state.
+ * @returns Indexes of those cards; empty while two groups still have cards, before the first card is sorted,
+ *   or when the quiz takes no answers.
+ */
+export function forcedCards(
+  quiz: Readonly<Extract<Quiz, { engine: "groups" }>>,
+  state: Readonly<QuizState>,
+): Array<number> {
+  if (!isPlayable(state) || Object.keys(state.ok).length === 0) {
+    return [];
+  }
+  const open: Array<number> = [];
+  const groups = new Set<number>();
+  quiz.cards.forEach((card, index) => {
+    if (state.ok[String(index)] === undefined) {
+      open.push(index);
+      groups.add(card.g);
+    }
+  });
+  return groups.size === 1 ? open : [];
+}
+
+/**
+ * Puts every forced card (see {@link forcedCards}) into its group as a right answer, at no cost.
+ *
+ * @param quiz - Sorting quiz.
+ * @param state - Quiz state.
+ * @returns New state; unchanged when no card is forced.
+ */
+export function sortForced(
+  quiz: Readonly<Extract<Quiz, { engine: "groups" }>>,
+  state: Readonly<QuizState>,
+): QuizState {
+  const forced = forcedCards(quiz, state);
+  if (forced.length === 0) {
+    return state;
+  }
+  const ok = { ...state.ok };
+  for (const index of forced) {
+    ok[String(index)] = true;
+  }
+  return settle(quiz, { ...state, ok });
+}

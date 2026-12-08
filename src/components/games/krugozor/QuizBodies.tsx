@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactElement, SubmitEvent } from "react";
+import type { AnimationEvent, ReactElement, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import {
+  forcedCards,
   isPlayable,
   leftInGroups,
   lostAt,
   maskHint,
   openFirst,
   sortCard,
+  sortForced,
   submitAnswer,
   triedPartners,
   tryPair,
@@ -392,6 +394,12 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
   const playable = isPlayable(state);
   const left = leftInGroups(quiz, state);
   const source = extrasSource(quiz.id);
+  const forced = forcedCards(quiz, state);
+  const settleForced = (event: AnimationEvent<HTMLLIElement>): void => {
+    if (event.target === event.currentTarget) {
+      onChange(sortForced(quiz, state), "Остальные карточки засчитаны");
+    }
+  };
   return (
     <>
       <p className="kr-left" aria-label="Осталось">
@@ -408,8 +416,9 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
             return null;
           }
           const result = state.ok[String(index)];
-          const answered = result !== undefined || !playable;
-          const extra = answered ? cardExtra(quiz.id, card.t) : null;
+          const isForced = forced.includes(index);
+          const answered = result !== undefined || !playable || isForced;
+          const extra = answered && !isForced ? cardExtra(quiz.id, card.t) : null;
           return (
             <li
               key={card.t}
@@ -417,7 +426,10 @@ export function GroupsBody(props: BodyProps<"groups">): ReactElement {
                 "kr-sortrow",
                 result === true && "kr-sortrow--win",
                 result === false && "kr-sortrow--miss",
+                isForced && "kr-sortrow--forced",
               )}
+              style={isForced ? cssVars({ "--kr-step": String(forced.indexOf(index)) }) : undefined}
+              onAnimationEnd={index === forced.at(-1) ? settleForced : undefined}
             >
               <span className="kr-sortrow__text">{card.t}</span>
               {answered ? (

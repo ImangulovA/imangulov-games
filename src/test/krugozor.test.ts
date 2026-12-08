@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  forcedCards,
   matches,
   maskHint,
   newKrugozorState,
@@ -9,6 +10,7 @@ import {
   orbParts,
   orbsOf,
   sortCard,
+  sortForced,
   submitAnswer,
   thresholds,
   triedPartners,
@@ -161,4 +163,33 @@ describe("openFirst", () => {
     const state = { ...fresh, ok: { "0": true, "2": false } };
     expect(openFirst(4, state)).toEqual([1, 3, 0, 2]);
   });
+});
+
+describe("cards and pairs that need no choice", () => {
+  it("sorts the rest of the cards once one group is used up, as right answers at no cost", () => {
+    if (groups?.engine !== "groups" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    expect(forcedCards(groups, fresh)).toEqual([]);
+    let state = sortCard(groups, fresh, 1, false);
+    for (const index of [3, 5, 7, 9, 11]) {
+      state = sortCard(groups, state, index, true);
+    }
+    expect(leftInGroups(groups, state)).toEqual([6, 0]);
+    expect(forcedCards(groups, state)).toEqual([0, 2, 4, 6, 8, 10]);
+    const filled = sortForced(groups, state);
+    expect(filled.hearts).toBe(2);
+    expect(filled.done).toBe(true);
+    expect(Object.values(filled.ok).filter(Boolean)).toHaveLength(11);
+  });
+
+  it("forces nothing while both groups still have cards", () => {
+    if (groups?.engine !== "groups" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    const state = sortCard(groups, fresh, 0, true);
+    expect(forcedCards(groups, state)).toEqual([]);
+    expect(sortForced(groups, state)).toBe(state);
+  });
+
 });

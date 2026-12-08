@@ -1850,6 +1850,24 @@ a.pb-btn:focus-visible {
     animation: none;
   }
 }
+/* Cards that need no choice settle by themselves; the game saves them when the animation ends. */
+.kr-sortrow--forced {
+  animation: kr-forced 0.45s var(--pb-ease) calc(0.15s + var(--kr-step, 0) * 0.08s) both;
+}
+@keyframes kr-forced {
+  from {
+    background: var(--pb-surface);
+  }
+  to {
+    background: color-mix(in oklab, var(--pb-ok) 22%, var(--pb-surface));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-sortrow--forced {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
 .kr-option {
   width: 100%;
   min-height: 44px;
