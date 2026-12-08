@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { HEARTS, krugozorStateSchema, orbsOf, WIN_ORBS } from "@/lib/games/krugozor";
+import { correctCount, HEARTS, krugozorStateSchema, orbsOf, WIN_ORBS } from "@/lib/games/krugozor";
 import type { KrugozorDay, KrugozorState, QuizState } from "@/lib/games/krugozor";
 
 import type { LegacyAdapter } from "./games";
@@ -34,7 +34,7 @@ const oldQuizSchema = z.looseObject({
 /** The resume blob the original hands to `onprogress`: `{ open, ps }`. */
 const oldStateSchema = z.looseObject({ ps: z.array(oldQuizSchema).min(1) });
 
-/** The result blob of `onfinish`: `{ orbs, per, won, mistakes }` (plus `ms`). */
+/** The result blob of `onfinish`: `{ orbs, per, won, mistakes }` (plus `ms`; this app adds `hearts`, `correct`). */
 const oldResultSchema = z.looseObject({ orbs: z.number() });
 
 function quizFromLegacy(old: Readonly<z.infer<typeof oldQuizSchema>>): QuizState {
@@ -129,11 +129,12 @@ function quizToLegacy(state: Readonly<QuizState>): LegacyJson {
 }
 
 /**
- * The result blob the original `onfinish` produces for a finished day (without `ms`).
+ * The result blob the original `onfinish` produces for a finished day (without `ms`), plus the tie-breakers of
+ * the daily table: hearts kept and scored right answers, summed over the quizzes.
  *
  * @param state - Finished state of this app.
  * @param day - The day the state belongs to.
- * @returns `{ orbs, per, won, mistakes }` as in `GameComponent.svelte` `save()`.
+ * @returns `{ orbs, per, won, mistakes }` as in `GameComponent.svelte` `save()`, plus `hearts` and `correct`.
  */
 export function krugozorLegacyResult(state: Readonly<KrugozorState>, day: Readonly<KrugozorDay>): LegacyJson {
   const per = day.puzzles.map((quiz, index) => {
@@ -142,7 +143,9 @@ export function krugozorLegacyResult(state: Readonly<KrugozorState>, day: Readon
   });
   const orbs = per.reduce((sum, each) => sum + each, 0);
   const mistakes = state.quizzes.reduce((sum, each) => sum + (HEARTS - each.hearts), 0);
-  return { mistakes, orbs, per, won: orbs >= WIN_ORBS };
+  const hearts = state.quizzes.reduce((sum, each) => sum + Math.max(0, each.hearts), 0);
+  const correct = state.quizzes.reduce((sum, each) => sum + (each.scored ?? correctCount(each)), 0);
+  return { correct, hearts, mistakes, orbs, per, won: orbs >= WIN_ORBS };
 }
 
 /**

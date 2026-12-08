@@ -74,6 +74,8 @@ const oldPs = z.array(
 );
 const oldState = z.object({ open: z.null(), ps: oldPs });
 const oldResult = z.object({
+  correct: z.number(),
+  hearts: z.number(),
   mistakes: z.number(),
   orbs: z.number(),
   per: z.array(z.number()),
@@ -241,6 +243,8 @@ describe("krugozor legacy adapter", () => {
     expect(result.per).toEqual(per);
     expect(result.orbs).toBe(per.reduce((sum, each) => sum + each, 0));
     expect(result.mistakes).toBe(1);
+    expect(result.hearts).toBe(11);
+    expect(result.correct).toBe(5);
     expect(result.won).toBe(result.orbs >= 6);
   });
 });

@@ -30,6 +30,11 @@ describe("results of the seven games, as each original GAME.scoreOf / resultCols
       Подсказки: "2+1",
     });
     expect(spec("krugozor").colsOf({ per: [3, 2, 0, 1] })).toEqual({ Викторины: "3·2·0·1" });
+    expect(spec("krugozor").colsOf({ correct: 31, hearts: 7, per: [3, 2, 0, 1] })).toEqual({
+      Верно: "31",
+      Викторины: "3·2·0·1",
+      Сердца: "7",
+    });
     expect(spec("anagram-daily").colsOf({ marks: "" })).toBeNull();
     expect(spec("anagram-daily").colsOf({ marks: "⭐" })).toEqual({ Hints: "⭐" });
     expect(spec("krugozor").outcomeOf({ won: false })).toBe("solved");
