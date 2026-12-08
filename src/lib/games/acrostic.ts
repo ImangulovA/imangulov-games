@@ -58,6 +58,7 @@ interface Target {
 
 const OTHER = /[^А-Я]/gu;
 const SPACE = /\s/u;
+const SPACES = /\s+/u;
 
 /**
  * Folds text to the puzzle alphabet: upper case, Ё as Е, letters only.
@@ -337,6 +338,28 @@ export function isComplete(day: AcrosticDay, state: AcrosticState): boolean {
     state.gaveUp ||
     day.clues.every((clue) => clue.cells.every((cell) => state.known.includes(cell)))
   );
+}
+
+/**
+ * Finds the clue whose answer holds a cell of the fact.
+ *
+ * @param day - The puzzle.
+ * @param cell - Cell number in the fact.
+ * @returns Index of the clue, or null when no answer holds the cell.
+ */
+export function clueOfCell(day: AcrosticDay, cell: number): number | null {
+  const index = day.clues.findIndex((clue) => clue.cells.includes(cell));
+  return index === -1 ? null : index;
+}
+
+/**
+ * Splits the key into words of letters for the key block of a finished day.
+ *
+ * @param key - The key as shipped, words separated by spaces.
+ * @returns Words of the key, each a list of letters.
+ */
+export function keyWords(key: string): Array<Array<string>> {
+  return key.split(SPACES).flatMap((word) => (word === "" ? [] : [Array.from(word.toUpperCase())]));
 }
 
 function startsLonger(
