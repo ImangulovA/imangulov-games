@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   fly,
+  hitOnMap,
   matchExact,
   nearestCity,
   MAX_FLIGHTS,
@@ -132,5 +133,41 @@ describe("Куда летим?", () => {
     expect(nearestCity("Мадирд", CITIES)?.name).toBe("Мадрид");
     expect(nearestCity("Мюнхин", CITIES)?.name).toBe("Мюнхен");
     expect(nearestCity("Токио", CITIES)).toBeNull();
+  });
+});
+
+describe("hitOnMap", () => {
+  const SPOTS = [
+    { been: true, city: MUNICH, x: 100, y: 100 },
+    { been: false, city: OSLO, x: 130, y: 100 },
+    { been: false, city: CAIRO, x: 112, y: 100 },
+    { been: false, city: MADRID, x: 400, y: 300 },
+  ];
+
+  it("picks the nearest city not yet on the route within reach", () => {
+    expect(hitOnMap(SPOTS, 128, 100, 22, 8)).toEqual({ city: OSLO, kind: "pick" });
+    expect(hitOnMap(SPOTS, 395, 305, 22, 8)).toEqual({ city: MADRID, kind: "pick" });
+  });
+
+  it("never picks a route city; near one but not on it, picks the city beside", () => {
+    expect(hitOnMap(SPOTS, 104, 100, 22, 2)).toEqual({ city: CAIRO, kind: "pick" });
+  });
+
+  it("reports a route city clicked right on", () => {
+    expect(hitOnMap(SPOTS, 101, 100, 22, 8)).toEqual({ city: MUNICH, kind: "been" });
+  });
+
+  it("reports a route city when no other city is in reach", () => {
+    expect(hitOnMap(SPOTS, 95, 100, 8, 2)).toEqual({ city: MUNICH, kind: "been" });
+  });
+
+  it("reports nothing far from every city", () => {
+    expect(hitOnMap(SPOTS, 600, 20, 22, 8)).toEqual({ kind: "none" });
+    expect(hitOnMap([], 0, 0, 22, 8)).toEqual({ kind: "none" });
+  });
+
+  it("reaches farther with a larger reach", () => {
+    expect(hitOnMap(SPOTS, 440, 300, 22, 8)).toEqual({ kind: "none" });
+    expect(hitOnMap(SPOTS, 440, 300, 43, 8)).toEqual({ city: MADRID, kind: "pick" });
   });
 });

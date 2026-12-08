@@ -2180,6 +2180,57 @@ a.pb-btn:focus-visible {
 .kr-map__pick:disabled {
   cursor: default;
 }
+/* A click that picked nothing: a ring where it landed and a short note beside it. */
+.kr-map__miss {
+  fill: none;
+  stroke: var(--pb-text);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.kr-map__miss--ripple {
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kr-map-miss 0.7s var(--pb-ease) both;
+}
+@keyframes kr-map-miss {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+.kr-map__hint {
+  position: absolute;
+  width: max-content;
+  max-width: 60%;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: var(--pb-r-pill);
+  background: var(--pb-text);
+  color: var(--pb-paper);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+  animation: pb-rise 0.2s var(--pb-ease) both;
+}
+.kr-map__hint:empty {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-map__miss--ripple {
+    animation: none;
+    opacity: 0;
+  }
+  .kr-map__hint {
+    animation: none;
+  }
+}
 .kr-flight__known,
 .kr-flight__item {
   gap: var(--pb-space-1);
