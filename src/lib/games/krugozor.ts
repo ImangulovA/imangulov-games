@@ -30,6 +30,7 @@ const itemSchema = z.object({
 const puzzleSchema = z.discriminatedUnion("engine", [
   z.object({
     ...common,
+    cols: z.tuple([z.string(), z.string()]).optional(),
     engine: z.literal("pairs"),
     left: z.array(z.string()),
     lorder: z.array(z.number()),
