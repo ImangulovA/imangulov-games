@@ -21,6 +21,7 @@ import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { dayOutcomeOf, useDayAnalytics } from "@/hooks/use-day-analytics";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
+import { useTakenDays } from "@/hooks/use-taken-days";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
@@ -207,9 +208,11 @@ export function GameShell(props: GameShellProps): ReactElement {
     () => dayOutcomeOf(resultsSpec, day),
   );
   const legacyId = LEGACY_ADAPTERS.find((adapter) => adapter.game === game.id)?.legacyId;
+  const taken = useTakenDays(game.id, progress);
+  const dayTaken = dayDone || (day !== null && taken.has(day));
   const streak =
-    dayDone && today !== null && legacyId !== undefined && END_SCREEN_STREAK.has(game.id)
-      ? legacyStreak(legacyId, game.anchor, today)
+    dayTaken && today !== null && legacyId !== undefined && END_SCREEN_STREAK.has(game.id)
+      ? legacyStreak(legacyId, game.anchor, today, taken)
       : null;
 
   useEffect(() => {

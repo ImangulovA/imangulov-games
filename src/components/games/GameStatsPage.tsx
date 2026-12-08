@@ -5,10 +5,14 @@ import type { ReactElement } from "react";
 
 import { GamePage } from "@/components/games/GamePage";
 import { Loader } from "@/components/games/Loader";
+import { useTakenDays } from "@/hooks/use-taken-days";
 import { dayIndexSince } from "@/lib/game/calendar";
+import { loadProgress } from "@/lib/games/progress";
+import type { Progress } from "@/lib/games/progress";
 import { formatPlayTime } from "@/lib/game/timer";
 import { hubGame } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
+import type { LegacyRecord } from "@/lib/legacy/storage";
 import { readLegacyDays } from "@/lib/legacy/storage";
 import { computeGameStats } from "@/lib/results/game-stats";
 import type { GameStats } from "@/lib/results/game-stats";
@@ -164,13 +168,22 @@ export function GameStatsPage(props: GameStatsPageProps): ReactElement {
   const game = hubGame(props.game);
   const spec = RESULTS_GAMES.get(game.id);
   const words = WORDS.get(spec?.lang ?? "ru");
-  const [stats, setStats] = useState<GameStats | null>(null);
+  const [saved, setSaved] = useState<{ records: ReadonlyMap<number, LegacyRecord>; progress: Progress } | null>(
+    null,
+  );
   useEffect(() => {
     if (spec !== undefined) {
-      const records = readLegacyDays([spec.legacyId]).get(spec.legacyId) ?? new Map();
-      setStats(computeGameStats(records, spec, game.anchor, dayIndexSince(game.anchor, Date.now())));
+      setSaved({
+        progress: loadProgress(),
+        records: readLegacyDays([spec.legacyId]).get(spec.legacyId) ?? new Map<number, LegacyRecord>(),
+      });
     }
-  }, [spec, game.anchor]);
+  }, [spec]);
+  const taken = useTakenDays(game.id, saved?.progress ?? null);
+  const stats: GameStats | null =
+    saved === null || spec === undefined
+      ? null
+      : computeGameStats(saved.records, spec, game.anchor, dayIndexSince(game.anchor, Date.now()), taken);
   if (spec === undefined || words === undefined) {
     throw new Error(`No stats for ${game.id}`);
   }

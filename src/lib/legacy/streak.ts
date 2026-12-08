@@ -125,12 +125,56 @@ export function doneDayOf(record: Readonly<LegacyRecord>, idx: number, anchor: R
  * @param legacyId - `GAME.id` of the original app.
  * @param anchor - Date of day 0 of the game.
  * @param today - Today's day index.
+ * @param taken - Unfinished days taken by score (`useTakenDays`), counted by their start date.
  * @returns Current and best streak and the counted days.
  */
-export function legacyStreak(legacyId: string, anchor: Readonly<Anchor>, today: number): Streak {
+export function legacyStreak(
+  legacyId: string,
+  anchor: Readonly<Anchor>,
+  today: number,
+  taken: ReadonlySet<number> = new Set(),
+): Streak {
   const records = readLegacyDays([legacyId]).get(legacyId) ?? new Map<number, LegacyRecord>();
-  const days = [...records].flatMap(([idx, record]) =>
-    record.started === true ? [{ doneIdx: doneDayOf(record, idx, anchor), idx }] : [],
-  );
-  return computeStreak(days, today);
+  return computeStreak(streakDaysOf(records, anchor, taken), today);
+}
+
+/**
+ * The streak day of an unfinished day taken by score (Кругозор with six orbs): the moment the score was reached is
+ * not stored, so the day counts by the date it was started, or by its own date when it was played live.
+ *
+ * @param record - Original record.
+ * @param idx - Its day index.
+ * @param anchor - Date of day 0 of the game.
+ * @returns Day index taken as the finish, or null.
+ */
+function takenDayOf(record: Readonly<LegacyRecord>, idx: number, anchor: Readonly<Anchor>): number | null {
+  const startedAt = record.startedAt ?? null;
+  if (startedAt !== null) {
+    return dayIndexSince(anchor, startedAt);
+  }
+  return record.live === true ? idx : null;
+}
+
+/**
+ * The played days of a game as the streak reads them: finished days by their finish date, and days taken by score
+ * while a part is still open (see {@link takenDayOf}).
+ *
+ * @param records - The game's original records by day.
+ * @param anchor - Date of day 0 of the game.
+ * @param taken - Unfinished days taken by score (`useTakenDays`).
+ * @returns The started days with the day each counts on.
+ */
+export function streakDaysOf(
+  records: ReadonlyMap<number, LegacyRecord>,
+  anchor: Readonly<Anchor>,
+  taken: ReadonlySet<number>,
+): Array<StreakDay> {
+  return [...records].flatMap(([idx, record]) => {
+    if (record.started !== true) {
+      return [];
+    }
+    const doneIdx =
+      record.finished !== true && taken.has(idx) ? takenDayOf(record, idx, anchor) : doneDayOf(record, idx, anchor);
+    return [{ doneIdx, idx }];
+  });
 }

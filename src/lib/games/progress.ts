@@ -117,17 +117,25 @@ export function withEntry(
 }
 
 /**
- * Counts the finished days in a row ending today (or yesterday, when today is not finished yet).
+ * Counts the finished days in a row ending today (or yesterday, when today is not finished yet). Days taken by
+ * score while a part is still open (Кругозор with six orbs) count as finished.
  *
  * @param progress - Saved progress.
  * @param game - Game id.
  * @param today - Today's day index.
+ * @param taken - Unfinished days taken by score (`useTakenDays`).
  * @returns Length of the current streak.
  */
-export function streakOf(progress: Readonly<Progress>, game: string, today: number): number {
-  let day = entryOf(progress, game, today)?.finished === true ? today : today - 1;
+export function streakOf(
+  progress: Readonly<Progress>,
+  game: string,
+  today: number,
+  taken: ReadonlySet<number> = new Set(),
+): number {
+  const done = (day: number): boolean => taken.has(day) || entryOf(progress, game, day)?.finished === true;
+  let day = done(today) ? today : today - 1;
   let streak = 0;
-  while (entryOf(progress, game, day)?.finished === true) {
+  while (done(day)) {
     streak += 1;
     day -= 1;
   }

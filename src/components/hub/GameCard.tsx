@@ -4,6 +4,7 @@ import type { MouseEvent, ReactElement } from "react";
 import { daysWord } from "@/components/game/SignInPrompt";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
+import { useTakenDays } from "@/hooks/use-taken-days";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { formatPoints, isFinished, isStarted, pointsOf, recordOf } from "@/lib/game/player";
 import type { Player, Stats } from "@/lib/game/player";
@@ -94,7 +95,8 @@ export function GameCard(props: GameCardProps): ReactElement {
   } else if (state === "progress") {
     status = "Начато";
   }
-  const streak = game.local ? stats.streak : streakOf(progress, game.id, today);
+  const taken = useTakenDays(game.id, progress);
+  const streak = game.local ? stats.streak : streakOf(progress, game.id, today, taken);
   const played = game.local
     ? Object.values(player.days).filter((record) => isStarted(record)).length
     : Object.keys(progress.days[game.id] ?? {}).length;

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { streakOf } from "@/lib/games/progress";
 import { computeStreak, countsForStreak, legacyStreak } from "@/lib/legacy/streak";
 import type { StreakDay } from "@/lib/legacy/streak";
 
@@ -95,5 +96,38 @@ describe("streak from the original records", () => {
     localStorage.setItem("acrostic-ru_day4", JSON.stringify({ finished: true, live: false, started: true }));
     localStorage.setItem("acrostic-ru_day5", JSON.stringify({ finished: true, live: true }));
     expect(legacyStreak("acrostic-ru", anchor, 5).counted).toStrictEqual([3]);
+  });
+});
+
+describe("days taken by score", () => {
+  it("counts an unfinished taken day by the date it was started", () => {
+    localStorage.setItem("krugozor-ru_day8", JSON.stringify({ finished: true, live: true, started: true }));
+    localStorage.setItem("krugozor-ru_day9", JSON.stringify({ finished: false, live: true, started: true }));
+    localStorage.setItem("krugozor-ru_day10", JSON.stringify({ finished: false, live: true, started: true }));
+    expect(legacyStreak("krugozor-ru", anchor, 10).current).toBe(1);
+    expect(legacyStreak("krugozor-ru", anchor, 10, new Set([9, 10])).current).toBe(3);
+  });
+
+  it("does not count a taken day caught up from the archive", () => {
+    const late = Date.UTC(2026, 0, 20, 12);
+    localStorage.setItem("krugozor-ru_day3", JSON.stringify({ finished: false, started: true, startedAt: late }));
+    expect(legacyStreak("krugozor-ru", anchor, 19, new Set([3])).counted).toStrictEqual([]);
+  });
+});
+
+describe("hub streak", () => {
+  it("counts days taken by score as finished", () => {
+    const progress = {
+      days: {
+        krugozor: {
+          "4": { finished: true, state: null, summary: "" },
+          "5": { finished: false, state: null, summary: "" },
+        },
+      },
+      legacySeen: {},
+      rulesSeen: [],
+    };
+    expect(streakOf(progress, "krugozor", 5)).toBe(1);
+    expect(streakOf(progress, "krugozor", 5, new Set([5]))).toBe(2);
   });
 });

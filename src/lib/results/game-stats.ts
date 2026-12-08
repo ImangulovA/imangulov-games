@@ -1,6 +1,6 @@
 import type { Anchor } from "@/lib/game/calendar";
 import type { LegacyRecord } from "@/lib/legacy/storage";
-import { computeStreak, doneDayOf } from "@/lib/legacy/streak";
+import { computeStreak, streakDaysOf } from "@/lib/legacy/streak";
 
 import { blobOf } from "./games";
 import type { ResultsGame } from "./games";
@@ -59,6 +59,7 @@ function scoreOf(spec: Readonly<ResultsGame>, record: Readonly<LegacyRecord>): n
  * @param spec - The game.
  * @param anchor - Date of day 0.
  * @param today - Today's day index.
+ * @param taken - Unfinished days taken by score, counted in the streak (`useTakenDays`).
  * @returns The numbers.
  */
 export function computeGameStats(
@@ -66,6 +67,7 @@ export function computeGameStats(
   spec: Readonly<ResultsGame>,
   anchor: Readonly<Anchor>,
   today: number,
+  taken: ReadonlySet<number> = new Set(),
 ): GameStats {
   const started = [...records].filter(([, record]) => record.started === true);
   const finished = started
@@ -76,10 +78,7 @@ export function computeGameStats(
     ms: record.elapsedMs ?? 0,
     score: scoreOf(spec, record),
   }));
-  const streak = computeStreak(
-    started.map(([idx, record]) => ({ doneIdx: doneDayOf(record, idx, anchor), idx })),
-    today,
-  );
+  const streak = computeStreak(streakDaysOf(records, anchor, taken), today);
   const times = days.flatMap((day) => (day.ms > 0 ? [day.ms] : []));
   const scores = days.flatMap((day) => (day.score === null ? [] : [day.score]));
   return {
