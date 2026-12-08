@@ -5,9 +5,11 @@ import {
   answerWords,
   breakPoints,
   capacityOf,
+  clueOfCell,
   giveUp,
   guess,
   isComplete,
+  keyWords,
   longestWord,
   newAcrosticState,
   normalize,
@@ -180,5 +182,27 @@ describe("Акросстих", () => {
       "АРИСТОКРАТ-",
       "АНТИФАШИСТ",
     ]);
+  });
+});
+
+describe("clueOfCell", () => {
+  it("finds the clue whose answer holds a cell of the fact", () => {
+    expect(clueOfCell(DAY, 1)).toBe(0);
+    expect(clueOfCell(DAY, 6)).toBe(0);
+    expect(clueOfCell(DAY, 4)).toBe(1);
+  });
+
+  it("returns null for a cell no answer holds", () => {
+    expect(clueOfCell(DAY, 99)).toBeNull();
+  });
+});
+
+describe("keyWords", () => {
+  it("splits the key into upper-case letters by word", () => {
+    expect(keyWords("албанская  буква")).toEqual([
+      ["А", "Л", "Б", "А", "Н", "С", "К", "А", "Я"],
+      ["Б", "У", "К", "В", "А"],
+    ]);
+    expect(keyWords(" еж ")).toEqual([["Е", "Ж"]]);
   });
 });

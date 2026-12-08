@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import type { ReactElement, ReactNode, SubmitEvent } from "react";
+import type { KeyboardEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
@@ -17,10 +17,12 @@ import {
   answerWords,
   breakPoints,
   capacityOf,
+  clueOfCell,
   giveUp,
   shareSquares,
   guess,
   isComplete,
+  keyWords,
   longestWord,
   newAcrosticState,
   parseFact,
@@ -36,10 +38,16 @@ const GAME = hubGame("akrosstih");
 const RULES = [
   "В сетке спрятан текст. Каждая буква в нём пронумерована.",
   "Подсказки решаются в любом порядке: буквы ответа встают на свои номера в тексте.",
-  "Поле ввода одно: ответ на любую подсказку, слово из текста или ключ целиком.",
+  "Нажатие на клетку текста ведёт к подсказке, в ответ на которую входит эта буква.",
+  "Поле ввода одно. В него можно вводить не только ответы на подсказки, но и любое слово из текста и ключ целиком: их буквы тоже открываются.",
   "Ключ складывается из первых букв ответов. Угаданный ключ открывает первую букву каждого ответа.",
   "Верный ответ засчитывается сам, как только допечатан. Неверный не штрафуется.",
   "Ё и е не различаются, регистр не важен.",
+];
+const RANKING = [
+  "Главное: решить без «Показать ответы». Кто открыл ответы, остаётся без места.",
+  "Среди решивших выше тот, кто решил быстрее. Время идёт с первой попытки и только пока игра открыта на экране.",
+  "Неверные попытки и число попыток на место не влияют.",
 ];
 const MESSAGES: Record<AcrosticVerdict, string> = {
   already: "Уже открыто",
@@ -50,25 +58,64 @@ const MESSAGES: Record<AcrosticVerdict, string> = {
   word: "Слово открыто",
 };
 
+interface Pick {
+  /** Cell of the fact the player tapped. */
+  cell: number;
+  /** Clue whose answer holds that cell, or null when none does. */
+  clue: number | null;
+  /** Counter of taps, so a second tap on the same cell scrolls again. */
+  tap: number;
+}
+
+interface Picking {
+  /** Cell that takes the Tab stop of the fact. */
+  roving: number;
+  /** Opens the clue of a cell. */
+  onPick: (cell: number) => void;
+}
+
 function Cell(props: {
   cell: number;
   letter: string;
   open: boolean;
   done: boolean;
   initial?: boolean;
+  picked: boolean;
+  picking?: Picking | undefined;
 }): ReactElement {
-  return (
-    <span
-      className={cx(
-        "kr-acro__cell",
-        props.initial === true && "kr-acro__cell--initial",
-        props.open && "kr-acro__cell--open",
-        props.done && "kr-acro__cell--done",
-      )}
-    >
-      <span className="kr-acro__num">{props.cell}</span>
+  const className = cx(
+    "kr-acro__cell",
+    props.initial === true && "kr-acro__cell--initial",
+    props.open && "kr-acro__cell--open",
+    props.done && "kr-acro__cell--done",
+    props.picked && "kr-acro__cell--picked",
+  );
+  const inside = (
+    <>
+      <span className="kr-acro__num" aria-hidden={props.picking === undefined ? undefined : true}>
+        {props.cell}
+      </span>
       {props.open ? props.letter : ""}
-    </span>
+    </>
+  );
+  if (props.picking === undefined) {
+    return <span className={className}>{inside}</span>;
+  }
+  const picking = props.picking;
+  return (
+    <button
+      type="button"
+      className={cx(className, "kr-acro__pick")}
+      data-cell={props.cell}
+      tabIndex={picking.roving === props.cell ? 0 : -1}
+      aria-label={`${String(props.cell)}: ${props.open ? props.letter : "пусто"}`}
+      aria-pressed={props.picked}
+      onClick={() => {
+        picking.onPick(props.cell);
+      }}
+    >
+      {inside}
+    </button>
   );
 }
 
@@ -77,6 +124,8 @@ function Glyphs(props: {
   known: ReadonlyArray<number>;
   done: boolean;
   initial?: number | undefined;
+  picked?: number | undefined;
+  picking?: Picking | undefined;
 }): ReactElement {
   return (
     <>
@@ -89,6 +138,8 @@ function Glyphs(props: {
             open={props.known.includes(token.cell)}
             done={props.done}
             initial={token.cell === props.initial}
+            picked={token.cell === props.picked}
+            picking={props.picking}
           />
         ) : (
           <span key={`glyph-${String(at)}`} className="kr-acro__glyph">
@@ -167,16 +218,56 @@ function useLines(words: ReadonlyArray<ReadonlyArray<FactToken>>): Lines {
   };
 }
 
-function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }): ReactElement {
+function rovingStep(key: string, cell: number, last: number): number | null {
+  if (key === "ArrowRight" || key === "ArrowDown") {
+    return Math.min(cell + 1, last);
+  }
+  if (key === "ArrowLeft" || key === "ArrowUp") {
+    return Math.max(cell - 1, 1);
+  }
+  if (key === "Home") {
+    return 1;
+  }
+  return key === "End" ? last : null;
+}
+
+function Fact(props: {
+  day: AcrosticDay;
+  state: AcrosticState;
+  done: boolean;
+  pick: Pick | null;
+  onPick: (cell: number) => void;
+}): ReactElement {
   const words = parseFact(props.day.fact);
   const lines = useLines(words);
+  const [roving, setRoving] = useState(1);
+  const last = words
+    .flat()
+    .reduce((most, token) => (token.kind === "cell" ? Math.max(most, token.cell) : most), 1);
+  const picking: Picking = {
+    onPick: (cell) => {
+      setRoving(cell);
+      props.onPick(cell);
+    },
+    roving,
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+    const next = rovingStep(event.key, roving, last);
+    if (next === null) {
+      return;
+    }
+    event.preventDefault();
+    setRoving(next);
+    event.currentTarget.querySelector<HTMLButtonElement>(`[data-cell="${String(next)}"]`)?.focus();
+  };
   return (
     <div
       ref={lines.measure}
       className="kr-acro__fact"
       role="group"
-      aria-label="Скрытый текст"
+      aria-label="Скрытый текст: клетка ведёт к своей подсказке"
       style={cssVars({ "--kr-acro-longest": lines.longest })}
+      onKeyDown={onKeyDown}
     >
       {words.map((word) => {
         const letters = word.flatMap((token) =>
@@ -190,17 +281,29 @@ function Fact(props: { day: AcrosticDay; state: AcrosticState; done: boolean }):
           <span
             key={first?.kind === "cell" ? first.cell : word.length}
             className={pieces.length > 1 ? "kr-acro__split" : "kr-acro__word"}
-            role="img"
+            role="group"
             aria-label={spoken(letters)}
           >
             {pieces.length > 1 ? (
               pieces.map((piece, at) => (
                 <span key={at} className="kr-acro__word">
-                  <Glyphs word={piece} known={props.state.known} done={props.done} />
+                  <Glyphs
+                    word={piece}
+                    known={props.state.known}
+                    done={props.done}
+                    picked={props.pick?.cell}
+                    picking={picking}
+                  />
                 </span>
               ))
             ) : (
-              <Glyphs word={word} known={props.state.known} done={props.done} />
+              <Glyphs
+                word={word}
+                known={props.state.known}
+                done={props.done}
+                picked={props.pick?.cell}
+                picking={picking}
+              />
             )}
           </span>
         );
@@ -231,11 +334,32 @@ function KeyRow(props: { day: AcrosticDay; state: AcrosticState }): ReactElement
   );
 }
 
+function KeyBlock(props: { day: AcrosticDay }): ReactElement {
+  const note = props.day.key_note;
+  return (
+    <section className="kr-acro__keyblock" aria-label="Ключ">
+      <span className="pb-caption kr-acro__keylabel">Ключ</span>
+      <span className="kr-acro__keywords" role="img" aria-label={props.day.key}>
+        {keyWords(props.day.key).map((word, at) => (
+          <span key={at} className="kr-acro__keyline">
+            {word.map((letter, index) => (
+              <span key={index} className="kr-acro__keycell kr-acro__keycell--open">
+                {letter}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+      {note === null || note === undefined ? null : <span className="pb-body">{note}</span>}
+    </section>
+  );
+}
+
 function spokenKey(letters: ReadonlyArray<string>): string {
   return letters.map((letter) => (letter === "" ? "пусто" : letter)).join(", ");
 }
 
-function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement {
+function Clues(props: { day: AcrosticDay; state: AcrosticState; pick: Pick | null }): ReactElement {
   const words = props.day.clues.flatMap((clue) => answerWords(clue));
   const lines = useLines(words);
   return (
@@ -251,11 +375,15 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement 
           open: props.state.known.includes(cell),
         }));
         const solved = letters.every((each) => each.open);
+        const picked = props.pick?.clue === position;
         return (
           <li
             key={clue.clue}
+            id={`acrostic-clue-${String(position)}`}
             ref={position === 0 ? lines.measure : undefined}
-            className="kr-card kr-acro__clue"
+            className={cx("kr-card kr-acro__clue", picked && "kr-acro__clue--picked")}
+            tabIndex={-1}
+            aria-current={picked ? "true" : undefined}
           >
             <span className="pb-body">{clue.clue}</span>
             <span className="kr-acro__answer" role="img" aria-label={`Ответ, ${spoken(letters)}`}>
@@ -268,6 +396,7 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState }): ReactElement 
                       known={props.state.known}
                       done={solved}
                       initial={clue.cells[0]}
+                      picked={picked ? props.pick?.cell : undefined}
                     />
                   </span>
                 ))}
@@ -301,10 +430,6 @@ function Result(props: {
       </p>
       <div className="kr-answer">
         <p className="pb-question">{day.fact}</p>
-        <p className="pb-body">
-          Ключ: <strong>{day.key}</strong>
-          {day.key_note === null || day.key_note === undefined ? "" : ` — ${day.key_note}`}
-        </p>
         {day.source === null || day.source === undefined ? null : (
           <p className="pb-body">
             Источник:{" "}
@@ -342,7 +467,22 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
   const [held, setHeld] = useState("");
   const [message, setMessage] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [pick, setPick] = useState<Pick | null>(null);
   const day = query.data;
+  useEffect(() => {
+    if (pick === null || pick.clue === null) {
+      return;
+    }
+    const item = document.querySelector<HTMLElement>(`#acrostic-clue-${String(pick.clue)}`);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    item?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+    item?.focus({ preventScroll: true });
+  }, [pick]);
+  const onPick = (cell: number): void => {
+    if (day !== undefined) {
+      setPick({ cell, clue: clueOfCell(day, cell), tap: (pick?.tap ?? 0) + 1 });
+    }
+  };
   const state = store.state ?? newAcrosticState();
   const done = day !== undefined && isComplete(day, state);
 
@@ -360,6 +500,9 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
     }
     if (result.state !== state) {
       const finished = isComplete(puzzle, result.state);
+      if (finished) {
+        setPick(null);
+      }
       store.save(
         result.state,
         finished ? "решён" : undefined,
@@ -379,9 +522,10 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
         {done ? (
           <Result day={day} dayIndex={store.day} state={state} onAnnounce={setMessage} />
         ) : null}
-        <Fact day={day} state={state} done={done} />
+        {done ? <KeyBlock day={day} /> : null}
+        <Fact day={day} state={state} done={done} pick={pick} onPick={onPick} />
         {done ? null : <KeyRow day={day} state={state} />}
-        <Clues day={day} state={state} />
+        <Clues day={day} state={state} pick={pick} />
         {done ? null : (
           <form
             className="kr-form kr-acro__form"
@@ -425,6 +569,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
               onClick={() => {
                 if (confirming) {
                   setConfirming(false);
+                  setPick(null);
                   setMessage("Ответы открыты");
                   const given = giveUp(day, state);
                   store.save(given, "ответы открыты", akrosstihLegacyResult(given, day));
@@ -449,11 +594,19 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
       rulesSeen={store.rulesSeen}
       onDismissRules={store.dismissRules}
       rules={
-        <ol className="kr-rules pb-body">
-          {RULES.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ol>
+        <>
+          <ol className="kr-rules pb-body">
+            {RULES.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+          <p className="pb-caption pb-muted">Место в таблице итогов</p>
+          <ol className="kr-rules pb-body">
+            {RANKING.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ol>
+        </>
       }
       phase={done ? "end" : "play"}
       announcement={message}

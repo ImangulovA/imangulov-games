@@ -2010,6 +2010,55 @@ a.pb-btn:focus-visible {
   border-style: solid;
   background: color-mix(in oklab, var(--pb-accent) 14%, var(--pb-surface));
 }
+.kr-acro__pick {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.kr-acro__pick:focus-visible {
+  outline: 2px solid var(--pb-text);
+  outline-offset: 1px;
+}
+.kr-acro__cell.kr-acro__cell--picked {
+  outline: 3px solid var(--pb-accent);
+  outline-offset: 1px;
+}
+.kr-acro__clue {
+  scroll-margin-block: var(--pb-space-5);
+}
+.kr-acro__clue--picked {
+  outline: 3px solid var(--pb-accent);
+  outline-offset: 0;
+}
+.kr-acro__clue:focus {
+  outline: 3px solid var(--pb-accent);
+}
+.kr-acro__keyblock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-2);
+  padding: var(--pb-space-3);
+  border: 2.5px solid var(--pb-accent);
+  border-radius: var(--pb-r-lg);
+  background: color-mix(in oklab, var(--pb-accent) 10%, var(--pb-paper));
+}
+.kr-acro__keylabel {
+  color: var(--pb-accent);
+  font-weight: 800;
+}
+.kr-acro__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pb-space-2) var(--pb-space-4);
+}
+.kr-acro__keyblock .kr-acro__keycell {
+  width: 30px;
+  height: 36px;
+  border-width: 2px;
+  font-size: 20px;
+}
 .kr-acro__clues {
   gap: var(--pb-space-2);
 }

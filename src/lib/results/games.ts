@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { LegacyRecord } from "@/lib/legacy/storage";
 import { formatPlayTime } from "@/lib/game/timer";
 
-import type { DayResult } from "./client";
+import type { DayResult, ResultRow } from "./client";
 
 /**
  * What the daily table and the stats Workers need from each game other than Которыб. Ported from each original's
@@ -23,6 +23,8 @@ export interface ResultsGame {
   formatScore: (score: number) => string;
   /** Extra table columns (`GAME.resultCols`). */
   colsOf: (result: Readonly<Blob>) => Record<string, string> | null;
+  /** Extra columns still posted and stored but not shown in the table. */
+  hiddenCols?: ReadonlyArray<string>;
   /** Whether a finished day counts as solved (`GAME.outcomeOf`, default: given up or lost is `gave_up`). */
   outcomeOf: (result: Readonly<Blob>) => DayResult["outcome"];
   /** The game's own stats Worker and its game key, or null when the original has none (`STATS_API` ''). */
@@ -79,6 +81,7 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
         return { Подсказки: `${String(reveals.letters)}+${String(reveals.words)}` };
       },
       formatScore: (score: number) => formatPlayTime(-score * SECOND),
+      hiddenCols: ["Подсказки"],
       lang: "ru",
       legacyId: "acrostic-ru",
       outcomeOf: defaultOutcome,
@@ -186,4 +189,28 @@ export function dayResultOf(
     outcome: spec.outcomeOf(blob),
     score: score !== null && Number.isFinite(score) ? score : null,
   };
+}
+
+/**
+ * Names of the extra columns the table shows: every column the rows carry, in order of first use, minus the game's
+ * hidden ones.
+ *
+ * @param spec - The game.
+ * @param rows - Rows of the table, the pinned row of the player included.
+ * @returns Column names.
+ */
+export function tableColsOf(
+  spec: Readonly<ResultsGame>,
+  rows: ReadonlyArray<Pick<ResultRow, "cols">>,
+): Array<string> {
+  const hidden = new Set(spec.hiddenCols ?? []);
+  const keys = new Set<string>();
+  for (const row of rows) {
+    for (const key of Object.keys(row.cols ?? {})) {
+      if (!hidden.has(key)) {
+        keys.add(key);
+      }
+    }
+  }
+  return [...keys];
 }
