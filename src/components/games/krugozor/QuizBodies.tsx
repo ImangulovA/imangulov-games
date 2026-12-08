@@ -7,6 +7,7 @@ import { cx } from "@/design-system/reading-room/cx";
 import {
   forcedCards,
   isPlayable,
+  lastPair,
   leftInGroups,
   lostAt,
   maskHint,
@@ -78,6 +79,15 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
   const solvedCount = solved.length;
   const seen = useRef(solvedCount);
   const tried = picked === null ? [] : triedPartners(state, picked.side, picked.index);
+  const last = lastPair(quiz, state);
+  const join = (event: AnimationEvent<HTMLButtonElement>): void => {
+    if (last !== null && event.target === event.currentTarget) {
+      onChange(
+        tryPair(quiz, state, last, last),
+        `Последняя пара собрана: ${quiz.left[last] ?? ""}, ${quiz.right[last] ?? ""}`,
+      );
+    }
+  };
 
   useEffect(() => {
     if (seen.current !== solvedCount) {
@@ -87,6 +97,9 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
   }, [solvedCount]);
 
   const pick = (side: Side, index: number): void => {
+    if (last !== null) {
+      return;
+    }
     setMissed(null);
     if (picked === null || picked.side === side) {
       setPicked(picked?.side === side && picked.index === index ? null : { index, side });
@@ -129,7 +142,9 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
                   "pb-chip kr-option",
                   isTried && "kr-option--tried",
                   isMissed && "kr-option--miss",
+                  index === last && "kr-option--join",
                 )}
+                onAnimationEnd={side === "left" && index === last ? join : undefined}
                 aria-pressed={picked?.side === side && picked.index === index}
                 disabled={isTried}
                 onClick={() => {

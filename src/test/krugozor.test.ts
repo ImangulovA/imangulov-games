@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   forcedCards,
+  lastPair,
   matches,
   maskHint,
   newKrugozorState,
@@ -192,4 +193,17 @@ describe("cards and pairs that need no choice", () => {
     expect(sortForced(groups, state)).toBe(state);
   });
 
+  it("finds the last open pair only after the others are found", () => {
+    if (pairs?.engine !== "pairs" || fresh === undefined) {
+      throw new Error("fixture");
+    }
+    expect(lastPair(pairs, fresh)).toBeNull();
+    const one = tryPair(pairs, fresh, 0, 0);
+    expect(lastPair(pairs, one)).toBeNull();
+    const two = tryPair(pairs, one, 2, 2);
+    expect(lastPair(pairs, two)).toBe(1);
+    const all = tryPair(pairs, two, 1, 1);
+    expect(all.done).toBe(true);
+    expect(lastPair(pairs, all)).toBeNull();
+  });
 });

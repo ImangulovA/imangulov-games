@@ -489,3 +489,22 @@ export function sortForced(
   }
   return settle(quiz, { ...state, ok });
 }
+
+/**
+ * The pair of a matching quiz that is left when all others are found: it needs no choice.
+ *
+ * @param quiz - Matching quiz.
+ * @param state - Quiz state.
+ * @returns Its index (the same on both sides), or null while two or more pairs are open, before the first pair
+ *   is found, or when the quiz takes no answers.
+ */
+export function lastPair(
+  quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>,
+  state: Readonly<QuizState>,
+): number | null {
+  if (!isPlayable(state) || correctCount(state) === 0) {
+    return null;
+  }
+  const open = quiz.lorder.filter((index) => state.ok[String(index)] !== true);
+  return open.length === 1 ? (open[0] ?? null) : null;
+}
