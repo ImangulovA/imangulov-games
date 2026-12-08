@@ -189,6 +189,32 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
     answer(index, accepted ? "win" : "lose", text);
   };
 
+  const next = (): void => {
+    setRevealed(null);
+    setAnnouncement("");
+    setCelebrate(open === -1 && record !== null && pointsOf(record.results) >= GREAT_SCORE);
+  };
+  const nextRef = useRef<(() => void) | null>(null);
+  nextRef.current = revealed === null ? null : next;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      const busy = document.activeElement?.closest(
+        "a, button, input, textarea, select, [role=dialog]",
+      );
+      const go = nextRef.current;
+      if (go === null || event.key !== "Enter" || event.repeat || event.isComposing || busy) {
+        return;
+      }
+      event.preventDefault();
+      go();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
   const change = (index: number, result: Result): void => {
     save(index, result, null);
     setAnnouncement(revealStatus(result));
@@ -230,10 +256,9 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
       footer = (
         <Button
           fullWidth
+          aria-keyshortcuts="Enter"
           onClick={() => {
-            setRevealed(null);
-            setAnnouncement("");
-            setCelebrate(open === -1 && pointsOf(record.results) >= GREAT_SCORE);
+            next();
           }}
         >
           {open === -1 ? "К итогам" : "Дальше"}
