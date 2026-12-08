@@ -1473,6 +1473,11 @@ a.pb-btn:focus-visible {
 .kr-ship {
   fill: var(--pb-text);
 }
+/* Given cells are printed clues: a faint tint and no pointer tell them from the player's marks. */
+.kr-cell--given {
+  background: color-mix(in oklab, var(--pb-text) 7%, transparent);
+  cursor: default;
+}
 .kr-cell--given .kr-ship {
   fill: var(--pb-muted);
 }

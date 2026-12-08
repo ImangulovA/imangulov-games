@@ -49,6 +49,8 @@ const RULES = [
   "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку.",
 ];
 const LONG_PRESS_MS = 450;
+const GIVEN_HINT = "Это подсказка, её не изменить.";
+const HINT_MS = 2500;
 
 type Tool = "ship" | "water";
 
@@ -73,6 +75,21 @@ function cellAt(x: number, y: number): string | null {
     return null;
   }
   return cellKey(Number(element.dataset["row"]), Number(element.dataset["col"]));
+}
+
+/**
+ * Shakes a given cell a little so a tap on it gets an answer; still for reduced motion.
+ *
+ * @param element - The tapped cell, if it is on the page.
+ */
+function nudge(element: HTMLElement | null): void {
+  if (element === null || globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  element.animate(
+    [{ translate: "0" }, { translate: "-3px" }, { translate: "3px" }, { translate: "0" }],
+    { duration: 300, easing: "ease-out" },
+  );
 }
 
 function step(key: string): readonly [number, number] | null {
@@ -100,12 +117,27 @@ function Board(props: {
   state: FleetState;
   tool: Tool;
   onChange: (change: (current: FleetState) => FleetState, snapshot: boolean) => void;
+  onGivenTap: () => void;
 }): ReactElement {
-  const { day, state, tool, onChange } = props;
+  const { day, state, tool, onChange, onGivenTap } = props;
   const grid = useRef<HTMLDivElement>(null);
   const stroke = useRef<Stroke | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const view = fleetView(day, state);
+
+  const givenTap = (cell: string): boolean => {
+    if (!view.locked.has(cell)) {
+      return false;
+    }
+    const [row, col] = cell.split(",");
+    nudge(
+      grid.current?.querySelector<HTMLElement>(
+        `[data-row="${row ?? ""}"][data-col="${col ?? ""}"]`,
+      ) ?? null,
+    );
+    onGivenTap();
+    return true;
+  };
 
   const stopTimer = (): void => {
     if (timer.current !== null) {
@@ -170,7 +202,10 @@ function Board(props: {
     stopTimer();
     const active = stroke.current;
     stroke.current = null;
-    if (active !== null && !active.moved && active.tool === "ship") {
+    if (active === null || active.moved || givenTap(active.start)) {
+      return;
+    }
+    if (active.tool === "ship") {
       onChange((current) => cycleCell(current, day, active.start), true);
     }
   };
@@ -180,7 +215,7 @@ function Board(props: {
   const key = (event: KeyboardEvent<HTMLButtonElement>, row: number, col: number): void => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      if (!state.done) {
+      if (!state.done && !givenTap(cellKey(row, col))) {
         onChange((current) => cycleCell(current, day, cellKey(row, col)), true);
       }
       return;
@@ -237,7 +272,7 @@ function Board(props: {
               className={cx("kr-cell", `kr-cell--${kind}`, given && "kr-cell--given")}
               data-row={row}
               data-col={col}
-              aria-label={`Строка ${String(row + 1)}, столбец ${String(col + 1)}: ${KIND_WORDS[kind]}${given ? ", дано" : ""}`}
+              aria-label={`Строка ${String(row + 1)}, столбец ${String(col + 1)}: ${KIND_WORDS[kind]}${given ? ", подсказка, её не изменить" : ""}`}
               aria-disabled={given || state.done}
               onKeyDown={(event) => {
                 key(event, row, col);
@@ -285,6 +320,8 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
   const [history, setHistory] = useState<Array<FleetState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const [tool, setTool] = useState<Tool>("ship");
+  const [hint, setHint] = useState(false);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = query.data;
   const state = store.state ?? EMPTY;
   const latest = useRef(state);
@@ -292,6 +329,26 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
   useEffect(() => {
     latest.current = state;
   });
+
+  useEffect(
+    () => () => {
+      if (hintTimer.current !== null) {
+        clearTimeout(hintTimer.current);
+      }
+    },
+    [],
+  );
+
+  const showGivenHint = (): void => {
+    if (hintTimer.current !== null) {
+      clearTimeout(hintTimer.current);
+    }
+    setHint(true);
+    hintTimer.current = setTimeout(() => {
+      hintTimer.current = null;
+      setHint(false);
+    }, HINT_MS);
+  };
 
   const change = (update: (current: FleetState) => FleetState, snapshot: boolean): void => {
     const current = latest.current;
@@ -329,9 +386,11 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
             <span className="pb-status__dot" aria-hidden="true" />⚓ Решено
           </p>
         ) : (
-          <p className="pb-body">Числа — сколько клеток с кораблями в столбце и строке.</p>
+          <p className="pb-body" aria-live="polite">
+            {hint ? GIVEN_HINT : "Числа — сколько клеток с кораблями в столбце и строке."}
+          </p>
         )}
-        <Board day={day} state={state} tool={tool} onChange={change} />
+        <Board day={day} state={state} tool={tool} onChange={change} onGivenTap={showGivenHint} />
         <section className="kr-answer" aria-labelledby="fleet-title">
           <h2 id="fleet-title" className="pb-caption pb-muted">
             Флот

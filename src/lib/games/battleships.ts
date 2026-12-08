@@ -204,6 +204,8 @@ export function isFleetSolved(day: Readonly<FleetDay>, view: Readonly<FleetView>
 
 /**
  * Changes a cell to the next mark: ship, then water, then empty. Given cells stay.
+ * A step the board would not show is skipped: in a full row or column an empty cell
+ * already shows automatic water, so there water goes straight back to ship.
  *
  * @param state - The player's marks.
  * @param day - The day.
@@ -220,7 +222,17 @@ export function cycleCell(
     ["ship", "water"],
     ["water", "empty"],
   ]);
-  return markCell(state, day, key, next.get(playerMark(state, key)) ?? "ship");
+  const shown = fleetView(day, state).kinds.get(key);
+  let result: FleetState = state;
+  let mark = playerMark(state, key);
+  for (let tries = 0; tries < 2; tries += 1) {
+    mark = next.get(mark) ?? "ship";
+    result = markCell(state, day, key, mark);
+    if (result === state || fleetView(day, result).kinds.get(key) !== shown) {
+      return result;
+    }
+  }
+  return result;
 }
 
 /**
