@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ReactElement, ReactNode } from "react";
+import { z } from "zod";
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
@@ -47,6 +48,8 @@ const RULES = [
   "Главный показатель: орбы. День взят, если собрано 6 орбов из 12.",
   "В таблице итогов при равных орбах выше тот, у кого осталось больше сердец, затем тот, у кого больше верных ответов. Время учитывается последним.",
 ];
+
+const openQuizSchema = z.object({ krQuiz: z.number().int().nonnegative() });
 
 const ORB_RADIUS = 0.8;
 const TURN = 2 * Math.PI;
@@ -284,7 +287,25 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("krugozor", store.day ?? 0, krugozorDaySchema),
     enabled: store.day !== null,
   });
-  const [open, setOpen] = useState<number | null>(null);
+  const open = useLocation({
+    select: (location) => {
+      const parsed = openQuizSchema.safeParse(location.state);
+      return parsed.success ? parsed.data.krQuiz : null;
+    },
+  });
+  const navigate = useNavigate();
+  const router = useRouter();
+  const openQuiz = (index: number): void => {
+    void navigate({
+      resetScroll: false,
+      search: true,
+      state: (previous) => {
+        const next = { ...previous, krQuiz: index };
+        return next;
+      },
+      to: ".",
+    });
+  };
   const [announcement, setAnnouncement] = useState("");
   const day = query.data;
   const state = day === undefined ? null : (store.state ?? newKrugozorState(day));
@@ -306,7 +327,7 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
           state={quizState}
           color={ORB_COLORS[open % ORB_COLORS.length] ?? ""}
           onBack={() => {
-            setOpen(null);
+            router.history.back();
           }}
           onChange={(next, message) => {
             const quizzes = state.quizzes.with(open, next);
@@ -339,7 +360,7 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
           day={day}
           dayIndex={store.day}
           state={state}
-          onOpen={setOpen}
+          onOpen={openQuiz}
           onAnnounce={setAnnouncement}
         />
       );
