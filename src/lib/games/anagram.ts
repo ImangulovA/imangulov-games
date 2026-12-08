@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { LEAD_CUP } from "@/lib/results/lead";
+
 /** Points every day starts with. */
 export const MAX_SCORE = 20;
 const COST_CHECK = 0.5;
@@ -336,6 +338,7 @@ export function resultEmoji(score: number): string {
  * @param dayIndex - Day index.
  * @param score - Final score.
  * @param marks - Hint marks from `anagramMarks`.
+ * @param leading - Whether the player tops the table of the day so far (adds a cup).
  * @returns Text to copy.
  */
 export function anagramShareText(
@@ -343,11 +346,13 @@ export function anagramShareText(
   dayIndex: number,
   score: number,
   marks: string,
+  leading = false,
 ): string {
   const parts = [
     `#${String(dayIndex)} -- ${String(score)}/${String(MAX_SCORE)}`,
     resultEmoji(score),
     marks,
+    leading ? LEAD_CUP : "",
   ];
   return `${link}\n${parts.filter((part) => part !== "").join(" ")}`;
 }

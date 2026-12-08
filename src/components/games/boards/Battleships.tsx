@@ -23,7 +23,7 @@ import {
 } from "@/lib/games/battleships";
 import type { CellKind, FleetDay, FleetState } from "@/lib/games/battleships";
 import { gameDayQuery } from "@/lib/games/day-data";
-import { tierEmoji } from "@/lib/games/share-rows";
+import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { battleshipsLegacyResult } from "@/lib/legacy/battleships";
@@ -379,6 +379,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
   if (day !== undefined && store.day !== null) {
     const tray = fleetTray(day, fleetView(day, state).found);
     const size = `${String(day.rows)}×${String(day.cols)}`;
+    const dayIndex = store.day;
     body = (
       <>
         {state.done ? (
@@ -416,7 +417,18 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={`${LIVE_SITE}${GAME.path} #${String(store.day)}\n🚢✅ ${tierEmoji("battleships", day.tier)} ${size} · ${String(FULL_SCORE)}/${String(FULL_SCORE)}`}
+              text={({ elapsedMs, leading }) =>
+                boardShareText({
+                  badge: "🚢✅",
+                  day: dayIndex,
+                  elapsedMs,
+                  leading,
+                  link: `${LIVE_SITE}${GAME.path}`,
+                  score: `${String(FULL_SCORE)}/${String(FULL_SCORE)}`,
+                  size,
+                  tier: tierEmoji("battleships", day.tier),
+                })
+              }
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"

@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode, SubmitEvent } from "react";
 import { AnswerImage } from "@/components/game/AnswerImage";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { track } from "@/lib/analytics";
@@ -356,7 +357,9 @@ function Result(props: {
         <AnswerImage title={game.mystery.name} />
       </div>
       <ShareButton
-        text={`${address} #${String(day)} -- ${verdict}, ${km} км${hints}\n${flightSquares(dists, game.won)}`}
+        text={({ leading }) =>
+          `${address} #${String(day)} -- ${verdict}, ${km} км${hints}${leadCup(leading)}\n${flightSquares(dists, game.won)}`
+        }
         label="Поделиться"
         copied="Скопировано!"
         manual="Скопируйте результат вручную:"

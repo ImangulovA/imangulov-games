@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -33,12 +34,7 @@ import { GroupsBody, ItemsBody, PairsBody } from "./QuizBodies";
 const GAME = hubGame("krugozor");
 const ORBS_PER_QUIZ = 3;
 const SHARE_ORBS = ["🟡", "🟢", "🔵", "🟣"];
-const ORB_COLORS = [
-  "var(--pb-accent)",
-  "var(--pb-ok)",
-  "var(--pb-text)",
-  "var(--pb-muted)",
-];
+const ORB_COLORS = ["var(--pb-accent)", "var(--pb-ok)", "var(--pb-text)", "var(--pb-muted)"];
 const RULES = [
   "Каждый день 4 викторины. Решайте в любом порядке.",
   "В каждой викторине 3 орба: за 2, 5 и 10 верных ответов. В коротких викторинах пороги ниже. Орб заполняется долями с каждым верным ответом.",
@@ -160,9 +156,7 @@ function QuizView(props: {
           <strong>
             {orbsOf(quiz, state)} из {ORBS_PER_QUIZ} орбов.
           </strong>{" "}
-          {playable
-            ? "Сердца кончились, счёт записан. Дальше — не в зачёт."
-            : (quiz.note ?? "")}
+          {playable ? "Сердца кончились, счёт записан. Дальше — не в зачёт." : (quiz.note ?? "")}
         </p>
       ) : null}
       {body}
@@ -232,7 +226,9 @@ function ListView(props: {
       )}
       <ShareButton
         key={row}
-        text={`${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов\n${row}`}
+        text={({ leading }) =>
+          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов${leadCup(leading && !won)}\n${row}`
+        }
         label="Поделиться"
         copied="Скопировано!"
         manual="Скопируйте результат вручную:"
@@ -252,7 +248,11 @@ function ListView(props: {
               >
                 <span className="kr-row kr-quizcard__head">
                   <span className="kr-card__title">{quiz.title}</span>
-                  <Meter quiz={quiz} state={quizState} color={ORB_COLORS[index % ORB_COLORS.length] ?? ""} />
+                  <Meter
+                    quiz={quiz}
+                    state={quizState}
+                    color={ORB_COLORS[index % ORB_COLORS.length] ?? ""}
+                  />
                 </span>
                 <span className="pb-body">{quiz.prompt}</span>
                 <span className="pb-caption pb-muted">

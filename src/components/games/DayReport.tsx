@@ -6,6 +6,7 @@ import { useDayPlace } from "@/hooks/use-results";
 import { formatPlayTime } from "@/lib/game/timer";
 import { readLegacyDay } from "@/lib/legacy/storage";
 import { dayResultOf } from "@/lib/results/games";
+import { placeLine } from "@/lib/results/lead";
 import type { ResultsGame } from "@/lib/results/games";
 
 import type { ResultsRoute } from "./GameResults";
@@ -59,16 +60,7 @@ export function DayReport(props: DayReportProps): ReactElement {
     day,
     dayResultOf(spec, readLegacyDay(spec.legacyId, day)),
   );
-  let placeText: string | null = null;
-  if (place !== null) {
-    if (place.place === null) {
-      placeText = `${english ? "Players" : "Игроков"}: ${String(place.players)}`;
-    } else {
-      placeText = english
-        ? `You placed ${ordinal(place.place)} of ${String(place.players)}`
-        : `Вы — ${String(place.place)}-й из ${String(place.players)}`;
-    }
-  }
+  const placeText = place === null ? null : placeLine(place, english, ordinal);
   return (
     <>
       {elapsedMs > 0 ? (

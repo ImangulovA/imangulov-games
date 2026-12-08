@@ -21,6 +21,7 @@ import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { dayOutcomeOf, useDayAnalytics } from "@/hooks/use-day-analytics";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
+import { useDayPlace } from "@/hooks/use-results";
 import { useTakenDays } from "@/hooks/use-taken-days";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { lessonOf } from "@/lib/games/lessons";
@@ -29,9 +30,12 @@ import { entryOf, loadProgress, playedDaysOf } from "@/lib/games/progress";
 import { shouldShowGameIntro } from "@/lib/onboarding";
 import type { GameRoute, HubGame } from "@/lib/hub/games";
 import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
+import { readLegacyDay } from "@/lib/legacy/storage";
 import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
-import { RESULTS_GAMES } from "@/lib/results/games";
+import { dayResultOf, RESULTS_GAMES } from "@/lib/results/games";
+import { isLeading } from "@/lib/results/lead";
 
+import { DayFactsContext } from "./day-facts";
 import { DayReport } from "./DayReport";
 import type { ResultsRoute } from "./GameResults";
 
@@ -199,6 +203,18 @@ export function GameShell(props: GameShellProps): ReactElement {
   const resultsRoute: ResultsRoute | null =
     game.route === null || game.route === "/kotoryb" ? null : `${game.route}/results`;
   useDayStatsEvents(resultsSpec, day, dayEntry !== null, dayDone);
+  // Same query as DayReport's place line, so both read one request.
+  const place = useDayPlace(
+    resultsSpec?.legacyId ?? "",
+    day ?? -1,
+    resultsSpec !== undefined && day !== null && dayDone
+      ? dayResultOf(resultsSpec, readLegacyDay(resultsSpec.legacyId, day))
+      : null,
+  );
+  const dayFacts = {
+    elapsedMs: dayEntry?.elapsedMs ?? 0,
+    leading: dayDone && isLeading(place),
+  };
   useDayAnalytics(
     game.id,
     progress === null ? null : day,
@@ -304,7 +320,7 @@ export function GameShell(props: GameShellProps): ReactElement {
         overlay={intro ? null : props.overlay}
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
-          {body}
+          <DayFactsContext.Provider value={dayFacts}>{body}</DayFactsContext.Provider>
           {playing && day !== null && dayDone && resultsSpec !== undefined ? (
             <DayReport
               spec={resultsSpec}

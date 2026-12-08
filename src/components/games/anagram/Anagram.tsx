@@ -200,7 +200,6 @@ function EndPanel(props: {
 }): ReactElement {
   const { game, day, dayIndex, state, words, onAnnounce } = props;
   const marks = anagramMarks(state, words.clean, words.lost);
-  const text = anagramShareText(`${LIVE_SITE}${game.path}`, dayIndex, state.score, marks);
   return (
     <>
       <p className={cx("pb-status pb-status--lg", state.won ? "pb-status--ok" : "pb-status--bad")}>
@@ -216,7 +215,9 @@ function EndPanel(props: {
         </p>
       </div>
       <ShareButton
-        text={text}
+        text={({ leading }) =>
+          anagramShareText(`${LIVE_SITE}${game.path}`, dayIndex, state.score, marks, leading)
+        }
         label={words.share}
         copied={words.copied}
         manual={words.manual}

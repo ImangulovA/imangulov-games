@@ -14,6 +14,7 @@ import { formatPoints, GREAT_SCORE, pointsOf } from "@/lib/game/player";
 import type { DayRecord, Stats } from "@/lib/game/player";
 import { shareText } from "@/lib/game/share";
 import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
+import { isLeading } from "@/lib/results/lead";
 
 import { resultLabel } from "./Progress";
 import { SignInPrompt } from "./SignInPrompt";
@@ -68,8 +69,8 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const [fallback, setFallback] = useState(false);
   const points = pointsOf(record.results);
   const total = record.results.length;
-  const text = shareText(dayIndex, record);
   const place = useDayPlace(KOTORYB_LEGACY_ID, dayIndex, kotorybDayResult(record));
+  const text = shareText(dayIndex, record, isLeading(place));
   const agg = useDayAggregates(dayIndex, record.results);
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
 
@@ -98,7 +99,9 @@ export function EndPanel(props: EndPanelProps): ReactElement {
           <p className="pb-body">
             {place.place === null
               ? `Игроков: ${String(place.players)}.`
-              : `Вы на ${String(place.place)}-м месте из ${String(place.players)}.`}{" "}
+              : place.place === 1
+                ? "Пока вы лидируете."
+                : `Вы на ${String(place.place)}-м месте из ${String(place.players)}.`}{" "}
             <Link
               className="kr-link"
               to="/kotoryb/results"

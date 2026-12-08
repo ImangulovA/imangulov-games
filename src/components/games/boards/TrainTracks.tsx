@@ -12,7 +12,7 @@ import { cx } from "@/design-system/reading-room/cx";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { gameDayQuery } from "@/lib/games/day-data";
-import { tierEmoji } from "@/lib/games/share-rows";
+import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import {
   autoEmptyCells,
   cellKey,
@@ -344,6 +344,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
   );
   if (day !== undefined && state !== null && store.day !== null) {
     const size = `${String(day.rows)}×${String(day.cols)}`;
+    const dayIndex = store.day;
     body = (
       <>
         {state.done ? (
@@ -373,7 +374,17 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={`${LIVE_SITE}${GAME.path} #${String(store.day)}\n🚂✅ ${tierEmoji("train-tracks", day.tier)} ${size}`}
+              text={({ elapsedMs, leading }) =>
+                boardShareText({
+                  badge: "🚂✅",
+                  day: dayIndex,
+                  elapsedMs,
+                  leading,
+                  link: `${LIVE_SITE}${GAME.path}`,
+                  size,
+                  tier: tierEmoji("train-tracks", day.tier),
+                })
+              }
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"

@@ -4,9 +4,12 @@ import type { ReactElement } from "react";
 import { Button } from "@/design-system/reading-room/Button";
 import { track } from "@/lib/analytics";
 
+import { useDayFacts } from "./day-facts";
+import type { DayFacts } from "./day-facts";
+
 export interface ShareButtonProps {
-  /** Text to copy. */
-  text: string;
+  /** Builds the text to copy from the day's time and table standing (set by GameShell). */
+  text: (facts: DayFacts) => string;
   /** Button label. */
   label: string;
   /** Label after copying. */
@@ -24,7 +27,9 @@ export interface ShareButtonProps {
  * @returns The button and, if needed, the fallback field.
  */
 export function ShareButton(props: ShareButtonProps): ReactElement {
-  const { text, label, copied, manual, onAnnounce } = props;
+  const { label, copied, manual, onAnnounce } = props;
+  const facts = useDayFacts();
+  const text = props.text(facts);
   const [done, setDone] = useState(false);
   const [fallback, setFallback] = useState(false);
 

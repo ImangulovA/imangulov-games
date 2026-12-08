@@ -1,3 +1,6 @@
+import { formatPlayTime } from "@/lib/game/timer";
+import { leadCup } from "@/lib/results/lead";
+
 const ROW = 5;
 
 /**
@@ -75,4 +78,42 @@ const BATTLESHIP_TIERS = new Map(
  */
 export function tierEmoji(game: "battleships" | "train-tracks", tier: string): string {
   return (game === "battleships" ? BATTLESHIP_TIERS : TRAIN_TIERS).get(tier) ?? "";
+}
+
+/** Parts of a board game's share text. */
+export interface BoardShare {
+  /** Link to the game. */
+  link: string;
+  /** Day index. */
+  day: number;
+  /** Solved mark, such as `🚂✅`. */
+  badge: string;
+  /** Difficulty dot from {@link tierEmoji}. */
+  tier: string;
+  /** Grid size, such as `7×7`. */
+  size: string;
+  /** Play time in ms; left out when 0. */
+  elapsedMs: number;
+  /** Score such as `50/50`, if the game has one. */
+  score?: string;
+  /** Whether the player tops the table of the day so far. */
+  leading: boolean;
+}
+
+/**
+ * Builds the share text of Train Tracks and Battleships as the originals' `shareLine`
+ * (`badge tier size · time · score`), plus a cup when the player is the fastest of the day so far.
+ *
+ * @param share - Parts of the text.
+ * @returns Text to copy.
+ */
+export function boardShareText(share: Readonly<BoardShare>): string {
+  const parts = [`${share.badge} ${share.tier} ${share.size}`.replaceAll(/\s+/gu, " ")];
+  if (share.elapsedMs > 0) {
+    parts.push(formatPlayTime(share.elapsedMs));
+  }
+  if (share.score !== undefined) {
+    parts.push(share.score);
+  }
+  return `${share.link} #${String(share.day)}\n${parts.join(" · ")}${leadCup(share.leading)}`;
 }

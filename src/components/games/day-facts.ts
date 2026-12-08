@@ -1,0 +1,23 @@
+import { createContext, useContext } from "react";
+
+/** What the shell knows about the shown day that a game's share text needs. */
+export interface DayFacts {
+  /** Play time of the day in ms; 0 when the timer did not see it. */
+  elapsedMs: number;
+  /** Whether the player tops the table of the day so far. */
+  leading: boolean;
+}
+
+const NO_FACTS: DayFacts = { elapsedMs: 0, leading: false };
+
+/** Set by GameShell around the game. */
+export const DayFactsContext = createContext<DayFacts>(NO_FACTS);
+
+/**
+ * Time and table standing of the shown day, as GameShell provides them.
+ *
+ * @returns The facts; zero time and no lead outside a GameShell.
+ */
+export function useDayFacts(): DayFacts {
+  return useContext(DayFactsContext);
+}

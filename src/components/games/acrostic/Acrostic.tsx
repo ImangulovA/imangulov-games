@@ -5,6 +5,7 @@ import type { KeyboardEvent, ReactElement, ReactNode, SubmitEvent } from "react"
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -352,7 +353,9 @@ function KeyBlock(props: { day: AcrosticDay }): ReactElement {
           ))}
         </span>
       </p>
-      {note === null || note === undefined ? null : <span className="pb-body pb-muted">{note}</span>}
+      {note === null || note === undefined ? null : (
+        <span className="pb-body pb-muted">{note}</span>
+      )}
     </section>
   );
 }
@@ -443,7 +446,9 @@ function Result(props: {
         )}
       </div>
       <ShareButton
-        text={`${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${summary}\n${squares}`}
+        text={({ leading }) =>
+          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${summary}${leadCup(leading)}\n${squares}`
+        }
         label="Поделиться"
         copied="Скопировано!"
         manual="Скопируйте результат вручную:"
