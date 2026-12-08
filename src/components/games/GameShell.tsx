@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { EN_FEEDBACK, RU_FEEDBACK } from "@/components/game/feedback-words";
-import { Archive } from "@/components/games/Archive";
 import { Loader } from "@/components/games/Loader";
 import { Mascot } from "@/components/games/Mascot";
 import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutorial";
@@ -20,16 +19,14 @@ import { daysWord } from "@/components/game/SignInPrompt";
 import { Button } from "@/design-system/reading-room/Button";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
-import { useAccount } from "@/hooks/use-account";
 import { dayOutcomeOf, useDayAnalytics } from "@/hooks/use-day-analytics";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
-import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { entryOf, loadProgress, playedDaysOf } from "@/lib/games/progress";
 import { shouldShowGameIntro } from "@/lib/onboarding";
-import type { HubGame } from "@/lib/hub/games";
+import type { GameRoute, HubGame } from "@/lib/hub/games";
 import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
 import { RESULTS_GAMES } from "@/lib/results/games";
@@ -55,16 +52,8 @@ export interface ShellWords {
   loading: string;
   /** Skip link. */
   skip: string;
-  /** Link to the day before. */
-  previous: string;
-  /** Link to the day after. */
-  following: string;
-  /** Name of the archive: the header button and the dialog title. */
+  /** Name of the archive: the header link to the game's archive page. */
   archive: string;
-  /** Accessible note of a finished day in the archive. */
-  archiveDone: string;
-  /** Accessible note of a started day in the archive. */
-  archiveStarted: string;
   /** Mark of a day after today, open only to the site owner (the original's "превью"). */
   future: string;
   /** The streak line of a finished day. */
@@ -87,11 +76,7 @@ export const RU_WORDS: ShellWords = {
   loading: "Загрузка…",
   play: "Играть",
   archive: "Архив",
-  archiveDone: "пройден",
-  archiveStarted: "начат",
   future: "превью",
-  following: "Следующий день →",
-  previous: "← Предыдущий день",
   streak: (days) => `Серия: ${String(days)} ${daysWord(days)}`,
   record: (days) => ` · рекорд ${String(days)}`,
   notCounted: "Этот день пройден из архива и в серию не идёт.",
@@ -110,11 +95,7 @@ export const EN_WORDS: ShellWords = {
   loading: "Loading…",
   play: "Play",
   archive: "Archive",
-  archiveDone: "finished",
-  archiveStarted: "started",
   future: "preview",
-  following: "Next day →",
-  previous: "← Previous day",
   streak: (days) => `Streak: ${String(days)}`,
   record: (days) => ` · best ${String(days)}`,
   notCounted: "This day was finished from the archive and does not count for the streak.",
@@ -124,6 +105,9 @@ export const EN_WORDS: ShellWords = {
   rulesNote: "One game a day.",
   skip: "Skip to the game",
 };
+
+/** Address of a game's archive page. */
+type ArchiveRoute = `${Exclude<GameRoute, "/kotoryb">}/archive`;
 
 export interface GameShellProps {
   /** The game, as listed on the hub. */
@@ -172,7 +156,6 @@ export function GameShell(props: GameShellProps): ReactElement {
     announcement,
   } = props;
   const [rulesOpen, setRulesOpen] = useState(false);
-  const [archiveOpen, setArchiveOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
   const [replay, setReplay] = useState(false);
@@ -207,8 +190,8 @@ export function GameShell(props: GameShellProps): ReactElement {
   }
   const playing = ready && !intro;
   const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
-  const unlocked = useAccount().user?.admin === true;
-  const lastOpen = today === null ? null : lastOpenDay(dayRangeOf(game.id), today, unlocked);
+  const archiveRoute: ArchiveRoute | null =
+    game.route === null || game.route === "/kotoryb" ? null : `${game.route}/archive`;
   const dayEntry = progress === null || day === null ? null : entryOf(progress, game.id, day);
   const dayDone = dayEntry?.finished === true;
   const resultsSpec = RESULTS_GAMES.get(game.id);
@@ -291,15 +274,15 @@ export function GameShell(props: GameShellProps): ReactElement {
                 {words.back}
               </Link>
               <div className="pb-header__actions">
-                <Button
-                  variant="icon"
-                  aria-label={words.archive}
-                  onClick={() => {
-                    setArchiveOpen(true);
-                  }}
-                >
-                  <IconCalendar />
-                </Button>
+                {archiveRoute === null ? null : (
+                  <Link
+                    className="pb-btn pb-btn--icon kr-navlink"
+                    to={archiveRoute}
+                    aria-label={words.archive}
+                  >
+                    <IconCalendar />
+                  </Link>
+                )}
                 <Button
                   variant="icon"
                   aria-label={words.rules}
@@ -345,40 +328,6 @@ export function GameShell(props: GameShellProps): ReactElement {
           {lessonShown ? tutorial.status : announcement}
         </p>
       </GameScreen>
-      <Dialog open={archiveOpen} onOpenChange={setArchiveOpen}>
-        <DialogContent className="pb-root kr-dialog" lang={words.lang}>
-          <DialogHeader>
-            <DialogTitle className="kr-dialog__title">{words.archive}</DialogTitle>
-            <DialogDescription className="sr-only">{game.name}</DialogDescription>
-          </DialogHeader>
-          {progress === null ||
-          today === null ||
-          lastOpen === null ||
-          day === null ||
-          game.route === null ? null : (
-            <Archive
-              game={game}
-              route={game.route}
-              day={day}
-              today={today}
-              last={lastOpen}
-              progress={progress}
-              words={{
-                day: words.day,
-                done: words.archiveDone,
-                following: words.following,
-                lang: words.lang,
-                previous: words.previous,
-                started: words.archiveStarted,
-                future: words.future,
-              }}
-              onPick={() => {
-                setArchiveOpen(false);
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
       <Dialog open={rulesOpen} onOpenChange={setRulesOpen}>
         <DialogContent className="pb-root kr-dialog" lang={words.lang}>
           <DialogHeader>
