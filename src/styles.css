@@ -560,7 +560,6 @@ a.pb-btn:focus-visible {
   background: var(--pb-text);
   color: var(--pb-paper);
 }
-.kr-page,
 .kr-hub__actions {
   display: flex;
   align-items: center;
@@ -599,6 +598,7 @@ a.pb-btn:focus-visible {
 .kr-feedback__captcha:empty {
   display: none;
 }
+.kr-page,
 .kr-hub__main {
   flex: 1;
   display: flex;
