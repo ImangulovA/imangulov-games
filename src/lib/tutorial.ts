@@ -63,6 +63,51 @@ export function railSides(
   return sides;
 }
 
+/**
+ * Tells whether a drag on a rail board lays track (true) or erases it (false), from the first cell
+ * it enters: entering a marked cell retraces the track and erases it; entering an empty cell or a
+ * fixed end lays track.
+ *
+ * @param task - The board.
+ * @param on - Marked cells.
+ * @param to - Cell the pointer entered first.
+ * @returns True to lay track.
+ */
+export function railDragAdds(
+  task: Readonly<CellsTask>,
+  on: ReadonlyArray<number>,
+  to: number,
+): boolean {
+  return !on.includes(to) || task.fixed.includes(to);
+}
+
+/**
+ * Applies one step of a drag on a rail board, the way the game lays rails from cell to cell: laying
+ * marks both cells, erasing unmarks the cell the pointer left. Cells that are not neighbours and
+ * fixed cells are left as they are.
+ *
+ * @param task - The board.
+ * @param on - Marked cells.
+ * @param step - Cell the pointer left, cell it entered, and whether the drag lays track.
+ * @returns Marked cells after the step.
+ */
+export function railDrag(
+  task: Readonly<CellsTask>,
+  on: ReadonlyArray<number>,
+  step: readonly [from: number, to: number, add: boolean],
+): ReadonlyArray<number> {
+  const [from, to, add] = step;
+  const rows = Math.abs(Math.floor(from / task.cols) - Math.floor(to / task.cols));
+  const cols = Math.abs((from % task.cols) - (to % task.cols));
+  if (rows + cols !== 1) {
+    return on;
+  }
+  if (add) {
+    return [...new Set([...on, from, to])];
+  }
+  return task.fixed.includes(from) ? on : on.filter((cell) => cell !== from);
+}
+
 /** A task where the player builds a word from letter tiles. */
 export interface TilesTask {
   kind: "tiles";

@@ -2527,6 +2527,7 @@ a.pb-btn:focus-visible {
 .kr-tut__cell--rail {
   padding: 0;
   overflow: hidden;
+  touch-action: none;
 }
 .kr-tut__cell--rail[aria-pressed="true"] {
   border-color: color-mix(in oklab, var(--pb-text) 22%, transparent);

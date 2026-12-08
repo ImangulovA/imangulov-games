@@ -288,3 +288,113 @@ export function setEmptyMark(
   const edges = new Set(state.edges.filter((edge) => !around.has(edge)));
   return finish(day, edges, state.blocked.includes(key) ? state.blocked : [...state.blocked, key]);
 }
+
+function railDegree(
+  day: Readonly<TrackDay>,
+  edges: ReadonlySet<string>,
+  cell: readonly [number, number],
+): number {
+  return cellSides(day, edges, cell[0], cell[1]).sides.length;
+}
+
+/**
+ * Finds the side a drawn rail leaves a cell through, other than back to the cell it came from.
+ *
+ * @param day - The day.
+ * @param edges - Rails drawn.
+ * @param cell - Row and column.
+ * @param previous - Key of the cell the walk came from.
+ * @returns The side, or undefined at the end of the track.
+ */
+function nextSide(
+  day: Readonly<TrackDay>,
+  edges: ReadonlySet<string>,
+  cell: readonly [number, number],
+  previous: string,
+): Side | undefined {
+  const [row, col] = cell;
+  return SIDES.find((side) => {
+    const [nextRow, nextCol] = neighbour(row, col, side);
+    return (
+      inside(day, nextRow, nextCol) &&
+      edges.has(edgeKey(row, col, side)) &&
+      cellKey(nextRow, nextCol) !== previous
+    );
+  });
+}
+
+/**
+ * Follows the drawn rails from a cell until the track stops.
+ *
+ * @param day - The day.
+ * @param edges - Rails drawn.
+ * @param start - Row and column to start from.
+ * @returns Key of the last cell.
+ */
+function trackEnd(
+  day: Readonly<TrackDay>,
+  edges: ReadonlySet<string>,
+  start: readonly [number, number],
+): string {
+  let previous = "";
+  let current = start;
+  for (let step = 0; step < day.rows * day.cols; step += 1) {
+    const side = nextSide(day, edges, current, previous);
+    if (side === undefined) {
+      break;
+    }
+    previous = cellKey(current[0], current[1]);
+    current = neighbour(current[0], current[1], side);
+  }
+  return cellKey(current[0], current[1]);
+}
+
+/**
+ * Reads a tap on a cell as one move: the cell joins the open track ends next to it. An empty cell
+ * next to one open end extends the track; an empty cell between two open ends bridges them; an
+ * open end next to another open end joins them. Anything else (no open end around, more ends than
+ * the cell has room for, a cell marked empty, or a join that would close a loop) is ambiguous.
+ *
+ * @param state - Current state.
+ * @param day - The day.
+ * @param cell - Row and column of the tapped cell.
+ * @returns New state, or null when the tap is ambiguous.
+ */
+export function tapRail(
+  state: Readonly<TrackState>,
+  day: Readonly<TrackDay>,
+  cell: readonly [number, number],
+): TrackState | null {
+  const [row, col] = cell;
+  const edges = new Set(state.edges);
+  const degree = railDegree(day, edges, cell);
+  if (state.blocked.includes(cellKey(row, col)) || degree >= 2) {
+    return null;
+  }
+  const ends = SIDES.filter((side) => {
+    const next = neighbour(row, col, side);
+    return (
+      inside(day, next[0], next[1]) &&
+      !edges.has(edgeKey(row, col, side)) &&
+      railDegree(day, edges, next) === 1
+    );
+  });
+  if (ends.length === 0 || ends.length > 2 - degree) {
+    return null;
+  }
+  const joined = ends.map((side) => neighbour(row, col, side));
+  const [first, second] = joined;
+  const loop =
+    first !== undefined &&
+    (degree === 1
+      ? trackEnd(day, edges, cell) === cellKey(first[0], first[1])
+      : second !== undefined && trackEnd(day, edges, first) === cellKey(second[0], second[1]));
+  if (loop) {
+    return null;
+  }
+  let next: TrackState = state;
+  for (const side of ends) {
+    next = setRail(next, day, [row, col, side], true);
+  }
+  return next.edges.length === state.edges.length ? null : next;
+}

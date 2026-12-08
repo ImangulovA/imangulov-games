@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
-import { answerText, cellClues, checkTask } from "@/lib/tutorial";
+import { answerText, cellClues, checkTask, railDrag, railDragAdds } from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
 function solution(task: Task): TaskInput {
@@ -56,5 +56,33 @@ describe("интерактивное «Как играть»", () => {
         }
       }
     }
+  });
+
+  it("рельсы в уроке прокладываются движением от клетки к соседней, как в игре", () => {
+    const task: Task = {
+      cols: 3,
+      fixed: [0, 8],
+      kind: "cells",
+      rails: true,
+      rows: 3,
+      target: [0, 1, 2, 5, 8],
+    };
+    let on: ReadonlyArray<number> = task.fixed;
+    // Two strokes: 0 to 2, then 2 to the fixed end 8.
+    for (const [from, to] of [
+      [0, 1],
+      [1, 2],
+      [2, 5],
+      [5, 8],
+    ] as const) {
+      on = railDrag(task, on, [from, to, railDragAdds(task, on, to)]);
+    }
+    expect(checkTask(task, { kind: "cells", on })).toBe(true);
+    // Retracing a drawn rail erases it; fixed cells stay.
+    expect(railDragAdds(task, on, 2)).toBe(false);
+    expect(railDrag(task, on, [5, 2, false])).not.toContain(5);
+    expect(railDrag(task, on, [8, 5, false])).toContain(8);
+    // Cells that only look adjacent across a row break are not neighbours.
+    expect(railDrag(task, [2], [2, 3, true])).toEqual([2]);
   });
 });

@@ -22,6 +22,7 @@ import {
   newTrackState,
   setEmptyMark,
   setRail,
+  tapRail,
   trackCounts,
   trackDaySchema,
   trackStateSchema,
@@ -60,6 +61,7 @@ const RULES = [
   "Числа сверху и справа показывают, сколько клеток с рельсами в столбце и в строке.",
   "Дорога не разветвляется и не пересекает сама себя.",
   "Мышью или пальцем: ведите от клетки к соседней, чтобы проложить рельсы; повторное движение стирает.",
+  "Касание клетки рядом с концом дороги продлевает дорогу в эту клетку.",
   "С клавиатуры: стрелки переходят по клеткам, Shift и стрелка прокладывают или стирают рельсы, клавиша X ставит отметку «пусто».",
 ];
 
@@ -70,7 +72,12 @@ interface Stroke {
   add: boolean | null;
   /** Whether the stroke marks cells empty instead of laying rails. */
   empty: boolean;
+  /** Whether the pointer has left the cell it went down on. */
+  moved: boolean;
 }
+
+/** Said when a tap cannot be read as one move. */
+const DRAG_HINT = "Рельсы прокладываются движением от клетки к соседней клетке.";
 
 function cellAt(x: number, y: number): [number, number] | null {
   const element = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-row]") ?? null;
@@ -113,10 +120,12 @@ interface BoardProps {
   state: TrackState;
   emptyTool: boolean;
   onChange: (change: (current: TrackState) => TrackState, snapshot: boolean) => void;
+  /** Called when a tap on a cell cannot be read as one move. */
+  onAmbiguousTap: () => void;
 }
 
 function Board(props: BoardProps): ReactElement {
-  const { day, state, emptyTool, onChange } = props;
+  const { day, state, emptyTool, onChange, onAmbiguousTap } = props;
   const stroke = useRef<Stroke | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const edges = new Set(state.edges);
@@ -131,7 +140,7 @@ function Board(props: BoardProps): ReactElement {
     }
     const empty = emptyTool || event.button === 2;
     const add = empty ? !state.blocked.includes(cellKey(cell[0], cell[1])) : null;
-    stroke.current = { add, empty, last: cell };
+    stroke.current = { add, empty, last: cell, moved: false };
     if (empty && add !== null) {
       onChange((current) => setEmptyMark(current, day, cell, add), true);
     }
@@ -151,12 +160,12 @@ function Board(props: BoardProps): ReactElement {
     if (active.empty) {
       const add = active.add ?? true;
       onChange((current) => setEmptyMark(current, day, cell, add), false);
-      stroke.current = { ...active, last: cell };
+      stroke.current = { ...active, last: cell, moved: true };
       return;
     }
     const side = sideBetween(from, cell);
     if (side === null) {
-      stroke.current = { ...active, last: cell };
+      stroke.current = { ...active, last: cell, moved: true };
       return;
     }
     const add = active.add ?? !edges.has(edgeKey(from[0], from[1], side));
@@ -164,7 +173,24 @@ function Board(props: BoardProps): ReactElement {
       (current) => setRail(current, day, [from[0], from[1], side], add),
       active.add === null,
     );
-    stroke.current = { add, empty: false, last: cell };
+    stroke.current = { add, empty: false, last: cell, moved: true };
+  };
+
+  const up = (event: PointerEvent<HTMLDivElement>): void => {
+    const active = stroke.current;
+    stroke.current = null;
+    if (active === null || active.empty || active.moved || event.button !== 0) {
+      return;
+    }
+    const cell = cellAt(event.clientX, event.clientY);
+    if (cell === null || cell[0] !== active.last[0] || cell[1] !== active.last[1]) {
+      return;
+    }
+    if (tapRail(state, day, cell) === null) {
+      onAmbiguousTap();
+      return;
+    }
+    onChange((current) => tapRail(current, day, cell) ?? current, true);
   };
 
   const key = (event: KeyboardEvent<HTMLButtonElement>, row: number, col: number): void => {
@@ -208,9 +234,7 @@ function Board(props: BoardProps): ReactElement {
         aria-label={`Поле ${String(day.rows)} на ${String(day.cols)}`}
         onPointerDown={down}
         onPointerMove={move}
-        onPointerUp={() => {
-          stroke.current = null;
-        }}
+        onPointerUp={up}
         onPointerCancel={() => {
           stroke.current = null;
         }}
@@ -222,7 +246,8 @@ function Board(props: BoardProps): ReactElement {
           const row = Math.floor(index / day.cols);
           const col = index % day.cols;
           const { sides, stubs } = cellSides(day, edges, row, col);
-          const blocked = state.blocked.includes(cellKey(row, col)) || autoEmpty.has(cellKey(row, col));
+          const blocked =
+            state.blocked.includes(cellKey(row, col)) || autoEmpty.has(cellKey(row, col));
           const fork = sides.length > 2;
           return (
             <button
@@ -278,6 +303,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
   const [emptyTool, setEmptyTool] = useState(false);
   const [history, setHistory] = useState<Array<TrackState>>([]);
   const [announcement, setAnnouncement] = useState("");
+  const [hint, setHint] = useState(false);
   const day = query.data;
   const state = day === undefined ? null : (store.state ?? newTrackState(day));
   const latest = useRef(state);
@@ -298,6 +324,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
     if (snapshot) {
       setHistory((past) => [...past, current].slice(-MAX_HISTORY));
     }
+    setHint(false);
     latest.current = next;
     store.save(
       next,
@@ -329,7 +356,20 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
             Одна дорога между двумя входами. Числа — сколько клеток с рельсами в столбце и строке.
           </p>
         )}
-        <Board day={day} state={state} emptyTool={emptyTool} onChange={change} />
+        <Board
+          day={day}
+          state={state}
+          emptyTool={emptyTool}
+          onChange={change}
+          onAmbiguousTap={() => {
+            setHint(true);
+          }}
+        />
+        {hint && !state.done ? (
+          <p className="pb-body pb-muted" role="status">
+            {DRAG_HINT}
+          </p>
+        ) : null}
         {state.done ? (
           <>
             <ShareButton

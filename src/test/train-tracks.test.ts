@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import {
   autoEmptyCells,
   cellSides,
+  edgeKey,
   isTrackSolved,
   lockedEdges,
   newTrackState,
   setEmptyMark,
   setRail,
+  tapRail,
   trackCounts,
 } from "@/lib/games/train-tracks";
 import type { TrackDay } from "@/lib/games/train-tracks";
@@ -85,5 +87,35 @@ describe("Train Tracks", () => {
     expect(state.done).toBe(true);
     expect(isTrackSolved(DAY, lockedEdges(DAY))).toBe(false);
     expect(setRail(state, DAY, [0, 0, "E"], true).done).toBe(false);
+  });
+
+  it("a tap next to one open end extends the track into the tapped cell", () => {
+    const state = tapRail(newTrackState(DAY), DAY, [1, 0]);
+
+    expect(state?.edges).toContain(edgeKey(1, 0, "S"));
+    expect(tapRail(newTrackState(DAY), DAY, [2, 2])?.edges).toContain(edgeKey(2, 2, "S"));
+  });
+
+  it("a tap between two open ends bridges them", () => {
+    const start = setRail(newTrackState(DAY), DAY, [2, 2, "N"], true);
+    const state = tapRail(start, DAY, [2, 1]);
+
+    expect(state?.edges).toEqual(expect.arrayContaining([edgeKey(2, 1, "W"), edgeKey(2, 1, "E")]));
+  });
+
+  it("ignores a tap it cannot read as one move", () => {
+    const fresh = newTrackState(DAY);
+    let loop = setRail(fresh, DAY, [0, 2, "E"], true);
+    loop = setRail(loop, DAY, [0, 2, "S"], true);
+    loop = setRail(loop, DAY, [0, 3, "S"], true);
+
+    // No open end next to the cell.
+    expect(tapRail(fresh, DAY, [1, 1])).toBeNull();
+    // The cell is an open end itself, with nowhere obvious to go.
+    expect(tapRail(fresh, DAY, [2, 0])).toBeNull();
+    // Marked empty.
+    expect(tapRail(setEmptyMark(fresh, DAY, [1, 0], true), DAY, [1, 0])).toBeNull();
+    // Joining the two ends of one piece would close a loop.
+    expect(tapRail(loop, DAY, [1, 2])).toBeNull();
   });
 });

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { ReactElement, ReactNode, SubmitEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -8,7 +8,15 @@ import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
 import { RailPiece } from "@/components/games/boards/Rail";
 import type { RailSide } from "@/components/games/boards/Rail";
-import { answerText, cellClues, checkTask, MISSES_BEFORE_ANSWER, railSides } from "@/lib/tutorial";
+import {
+  answerText,
+  cellClues,
+  checkTask,
+  MISSES_BEFORE_ANSWER,
+  railDrag,
+  railDragAdds,
+  railSides,
+} from "@/lib/tutorial";
 import type { CellsTask, Lesson, Step, TaskInput, TilesTask } from "@/lib/tutorial";
 
 const FORM_ID = "tutorial-form";
@@ -42,6 +50,8 @@ export interface TutorialWords {
   bank: string;
   /** Name of the list of given facts. */
   given: string;
+  /** Said when a fixed cell of a rail board is tapped: how rails are laid. */
+  drag: string;
 }
 
 /** Russian words of the lesson. */
@@ -49,6 +59,7 @@ export const RU_TUTORIAL: TutorialWords = {
   bank: "Буквы",
   cell: "Ряд {row}, столбец {col}",
   check: "Проверить",
+  drag: "Рельсы прокладываются движением от клетки к соседней клетке.",
   given: "Дано",
   next: "Дальше",
   play: "Играть",
@@ -66,6 +77,7 @@ export const EN_TUTORIAL: TutorialWords = {
   bank: "Letters",
   cell: "Row {row}, column {col}",
   check: "Check",
+  drag: "Rails are laid by dragging from a cell to the next one.",
   given: "Given",
   next: "Next",
   play: "Play",
@@ -142,19 +154,68 @@ function railEnds(
   return sides;
 }
 
+interface RailStroke {
+  /** Cell the pointer was last over. */
+  last: number;
+  /** Whether the stroke lays (true) or erases (false); null until the first move. */
+  add: boolean | null;
+}
+
+function cellUnder(event: PointerEvent<HTMLDivElement>): number | null {
+  const element =
+    document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-cell]") ??
+    null;
+  return element === null ? null : Number(element.dataset["cell"]);
+}
+
 function Board(props: {
   task: CellsTask;
   on: ReadonlyArray<number>;
   locked: boolean;
   words: TutorialWords;
   onToggle: (cell: number) => void;
+  onDraw: (update: (on: ReadonlyArray<number>) => ReadonlyArray<number>) => void;
 }): ReactElement {
-  const { task, on, locked, words, onToggle } = props;
+  const { task, on, locked, words, onToggle, onDraw } = props;
+  const stroke = useRef<RailStroke | null>(null);
+  // A drag ends with a click on the cell it started from; that click must not toggle the cell.
+  const dragged = useRef(false);
   const clues = cellClues(task);
   const rows = Array.from({ length: task.rows }, (_, row) => row);
   const cols = Array.from({ length: task.cols }, (_, col) => col);
+  const rails = task.rails === true;
+
+  const down = (event: PointerEvent<HTMLDivElement>): void => {
+    const cell = cellUnder(event);
+    dragged.current = false;
+    stroke.current = !rails || locked || cell === null ? null : { add: null, last: cell };
+  };
+
+  const move = (event: PointerEvent<HTMLDivElement>): void => {
+    const active = stroke.current;
+    const cell = cellUnder(event);
+    if (active === null || cell === null || cell === active.last) {
+      return;
+    }
+    const add = active.add ?? railDragAdds(task, on, cell);
+    onDraw((current) => railDrag(task, current, [active.last, cell, add]));
+    dragged.current = true;
+    stroke.current = { add, last: cell };
+  };
+
+  const end = (): void => {
+    stroke.current = null;
+  };
+
   return (
-    <div className="kr-tut__board" style={cssVars({ "--kr-tut-cols": task.cols })}>
+    <div
+      className="kr-tut__board"
+      style={cssVars({ "--kr-tut-cols": task.cols })}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
+    >
       {clues.cols.map((clue, col) => (
         <span key={`c${String(col)}`} className="kr-tut__clue" aria-hidden="true">
           {clue}
@@ -169,17 +230,23 @@ function Board(props: {
               <button
                 key={cell}
                 type="button"
-                className={cx("kr-tut__cell", task.rails === true && "kr-tut__cell--rail")}
+                className={cx("kr-tut__cell", rails && "kr-tut__cell--rail")}
+                data-cell={cell}
                 aria-pressed={on.includes(cell)}
                 aria-label={words.cell
                   .replace("{row}", String(row + 1))
                   .replace("{col}", String(col + 1))}
-                disabled={locked || task.fixed.includes(cell)}
+                aria-disabled={task.fixed.includes(cell)}
+                disabled={locked}
                 onClick={() => {
+                  if (dragged.current) {
+                    dragged.current = false;
+                    return;
+                  }
                   onToggle(cell);
                 }}
               >
-                {task.rails === true && on.includes(cell) ? (
+                {rails && on.includes(cell) ? (
                   <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
                     <RailPiece
                       sides={railEnds(task, on, cell)}
@@ -394,7 +461,14 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             on={play.on}
             locked={play.solved}
             words={words}
+            onDraw={(update) => {
+              setPlay((current) => ({ ...current, on: update(current.on) }));
+            }}
             onToggle={(cell) => {
+              if (task.fixed.includes(cell)) {
+                setPlay({ ...play, note: task.rails === true ? words.drag : play.note });
+                return;
+              }
               const on = play.on.includes(cell)
                 ? play.on.filter((each) => each !== cell)
                 : [...play.on, cell];
