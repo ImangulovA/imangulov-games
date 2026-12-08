@@ -50,6 +50,8 @@ const RULES = [
   "Если о названии сказать нечего, подсказка говорит, где искать: севернее, южнее, восточнее или западнее.",
   `Перелётов не больше ${String(MAX_FLIGHTS)}. Дважды в один город лететь нельзя.`,
   `Есть ${String(MAX_HINTS)} бесплатные подсказки: длина названия, следующая буква или направление.`,
+  "Главное: число перелётов до загаданного города, чем меньше, тем выше место. Кто не нашёл город, места не получает.",
+  "При равном числе перелётов выше тот, кто играл быстрее. Подсказки и километры на место не влияют.",
 ];
 const HINT_NAMES = {
   direction: "направление",
@@ -485,7 +487,7 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
               <strong>
                 {game.current.name} · перелёт {game.flights + 1} из {MAX_FLIGHTS}
               </strong>{" "}
-              <span className="pb-muted">· {game.km.toLocaleString("ru-RU")} км</span>
+              <span className="pb-muted">· {game.km.toLocaleString("ru-RU")} км, не в счёт</span>
             </p>
             <Known game={game} />
             <Search
