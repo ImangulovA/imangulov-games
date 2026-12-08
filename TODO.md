@@ -114,6 +114,7 @@ design at their old path until the new app has them.
 - [ ] «Как это сделано» (internals.html) page: owner's decision.
 - [ ] Three Sporcle links answer 403 to `bun run check:media`; check by hand.
 - [ ] Kotoryb answer descriptions in plain language: needs an approved rewriting source (owner's decision).
+- [ ] Results tables: a player's name opens their public profile (name, games, streaks) with «Добавить в друзья». Tables `friends`, `friend_requests` already exist (games-accounts `src/friends.js`). From a player's feedback, 2026-12-08.
 
 ## Housekeeping
 
