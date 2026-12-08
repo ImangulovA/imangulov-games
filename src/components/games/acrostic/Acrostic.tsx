@@ -338,19 +338,21 @@ function KeyBlock(props: { day: AcrosticDay }): ReactElement {
   const note = props.day.key_note;
   return (
     <section className="kr-acro__keyblock" aria-label="Ключ">
-      <span className="pb-caption kr-acro__keylabel">Ключ</span>
-      <span className="kr-acro__keywords" role="img" aria-label={props.day.key}>
-        {keyWords(props.day.key).map((word, at) => (
-          <span key={at} className="kr-acro__keyline">
-            {word.map((letter, index) => (
-              <span key={index} className="kr-acro__keycell kr-acro__keycell--open">
-                {letter}
-              </span>
-            ))}
-          </span>
-        ))}
-      </span>
-      {note === null || note === undefined ? null : <span className="pb-body">{note}</span>}
+      <p className="kr-acro__key">
+        <span className="pb-caption pb-muted">Ключ</span>
+        <span className="kr-acro__keywords" role="img" aria-label={props.day.key}>
+          {keyWords(props.day.key).map((word, at) => (
+            <span key={at} className="kr-acro__keyline">
+              {word.map((letter, index) => (
+                <span key={index} className="kr-acro__keycell kr-acro__keycell--open">
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </p>
+      {note === null || note === undefined ? null : <span className="pb-body pb-muted">{note}</span>}
     </section>
   );
 }
@@ -519,10 +521,10 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
   if (day !== undefined && store.day !== null) {
     body = (
       <>
+        {done ? <KeyBlock day={day} /> : null}
         {done ? (
           <Result day={day} dayIndex={store.day} state={state} onAnnounce={setMessage} />
         ) : null}
-        {done ? <KeyBlock day={day} /> : null}
         <Fact day={day} state={state} done={done} pick={pick} onPick={onPick} />
         {done ? null : <KeyRow day={day} state={state} />}
         <Clues day={day} state={state} pick={pick} />
