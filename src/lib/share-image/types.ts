@@ -1,0 +1,117 @@
+import type { OrbPart } from "@/lib/games/krugozor";
+
+/** Colour of the big result line. */
+export type Tone = "ok" | "bad" | "text";
+
+/** The parts every result picture shares: header, result lines and the link at the bottom. */
+export interface ShareFrame {
+  /** Name of the game. */
+  title: string;
+  /** Day number and date, as the game's header shows them. */
+  subtitle: string;
+  /** The big result: a score, a time or a short verdict. */
+  headline: string;
+  /** Colour of the headline. */
+  tone: Tone;
+  /** Line under the headline, or empty. */
+  caption: string;
+  /** Small facts under the caption (time, help), or empty. */
+  note: string;
+  /** Address of the game without the scheme, such as `imangulov.uk/krugozor`. */
+  link: string;
+  /** Whether the player tops the table of the day so far. */
+  leading: boolean;
+  /** Words under the cup when leading. */
+  leaderLabel: string;
+}
+
+/** Кругозор: the orbs and hearts of each quiz. */
+export interface KrugozorHero {
+  kind: "krugozor";
+  /** One row per quiz. */
+  rows: ReadonlyArray<{ parts: ReadonlyArray<OrbPart>; hearts: number }>;
+  /** Hearts every quiz starts with. */
+  maxHearts: number;
+}
+
+/** How close a flight landed to the mystery city, by the thresholds of the route picture. */
+export type LegBucket = "near" | "warm" | "far" | "miss";
+
+/** «Куда летим?»: one node per flight, coloured by closeness; no map. */
+export interface FlightsHero {
+  kind: "flights";
+  /** Closeness after each flight. */
+  legs: ReadonlyArray<LegBucket>;
+  /** Whether the last flight found the city. */
+  found: boolean;
+  /** Words of the legend, in the order near, warm, far, miss. */
+  legend: readonly [string, string, string, string];
+}
+
+/** Акросстих: the shape of the fact as empty cells, and one dot per clue. */
+export interface AcrosticHero {
+  kind: "acrostic";
+  /** Words of the fact: `null` is a letter cell, a string is a punctuation mark shown in the game from the start. */
+  words: ReadonlyArray<ReadonlyArray<string | null>>;
+  /** How each clue was answered. */
+  marks: ReadonlyArray<"typed" | "opened" | "given">;
+  /** Whether the day was given up. */
+  gaveUp: boolean;
+  /** Words of the legend, in the order typed, opened, given. */
+  legend: readonly [string, string, string];
+}
+
+/** A tile of Которыб: the outcome of one article. */
+export type CatchTile = "win" | "half" | "lose" | "skip" | null;
+
+/** Line art of one article picture: a bit per pixel, row by row. */
+export interface LineArt {
+  width: number;
+  height: number;
+  /** 1 where a line is drawn. */
+  bits: ReadonlyArray<number>;
+}
+
+/** Которыб: one tile per article, optionally with the outline of its picture. */
+export interface KotorybHero {
+  kind: "kotoryb";
+  tiles: ReadonlyArray<CatchTile>;
+  /** Outline of each article picture; null draws the plain tile. Filled in the browser only. */
+  outlines: ReadonlyArray<LineArt | null>;
+}
+
+/** State of one empty letter tile of the anagram. */
+export type AnagramCell = "empty" | "opened" | "solved" | "final" | "lost";
+
+/** Anagram: three rows of empty tiles, two source words and the answer. */
+export interface AnagramHero {
+  kind: "anagram";
+  rows: ReadonlyArray<{ label: string; cells: ReadonlyArray<AnagramCell> }>;
+}
+
+/** A board game: the empty grid with its public clues. */
+export interface BoardHero {
+  kind: "tracks" | "fleet";
+  rows: number;
+  cols: number;
+  rowClues: ReadonlyArray<number>;
+  colClues: ReadonlyArray<number>;
+  /** Train Tracks: the two entrances, `[row, col, side]`. */
+  exits: ReadonlyArray<readonly [number, number, "N" | "E" | "S" | "W"]>;
+  /** Battleships: ship lengths, longest first. */
+  fleet: ReadonlyArray<number>;
+  /** Caption above the fleet. */
+  fleetLabel: string;
+}
+
+/** The game-specific middle of a picture. */
+export type ShareHero =
+  KrugozorHero | FlightsHero | AcrosticHero | KotorybHero | AnagramHero | BoardHero;
+
+/** Everything one result picture shows. Plain data: no answers, no names of articles or cities. */
+export interface ShareCard {
+  frame: ShareFrame;
+  hero: ShareHero;
+  /** Name of the PNG file. */
+  fileName: string;
+}

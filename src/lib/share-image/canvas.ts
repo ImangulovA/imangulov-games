@@ -1,0 +1,197 @@
+import type { ShareFrame } from "./types";
+
+/** Size of every result picture: 4:5, the shape feeds show uncropped. */
+export const WIDTH = 1080;
+export const HEIGHT = 1350;
+
+/** Colours and font of a picture, read from the design tokens of the page. */
+export interface SharePalette {
+  font: string;
+  game: string;
+  paper: string;
+  text: string;
+  muted: string;
+  accent: string;
+  ok: string;
+  bad: string;
+  tint: string;
+  surface: string;
+  border: string;
+  onAccent: string;
+}
+
+/** Where a game draws its own part of the picture. */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const CARD = { h: 1270, r: 40, w: 1000, x: 40, y: 40 };
+const PAD = 96;
+const CONTENT = WIDTH - 2 * PAD;
+const BAND = 150;
+const LINE = 4;
+
+/** The middle of the picture, between the result lines and the link band. */
+export const HERO: Box = { h: 560, w: CONTENT, x: PAD, y: 570 };
+
+/**
+ * Sets the font so that a text fits a width, shrinking from the largest size.
+ *
+ * @param context - Canvas.
+ * @param text - Text to fit.
+ * @param spec - Weight, family, sizes and width.
+ * @param spec.weight - Font weight.
+ * @param spec.family - Font family.
+ * @param spec.max - Largest size, px.
+ * @param spec.min - Smallest size, px.
+ * @param spec.width - Width to fit, px.
+ * @returns The size used.
+ */
+export function fitFont(
+  context: CanvasRenderingContext2D,
+  text: string,
+  spec: { weight: number; family: string; max: number; min: number; width: number },
+): number {
+  let size = spec.max;
+  for (; size > spec.min; size -= 2) {
+    context.font = `${String(spec.weight)} ${String(size)}px ${spec.family}`;
+    if (context.measureText(text).width <= spec.width) {
+      return size;
+    }
+  }
+  context.font = `${String(spec.weight)} ${String(spec.min)}px ${spec.family}`;
+  return spec.min;
+}
+
+/**
+ * Draws a winner's cup as shapes, so it looks the same on every system (no emoji font).
+ *
+ * @param context - Canvas.
+ * @param cx - Centre x.
+ * @param top - Top y.
+ * @param size - Height, px.
+ * @param color - Fill.
+ */
+export function drawCup(
+  context: CanvasRenderingContext2D,
+  cx: number,
+  top: number,
+  size: number,
+  color: string,
+): void {
+  const unit = size / 10;
+  context.save();
+  context.fillStyle = color;
+  context.strokeStyle = color;
+  context.lineWidth = unit * 0.9;
+  context.beginPath();
+  context.moveTo(cx - 3.2 * unit, top);
+  context.lineTo(cx + 3.2 * unit, top);
+  context.quadraticCurveTo(cx + 3 * unit, top + 5.2 * unit, cx, top + 5.6 * unit);
+  context.quadraticCurveTo(cx - 3 * unit, top + 5.2 * unit, cx - 3.2 * unit, top);
+  context.fill();
+  for (const side of [-1, 1]) {
+    context.beginPath();
+    context.arc(cx + side * 3.3 * unit, top + 1.7 * unit, 1.4 * unit, 0, 2 * Math.PI);
+    context.stroke();
+  }
+  context.fillRect(cx - 0.6 * unit, top + 5.4 * unit, 1.2 * unit, 2.4 * unit);
+  context.beginPath();
+  context.roundRect(cx - 2.6 * unit, top + 7.8 * unit, 5.2 * unit, 1.8 * unit, unit * 0.5);
+  context.fill();
+  context.restore();
+}
+
+function toneColor(frame: Readonly<ShareFrame>, palette: Readonly<SharePalette>): string {
+  if (frame.tone === "ok") {
+    return palette.ok;
+  }
+  return frame.tone === "bad" ? palette.bad : palette.text;
+}
+
+/**
+ * Draws what every picture shares: game colour, paper card, game name and day, the result lines and the band with
+ * the link.
+ *
+ * @param context - Canvas of {@link WIDTH} by {@link HEIGHT}.
+ * @param frame - Texts of the frame.
+ * @param palette - Colours and font.
+ */
+export function drawFrame(
+  context: CanvasRenderingContext2D,
+  frame: Readonly<ShareFrame>,
+  palette: Readonly<SharePalette>,
+): void {
+  const family = palette.font;
+  context.fillStyle = palette.game;
+  context.fillRect(0, 0, WIDTH, HEIGHT);
+
+  context.save();
+  context.beginPath();
+  context.roundRect(CARD.x, CARD.y, CARD.w, CARD.h, CARD.r);
+  context.fillStyle = palette.paper;
+  context.fill();
+  context.clip();
+  context.fillStyle = palette.text;
+  context.fillRect(CARD.x, CARD.y + CARD.h - BAND, CARD.w, BAND);
+  context.restore();
+  context.beginPath();
+  context.roundRect(CARD.x, CARD.y, CARD.w, CARD.h, CARD.r);
+  context.lineWidth = LINE;
+  context.strokeStyle = palette.text;
+  context.stroke();
+
+  const cupRoom = frame.leading ? 200 : 0;
+  context.textBaseline = "alphabetic";
+  context.textAlign = "left";
+  context.fillStyle = palette.text;
+  fitFont(context, frame.title, {
+    family,
+    max: 80,
+    min: 48,
+    weight: 900,
+    width: CONTENT - cupRoom,
+  });
+  context.fillText(frame.title, PAD, 172);
+  context.fillStyle = palette.muted;
+  fitFont(context, frame.subtitle, {
+    family,
+    max: 38,
+    min: 26,
+    weight: 500,
+    width: CONTENT - cupRoom,
+  });
+  context.fillText(frame.subtitle, PAD, 232);
+
+  if (frame.leading) {
+    const cx = WIDTH - PAD - 80;
+    drawCup(context, cx, 92, 110, palette.accent);
+    context.textAlign = "center";
+    context.fillStyle = palette.accent;
+    fitFont(context, frame.leaderLabel, { family, max: 28, min: 18, weight: 800, width: 190 });
+    context.fillText(frame.leaderLabel, cx, 236);
+  }
+
+  context.textAlign = "center";
+  const middle = WIDTH / 2;
+  context.fillStyle = toneColor(frame, palette);
+  fitFont(context, frame.headline, { family, max: 140, min: 64, weight: 900, width: CONTENT });
+  context.fillText(frame.headline, middle, 400);
+  if (frame.caption !== "") {
+    context.fillStyle = palette.text;
+    fitFont(context, frame.caption, { family, max: 46, min: 28, weight: 800, width: CONTENT });
+    context.fillText(frame.caption, middle, 490);
+  }
+  if (frame.note !== "") {
+    context.fillStyle = palette.muted;
+    fitFont(context, frame.note, { family, max: 36, min: 24, weight: 500, width: CONTENT });
+    context.fillText(frame.note, middle, frame.caption === "" ? 490 : 542);
+  }
+
+  context.fillStyle = palette.paper;
+  fitFont(context, frame.link, { family, max: 56, min: 32, weight: 800, width: CONTENT });
+  context.fillText(frame.link, middle, CARD.y + CARD.h - BAND / 2 + 20);
+}
