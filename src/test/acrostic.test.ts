@@ -185,6 +185,39 @@ describe("Акросстих", () => {
   });
 });
 
+describe("Акросстих: части ответа и слова из одной буквы", () => {
+  // Fact "Юго к Эки": cells Ю1 Г2 О3 К4 Э5 К6 И7.
+  const day: AcrosticDay = {
+    clues: [
+      { answer: "ЮГОЭКИ", cells: [1, 2, 3, 5, 6, 7], clue: "Футболист", display: "Юго Эки" },
+      { answer: "К", cells: [4], clue: "Предлог" },
+    ],
+    fact: "Юго к Эки",
+    key: "юк",
+  };
+
+  it("each word of a two-word answer opens its own cells alone", () => {
+    const second = guess(day, newAcrosticState(), "эки", false);
+    expect(second.verdict).toBe("part");
+    expect(second.state.known).toEqual([5, 6, 7]);
+    const first = guess(day, second.state, "юго", true);
+    expect(first.state.known).toEqual([1, 2, 3, 5, 6, 7]);
+    expect(first.state.how[0]).toBe("answer");
+  });
+
+  it("a one-letter word opens while typing, and once open does not wipe the next word's first letter", () => {
+    const hit = guess(day, newAcrosticState(), "к", false);
+    expect(hit.state.known).toEqual([4]);
+    const again = guess(day, hit.state, "к", false);
+    expect(again.verdict).toBe("wait");
+    expect(again.text).toBe("к");
+  });
+
+  it("a part of a two-word answer opens while typing", () => {
+    expect(guess(day, newAcrosticState(), "юго", false).state.known).toEqual([1, 2, 3]);
+  });
+});
+
 describe("clueOfCell", () => {
   it("finds the clue whose answer holds a cell of the fact", () => {
     expect(clueOfCell(DAY, 1)).toBe(0);

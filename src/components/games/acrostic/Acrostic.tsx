@@ -56,6 +56,7 @@ const RANKING = [
 const MESSAGES: Record<AcrosticVerdict, string> = {
   already: "Уже открыто",
   answer: "Ответ открыт",
+  part: "Часть ответа открыта",
   key: "Ключ разгадан: открыты первые буквы ответов",
   miss: "Нет такого слова",
   wait: "",

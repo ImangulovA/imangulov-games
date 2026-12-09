@@ -48,10 +48,10 @@ export interface GuessResult {
 }
 
 /** What a guess did. */
-export type AcrosticVerdict = "answer" | "word" | "key" | "already" | "miss" | "wait";
+export type AcrosticVerdict = "answer" | "part" | "word" | "key" | "already" | "miss" | "wait";
 
 interface Target {
-  kind: "answer" | "word" | "key";
+  kind: "answer" | "part" | "word" | "key";
   text: string;
   cells: ReadonlyArray<number>;
 }
@@ -290,7 +290,7 @@ function nearAnswers(
   const near = targets
     .flatMap((target) => {
       const closed =
-        target.kind === "answer" && !target.cells.every((cell) => state.known.includes(cell));
+        (target.kind === "answer" || target.kind === "part") && !target.cells.every((cell) => state.known.includes(cell));
       const distance = typoDistance(typed, target.text);
       return closed && distance <= typoTolerance(target.text.length) ? [{ distance, target }] : [];
     })
@@ -298,17 +298,41 @@ function nearAnswers(
   return near.slice(0, 1).map((hit) => hit.target);
 }
 
+/**
+ * Each word of a clue answer of several words («Юго Экитике», «Йом-кипур»), as its display form splits it,
+ * opens its own cells alone (owner, 2026-12-09). A one-word answer has no parts.
+ *
+ * @param clue - One clue of the day.
+ * @returns Part targets.
+ */
+function partTargets(clue: AcrosticDay["clues"][number]): Array<Target> {
+  const parts = answerWords(clue).flatMap((word) => wordTargets(word));
+  if (parts.length < 2) {
+    return [];
+  }
+  for (const part of parts) {
+    part.kind = "part";
+  }
+  return parts;
+}
+
+/**
+ * Everything that can be guessed, one-letter words («к», «и») included: the original left them out, so
+ * they could not be opened at all (owner's bug report, day 6, 2026-12-09).
+ *
+ * @param day - The puzzle.
+ * @returns Targets.
+ */
 function targetsOf(day: AcrosticDay): Array<Target> {
-  const answers = day.clues.flatMap((clue) =>
-    [clue.answer, ...(clue.alt_answers ?? [])].map((text): Target => ({
+  const answers = day.clues.flatMap((clue) => [
+    ...[clue.answer, ...(clue.alt_answers ?? [])].map((text): Target => ({
       cells: clue.cells,
       kind: "answer",
       text: normalize(text),
     })),
-  );
-  const words = parseFact(day.fact)
-    .flatMap((word) => wordTargets(word))
-    .filter((target) => target.text.length > 1);
+    ...partTargets(clue),
+  ]);
+  const words = parseFact(day.fact).flatMap((word) => wordTargets(word));
   const key: Target = {
     cells: day.clues.flatMap((clue) => clue.cells.slice(0, 1)),
     kind: "key",
@@ -422,7 +446,8 @@ export function guess(
   const fresh = hits.filter((target) => target.cells.some((cell) => !state.known.includes(cell)));
   const opened = fresh[0];
   if (opened === undefined) {
-    const hold = !final && startsLonger(targets, typed, state.known);
+    // An open one-letter word must not wipe the first letter of the next word being typed.
+    const hold = !final && (typed.length === 1 || startsLonger(targets, typed, state.known));
     return hold
       ? { held: typed, state, text, verdict: "wait" }
       : { held: "", state, text: "", verdict: "already" };
@@ -434,7 +459,12 @@ export function guess(
   const filled = [...state.known];
   for (const target of fresh) {
     filled.push(...target.cells);
-    how = markHow(day, how, filled, target.kind === "answer" ? "answer" : "text");
+    how = markHow(
+      day,
+      how,
+      filled,
+      target.kind === "answer" || target.kind === "part" ? "answer" : "text",
+    );
   }
   const hold = !final && startsLonger(targets, typed, known);
   return {
