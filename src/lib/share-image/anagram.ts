@@ -107,6 +107,7 @@ export function anagramCard(input: {
   });
   const score = lang === "en" ? String(state.score) : String(state.score).replace(".", ",");
   return {
+    mascot: { game: game.id, mood: state.won ? "good" : "bad" },
     fileName: `${game.id}-${String(dayIndex)}.png`,
     frame: {
       caption: state.won ? words.solved : words.gaveUp,

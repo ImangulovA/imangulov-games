@@ -40,6 +40,7 @@ export function krugozorCard(input: {
   const total = rows.reduce((sum, row) => sum + row.orbs, 0);
   const won = total >= WIN_ORBS;
   return {
+    mascot: { game: game.id, mood: won ? "good" : "bad" },
     fileName: `krugozor-${String(dayIndex)}.png`,
     frame: {
       caption: won ? "День взят" : "Орбов не хватило",

@@ -44,6 +44,7 @@ export function tracksCard(input: {
 }): ShareCard {
   const { day } = input;
   return {
+    mascot: { game: "train-tracks", mood: "good" },
     fileName: `train-tracks-${String(input.dayIndex)}.png`,
     frame: boardFrame(
       "train-tracks",
@@ -82,6 +83,7 @@ export function fleetCard(input: {
 }): ShareCard {
   const { day } = input;
   return {
+    mascot: { game: "battleships", mood: "good" },
     fileName: `battleships-${String(input.dayIndex)}.png`,
     frame: boardFrame("battleships", { ...input, cols: day.cols, rows: day.rows }, "Флот найден"),
     hero: {

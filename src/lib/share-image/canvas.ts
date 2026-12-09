@@ -37,6 +37,9 @@ const LINE = 4;
 /** The middle of the picture, between the result lines and the link band. */
 export const HERO: Box = { h: 560, w: CONTENT, x: PAD, y: 570 };
 
+/** Where the mascot stands beside the result lines, when the middle of the picture has no room for it. */
+export const SIDE: Box = { h: 300, w: 200, x: WIDTH - PAD - 200 + 30, y: 262 };
+
 /**
  * Sets the font so that a text fits a width, shrinking from the largest size.
  *
@@ -119,11 +122,13 @@ function toneColor(frame: Readonly<ShareFrame>, palette: Readonly<SharePalette>)
  * @param context - Canvas of {@link WIDTH} by {@link HEIGHT}.
  * @param frame - Texts of the frame.
  * @param palette - Colours and font.
+ * @param side - Room kept free on each side of the result lines (for the mascot), px.
  */
 export function drawFrame(
   context: CanvasRenderingContext2D,
   frame: Readonly<ShareFrame>,
   palette: Readonly<SharePalette>,
+  side = 0,
 ): void {
   const family = palette.font;
   context.fillStyle = palette.game;
@@ -177,17 +182,18 @@ export function drawFrame(
 
   context.textAlign = "center";
   const middle = WIDTH / 2;
+  const lines = CONTENT - 2 * side;
   context.fillStyle = toneColor(frame, palette);
-  fitFont(context, frame.headline, { family, max: 140, min: 64, weight: 900, width: CONTENT });
+  fitFont(context, frame.headline, { family, max: 140, min: 64, weight: 900, width: lines });
   context.fillText(frame.headline, middle, 400);
   if (frame.caption !== "") {
     context.fillStyle = palette.text;
-    fitFont(context, frame.caption, { family, max: 46, min: 28, weight: 800, width: CONTENT });
+    fitFont(context, frame.caption, { family, max: 46, min: 28, weight: 800, width: lines });
     context.fillText(frame.caption, middle, 490);
   }
   if (frame.note !== "") {
     context.fillStyle = palette.muted;
-    fitFont(context, frame.note, { family, max: 36, min: 24, weight: 500, width: CONTENT });
+    fitFont(context, frame.note, { family, max: 36, min: 24, weight: 500, width: lines });
     context.fillText(frame.note, middle, frame.caption === "" ? 490 : 542);
   }
 

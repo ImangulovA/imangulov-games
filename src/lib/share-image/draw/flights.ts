@@ -50,6 +50,18 @@ function drawPlane(context: CanvasRenderingContext2D, x: number, y: number, colo
 }
 
 /**
+ * Height the chain of flights and its legend need, so the rest of the middle can hold the mascot.
+ *
+ * @param hero - The flights.
+ * @returns Height, px.
+ */
+export function flightsHeight(hero: Readonly<FlightsHero>): number {
+  const count = hero.legs.length + (hero.found ? 0 : 1);
+  const rows = Math.max(1, Math.ceil(count / PER_ROW));
+  return (rows - 1) * STEP_Y + 2 * RADIUS + 16 + LEGEND_ROOM + 40;
+}
+
+/**
  * Draws the flights of «Куда летим?» as a winding chain of nodes coloured by closeness; the node layout is fixed,
  * so it says nothing about where the cities are.
  *

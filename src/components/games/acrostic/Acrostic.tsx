@@ -36,6 +36,7 @@ import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
 import { acrosticCard } from "@/lib/share-image/acrostic";
+import { withArticleOutline } from "@/lib/share-image/outline-load";
 
 const GAME = hubGame("akrosstih");
 const RULES = [
@@ -461,6 +462,7 @@ function Result(props: {
           acrosticCard({ day, dayIndex, elapsedMs, leading, state })
         }
         gameColor={GAME.color}
+        enrich={(card) => withArticleOutline(card, day.source?.url)}
         onAnnounce={onAnnounce}
       />
     </>

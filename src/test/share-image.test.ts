@@ -21,6 +21,7 @@ import { daySubtitle, shareLink, timeNote } from "@/lib/share-image/common";
 import { flightsCard, legBucket } from "@/lib/share-image/flights";
 import { kotorybCard } from "@/lib/share-image/kotoryb";
 import { krugozorCard } from "@/lib/share-image/krugozor";
+import { wikiTitleOf } from "@/lib/share-image/outline-load";
 import { lineArt } from "@/lib/share-image/outline";
 import type { Pixels } from "@/lib/share-image/outline";
 import type { ShareCard } from "@/lib/share-image/types";
@@ -188,6 +189,21 @@ describe("Акросстих picture", () => {
       state: { ...newAcrosticState(), gaveUp: true, knownBeforeGiveUp: 7 },
     });
     expect(gaveUp.frame.headline).toBe(`7 из ${String(letters)}`);
+    expect(solved.mascot).toEqual({ game: "akrosstih", mood: "good" });
+    expect(gaveUp.mascot).toEqual({ game: "akrosstih", mood: "bad" });
+  });
+
+  it("reads the source article title out of its address", () => {
+    expect(wikiTitleOf(day.source?.url ?? "")).toBe(
+      decodeURIComponent((day.source?.url ?? "").split("/wiki/")[1] ?? "").replaceAll("_", " "),
+    );
+    expect(
+      wikiTitleOf(
+        "https://ru.wikipedia.org/wiki/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB",
+      ),
+    ).toBe("Озеро Байкал");
+    expect(wikiTitleOf("https://example.com/wiki/X")).toBeNull();
+    expect(wikiTitleOf("not a url")).toBeNull();
   });
 
   it("keeps the shape of the fact but none of its letters", () => {

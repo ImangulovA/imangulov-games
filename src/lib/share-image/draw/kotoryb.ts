@@ -1,7 +1,8 @@
 import type { Box, SharePalette } from "../canvas";
-import type { CatchTile, KotorybHero, LineArt } from "../types";
+import type { CatchTile, KotorybHero } from "../types";
 
 import { drawLegend } from "./legend";
+import { drawOutline } from "./picture";
 
 const COLUMNS = 5;
 const GAP = 22;
@@ -9,7 +10,6 @@ const BORDER = 8;
 const INSET = 14;
 const RADIUS = 26;
 const LEGEND_ROOM = 70;
-const HEX = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/iu;
 
 function tileColor(tile: CatchTile, palette: Readonly<SharePalette>): string {
   // Badge colours of the end panel (.kr-badge--win / --half in styles.css); a miss is red, a skip muted.
@@ -20,48 +20,6 @@ function tileColor(tile: CatchTile, palette: Readonly<SharePalette>): string {
     return palette.accent;
   }
   return tile === "skip" || tile === null ? palette.muted : palette.bad;
-}
-
-function rgbOf(color: string): readonly [number, number, number] {
-  const match = HEX.exec(color.trim());
-  if (match === null) {
-    return [0, 0, 0];
-  }
-  return [
-    Number.parseInt(match[1] ?? "0", 16),
-    Number.parseInt(match[2] ?? "0", 16),
-    Number.parseInt(match[3] ?? "0", 16),
-  ];
-}
-
-function drawOutline(
-  context: CanvasRenderingContext2D,
-  art: Readonly<LineArt>,
-  box: Readonly<Box>,
-  color: string,
-): void {
-  const canvas = document.createElement("canvas");
-  canvas.width = art.width;
-  canvas.height = art.height;
-  const small = canvas.getContext("2d");
-  if (small === null) {
-    return;
-  }
-  const image = small.createImageData(art.width, art.height);
-  const [red, green, blue] = rgbOf(color);
-  art.bits.forEach((bit, index) => {
-    if (bit === 1) {
-      image.data[index * 4] = red;
-      image.data[index * 4 + 1] = green;
-      image.data[index * 4 + 2] = blue;
-      image.data[index * 4 + 3] = 255;
-    }
-  });
-  small.putImageData(image, 0, 0);
-  const scale = Math.min(box.w / art.width, box.h / art.height);
-  const w = art.width * scale;
-  const h = art.height * scale;
-  context.drawImage(canvas, box.x + (box.w - w) / 2, box.y + (box.h - h) / 2, w, h);
 }
 
 function drawMark(

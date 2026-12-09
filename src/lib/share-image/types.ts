@@ -59,6 +59,8 @@ export interface AcrosticHero {
   gaveUp: boolean;
   /** Words of the legend, in the order typed, opened, given. */
   legend: readonly [string, string, string];
+  /** Outline of the picture of the fact's source article; null or missing when there is none. Browser only. */
+  art?: LineArt | null;
 }
 
 /** A tile of Которыб: the outcome of one article. */
@@ -108,10 +110,19 @@ export interface BoardHero {
 export type ShareHero =
   KrugozorHero | FlightsHero | AcrosticHero | KotorybHero | AnagramHero | BoardHero;
 
+/** The game's mascot on the picture: glad after a good day, upset after a bad one. */
+export interface ShareMascot {
+  /** Game id, as on the hub. */
+  game: string;
+  mood: "good" | "bad";
+}
+
 /** Everything one result picture shows. Plain data: no answers, no names of articles or cities. */
 export interface ShareCard {
   frame: ShareFrame;
   hero: ShareHero;
+  /** The mascot drawn on the picture; missing draws none. */
+  mascot?: ShareMascot;
   /** Name of the PNG file. */
   fileName: string;
 }

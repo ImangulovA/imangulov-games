@@ -69,3 +69,42 @@ export async function withOutlines(
   const outlines = await Promise.all(titles.map((title) => outlineOf(title)));
   return { ...card, hero: { ...card.hero, outlines } };
 }
+
+/**
+ * Reads the article title out of a Russian Wikipedia address.
+ *
+ * @param url - Such as `https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB`.
+ * @returns The title, or null for any other address.
+ */
+export function wikiTitleOf(url: string): string | null {
+  try {
+    const address = new URL(url);
+    if (address.hostname !== "ru.wikipedia.org" || !address.pathname.startsWith("/wiki/")) {
+      return null;
+    }
+    const title = decodeURIComponent(address.pathname.slice("/wiki/".length)).replaceAll("_", " ");
+    return title === "" ? null : title;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Adds the outline of the source article's picture to an Акросстих picture; without one the picture keeps only the
+ * mascot.
+ *
+ * @param card - The picture from `acrosticCard`.
+ * @param url - Address of the fact's source article.
+ * @returns The picture with the outline.
+ */
+export async function withArticleOutline(
+  card: Readonly<ShareCard>,
+  url: string | undefined,
+): Promise<ShareCard> {
+  const title = url === undefined ? null : wikiTitleOf(url);
+  if (card.hero.kind !== "acrostic" || title === null) {
+    return card;
+  }
+  const art = await outlineOf(title);
+  return { ...card, hero: { ...card.hero, art } };
+}

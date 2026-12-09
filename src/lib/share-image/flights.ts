@@ -59,6 +59,7 @@ export function flightsCard(input: {
     caption = flights;
   }
   return {
+    mascot: { game: game.id, mood: won ? "good" : "bad" },
     fileName: `kuda-letim-${String(dayIndex)}.png`,
     frame: {
       caption,

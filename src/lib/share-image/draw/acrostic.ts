@@ -2,6 +2,7 @@ import type { Box, SharePalette } from "../canvas";
 import type { AcrosticHero } from "../types";
 
 import { drawLegend } from "./legend";
+import { drawOutline, drawPicture } from "./picture";
 
 const MAX_CELL = 64;
 const MIN_CELL = 10;
@@ -11,6 +12,9 @@ const SPACE = 0.6;
 const GLYPH = 0.5;
 const LINE_GAP = 0.3;
 const DOTS_ROOM = 130;
+const ART_GAP = 40;
+const ART_INSET = 22;
+const ART_LINE = 4;
 
 interface Placed {
   x: number;
@@ -110,7 +114,24 @@ export function drawAcrostic(
     }
   }
   context.textBaseline = "alphabetic";
+  drawClueDots(context, hero, box, palette);
+}
 
+/**
+ * Draws the clue dots and their legend along the bottom of the box.
+ *
+ * @param context - Canvas.
+ * @param hero - The clue marks and legend words.
+ * @param box - The middle of the picture.
+ * @param palette - Colours and font.
+ */
+function drawClueDots(
+  context: CanvasRenderingContext2D,
+  hero: Readonly<AcrosticHero>,
+  box: Readonly<Box>,
+  palette: Readonly<SharePalette>,
+): void {
+  const height = box.h - DOTS_ROOM;
   const colors = { given: palette.text, opened: palette.accent, typed: palette.ok };
   const count = hero.marks.length;
   const dot = count > 20 ? 20 : 28;
@@ -134,4 +155,57 @@ export function drawAcrostic(
     box.y + box.h - 28,
     palette,
   );
+}
+
+/**
+ * Draws Акросстих with its mascot instead of the empty cells: the outline of the source article's picture in a frame
+ * on the left when there is one, the mascot beside it (or alone in the middle), then the clue dots.
+ *
+ * @param context - Canvas.
+ * @param hero - The clue marks and the article outline.
+ * @param box - Where to draw.
+ * @param palette - Colours and font.
+ * @param mascot - The loaded mascot picture.
+ */
+export function drawAcrosticMascot(
+  context: CanvasRenderingContext2D,
+  hero: Readonly<AcrosticHero>,
+  box: Readonly<Box>,
+  palette: Readonly<SharePalette>,
+  mascot: CanvasImageSource & { width: number; height: number },
+): void {
+  const height = box.h - DOTS_ROOM;
+  const art = hero.art ?? null;
+  if (art === null) {
+    drawPicture(context, mascot, { h: height, w: box.w, x: box.x, y: box.y });
+  } else {
+    const half = (box.w - ART_GAP) / 2;
+    const scale = Math.min(half / art.width, height / art.height);
+    const frame = {
+      h: art.height * scale,
+      w: art.width * scale,
+      x: box.x + half - art.width * scale,
+      y: box.y + (height - art.height * scale) / 2,
+    };
+    context.beginPath();
+    context.roundRect(frame.x, frame.y, frame.w, frame.h, 18);
+    context.fillStyle = palette.surface;
+    context.fill();
+    context.lineWidth = ART_LINE;
+    context.strokeStyle = palette.text;
+    context.stroke();
+    drawOutline(
+      context,
+      art,
+      {
+        h: frame.h - 2 * ART_INSET,
+        w: frame.w - 2 * ART_INSET,
+        x: frame.x + ART_INSET,
+        y: frame.y + ART_INSET,
+      },
+      palette.text,
+    );
+    drawPicture(context, mascot, { h: height, w: half, x: box.x + half + ART_GAP, y: box.y });
+  }
+  drawClueDots(context, hero, box, palette);
 }

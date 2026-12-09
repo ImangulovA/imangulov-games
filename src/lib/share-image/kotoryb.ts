@@ -29,6 +29,7 @@ export function kotorybCard(input: {
     tone = winner === "cat" ? "ok" : "bad";
   }
   return {
+    mascot: { game: game.id, mood: tone === "bad" ? "bad" : "good" },
     fileName: `kotoryb-${String(dayIndex)}.png`,
     frame: {
       caption: winnerLine(record.results),

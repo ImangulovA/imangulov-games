@@ -53,6 +53,7 @@ export function acrosticCard(input: {
     caption = "букв найдено до сдачи";
   }
   return {
+    mascot: { game: game.id, mood: state.gaveUp ? "bad" : "good" },
     fileName: `acrosstikh-${String(dayIndex)}.png`,
     frame: {
       caption,
