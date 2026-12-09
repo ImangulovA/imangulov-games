@@ -151,7 +151,13 @@ function Row(props: {
     <tr className={cx(row.me && "kr-table__me")}>
       <td className="kr-table__num">{row.place ?? "—"}</td>
       <th scope="row" className="kr-table__name">
-        {name}
+        {row.pid === null || row.pid === undefined ? (
+          name
+        ) : (
+          <Link className="kr-link" to="/u/$pid" params={{ pid: row.pid }}>
+            {name}
+          </Link>
+        )}
         {row.me ? <span className="kr-badge kr-badge--win">{words.you}</span> : null}
         {row.archive ? <span className="kr-badge">{words.archive}</span> : null}
         {row.outcome === "gave_up" ? <span className="kr-badge">{words.gaveUp}</span> : null}

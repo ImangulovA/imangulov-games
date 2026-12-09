@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { SubmitEvent, ReactElement } from "react";
 
@@ -11,6 +12,7 @@ import {
 import { Button } from "@/design-system/reading-room/Button";
 import { displayName, sendSignInLink, signInWithGoogle, siteUrl } from "@/lib/account/client";
 import type { AccountState } from "@/lib/account/client";
+import type { EmailPrefs } from "@/lib/account/friends";
 
 import { RulesList } from "./RulesList";
 
@@ -213,7 +215,7 @@ export interface AccountDialogProps extends DialogProps {
 
 /**
  * Sign-in for a signed-out player (Google or a link by mail, through the accounts API), account menu for a
- * signed-in one, with the personal cabinet and friends of the original site.
+ * signed-in one, with the personal cabinet of the original site, the friends page and the player's own profile.
  *
  * @param props - Dialog props.
  * @returns The dialog.
@@ -239,12 +241,118 @@ export function AccountDialog(props: AccountDialogProps): ReactElement {
           <a className="kr-link" href={siteUrl("/account/")}>
             Личный кабинет
           </a>
-          <a className="kr-link" href={siteUrl("/friends/")}>
+          <Link className="kr-link" to="/u/friends">
             Друзья
-          </a>
+          </Link>
+          {account.publicId === null ? null : (
+            <Link className="kr-link" to="/u/$pid" params={{ pid: account.publicId }}>
+              Мой профиль
+            </Link>
+          )}
         </div>
         <Button variant="secondary" onClick={onSignOut}>
           Выйти
+        </Button>
+      </div>
+    </Shell>
+  );
+}
+
+export interface EmailConsentDialogProps extends DialogProps {
+  /** Saves what the player allowed. */
+  onSave: (prefs: EmailPrefs) => void;
+  /** «Не сейчас»: the dialog is not shown again. */
+  onLater: () => void;
+  /** Whether saving is in progress. */
+  busy: boolean;
+}
+
+/**
+ * One-time question to a signed-in player about which emails they want; both boxes start unchecked.
+ *
+ * @param props - Dialog state and the answers.
+ * @returns The dialog.
+ */
+export function EmailConsentDialog(props: EmailConsentDialogProps): ReactElement {
+  const { onSave, onLater, busy } = props;
+  const [friend, setFriend] = useState(false);
+  const [newDay, setNewDay] = useState(false);
+  return (
+    <Shell
+      {...props}
+      onClose={onLater}
+      title="Письма от нас"
+      description="Мы не присылали вам писем и не будем присылать без вашего разрешения."
+    >
+      <div className="kr-stack">
+        <fieldset className="kr-field kr-checks">
+          <legend className="pb-body">О чём можно написать:</legend>
+          <label className="kr-check">
+            <input
+              type="checkbox"
+              checked={friend}
+              onChange={(event) => {
+                setFriend(event.target.checked);
+              }}
+            />
+            <span className="pb-body">Когда меня добавили в друзья</span>
+          </label>
+          <label className="kr-check">
+            <input
+              type="checkbox"
+              checked={newDay}
+              onChange={(event) => {
+                setNewDay(event.target.checked);
+              }}
+            />
+            <span className="pb-body">Когда вышел новый день в моих играх</span>
+          </label>
+        </fieldset>
+        <div className="kr-row">
+          <Button
+            variant="secondary"
+            className="kr-solid"
+            disabled={busy}
+            onClick={() => {
+              onSave({ friend, newDay });
+            }}
+          >
+            Сохранить
+          </Button>
+          <Button variant="ghost" disabled={busy} onClick={onLater}>
+            Не сейчас
+          </Button>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+export interface SignUpNudgeDialogProps extends DialogProps {
+  /** Opens sign-in. */
+  onSignIn: () => void;
+}
+
+/**
+ * One-time invitation for a player without an account, after a finished day.
+ *
+ * @param props - Dialog state and the sign-in action.
+ * @returns The dialog.
+ */
+export function SignUpNudgeDialog(props: SignUpNudgeDialogProps): ReactElement {
+  const { onSignIn, onClose } = props;
+  return (
+    <Shell
+      {...props}
+      title="Аккаунт"
+      description="С аккаунтом можно добавлять друзей, сравнивать результаты и играть на разных устройствах."
+    >
+      <div className="kr-row">
+        <Button variant="secondary" className="kr-solid" onClick={onSignIn}>
+          Войти
+        </Button>
+        <Button variant="ghost" onClick={onClose}>
+          Не сейчас
         </Button>
       </div>
     </Shell>

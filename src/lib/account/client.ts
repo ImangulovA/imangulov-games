@@ -25,7 +25,9 @@ const userSchema = z.object({
   name: z.string().nullable().optional(),
 });
 const meSchema = z.object({
+  emailPrefsAskedAt: z.number().nullable().optional(),
   identities: z.array(z.object({ email: z.string().nullable().optional() })).optional(),
+  publicId: z.string().nullable().optional(),
   user: userSchema,
 });
 const replySchema = z.json();
@@ -48,6 +50,10 @@ export interface AccountState {
   user: AccountUser | null;
   /** First address among the sign-in methods, once `/api/me` answered. */
   email: string | null;
+  /** Public profile id (`/u/<id>`), once `/api/me` answered. */
+  publicId: string | null;
+  /** Whether the player already answered the email consent dialog; null until `/api/me` answered. */
+  emailPrefsAsked: boolean | null;
 }
 
 export interface Reply {
@@ -59,7 +65,14 @@ export interface Reply {
 }
 
 /** State before anything is known; also the state rendered on the server. */
-export const UNKNOWN_ACCOUNT: AccountState = { available: null, email: null, user: null };
+export const UNKNOWN_ACCOUNT: AccountState = {
+  available: null,
+  email: null,
+  emailPrefsAsked: null,
+  publicId: null,
+  user: null,
+};
+const SIGNED_OUT: AccountState = { ...UNKNOWN_ACCOUNT, available: true };
 
 let state: AccountState = UNKNOWN_ACCOUNT;
 let loaded = false;
@@ -173,7 +186,7 @@ export function getAccountState(): AccountState {
   if (!loaded) {
     loaded = true;
     const user = readCachedUser();
-    state = user === null ? UNKNOWN_ACCOUNT : { available: true, email: null, user };
+    state = user === null ? UNKNOWN_ACCOUNT : { ...SIGNED_OUT, user };
   }
   return state;
 }
@@ -220,7 +233,7 @@ function cacheUser(user: z.infer<typeof userSchema>): AccountUser {
 /** Marks the player signed out on this device, keeping every local day. */
 export function dropUser(): void {
   storageRemove(USER_KEY);
-  emit({ ...getAccountState(), email: null, user: null });
+  emit({ ...getAccountState(), email: null, emailPrefsAsked: null, publicId: null, user: null });
 }
 
 /**
@@ -271,25 +284,34 @@ export async function refreshAccount(): Promise<AccountUser | null> {
     const reply = await callApi("/me");
     if (reply.status === UNAUTHORIZED && reply.json) {
       storageRemove(USER_KEY);
-      emit({ available: true, email: null, user: null });
+      emit(SIGNED_OUT);
       return null;
     }
     const parsed = meSchema.safeParse(reply.data);
     if (reply.ok && parsed.success) {
       const user = cacheUser(parsed.data.user);
-      const email = parsed.data.identities?.find((each) => (each.email ?? "") !== "")?.email ?? null;
-      emit({ available: true, email, user });
+      const email =
+        parsed.data.identities?.find((each) => (each.email ?? "") !== "")?.email ?? null;
+      emit({
+        available: true,
+        email,
+        emailPrefsAsked:
+          parsed.data.emailPrefsAskedAt === undefined
+            ? null
+            : parsed.data.emailPrefsAskedAt !== null,
+        publicId: parsed.data.publicId ?? null,
+        user,
+      });
       return user;
     }
     if (!reply.json) {
-      emit({ available: false, email: null, user: null });
+      emit({ ...UNKNOWN_ACCOUNT, available: false });
     }
   } catch {
     /* Offline: keep what the cache said. */
   }
   return getAccountState().user;
 }
-
 
 function here(): string {
   return window.location.href;
@@ -313,6 +335,11 @@ export async function sendSignInLink(email: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** Marks the email consent dialog as answered on this device until the next `/api/me`. */
+export function markEmailPrefsAsked(): void {
+  emit({ ...getAccountState(), emailPrefsAsked: true });
 }
 
 /** Signs out this device; local days stay. */

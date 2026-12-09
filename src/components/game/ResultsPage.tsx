@@ -28,7 +28,13 @@ function Row({ row }: { row: ResultRow }): ReactElement {
     <tr className={cx(row.me && "kr-table__me")}>
       <td className="kr-table__num">{row.place ?? "—"}</td>
       <th scope="row" className="kr-table__name">
-        {rowName(row)}
+        {row.pid === null || row.pid === undefined ? (
+          rowName(row)
+        ) : (
+          <Link className="kr-link" to="/u/$pid" params={{ pid: row.pid }}>
+            {rowName(row)}
+          </Link>
+        )}
         {row.me ? <span className="kr-badge kr-badge--win">Вы</span> : null}
         {row.archive ? <span className="kr-badge">из архива</span> : null}
       </th>

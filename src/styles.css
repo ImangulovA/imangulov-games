@@ -2873,3 +2873,63 @@ a.pb-btn:focus-visible {
   }
 }
 
+
+/* Account pages (player profile, friends) and the email consent dialog. */
+.kr-account-page__head {
+  justify-content: space-between;
+}
+/* Profile tables fit a phone: captions wrap, cells are tighter. */
+.kr-table--fit th,
+.kr-table--fit td {
+  padding-inline: var(--pb-space-2);
+}
+.kr-table--fit .kr-table__name {
+  white-space: normal;
+}
+.kr-profile-games {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kr-people {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kr-people__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pb-space-2);
+  min-height: 44px;
+  padding-block: var(--pb-space-2);
+  border-bottom: 1px solid var(--pb-border);
+}
+.kr-people__row:last-child {
+  border-bottom: 0;
+}
+.kr-checks {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.kr-check {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+.kr-check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--pb-text);
+}
+.kr-check input:focus-visible {
+  outline: 2px solid var(--pb-text);
+  outline-offset: 3px;
+}

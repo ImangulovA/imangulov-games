@@ -43,6 +43,8 @@ import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-dai
 import { Route as TrainTracksArchiveRouteImport } from './routes/train-tracks_.archive'
 import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
+import { Route as UPidRouteImport } from './routes/u.$pid'
+import { Route as UFriendsRouteImport } from './routes/u.friends'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -217,6 +219,16 @@ const TrainTracksStatsRoute = TrainTracksStatsRouteImport.update({
   path: '/train-tracks/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UPidRoute = UPidRouteImport.update({
+  id: '/u/$pid',
+  path: '/u/$pid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UFriendsRoute = UFriendsRouteImport.update({
+  id: '/u/friends',
+  path: '/u/friends',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -252,6 +264,8 @@ export interface FileRoutesByFullPath {
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
+  '/u/$pid': typeof UPidRoute
+  '/u/friends': typeof UFriendsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRoutesByTo {
@@ -288,6 +302,8 @@ export interface FileRoutesByTo {
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
+  '/u/$pid': typeof UPidRoute
+  '/u/friends': typeof UFriendsRoute
   '/kotoryb': typeof KotorybIndexRoute
 }
 export interface FileRoutesById {
@@ -325,6 +341,8 @@ export interface FileRoutesById {
   '/train-tracks_/archive': typeof TrainTracksArchiveRoute
   '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
+  '/u/$pid': typeof UPidRoute
+  '/u/friends': typeof UFriendsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRouteTypes {
@@ -363,6 +381,8 @@ export interface FileRouteTypes {
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
+    | '/u/$pid'
+    | '/u/friends'
     | '/kotoryb/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -399,6 +419,8 @@ export interface FileRouteTypes {
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
+    | '/u/$pid'
+    | '/u/friends'
     | '/kotoryb'
   id:
     | '__root__'
@@ -435,6 +457,8 @@ export interface FileRouteTypes {
     | '/train-tracks_/archive'
     | '/train-tracks_/results'
     | '/train-tracks_/stats'
+    | '/u/$pid'
+    | '/u/friends'
     | '/kotoryb/'
   fileRoutesById: FileRoutesById
 }
@@ -472,6 +496,8 @@ export interface RootRouteChildren {
   TrainTracksArchiveRoute: typeof TrainTracksArchiveRoute
   TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
+  UPidRoute: typeof UPidRoute
+  UFriendsRoute: typeof UFriendsRoute
   KotorybIndexRoute: typeof KotorybIndexRoute
 }
 
@@ -715,6 +741,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainTracksStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/u/$pid': {
+      id: '/u/$pid'
+      path: '/u/$pid'
+      fullPath: '/u/$pid'
+      preLoaderRoute: typeof UPidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/friends': {
+      id: '/u/friends'
+      path: '/u/friends'
+      fullPath: '/u/friends'
+      preLoaderRoute: typeof UFriendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -752,6 +792,8 @@ const rootRouteChildren: RootRouteChildren = {
   TrainTracksArchiveRoute: TrainTracksArchiveRoute,
   TrainTracksResultsRoute: TrainTracksResultsRoute,
   TrainTracksStatsRoute: TrainTracksStatsRoute,
+  UPidRoute: UPidRoute,
+  UFriendsRoute: UFriendsRoute,
   KotorybIndexRoute: KotorybIndexRoute,
 }
 export const routeTree = rootRouteImport
