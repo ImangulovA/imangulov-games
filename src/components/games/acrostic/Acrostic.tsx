@@ -5,6 +5,7 @@ import type { KeyboardEvent, ReactElement, ReactNode, SubmitEvent } from "react"
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
@@ -34,6 +35,7 @@ import { gameDayQuery } from "@/lib/games/day-data";
 import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
+import { acrosticCard } from "@/lib/share-image/acrostic";
 
 const GAME = hubGame("akrosstih");
 const RULES = [
@@ -452,6 +454,13 @@ function Result(props: {
         label="Поделиться"
         copied="Скопировано!"
         manual="Скопируйте результат вручную:"
+        onAnnounce={onAnnounce}
+      />
+      <ShareImage
+        card={({ elapsedMs, leading }) =>
+          acrosticCard({ day, dayIndex, elapsedMs, leading, state })
+        }
+        gameColor={GAME.color}
         onAnnounce={onAnnounce}
       />
     </>

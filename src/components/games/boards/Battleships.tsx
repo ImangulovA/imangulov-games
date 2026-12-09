@@ -5,6 +5,7 @@ import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -27,6 +28,7 @@ import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { battleshipsLegacyResult } from "@/lib/legacy/battleships";
+import { fleetCard } from "@/lib/share-image/boards";
 
 import { ClueNumber } from "./ClueNumber";
 
@@ -432,6 +434,11 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"
+              onAnnounce={setAnnouncement}
+            />
+            <ShareImage
+              card={({ elapsedMs, leading }) => fleetCard({ day, dayIndex, elapsedMs, leading })}
+              gameColor={GAME.color}
               onAnnounce={setAnnouncement}
             />
             <p className="pb-body">

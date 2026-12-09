@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode, SubmitEvent } from "react";
 import { AnswerImage } from "@/components/game/AnswerImage";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
@@ -36,6 +37,7 @@ import { flightSquares } from "@/lib/games/share-rows";
 import { fromLatinKeys } from "@/lib/games/latin-keys";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { kudaLetimLegacyResult } from "@/lib/legacy/kuda-letim";
+import { flightsCard } from "@/lib/share-image/flights";
 
 import { WorldMap, worldSchema } from "./WorldMap";
 import type { World } from "./WorldMap";
@@ -363,6 +365,22 @@ function Result(props: {
         label="Поделиться"
         copied="Скопировано!"
         manual="Скопируйте результат вручную:"
+        onAnnounce={onAnnounce}
+      />
+      <ShareImage
+        card={({ elapsedMs, leading }) =>
+          flightsCard({
+            dayIndex: day,
+            dists,
+            elapsedMs,
+            gaveUp,
+            hints: game.hints,
+            km: game.km,
+            leading,
+            won: game.won,
+          })
+        }
+        gameColor={GAME.color}
         onAnnounce={onAnnounce}
       />
       {game.won ? (

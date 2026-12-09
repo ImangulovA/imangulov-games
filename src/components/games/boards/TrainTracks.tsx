@@ -5,6 +5,7 @@ import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -30,6 +31,7 @@ import {
 import type { Side, TrackDay, TrackState } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { trainTracksLegacyResult } from "@/lib/legacy/train-tracks";
+import { tracksCard } from "@/lib/share-image/boards";
 
 import { ClueNumber } from "./ClueNumber";
 import { RailPiece } from "./Rail";
@@ -388,6 +390,11 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
               label="Поделиться"
               copied="Скопировано!"
               manual="Скопируйте результат вручную:"
+              onAnnounce={setAnnouncement}
+            />
+            <ShareImage
+              card={({ elapsedMs, leading }) => tracksCard({ day, dayIndex, elapsedMs, leading })}
+              gameColor={GAME.color}
               onAnnounce={setAnnouncement}
             />
             <p className="pb-body">

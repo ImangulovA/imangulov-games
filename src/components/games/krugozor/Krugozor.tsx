@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
@@ -28,6 +29,7 @@ import {
 import type { KrugozorDay, KrugozorState, OrbPart, Quiz, QuizState } from "@/lib/games/krugozor";
 import { hubGame, LIVE_SITE } from "@/lib/hub/games";
 import { krugozorLegacyResult } from "@/lib/legacy/krugozor";
+import { krugozorCard } from "@/lib/share-image/krugozor";
 
 import { GroupsBody, ItemsBody, PairsBody } from "./QuizBodies";
 
@@ -234,6 +236,13 @@ function ListView(props: {
         manual="Скопируйте результат вручную:"
         onAnnounce={onAnnounce}
       />
+      {finished ? (
+        <ShareImage
+          card={({ leading }) => krugozorCard({ day, dayIndex, leading, state })}
+          gameColor={GAME.color}
+          onAnnounce={onAnnounce}
+        />
+      ) : null}
       <ul className="kr-stack">
         {day.puzzles.map((quiz, index) => {
           const quizState = state.quizzes[index];

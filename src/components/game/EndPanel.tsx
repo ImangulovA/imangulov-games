@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ReactElement } from "react";
 
+import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { Reaction } from "@/design-system/reading-room/Reaction";
@@ -13,7 +14,11 @@ import { articleShares, kotorybDayResult } from "@/lib/game/others";
 import { formatPoints, GREAT_SCORE, pointsOf } from "@/lib/game/player";
 import type { DayRecord, Stats } from "@/lib/game/player";
 import { shareText } from "@/lib/game/share";
+import { formatPlayTime } from "@/lib/game/timer";
 import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
+import { kotorybCard } from "@/lib/share-image/kotoryb";
+import { withOutlines } from "@/lib/share-image/outline-load";
+import { hubGame } from "@/lib/hub/games";
 import { isLeading } from "@/lib/results/lead";
 
 import { resultLabel } from "./Progress";
@@ -73,6 +78,9 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const text = shareText(dayIndex, record, isLeading(place));
   const agg = useDayAggregates(dayIndex, record.results);
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
+  const elapsedMs = record.elapsedMs ?? 0;
+  const leading = isLeading(place);
+  const titles = day.puzzles.map((puzzle) => decodeReveal(puzzle.reveal));
 
   const share = async (): Promise<void> => {
     track("result_shared", { kind: "text" });
@@ -95,6 +103,11 @@ export function EndPanel(props: EndPanelProps): ReactElement {
         <h2 className="pb-question">
           {formatPoints(points)} из {total}
         </h2>
+        {elapsedMs > 0 ? (
+          <p className="kr-streak">
+            Время: <strong>{formatPlayTime(elapsedMs)}</strong>
+          </p>
+        ) : null}
         {place === null ? null : (
           <p className="pb-body">
             {place.place === null
@@ -146,6 +159,13 @@ export function EndPanel(props: EndPanelProps): ReactElement {
           />
         </div>
       ) : null}
+      <ShareImage
+        card={(facts) => kotorybCard({ dayIndex, leading: facts.leading, record })}
+        facts={{ elapsedMs, leading }}
+        gameColor={hubGame("kotoryb").color}
+        enrich={(card) => withOutlines(card, titles)}
+        onAnnounce={onAnnounce}
+      />
       {promptDays === null ? null : (
         <SignInPrompt days={promptDays} onSignIn={onSignIn} onLater={onLater} />
       )}

@@ -8,6 +8,7 @@ import { GameShell } from "@/components/games/GameShell";
 import type { ShellWords } from "@/components/games/GameShell";
 import { LetterBoxes } from "@/components/games/LetterBoxes";
 import { ShareButton } from "@/components/games/ShareButton";
+import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -39,6 +40,7 @@ import { LIVE_SITE } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 import { anagramDailyLegacyResult } from "@/lib/legacy/anagram-daily";
 import { anagrammaLegacyResult } from "@/lib/legacy/anagramma";
+import { anagramCard } from "@/lib/share-image/anagram";
 
 /** Every string of the game, so the Russian and the English versions share one screen. */
 export interface AnagramWords {
@@ -200,6 +202,7 @@ function EndPanel(props: {
 }): ReactElement {
   const { game, day, dayIndex, state, words, onAnnounce } = props;
   const marks = anagramMarks(state, words.clean, words.lost);
+  const shareLang = words.shell.lang === "en" ? "en" : "ru";
   return (
     <>
       <p className={cx("pb-status pb-status--lg", state.won ? "pb-status--ok" : "pb-status--bad")}>
@@ -221,6 +224,14 @@ function EndPanel(props: {
         label={words.share}
         copied={words.copied}
         manual={words.manual}
+        onAnnounce={onAnnounce}
+      />
+      <ShareImage
+        card={({ elapsedMs, leading }) =>
+          anagramCard({ day, dayIndex, elapsedMs, game, lang: shareLang, leading, state })
+        }
+        gameColor={game.color}
+        lang={shareLang}
         onAnnounce={onAnnounce}
       />
       <section className="kr-answer" aria-labelledby="anagram-words">
