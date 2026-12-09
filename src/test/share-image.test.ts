@@ -217,7 +217,7 @@ describe("Которыб picture", () => {
     const card = kotorybCard({ dayIndex: 200, leading: false, record });
     expect(card.frame.headline).toBe("7,5 из 10");
     expect(card.frame.note).toBe("время 3:10");
-    expect(card.frame.link).toBe("imangulov.uk/ru-catfishing");
+    expect(card.frame.link).toBe("imangulov.uk/kotoryb");
     const old = kotorybCard({
       dayIndex: 200,
       leading: false,

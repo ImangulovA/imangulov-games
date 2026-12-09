@@ -35,7 +35,8 @@ export function kotorybCard(input: {
       headline: `${formatPoints(pointsOf(record.results))} из ${String(record.results.length)}`,
       leaderLabel: leaderLabel("ru"),
       leading,
-      link: shareLink(game.path),
+      // The hub still lists the old /ru-catfishing path (301 to /kotoryb); print the current one.
+      link: shareLink("/kotoryb"),
       note: timeNote(record.elapsedMs ?? 0, "ru"),
       subtitle: daySubtitle(game.anchor, dayIndex, "ru"),
       title: game.name,
