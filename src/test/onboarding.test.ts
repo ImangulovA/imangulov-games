@@ -8,6 +8,8 @@ import {
   shouldShowRules,
   shouldShowSignInPrompt,
   SIGN_IN_PROMPT_SNOOZE_MS,
+  shouldShowEmailConsent,
+  shouldShowSignUpNudge,
 } from "@/lib/onboarding";
 
 const NOW = 1_800_000_000_000;
@@ -72,5 +74,21 @@ describe("answer check", () => {
     const accept = day271.puzzles[0]?.accept ?? [];
     await expect(isAccepted("  саяногорск ", accept)).resolves.toBe(true);
     await expect(isAccepted("Красноярск", accept)).resolves.toBe(false);
+  });
+});
+
+describe("account invitations", () => {
+  it("invites a player without an account once, only when accounts work", () => {
+    expect(shouldShowSignUpNudge({ available: true, seen: false, signedIn: false })).toBe(true);
+    expect(shouldShowSignUpNudge({ available: true, seen: true, signedIn: false })).toBe(false);
+    expect(shouldShowSignUpNudge({ available: true, seen: false, signedIn: true })).toBe(false);
+    expect(shouldShowSignUpNudge({ available: null, seen: false, signedIn: false })).toBe(false);
+  });
+
+  it("asks about email only a signed-in player the server has no answer from", () => {
+    expect(shouldShowEmailConsent(true, false)).toBe(true);
+    expect(shouldShowEmailConsent(true, true)).toBe(false);
+    expect(shouldShowEmailConsent(true, null)).toBe(false);
+    expect(shouldShowEmailConsent(false, false)).toBe(false);
   });
 });

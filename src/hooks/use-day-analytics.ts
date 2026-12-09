@@ -21,7 +21,10 @@ export interface DayOutcome {
  * @param day - Day index.
  * @returns Time and score, null where unknown.
  */
-export function dayOutcomeOf(spec: Readonly<ResultsGame> | undefined, day: number | null): DayOutcome {
+export function dayOutcomeOf(
+  spec: Readonly<ResultsGame> | undefined,
+  day: number | null,
+): DayOutcome {
   if (spec === undefined || day === null) {
     return { ms: null, score: null };
   }
@@ -30,6 +33,9 @@ export function dayOutcomeOf(spec: Readonly<ResultsGame> | undefined, day: numbe
   return { ms: record?.elapsedMs ?? null, score: blob === null ? null : spec.scoreOf(blob) };
 }
 
+/** Window event fired when a day is finished on this page (not when a finished day is opened again). */
+export const DAY_FINISHED_EVENT = "ig:day-finished";
+
 interface Seen {
   day: number;
   started: boolean;
@@ -37,8 +43,9 @@ interface Seen {
 }
 
 /**
- * Sends `day_started` and `day_finished` to PostHog when they happen on this page: the state found on load
- * (a day started or finished on an earlier visit) is only the baseline and sends nothing.
+ * Sends `day_started` and `day_finished` to PostHog when they happen on this page, and fires
+ * {@link DAY_FINISHED_EVENT} on a finish: the state found on load (a day started or finished on an earlier visit)
+ * is only the baseline and sends nothing.
  *
  * @param game - Hub game id.
  * @param day - Day index, or null until the day is loaded.
@@ -77,6 +84,7 @@ export function useDayAnalytics(
     if (finished && !before.finished) {
       const { ms, score } = read.current();
       send("day_finished", { ...base, ms, score });
+      window.dispatchEvent(new CustomEvent(DAY_FINISHED_EVENT, { detail: { day, game } }));
     }
   }, [game, day, isToday, started, finished, send]);
 }

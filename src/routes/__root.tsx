@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AccountPopups } from "../components/game/AccountPopups";
 import { useAccount } from "../hooks/use-account";
 import { identifyUser } from "../lib/analytics";
 import { siteIconHref } from "../lib/site-icon";
@@ -139,6 +140,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <AccountPopups />
     </QueryClientProvider>
   );
 }

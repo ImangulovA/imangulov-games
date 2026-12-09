@@ -55,3 +55,37 @@ export function shouldShowSignInPrompt(input: OnboardingInput): boolean {
   }
   return input.snoozedAt === null || input.now - input.snoozedAt >= SIGN_IN_PROMPT_SNOOZE_MS;
 }
+
+/** localStorage key: the account invitation after a finished day was shown in this browser. */
+export const SIGN_UP_NUDGE_KEY = "signup_prompt_seen";
+
+export interface SignUpNudgeInput {
+  /** Whether this host has the accounts API (null until known). */
+  available: boolean | null;
+  /** Whether the player is signed in. */
+  signedIn: boolean;
+  /** Whether the invitation was already shown in this browser. */
+  seen: boolean;
+}
+
+/**
+ * The account invitation after a finished day: once per browser, only for a player without an account, only where
+ * sign-in exists.
+ *
+ * @param input - The player's state.
+ * @returns Whether to show the invitation now.
+ */
+export function shouldShowSignUpNudge(input: SignUpNudgeInput): boolean {
+  return input.available === true && !input.signedIn && !input.seen;
+}
+
+/**
+ * The email consent dialog: once, for a signed-in player whose account has no answer yet.
+ *
+ * @param signedIn - Whether the player is signed in.
+ * @param asked - Whether the account has an answer; null while unknown.
+ * @returns Whether to show the dialog.
+ */
+export function shouldShowEmailConsent(signedIn: boolean, asked: boolean | null): boolean {
+  return signedIn && asked === false;
+}
