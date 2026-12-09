@@ -16,6 +16,8 @@ const MIN_COMPARED = 2;
 const MIN_DAY_PLAYERS = 3;
 const TOP_BEATEN = 10;
 const TOP_DAYS = 5;
+/** Longest time the table accepts (games-accounts `results.js` `MAX_MS`: 7 days). */
+const MAX_TABLE_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Caption of the catch column, as the original sends it. */
 export const CATCH_COLUMN = "Улов";
@@ -70,7 +72,8 @@ export function rowCatch(row: Readonly<ResultRow>): string {
 
 /**
  * A finished day as the table takes it (ru-catfishing `app/src/lib/results.js` `submitResult`): score = points,
- * no timer, always solved.
+ * always solved. The time goes along (0 for days played before the timer) but the table still ranks by score only
+ * (games-accounts `results.js`: `rucatfish` has `time: false`); it is capped at the table's 7-day limit.
  *
  * @param record - The finished day.
  * @returns The result.
@@ -79,7 +82,7 @@ export function kotorybDayResult(record: Readonly<DayRecord>): DayResult {
   return {
     archive: !record.live,
     cols: { [CATCH_COLUMN]: legacyCatch(record.results) },
-    ms: 0,
+    ms: Math.min(Math.max(0, Math.round(record.elapsedMs ?? 0)), MAX_TABLE_MS),
     outcome: "solved",
     score: pointsOf(record.results),
   };

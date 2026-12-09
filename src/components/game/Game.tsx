@@ -26,7 +26,10 @@ import {
   pointsOf,
   recordOf,
 } from "@/lib/game/player";
-import type { Player, Result } from "@/lib/game/player";
+import type { DayRecord, Player, Result } from "@/lib/game/player";
+import { kotorybElapsed } from "@/lib/game/kotoryb-time";
+import { makeTimer } from "@/lib/game/timer";
+import type { PlayTimer } from "@/lib/game/timer";
 import { submitOpen } from "@/lib/game/stats-api";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
@@ -51,22 +54,28 @@ interface Answer {
   guess: string | null;
   /** Current time in ms since epoch. */
   now: number;
+  /** The day's timer, or null before it is made. */
+  timer: PlayTimer | null;
 }
 
 function withResult(player: Readonly<Player>, answer: Readonly<Answer>): Player {
-  const { dayIndex, today, index, result, guess, now } = answer;
-  const record = recordOf(player, dayIndex) ?? emptyRecord(dayIndex === today);
+  const { dayIndex, today, index, result, guess, now, timer } = answer;
+  const before = recordOf(player, dayIndex);
+  const record = before ?? emptyRecord(dayIndex === today);
   const date = dateKey(now);
+  const results = record.results.with(index, result);
+  const next: DayRecord = {
+    ...record,
+    guesses: guess === null ? record.guesses : record.guesses.with(index, guess.trim()),
+    results,
+  };
+  const elapsedMs = kotorybElapsed(before, timer, isFinished(next));
+  if (elapsedMs !== undefined) {
+    next.elapsedMs = elapsedMs;
+  }
   return {
     ...player,
-    days: {
-      ...player.days,
-      [String(dayIndex)]: {
-        ...record,
-        guesses: guess === null ? record.guesses : record.guesses.with(index, guess.trim()),
-        results: record.results.with(index, result),
-      },
-    },
+    days: { ...player.days, [String(dayIndex)]: next },
     playedDates: player.playedDates.includes(date)
       ? player.playedDates
       : [...player.playedDates, date],
@@ -104,8 +113,31 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
     dayIndex !== null && dayIndex === today,
     isStarted(record),
     isFinished(record),
-    () => ({ ms: null, score: record === null ? null : pointsOf(record.results) }),
+    () => ({
+      ms: record?.elapsedMs ?? null,
+      score: record === null ? null : pointsOf(record.results),
+    }),
   );
+
+  // Active play time of the day, kept the way GameShell games keep it (use-game-day.ts): invisible while playing,
+  // saved with each answer, restarted on return to an unfinished day.
+  const timer = useRef<PlayTimer | null>(null);
+  const latestPlayer = useRef(player);
+  latestPlayer.current = player;
+  const playerLoaded = player !== null;
+  useEffect(() => {
+    const current = latestPlayer.current;
+    const before = dayIndex === null || current === null ? null : recordOf(current, dayIndex);
+    const made = dayIndex === null || current === null ? null : makeTimer(before?.elapsedMs ?? 0);
+    if (made !== null && isStarted(before) && !isFinished(before)) {
+      made.start();
+    }
+    timer.current = made;
+    return () => {
+      made?.destroy();
+      timer.current = null;
+    };
+  }, [dayIndex, playerLoaded]);
   const onboarding = ready
     ? {
         now,
@@ -165,7 +197,17 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
 
   const save = (index: number, result: Result, guess: string | null): void => {
     if (player !== null && now !== null && today !== null && dayIndex !== null) {
-      setPlayer(withResult(player, { dayIndex, guess, index, now: Date.now(), result, today }));
+      setPlayer(
+        withResult(player, {
+          dayIndex,
+          guess,
+          index,
+          now: Date.now(),
+          result,
+          timer: timer.current,
+          today,
+        }),
+      );
     }
   };
 

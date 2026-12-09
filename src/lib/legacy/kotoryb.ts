@@ -16,6 +16,7 @@ export const KOTORYB_LEGACY_ID = "rucatfish";
  */
 const oldDaySchema = z.looseObject({
   done: z.boolean().optional(),
+  elapsedMs: z.number().optional(),
   guesses: z.array(z.string().nullable()).optional(),
   live: z.boolean().optional(),
   results: z.array(z.enum(["win", "lose", "half"]).nullable()),
@@ -32,15 +33,19 @@ export function kotorybFromLegacy(record: Readonly<LegacyRecord>): DayRecord | n
   if (!parsed.success) {
     return null;
   }
-  const { results, guesses = [], live = false } = parsed.data;
+  const { results, guesses = [], live = false, elapsedMs } = parsed.data;
   const typed = results.map((_, index) => guesses[index] ?? null);
-  return {
+  const day: DayRecord = {
     guesses: typed.map((guess) => guess ?? ""),
     live,
     results: results.map((result, index): Result | null =>
       result === "lose" && typed[index] === "" ? "skip" : result,
     ),
   };
+  if (elapsedMs !== undefined) {
+    day.elapsedMs = elapsedMs;
+  }
+  return day;
 }
 
 /**
@@ -63,7 +68,7 @@ export function kotorybToLegacy(
   const firstOpen = day.results.indexOf(null);
   const finished = firstOpen === -1;
   const finishedAt = previous?.finishedAt ?? null;
-  return {
+  const record: LegacyRecord = {
     ...previous,
     done: finished,
     finished,
@@ -73,6 +78,10 @@ export function kotorybToLegacy(
     live: day.live,
     results,
   };
+  if (day.elapsedMs !== undefined) {
+    record.elapsedMs = day.elapsedMs;
+  }
+  return record;
 }
 
 function isComplete(day: Readonly<DayRecord>): boolean {

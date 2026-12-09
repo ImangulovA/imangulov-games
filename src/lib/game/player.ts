@@ -14,6 +14,8 @@ export const GREAT_SCORE = 8;
 
 const resultSchema = z.enum(["win", "half", "lose", "skip"]);
 const recordSchema = z.object({
+  /** Active play time in ms (`src/lib/game/timer.ts`); missing in days finished before the timer. */
+  elapsedMs: z.number().optional(),
   guesses: z.array(z.string()),
   live: z.boolean(),
   results: z.array(resultSchema.nullable()),
