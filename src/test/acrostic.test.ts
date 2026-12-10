@@ -213,6 +213,15 @@ describe("Акросстих: части ответа и слова из одн�
     expect(again.text).toBe("к");
   });
 
+  it("records the order in which clues become fully open", () => {
+    const small = guess(day, newAcrosticState(), "к", true);
+    expect(small.state.order).toEqual([1]);
+    const part = guess(day, small.state, "эки", true);
+    expect(part.state.order).toEqual([1]);
+    const full = guess(day, part.state, "юго", true);
+    expect(full.state.order).toEqual([1, 0]);
+  });
+
   it("a part of a two-word answer opens while typing", () => {
     expect(guess(day, newAcrosticState(), "юго", false).state.known).toEqual([1, 2, 3]);
   });

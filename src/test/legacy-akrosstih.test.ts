@@ -79,6 +79,7 @@ describe("akrosstih legacy adapter", () => {
       known: [1, 2, 3],
       knownBeforeGiveUp: null,
       misses: 2,
+      order: [],
     });
   });
 

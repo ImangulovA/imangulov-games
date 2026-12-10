@@ -28,6 +28,8 @@ export const acrosticStateSchema = z.object({
   known: z.array(z.number().int()),
   knownBeforeGiveUp: z.number().int().nullable().default(null),
   misses: z.number().int(),
+  /** Clue indices in the order they became fully open; several opened by one move go in clue order. */
+  order: z.array(z.number().int()).default([]),
 });
 export type AcrosticState = z.infer<typeof acrosticStateSchema>;
 
@@ -347,7 +349,15 @@ function targetsOf(day: AcrosticDay): Array<Target> {
  * @returns Empty state.
  */
 export function newAcrosticState(): AcrosticState {
-  return { gaveUp: false, guesses: 0, how: [], known: [], knownBeforeGiveUp: null, misses: 0 };
+  return {
+    gaveUp: false,
+    guesses: 0,
+    how: [],
+    known: [],
+    knownBeforeGiveUp: null,
+    misses: 0,
+    order: [],
+  };
 }
 
 /**
@@ -467,9 +477,15 @@ export function guess(
     );
   }
   const hold = !final && startsLonger(targets, typed, known);
+  const order = [...state.order];
+  how.forEach((mark, index) => {
+    if (mark !== "" && (state.how[index] ?? "") === "" && !order.includes(index)) {
+      order.push(index);
+    }
+  });
   return {
     held: hold ? typed : "",
-    state: { ...state, guesses: state.guesses + 1, how, known },
+    state: { ...state, guesses: state.guesses + 1, how, known, order },
     text: hold ? text : "",
     verdict: opened.kind,
   };

@@ -41,6 +41,7 @@ const blobSchema = z.looseObject({
   marks: z.string().optional(),
   ms: z.number().nullable().optional(),
   orbs: z.number().optional(),
+  order: z.array(z.number()).optional(),
   per: z.array(z.number()).optional(),
   reveals: z.object({ letters: z.number(), words: z.number() }).optional(),
   score: z.number().optional(),
@@ -48,6 +49,9 @@ const blobSchema = z.looseObject({
 });
 /** The fields of an original result blob the table reads. */
 type Blob = z.infer<typeof blobSchema>;
+
+/** Hidden acrostic column: clue indices in the order the player opened them, comma-separated. */
+export const CLUE_ORDER_COL = "Порядок";
 
 const ANAGRAM_STATS = "https://anagram-stats.ru-catfishing.workers.dev";
 const LETTER_PENALTY_S = 30;
@@ -100,10 +104,13 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
     akrosstih: {
       colsOf: (result: Readonly<Blob>) => {
         const reveals = result.reveals ?? { letters: 0, words: 0 };
-        return { Подсказки: `${String(reveals.letters)}+${String(reveals.words)}` };
+        const hints = `${String(reveals.letters)}+${String(reveals.words)}`;
+        return result.order === undefined || result.order.length === 0
+          ? { Подсказки: hints }
+          : { [CLUE_ORDER_COL]: result.order.join(","), Подсказки: hints };
       },
       formatScore: (score: number) => formatPlayTime(-score * SECOND),
-      hiddenCols: ["Подсказки"],
+      hiddenCols: ["Подсказки", CLUE_ORDER_COL],
       lang: "ru",
       legacyId: "acrostic-ru",
       outcomeOf: defaultOutcome,

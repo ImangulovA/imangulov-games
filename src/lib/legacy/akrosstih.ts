@@ -66,6 +66,7 @@ export function akrosstihLegacyResult(state: Readonly<AcrosticState>, day: Reado
     helped: {},
     knownBeforeGiveUp: state.gaveUp ? (state.knownBeforeGiveUp ?? 0) : null,
     letters,
+    order: state.order,
     reveals: { letters: 0, words: 0 },
     won: !state.gaveUp,
     words: day.clues.length,
@@ -100,6 +101,7 @@ export const akrosstihLegacy: LegacyAdapter = {
       known,
       knownBeforeGiveUp: old.knownBeforeGiveUp === null ? null : Math.trunc(old.knownBeforeGiveUp),
       misses: Math.trunc(old.misses),
+      order: [],
     };
     let summary = "";
     if (finished) {

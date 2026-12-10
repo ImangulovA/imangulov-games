@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactElement, ReactNode, SubmitEvent } from "react"
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
+import { useClueOrder } from "@/lib/results/clue-order";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
@@ -39,6 +40,7 @@ import { acrosticCard } from "@/lib/share-image/acrostic";
 import { withArticleOutline } from "@/lib/share-image/outline-load";
 
 const GAME = hubGame("akrosstih");
+const GAME_LEGACY_ID = "acrostic-ru";
 const RULES = [
   "В сетке спрятан текст. Каждая буква в нём пронумерована.",
   "Подсказки решаются в любом порядке: буквы ответа встают на свои номера в тексте.",
@@ -417,6 +419,31 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState; pick: Pick | nul
   );
 }
 
+/**
+ * «Раньше всех ... позже всех ...»: which clue the day's players open first and last on average, once enough of
+ * them have a recorded order.
+ *
+ * @param props - The puzzle and its index.
+ * @param props.day - The puzzle.
+ * @param props.dayIndex - Day index.
+ * @returns The line, or nothing.
+ */
+function ClueOrderLine(props: { day: AcrosticDay; dayIndex: number }): ReactElement | null {
+  const { day, dayIndex } = props;
+  const order = useClueOrder(GAME_LEGACY_ID, dayIndex, day.clues.length);
+  const first = order === null ? undefined : day.clues[order.first];
+  const last = order === null ? undefined : day.clues[order.last];
+  if (order === null || first === undefined || last === undefined) {
+    return null;
+  }
+  return (
+    <p className="pb-body">
+      Раньше всех отгадывают «{first.answer}», позже всех «{last.answer}» (в среднем по{" "}
+      {String(order.players)} игрокам)
+    </p>
+  );
+}
+
 function Result(props: {
   day: AcrosticDay;
   dayIndex: number;
@@ -449,6 +476,7 @@ function Result(props: {
           </p>
         )}
       </div>
+      <ClueOrderLine day={day} dayIndex={dayIndex} />
       <ShareButton
         text={({ leading }) =>
           `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${summary}${leadCup(leading)}\n${squares}`
