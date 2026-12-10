@@ -383,6 +383,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
         overlay={overlay}
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
+          <div data-share-slot="" />
           {body}
         </div>
         <p className="sr-only" role="status" aria-live="polite">

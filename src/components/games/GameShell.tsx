@@ -320,6 +320,7 @@ export function GameShell(props: GameShellProps): ReactElement {
         overlay={intro ? null : props.overlay}
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
+          <div data-share-slot="" />
           <DayFactsContext.Provider value={dayFacts}>{body}</DayFactsContext.Provider>
           {playing && day !== null && dayDone && resultsSpec !== undefined ? (
             <DayReport

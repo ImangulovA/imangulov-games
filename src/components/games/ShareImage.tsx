@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactElement } from "react";
+import type { ReactElement, RefObject } from "react";
+import { createPortal } from "react-dom";
 
 import { Button } from "@/design-system/reading-room/Button";
-import { track } from "@/lib/analytics";
+import { flagVariant, track } from "@/lib/analytics";
 import type { ShareLang } from "@/lib/share-image/common";
 import { paletteOf, renderShareImage } from "@/lib/share-image/render";
 import type { ShareCard } from "@/lib/share-image/types";
@@ -26,6 +27,38 @@ const WORDS = {
     image: "Картинка",
   },
 };
+
+/** PostHog experiment flag: "picture-top" moves the picture above the whole end screen, "control" keeps it. */
+export const PICTURE_TOP_FLAG = "finish-picture-top";
+
+/**
+ * The slot at the top of the game panel when this visitor is in the "picture-top" arm of {@link PICTURE_TOP_FLAG},
+ * else null (control, analytics off, flags not loaded). Asking the flag here, on the end screen only, is what
+ * counts the visitor as exposed.
+ *
+ * @param anchor - An element in the end screen, to find its panel.
+ * @returns The slot element or null.
+ */
+function useShareSlot(anchor: RefObject<HTMLElement | null>): HTMLElement | null {
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    let off = false;
+    const pick = async (): Promise<void> => {
+      const variant = await flagVariant(PICTURE_TOP_FLAG);
+      if (off || variant !== "picture-top") {
+        return;
+      }
+      setSlot(
+        anchor.current?.closest(".kr-panel")?.querySelector<HTMLElement>("[data-share-slot]") ?? null,
+      );
+    };
+    void pick();
+    return () => {
+      off = true;
+    };
+  }, [anchor]);
+  return slot;
+}
 
 export interface ShareImageProps {
   /** Builds the picture from the day's time and table standing (set by GameShell, or passed as `facts`). */
@@ -67,6 +100,8 @@ export function ShareImage(props: ShareImageProps): ReactElement {
   const card = props.card(props.facts ?? shellFacts);
   const key = JSON.stringify(card);
   const holder = useRef<HTMLDivElement>(null);
+  const anchor = useRef<HTMLSpanElement>(null);
+  const slot = useShareSlot(anchor);
   const [picture, setPicture] = useState<{ file: File; url: string } | null>(null);
   const [note, setNote] = useState("");
   const latest = useRef({ card, enrich });
@@ -137,7 +172,7 @@ export function ShareImage(props: ShareImageProps): ReactElement {
     }
   };
 
-  return (
+  const postcard = (
     <div className="kr-postcard" ref={holder}>
       {picture === null ? (
         <div className="kr-postcard__image kr-postcard__image--empty" aria-hidden="true" />
@@ -179,5 +214,11 @@ export function ShareImage(props: ShareImageProps): ReactElement {
         </p>
       )}
     </div>
+  );
+  return (
+    <>
+      <span ref={anchor} hidden />
+      {slot === null ? postcard : createPortal(postcard, slot)}
+    </>
   );
 }
