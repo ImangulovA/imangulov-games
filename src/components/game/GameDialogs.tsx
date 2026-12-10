@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/design-system/reading-room/Button";
-import { displayName, sendSignInLink, signInWithGoogle, siteUrl } from "@/lib/account/client";
+import { displayName, sendSignInLink, signInWithGoogle } from "@/lib/account/client";
 import type { AccountState } from "@/lib/account/client";
 import type { EmailPrefs } from "@/lib/account/friends";
 
@@ -165,7 +165,13 @@ function SignInForm(): ReactElement {
 
   return (
     <div className="kr-stack">
-      <button type="button" className="kr-google" onClick={signInWithGoogle}>
+      <button
+        type="button"
+        className="kr-google"
+        onClick={() => {
+          signInWithGoogle();
+        }}
+      >
         <GoogleLogo />
         Войти через Google
       </button>
@@ -215,7 +221,7 @@ export interface AccountDialogProps extends DialogProps {
 
 /**
  * Sign-in for a signed-out player (Google or a link by mail, through the accounts API), account menu for a
- * signed-in one, with the personal cabinet of the original site, the friends page and the player's own profile.
+ * signed-in one, with the stats, friends and settings pages.
  *
  * @param props - Dialog props.
  * @returns The dialog.
@@ -238,17 +244,15 @@ export function AccountDialog(props: AccountDialogProps): ReactElement {
       <div className="kr-stack">
         <p className="pb-body">Прогресс и серии сохраняются на всех ваших устройствах.</p>
         <div className="kr-links">
-          <a className="kr-link" href={siteUrl("/account/")}>
-            Личный кабинет
-          </a>
+          <Link className="kr-link" to="/u/stats">
+            Статистика
+          </Link>
           <Link className="kr-link" to="/u/friends">
             Друзья
           </Link>
-          {account.publicId === null ? null : (
-            <Link className="kr-link" to="/u/$pid" params={{ pid: account.publicId }}>
-              Мой профиль
-            </Link>
-          )}
+          <Link className="kr-link" to="/u/settings">
+            Настройки
+          </Link>
         </div>
         <Button variant="secondary" onClick={onSignOut}>
           Выйти
