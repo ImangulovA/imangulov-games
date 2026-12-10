@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 
+import { Avatar } from "@/components/account/Avatar";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
@@ -151,13 +152,22 @@ function Row(props: {
     <tr className={cx(row.me && "kr-table__me")}>
       <td className="kr-table__num">{row.place ?? "—"}</td>
       <th scope="row" className="kr-table__name">
-        {row.pid === null || row.pid === undefined ? (
-          name
-        ) : (
-          <Link className="kr-link" to="/u/$pid" params={{ pid: row.pid }}>
-            {name}
-          </Link>
-        )}
+        <span className="kr-table__who">
+          <Avatar
+            name={row.name ?? ""}
+            initial={row.name === null ? "?" : undefined}
+            pid={row.pid}
+            version={row.avatar}
+            size="sm"
+          />
+          {row.pid === null || row.pid === undefined ? (
+            name
+          ) : (
+            <Link className="kr-link" to="/u/$pid" params={{ pid: row.pid }}>
+              {name}
+            </Link>
+          )}
+        </span>
         {row.me ? <span className="kr-badge kr-badge--win">{words.you}</span> : null}
         {row.archive ? <span className="kr-badge">{words.archive}</span> : null}
         {row.outcome === "gave_up" ? <span className="kr-badge">{words.gaveUp}</span> : null}

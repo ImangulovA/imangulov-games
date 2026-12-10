@@ -2940,3 +2940,192 @@ a.pb-btn:focus-visible {
   outline: 2px solid var(--pb-text);
   outline-offset: 3px;
 }
+/* Account button: the avatar, and the count of unseen friend requests in its bottom-left corner. */
+.kr-account {
+  position: relative;
+  overflow: visible;
+}
+.kr-account__badge {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border: 2px solid var(--pb-bg);
+  border-radius: var(--pb-r-pill);
+  background: var(--pb-bad);
+  color: var(--pb-on-accent);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+.kr-avatar--img {
+  object-fit: cover;
+  background: var(--pb-paper);
+}
+.kr-avatar--sm {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+.kr-avatar--lg {
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+}
+/* The account menu. */
+.kr-menu {
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: var(--pb-space-2);
+  border: 1.5px solid var(--pb-text);
+  border-radius: var(--pb-r-md);
+  background: var(--pb-paper);
+  box-shadow: 0 4px 0 var(--pb-border);
+  font-family: var(--pb-font);
+}
+.kr-menu__label {
+  padding: var(--pb-space-1) var(--pb-space-3) var(--pb-space-2);
+  color: var(--pb-muted);
+  font-size: var(--pb-fs-label);
+  font-weight: 700;
+}
+.kr-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pb-space-3);
+  min-height: 44px;
+  padding-inline: var(--pb-space-3);
+  border-radius: var(--pb-r-sm);
+  color: var(--pb-text);
+  font-size: var(--pb-fs-body-web);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.kr-menu__item[data-highlighted] {
+  background: var(--pb-tint);
+}
+.kr-menu__count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: var(--pb-r-pill);
+  background: var(--pb-bad);
+  color: var(--pb-on-accent);
+  font-size: var(--pb-fs-label);
+  font-weight: 800;
+}
+.kr-menu__sep {
+  height: 1px;
+  margin: var(--pb-space-1) 0;
+  background: var(--pb-border);
+}
+/* A player in the friends lists: avatar, name, a short stats line. */
+.kr-person {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pb-space-3);
+  min-width: 0;
+}
+.kr-person .kr-avatar {
+  margin-top: 2px;
+}
+.kr-person__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.kr-person__name {
+  font-weight: 800;
+}
+.kr-person__meta,
+.kr-meta {
+  color: var(--pb-muted);
+  font-size: var(--pb-fs-label);
+  line-height: 1.35;
+}
+.kr-quote {
+  margin: 0;
+  padding: var(--pb-space-3);
+  border-left: 3px solid var(--pb-accent);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+}
+.kr-danger {
+  color: var(--pb-bad);
+}
+/* Names in result tables carry a small avatar. */
+.kr-table__who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pb-space-2);
+  vertical-align: middle;
+}
+/* Activity map of the stats page: 16 weeks, a column per week, Monday on top. */
+.kr-heatwrap {
+  overflow-x: auto;
+}
+.kr-heat {
+  display: grid;
+  grid-template-columns: 22px repeat(16, 14px);
+  grid-auto-rows: 14px;
+  gap: 3px;
+  width: max-content;
+  font-size: 11px;
+}
+.kr-heat__mon {
+  grid-row: 1;
+  color: var(--pb-muted);
+  white-space: nowrap;
+}
+.kr-heat__dow {
+  grid-column: 1;
+  color: var(--pb-muted);
+  line-height: 14px;
+}
+.kr-heat__cell {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--pb-paper);
+}
+.kr-heat__cell[data-l="1"] {
+  background: #F6B98F;
+}
+.kr-heat__cell[data-l="2"] {
+  background: #EE8E4F;
+}
+.kr-heat__cell[data-l="3"] {
+  background: var(--pb-accent);
+}
+.kr-heat__cell[data-l="4"] {
+  background: var(--pb-accent-shadow);
+}
+.kr-heat__cell[data-l="future"] {
+  background: transparent;
+}
+.kr-heat__cell[data-today] {
+  outline: 1.5px solid var(--pb-text);
+  outline-offset: 1px;
+}
+.kr-heat__foot {
+  justify-content: space-between;
+}
+.kr-heat__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

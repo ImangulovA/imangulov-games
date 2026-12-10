@@ -26,10 +26,36 @@ const profileSchema = z.object({
   state: relationSchema,
   stats: z.array(gameStatsSchema),
 });
-const personSchema = z.object({ id: z.string(), name: z.string(), profile: z.boolean() });
+const briefSchema = z.object({ first: z.number().nullable(), games: z.number(), solved: z.number() });
+const personSchema = z.object({
+  /** When the request was sent (requests only). */
+  at: z.number().optional(),
+  avatar: z.number().nullable().default(null),
+  brief: briefSchema.default({ first: null, games: 0, solved: 0 }),
+  id: z.string(),
+  name: z.string(),
+  profile: z.boolean(),
+});
+const friendGameSchema = z.object({
+  game: z.string(),
+  lastDate: z.string().nullable(),
+  lastDay: z.number().nullable(),
+  streak: z.number(),
+});
+const friendSchema = personSchema.extend({
+  games: z.array(friendGameSchema).default([]),
+  since: z.number().optional(),
+});
+const fofSchema = personSchema.extend({
+  mutual: z.number(),
+  state: relationSchema,
+  via: z.array(z.string()),
+});
 const friendsSchema = z.object({
-  friends: z.array(personSchema),
+  fof: z.array(fofSchema).default([]),
+  friends: z.array(friendSchema),
   incoming: z.array(personSchema),
+  invite: z.string().nullable().optional(),
   outgoing: z.array(personSchema),
 });
 const stateSchema = z.object({ state: relationSchema });
@@ -40,6 +66,12 @@ export type GameStats = z.infer<typeof gameStatsSchema>;
 export type Profile = z.infer<typeof profileSchema>;
 /** A player in the friend lists. */
 export type Person = z.infer<typeof personSchema>;
+/** A player's short stats in the lists: first finished day (ms), solved days, games played. */
+export type Brief = z.infer<typeof briefSchema>;
+/** A friend, with streaks per game. */
+export type Friend = z.infer<typeof friendSchema>;
+/** A friend of a friend. */
+export type FriendOfFriend = z.infer<typeof fofSchema>;
 /** The viewer's friends and requests. */
 export type FriendLists = z.infer<typeof friendsSchema>;
 
@@ -143,4 +175,68 @@ export async function saveEmailPrefs(prefs: Readonly<EmailPrefs> | null): Promis
   } catch {
     return false;
   }
+}
+
+const INVITE = /^[A-Za-z0-9_-]{16,64}$/u;
+
+/**
+ * Reads whose invite link this is.
+ *
+ * @param token - The `invite` parameter of the link.
+ * @returns The inviter's name and the viewer's relation (null when signed out), or null for a bad link.
+ */
+export async function peekInvite(
+  token: string,
+): Promise<{ name: string; state: Relation | null } | null> {
+  if (!INVITE.test(token)) {
+    return null;
+  }
+  try {
+    const reply = await callApi(`/friends/invite?t=${encodeURIComponent(token)}`);
+    const parsed = z
+      .object({ name: z.string(), state: relationSchema.nullable() })
+      .safeParse(reply.data);
+    return reply.ok && parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Accepts an invite link: both players become friends at once.
+ *
+ * @param token - The `invite` parameter of the link.
+ * @returns Whether it worked.
+ */
+export async function acceptInvite(token: string): Promise<boolean> {
+  try {
+    return (await callApi("/friends/invite/accept", { t: token })).ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The invite link of the player.
+ *
+ * @param token - Invite token from `/api/friends`.
+ * @returns Address of the friends page that accepts it.
+ */
+export function inviteUrl(token: string): string {
+  return `https://imangulov.uk/u/friends?invite=${encodeURIComponent(token)}`;
+}
+
+/**
+ * The text of «Написать настоящим друзьям».
+ *
+ * @param games - Names of the player's most played games, at most three are used.
+ * @param link - The invite link.
+ * @returns Text to paste into a messenger.
+ */
+export function inviteMessage(games: ReadonlyArray<string>, link: string): string {
+  const top = games.slice(0, 3).map((name) => `«${name}»`);
+  const list =
+    top.length <= 1 ? (top[0] ?? "") : `${top.slice(0, -1).join(", ")} и ${top.at(-1) ?? ""}`;
+  const advice = list === "" ? "советую тебе тоже поиграть" : `советую тебе поиграть в ${list}`;
+  return `Привет! Я играю в ежедневные паззлы на сайте imangulov.uk, и ${advice}. Добавь меня в друзья: ${link}`;
 }

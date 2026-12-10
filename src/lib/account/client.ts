@@ -25,8 +25,10 @@ const userSchema = z.object({
   name: z.string().nullable().optional(),
 });
 const meSchema = z.object({
+  avatar: z.number().nullable().optional(),
   emailPrefsAskedAt: z.number().nullable().optional(),
   identities: z.array(z.object({ email: z.string().nullable().optional() })).optional(),
+  incoming: z.number().optional(),
   publicId: z.string().nullable().optional(),
   user: userSchema,
 });
@@ -54,6 +56,10 @@ export interface AccountState {
   publicId: string | null;
   /** Whether the player already answered the email consent dialog; null until `/api/me` answered. */
   emailPrefsAsked: boolean | null;
+  /** Version of the player's avatar (`avatarUrl`), null for the letter circle. */
+  avatar: number | null;
+  /** Friend requests waiting for the player's answer: the badge on the header circle. */
+  incoming: number;
 }
 
 export interface Reply {
@@ -67,8 +73,10 @@ export interface Reply {
 /** State before anything is known; also the state rendered on the server. */
 export const UNKNOWN_ACCOUNT: AccountState = {
   available: null,
+  avatar: null,
   email: null,
   emailPrefsAsked: null,
+  incoming: 0,
   publicId: null,
   user: null,
 };
@@ -233,7 +241,7 @@ function cacheUser(user: z.infer<typeof userSchema>): AccountUser {
 /** Marks the player signed out on this device, keeping every local day. */
 export function dropUser(): void {
   storageRemove(USER_KEY);
-  emit({ ...getAccountState(), email: null, emailPrefsAsked: null, publicId: null, user: null });
+  emit({ ...getAccountState(), avatar: null, email: null, emailPrefsAsked: null, incoming: 0, publicId: null, user: null });
 }
 
 /**
@@ -294,11 +302,13 @@ export async function refreshAccount(): Promise<AccountUser | null> {
         parsed.data.identities?.find((each) => (each.email ?? "") !== "")?.email ?? null;
       emit({
         available: true,
+        avatar: parsed.data.avatar ?? null,
         email,
         emailPrefsAsked:
           parsed.data.emailPrefsAskedAt === undefined
             ? null
             : parsed.data.emailPrefsAskedAt !== null,
+        incoming: parsed.data.incoming ?? 0,
         publicId: parsed.data.publicId ?? null,
         user,
       });
@@ -317,9 +327,15 @@ function here(): string {
   return window.location.href;
 }
 
-/** Signs in with Google: a full-page redirect (popups break in in-app browsers), back to this page. */
-export function signInWithGoogle(): void {
-  window.location.assign(`${API}/auth/google/start?return=${encodeURIComponent(here())}`);
+/**
+ * Signs in with Google: a full-page redirect (popups break in in-app browsers), back to this page.
+ *
+ * @param link - Add Google as a sign-in method of the signed-in player instead.
+ */
+export function signInWithGoogle(link = false): void {
+  window.location.assign(
+    `${API}/auth/google/start?return=${encodeURIComponent(here())}${link ? "&link=1" : ""}`,
+  );
 }
 
 /**
@@ -327,14 +343,36 @@ export function signInWithGoogle(): void {
  * an account.
  *
  * @param email - Address.
+ * @param link - Add the address as a sign-in method of the signed-in player instead.
  * @returns Whether the request went through.
  */
-export async function sendSignInLink(email: string): Promise<boolean> {
+export async function sendSignInLink(email: string, link = false): Promise<boolean> {
   try {
-    return (await callApi("/auth/email/start", { email, lang: "ru", return: here() })).ok;
+    const body = { email, lang: "ru", return: here() };
+    return (await callApi("/auth/email/start", link ? { ...body, link: true } : body)).ok;
   } catch {
     return false;
   }
+}
+
+/**
+ * Changes what the header shows without asking the API again (after an avatar upload or a friend request answer).
+ *
+ * @param patch - New avatar version and/or waiting requests count.
+ */
+export function patchAccount(patch: Readonly<Partial<Pick<AccountState, "avatar" | "incoming">>>): void {
+  emit({ ...getAccountState(), ...patch });
+}
+
+/**
+ * Address of a player's avatar picture.
+ *
+ * @param pid - Public id of the player.
+ * @param version - Avatar version from the API.
+ * @returns Same-origin address, cached by version.
+ */
+export function avatarUrl(pid: string, version: number): string {
+  return `${API}/avatar?id=${encodeURIComponent(pid)}&v=${String(version)}`;
 }
 
 /** Marks the email consent dialog as answered on this device until the next `/api/me`. */
@@ -342,10 +380,14 @@ export function markEmailPrefsAsked(): void {
   emit({ ...getAccountState(), emailPrefsAsked: true });
 }
 
-/** Signs out this device; local days stay. */
-export async function signOutAccount(): Promise<void> {
+/**
+ * Signs out this device, or every device; local days stay.
+ *
+ * @param all - Sign out every device of the account.
+ */
+export async function signOutAccount(all = false): Promise<void> {
   try {
-    await callApi("/logout", {});
+    await callApi("/logout", all ? { all: true } : {});
   } catch {
     /* Offline: still forget locally. */
   }

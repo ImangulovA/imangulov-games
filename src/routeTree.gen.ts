@@ -45,6 +45,8 @@ import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.r
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
 import { Route as UPidRouteImport } from './routes/u.$pid'
 import { Route as UFriendsRouteImport } from './routes/u.friends'
+import { Route as USettingsRouteImport } from './routes/u.settings'
+import { Route as UStatsRouteImport } from './routes/u.stats'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -229,6 +231,16 @@ const UFriendsRoute = UFriendsRouteImport.update({
   path: '/u/friends',
   getParentRoute: () => rootRouteImport,
 } as any)
+const USettingsRoute = USettingsRouteImport.update({
+  id: '/u/settings',
+  path: '/u/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UStatsRoute = UStatsRouteImport.update({
+  id: '/u/stats',
+  path: '/u/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -266,6 +278,8 @@ export interface FileRoutesByFullPath {
   '/train-tracks/stats': typeof TrainTracksStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
+  '/u/settings': typeof USettingsRoute
+  '/u/stats': typeof UStatsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRoutesByTo {
@@ -304,6 +318,8 @@ export interface FileRoutesByTo {
   '/train-tracks/stats': typeof TrainTracksStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
+  '/u/settings': typeof USettingsRoute
+  '/u/stats': typeof UStatsRoute
   '/kotoryb': typeof KotorybIndexRoute
 }
 export interface FileRoutesById {
@@ -343,6 +359,8 @@ export interface FileRoutesById {
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
+  '/u/settings': typeof USettingsRoute
+  '/u/stats': typeof UStatsRoute
   '/kotoryb/': typeof KotorybIndexRoute
 }
 export interface FileRouteTypes {
@@ -383,6 +401,8 @@ export interface FileRouteTypes {
     | '/train-tracks/stats'
     | '/u/$pid'
     | '/u/friends'
+    | '/u/settings'
+    | '/u/stats'
     | '/kotoryb/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -421,6 +441,8 @@ export interface FileRouteTypes {
     | '/train-tracks/stats'
     | '/u/$pid'
     | '/u/friends'
+    | '/u/settings'
+    | '/u/stats'
     | '/kotoryb'
   id:
     | '__root__'
@@ -459,6 +481,8 @@ export interface FileRouteTypes {
     | '/train-tracks_/stats'
     | '/u/$pid'
     | '/u/friends'
+    | '/u/settings'
+    | '/u/stats'
     | '/kotoryb/'
   fileRoutesById: FileRoutesById
 }
@@ -498,6 +522,8 @@ export interface RootRouteChildren {
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
   UPidRoute: typeof UPidRoute
   UFriendsRoute: typeof UFriendsRoute
+  USettingsRoute: typeof USettingsRoute
+  UStatsRoute: typeof UStatsRoute
   KotorybIndexRoute: typeof KotorybIndexRoute
 }
 
@@ -755,6 +781,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UFriendsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/u/settings': {
+      id: '/u/settings'
+      path: '/u/settings'
+      fullPath: '/u/settings'
+      preLoaderRoute: typeof USettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/stats': {
+      id: '/u/stats'
+      path: '/u/stats'
+      fullPath: '/u/stats'
+      preLoaderRoute: typeof UStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -794,6 +834,8 @@ const rootRouteChildren: RootRouteChildren = {
   TrainTracksStatsRoute: TrainTracksStatsRoute,
   UPidRoute: UPidRoute,
   UFriendsRoute: UFriendsRoute,
+  USettingsRoute: USettingsRoute,
+  UStatsRoute: UStatsRoute,
   KotorybIndexRoute: KotorybIndexRoute,
 }
 export const routeTree = rootRouteImport

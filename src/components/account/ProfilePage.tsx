@@ -13,7 +13,13 @@ import { AccountPage, SignedOutNote } from "./AccountPage";
 
 const FAILED = "Не получилось. Попробуйте ещё раз.";
 
-function StatsTable(props: { item: ProfileGameStats; name: string }): ReactElement {
+/**
+ * One game of a profile: the player's lines, or both players' side by side when comparing.
+ *
+ * @param props - The game with stats, and the player's name.
+ * @returns The table.
+ */
+export function StatsTable(props: { item: ProfileGameStats; name: string }): ReactElement {
   const { item, name } = props;
   const { game, theirs, mine } = item;
   if (mine === null) {

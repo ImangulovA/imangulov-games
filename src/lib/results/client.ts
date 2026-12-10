@@ -48,6 +48,7 @@ const postReplySchema = z.object({
 });
 const rowSchema = z.object({
   anon: z.boolean(),
+  avatar: z.number().nullable().optional(),
   archive: z.boolean(),
   cols: z
     .record(z.string(), z.union([z.string(), z.number(), z.boolean()]).transform(String))
