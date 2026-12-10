@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { storageGet, storageSet } from "@/lib/account/client";
+import { analyticsOff } from "@/lib/analytics";
 
 /**
  * Client of the daily results table (`POST` and `GET /api/results` on the games-accounts Worker, spec in its
@@ -104,6 +105,23 @@ export function anonId(game: string): string | null {
   return storageGet(key) === made ? made : null;
 }
 
+/** localStorage key of the one anonymous id shared by every game of this browser. */
+export const BROWSER_ID_KEY = "ig_cid";
+
+/**
+ * The anonymous id of this browser shared by all games (`ig_cid`), made on first use. Sent next to the per-game
+ * `anonId` only to count people across games; the per-game id keeps places, history and sign-in merges as they were.
+ * Not sent when the visitor switched statistics off («Не собирать статистику»).
+ *
+ * @returns The id, or null when statistics are off or there is no storage.
+ */
+export function browserId(): string | null {
+  if (analyticsOff()) {
+    return null;
+  }
+  return anonId("ig");
+}
+
 function savePlace(game: string, day: number, place: Readonly<Place>): void {
   storageSet(placeKey(game, day), JSON.stringify(place));
 }
@@ -159,7 +177,7 @@ export async function submitResult(
   const anon = anonId(game);
   try {
     const response = await fetch(API, {
-      body: JSON.stringify({ anonId: anon, day, game, ...result }),
+      body: JSON.stringify({ anonId: anon, browserId: browserId(), day, game, ...result }),
       cache: "no-store",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-Acct": "1" },

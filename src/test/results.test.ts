@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { compare, articleShares, kotorybDayResult, rowCatch } from "@/lib/game/others";
 import type { Aggregates } from "@/lib/game/stats-api";
-import { cachedPlace, fetchResults, submitResult } from "@/lib/results/client";
+import { BROWSER_ID_KEY, cachedPlace, fetchResults, submitResult } from "@/lib/results/client";
 import type { ResultRow } from "@/lib/results/client";
 
 class MemoryStorage implements Storage {
@@ -36,6 +36,7 @@ class MemoryStorage implements Storage {
 
 const sentSchema = z.object({
   anonId: z.string(),
+  browserId: z.string().nullable(),
   archive: z.boolean(),
   cols: z.record(z.string(), z.string()),
   day: z.number(),
@@ -103,6 +104,30 @@ describe("results client", () => {
     expect(sent.anonId).toBe(localStorage.getItem("rucatfish_cid"));
     expect(localStorage.getItem("rucatfish_sent_result_day42")).toBe("1");
     expect(cachedPlace("rucatfish", 42)).toEqual({ place: 3, players: 10 });
+  });
+
+  it("sends one browser id shared by every game, and none when statistics are off", async () => {
+    const bodies: Array<string> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_path: string, init: RequestInit) => {
+        bodies.push(z.string().parse(init.body));
+        return Promise.resolve(reply(200, JSON.stringify({ ok: true, place: 1, players: 1, recorded: true })));
+      }),
+    );
+    const result = kotorybDayResult({ guesses: [], live: false, results: ["win"] });
+    await submitResult("rucatfish", 1, result);
+    await submitResult("acrostic-ru", 1, result);
+    localStorage.setItem("ig-analytics-off", "1");
+    await submitResult("anagram", 1, result);
+    const [first, second, third] = bodies.map((body) => sentSchema.parse(JSON.parse(body)));
+    const shared = localStorage.getItem(BROWSER_ID_KEY);
+    expect(shared).not.toBeNull();
+    expect(first?.browserId).toBe(shared);
+    expect(second?.browserId).toBe(shared);
+    expect(first?.anonId).not.toBe(second?.anonId);
+    expect(third?.browserId).toBeNull();
+    expect(third?.anonId).toBe(localStorage.getItem("anagram_cid"));
   });
 
   it("does not send a day the old design already sent", async () => {
