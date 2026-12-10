@@ -3,15 +3,19 @@ import { z } from "zod";
 
 /**
  * Product analytics in PostHog (EU Cloud, project 387482). The token is the public write-only project key.
- * Nothing is stored on the device (`persistence: "memory"`), so no cookie banner is needed: an anonymous visitor
- * is one visit, a signed-in player is followed across visits by the account id. Session recordings mask every
- * input. Only imangulov.uk reports; `VITE_POSTHOG_ANY_HOST=1` lets a local build report for testing.
+ * A random id lives in localStorage (`persistence: "localStorage"`, no cookies), so a returning visitor is the same
+ * person; under the UK statistics exemption (DUAA 2025) this needs a notice and a way out, not consent: the privacy
+ * page explains it and the hub footer has the switch ({@link setAnalyticsOff}). A signed-in player is followed by the
+ * account id. Session recordings mask every input. Only imangulov.uk reports; `VITE_POSTHOG_ANY_HOST=1` lets a local
+ * build report for testing.
  */
 
 const TOKEN = "phc_zthcpCWmDxd7bcBzNyZZSRt7C2LNpw8YQNZ47KqQjPt4";
 const API_HOST = "https://eu.i.posthog.com";
 const PRODUCTION_HOST = "imangulov.uk";
 const anyHostSchema = z.literal("1");
+/** localStorage key: "1" when the visitor turned statistics off. */
+export const ANALYTICS_OFF_KEY = "ig-analytics-off";
 
 /** Properties of one event. */
 export type Properties = Readonly<Record<string, string | number | boolean | null>>;
@@ -19,8 +23,21 @@ export type Properties = Readonly<Record<string, string | number | boolean | nul
 let client: Promise<PostHog | null> | null = null;
 let identified: string | null = null;
 
+/**
+ * Whether the visitor turned statistics off in this browser.
+ *
+ * @returns True when off.
+ */
+export function analyticsOff(): boolean {
+  try {
+    return localStorage.getItem(ANALYTICS_OFF_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 function allowedHere(): boolean {
-  if (typeof location === "undefined") {
+  if (typeof location === "undefined" || analyticsOff()) {
     return false;
   }
   return (
@@ -39,7 +56,7 @@ async function load(): Promise<PostHog | null> {
       api_host: API_HOST,
       capture_pageview: "history_change",
       person_profiles: "identified_only",
-      persistence: "memory",
+      persistence: "localStorage",
       session_recording: { maskAllInputs: true },
     });
     return posthog;
@@ -56,6 +73,77 @@ async function load(): Promise<PostHog | null> {
 export function initAnalytics(): Promise<PostHog | null> {
   client ??= load();
   return client;
+}
+
+/**
+ * Turns statistics off (or back on) in this browser. Off: PostHog stops sending and forgets its id.
+ *
+ * @param off - True to stop statistics.
+ */
+export function setAnalyticsOff(off: boolean): void {
+  try {
+    if (off) {
+      localStorage.setItem(ANALYTICS_OFF_KEY, "1");
+    } else {
+      localStorage.removeItem(ANALYTICS_OFF_KEY);
+    }
+  } catch {
+    /* Storage is blocked: nothing is kept either way. */
+  }
+  void switchClient(off);
+}
+
+async function switchClient(off: boolean): Promise<void> {
+  if (off) {
+    const current = client;
+    client = Promise.resolve(null);
+    const posthog = await current;
+    posthog?.opt_out_capturing();
+    posthog?.reset();
+    return;
+  }
+  client = null;
+  const posthog = await initAnalytics();
+  posthog?.opt_in_capturing();
+}
+
+/**
+ * Remembers the game and day just finished as event properties, so a survey answer after the finish says
+ * which day it rates.
+ *
+ * @param game - Hub game id.
+ * @param day - Day index.
+ */
+export function rememberFinishedDay(game: string, day: number): void {
+  void registerDay(game, day);
+}
+
+async function registerDay(game: string, day: number): Promise<void> {
+  const posthog = await initAnalytics();
+  posthog?.register({ finished_day: day, finished_game: game });
+}
+
+const variantSchema = z.string();
+
+/**
+ * Variant of a PostHog feature flag (an experiment arm) for this visitor. Asking counts the visitor as exposed.
+ *
+ * @param flag - Flag key.
+ * @returns The variant, or null where analytics is off or the flag has no string variant.
+ */
+export async function flagVariant(flag: string): Promise<string | null> {
+  const posthog = await initAnalytics();
+  if (posthog === null) {
+    return null;
+  }
+  const loaded = new Promise<void>((resolve) => {
+    posthog.onFeatureFlags(() => {
+      resolve();
+    });
+  });
+  await loaded;
+  const parsed = variantSchema.safeParse(posthog.getFeatureFlag(flag));
+  return parsed.success ? parsed.data : null;
 }
 
 /**

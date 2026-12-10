@@ -10,7 +10,7 @@ import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
-import { track } from "@/lib/analytics";
+import { analyticsOff, setAnalyticsOff, track } from "@/lib/analytics";
 import { currentDay } from "@/lib/game/calendar";
 import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
@@ -204,8 +204,31 @@ export function Hub(): ReactElement {
           >
             Конфиденциальность<span className="sr-only"> (в новой вкладке)</span>
           </a>
+          <AnalyticsSwitch />
         </footer>
       </div>
     </div>
+  );
+}
+
+/**
+ * Footer switch for usage statistics (PostHog) in this browser, as the privacy page promises.
+ *
+ * @returns The button.
+ */
+function AnalyticsSwitch(): ReactElement {
+  const [off, setOff] = useState(analyticsOff);
+  return (
+    <button
+      type="button"
+      className="kr-link kr-link--button"
+      aria-pressed={off}
+      onClick={() => {
+        setAnalyticsOff(!off);
+        setOff(!off);
+      }}
+    >
+      {off ? "Статистика выключена, включить" : "Не собирать статистику"}
+    </button>
   );
 }

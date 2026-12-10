@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { track } from "@/lib/analytics";
+import { rememberFinishedDay, track } from "@/lib/analytics";
 import type { Properties } from "@/lib/analytics";
 import { readLegacyDay } from "@/lib/legacy/storage";
 import { blobOf } from "@/lib/results/games";
@@ -83,6 +83,7 @@ export function useDayAnalytics(
     }
     if (finished && !before.finished) {
       const { ms, score } = read.current();
+      rememberFinishedDay(game, day);
       send("day_finished", { ...base, ms, score });
       window.dispatchEvent(new CustomEvent(DAY_FINISHED_EVENT, { detail: { day, game } }));
     }

@@ -422,6 +422,13 @@ a.pb-btn:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.kr-link--button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
 .kr-actions {
   display: flex;
   flex-direction: column;
