@@ -22,7 +22,7 @@ const gameStatsSchema = z.object({
 });
 const profileSchema = z.object({
   mine: z.array(gameStatsSchema).nullable(),
-  profile: z.object({ id: z.string(), name: z.string() }),
+  profile: z.object({ id: z.string(), name: z.string(), avatar: z.number().nullable().default(null) }),
   state: relationSchema,
   stats: z.array(gameStatsSchema),
 });

@@ -2977,6 +2977,15 @@ a.pb-btn:focus-visible {
   height: 72px;
   font-size: 30px;
 }
+/* Account page header with the player's picture left of the title. */
+.kr-page-head {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-3);
+}
+.kr-page-head .kr-avatar {
+  flex: none;
+}
 /* The account menu. */
 .kr-menu {
   z-index: 50;

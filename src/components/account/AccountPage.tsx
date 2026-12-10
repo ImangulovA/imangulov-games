@@ -9,6 +9,8 @@ export interface AccountPageProps {
   caption: string;
   /** Page title. */
   title: string;
+  /** Picture shown left of the caption and title (the player's avatar on a profile). */
+  avatar?: ReactNode;
   /** Whether the sign-in window is open. */
   accountOpen: boolean;
   /** Opens or closes the sign-in window. */
@@ -24,7 +26,7 @@ export interface AccountPageProps {
  * @returns The page.
  */
 export function AccountPage(props: AccountPageProps): ReactElement {
-  const { caption, title, accountOpen, onAccountOpenChange, children } = props;
+  const { caption, title, avatar, accountOpen, onAccountOpenChange, children } = props;
   return (
     <div className="pb-root">
       <div className="kr-hub">
@@ -33,8 +35,20 @@ export function AccountPage(props: AccountPageProps): ReactElement {
             <Link className="kr-link" to="/">
               ← Все игры
             </Link>
-            <p className="pb-caption pb-muted">{caption}</p>
-            <h1 className="pb-title">{title}</h1>
+            {avatar === undefined ? (
+              <>
+                <p className="pb-caption pb-muted">{caption}</p>
+                <h1 className="pb-title">{title}</h1>
+              </>
+            ) : (
+              <div className="kr-page-head">
+                {avatar}
+                <div>
+                  <p className="pb-caption pb-muted">{caption}</p>
+                  <h1 className="pb-title">{title}</h1>
+                </div>
+              </div>
+            )}
           </div>
           <div className="kr-hub__actions">
             <AccountControl open={accountOpen} onOpenChange={onAccountOpenChange} />

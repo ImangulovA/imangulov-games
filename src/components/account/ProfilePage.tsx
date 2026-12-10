@@ -10,6 +10,7 @@ import { compareLines, profileGames, statLines } from "@/lib/account/profile-sta
 import type { ProfileGameStats } from "@/lib/account/profile-stats";
 
 import { AccountPage, SignedOutNote } from "./AccountPage";
+import { Avatar } from "./Avatar";
 
 const FAILED = "Не получилось. Попробуйте ещё раз.";
 
@@ -285,6 +286,7 @@ export function ProfilePage(props: ProfilePageProps): ReactElement {
   }, [pid, userId]);
 
   let title = "Игрок";
+  let avatar: ReactElement | undefined;
   let body: ReactElement = <Loader label="Загружаю профиль…" />;
   if (reply?.kind === "signed-out") {
     body = (
@@ -301,6 +303,7 @@ export function ProfilePage(props: ProfilePageProps): ReactElement {
     body = <p className="pb-body">Профиль сейчас недоступен. Попробуйте позже.</p>;
   } else if (reply?.kind === "ok") {
     title = reply.profile.profile.name;
+    avatar = <Avatar name={title} pid={reply.profile.profile.id} version={reply.profile.profile.avatar} size="lg" />;
     body = (
       <ProfileBody
         profile={reply.profile}
@@ -315,6 +318,7 @@ export function ProfilePage(props: ProfilePageProps): ReactElement {
     <AccountPage
       caption="Профиль игрока"
       title={title}
+      avatar={avatar}
       accountOpen={accountOpen}
       onAccountOpenChange={setAccountOpen}
     >
