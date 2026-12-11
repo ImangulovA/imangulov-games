@@ -432,7 +432,11 @@ export function guess(
   held = "",
 ): GuessResult {
   const typed = normalize(text);
-  const targets = targetsOf(day);
+  // While typing, targets already open are ignored: no clearing, no holding (player feedback 2026-12-11:
+  // with «в» open, «во...» lost its «в»). Only Enter reports them as already open.
+  const targets = targetsOf(day).filter(
+    (target) => final || target.cells.some((cell) => !state.known.includes(cell)),
+  );
   const isTarget = (value: string): boolean => targets.some((target) => target.text === value);
   const kept = held !== "" && typed.startsWith(held) ? held : "";
   const rest = typed.slice(kept.length);
@@ -456,11 +460,8 @@ export function guess(
   const fresh = hits.filter((target) => target.cells.some((cell) => !state.known.includes(cell)));
   const opened = fresh[0];
   if (opened === undefined) {
-    // An open one-letter word must not wipe the first letter of the next word being typed.
-    const hold = !final && (typed.length === 1 || startsLonger(targets, typed, state.known));
-    return hold
-      ? { held: typed, state, text, verdict: "wait" }
-      : { held: "", state, text: "", verdict: "already" };
+    // Reached only on Enter: while typing, open targets are filtered out above.
+    return { held: "", state, text: "", verdict: "already" };
   }
   const known = [...new Set([...state.known, ...fresh.flatMap((target) => target.cells)])].toSorted(
     (left, right) => left - right,

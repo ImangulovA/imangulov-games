@@ -213,6 +213,22 @@ describe("Акросстих: части ответа и слова из одн�
     expect(again.text).toBe("к");
   });
 
+  it("while typing, open words are ignored: «в» open, then «во» keeps its «в»", () => {
+    // Fact "в о ва": one-letter words В1 and О2, then ВА; no target starts with «во».
+    const vo: AcrosticDay = {
+      clues: [{ answer: "ОВВА", cells: [2, 1, 3, 4], clue: "" }],
+      fact: "в о ва",
+      key: "о",
+    };
+    const v = guess(vo, newAcrosticState(), "в", true).state;
+    const typing = guess(vo, v, "в", false);
+    expect(typing).toMatchObject({ held: "", text: "в", verdict: "wait" });
+    const next = guess(vo, typing.state, "во", false, typing.held);
+    expect(next.text).toBe("во");
+    expect(next.state.known).toEqual([1]);
+    expect(guess(vo, v, "в", true).verdict).toBe("already");
+  });
+
   it("records the order in which clues become fully open", () => {
     const small = guess(day, newAcrosticState(), "к", true);
     expect(small.state.order).toEqual([1]);
