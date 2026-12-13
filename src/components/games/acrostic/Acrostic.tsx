@@ -577,8 +577,8 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
           <form
             className="kr-form kr-acro__form"
             onSubmit={(event: SubmitEvent<HTMLFormElement>) => {
+              // Enter does nothing: everything opens while typing (owner, 2026-12-11).
               event.preventDefault();
-              attempt(day, text, true);
             }}
           >
             <label className="pb-caption" htmlFor="acrostic-guess">
