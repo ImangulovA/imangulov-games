@@ -76,6 +76,8 @@ describe("results of the seven games, as each original GAME.scoreOf / resultCols
     expect(spec("akrosstih").formatCol?.("Подсказки", "1+2")).toBe("3");
     expect(spec("akrosstih").formatCol?.("Подсказки", "4")).toBe("4");
     expect(tableColsOf(spec("kuda-letim"), [{ cols: { Подсказки: "2" } }])).toEqual(["Подсказки"]);
+    expect(tableColsOf(spec("battleships"), [{ cols: { Hints: "2" } }])).toEqual([]);
+    expect(spec("battleships").scoreLabel).toBeNull();
     expect(tableColsOf(spec("krugozor"), [{ cols: { Викторины: "3·2" } }, { cols: {} }])).toEqual([
       "Викторины",
     ]);

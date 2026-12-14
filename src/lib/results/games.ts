@@ -152,10 +152,12 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
     battleships: {
       colsOf: (result: Readonly<Blob>) => ({ Hints: String((result.hintsUsed ?? []).length) }),
       formatScore: String,
+      // Owner, 2026-12-14: the table shows no Score and no Hints; both are still posted and rank the rows.
+      hiddenCols: ["Hints"],
       lang: "ru",
       legacyId: "battleships",
       outcomeOf: defaultOutcome,
-      scoreLabel: "Score",
+      scoreLabel: null,
       scoreOf: (result: Readonly<Blob>) => {
         if (result.won !== true) {
           return null;
