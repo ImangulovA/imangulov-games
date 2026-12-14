@@ -6,6 +6,7 @@ import { AccountControl } from "@/components/game/AccountControl";
 import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
+import { NewsNote } from "@/components/games/NewsNote";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { SYNCED_EVENT } from "@/lib/account/sync";
@@ -14,6 +15,8 @@ import { analyticsOff, setAnalyticsOff, track } from "@/lib/analytics";
 import { currentDay } from "@/lib/game/calendar";
 import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
+import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
+import type { NewsItem } from "@/lib/games/news";
 import { HUB_GAMES, LIVE_SITE } from "@/lib/hub/games";
 import { completedToday, hubShareText } from "@/lib/hub/share";
 import { shouldShowSignInPrompt } from "@/lib/onboarding";
@@ -40,6 +43,23 @@ export function Hub(): ReactElement {
   const [fallback, setFallback] = useState<string | null>(null);
   const [progress, setProgress] = useState(emptyProgress);
   const ready = player !== null && now !== null;
+  const [news, setNews] = useState<NewsItem | null>(null);
+  const [newsChecked, setNewsChecked] = useState(false);
+  useEffect(() => {
+    if (player === null || newsChecked) {
+      return;
+    }
+    setNewsChecked(true);
+    // Site-wide change notes are for returning players; a new one is marked seen unshown, as in GameShell.
+    const item = unseenNewsOf(null);
+    if (item !== null) {
+      markNewsSeen(null);
+      // Returning: Которыб days (player) or any other game's days (progress).
+      if (player.playedDates.length > 0 || Object.keys(loadProgress().days).length > 0) {
+        setNews(item);
+      }
+    }
+  }, [player, newsChecked]);
 
   useEffect(() => {
     const refresh = (): void => {
@@ -93,6 +113,15 @@ export function Hub(): ReactElement {
           </div>
         </header>
         <main id="main" className="kr-hub__main" tabIndex={-1}>
+          {news === null ? null : (
+            <NewsNote
+              item={news}
+              dismissLabel="Скрыть"
+              onDismiss={() => {
+                setNews(null);
+              }}
+            />
+          )}
           <p className="pb-body kr-lead">
             Новые головоломки каждый день!{"\u00A0"}
             <br />

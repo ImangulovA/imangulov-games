@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HUB_GAMES } from "@/lib/hub/games";
-import { markNewsSeen, NEWS, unseenNewsOf } from "@/lib/games/news";
+import { markNewsSeen, NEWS, NOTES_SINCE, unseenNewsOf } from "@/lib/games/news";
 
 /**
  * Minimal storage: the test environment has no localStorage of its own.
@@ -34,16 +34,25 @@ describe("game news notes", () => {
     }
   });
 
-  it("shows the kuda letim ranking note once", () => {
+  it("shows each game's newest note once, then nothing older", () => {
     expect(unseenNewsOf("kuda-letim")?.id).toBe("kuda-letim-rank-hints-first");
-    expect(unseenNewsOf("battleships")).toBeNull();
-    markNewsSeen("kuda-letim-rank-hints-first");
+    expect(unseenNewsOf("akrosstih")?.id).toBe("akrosstih-hints");
+    markNewsSeen("kuda-letim");
     expect(unseenNewsOf("kuda-letim")).toBeNull();
+    expect(unseenNewsOf("akrosstih")?.id).toBe("akrosstih-hints");
+    markNewsSeen("akrosstih");
+    expect(unseenNewsOf("akrosstih")).toBeNull();
   });
 
-  it("shows only items marked inGame inside games; the rest live on /devlog", () => {
-    expect(NEWS.some((item) => item.inGame !== true && item.games.includes("akrosstih"))).toBe(true);
-    expect(unseenNewsOf("akrosstih")).toBeNull();
+  it("never shows items written before notes existed", () => {
+    expect(NEWS.some((item) => item.date < NOTES_SINCE && item.games.includes("krugozor"))).toBe(true);
+    expect(unseenNewsOf("krugozor")).toBeNull();
+    expect(unseenNewsOf(null)).toBeNull();
+  });
+
+  it("keeps the first note seen for players who saw it under its bare id", () => {
+    localStorage.setItem("ig-news-seen", JSON.stringify(["kuda-letim-rank-hints-first"]));
+    expect(unseenNewsOf("kuda-letim")).toBeNull();
   });
 
   it("lists items newest first", () => {

@@ -13,6 +13,7 @@ import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { EN_FEEDBACK, RU_FEEDBACK } from "@/components/game/feedback-words";
 import { Loader } from "@/components/games/Loader";
 import { Mascot } from "@/components/games/Mascot";
+import { NewsNote } from "@/components/games/NewsNote";
 import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutorial";
 import type { TutorialWords } from "@/components/games/Tutorial";
 import { daysWord } from "@/components/game/SignInPrompt";
@@ -186,7 +187,7 @@ export function GameShell(props: GameShellProps): ReactElement {
       // A change note is for returning players; a new one never knew the old way, so it is marked seen unshown.
       const item = unseenNewsOf(game.id);
       if (item !== null) {
-        markNewsSeen(item.id);
+        markNewsSeen(game.id);
         if (!firstIntro) {
           setNews(item);
         }
@@ -337,19 +338,13 @@ export function GameShell(props: GameShellProps): ReactElement {
         <div ref={panel} className="kr-panel" tabIndex={-1}>
           <div data-share-slot="" />
           {playing && news !== null ? (
-            <div className="kr-news" role="note">
-              <p className="kr-news__text">{news.text}</p>
-              <button
-                type="button"
-                className="kr-news__close"
-                aria-label={words.dismiss}
-                onClick={() => {
-                  setNews(null);
-                }}
-              >
-                ×
-              </button>
-            </div>
+            <NewsNote
+              item={news}
+              dismissLabel={words.dismiss}
+              onDismiss={() => {
+                setNews(null);
+              }}
+            />
           ) : null}
           <DayFactsContext.Provider value={dayFacts}>{body}</DayFactsContext.Provider>
           {playing && day !== null && dayDone && resultsSpec !== undefined ? (

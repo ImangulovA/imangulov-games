@@ -1,6 +1,7 @@
 /**
- * What changed on the site, newest first. Feeds the public changelog page (`/devlog`); an item with `inGame` is also
- * shown once, inside each of its games, to a returning player. Keep each text readable on its own.
+ * What changed on the site, newest first. Feeds the public changelog page (`/devlog`) and the one-time notes: an item
+ * about games shows once inside each of its games, an item about the whole site (`games: []`) once on the hub, both
+ * only to returning players. Every player-visible change gets an item here (AGENTS.md § News notes).
  */
 export interface NewsItem {
   /** Stable id: the key stored once the player has seen the note in a game. Never reuse one. */
@@ -11,16 +12,16 @@ export interface NewsItem {
   games: ReadonlyArray<string>;
   /** One or two short sentences in Russian. */
   text: string;
-  /** Also show the note once inside its games. */
-  inGame?: true;
 }
+
+/** Items before this day were written for the changelog after the fact and never show as notes. */
+export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-14",
     games: ["kuda-letim"],
     id: "kuda-letim-rank-hints-first",
-    inGame: true,
     text: "Теперь в таблице результатов сначала сравниваем подсказки (без подсказок выше всех), а потом перелёты. Места за прошлые дни тоже пересчитались, извините за перестановку.",
   },
   {
@@ -138,31 +139,51 @@ function readSeen(): ReadonlyArray<string> {
   }
 }
 
+/** Where a note shows: a hub game id, or null for the hub (site-wide items). */
+export type NewsScope = string | null;
+
+const inScope = (item: Readonly<NewsItem>, scope: NewsScope): boolean =>
+  scope === null ? item.games.length === 0 : item.games.includes(scope);
+
+// One item about two games is seen separately in each; a bare id is the first note's key (kept for its readers).
+const seenKey = (item: Readonly<NewsItem>, scope: NewsScope): string => `${scope ?? "site"}:${item.id}`;
+
 /**
- * The newest in-game note of a game the player has not seen yet.
+ * The newest note of a scope the player has not seen yet.
  *
- * @param game - Hub game id.
+ * @param scope - Hub game id, or null for the hub.
  * @returns The note, or null when there is none or storage is unavailable.
  */
-export function unseenNewsOf(game: string): NewsItem | null {
+export function unseenNewsOf(scope: NewsScope): NewsItem | null {
   if (typeof window === "undefined") {
     return null;
   }
   const seen = new Set(readSeen());
-  return NEWS.find((item) => item.inGame === true && item.games.includes(game) && !seen.has(item.id)) ?? null;
+  return (
+    NEWS.find(
+      (item) =>
+        item.date >= NOTES_SINCE &&
+        inScope(item, scope) &&
+        !seen.has(seenKey(item, scope)) &&
+        !seen.has(item.id),
+    ) ?? null
+  );
 }
 
 /**
- * Remembers that the player has seen a note, so it does not show again.
+ * Remembers that the player has seen every note of a scope, so older unseen ones do not show next time.
  *
- * @param id - The note's id.
+ * @param scope - Hub game id, or null for the hub.
  */
-export function markNewsSeen(id: string): void {
+export function markNewsSeen(scope: NewsScope): void {
   try {
-    const seen = readSeen();
-    if (!seen.includes(id)) {
-      window.localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, id]));
+    const seen = new Set(readSeen());
+    for (const item of NEWS) {
+      if (inScope(item, scope)) {
+        seen.add(seenKey(item, scope));
+      }
     }
+    window.localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
   } catch {
     // Private mode or full storage: the note may show again, which is harmless.
   }

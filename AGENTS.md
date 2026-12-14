@@ -56,3 +56,8 @@ them unused.
 - Homepage sharing uses pure `completedToday` and `hubShareText` in `src/lib/hub/share.ts` (tested in `hub-share.test.ts`), each game's own calendar anchor and shared canonical site constant; refresh stored progress on focus/storage and again before copying. Why: all completed current editions must be shared without archive or unfinished results.
 - Validate new game controls against the accessibility skill: native/design-system controls, accessible names, keyboard activation, visible focus, 44px targets, WCAG AA text contrast, and labelled non-colour feedback without redundant visible marks. Why: accessible interaction must preserve the author's minimal UI.
 - Keep board positioning separate from animation transforms (ring tiles use CSS translate) and prevent fixed-ratio frames from flex-shrinking; check populated desktop/mobile states, long labels, shuffle and reduced motion before completion. Why: animations and container sizing must not move game pieces over controls.
+
+## News notes
+
+- Every player-visible change gets an item on top of `NEWS` in `src/lib/games/news.ts`, in the same commit: a change in one or more games lists their hub ids in `games` and shows once inside each of those games; a change to the whole site has `games: []` and shows once on the hub. Both also go to the changelog page `/devlog`, and only returning players see the note (`GameShell`, `Hub`, component `NewsNote`). Why: the owner wants players told about every change where it happens (decision 2026-12-14).
+- Write the text for players, in Russian, one or two sentences: what changed and what it means for them; an apology when it moves their places or habits. Pure content fixes (a new accepted answer variant) still get an item. Never reuse an id.
