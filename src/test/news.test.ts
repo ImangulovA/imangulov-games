@@ -40,4 +40,14 @@ describe("game news notes", () => {
     markNewsSeen("kuda-letim-rank-hints-first");
     expect(unseenNewsOf("kuda-letim")).toBeNull();
   });
+
+  it("shows only items marked inGame inside games; the rest live on /devlog", () => {
+    expect(NEWS.some((item) => item.inGame !== true && item.games.includes("akrosstih"))).toBe(true);
+    expect(unseenNewsOf("akrosstih")).toBeNull();
+  });
+
+  it("lists items newest first", () => {
+    const dates = NEWS.map((item) => item.date);
+    expect(dates).toEqual(dates.toSorted().toReversed());
+  });
 });

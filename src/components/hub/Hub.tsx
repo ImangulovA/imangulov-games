@@ -169,6 +169,11 @@ export function Hub(): ReactElement {
               Игры других авторов, которые меня вдохновляют
             </Link>
           </p>
+          <p className="pb-body">
+            <Link className="kr-link" to="/devlog">
+              Что нового: изменения в играх по дням
+            </Link>
+          </p>
         </main>
         <footer className="kr-hub__foot pb-body">
           <span>Сделал</span>

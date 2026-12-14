@@ -14,6 +14,7 @@ import { Route as AcrosstikhRouteImport } from './routes/acrosstikh'
 import { Route as AnagramDailyRouteImport } from './routes/anagram-daily'
 import { Route as BattleshipsRouteImport } from './routes/battleships'
 import { Route as Destination_unknownRouteImport } from './routes/destination_unknown'
+import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
@@ -71,6 +72,11 @@ const BattleshipsRoute = BattleshipsRouteImport.update({
 const Destination_unknownRoute = Destination_unknownRouteImport.update({
   id: '/destination_unknown',
   path: '/destination_unknown',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevlogRoute = DevlogRouteImport.update({
+  id: '/devlog',
+  path: '/devlog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InspirationsRoute = InspirationsRouteImport.update({
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
+  '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
+  '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -329,6 +337,7 @@ export interface FileRoutesById {
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
+  '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -371,6 +380,7 @@ export interface FileRouteTypes {
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
+    | '/devlog'
     | '/inspirations'
     | '/krugozor'
     | '/ru-anagram-daily'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
+    | '/devlog'
     | '/inspirations'
     | '/krugozor'
     | '/ru-anagram-daily'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
+    | '/devlog'
     | '/inspirations'
     | '/krugozor'
     | '/ru-anagram-daily'
@@ -492,6 +504,7 @@ export interface RootRouteChildren {
   AnagramDailyRoute: typeof AnagramDailyRoute
   BattleshipsRoute: typeof BattleshipsRoute
   Destination_unknownRoute: typeof Destination_unknownRoute
+  DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
   KrugozorRoute: typeof KrugozorRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
@@ -562,6 +575,13 @@ declare module '@tanstack/react-router' {
       path: '/destination_unknown'
       fullPath: '/destination_unknown'
       preLoaderRoute: typeof Destination_unknownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devlog': {
+      id: '/devlog'
+      path: '/devlog'
+      fullPath: '/devlog'
+      preLoaderRoute: typeof DevlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inspirations': {
@@ -804,6 +824,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnagramDailyRoute: AnagramDailyRoute,
   BattleshipsRoute: BattleshipsRoute,
   Destination_unknownRoute: Destination_unknownRoute,
+  DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
   KrugozorRoute: KrugozorRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,

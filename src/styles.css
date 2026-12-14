@@ -2596,6 +2596,55 @@ a.pb-btn:focus-visible {
   margin-top: 4px;
   font-size: 0.875em;
 }
+/* Changelog page /devlog (src/lib/games/news.ts). */
+.kr-devlog__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+}
+.kr-devlog__date {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.kr-devlog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kr-devlog__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-2);
+  padding: var(--pb-space-3) var(--pb-space-4);
+  border-radius: var(--pb-r-lg);
+  background: var(--pb-surface);
+}
+.kr-devlog__item .pb-body {
+  margin: 0;
+}
+.kr-devlog__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pb-space-2);
+}
+.kr-devlog__tag {
+  padding: 2px var(--pb-space-2);
+  border: 1.5px solid var(--kr-devlog-color, var(--pb-muted));
+  border-radius: var(--pb-r-pill);
+  color: var(--pb-text);
+  font-size: var(--pb-fs-label);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.kr-devlog__tag:hover {
+  background: var(--kr-devlog-color);
+}
 /* One-time note about a change in the game (src/lib/games/news.ts). */
 .kr-news {
   display: flex;

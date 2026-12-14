@@ -14,6 +14,10 @@ describe("oldDesignHref", () => {
     expect(oldDesignHref("/kotoryb", "")).toBe("/alt/ru-catfishing/");
     expect(oldDesignHref("/kotoryb/archive", "?day=3")).toBe("/alt/ru-catfishing/archive?day=3");
   });
+  it("sends the changelog to the old home page", () => {
+    expect(oldDesignHref("/devlog", "")).toBe("/alt/");
+  });
+
   it("maps the inspirations catalogue to the old page", () => {
     expect(oldDesignHref("/inspirations", "")).toBe("/alt/inspirations.html");
   });
