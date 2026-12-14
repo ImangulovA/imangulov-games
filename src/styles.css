@@ -1840,6 +1840,40 @@ a.pb-btn:focus-visible {
   border-radius: var(--pb-r-sm);
   border-color: var(--pb-ink-35);
 }
+/* Pairs whose left column is pictures (former reveal quizzes). */
+.kr-col--pics .kr-option {
+  padding: var(--pb-space-1);
+  border-radius: var(--pb-r-sm);
+}
+.kr-pic {
+  display: block;
+  width: 100%;
+  height: 104px;
+  object-fit: contain;
+  border-radius: calc(var(--pb-r-sm) - 2px);
+  background: var(--pb-surface);
+}
+.kr-col .kr-option[aria-pressed="true"] .kr-pic {
+  outline: 3px solid var(--pb-text);
+}
+.kr-col .kr-option--tried .kr-pic {
+  opacity: 0.35;
+}
+.kr-pic--thumb {
+  width: 72px;
+  height: 54px;
+}
+.kr-credits {
+  margin-top: var(--pb-space-3);
+  overflow-wrap: anywhere;
+}
+.kr-credits summary {
+  cursor: pointer;
+}
+.kr-credits ul {
+  margin: var(--pb-space-2) 0 0;
+  padding-left: var(--pb-space-4);
+}
 .kr-col .kr-option[aria-pressed="true"] {
   background: var(--pb-text);
   border-color: var(--pb-text);

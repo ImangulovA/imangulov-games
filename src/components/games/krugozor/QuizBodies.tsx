@@ -125,7 +125,11 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
     const labels = side === "left" ? quiz.left : quiz.right;
     const name = quiz.cols?.[side === "left" ? 0 : 1] ?? COLUMN[side].name;
     return (
-      <div className={cx("kr-col", `kr-col--${side}`)} role="group" aria-label={name}>
+      <div
+        className={cx("kr-col", `kr-col--${side}`, side === "left" && quiz.pics !== undefined && "kr-col--pics")}
+        role="group"
+        aria-label={name}
+      >
         <p className="kr-col__head" aria-hidden="true">
           <span className="kr-col__tag">{COLUMN[side].tag}</span>
           {name}
@@ -152,7 +156,11 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
                   pick(side, index);
                 }}
               >
-                {labels[index]}
+                {side === "left" && quiz.pics?.[index] !== undefined ? (
+                  <PairPicture quiz={quiz} index={index} />
+                ) : (
+                  labels[index]
+                )}
                 {isTried ? <span className="sr-only"> — эту пару уже пробовали</span> : null}
                 {isMissed ? <span className="sr-only"> — не пара</span> : null}
               </button>
@@ -180,7 +188,7 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
           <ul className="kr-match__pairs" aria-label="Собранные пары">
             {solved.map((index) => (
               <li key={index} className="kr-match__pair">
-                <span className="kr-match__a">{quiz.left[index]}</span>
+                <PairLeft quiz={quiz} index={index} />
                 <span className="kr-match__b">{quiz.right[index]}</span>
               </li>
             ))}
@@ -192,7 +200,7 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
               const [left, right] = pair.split("-").map(Number);
               return (
                 <li key={pair} className="kr-match__pair">
-                  <span className="kr-match__a">{quiz.left[left ?? -1]}</span>
+                  <PairLeft quiz={quiz} index={left ?? -1} />
                   <span className="kr-match__b">{quiz.right[right ?? -1]}</span>
                   <MissMark state={state} at={`p${pair}`} />
                 </li>
@@ -207,14 +215,87 @@ export function PairsBody(props: BodyProps<"pairs">): ReactElement {
           <ul className="kr-match__pairs kr-match__pairs--open" aria-label="Несобранные пары">
             {open.map((index) => (
               <li key={index} className="kr-match__pair">
-                <span className="kr-match__a">{quiz.left[index]}</span>
+                <PairLeft quiz={quiz} index={index} />
                 <span className="kr-match__b">{quiz.right[index]}</span>
               </li>
             ))}
           </ul>
         </div>
       ) : null}
+      {!playable && quiz.pics !== undefined ? <PicCredits quiz={quiz} /> : null}
     </section>
+  );
+}
+
+/**
+ * Who made the pictures of a pairs quiz, under the answers (CC BY needs the credit; one list keeps the rows small).
+ *
+ * @param props - The quiz.
+ * @returns The folded list.
+ */
+function PicCredits(props: { quiz: Readonly<Extract<Quiz, { engine: "pairs" }>> }): ReactElement {
+  const { quiz } = props;
+  return (
+    <details className="kr-credits pb-caption pb-muted">
+      <summary>Источники картинок</summary>
+      <ul>
+        {quiz.lorder.map((index) => {
+          const pic = quiz.pics?.[index];
+          if (pic === undefined || pic.credit === undefined || pic.credit === "") {
+            return null;
+          }
+          return (
+            <li key={index}>
+              {quiz.right[index]}:{" "}
+              {pic.link === undefined || pic.link === "" ? (
+                pic.credit
+              ) : (
+                <a className="kr-link" href={pic.link} target="_blank" rel="noopener noreferrer">
+                  {pic.credit}
+                  <span className="sr-only"> (в новой вкладке)</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/**
+ * A left-column picture of a pairs quiz; the label stays for screen readers.
+ *
+ * @param props - Quiz and the left index.
+ * @returns The picture.
+ */
+function PairPicture(props: { quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>; index: number }): ReactElement {
+  const { quiz, index } = props;
+  const pic = quiz.pics?.[index];
+  return (
+    <>
+      <img className="kr-pic" src={pic?.img} alt="" loading="lazy" draggable={false} />
+      <span className="sr-only">{quiz.left[index]}</span>
+    </>
+  );
+}
+
+/**
+ * The left half of a pair in the result lists: a label, or a thumbnail.
+ *
+ * @param props - Quiz and the left index.
+ * @returns The left half.
+ */
+function PairLeft(props: { quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>; index: number }): ReactElement {
+  const { quiz, index } = props;
+  const pic = quiz.pics?.[index];
+  if (pic === undefined) {
+    return <span className="kr-match__a">{quiz.left[index]}</span>;
+  }
+  return (
+    <span className="kr-match__a kr-match__a--pic">
+      <img className="kr-pic kr-pic--thumb" src={pic.img} alt={quiz.left[index] ?? ""} loading="lazy" />
+    </span>
   );
 }
 

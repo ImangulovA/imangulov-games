@@ -32,8 +32,12 @@ const puzzleSchema = z.discriminatedUnion("engine", [
     ...common,
     cols: z.tuple([z.string(), z.string()]).optional(),
     engine: z.literal("pairs"),
+    /** Source line for the pictures, when the left column is pictures. */
+    images: z.string().optional(),
     left: z.array(z.string()),
     lorder: z.array(z.number()),
+    /** One picture per left item (same index): the left column shows these instead of the labels. */
+    pics: z.array(z.object({ credit: z.string().optional(), img: z.string(), link: z.string().optional() })).optional(),
     right: z.array(z.string()),
     rorder: z.array(z.number()),
   }),

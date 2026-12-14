@@ -45,8 +45,11 @@ describe("game news notes", () => {
   });
 
   it("never shows items written before notes existed", () => {
-    expect(NEWS.some((item) => item.date < NOTES_SINCE && item.games.includes("krugozor"))).toBe(true);
-    expect(unseenNewsOf("krugozor")).toBeNull();
+    const old = NEWS.flatMap((item) => item.games).find((game) =>
+      NEWS.every((item) => !item.games.includes(game) || item.date < NOTES_SINCE),
+    );
+    expect(old).toBeDefined();
+    expect(unseenNewsOf(old ?? "")).toBeNull();
     expect(unseenNewsOf(null)).toBeNull();
   });
 
