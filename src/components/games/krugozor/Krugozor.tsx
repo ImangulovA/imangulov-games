@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
+import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { z } from "zod";
 
+import { DayNav } from "@/components/games/DayNav";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
@@ -274,11 +275,7 @@ function ListView(props: {
         })}
       </ul>
       {finished ? (
-        <p className="pb-body">
-          <Link className="kr-link" to="/">
-            Сыграть в другие игры дня
-          </Link>
-        </p>
+        <DayNav game={GAME} day={dayIndex} />
       ) : null}
     </>
   );

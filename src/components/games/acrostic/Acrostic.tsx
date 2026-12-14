@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { KeyboardEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
+import { DayNav } from "@/components/games/DayNav";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
@@ -647,11 +647,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
           </form>
         )}
         {done ? (
-          <p className="pb-body">
-            <Link className="kr-link" to="/">
-              Сыграть в другие игры дня
-            </Link>
-          </p>
+          <DayNav game={GAME} day={store.day} />
         ) : (
           <div className="kr-row">
             <Button

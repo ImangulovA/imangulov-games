@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 
+import { DayNav } from "@/components/games/DayNav";
 import { Countdown } from "@/components/games/Countdown";
 import { GameShell } from "@/components/games/GameShell";
 import type { ShellWords } from "@/components/games/GameShell";
@@ -248,11 +248,7 @@ function EndPanel(props: {
         </ol>
       </section>
       <Countdown label={words.next} />
-      <p className="pb-body">
-        <Link className="kr-link" to="/">
-          {words.otherGames}
-        </Link>
-      </p>
+      <DayNav game={game} day={dayIndex} lang={words.shell.lang} otherGames={words.otherGames} />
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactElement, ReactNode, SubmitEvent } from "react";
 
+import { DayNav } from "@/components/games/DayNav";
 import { AnswerImage } from "@/components/game/AnswerImage";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
@@ -555,11 +555,7 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
         )}
         <Feed game={game} />
         {over ? (
-          <p className="pb-body">
-            <Link className="kr-link" to="/">
-              Сыграть в другие игры дня
-            </Link>
-          </p>
+          <DayNav game={GAME} day={store.day} />
         ) : null}
       </>
     );

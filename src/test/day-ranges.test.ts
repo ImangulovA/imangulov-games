@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { dayRangeOf, lastOpenDay, openDay } from "@/lib/games/day-ranges";
+import { dayRangeOf, lastOpenDay, neighbourDays, openDay } from "@/lib/games/day-ranges";
 
 const RANGE = { first: -3, last: 20 };
 
@@ -27,5 +27,14 @@ describe("open days, as the originals' platform/unlock.js resolveDay", () => {
     expect(openDay(RANGE, 15, 10, true)).toBe(15);
     expect(openDay(RANGE, 21, 10, true)).toBe(10);
     expect(openDay(RANGE, undefined, 10, true)).toBe(10);
+  });
+
+  it("links the day before and, once it opens, the day after", () => {
+    expect(neighbourDays(RANGE, 10, 11, false)).toEqual({ after: 11, before: 9 });
+    expect(neighbourDays(RANGE, 10, 10, false)).toEqual({ after: null, before: 9 });
+    expect(neighbourDays(RANGE, 10, 10, true)).toEqual({ after: 11, before: 9 });
+    expect(neighbourDays(RANGE, 20, 25, true)).toEqual({ after: 21, before: 19 });
+    expect(neighbourDays(RANGE, 0, 10, false)).toEqual({ after: 1, before: null });
+    expect(neighbourDays({ first: 3, last: 20 }, 3, 10, false)).toEqual({ after: 4, before: null });
   });
 });

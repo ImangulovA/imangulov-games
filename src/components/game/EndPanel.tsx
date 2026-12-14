@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { ReactElement } from "react";
 
+import { DayNav } from "@/components/games/DayNav";
+
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -187,11 +189,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
         <h3 id="next-title" className="pb-caption pb-muted">
           Что дальше?
         </h3>
-        <p className="pb-body">
-          <Link className="kr-link" to="/">
-            Сыграть в другие игры дня
-          </Link>
-        </p>
+        <DayNav game={hubGame("kotoryb")} day={dayIndex} ownerAhead={false} />
       </section>
       <section className="kr-answer" aria-labelledby="answers-title">
         <h3 id="answers-title" className="pb-caption pb-muted">

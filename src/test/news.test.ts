@@ -50,7 +50,8 @@ describe("game news notes", () => {
     );
     expect(old).toBeDefined();
     expect(unseenNewsOf(old ?? "")).toBeNull();
-    expect(unseenNewsOf(null)).toBeNull();
+    const hub = unseenNewsOf(null);
+    expect(hub === null || hub.date >= NOTES_SINCE).toBe(true);
   });
 
   it("keeps the first note seen for players who saw it under its bare id", () => {

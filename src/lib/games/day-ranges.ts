@@ -66,3 +66,34 @@ export function openDay(
   const first = range?.first ?? Number.NEGATIVE_INFINITY;
   return requested >= first && requested <= lastOpenDay(range, today, unlocked) ? requested : fallback;
 }
+
+/** Days next to the one on screen; null when a day does not open. */
+export interface NeighbourDays {
+  /** The day before. */
+  before: number | null;
+  /** The day after. */
+  after: number | null;
+}
+
+/**
+ * Days next to the one on screen that a player may open: the day before (not before day 0 or the first day with
+ * data, as in the archive) and the day after (not after `lastOpenDay`).
+ *
+ * @param range - The game's days, or null when unknown.
+ * @param day - Day on screen.
+ * @param today - Today's day index.
+ * @param unlocked - Whether the player is the site owner.
+ * @returns The day before and the day after, each null when it does not open.
+ */
+export function neighbourDays(
+  range: Readonly<DayRange> | null,
+  day: number,
+  today: number,
+  unlocked: boolean,
+): NeighbourDays {
+  const first = Math.max(0, range?.first ?? 0);
+  return {
+    after: day + 1 <= lastOpenDay(range, today, unlocked) ? day + 1 : null,
+    before: day - 1 >= first ? day - 1 : null,
+  };
+}

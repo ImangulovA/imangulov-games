@@ -1,0 +1,66 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import type { ReactElement } from "react";
+
+import { useAccount } from "@/hooks/use-account";
+import { dateSince, dayIndexSince } from "@/lib/game/calendar";
+import { dayRangeOf, neighbourDays } from "@/lib/games/day-ranges";
+import type { HubGame } from "@/lib/hub/games";
+
+export interface DayNavProps {
+  /** The game. */
+  game: HubGame;
+  /** Day on screen. */
+  day: number;
+  /** Language tag, for the date and the word before it; Russian when left out. */
+  lang?: string;
+  /** Text of the button to the hub; the Russian one when left out. */
+  otherGames?: string;
+  /** Whether days after today open for the site owner; true when left out (`src/lib/games/day-ranges.ts`). */
+  ownerAhead?: boolean;
+}
+
+const RU_OTHER_GAMES = "Сыграть в другие игры дня";
+
+/**
+ * Buttons at the end of a day: the same game for the day before and, once it opens, the day after; then the hub.
+ *
+ * @param props - Game, day and words.
+ * @returns The buttons.
+ */
+export function DayNav(props: DayNavProps): ReactElement {
+  const { game, day } = props;
+  const lang = props.lang ?? "ru";
+  const unlocked = useAccount().user?.admin === true && props.ownerAhead !== false;
+  const [today, setToday] = useState<number | null>(null);
+  useEffect(() => {
+    setToday(dayIndexSince(game.anchor, Date.now()));
+  }, [game.anchor]);
+
+  const near = today === null ? null : neighbourDays(dayRangeOf(game.id), day, today, unlocked);
+  const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" });
+  const joint = lang === "ru" ? "за" : "for";
+  const label = (index: number): string =>
+    `${game.name} ${joint} ${date.format(dateSince(game.anchor, index))}`;
+  const route = game.route;
+  const link = (index: number): ReactElement | null =>
+    route === null ? null : (
+      <Link
+        className="pb-btn pb-btn--secondary kr-solid kr-wrap"
+        to={route}
+        search={index === today ? {} : { day: index }}
+      >
+        {label(index)}
+      </Link>
+    );
+
+  return (
+    <div className="kr-actions">
+      {near === null || near.before === null ? null : link(near.before)}
+      {near === null || near.after === null ? null : link(near.after)}
+      <Link className="pb-btn pb-btn--secondary kr-solid kr-wrap" to="/">
+        {props.otherGames ?? RU_OTHER_GAMES}
+      </Link>
+    </div>
+  );
+}
