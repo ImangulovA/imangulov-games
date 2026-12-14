@@ -180,9 +180,6 @@ export function EndPanel(props: EndPanelProps): ReactElement {
           <Link className="kr-link" to="/kotoryb/stats">
             Вся статистика
           </Link>
-          <Link className="kr-link" to="/kotoryb/archive">
-            Архив и календарь
-          </Link>
         </p>
       </section>
       <section className="kr-answer" aria-labelledby="next-title">
