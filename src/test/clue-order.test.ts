@@ -28,7 +28,15 @@ describe("clueOrderOf", () => {
   });
 
   it("needs five players with a full, valid order", () => {
-    const rows = [row("2,0,1"), row("2,0,1"), row("2,0,1"), row("2,0,1"), row("2,0"), row("2,2,1"), row(null)];
+    const rows = [
+      row("2,0,1"),
+      row("2,0,1"),
+      row("2,0,1"),
+      row("2,0,1"),
+      row("2,0"),
+      row("2,2,1"),
+      row(null),
+    ];
     expect(clueOrderOf(rows, 3)).toBeNull();
   });
 });
@@ -36,7 +44,10 @@ describe("clueOrderOf", () => {
 describe("acrostic results columns", () => {
   it("posts the clue order as a hidden column", () => {
     const spec = RESULTS_GAMES.get("akrosstih");
-    expect(spec?.colsOf({ order: [2, 0, 1] })).toEqual({ Подсказки: "0+0", [CLUE_ORDER_COL]: "2,0,1" });
+    expect(spec?.colsOf({ order: [2, 0, 1] })).toEqual({
+      Подсказки: "0",
+      [CLUE_ORDER_COL]: "2,0,1",
+    });
     expect(spec?.hiddenCols).toContain(CLUE_ORDER_COL);
   });
 });

@@ -46,7 +46,10 @@ const oldResultSchema = z.looseObject({
  * @param day - The puzzle.
  * @returns The result blob.
  */
-export function akrosstihLegacyResult(state: Readonly<AcrosticState>, day: Readonly<AcrosticDay>): LegacyJson {
+export function akrosstihLegacyResult(
+  state: Readonly<AcrosticState>,
+  day: Readonly<AcrosticDay>,
+): LegacyJson {
   const entries = [""];
   for (const word of parseFact(day.fact)) {
     for (const token of word) {
@@ -63,11 +66,17 @@ export function akrosstihLegacyResult(state: Readonly<AcrosticState>, day: Reado
       const mark = state.how[index] ?? "";
       return mark === "" ? "answer" : mark;
     }),
-    helped: {},
+    helped: Object.fromEntries(
+      day.clues.flatMap((clue, index) =>
+        clue.cells.some((cell) => state.hinted.includes(cell)) ? [[String(index), true]] : [],
+      ),
+    ),
+    // Hints of this app: one per letter opened, +1 minute each (`src/lib/results/games.ts`).
+    hints: state.hinted.length,
     knownBeforeGiveUp: state.gaveUp ? (state.knownBeforeGiveUp ?? 0) : null,
     letters,
     order: state.order,
-    reveals: { letters: 0, words: 0 },
+    reveals: { letters: state.hinted.length, words: 0 },
     won: !state.gaveUp,
     words: day.clues.length,
   };
@@ -97,6 +106,7 @@ export const akrosstihLegacy: LegacyAdapter = {
     const state: AcrosticState = {
       gaveUp: old.gaveUp,
       guesses: Math.trunc(old.guesses),
+      hinted: [],
       how: old.how,
       known,
       knownBeforeGiveUp: old.knownBeforeGiveUp === null ? null : Math.trunc(old.knownBeforeGiveUp),

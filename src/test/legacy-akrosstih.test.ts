@@ -8,6 +8,7 @@ import {
   giveUp,
   isComplete,
   newAcrosticState,
+  revealClue,
 } from "@/lib/games/acrostic";
 import { akrosstihLegacy, akrosstihLegacyResult } from "@/lib/legacy/akrosstih";
 import type { LegacyRecord } from "@/lib/legacy/storage";
@@ -75,6 +76,7 @@ describe("akrosstih legacy adapter", () => {
     expect(acrosticStateSchema.parse(entry?.state)).toEqual({
       gaveUp: false,
       guesses: 1,
+      hinted: [],
       how: ["answer", ""],
       known: [1, 2, 3],
       knownBeforeGiveUp: null,
@@ -127,6 +129,17 @@ describe("akrosstih legacy adapter", () => {
       letters: 6,
       reveals: { letters: 0, words: 0 },
       words: 2,
+    });
+  });
+
+  it("records the hints of a day solved with help", () => {
+    let state = revealClue(DAY, newAcrosticState(), 0);
+    state = guess(DAY, state, "дом", true).state;
+    expect(akrosstihLegacyResult(state, DAY)).toMatchObject({
+      helped: { "0": true },
+      hints: 3,
+      how: ["help", "answer"],
+      reveals: { letters: 3, words: 0 },
     });
   });
 

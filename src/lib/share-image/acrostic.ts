@@ -38,12 +38,13 @@ export function acrosticCard(input: {
       return PUNCTUATION.test(token.glyph) ? token.glyph : "·";
     }),
   );
-  const marks = day.clues.map((_clue, index) => {
+  const marks = day.clues.map((clue, index) => {
     const how = state.how[index] ?? "";
     if (how === "gave") {
       return "given" as const;
     }
-    return how === "text" ? ("opened" as const) : ("typed" as const);
+    const hinted = how === "help" || clue.cells.some((cell) => state.hinted.includes(cell));
+    return how === "text" || hinted ? ("opened" as const) : ("typed" as const);
   });
   const letters = day.clues.reduce((sum, clue) => sum + clue.cells.length, 0);
   let headline = elapsedMs > 0 ? formatPlayTime(elapsedMs) : "Решён";
@@ -61,7 +62,7 @@ export function acrosticCard(input: {
       leaderLabel: leaderLabel("ru"),
       leading,
       link: shareLink(game.path),
-      note: "",
+      note: state.hinted.length > 0 ? `Подсказок: ${String(state.hinted.length)}` : "",
       subtitle: daySubtitle(game.anchor, dayIndex, "ru"),
       title: game.name,
       tone: state.gaveUp ? "bad" : "text",

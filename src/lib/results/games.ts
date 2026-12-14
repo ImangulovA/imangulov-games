@@ -23,6 +23,8 @@ export interface ResultsGame {
   formatScore: (score: number) => string;
   /** Extra table columns (`GAME.resultCols`). */
   colsOf: (result: Readonly<Blob>) => Record<string, string> | null;
+  /** How a value of an extra column is printed; as stored when absent. */
+  formatCol?: (key: string, value: string) => string;
   /** Extra columns still posted and stored but not shown in the table. */
   hiddenCols?: ReadonlyArray<string>;
   /** Whether a finished day counts as solved (`GAME.outcomeOf`, default: given up or lost is `gave_up`). */
@@ -56,6 +58,13 @@ export const CLUE_ORDER_COL = "Порядок";
 const ANAGRAM_STATS = "https://anagram-stats.ru-catfishing.workers.dev";
 const LETTER_PENALTY_S = 30;
 const WORD_PENALTY_S = 90;
+/** Acrostic of this app: one hint is one letter opened, +1 minute to «Итог» (owner, 2026-12-14). */
+const HINT_PENALTY_S = 60;
+
+function acrosticHints(result: Readonly<Blob>): number {
+  const reveals = result.reveals ?? { letters: 0, words: 0 };
+  return result.hints ?? reveals.letters + reveals.words;
+}
 const SECOND = 1000;
 const BATTLESHIPS_MAX = 50;
 
@@ -103,14 +112,20 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
   Object.entries({
     akrosstih: {
       colsOf: (result: Readonly<Blob>) => {
-        const reveals = result.reveals ?? { letters: 0, words: 0 };
-        const hints = `${String(reveals.letters)}+${String(reveals.words)}`;
+        const hints = String(acrosticHints(result));
         return result.order === undefined || result.order.length === 0
           ? { Подсказки: hints }
           : { [CLUE_ORDER_COL]: result.order.join(","), Подсказки: hints };
       },
+      formatCol: (key: string, value: string) => {
+        // Rows posted before 2026-12-14 carry "letters+words" of the original's hidden helpers.
+        const old = /^(\d+)\+(\d+)$/u.exec(value);
+        return key === "Подсказки" && old !== null
+          ? String(Number(old[1]) + Number(old[2]))
+          : value;
+      },
       formatScore: (score: number) => formatPlayTime(-score * SECOND),
-      hiddenCols: ["Подсказки", CLUE_ORDER_COL],
+      hiddenCols: [CLUE_ORDER_COL],
       lang: "ru",
       legacyId: "acrostic-ru",
       outcomeOf: defaultOutcome,
@@ -119,6 +134,10 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
         if (result.gaveUp === true || result.ms === undefined || result.ms === null) {
           return null;
         }
+        if (result.hints !== undefined) {
+          return -(Math.round(result.ms / SECOND) + HINT_PENALTY_S * result.hints);
+        }
+        // Results of the original app: its hidden helpers cost 30 s a letter, 90 s a word.
         const reveals = result.reveals ?? { letters: 0, words: 0 };
         return -(
           Math.round(result.ms / SECOND) +

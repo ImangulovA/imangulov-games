@@ -20,6 +20,7 @@ import {
   answerWords,
   breakPoints,
   capacityOf,
+  closedLetters,
   clueOfCell,
   giveUp,
   shareSquares,
@@ -29,6 +30,8 @@ import {
   longestWord,
   newAcrosticState,
   parseFact,
+  revealClue,
+  revealLetter,
   splitWord,
 } from "@/lib/games/acrostic";
 import type { AcrosticDay, AcrosticState, AcrosticVerdict, FactToken } from "@/lib/games/acrostic";
@@ -48,11 +51,12 @@ const RULES = [
   "Поле ввода одно. В него можно вводить не только ответы на подсказки, но и любое слово из текста и ключ целиком: их буквы тоже открываются.",
   "Ключ складывается из первых букв ответов. Угаданный ключ открывает первую букву каждого ответа.",
   "Верный ответ засчитывается сам, как только допечатан. Неверный не штрафуется.",
+  "Застряли: нажмите на клетку и «Открыть букву» (+1 минута к итогу) или «Открыть слово» (+1 минута за каждую закрытую букву ответа).",
   "Ё и е не различаются, регистр не важен.",
 ];
 const RANKING = [
   "Главное: решить без «Показать ответы». Кто открыл ответы, остаётся без места.",
-  "Среди решивших выше тот, кто решил быстрее. Время идёт с первой попытки и только пока игра открыта на экране.",
+  "Среди решивших выше тот, у кого меньше итог: время плюс 1 минута за каждую букву, открытую подсказкой. Время идёт с первой попытки и только пока игра открыта на экране.",
   "Неверные попытки и число попыток на место не влияют.",
 ];
 const MESSAGES: Record<AcrosticVerdict, string> = {
@@ -72,6 +76,8 @@ interface Pick {
   clue: number | null;
   /** Counter of taps, so a second tap on the same cell scrolls again. */
   tap: number;
+  /** Tapped in the answer of a clue: the clue is on screen already, nothing scrolls. */
+  inClue: boolean;
 }
 
 interface Picking {
@@ -370,9 +376,17 @@ function spokenKey(letters: ReadonlyArray<string>): string {
   return letters.map((letter) => (letter === "" ? "пусто" : letter)).join(", ");
 }
 
-function Clues(props: { day: AcrosticDay; state: AcrosticState; pick: Pick | null }): ReactElement {
+function Clues(props: {
+  day: AcrosticDay;
+  state: AcrosticState;
+  pick: Pick | null;
+  onPick: ((cell: number) => void) | undefined;
+}): ReactElement {
   const words = props.day.clues.flatMap((clue) => answerWords(clue));
   const lines = useLines(words);
+  // Answer cells are tapped to pick a letter for «Открыть букву»; the keyboard picks in the fact (roving).
+  const onPick = props.onPick;
+  const picking: Picking | undefined = onPick === undefined ? undefined : { onPick, roving: -1 };
   return (
     <ol
       className="kr-stack kr-acro__clues"
@@ -408,6 +422,7 @@ function Clues(props: { day: AcrosticDay; state: AcrosticState; pick: Pick | nul
                       done={solved}
                       initial={clue.cells[0]}
                       picked={picked ? props.pick?.cell : undefined}
+                      picking={solved ? undefined : picking}
                     />
                   </span>
                 ))}
@@ -452,9 +467,11 @@ function Result(props: {
 }): ReactElement {
   const { day, dayIndex, state, onAnnounce } = props;
   const letters = day.clues.reduce((sum, clue) => sum + clue.cells.length, 0);
+  const hints = state.hinted.length;
+  const solved = hints > 0 ? `✅ (подсказок: ${String(hints)})` : "✅";
   const summary = state.gaveUp
     ? `🏳 ${String(state.knownBeforeGiveUp ?? 0)}/${String(letters)} букв`
-    : "✅";
+    : solved;
   const squares = shareSquares(day, state);
   return (
     <>
@@ -517,7 +534,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
   const [pick, setPick] = useState<Pick | null>(null);
   const day = query.data;
   useEffect(() => {
-    if (pick === null || pick.clue === null) {
+    if (pick === null || pick.clue === null || pick.inClue) {
       return;
     }
     const item = document.querySelector<HTMLElement>(`#acrostic-clue-${String(pick.clue)}`);
@@ -525,11 +542,14 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
     item?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
     item?.focus({ preventScroll: true });
   }, [pick]);
-  const onPick = (cell: number): void => {
-    if (day !== undefined) {
-      setPick({ cell, clue: clueOfCell(day, cell), tap: (pick?.tap ?? 0) + 1 });
-    }
-  };
+  const pickAt =
+    (inClue: boolean) =>
+    (cell: number): void => {
+      if (day !== undefined) {
+        setPick({ cell, clue: clueOfCell(day, cell), inClue, tap: (pick?.tap ?? 0) + 1 });
+      }
+    };
+  const onPick = pickAt(false);
   const state = store.state ?? newAcrosticState();
   const done = day !== undefined && isComplete(day, state);
 
@@ -546,16 +566,39 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
       mascotReact("akrosstih", isComplete(puzzle, result.state) ? "win" : "good");
     }
     if (result.state !== state) {
-      const finished = isComplete(puzzle, result.state);
-      if (finished) {
-        setPick(null);
-      }
-      store.save(
-        result.state,
-        finished ? "решён" : undefined,
-        finished ? akrosstihLegacyResult(result.state, puzzle) : undefined,
-      );
+      commit(puzzle, result.state);
     }
+  };
+
+  const commit = (puzzle: AcrosticDay, next: AcrosticState): void => {
+    const finished = isComplete(puzzle, next);
+    if (finished) {
+      setPick(null);
+    }
+    store.save(
+      next,
+      finished ? "решён" : undefined,
+      finished ? akrosstihLegacyResult(next, puzzle) : undefined,
+    );
+  };
+
+  const hint = (puzzle: AcrosticDay, word: boolean): void => {
+    setConfirming(false);
+    const cell = pick?.cell;
+    const clue = pick?.clue ?? null;
+    if (cell === undefined || (state.known.includes(cell) && !word)) {
+      setMessage("Сначала нажмите на пустую клетку в тексте или в ответе");
+      return;
+    }
+    if (word && (clue === null || closedLetters(puzzle, state, clue) === 0)) {
+      setMessage("Сначала нажмите на клетку ответа, который ещё не открыт");
+      return;
+    }
+    const cost = word && clue !== null ? closedLetters(puzzle, state, clue) : 1;
+    const next =
+      word && clue !== null ? revealClue(puzzle, state, clue) : revealLetter(puzzle, state, cell);
+    setMessage(word ? `Слово открыто: +${String(cost)} мин` : "Буква открыта: +1 мин");
+    commit(puzzle, next);
   };
 
   let body: ReactNode = (
@@ -572,7 +615,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
         ) : null}
         <Fact day={day} state={state} done={done} pick={pick} onPick={onPick} />
         {done ? null : <KeyRow day={day} state={state} />}
-        <Clues day={day} state={state} pick={pick} />
+        <Clues day={day} state={state} pick={pick} onPick={done ? undefined : pickAt(true)} />
         {done ? null : (
           <form
             className="kr-form kr-acro__form"
@@ -611,6 +654,26 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
           </p>
         ) : (
           <div className="kr-row">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                hint(day, false);
+              }}
+            >
+              Открыть букву +1 мин
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                hint(day, true);
+              }}
+            >
+              {pick?.clue === null ||
+              pick?.clue === undefined ||
+              closedLetters(day, state, pick.clue) === 0
+                ? "Открыть слово"
+                : `Открыть слово +${String(closedLetters(day, state, pick.clue))} мин`}
+            </Button>
             <Button
               variant="secondary"
               onClick={() => {

@@ -177,12 +177,19 @@ function Row(props: {
       )}
       {cols.map((key) => (
         <td key={key} className="kr-table__num">
-          {row.cols?.[key] ?? ""}
+          {colText(spec, key, row.cols?.[key])}
         </td>
       ))}
       <td className="kr-table__num">{formatPlayTime(row.ms)}</td>
     </tr>
   );
+}
+
+function colText(spec: Readonly<ResultsGame>, key: string, value: string | undefined): string {
+  if (value === undefined) {
+    return "";
+  }
+  return spec.formatCol === undefined ? value : spec.formatCol(key, value);
 }
 
 function Table(props: TableProps): ReactElement {

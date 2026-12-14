@@ -14,6 +14,9 @@ import {
   newAcrosticState,
   normalize,
   parseFact,
+  closedLetters,
+  revealClue,
+  revealLetter,
   shareSquares,
   splitWord,
 } from "@/lib/games/acrostic";
@@ -262,5 +265,32 @@ describe("keyWords", () => {
       ["Б", "У", "К", "В", "А"],
     ]);
     expect(keyWords(" еж ")).toEqual([["Е", "Ж"]]);
+  });
+});
+
+describe("hints", () => {
+  it("opens the tapped letter, one hint per letter, and marks the clue yellow", () => {
+    const one = revealLetter(DAY, newAcrosticState(), 7);
+    expect(one.known).toEqual([7]);
+    expect(one.hinted).toEqual([7]);
+    expect(revealLetter(DAY, one, 7)).toBe(one);
+    const solved = guess(DAY, guess(DAY, one, "еил", false).state, "жнеа", false).state;
+    expect(isComplete(DAY, solved)).toBe(true);
+    expect(solved.hinted).toEqual([7]);
+    expect(shareSquares(DAY, solved)).toBe("🟨🟩");
+  });
+
+  it("opens the rest of a word, each closed letter a hint, and can finish the day", () => {
+    const part = revealLetter(DAY, newAcrosticState(), 2);
+    expect(closedLetters(DAY, part, 1)).toBe(3);
+    const word = revealClue(DAY, part, 1);
+    expect(word.hinted).toEqual([2, 3, 5, 4]);
+    expect(word.how).toEqual(["", "help"]);
+    expect(word.order).toEqual([1]);
+    expect(revealClue(DAY, word, 1)).toBe(word);
+    const all = revealClue(DAY, word, 0);
+    expect(isComplete(DAY, all)).toBe(true);
+    expect(all.hinted).toHaveLength(7);
+    expect(shareSquares(DAY, all)).toBe("🟨🟨");
   });
 });

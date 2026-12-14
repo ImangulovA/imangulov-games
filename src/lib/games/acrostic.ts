@@ -24,6 +24,8 @@ export type AcrosticDay = z.infer<typeof acrosticDaySchema>;
 export const acrosticStateSchema = z.object({
   gaveUp: z.boolean(),
   guesses: z.number().int(),
+  /** Cells opened by «Открыть букву» / «Открыть слово»; each one is a hint, +1 minute to the total. */
+  hinted: z.array(z.number().int()).default([]),
   how: z.array(z.string()).default([]),
   known: z.array(z.number().int()),
   knownBeforeGiveUp: z.number().int().nullable().default(null),
@@ -292,7 +294,8 @@ function nearAnswers(
   const near = targets
     .flatMap((target) => {
       const closed =
-        (target.kind === "answer" || target.kind === "part") && !target.cells.every((cell) => state.known.includes(cell));
+        (target.kind === "answer" || target.kind === "part") &&
+        !target.cells.every((cell) => state.known.includes(cell));
       const distance = typoDistance(typed, target.text);
       return closed && distance <= typoTolerance(target.text.length) ? [{ distance, target }] : [];
     })
@@ -352,6 +355,7 @@ export function newAcrosticState(): AcrosticState {
   return {
     gaveUp: false,
     guesses: 0,
+    hinted: [],
     how: [],
     known: [],
     knownBeforeGiveUp: null,
@@ -518,18 +522,85 @@ function markHow(
 }
 
 /**
+ * Opens cells as hints: each cell not open yet is one hint. A clue this completes is marked "help".
+ *
+ * @param day - The puzzle.
+ * @param state - Current state.
+ * @param cells - Cells to open.
+ * @returns New state, the same object when nothing was closed.
+ */
+function openHinted(
+  day: AcrosticDay,
+  state: AcrosticState,
+  cells: ReadonlyArray<number>,
+): AcrosticState {
+  const fresh = [...new Set(cells)].filter((cell) => !state.known.includes(cell));
+  if (fresh.length === 0) {
+    return state;
+  }
+  const known = [...state.known, ...fresh].toSorted((left, right) => left - right);
+  const how = markHow(day, state.how, known, "help");
+  const order = [...state.order];
+  how.forEach((mark, index) => {
+    if (mark !== "" && (state.how[index] ?? "") === "" && !order.includes(index)) {
+      order.push(index);
+    }
+  });
+  return { ...state, hinted: [...state.hinted, ...fresh], how, known, order };
+}
+
+/**
+ * «Открыть букву»: opens the one cell the player tapped.
+ *
+ * @param day - The puzzle.
+ * @param state - Current state.
+ * @param cell - Cell number in the fact.
+ * @returns New state, the same object when the cell is already open.
+ */
+export function revealLetter(day: AcrosticDay, state: AcrosticState, cell: number): AcrosticState {
+  return openHinted(day, state, [cell]);
+}
+
+/**
+ * «Открыть слово»: opens the rest of a clue's answer; every letter still closed counts as a hint.
+ *
+ * @param day - The puzzle.
+ * @param state - Current state.
+ * @param clue - Index of the clue.
+ * @returns New state, the same object when the answer is already open.
+ */
+export function revealClue(day: AcrosticDay, state: AcrosticState, clue: number): AcrosticState {
+  return openHinted(day, state, day.clues[clue]?.cells ?? []);
+}
+
+/**
+ * Counts the closed letters of a clue's answer: the price of «Открыть слово» in hints.
+ *
+ * @param day - The puzzle.
+ * @param state - Current state.
+ * @param clue - Index of the clue.
+ * @returns Closed letters.
+ */
+export function closedLetters(day: AcrosticDay, state: AcrosticState, clue: number): number {
+  return (day.clues[clue]?.cells ?? []).filter((cell) => !state.known.includes(cell)).length;
+}
+
+/**
  * Builds the spoiler-free emoji row of the original share text, one square per clue.
  *
  * @param day - The puzzle.
  * @param state - Finished state.
- * @returns ⬛ given up, 🟦 opened by fact words or the key, 🟩 typed.
+ * @returns ⬛ given up, 🟨 a letter of it opened by a hint, 🟦 opened by fact words or the key, 🟩 typed.
  */
 export function shareSquares(day: AcrosticDay, state: AcrosticState): string {
   return day.clues
-    .map((_clue, index) => {
+    .map((clue, index) => {
       const mark = state.how[index] ?? "";
       if (mark === "gave") {
         return "⬛";
+      }
+      if (mark === "help" || clue.cells.some((cell) => state.hinted.includes(cell))) {
+        return "🟨";
       }
       return mark === "text" ? "🟦" : "🟩";
     })
