@@ -434,6 +434,15 @@ a.pb-btn:focus-visible {
   flex-direction: column;
   gap: var(--pb-space-2);
 }
+/* Two buttons side by side, e.g. previous / next day; an empty <span> holds a missing one's place. */
+.kr-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pb-space-2);
+}
+.kr-pair > .pb-btn {
+  text-align: center;
+}
 .kr-row {
   display: flex;
   flex-wrap: wrap;

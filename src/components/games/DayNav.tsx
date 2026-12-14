@@ -23,7 +23,8 @@ export interface DayNavProps {
 const RU_OTHER_GAMES = "Сыграть в другие игры дня";
 
 /**
- * Buttons at the end of a day: the same game for the day before and, once it opens, the day after; then the hub.
+ * Buttons at the end of a day, two rows of two: the same game for the day before and, once it opens, the day after;
+ * then the game's archive and the hub.
  *
  * @param props - Game, day and words.
  * @returns The buttons.
@@ -43,24 +44,37 @@ export function DayNav(props: DayNavProps): ReactElement {
   const label = (index: number): string =>
     `${game.name} ${joint} ${date.format(dateSince(game.anchor, index))}`;
   const route = game.route;
+  const button = "pb-btn pb-btn--secondary kr-solid kr-wrap";
   const link = (index: number): ReactElement | null =>
     route === null ? null : (
-      <Link
-        className="pb-btn pb-btn--secondary kr-solid kr-wrap"
-        to={route}
-        search={index === today ? {} : { day: index }}
-      >
+      <Link className={button} to={route} search={index === today ? {} : { day: index }}>
         {label(index)}
       </Link>
     );
+  const before = near === null || near.before === null ? null : link(near.before);
+  const after = near === null || near.after === null ? null : link(near.after);
+  const archiveName = lang === "ru" ? `Архив «${game.name}»` : `${game.name} archive`;
 
   return (
     <div className="kr-actions">
-      {near === null || near.before === null ? null : link(near.before)}
-      {near === null || near.after === null ? null : link(near.after)}
-      <Link className="pb-btn pb-btn--secondary kr-solid kr-wrap" to="/">
-        {props.otherGames ?? RU_OTHER_GAMES}
-      </Link>
+      {before === null && after === null ? null : (
+        <div className="kr-pair">
+          {before ?? <span />}
+          {after ?? <span />}
+        </div>
+      )}
+      <div className="kr-pair">
+        {route === null ? (
+          <span />
+        ) : (
+          <Link className={button} to={`${route}/archive`}>
+            {archiveName}
+          </Link>
+        )}
+        <Link className={button} to="/">
+          {props.otherGames ?? RU_OTHER_GAMES}
+        </Link>
+      </div>
     </div>
   );
 }
