@@ -26,6 +26,8 @@ import { useTakenDays } from "@/hooks/use-taken-days";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { lessonOf } from "@/lib/games/lessons";
 import { mascotReact } from "@/lib/games/mascot-store";
+import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
+import type { NewsItem } from "@/lib/games/news";
 import { entryOf, loadProgress, playedDaysOf } from "@/lib/games/progress";
 import { shouldShowGameIntro } from "@/lib/onboarding";
 import type { GameRoute, HubGame } from "@/lib/hub/games";
@@ -69,6 +71,8 @@ export interface ShellWords {
   notCounted: string;
   /** Button in the rules that starts the lesson again. */
   replay: string;
+  /** Label of the button that hides a news note. */
+  dismiss: string;
   /** Words of the interactive lesson. */
   tutorial: TutorialWords;
 }
@@ -86,6 +90,7 @@ export const RU_WORDS: ShellWords = {
   record: (days) => ` · рекорд ${String(days)}`,
   notCounted: "Этот день пройден из архива и в серию не идёт.",
   replay: "Пройти обучение ещё раз",
+  dismiss: "Скрыть",
   tutorial: RU_TUTORIAL,
   rules: "Как играть",
   rulesNote: "Одна игра в день.",
@@ -105,6 +110,7 @@ export const EN_WORDS: ShellWords = {
   record: (days) => ` · best ${String(days)}`,
   notCounted: "This day was finished from the archive and does not count for the streak.",
   replay: "Take the tutorial again",
+  dismiss: "Hide",
   tutorial: EN_TUTORIAL,
   rules: "How to play",
   rulesNote: "One game a day.",
@@ -165,6 +171,7 @@ export function GameShell(props: GameShellProps): ReactElement {
   const lastPhase = useRef<string | null>(null);
   const [replay, setReplay] = useState(false);
   const [firstVisit, setFirstVisit] = useState<boolean | null>(null);
+  const [news, setNews] = useState<NewsItem | null>(null);
   const progress = ready ? loadProgress() : null;
   const firstIntro =
     firstVisit ??
@@ -176,8 +183,16 @@ export function GameShell(props: GameShellProps): ReactElement {
       if (firstIntro) {
         onDismissRules();
       }
+      // A change note is for returning players; a new one never knew the old way, so it is marked seen unshown.
+      const item = unseenNewsOf(game.id);
+      if (item !== null) {
+        markNewsSeen(item.id);
+        if (!firstIntro) {
+          setNews(item);
+        }
+      }
     }
-  }, [ready, firstVisit, firstIntro, onDismissRules]);
+  }, [ready, firstVisit, firstIntro, onDismissRules, game.id]);
   const closeIntro = (): void => {
     setReplay(false);
     setFirstVisit(false);
@@ -321,6 +336,21 @@ export function GameShell(props: GameShellProps): ReactElement {
       >
         <div ref={panel} className="kr-panel" tabIndex={-1}>
           <div data-share-slot="" />
+          {playing && news !== null ? (
+            <div className="kr-news" role="note">
+              <p className="kr-news__text">{news.text}</p>
+              <button
+                type="button"
+                className="kr-news__close"
+                aria-label={words.dismiss}
+                onClick={() => {
+                  setNews(null);
+                }}
+              >
+                ×
+              </button>
+            </div>
+          ) : null}
           <DayFactsContext.Provider value={dayFacts}>{body}</DayFactsContext.Provider>
           {playing && day !== null && dayDone && resultsSpec !== undefined ? (
             <DayReport
