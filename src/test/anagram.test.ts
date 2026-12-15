@@ -55,6 +55,25 @@ describe("Anagram scoring", () => {
     expect(giveUp(state).score).toBe(0);
   });
 
+  it("accepts every exact anagram of the answer listed in accept, and the answer itself", () => {
+    const day: AnagramDay = {
+      a: { clue: "", word: "ЕЛЕ" },
+      accept: ["ВЛАДЕНИЕ", "ДАВЛЕНИЕ", "НЕВИДЕЛА"],
+      b: { clue: "", word: "ДИВАН" },
+      c: { clue: "", word: "ВЛАДЕНИЕ" },
+      difficulty: 2,
+    };
+    const state = newAnagramState(day);
+
+    for (const word of ["ДАВЛЕНИЕ", "ВЛАДЕНИЕ"]) {
+      expect(submitFinal({ ...state, final: Array.from(word) }, day).won).toBe(true);
+    }
+    expect(submitFinal({ ...state, final: Array.from("ВЛАДЕНИЕ") }, { ...day, accept: ["ДАВЛЕНИЕ"] }).won).toBe(
+      true,
+    );
+    expect(submitFinal({ ...state, final: Array.from("ДЕВАЛНИЕ") }, day).won).toBe(false);
+  });
+
   it("keeps the pool equal to the letters typed in the two words", () => {
     expect(reconcilePool(["Ь", "С"], ["С", "О", "", "Ь"])).toEqual(["Ь", "С", "О"]);
   });

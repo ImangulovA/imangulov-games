@@ -293,7 +293,9 @@ export function submitFinal(
   if (typed.length < day.c.word.length) {
     return state;
   }
-  const accepted = day.accept === undefined || day.accept.length === 0 ? [day.c.word] : day.accept;
+  // `accept` lists every exact anagram of the answer (the pooled letters can spell more than one word); any of
+  // them, and the answer itself, solves the day.
+  const accepted = [day.c.word, ...(day.accept ?? [])];
   if (accepted.some((word) => word.toUpperCase() === typed)) {
     return { ...state, finished: true, won: true };
   }
