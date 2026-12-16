@@ -28,8 +28,8 @@ export interface ShareFrame {
 /** Кругозор: the orbs and hearts of each quiz. */
 export interface KrugozorHero {
   kind: "krugozor";
-  /** One row per quiz. */
-  rows: ReadonlyArray<{ parts: ReadonlyArray<OrbPart>; hearts: number }>;
+  /** One row per quiz: its title, orbs and hearts left. */
+  rows: ReadonlyArray<{ title: string; parts: ReadonlyArray<OrbPart>; hearts: number }>;
   /** Hearts every quiz starts with. */
   maxHearts: number;
 }

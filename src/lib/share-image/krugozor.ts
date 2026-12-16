@@ -8,7 +8,7 @@ import type { ShareCard } from "./types";
 const ORBS_PER_QUIZ = 3;
 
 /**
- * The result picture of a finished day of Кругозор: orbs and hearts per quiz, no quiz titles or answers.
+ * The result picture of a finished day of Кругозор: title, orbs and hearts left per quiz, no answers.
  *
  * @param input - The day, its state, its index and the table standing.
  * @param input.day - Quizzes of the day.
@@ -34,6 +34,7 @@ export function krugozorCard(input: {
             hearts: quizState.hearts,
             orbs: orbsOf(quiz, quizState),
             parts: orbParts(quiz, quizState),
+            title: quiz.title,
           },
         ];
   });
@@ -56,7 +57,7 @@ export function krugozorCard(input: {
     hero: {
       kind: "krugozor",
       maxHearts: HEARTS,
-      rows: rows.map(({ hearts, parts }) => ({ hearts, parts })),
+      rows: rows.map(({ hearts, parts, title }) => ({ hearts, parts, title })),
     },
   };
 }

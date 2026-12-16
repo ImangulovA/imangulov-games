@@ -1,13 +1,18 @@
+import { fitFont } from "../canvas";
 import type { Box, SharePalette } from "../canvas";
 import type { KrugozorHero } from "../types";
 
-const ORB = 110;
-const ORB_GAP = 30;
-const HEART = 56;
-const HEART_GAP = 22;
-const GROUP_GAP = 90;
-const RING = 8;
+const ORB = 54;
+const ORB_GAP = 24;
+const HEART = 40;
+const ICON_GAP = 8;
+const RING = 6;
 const ROW_MAX = 140;
+const TITLE_GAP = 40;
+const TITLE_MAX = 40;
+const TITLE_MIN = 32;
+const LINE = 3;
+const SUMMARY = 56;
 const TURN = 2 * Math.PI;
 const UP = -Math.PI / 2;
 
@@ -63,10 +68,37 @@ function heartPath(context: CanvasRenderingContext2D, x: number, y: number, size
 }
 
 /**
- * Draws the orbs and hearts of each quiz of Кругозор, one row per quiz, in the game's quiz colours.
+ * Splits a title into lines that fit a width at the current font: one line, or two split at a space.
+ *
+ * @param context - Canvas with the font set.
+ * @param title - Quiz title.
+ * @param width - Width to fit, px.
+ * @returns One or two lines.
+ */
+function titleLines(context: CanvasRenderingContext2D, title: string, width: number): Array<string> {
+  if (context.measureText(title).width <= width) {
+    return [title];
+  }
+  const words = title.split(" ");
+  let best: Array<string> = [title];
+  let bestWidth = Number.POSITIVE_INFINITY;
+  for (let cut = 1; cut < words.length; cut += 1) {
+    const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+    const widest = Math.max(...lines.map((line) => context.measureText(line).width));
+    if (widest < bestWidth) {
+      best = lines;
+      bestWidth = widest;
+    }
+  }
+  return best;
+}
+
+/**
+ * Draws each quiz of Кругозор as a row under a line of its colour: the title on the left, the orbs over the hearts
+ * left on the right; below the rows, how many hearts are left in all.
  *
  * @param context - Canvas.
- * @param hero - Orbs and hearts.
+ * @param hero - Titles, orbs and hearts.
  * @param box - Where to draw.
  * @param palette - Colours.
  */
@@ -76,28 +108,63 @@ export function drawKrugozor(
   box: Readonly<Box>,
   palette: Readonly<SharePalette>,
 ): void {
-  const orbsWidth = 3 * ORB + 2 * ORB_GAP;
-  const heartsWidth = hero.maxHearts * HEART + (hero.maxHearts - 1) * HEART_GAP;
-  const left = box.x + (box.w - orbsWidth - GROUP_GAP - heartsWidth) / 2;
-  const pitch = Math.min(ROW_MAX, box.h / Math.max(1, hero.rows.length));
-  const top = box.y + (box.h - pitch * hero.rows.length) / 2 + pitch / 2;
+  const iconsWidth = 3 * ORB + 2 * ORB_GAP;
+  const iconsLeft = box.x + box.w - iconsWidth;
+  const titleWidth = box.w - iconsWidth - TITLE_GAP;
+  const rowsHeight = box.h - SUMMARY;
+  const pitch = Math.min(ROW_MAX, rowsHeight / Math.max(1, hero.rows.length));
+  const top = box.y + (rowsHeight - pitch * hero.rows.length) / 2;
+  const iconsHeight = ORB + ICON_GAP + HEART;
   hero.rows.forEach((row, rowIndex) => {
-    const y = top + rowIndex * pitch;
+    const rowTop = top + rowIndex * pitch;
+    const middle = rowTop + LINE + (pitch - LINE) / 2;
     const color = quizColor(rowIndex, palette);
-    row.parts.forEach((part, index) => {
-      drawOrb(context, { x: left + ORB / 2 + index * (ORB + ORB_GAP), y }, part, color);
+    context.fillStyle = color;
+    context.fillRect(box.x, rowTop, box.w, LINE);
+
+    const size = fitFont(context, row.title, {
+      family: palette.font,
+      max: TITLE_MAX,
+      min: TITLE_MIN,
+      weight: 800,
+      width: titleWidth,
     });
-    const heartsLeft = left + orbsWidth + GROUP_GAP;
+    const lines = titleLines(context, row.title, titleWidth);
+    const lineHeight = size * 1.15;
+    context.fillStyle = palette.text;
+    context.textAlign = "left";
+    context.textBaseline = "middle";
+    lines.forEach((line, index) => {
+      context.fillText(line, box.x, middle + (index - (lines.length - 1) / 2) * lineHeight, titleWidth);
+    });
+
+    const orbY = middle - iconsHeight / 2 + ORB / 2;
+    const heartY = middle + iconsHeight / 2 - HEART / 2;
+    row.parts.forEach((part, index) => {
+      drawOrb(context, { x: iconsLeft + ORB / 2 + index * (ORB + ORB_GAP), y: orbY }, part, color);
+    });
     for (let index = 0; index < hero.maxHearts; index += 1) {
-      heartPath(context, heartsLeft + HEART / 2 + index * (HEART + HEART_GAP), y, HEART);
+      heartPath(context, iconsLeft + ORB / 2 + index * (ORB + ORB_GAP), heartY, HEART);
       if (index < row.hearts) {
         context.fillStyle = palette.bad;
         context.fill();
       } else {
-        context.lineWidth = 4;
+        context.lineWidth = 3;
         context.strokeStyle = palette.muted;
         context.stroke();
       }
     }
   });
+
+  const left = hero.rows.reduce((sum, row) => sum + Math.max(0, row.hearts), 0);
+  const all = hero.rows.length * hero.maxHearts;
+  context.fillStyle = palette.muted;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = `500 34px ${palette.font}`;
+  context.fillText(
+    `Сердец осталось: ${String(left)} из ${String(all)}`,
+    box.x + box.w / 2,
+    top + pitch * hero.rows.length + SUMMARY / 2,
+  );
 }

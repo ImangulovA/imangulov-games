@@ -107,7 +107,7 @@ describe("Кругозор picture", () => {
     quiz.ok = index === 0 ? { "0": true, "1": true } : {};
   });
 
-  it("counts orbs and hearts per quiz", () => {
+  it("counts orbs and hearts left per quiz, with its title", () => {
     const card = krugozorCard({ day, dayIndex: 1, leading: true, state });
     expect(card.frame.headline).toMatch(/^\d+ из 12$/u);
     expect(card.frame.leading).toBe(true);
@@ -115,13 +115,16 @@ describe("Кругозор picture", () => {
     if (card.hero.kind === "krugozor") {
       expect(card.hero.rows).toHaveLength(day.puzzles.length);
       expect(card.hero.rows[0]?.hearts).toBe(1);
+      expect(card.hero.rows[0]?.title).toBe(day.puzzles[0]?.title);
     }
     expect(card.frame.link).toBe("imangulov.uk/krugozor");
   });
 
-  it("names no quiz, card or answer", () => {
+  it("names no card or answer, only quiz titles", () => {
     const card = krugozorCard({ day, dayIndex: 1, leading: false, state });
-    expect(leaked(card, text)).toEqual([]);
+    // Titles are on the picture on purpose, as in the game before a quiz is opened.
+    const titles = new Set(wordsOf(day.puzzles.map((quiz) => quiz.title).join(" ")));
+    expect(leaked(card, text).filter((word) => !titles.has(word))).toEqual([]);
   });
 });
 

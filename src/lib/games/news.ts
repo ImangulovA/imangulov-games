@@ -21,6 +21,12 @@ export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-16",
     games: ["krugozor"],
+    id: "krugozor-share-titles",
+    text: "На картинке с результатом теперь видны названия викторин, а под ними итог: сколько сердец осталось из 12.",
+  },
+  {
+    date: "2026-12-16",
+    games: ["krugozor"],
     id: "krugozor-chem-formula-fix",
     text: "Спасибо Ярославу А. за то, что сообщил об ошибке в задании с химическими формулами, исправили.",
   },
