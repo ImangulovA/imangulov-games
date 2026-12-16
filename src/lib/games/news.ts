@@ -19,6 +19,12 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-16",
+    games: ["krugozor"],
+    id: "krugozor-chem-formula-fix",
+    text: "Спасибо Ярославу А. за то, что сообщил об ошибке в задании с химическими формулами, исправили.",
+  },
+  {
     date: "2026-12-15",
     games: ["anagramma"],
     id: "anagramma-accept-anagrams",
