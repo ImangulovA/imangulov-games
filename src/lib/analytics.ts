@@ -1,12 +1,15 @@
 import type { PostHog } from "posthog-js";
 import { z } from "zod";
 
+import { langFromCookies } from "./lang";
+
 /**
  * Product analytics in PostHog (EU Cloud, project 387482). The token is the public write-only project key.
  * A random id lives in localStorage (`persistence: "localStorage"`, no cookies), so a returning visitor is the same
  * person; under the UK statistics exemption (DUAA 2025) this needs a notice and a way out, not consent: the privacy
  * page explains it and the hub footer has the switch ({@link setAnalyticsOff}). A signed-in player is followed by the
- * account id. Session recordings mask every input. Only imangulov.uk reports; `VITE_POSTHOG_ANY_HOST=1` lets a local
+ * account id. Every event carries `lang`, the site language from the `ig-lang` cookie (null before the visitor chose
+ * one). Session recordings mask every input. Only imangulov.uk reports; `VITE_POSTHOG_ANY_HOST=1` lets a local
  * build report for testing.
  */
 
@@ -54,6 +57,12 @@ async function load(): Promise<PostHog | null> {
     const { posthog } = await import("posthog-js");
     posthog.init(TOKEN, {
       api_host: API_HOST,
+      before_send: (event) => {
+        if (event !== null) {
+          event.properties["lang"] = langFromCookies(document.cookie);
+        }
+        return event;
+      },
       capture_pageview: "history_change",
       person_profiles: "identified_only",
       persistence: "localStorage",

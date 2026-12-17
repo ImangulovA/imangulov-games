@@ -10,7 +10,15 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/design-system/reading-room/Button";
 import { useLang } from "@/hooks/use-lang";
+import { track } from "@/lib/analytics";
 import { languageOnFirstVisit } from "@/lib/onboarding";
+
+/** How the visitor set the language: header switch, a button of the first-visit question, or closing that question. */
+type LangSource = "header" | "first_visit" | "first_visit_closed";
+
+function trackLanguage(lang: "ru" | "en", source: LangSource): void {
+  track("language_chosen", { lang, source });
+}
 
 /**
  * Header button next to the bug icon: shows the other language and switches to it.
@@ -30,6 +38,7 @@ export function LangSwitch(): ReactElement {
       lang={other}
       onClick={() => {
         choose(other);
+        trackLanguage(other, "header");
       }}
     >
       {other.toUpperCase()}
@@ -55,16 +64,17 @@ export function LanguagePrompt(): ReactElement {
       choose("ru");
     }
   }, [chosen, choose]);
-  const pick = (lang: "ru" | "en"): void => {
+  const pick = (lang: "ru" | "en", source: LangSource): void => {
     setOpen(false);
     choose(lang);
+    trackLanguage(lang, source);
   };
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
         if (!next) {
-          pick("ru");
+          pick("ru", "first_visit_closed");
         }
       }}
     >
@@ -83,7 +93,7 @@ export function LanguagePrompt(): ReactElement {
           <Button
             lang="ru"
             onClick={() => {
-              pick("ru");
+              pick("ru", "first_visit");
             }}
           >
             Русский
@@ -91,7 +101,7 @@ export function LanguagePrompt(): ReactElement {
           <Button
             lang="en"
             onClick={() => {
-              pick("en");
+              pick("en", "first_visit");
             }}
           >
             English
