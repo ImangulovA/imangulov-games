@@ -15,6 +15,9 @@ import { langFromCookies } from "./lang";
 
 const TOKEN = "phc_zthcpCWmDxd7bcBzNyZZSRt7C2LNpw8YQNZ47KqQjPt4";
 const API_HOST = "https://eu.i.posthog.com";
+/** On imangulov.uk the front door Worker (repo imangulov-uk) forwards /ingest/* to PostHog EU, past tracker blocklists. */
+const PROXY_PATH = "/ingest";
+const UI_HOST = "https://eu.posthog.com";
 const PRODUCTION_HOST = "imangulov.uk";
 const anyHostSchema = z.literal("1");
 /** localStorage key: "1" when the visitor turned statistics off. */
@@ -56,7 +59,7 @@ async function load(): Promise<PostHog | null> {
   try {
     const { posthog } = await import("posthog-js");
     posthog.init(TOKEN, {
-      api_host: API_HOST,
+      api_host: location.hostname === PRODUCTION_HOST ? PROXY_PATH : API_HOST,
       before_send: (event) => {
         if (event !== null) {
           event.properties["lang"] = langFromCookies(document.cookie);
@@ -66,6 +69,7 @@ async function load(): Promise<PostHog | null> {
       capture_pageview: "history_change",
       person_profiles: "identified_only",
       persistence: "localStorage",
+      ui_host: UI_HOST,
       session_recording: { maskAllInputs: true },
     });
     return posthog;
