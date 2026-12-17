@@ -89,3 +89,24 @@ export function shouldShowSignUpNudge(input: SignUpNudgeInput): boolean {
 export function shouldShowEmailConsent(signedIn: boolean, asked: boolean | null): boolean {
   return signedIn && asked === false;
 }
+
+/** Day records the games keep in localStorage, `<game id>_day<N>`: their presence means the browser has played here. */
+const PLAYED_KEY = /_day-?\d+$/u;
+
+/**
+ * The first-visit language question (Русский / English): only in a browser with no language chosen and no day of any
+ * game played; a returning player is not asked and stays on Russian.
+ *
+ * @param chosen - Whether a language is already stored.
+ * @param storageKeys - Keys of this site's localStorage.
+ * @returns "ask" to show the question, "ru" to store Russian silently, null when nothing is to be done.
+ */
+export function languageOnFirstVisit(
+  chosen: boolean,
+  storageKeys: ReadonlyArray<string>,
+): "ask" | "ru" | null {
+  if (chosen) {
+    return null;
+  }
+  return storageKeys.some((key) => PLAYED_KEY.test(key)) ? "ru" : "ask";
+}

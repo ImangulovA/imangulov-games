@@ -1,10 +1,11 @@
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
-import { hubGame } from "@/lib/hub/games";
+import { hubGame, localGame } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 import { readLegacyDays } from "@/lib/legacy/storage";
 import type { LegacyRecord } from "@/lib/legacy/storage";
 import { computeStreak, doneDayOf } from "@/lib/legacy/streak";
+import type { Lang } from "@/lib/lang";
 import { blobOf, RESULTS_GAMES } from "@/lib/results/games";
 
 import { PROFILE_GAMES } from "./profile-stats";
@@ -178,9 +179,10 @@ function levelOf(count: number): number {
  *
  * @param days - Played days.
  * @param now - Current time.
+ * @param lang - Language of the interface, for the month names.
  * @returns The map.
  */
-export function heatmap(days: ReadonlyArray<PlayedDay>, now: number): Heatmap {
+export function heatmap(days: ReadonlyArray<PlayedDay>, now: number, lang: Lang = "ru"): Heatmap {
   const counts = new Map<string, number>();
   for (const day of days) {
     const key = localDayKey(day.when);
@@ -190,7 +192,7 @@ export function heatmap(days: ReadonlyArray<PlayedDay>, now: number): Heatmap {
   const today = new Date(current.getFullYear(), current.getMonth(), current.getDate());
   const weekday = (today.getDay() + DAYS_IN_WEEK - 1) % DAYS_IN_WEEK;
   const firstDate = today.getDate() - weekday - (HEAT_WEEKS - 1) * DAYS_IN_WEEK;
-  const month = new Intl.DateTimeFormat("ru-RU", { month: "short" });
+  const month = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru-RU", { month: "short" });
   const weeks: Array<Array<HeatCell>> = [];
   const firsts: Array<{ column: number; label: string }> = [];
   let total = 0;
@@ -280,9 +282,10 @@ export function gameRows(days: ReadonlyArray<PlayedDay>, now: number): Array<MyG
  *
  * @param days - Played days.
  * @param limit - How many.
+ * @param lang - Language of the interface.
  * @returns Game names, most played first.
  */
-export function topGames(days: ReadonlyArray<PlayedDay>, limit = 3): Array<string> {
+export function topGames(days: ReadonlyArray<PlayedDay>, limit = 3, lang: Lang = "ru"): Array<string> {
   const counts = new Map<string, number>();
   for (const day of days) {
     counts.set(day.game, (counts.get(day.game) ?? 0) + 1);
@@ -290,5 +293,5 @@ export function topGames(days: ReadonlyArray<PlayedDay>, limit = 3): Array<strin
   return [...counts]
     .toSorted((first, second) => second[1] - first[1])
     .slice(0, limit)
-    .map(([id]) => hubGame(id).name);
+    .map(([id]) => localGame(hubGame(id), lang).name);
 }

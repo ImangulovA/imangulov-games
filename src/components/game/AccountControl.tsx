@@ -15,10 +15,45 @@ import { Avatar } from "@/components/account/Avatar";
 import { Button } from "@/design-system/reading-room/Button";
 import { IconAccount } from "@/design-system/reading-room/Icons";
 import { useAccount } from "@/hooks/use-account";
+import { useLang } from "@/hooks/use-lang";
 import { displayName, signOutAccount } from "@/lib/account/client";
 import { plural } from "@/lib/account/words";
+import type { Lang } from "@/lib/lang";
 
 import { AccountDialog } from "./GameDialogs";
+
+interface Words {
+  signIn: string;
+  signedOut: string;
+  stats: string;
+  friends: string;
+  settings: string;
+  signOut: string;
+  account: (name: string, incoming: number) => string;
+}
+
+const WORDS: Record<Lang, Words> = {
+  en: {
+    account: (name, incoming) =>
+      `Account: ${name}${incoming > 0 ? `, ${String(incoming)} ${requestsWord(incoming, "en")} to be friends` : ""}`,
+    friends: "Friends",
+    settings: "Settings",
+    signIn: "Sign in",
+    signOut: "Sign out",
+    signedOut: "You have signed out",
+    stats: "Statistics",
+  },
+  ru: {
+    account: (name, incoming) =>
+      `Аккаунт: ${name}${incoming > 0 ? `, ${String(incoming)} ${requestsWord(incoming)} в друзья` : ""}`,
+    friends: "Друзья",
+    settings: "Настройки",
+    signIn: "Войти",
+    signOut: "Выйти",
+    signedOut: "Вы вышли из аккаунта",
+    stats: "Статистика",
+  },
+};
 
 /** Badge numbers above this print as «9+». */
 const BADGE_MAX = 9;
@@ -34,9 +69,13 @@ export interface AccountControlProps {
  * «заявка», «заявки» or «заявок» for a count.
  *
  * @param count - Number of requests.
+ * @param lang - Language of the interface.
  * @returns The word.
  */
-export function requestsWord(count: number): string {
+export function requestsWord(count: number, lang: Lang = "ru"): string {
+  if (lang === "en") {
+    return count === 1 ? "request" : "requests";
+  }
   return plural(count, "заявка", "заявки", "заявок");
 }
 
@@ -62,6 +101,8 @@ export function badgeText(count: number): string {
 export function AccountControl(props: AccountControlProps): ReactElement | null {
   const { open, onOpenChange } = props;
   const account = useAccount();
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const [announcement, setAnnouncement] = useState("");
   const { user, incoming } = account;
   if (user === null && account.available !== true) {
@@ -83,7 +124,7 @@ export function AccountControl(props: AccountControlProps): ReactElement | null 
         void (async (): Promise<void> => {
           await signOutAccount();
           onOpenChange(false);
-          setAnnouncement("Вы вышли из аккаунта");
+          setAnnouncement(words.signedOut);
         })();
       }}
     />
@@ -93,7 +134,7 @@ export function AccountControl(props: AccountControlProps): ReactElement | null 
       <>
         <Button
           variant="icon"
-          aria-label="Войти"
+          aria-label={words.signIn}
           onClick={() => {
             onOpenChange(true);
           }}
@@ -105,12 +146,11 @@ export function AccountControl(props: AccountControlProps): ReactElement | null 
       </>
     );
   }
-  const name = displayName(account);
-  const waiting = incoming > 0 ? `, ${String(incoming)} ${requestsWord(incoming)} в друзья` : "";
+  const name = displayName(account, lang);
   return (
     <>
       <DropdownMenu modal={false}>
-        <DropdownMenuTrigger className="pb-btn pb-btn--icon kr-account" aria-label={`Аккаунт: ${name}${waiting}`}>
+        <DropdownMenuTrigger className="pb-btn pb-btn--icon kr-account" aria-label={words.account(name, incoming)}>
           <Avatar name={name} initial={user.initial} pid={account.publicId} version={account.avatar} />
           {incoming > 0 ? (
             <span className="kr-account__badge" aria-hidden="true">
@@ -122,21 +162,21 @@ export function AccountControl(props: AccountControlProps): ReactElement | null 
           <DropdownMenuContent className="kr-menu" align="end" sideOffset={6} collisionPadding={8}>
             <DropdownMenuLabel className="kr-menu__label pb-caption pb-muted">{name}</DropdownMenuLabel>
             <DropdownMenuItem asChild className="kr-menu__item">
-              <Link to="/u/stats">Статистика</Link>
+              <Link to="/u/stats">{words.stats}</Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="kr-menu__item">
               <Link to="/u/friends">
-                Друзья
+                {words.friends}
                 {incoming > 0 ? (
                   <span className="kr-menu__count">
                     {badgeText(incoming)}
-                    <span className="sr-only">{` ${requestsWord(incoming)}`}</span>
+                    <span className="sr-only">{` ${requestsWord(incoming, lang)}`}</span>
                   </span>
                 ) : null}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild className="kr-menu__item">
-              <Link to="/u/settings">Настройки</Link>
+              <Link to="/u/settings">{words.settings}</Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="kr-menu__sep" />
             <DropdownMenuItem
@@ -144,11 +184,11 @@ export function AccountControl(props: AccountControlProps): ReactElement | null 
               onSelect={() => {
                 void (async (): Promise<void> => {
                   await signOutAccount();
-                  setAnnouncement("Вы вышли из аккаунта");
+                  setAnnouncement(words.signedOut);
                 })();
               }}
             >
-              Выйти
+              {words.signOut}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenuPortal>

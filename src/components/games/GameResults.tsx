@@ -3,15 +3,17 @@ import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 
 import { Avatar } from "@/components/account/Avatar";
+import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { useAccount } from "@/hooks/use-account";
+import { useGameLang } from "@/hooks/use-lang";
 import { useResultsTable } from "@/hooks/use-results";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { formatPlayTime } from "@/lib/game/timer";
 import { entryOf, loadProgress } from "@/lib/games/progress";
-import { hubGame } from "@/lib/hub/games";
+import { hubGame, localGame } from "@/lib/hub/games";
 import type { GameRoute } from "@/lib/hub/games";
 import { readLegacyDay } from "@/lib/legacy/storage";
 import type { ResultRow, ResultsFilter } from "@/lib/results/client";
@@ -282,9 +284,10 @@ export interface GameResultsProps {
  */
 export function GameResults(props: GameResultsProps): ReactElement {
   const { game, route, gameRoute, requestedDay } = props;
-  const hub = hubGame(game);
+  const lang = useGameLang(game);
+  const hub = localGame(hubGame(game), lang);
   const spec = RESULTS_GAMES.get(game);
-  const words = WORDS.get(spec?.lang ?? "ru") ?? [...WORDS.values()][0];
+  const words = WORDS.get(lang) ?? [...WORDS.values()][0];
   const account = useAccount();
   const [filter, setFilter] = useState<ResultsFilter>("all");
   const [today, setToday] = useState<number | null>(null);
@@ -415,7 +418,7 @@ export function GameResults(props: GameResultsProps): ReactElement {
   }
 
   return (
-    <div className="pb-root" lang={spec?.lang ?? "ru"}>
+    <div className="pb-root" lang={lang}>
       <div className="pb-game pb-game--page pb-grain" style={cssVars({ "--pb-game": hub.color })}>
         <main id="main" className="kr-page" tabIndex={-1}>
           <div className="kr-page__head">
@@ -423,9 +426,12 @@ export function GameResults(props: GameResultsProps): ReactElement {
               <p className="pb-caption pb-muted">{hub.name}</p>
               <h1 className="pb-title">{words?.title}</h1>
             </div>
-            <Link className="pb-btn pb-btn--secondary kr-solid" to={gameRoute}>
-              {words?.today}
-            </Link>
+            <div className="kr-page__tools">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to={gameRoute}>
+                {words?.today}
+              </Link>
+              <LangSwitch />
+            </div>
           </div>
           {body}
         </main>

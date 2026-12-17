@@ -20,12 +20,14 @@ import {
 } from "@/lib/feedback";
 import type { FeedbackKind, FeedbackResult } from "@/lib/feedback";
 
-import { RU_FEEDBACK } from "./feedback-words";
+import { useLang } from "@/hooks/use-lang";
+
+import { EN_FEEDBACK, RU_FEEDBACK } from "./feedback-words";
 import type { FeedbackWords } from "./feedback-words";
 
 /** Props of {@link FeedbackButton}. */
 export interface FeedbackButtonProps {
-  /** Words; Russian by default. */
+  /** Words; the site's language by default. */
   words?: FeedbackWords;
 }
 
@@ -37,7 +39,8 @@ export interface FeedbackButtonProps {
  * @returns The button and its dialog.
  */
 export function FeedbackButton(props: FeedbackButtonProps): ReactElement {
-  const words = props.words ?? RU_FEEDBACK;
+  const { lang } = useLang();
+  const words = props.words ?? (lang === "en" ? EN_FEEDBACK : RU_FEEDBACK);
   const [open, setOpen] = useState(false);
   return (
     <>

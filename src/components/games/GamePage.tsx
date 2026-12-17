@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactElement, ReactNode } from "react";
 
+import { LangSwitch } from "@/components/lang/Lang";
 import { cssVars } from "@/design-system/reading-room/css-vars";
+import { localGame } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 
 /** Props of {@link GamePage}. */
@@ -26,7 +28,8 @@ export interface GamePageProps {
  * @returns The page.
  */
 export function GamePage(props: GamePageProps): ReactElement {
-  const { game, lang, title, back, children } = props;
+  const { lang, title, back, children } = props;
+  const game = localGame(props.game, lang === "en" ? "en" : "ru");
   return (
     <div className="pb-root" lang={lang}>
       <div className="pb-game pb-game--page pb-grain" style={cssVars({ "--pb-game": game.color })}>
@@ -36,11 +39,14 @@ export function GamePage(props: GamePageProps): ReactElement {
               <p className="pb-caption pb-muted">{game.name}</p>
               <h1 className="pb-title">{title}</h1>
             </div>
-            {game.route === null ? null : (
-              <Link className="pb-btn pb-btn--secondary kr-solid" to={game.route}>
-                {back}
-              </Link>
-            )}
+            <div className="kr-page__tools">
+              {game.route === null ? null : (
+                <Link className="pb-btn pb-btn--secondary kr-solid" to={game.route}>
+                  {back}
+                </Link>
+              )}
+              <LangSwitch />
+            </div>
           </div>
           {children}
         </main>

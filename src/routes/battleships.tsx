@@ -3,10 +3,15 @@ import type { ReactElement } from "react";
 
 import { Battleships } from "@/components/games/boards/Battleships";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { pageText } from "@/lib/lang";
 
 const TITLE = "Battleships — найдите спрятанный флот";
 const DESCRIPTION =
   "Ежедневная головоломка: числа у строк и столбцов подсказывают, где стоят корабли. Решается логикой, без угадывания.";
+const EN_TEXT = {
+  description: "A daily puzzle: find the hidden fleet from the row and column clues.",
+  title: "Battleships · find the hidden fleet",
+};
 
 function Page(): ReactElement {
   const { day } = Route.useSearch();
@@ -15,15 +20,22 @@ function Page(): ReactElement {
 
 export const Route = createFileRoute("/battleships")({
   component: Page,
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
-      { content: "website", property: "og:type" },
-      { content: "summary", name: "twitter:card" },
-    ],
-  }),
+  head: ({ match }) => {
+    const text = pageText(
+      match.context.storedLang,
+      { description: DESCRIPTION, title: TITLE },
+      EN_TEXT,
+    );
+    return {
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        { content: text.title, property: "og:title" },
+        { content: text.description, property: "og:description" },
+        { content: "website", property: "og:type" },
+        { content: "summary", name: "twitter:card" },
+      ],
+    };
+  },
   validateSearch: daySearchSchema,
 });

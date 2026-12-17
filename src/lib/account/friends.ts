@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { Lang } from "@/lib/lang";
+
 import { callApi } from "./client";
 
 /**
@@ -231,9 +233,17 @@ export function inviteUrl(token: string): string {
  *
  * @param games - Names of the player's most played games, at most three are used.
  * @param link - The invite link.
+ * @param lang - Language of the interface.
  * @returns Text to paste into a messenger.
  */
-export function inviteMessage(games: ReadonlyArray<string>, link: string): string {
+export function inviteMessage(games: ReadonlyArray<string>, link: string, lang: Lang = "ru"): string {
+  if (lang === "en") {
+    const names = games.slice(0, 3).map((name) => `"${name}"`);
+    const listEn =
+      names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1) ?? ""}`;
+    const adviceEn = listEn === "" ? "I recommend you play too" : `I recommend you try ${listEn}`;
+    return `Hi! I play daily puzzles on imangulov.uk, and ${adviceEn}. Add me as a friend: ${link}`;
+  }
   const top = games.slice(0, 3).map((name) => `«${name}»`);
   const list =
     top.length <= 1 ? (top[0] ?? "") : `${top.slice(0, -1).join(", ")} и ${top.at(-1) ?? ""}`;

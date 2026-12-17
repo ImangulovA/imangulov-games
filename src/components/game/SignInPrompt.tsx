@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
+import { useLang } from "@/hooks/use-lang";
 
 const TEN = 10;
 const HUNDRED = 100;
@@ -44,20 +45,25 @@ export interface SignInPromptProps {
  */
 export function SignInPrompt(props: SignInPromptProps): ReactElement {
   const { days, onSignIn, onLater } = props;
+  const en = useLang().lang === "en";
   return (
     <section className="kr-card" aria-labelledby="signin-prompt-title">
       <h3 id="signin-prompt-title" className="kr-card__title">
-        Вы играете уже {days} {daysWord(days)}
+        {en
+          ? `You have played ${String(days)} ${days === 1 ? "day" : "days"}`
+          : `Вы играете уже ${String(days)} ${daysWord(days)}`}
       </h3>
       <p className="pb-body">
-        Войдите, чтобы прогресс и серии не пропали и были на всех ваших устройствах.
+        {en
+          ? "Sign in to keep your progress and streaks and to have them on all your devices."
+          : "Войдите, чтобы прогресс и серии не пропали и были на всех ваших устройствах."}
       </p>
       <div className="kr-row">
         <Button variant="secondary" className="kr-solid" onClick={onSignIn}>
-          Войти
+          {en ? "Sign in" : "Войти"}
         </Button>
         <Button variant="ghost" onClick={onLater}>
-          Позже
+          {en ? "Later" : "Позже"}
         </Button>
       </div>
     </section>

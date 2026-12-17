@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { Lang } from "@/lib/lang";
+
 import { callApi, patchAccount, refreshAccount } from "./client";
 
 /**
@@ -137,11 +139,14 @@ export async function deleteAccount(): Promise<string | null> {
  * Names the browser and system of a device the way the old cabinet did.
  *
  * @param ua - User agent string.
+ * @param lang - Language of the interface.
  * @returns For example «Chrome · Windows».
  */
-export function deviceLabel(ua: string): string {
+export function deviceLabel(ua: string, lang: Lang = "ru"): string {
   const browser = /YaBrowser/u.test(ua)
-    ? "Яндекс Браузер"
+    ? lang === "en"
+      ? "Yandex Browser"
+      : "Яндекс Браузер"
     : /Edg\//u.test(ua)
       ? "Edge"
       : /Firefox\//u.test(ua)
@@ -165,7 +170,7 @@ export function deviceLabel(ua: string): string {
               ? "Linux"
               : "";
   const label = [browser, system].filter((part) => part !== "").join(" · ");
-  return label === "" ? ua.slice(0, 40) || "Неизвестное устройство" : label;
+  return label === "" ? ua.slice(0, 40) || (lang === "en" ? "Unknown device" : "Неизвестное устройство") : label;
 }
 
 /**

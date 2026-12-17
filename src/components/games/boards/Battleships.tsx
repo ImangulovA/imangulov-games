@@ -26,32 +26,19 @@ import type { CellKind, FleetDay, FleetState } from "@/lib/games/battleships";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { cellKey } from "@/lib/games/train-tracks";
-import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { useGameLang } from "@/hooks/use-lang";
+import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { battleshipsLegacyResult } from "@/lib/legacy/battleships";
 import { fleetCard } from "@/lib/share-image/boards";
 
 import { ClueNumber } from "./ClueNumber";
+import { fleetWords } from "./words";
+import type { FleetWords } from "./words";
 
 const GAME = hubGame("battleships");
 const EMPTY: FleetState = { done: false, ship: [], water: [] };
-const KIND_WORDS: Record<CellKind, string> = {
-  empty: "не отмечено",
-  ship: "корабль",
-  water: "вода",
-};
 const MAX_HISTORY = 200;
-const RULES = [
-  "На поле спрятан флот. Корабли прямые и не касаются друг друга, даже углами.",
-  "Числа сверху и справа показывают, сколько клеток с кораблями в столбце и в строке.",
-  "Левая кнопка мыши меняет отметку по кругу: корабль, вода, пусто; протяжка левой кнопкой рисует корабли.",
-  "Правая кнопка мыши ставит или снимает воду, протяжкой тоже.",
-  "На телефоне выберите «Корабль» или «Вода» и ведите пальцем; долгое нажатие ставит воду.",
-  "Когда в строке или столбце найдены все корабли, остальные клетки сами заполняются водой.",
-  "Под полем — состав флота: корабль отмечается, когда он со всех сторон окружён водой.",
-  "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку.",
-];
 const LONG_PRESS_MS = 450;
-const GIVEN_HINT = "Это подсказка, её не изменить.";
 const HINT_MS = 2500;
 
 type Tool = "ship" | "water";
@@ -115,13 +102,14 @@ function step(key: string): readonly [number, number] | null {
 }
 
 function Board(props: {
+  words: FleetWords;
   day: FleetDay;
   state: FleetState;
   tool: Tool;
   onChange: (change: (current: FleetState) => FleetState, snapshot: boolean) => void;
   onGivenTap: () => void;
 }): ReactElement {
-  const { day, state, tool, onChange, onGivenTap } = props;
+  const { words, day, state, tool, onChange, onGivenTap } = props;
   const grid = useRef<HTMLDivElement>(null);
   const stroke = useRef<Stroke | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -241,7 +229,8 @@ function Board(props: {
           key={`col-${String(col)}`}
           have={view.counts.cols[col] ?? 0}
           need={clue}
-          label={`Столбец ${String(col + 1)}`}
+          label={words.col(col + 1)}
+          lang={words.lang}
         />
       ))}
       <span />
@@ -249,7 +238,7 @@ function Board(props: {
         ref={grid}
         className="kr-board__grid"
         role="group"
-        aria-label={`Поле ${String(day.rows)} на ${String(day.cols)}`}
+        aria-label={words.field(day.rows, day.cols)}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -274,7 +263,7 @@ function Board(props: {
               className={cx("kr-cell", `kr-cell--${kind}`, given && "kr-cell--given")}
               data-row={row}
               data-col={col}
-              aria-label={`Строка ${String(row + 1)}, столбец ${String(col + 1)}: ${KIND_WORDS[kind]}${given ? ", подсказка, её не изменить" : ""}`}
+              aria-label={words.cell(row + 1, col + 1, `${words.kinds[kind]}${given ? words.givenSuffix : ""}`)}
               aria-disabled={given || state.done}
               onKeyDown={(event) => {
                 key(event, row, col);
@@ -299,7 +288,8 @@ function Board(props: {
             key={`row-${String(row)}`}
             have={view.counts.rows[row] ?? 0}
             need={clue}
-            label={`Строка ${String(row + 1)}`}
+            label={words.row(row + 1)}
+            lang={words.lang}
           />
         ))}
       </div>
@@ -314,6 +304,9 @@ function Board(props: {
  * @returns The game page.
  */
 export function Battleships(props: { requestedDay?: number }): ReactElement {
+  const lang = useGameLang(GAME.id);
+  const words = fleetWords(lang);
+  const game = localGame(GAME, lang);
   const store = useGameDay(GAME.id, GAME.anchor, fleetStateSchema, props.requestedDay);
   const query = useQuery({
     ...gameDayQuery("battleships", store.day ?? 0, fleetDaySchema),
@@ -368,14 +361,14 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
       next.done ? battleshipsLegacyResult(next, day) : undefined,
     );
     if (next.done) {
-      setAnnouncement("Решено");
+      setAnnouncement(words.solved);
       mascotReact("battleships", "win");
     }
   };
 
   let body: ReactNode = (
     <p className="pb-body" role="status">
-      День не загрузился.
+      {words.notLoaded}
     </p>
   );
   if (day !== undefined && store.day !== null) {
@@ -386,17 +379,18 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
       <>
         {state.done ? (
           <p className="pb-status pb-status--lg pb-status--ok">
-            <span className="pb-status__dot" aria-hidden="true" />⚓ Решено
+            <span className="pb-status__dot" aria-hidden="true" />
+            {words.solved}
           </p>
         ) : (
           <p className="pb-body" aria-live="polite">
-            {hint ? GIVEN_HINT : "Числа — сколько клеток с кораблями в столбце и строке."}
+            {hint ? words.givenHint : words.intro}
           </p>
         )}
-        <Board day={day} state={state} tool={tool} onChange={change} onGivenTap={showGivenHint} />
+        <Board words={words} day={day} state={state} tool={tool} onChange={change} onGivenTap={showGivenHint} />
         <section className="kr-answer" aria-labelledby="fleet-title">
           <h2 id="fleet-title" className="pb-caption pb-muted">
-            Флот
+            {words.fleet}
           </h2>
           <ul className="kr-fleet">
             {tray.map((ship, index) => (
@@ -410,7 +404,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                   {ship.done ? " ✓" : ""}
                 </span>
                 <span className="sr-only">
-                  Корабль из {ship.size} клеток: {ship.done ? "найден" : "не найден"}
+                  {words.shipOf(ship.size, ship.done)}
                 </span>
               </li>
             ))}
@@ -431,20 +425,21 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                   tier: tierEmoji("battleships", day.tier),
                 })
               }
-              label="Поделиться"
-              copied="Скопировано!"
-              manual="Скопируйте результат вручную:"
+              label={words.share}
+              copied={words.copied}
+              manual={words.manual}
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => fleetCard({ day, dayIndex, elapsedMs, leading })}
+              card={({ elapsedMs, leading }) => fleetCard({ day, dayIndex, elapsedMs, lang, leading })}
               gameColor={GAME.color}
+              lang={lang}
               onAnnounce={setAnnouncement}
             />
-            <DayNav game={GAME} day={dayIndex} />
+            <DayNav game={game} day={dayIndex} lang={lang} />
           </>
         ) : (
-          <div className="kr-row" role="group" aria-label="Инструменты">
+          <div className="kr-row" role="group" aria-label={words.tools}>
             <Button
               variant="secondary"
               aria-pressed={tool === "ship"}
@@ -453,7 +448,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                 setTool("ship");
               }}
             >
-              Корабль
+              {words.shipTool}
             </Button>
             <Button
               variant="secondary"
@@ -463,7 +458,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                 setTool("water");
               }}
             >
-              Вода
+              {words.waterTool}
             </Button>
             <Button
               variant="ghost"
@@ -477,7 +472,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                 }
               }}
             >
-              Отменить
+              {words.undo}
             </Button>
             <Button
               variant="ghost"
@@ -485,7 +480,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
                 change(() => EMPTY, true);
               }}
             >
-              Сбросить
+              {words.reset}
             </Button>
           </div>
         )}
@@ -502,7 +497,7 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
       onDismissRules={store.dismissRules}
       rules={
         <ol className="kr-rules pb-body">
-          {RULES.map((rule) => (
+          {words.rules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ol>

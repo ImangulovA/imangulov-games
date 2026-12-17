@@ -3,9 +3,14 @@ import type { ReactElement } from "react";
 import { z } from "zod";
 
 import { FriendsPage } from "@/components/account/FriendsPage";
+import { pageText } from "@/lib/lang";
 
 const TITLE = "Друзья — Игры дня";
 const DESCRIPTION = "Друзья и заявки в друзья в ежедневных играх.";
+const EN_TEXT = {
+  description: "Friends and friend requests in the daily games.",
+  title: "Friends · Daily games",
+};
 
 /** The optional `invite` parameter of an invite link; anything else is ignored. */
 const inviteParam = z.string().regex(/^[A-Za-z0-9_-]{16,64}$/u);
@@ -26,15 +31,22 @@ function FriendsRoute(): ReactElement {
 export const Route = createFileRoute("/u/friends")({
   component: FriendsRoute,
   validateSearch: searchSchema,
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { content: DESCRIPTION, name: "description" },
-      { content: "noindex", name: "robots" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
-      { content: "website", property: "og:type" },
-      { content: "summary", name: "twitter:card" },
-    ],
-  }),
+  head: ({ match }) => {
+    const text = pageText(
+      match.context.storedLang,
+      { description: DESCRIPTION, title: TITLE },
+      EN_TEXT,
+    );
+    return {
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        { content: "noindex", name: "robots" },
+        { content: text.title, property: "og:title" },
+        { content: text.description, property: "og:description" },
+        { content: "website", property: "og:type" },
+        { content: "summary", name: "twitter:card" },
+      ],
+    };
+  },
 });

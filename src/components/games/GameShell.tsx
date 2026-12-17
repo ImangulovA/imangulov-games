@@ -10,6 +10,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { FeedbackButton } from "@/components/game/FeedbackButton";
+import { LangSwitch } from "@/components/lang/Lang";
+import { useGameLang } from "@/hooks/use-lang";
 import { EN_FEEDBACK, RU_FEEDBACK } from "@/components/game/feedback-words";
 import { Loader } from "@/components/games/Loader";
 import { Mascot } from "@/components/games/Mascot";
@@ -31,6 +33,7 @@ import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
 import { entryOf, loadProgress, playedDaysOf } from "@/lib/games/progress";
 import { shouldShowGameIntro } from "@/lib/onboarding";
+import { localGame } from "@/lib/hub/games";
 import type { GameRoute, HubGame } from "@/lib/hub/games";
 import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 import { readLegacyDay } from "@/lib/legacy/storage";
@@ -124,7 +127,7 @@ type ArchiveRoute = `${Exclude<GameRoute, "/kotoryb">}/archive`;
 export interface GameShellProps {
   /** The game, as listed on the hub. */
   game: HubGame;
-  /** Words of the shell. */
+  /** Words of the shell; by default those of the game's language (`useGameLang`). */
   words?: ShellWords;
   /** Today's day index, or null until known. */
   day: number | null;
@@ -156,9 +159,9 @@ export interface GameShellProps {
  * @returns The game page.
  */
 export function GameShell(props: GameShellProps): ReactElement {
+  const lang = useGameLang(props.game.id);
   const {
-    game,
-    words = RU_WORDS,
+    words = lang === "en" ? EN_WORDS : RU_WORDS,
     day,
     ready,
     rulesSeen,
@@ -167,6 +170,7 @@ export function GameShell(props: GameShellProps): ReactElement {
     phase,
     announcement,
   } = props;
+  const game = localGame(props.game, words.lang === "en" ? "en" : "ru");
   const [rulesOpen, setRulesOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const lastPhase = useRef<string | null>(null);
@@ -188,19 +192,20 @@ export function GameShell(props: GameShellProps): ReactElement {
       const item = unseenNewsOf(game.id);
       if (item !== null) {
         markNewsSeen(game.id);
-        if (!firstIntro) {
+        // Change notes are written in Russian: the English interface does not show them.
+        if (!firstIntro && words.lang === "ru") {
           setNews(item);
         }
       }
     }
-  }, [ready, firstVisit, firstIntro, onDismissRules, game.id]);
+  }, [ready, firstVisit, firstIntro, onDismissRules, game.id, words.lang]);
   const closeIntro = (): void => {
     setReplay(false);
     setFirstVisit(false);
   };
   const tutorial = useTutorial({
     active: intro,
-    lesson: lessonOf(game.id),
+    lesson: lessonOf(game.id, words.lang),
     onDone: closeIntro,
     words: words.tutorial,
   });
@@ -328,6 +333,7 @@ export function GameShell(props: GameShellProps): ReactElement {
                   <IconRules />
                 </Button>
                 <FeedbackButton words={words.lang === "en" ? EN_FEEDBACK : RU_FEEDBACK} />
+                <LangSwitch />
               </div>
             </div>
           </header>
@@ -350,6 +356,7 @@ export function GameShell(props: GameShellProps): ReactElement {
           {playing && day !== null && dayDone && resultsSpec !== undefined ? (
             <DayReport
               spec={resultsSpec}
+              lang={words.lang === "en" ? "en" : "ru"}
               day={day}
               elapsedMs={dayEntry?.elapsedMs ?? 0}
               route={resultsRoute}
@@ -380,7 +387,7 @@ export function GameShell(props: GameShellProps): ReactElement {
             <DialogDescription className="pb-body pb-muted">{words.rulesNote}</DialogDescription>
           </DialogHeader>
           {rules}
-          {lessonOf(game.id) === null ? null : (
+          {lessonOf(game.id, words.lang) === null ? null : (
             <Button
               variant="secondary"
               onClick={() => {

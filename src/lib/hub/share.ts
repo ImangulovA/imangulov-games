@@ -4,7 +4,10 @@ import type { Player } from "@/lib/game/player";
 import { entryOf } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
 
-import { HUB_GAMES, LIVE_SITE } from "./games";
+import { EN_GAMES } from "@/lib/lang";
+import type { Lang } from "@/lib/lang";
+
+import { HUB_GAMES, LIVE_SITE, localGame } from "./games";
 
 const GAME_EMOJI = new Map([
   ["krugozor", "🔮"],
@@ -22,15 +25,18 @@ const GAME_EMOJI = new Map([
  * @param player - Saved Которыб results.
  * @param progress - Saved results of other games.
  * @param now - Current timestamp.
+ * @param lang - Hub language: the English hub counts only its English games, under their English names.
  * @returns One recorded result per completed edition today.
  */
 export function completedToday(
   player: Readonly<Player>,
   progress: Readonly<Progress>,
   now: number,
+  lang: Lang = "ru",
 ): Array<string> {
   const lines: Array<string> = [];
-  for (const game of HUB_GAMES) {
+  const games = lang === "en" ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
+  for (const game of games.map((item) => localGame(item, lang))) {
     const day = dayIndexSince(game.anchor, now);
     if (game.local) {
       const record = recordOf(player, day);

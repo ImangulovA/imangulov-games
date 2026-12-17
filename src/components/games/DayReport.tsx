@@ -34,6 +34,8 @@ function ordinal(place: number): string {
 /** Props of {@link DayReport}. */
 export interface DayReportProps {
   spec: ResultsGame;
+  /** Language of the lines; the table's language when left out. */
+  lang?: "ru" | "en";
   day: number;
   /** Play time of the day in ms; nothing is shown when 0 (a day the timer did not see). */
   elapsedMs: number;
@@ -53,7 +55,7 @@ export interface DayReportProps {
  */
 export function DayReport(props: DayReportProps): ReactElement {
   const { spec, day, elapsedMs, route, isToday } = props;
-  const english = spec.lang === "en";
+  const english = (props.lang ?? spec.lang) === "en";
   const owner = useAccount().user?.admin === true;
   const place = useDayPlace(
     spec.legacyId,

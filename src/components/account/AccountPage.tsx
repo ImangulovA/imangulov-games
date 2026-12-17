@@ -3,6 +3,12 @@ import type { ReactElement, ReactNode } from "react";
 
 import { AccountControl } from "@/components/game/AccountControl";
 import { Button } from "@/design-system/reading-room/Button";
+import { useLang } from "@/hooks/use-lang";
+
+const WORDS = {
+  en: { allGames: "← All games", signIn: "Sign in" },
+  ru: { allGames: "← Все игры", signIn: "Войти" },
+};
 
 export interface AccountPageProps {
   /** Small caption above the title. */
@@ -27,13 +33,14 @@ export interface AccountPageProps {
  */
 export function AccountPage(props: AccountPageProps): ReactElement {
   const { caption, title, avatar, accountOpen, onAccountOpenChange, children } = props;
+  const { lang } = useLang();
   return (
-    <div className="pb-root">
+    <div className="pb-root" lang={lang}>
       <div className="kr-hub">
         <header className="kr-hub__top">
           <div className="kr-answer">
             <Link className="kr-link" to="/">
-              ← Все игры
+              {WORDS[lang].allGames}
             </Link>
             {avatar === undefined ? (
               <>
@@ -77,12 +84,13 @@ export interface SignedOutNoteProps {
  */
 export function SignedOutNote(props: SignedOutNoteProps): ReactElement {
   const { text, onSignIn } = props;
+  const { lang } = useLang();
   return (
     <section className="kr-card">
       <p className="pb-body">{text}</p>
       <div className="kr-row">
         <Button variant="secondary" className="kr-solid" onClick={onSignIn}>
-          Войти
+          {WORDS[lang].signIn}
         </Button>
       </div>
     </section>

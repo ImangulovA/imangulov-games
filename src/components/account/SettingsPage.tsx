@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import { Loader } from "@/components/games/Loader";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
+import { useLang } from "@/hooks/use-lang";
 import { sendSignInLink, signInWithGoogle, signOutAccount } from "@/lib/account/client";
 import { saveEmailPrefs } from "@/lib/account/friends";
 import {
@@ -19,29 +20,167 @@ import {
 } from "@/lib/account/settings";
 import type { MeFull } from "@/lib/account/settings";
 import { shortDate } from "@/lib/account/words";
+import type { Lang } from "@/lib/lang";
 
 import { AccountPage, SignedOutNote } from "./AccountPage";
 import { Avatar } from "./Avatar";
 
-const FAILED = "Не получилось. Попробуйте ещё раз.";
+interface Words {
+  failed: string;
+  errors: Record<string, string>;
+  nameTitle: string;
+  name: string;
+  save: string;
+  saved: string;
+  avatarTitle: string;
+  upload: string;
+  replace: string;
+  remove: string;
+  avatarNote: string;
+  privacyTitle: string;
+  hide: string;
+  mailFriend: string;
+  mailNewDay: string;
+  profileLead: string;
+  open: string;
+  providers: Record<string, string>;
+  signInTitle: string;
+  unlink: string;
+  linkGoogle: string;
+  mail: string;
+  mailPlaceholder: string;
+  linkMail: string;
+  linkSent: string;
+  devicesTitle: string;
+  thisDevice: string;
+  lastSeen: (date: string) => string;
+  signOutThere: string;
+  signOut: string;
+  signOutAll: string;
+  dataTitle: string;
+  download: string;
+  downloadRest: string;
+  deleteLabel: (word: string) => string;
+  deleteButton: string;
+  loading: string;
+  signedOut: string;
+  unavailable: string;
+  caption: string;
+  title: string;
+}
+
+const WORDS: Record<Lang, Words> = {
+  en: {
+    avatarNote: "Any picture will do: it is cropped to a centred square. Everyone sees the avatar in the day's tables and in the account menu.",
+    avatarTitle: "Avatar",
+    caption: "Account",
+    dataTitle: "Data",
+    deleteButton: "Delete account",
+    deleteLabel: (word) =>
+      `Delete account: results, friends and progress are erased for good. To confirm, type ${word}.`,
+    devicesTitle: "Devices",
+    download: "Download my data",
+    downloadRest: " (JSON: profile, results, friends, progress).",
+    errors: {
+      "bad-file": "This does not look like a picture. Choose a JPEG, PNG, WebP or GIF file.",
+      bad_name: "The name must be 1 to 40 characters.",
+      last_identity: "This is your last sign-in method: without it you could not get into the account. Link another one first.",
+    },
+    failed: "That did not work. Try again.",
+    hide: "Do not show me in the day's tables",
+    lastSeen: (date) => `Last signed in ${date}`,
+    linkGoogle: "Link Google",
+    linkMail: "Link email",
+    linkSent: "Email sent: open the link in it and the address will be linked.",
+    loading: "Loading settings…",
+    mail: "Email",
+    mailFriend: "Email me when someone adds me as a friend",
+    mailNewDay: "Email me when a new day comes out in my games",
+    mailPlaceholder: "email@example.com",
+    name: "Name",
+    nameTitle: "Name in the tables",
+    open: "open",
+    privacyTitle: "Visibility and emails",
+    profileLead: "Your profile as others see it: ",
+    providers: { email: "Email", google: "Google" },
+    remove: "Remove",
+    replace: "Replace",
+    save: "Save",
+    saved: "Saved",
+    signInTitle: "Sign-in methods",
+    signOut: "Sign out",
+    signOutAll: "Sign out on all devices",
+    signOutThere: "Sign out there",
+    signedOut: "Settings are only for signed-in players.",
+    thisDevice: "This device",
+    title: "Settings",
+    unavailable: "Settings are unavailable now. Try again later.",
+    unlink: "Unlink",
+    upload: "Upload a picture",
+  },
+  ru: {
+    avatarNote: "Подойдёт любая картинка: её обрежем до квадрата по центру. Аватар видят все в таблицах дня и в меню аккаунта.",
+    avatarTitle: "Аватар",
+    caption: "Аккаунт",
+    dataTitle: "Данные",
+    deleteButton: "Удалить аккаунт",
+    deleteLabel: (word) =>
+      `Удалить аккаунт: результаты, друзья и прогресс сотрутся навсегда. Для подтверждения введите ${word}.`,
+    devicesTitle: "Устройства",
+    download: "Скачать мои данные",
+    downloadRest: " (JSON: профиль, результаты, друзья, прогресс).",
+    errors: {
+      "bad-file": "Это не похоже на картинку. Выберите файл JPEG, PNG, WebP или GIF.",
+      bad_name: "Имя должно быть от 1 до 40 символов.",
+      last_identity: "Это последний способ входа: без него в аккаунт не попасть. Сначала привяжите другой.",
+    },
+    failed: "Не получилось. Попробуйте ещё раз.",
+    hide: "Не показывать меня в таблицах дня",
+    lastSeen: (date) => `Был вход ${date}`,
+    linkGoogle: "Привязать Google",
+    linkMail: "Привязать почту",
+    linkSent: "Письмо отправлено: откройте ссылку из него, и почта привяжется.",
+    loading: "Загружаю настройки…",
+    mail: "Почта",
+    mailFriend: "Письмо, когда меня добавили в друзья",
+    mailNewDay: "Письмо, когда выходит новый день в моих играх",
+    mailPlaceholder: "почта@пример.рф",
+    name: "Имя",
+    nameTitle: "Имя в таблицах",
+    open: "открыть",
+    privacyTitle: "Видимость и письма",
+    profileLead: "Ваш профиль, каким его видят другие: ",
+    providers: { email: "Почта", google: "Google" },
+    remove: "Убрать",
+    replace: "Заменить",
+    save: "Сохранить",
+    saved: "Сохранено",
+    signInTitle: "Способы входа",
+    signOut: "Выйти",
+    signOutAll: "Выйти на всех устройствах",
+    signOutThere: "Выйти на нём",
+    signedOut: "Настройки есть только у тех, кто вошёл в аккаунт.",
+    thisDevice: "Это устройство",
+    title: "Настройки",
+    unavailable: "Настройки сейчас недоступны. Попробуйте позже.",
+    unlink: "Отвязать",
+    upload: "Загрузить картинку",
+  },
+};
+
 const NAME_MAX = 40;
 const CONFIRM_WORD = "DELETE";
 
-const ERRORS = {
-  "bad-file": "Это не похоже на картинку. Выберите файл JPEG, PNG, WebP или GIF.",
-  bad_name: "Имя должно быть от 1 до 40 символов.",
-  last_identity: "Это последний способ входа: без него в аккаунт не попасть. Сначала привяжите другой.",
-} satisfies Record<string, string>;
-
-function errorText(code: string | null): string | null {
+function errorText(code: string | null, words: Readonly<Words>): string | null {
   if (code === null) {
     return null;
   }
-  return Object.entries(ERRORS).find(([key]) => key === code)?.[1] ?? FAILED;
+  return Object.entries(words.errors).find(([key]) => key === code)?.[1] ?? words.failed;
 }
 
 function ErrorNote(props: { code: string | null }): ReactElement | null {
-  const text = errorText(props.code);
+  const { lang } = useLang();
+  const text = errorText(props.code, WORDS[lang]);
   return text === null ? null : (
     <p className="kr-error" role="alert">
       {text}
@@ -71,8 +210,10 @@ function NamePart(props: PartProps): ReactElement {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const { lang } = useLang();
+  const words = WORDS[lang];
   return (
-    <Section id="name-title" title="Имя в таблицах">
+    <Section id="name-title" title={words.nameTitle}>
       <form
         className="kr-row"
         onSubmit={(event) => {
@@ -90,7 +231,7 @@ function NamePart(props: PartProps): ReactElement {
         }}
       >
         <label className="sr-only" htmlFor="settings-name">
-          Имя
+          {words.name}
         </label>
         <input
           id="settings-name"
@@ -104,10 +245,10 @@ function NamePart(props: PartProps): ReactElement {
           }}
         />
         <Button type="submit" variant="secondary" className="kr-solid" disabled={busy || name.trim() === ""}>
-          Сохранить
+          {words.save}
         </Button>
         <span className="pb-body pb-muted" role="status">
-          {saved ? "Сохранено" : null}
+          {saved ? words.saved : null}
         </span>
       </form>
       <ErrorNote code={error} />
@@ -118,6 +259,8 @@ function NamePart(props: PartProps): ReactElement {
 function AvatarPart(props: PartProps): ReactElement {
   const { me, reload } = props;
   const input = useRef<HTMLInputElement>(null);
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const run = (file: Blob | null): void => {
@@ -130,7 +273,7 @@ function AvatarPart(props: PartProps): ReactElement {
     })();
   };
   return (
-    <Section id="avatar-title" title="Аватар">
+    <Section id="avatar-title" title={words.avatarTitle}>
       <div className="kr-row">
         <Avatar name={me.user.name ?? ""} pid={me.publicId} version={me.avatar} size="lg" />
         <input
@@ -155,7 +298,7 @@ function AvatarPart(props: PartProps): ReactElement {
             input.current?.click();
           }}
         >
-          {me.avatar === null ? "Загрузить картинку" : "Заменить"}
+          {me.avatar === null ? words.upload : words.replace}
         </Button>
         {me.avatar === null ? null : (
           <Button
@@ -165,13 +308,11 @@ function AvatarPart(props: PartProps): ReactElement {
               run(null);
             }}
           >
-            Убрать
+            {words.remove}
           </Button>
         )}
       </div>
-      <p className="kr-meta">
-        Подойдёт любая картинка: её обрежем до квадрата по центру. Аватар видят все в таблицах дня и в меню аккаунта.
-      </p>
+      <p className="kr-meta">{words.avatarNote}</p>
       <ErrorNote code={error} />
     </Section>
   );
@@ -181,6 +322,8 @@ function PrivacyPart(props: PartProps): ReactElement {
   const { me, reload } = props;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const prefs = me.emailPrefs ?? { friend: false, newDay: false };
   const run = (work: () => Promise<string | null>): void => {
     setBusy(true);
@@ -195,7 +338,7 @@ function PrivacyPart(props: PartProps): ReactElement {
     run(async () => ((await saveEmailPrefs(next)) ? null : "failed"));
   };
   return (
-    <Section id="privacy-title" title="Видимость и письма">
+    <Section id="privacy-title" title={words.privacyTitle}>
       <label className="kr-check">
         <input
           type="checkbox"
@@ -206,7 +349,7 @@ function PrivacyPart(props: PartProps): ReactElement {
             run(() => saveHidden(hide));
           }}
         />
-        <span className="pb-body">Не показывать меня в таблицах дня</span>
+        <span className="pb-body">{words.hide}</span>
       </label>
       <label className="kr-check">
         <input
@@ -217,7 +360,7 @@ function PrivacyPart(props: PartProps): ReactElement {
             savePrefs({ ...prefs, friend: event.target.checked });
           }}
         />
-        <span className="pb-body">Письмо, когда меня добавили в друзья</span>
+        <span className="pb-body">{words.mailFriend}</span>
       </label>
       <label className="kr-check">
         <input
@@ -228,13 +371,13 @@ function PrivacyPart(props: PartProps): ReactElement {
             savePrefs({ ...prefs, newDay: event.target.checked });
           }}
         />
-        <span className="pb-body">Письмо, когда выходит новый день в моих играх</span>
+        <span className="pb-body">{words.mailNewDay}</span>
       </label>
       {me.publicId === null || me.hideInResults ? null : (
         <p className="pb-body">
-          {"Ваш профиль, каким его видят другие: "}
+          {words.profileLead}
           <Link className="kr-link" to="/u/$pid" params={{ pid: me.publicId }}>
-            открыть
+            {words.open}
           </Link>
         </p>
       )}
@@ -243,22 +386,22 @@ function PrivacyPart(props: PartProps): ReactElement {
   );
 }
 
-const PROVIDERS = { email: "Почта", google: "Google" } satisfies Record<string, string>;
-
 function SignInPart(props: PartProps): ReactElement {
   const { me, reload } = props;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const has = (provider: string): boolean => me.identities.some((each) => each.provider === provider);
   return (
-    <Section id="signin-title" title="Способы входа">
+    <Section id="signin-title" title={words.signInTitle}>
       <ul className="kr-people">
         {me.identities.map((identity) => (
           <li key={`${identity.provider}-${identity.email ?? ""}`} className="kr-people__row">
             <span className="pb-body">
-              {Object.entries(PROVIDERS).find(([key]) => key === identity.provider)?.[1] ?? identity.provider}
+              {Object.entries(words.providers).find(([key]) => key === identity.provider)?.[1] ?? identity.provider}
               {identity.email === null ? null : <span className="pb-muted">{` · ${identity.email}`}</span>}
             </span>
             <Button
@@ -274,7 +417,7 @@ function SignInPart(props: PartProps): ReactElement {
                 })();
               }}
             >
-              Отвязать
+              {words.unlink}
             </Button>
           </li>
         ))}
@@ -287,7 +430,7 @@ function SignInPart(props: PartProps): ReactElement {
               signInWithGoogle(true);
             }}
           >
-            Привязать Google
+            {words.linkGoogle}
           </Button>
         </div>
       )}
@@ -307,13 +450,13 @@ function SignInPart(props: PartProps): ReactElement {
           }}
         >
           <label className="sr-only" htmlFor="settings-email">
-            Почта
+            {words.mail}
           </label>
           <input
             id="settings-email"
             className="kr-input"
             type="email"
-            placeholder="почта@пример.рф"
+            placeholder={words.mailPlaceholder}
             autoComplete="email"
             value={email}
             onChange={(event) => {
@@ -322,11 +465,11 @@ function SignInPart(props: PartProps): ReactElement {
             }}
           />
           <Button type="submit" variant="secondary" disabled={busy || !email.includes("@")}>
-            Привязать почту
+            {words.linkMail}
           </Button>
         </form>
       )}
-      {sent ? <p className="pb-body">Письмо отправлено: откройте ссылку из него, и почта привяжется.</p> : null}
+      {sent ? <p className="pb-body">{words.linkSent}</p> : null}
       <ErrorNote code={error} />
     </Section>
   );
@@ -337,16 +480,18 @@ function DevicesPart(props: PartProps): ReactElement {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const now = Date.now();
   return (
-    <Section id="devices-title" title="Устройства">
+    <Section id="devices-title" title={words.devicesTitle}>
       <ul className="kr-people">
         {me.sessions.map((session) => (
           <li key={session.id} className="kr-people__row">
             <span className="kr-person__text">
-              <span className="pb-body">{deviceLabel(session.userAgent)}</span>
+              <span className="pb-body">{deviceLabel(session.userAgent, lang)}</span>
               <span className="kr-person__meta">
-                {session.current ? "Это устройство" : `Был вход ${shortDate(session.lastSeen, now)}`}
+                {session.current ? words.thisDevice : words.lastSeen(shortDate(session.lastSeen, now, lang))}
               </span>
             </span>
             {session.current ? null : (
@@ -363,7 +508,7 @@ function DevicesPart(props: PartProps): ReactElement {
                   })();
                 }}
               >
-                Выйти на нём
+                {words.signOutThere}
               </Button>
             )}
           </li>
@@ -381,7 +526,7 @@ function DevicesPart(props: PartProps): ReactElement {
             })();
           }}
         >
-          Выйти
+          {words.signOut}
         </Button>
         {me.sessions.length > 1 ? (
           <Button
@@ -395,7 +540,7 @@ function DevicesPart(props: PartProps): ReactElement {
               })();
             }}
           >
-            Выйти на всех устройствах
+            {words.signOutAll}
           </Button>
         ) : null}
       </div>
@@ -405,17 +550,19 @@ function DevicesPart(props: PartProps): ReactElement {
 }
 
 function DataPart(): ReactElement {
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const navigate = useNavigate();
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <Section id="data-title" title="Данные">
+    <Section id="data-title" title={words.dataTitle}>
       <p className="pb-body">
         <a className="kr-link" href="/api/export" download="games-account.json">
-          Скачать мои данные
+          {words.download}
         </a>
-        {" (JSON: профиль, результаты, друзья, прогресс)."}
+        {words.downloadRest}
       </p>
       <form
         className="kr-stack"
@@ -435,7 +582,7 @@ function DataPart(): ReactElement {
         }}
       >
         <label className="pb-body" htmlFor="settings-delete">
-          {`Удалить аккаунт: результаты, друзья и прогресс сотрутся навсегда. Для подтверждения введите ${CONFIRM_WORD}.`}
+          {words.deleteLabel(CONFIRM_WORD)}
         </label>
         <div className="kr-row">
           <input
@@ -448,7 +595,7 @@ function DataPart(): ReactElement {
             }}
           />
           <Button type="submit" variant="ghost" className="kr-danger" disabled={busy || confirm !== CONFIRM_WORD}>
-            Удалить аккаунт
+            {words.deleteButton}
           </Button>
         </div>
       </form>
@@ -465,6 +612,8 @@ function DataPart(): ReactElement {
  */
 export function SettingsPage(): ReactElement {
   const account = useAccount();
+  const { lang } = useLang();
+  const words = WORDS[lang];
   const userId = account.user?.id ?? null;
   const [me, setMe] = useState<MeFull | "signed-out" | "failed" | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -476,18 +625,18 @@ export function SettingsPage(): ReactElement {
     void reload();
   }, [reload, userId]);
 
-  let body: ReactElement = <Loader label="Загружаю настройки…" />;
+  let body: ReactElement = <Loader label={words.loading} />;
   if (me === "signed-out") {
     body = (
       <SignedOutNote
-        text="Настройки есть только у тех, кто вошёл в аккаунт."
+        text={words.signedOut}
         onSignIn={() => {
           setAccountOpen(true);
         }}
       />
     );
   } else if (me === "failed") {
-    body = <p className="pb-body">Настройки сейчас недоступны. Попробуйте позже.</p>;
+    body = <p className="pb-body">{words.unavailable}</p>;
   } else if (me !== null) {
     body = (
       <>
@@ -502,7 +651,7 @@ export function SettingsPage(): ReactElement {
   }
 
   return (
-    <AccountPage caption="Аккаунт" title="Настройки" accountOpen={accountOpen} onAccountOpenChange={setAccountOpen}>
+    <AccountPage caption={words.caption} title={words.title} accountOpen={accountOpen} onAccountOpenChange={setAccountOpen}>
       {body}
     </AccountPage>
   );

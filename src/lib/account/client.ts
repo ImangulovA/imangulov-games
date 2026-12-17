@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { Lang } from "@/lib/lang";
+
 /**
  * Player accounts: sign-in state and the calls to the shared accounts API (`games-accounts` Worker, reached
  * at `/api/*` on imangulov.uk). Port of the original games' `platform/account.js` and the hub's
@@ -410,12 +412,13 @@ export function siteUrl(path: string): string {
  * The name shown for the player.
  *
  * @param account - Account state.
+ * @param lang - Language of the interface, for the neutral word.
  * @returns Name, else the address, else a neutral word.
  */
-export function displayName(account: Readonly<AccountState>): string {
+export function displayName(account: Readonly<AccountState>, lang: Lang = "ru"): string {
   const name = account.user?.name.trim() ?? "";
   if (name !== "") {
     return name;
   }
-  return account.email ?? "игрок";
+  return account.email ?? (lang === "en" ? "player" : "игрок");
 }

@@ -641,6 +641,10 @@ a.pb-btn:focus-visible {
   flex-direction: column;
   gap: var(--pb-space-2);
 }
+.kr-page__head > .kr-page__tools {
+  flex-direction: row;
+  align-items: center;
+}
 .kr-lead {
   font-size: var(--pb-fs-body-web);
 }

@@ -10,8 +10,8 @@ import { dayIndexSince } from "@/lib/game/calendar";
 import { dayRangeOf, lastOpenDay } from "@/lib/games/day-ranges";
 import { loadProgress } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
+import { useGameLang } from "@/hooks/use-lang";
 import { hubGame } from "@/lib/hub/games";
-import { RESULTS_GAMES } from "@/lib/results/games";
 
 const WORDS = new Map([
   [
@@ -61,7 +61,7 @@ export interface GameArchivePageProps {
  */
 export function GameArchivePage(props: GameArchivePageProps): ReactElement {
   const game = hubGame(props.game);
-  const lang = RESULTS_GAMES.get(game.id)?.lang ?? "ru";
+  const lang = useGameLang(game.id);
   const words = WORDS.get(lang) ?? [...WORDS.values()][0];
   const unlocked = useAccount().user?.admin === true;
   const [state, setState] = useState<{ today: number; progress: Progress } | null>(null);

@@ -2,9 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
 import { ProfilePage } from "@/components/account/ProfilePage";
+import { pageText } from "@/lib/lang";
 
 const TITLE = "Профиль игрока — Игры дня";
 const DESCRIPTION = "Статистика игрока в ежедневных играх: сыгранные дни, время и очки.";
+const EN_TEXT = {
+  description: "A player's stats in the daily games: days played, time and points.",
+  title: "Player profile · Daily games",
+};
 
 function ProfileRoute(): ReactElement {
   const { pid } = Route.useParams();
@@ -15,15 +20,22 @@ function ProfileRoute(): ReactElement {
 // imangulov-uk proxy sends /u/ there because this app has no /u route.
 export const Route = createFileRoute("/u/$pid")({
   component: ProfileRoute,
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { content: DESCRIPTION, name: "description" },
-      { content: "noindex", name: "robots" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
-      { content: "website", property: "og:type" },
-      { content: "summary", name: "twitter:card" },
-    ],
-  }),
+  head: ({ match }) => {
+    const text = pageText(
+      match.context.storedLang,
+      { description: DESCRIPTION, title: TITLE },
+      EN_TEXT,
+    );
+    return {
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        { content: "noindex", name: "robots" },
+        { content: text.title, property: "og:title" },
+        { content: text.description, property: "og:description" },
+        { content: "website", property: "og:type" },
+        { content: "summary", name: "twitter:card" },
+      ],
+    };
+  },
 });

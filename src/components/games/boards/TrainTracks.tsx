@@ -29,12 +29,15 @@ import {
   trackStateSchema,
 } from "@/lib/games/train-tracks";
 import type { Side, TrackDay, TrackState } from "@/lib/games/train-tracks";
-import { hubGame, LIVE_SITE } from "@/lib/hub/games";
+import { useGameLang } from "@/hooks/use-lang";
+import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { trainTracksLegacyResult } from "@/lib/legacy/train-tracks";
 import { tracksCard } from "@/lib/share-image/boards";
 
 import { ClueNumber } from "./ClueNumber";
 import { RailPiece } from "./Rail";
+import { tracksWords } from "./words";
+import type { TracksWords } from "./words";
 
 const GAME = hubGame("train-tracks");
 function arrowSide(key: string): Side | null {
@@ -56,16 +59,7 @@ function arrowSide(key: string): Side | null {
     }
   }
 }
-const SIDE_WORDS: Record<Side, string> = { E: "вправо", N: "вверх", S: "вниз", W: "влево" };
 const MAX_HISTORY = 200;
-const RULES = [
-  "Соедините два входа на краю поля одной непрерывной железной дорогой.",
-  "Числа сверху и справа показывают, сколько клеток с рельсами в столбце и в строке.",
-  "Дорога не разветвляется и не пересекает сама себя.",
-  "Мышью или пальцем: ведите от клетки к соседней, чтобы проложить рельсы; повторное движение стирает.",
-  "Касание клетки рядом с концом дороги продлевает дорогу в эту клетку.",
-  "С клавиатуры: стрелки переходят по клеткам, Shift и стрелка прокладывают или стирают рельсы, клавиша X ставит отметку «пусто».",
-];
 
 interface Stroke {
   /** Cell the pointer was last over. */
@@ -78,8 +72,6 @@ interface Stroke {
   moved: boolean;
 }
 
-/** Said when a tap cannot be read as one move. */
-const DRAG_HINT = "Рельсы прокладываются движением от клетки к соседней клетке.";
 
 function cellAt(x: number, y: number): [number, number] | null {
   const element = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-row]") ?? null;
@@ -101,6 +93,7 @@ function sideBetween(from: readonly [number, number], to: readonly [number, numb
 }
 
 function cellLabel(
+  words: TracksWords,
   day: TrackDay,
   edges: ReadonlySet<string>,
   blocked: boolean,
@@ -108,16 +101,17 @@ function cellLabel(
   col: number,
 ): string {
   const { sides } = cellSides(day, edges, row, col);
-  let content = "пусто";
+  let content = words.empty;
   if (blocked) {
-    content = "отмечено пустым";
+    content = words.markedEmpty;
   } else if (sides.length > 0) {
-    content = `рельсы ${sides.map((side) => SIDE_WORDS[side]).join(" и ")}`;
+    content = words.rails(sides.map((side) => words.sides[side]));
   }
-  return `Строка ${String(row + 1)}, столбец ${String(col + 1)}: ${content}`;
+  return words.cell(row + 1, col + 1, content);
 }
 
 interface BoardProps {
+  words: TracksWords;
   day: TrackDay;
   state: TrackState;
   emptyTool: boolean;
@@ -127,7 +121,7 @@ interface BoardProps {
 }
 
 function Board(props: BoardProps): ReactElement {
-  const { day, state, emptyTool, onChange, onAmbiguousTap } = props;
+  const { words, day, state, emptyTool, onChange, onAmbiguousTap } = props;
   const stroke = useRef<Stroke | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const edges = new Set(state.edges);
@@ -225,7 +219,8 @@ function Board(props: BoardProps): ReactElement {
           key={`col-${String(col)}`}
           have={counts.cols[col] ?? 0}
           need={clue}
-          label={`Столбец ${String(col + 1)}`}
+          label={words.col(col + 1)}
+          lang={words.lang}
         />
       ))}
       <span />
@@ -233,7 +228,7 @@ function Board(props: BoardProps): ReactElement {
         ref={grid}
         className="kr-board__grid"
         role="group"
-        aria-label={`Поле ${String(day.rows)} на ${String(day.cols)}`}
+        aria-label={words.field(day.rows, day.cols)}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}
@@ -258,7 +253,7 @@ function Board(props: BoardProps): ReactElement {
               className="kr-cell"
               data-row={row}
               data-col={col}
-              aria-label={cellLabel(day, edges, blocked, row, col)}
+              aria-label={cellLabel(words, day, edges, blocked, row, col)}
               onKeyDown={(event) => {
                 key(event, row, col);
               }}
@@ -282,7 +277,8 @@ function Board(props: BoardProps): ReactElement {
             key={`row-${String(row)}`}
             have={counts.rows[row] ?? 0}
             need={clue}
-            label={`Строка ${String(row + 1)}`}
+            label={words.row(row + 1)}
+            lang={words.lang}
           />
         ))}
       </div>
@@ -297,6 +293,9 @@ function Board(props: BoardProps): ReactElement {
  * @returns The game page.
  */
 export function TrainTracks(props: { requestedDay?: number }): ReactElement {
+  const lang = useGameLang(GAME.id);
+  const words = tracksWords(lang);
+  const game = localGame(GAME, lang);
   const store = useGameDay(GAME.id, GAME.anchor, trackStateSchema, props.requestedDay);
   const query = useQuery({
     ...gameDayQuery("train-tracks", store.day ?? 0, trackDaySchema),
@@ -334,14 +333,14 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
       next.done && day !== undefined ? trainTracksLegacyResult(next, day) : undefined,
     );
     if (next.done) {
-      setAnnouncement("🚂 Решено.");
+      setAnnouncement(words.solvedSay);
       mascotReact("train-tracks", "win");
     }
   };
 
   let body: ReactNode = (
     <p className="pb-body" role="status">
-      День не загрузился.
+      {words.notLoaded}
     </p>
   );
   if (day !== undefined && state !== null && store.day !== null) {
@@ -352,14 +351,15 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <p className="pb-status pb-status--lg pb-status--ok">
             <span className="pb-status__dot" aria-hidden="true" />
-            Решено! Дорога построена
+            {words.solved}
           </p>
         ) : (
           <p className="pb-body">
-            Одна дорога между двумя входами. Числа — сколько клеток с рельсами в столбце и строке.
+            {words.intro}
           </p>
         )}
         <Board
+          words={words}
           day={day}
           state={state}
           emptyTool={emptyTool}
@@ -370,7 +370,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
         />
         {hint && !state.done ? (
           <p className="pb-body pb-muted" role="status">
-            {DRAG_HINT}
+            {words.drag}
           </p>
         ) : null}
         {state.done ? (
@@ -387,20 +387,21 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
                   tier: tierEmoji("train-tracks", day.tier),
                 })
               }
-              label="Поделиться"
-              copied="Скопировано!"
-              manual="Скопируйте результат вручную:"
+              label={words.share}
+              copied={words.copied}
+              manual={words.manual}
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => tracksCard({ day, dayIndex, elapsedMs, leading })}
+              card={({ elapsedMs, leading }) => tracksCard({ day, dayIndex, elapsedMs, lang, leading })}
               gameColor={GAME.color}
+              lang={lang}
               onAnnounce={setAnnouncement}
             />
-            <DayNav game={GAME} day={dayIndex} />
+            <DayNav game={game} day={dayIndex} lang={lang} />
           </>
         ) : (
-          <div className="kr-row" role="group" aria-label="Инструменты">
+          <div className="kr-row" role="group" aria-label={words.tools}>
             <Button
               variant="secondary"
               aria-pressed={!emptyTool}
@@ -409,7 +410,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
                 setEmptyTool(false);
               }}
             >
-              Рельсы
+              {words.railsTool}
             </Button>
             <Button
               variant="secondary"
@@ -419,7 +420,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
                 setEmptyTool(true);
               }}
             >
-              Пусто
+              {words.emptyTool}
             </Button>
             <Button
               variant="ghost"
@@ -433,7 +434,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
                 }
               }}
             >
-              Отменить
+              {words.undo}
             </Button>
             <Button
               variant="ghost"
@@ -441,7 +442,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
                 change(() => newTrackState(day), true);
               }}
             >
-              Сбросить
+              {words.reset}
             </Button>
           </div>
         )}
@@ -458,7 +459,7 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
       onDismissRules={store.dismissRules}
       rules={
         <ol className="kr-rules pb-body">
-          {RULES.map((rule) => (
+          {words.rules.map((rule) => (
             <li key={rule}>{rule}</li>
           ))}
         </ol>

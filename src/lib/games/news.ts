@@ -19,6 +19,12 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-17",
+    games: [],
+    id: "site-english-version",
+    text: "У сайта появилась английская версия с тремя играми: Train Tracks, Battleships и Anagram Daily. Язык переключается кнопкой EN / RU вверху страницы, рядом с кнопкой «Сообщить об ошибке».",
+  },
+  {
     date: "2026-12-16",
     games: ["krugozor"],
     id: "krugozor-share-titles",

@@ -7,6 +7,7 @@ import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
 import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
+import type { Lang } from "@/lib/lang";
 
 /** Address of the live site with the games that are not rebuilt in this visualisation. */
 export const LIVE_SITE = "https://imangulov.uk";
@@ -46,6 +47,8 @@ export interface HubGame {
   local: boolean;
   /** Address of the game's prototype here, or null when it only exists on the live site. */
   route: GameRoute | null;
+  /** Name and line of the English interface, for the games in `EN_GAMES` (`src/lib/lang.ts`). */
+  en?: { name: string; tagline: string };
 }
 
 /** Games of the hub, in the order of the original site. */
@@ -97,6 +100,10 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     illustration: trainTracks,
     isNew: false,
     local: false,
+    en: {
+      name: "Train Tracks",
+      tagline: "Draw one rail line from entrance to exit.",
+    },
     name: "Рельсы-рельсы",
     path: "/train-tracks/",
     route: "/train-tracks",
@@ -110,6 +117,10 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     illustration: battleships,
     isNew: false,
     local: false,
+    en: {
+      name: "Battleships",
+      tagline: "Find the hidden fleet from the row and column clues.",
+    },
     name: "Морской бой",
     path: "/battleships/",
     route: "/battleships",
@@ -149,12 +160,27 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     illustration: anagramma,
     isNew: false,
     local: false,
+    en: {
+      name: "Anagram Daily",
+      tagline: "Two clues, two words: anagram all their letters into a third.",
+    },
     name: "Anagram Daily",
     path: "/anagram-daily/",
     route: "/anagram-daily",
     tagline: "Та же анаграмма дня, но на английском.",
   },
 ];
+
+/**
+ * A game with the name and line of the given language.
+ *
+ * @param game - Game of the hub.
+ * @param lang - Language of the interface.
+ * @returns The game, renamed when it has English words and the language is English.
+ */
+export function localGame(game: HubGame, lang: Lang): HubGame {
+  return lang === "en" && game.en !== undefined ? { ...game, ...game.en } : game;
+}
 
 /**
  * Finds a game of the hub by its id.

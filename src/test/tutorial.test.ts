@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
+import { EN_GAMES } from "@/lib/lang";
 import { answerText, cellClues, checkTask, railDrag, railDragAdds } from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
@@ -29,6 +30,20 @@ describe("интерактивное «Как играть»", () => {
         expect(checkTask(step.task, solution(step.task))).toBe(true);
         expect(checkTask(step.task, { kind: "type", text: "" })).toBe(false);
         expect(checkTask(step.task, { kind: "choice", picked: -1 })).toBe(false);
+      }
+    }
+  });
+
+  it("английские уроки повторяют русские задания шаг в шаг", () => {
+    for (const game of EN_GAMES) {
+      const ru = lessonOf(game)?.steps ?? [];
+      const en = lessonOf(game, "en")?.steps ?? [];
+      expect(en.length).toBeGreaterThan(0);
+      for (const step of en) {
+        expect(checkTask(step.task, solution(step.task))).toBe(true);
+      }
+      if (game !== "anagram-daily") {
+        expect(en.map((step) => step.task.kind)).toEqual(ru.map((step) => step.task.kind));
       }
     }
   });

@@ -9,6 +9,8 @@ export interface ClueNumberProps {
   need: number;
   /** Name of the line, such as «Строка 2». */
   label: string;
+  /** Language of the words for screen readers; Russian when left out. */
+  lang?: string;
 }
 
 /**
@@ -19,17 +21,18 @@ export interface ClueNumberProps {
  */
 export function ClueNumber(props: ClueNumberProps): ReactElement {
   const { have, need, label } = props;
+  const en = props.lang === "en";
   let state = "";
   if (have === need) {
-    state = ", готово";
+    state = en ? ", done" : ", готово";
   } else if (have > need) {
-    state = ", лишние клетки";
+    state = en ? ", too many cells" : ", лишние клетки";
   }
   return (
     <span className={cx("kr-clue", have === need && "kr-clue--ok", have > need && "kr-clue--over")}>
       <span aria-hidden="true">{need}</span>
       <span className="sr-only">
-        {label}: нужно {need}, сейчас {have}
+        {label}: {en ? "needs" : "нужно"} {need}, {en ? "now" : "сейчас"} {have}
         {state}
       </span>
     </span>

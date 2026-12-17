@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
+import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
 import {
   IconBack,
@@ -12,6 +13,7 @@ import {
 
 import { AccountControl } from "./AccountControl";
 import { FeedbackButton } from "./FeedbackButton";
+import { RU_FEEDBACK } from "./feedback-words";
 import type { AccountControlProps } from "./AccountControl";
 
 export interface KotorybHeaderProps extends AccountControlProps {
@@ -57,7 +59,8 @@ export function KotorybHeader(props: KotorybHeaderProps): ReactElement {
           <Link className="pb-btn pb-btn--icon kr-navlink" to="/kotoryb/archive" aria-label="Архив">
             <IconCalendar />
           </Link>
-          <FeedbackButton />
+          <FeedbackButton words={RU_FEEDBACK} />
+          <LangSwitch />
           <AccountControl {...account} />
         </nav>
       </div>

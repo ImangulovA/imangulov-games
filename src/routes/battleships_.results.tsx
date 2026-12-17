@@ -3,9 +3,14 @@ import type { ReactElement } from "react";
 
 import { GameResults } from "@/components/games/GameResults";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { pageText } from "@/lib/lang";
 
 const TITLE = "Таблица дня — Морской бой";
 const DESCRIPTION = "Результаты игроков за день: места, очки и время.";
+const EN_TEXT = {
+  description: "Players' results for the day: places, points and time.",
+  title: "Daily leaderboard · Battleships",
+};
 
 function ResultsRoute(): ReactElement {
   const { day } = Route.useSearch();
@@ -22,15 +27,22 @@ function ResultsRoute(): ReactElement {
 
 export const Route = createFileRoute("/battleships_/results")({
   component: ResultsRoute,
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
-      { content: "website", property: "og:type" },
-      { content: "summary", name: "twitter:card" },
-    ],
-  }),
+  head: ({ match }) => {
+    const text = pageText(
+      match.context.storedLang,
+      { description: DESCRIPTION, title: TITLE },
+      EN_TEXT,
+    );
+    return {
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        { content: text.title, property: "og:title" },
+        { content: text.description, property: "og:description" },
+        { content: "website", property: "og:type" },
+        { content: "summary", name: "twitter:card" },
+      ],
+    };
+  },
   validateSearch: daySearchSchema,
 });

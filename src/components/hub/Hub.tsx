@@ -7,8 +7,10 @@ import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
 import { NewsNote } from "@/components/games/NewsNote";
+import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
+import { useLang } from "@/hooks/use-lang";
 import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
 import { analyticsOff, setAnalyticsOff, track } from "@/lib/analytics";
@@ -17,18 +19,59 @@ import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
 import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
-import { HUB_GAMES, LIVE_SITE } from "@/lib/hub/games";
+import { HUB_GAMES, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { completedToday, hubShareText } from "@/lib/hub/share";
+import { EN_GAMES } from "@/lib/lang";
+import type { Lang } from "@/lib/lang";
 import { shouldShowSignInPrompt } from "@/lib/onboarding";
 
 import { GameCard } from "./GameCard";
 
-const FULL_DATE = new Intl.DateTimeFormat("ru-RU", {
+const DATE_PARTS: Intl.DateTimeFormatOptions = {
   day: "numeric",
   month: "long",
   weekday: "long",
   year: "numeric",
-});
+};
+
+const WORDS = {
+  en: {
+    analyticsOff: "Usage statistics are off, turn on",
+    analyticsOn: "Do not collect usage statistics",
+    copied: "Results copied.",
+    fullDate: new Intl.DateTimeFormat("en-GB", DATE_PARTS),
+    lead: "New puzzles every day. Play without signing up, or create an account to keep your stats and progress on all your devices.",
+    loading: "Loading…",
+    madeBy: "Made by",
+    manual: "Copy the results by hand",
+    newTab: " (opens in a new tab)",
+    privacy: "Privacy",
+    share: "Share",
+    skip: "To the games",
+    title: "Daily games",
+  },
+  ru: {
+    analyticsOff: "Статистика выключена, включить",
+    analyticsOn: "Не собирать статистику",
+    copied: "Результаты скопированы.",
+    fullDate: new Intl.DateTimeFormat("ru-RU", DATE_PARTS),
+    lead: "",
+    loading: "Загрузка…",
+    madeBy: "Сделал",
+    manual: "Скопируйте результаты вручную",
+    newTab: " (в новой вкладке)",
+    privacy: "Конфиденциальность",
+    share: "Поделиться",
+    skip: "К играм",
+    title: "Игры дня",
+  },
+};
+
+/** People in the footer: Russian names, and the English spelling of their names. */
+const AUTHORS = {
+  amal: { en: "Amal Imangulov", ru: "Амаль Имангулов" },
+  tatiana: { en: "Tatiana Pridchenko", ru: "Татьяна Придченко" },
+};
 
 /**
  * The hub: every daily game as a card, the player's progress and the invitation to sign in.
@@ -37,6 +80,10 @@ const FULL_DATE = new Intl.DateTimeFormat("ru-RU", {
  */
 export function Hub(): ReactElement {
   const { player, now, setPlayer } = usePlayer();
+  const { lang } = useLang();
+  const words = WORDS[lang];
+  const english = lang === "en";
+  const games = english ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
   const account = useAccount();
   const [accountOpen, setAccountOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -46,7 +93,8 @@ export function Hub(): ReactElement {
   const [news, setNews] = useState<NewsItem | null>(null);
   const [newsChecked, setNewsChecked] = useState(false);
   useEffect(() => {
-    if (player === null || newsChecked) {
+    // Change notes are written in Russian, for the Russian hub.
+    if (player === null || newsChecked || english) {
       return;
     }
     setNewsChecked(true);
@@ -59,7 +107,7 @@ export function Hub(): ReactElement {
         setNews(item);
       }
     }
-  }, [player, newsChecked]);
+  }, [player, newsChecked, english]);
 
   useEffect(() => {
     const refresh = (): void => {
@@ -77,38 +125,40 @@ export function Hub(): ReactElement {
   }, []);
   const today = now === null ? null : currentDay(now);
 
-  const completed = player === null || now === null ? [] : completedToday(player, progress, now);
+  const completed =
+    player === null || now === null ? [] : completedToday(player, progress, now, lang);
 
   const share = async (): Promise<void> => {
     if (player === null || now === null) {
       return;
     }
-    const text = hubShareText(completedToday(player, loadProgress(), now));
+    const text = hubShareText(completedToday(player, loadProgress(), now, lang));
     if (text === "") {
       return;
     }
     track("result_shared", { kind: "hub" });
     try {
       await navigator.clipboard.writeText(text);
-      setMessage("Результаты скопированы.");
+      setMessage(words.copied);
     } catch {
       setFallback(text);
     }
   };
 
   return (
-    <div className="pb-root">
+    <div className="pb-root" lang={lang}>
       <div className="kr-hub">
         <a className="kr-skip" href="#main">
-          К играм
+          {words.skip}
         </a>
         <header className="kr-hub__top">
           <div className="kr-answer">
-            <h1 className="pb-title">Игры дня</h1>
-            <p className="pb-body pb-muted">{now === null ? "\u00A0" : FULL_DATE.format(now)}</p>
+            <h1 className="pb-title">{words.title}</h1>
+            <p className="pb-body pb-muted">{now === null ? "\u00A0" : words.fullDate.format(now)}</p>
           </div>
           <div className="kr-hub__actions">
             <FeedbackButton />
+            <LangSwitch />
             <AccountControl open={accountOpen} onOpenChange={setAccountOpen} />
           </div>
         </header>
@@ -122,12 +172,16 @@ export function Hub(): ReactElement {
               }}
             />
           )}
-          <p className="pb-body kr-lead">
-            Новые головоломки каждый день!{"\u00A0"}
-            <br />
-            Играйте без регистрации или создайте аккаунт, чтобы отслеживать статистику и сохранять
-            прогресс на всех устройствах.
-          </p>
+          {english ? (
+            <p className="pb-body kr-lead">{words.lead}</p>
+          ) : (
+            <p className="pb-body kr-lead">
+              Новые головоломки каждый день!{"\u00A0"}
+              <br />
+              Играйте без регистрации или создайте аккаунт, чтобы отслеживать статистику и сохранять
+              прогресс на всех устройствах.
+            </p>
+          )}
           {ready &&
           shouldShowSignInPrompt({
             now,
@@ -148,10 +202,11 @@ export function Hub(): ReactElement {
           ) : null}
           {ready && today !== null ? (
             <ul className="kr-hub__grid">
-              {HUB_GAMES.map((game) => (
+              {games.map((game) => (
                 <GameCard
                   key={game.id}
-                  game={game}
+                  game={localGame(game, lang)}
+                  lang={lang}
                   player={player}
                   progress={progress}
                   stats={computeStats(player, today)}
@@ -160,7 +215,7 @@ export function Hub(): ReactElement {
               ))}
             </ul>
           ) : (
-            <Loader label="Загрузка…" />
+            <Loader label={words.loading} />
           )}
           <div className="kr-answer">
             <div className="kr-row">
@@ -172,7 +227,7 @@ export function Hub(): ReactElement {
                   void share();
                 }}
               >
-                Поделиться
+                {words.share}
               </Button>
             </div>
             <p className="pb-body" role="status">
@@ -181,7 +236,7 @@ export function Hub(): ReactElement {
             {fallback === null ? null : (
               <div className="kr-field">
                 <label className="pb-caption" htmlFor="hub-share-text">
-                  Скопируйте результаты вручную
+                  {words.manual}
                 </label>
                 <textarea
                   id="hub-share-text"
@@ -193,26 +248,31 @@ export function Hub(): ReactElement {
               </div>
             )}
           </div>
-          <p className="pb-body">
-            <Link className="kr-link" to="/inspirations">
-              Игры других авторов, которые меня вдохновляют
-            </Link>
-          </p>
-          <p className="pb-body">
-            <Link className="kr-link" to="/devlog">
-              Что нового: изменения в играх по дням
-            </Link>
-          </p>
+          {english ? null : (
+            <>
+              <p className="pb-body">
+                <Link className="kr-link" to="/inspirations">
+                  Игры других авторов, которые меня вдохновляют
+                </Link>
+              </p>
+              <p className="pb-body">
+                <Link className="kr-link" to="/devlog">
+                  Что нового: изменения в играх по дням
+                </Link>
+              </p>
+            </>
+          )}
         </main>
         <footer className="kr-hub__foot pb-body">
-          <span>Сделал</span>
+          <span>{words.madeBy}</span>
           <a
             className="kr-link"
             href={`${LIVE_SITE}/me/`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Амаль Имангулов<span className="sr-only"> (в новой вкладке)</span>
+            {AUTHORS.amal[lang]}
+            <span className="sr-only">{words.newTab}</span>
           </a>
           <a
             className="kr-link"
@@ -220,7 +280,8 @@ export function Hub(): ReactElement {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Татьяна Придченко<span className="sr-only"> (в новой вкладке)</span>
+            {AUTHORS.tatiana[lang]}
+            <span className="sr-only">{words.newTab}</span>
           </a>
           <a
             className="kr-link"
@@ -228,7 +289,7 @@ export function Hub(): ReactElement {
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub<span className="sr-only"> (в новой вкладке)</span>
+            GitHub<span className="sr-only">{words.newTab}</span>
           </a>
           <a
             className="kr-link"
@@ -236,9 +297,10 @@ export function Hub(): ReactElement {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Конфиденциальность<span className="sr-only"> (в новой вкладке)</span>
+            {words.privacy}
+            <span className="sr-only">{words.newTab}</span>
           </a>
-          <AnalyticsSwitch />
+          <AnalyticsSwitch lang={lang} />
         </footer>
       </div>
     </div>
@@ -248,9 +310,12 @@ export function Hub(): ReactElement {
 /**
  * Footer switch for usage statistics (PostHog) in this browser, as the privacy page promises.
  *
+ * @param props - Language of the button.
+ * @param props.lang - Language.
  * @returns The button.
  */
-function AnalyticsSwitch(): ReactElement {
+function AnalyticsSwitch(props: { lang: Lang }): ReactElement {
+  const words = WORDS[props.lang];
   const [off, setOff] = useState(analyticsOff);
   return (
     <button
@@ -262,7 +327,7 @@ function AnalyticsSwitch(): ReactElement {
         setOff(!off);
       }}
     >
-      {off ? "Статистика выключена, включить" : "Не собирать статистику"}
+      {off ? words.analyticsOff : words.analyticsOn}
     </button>
   );
 }

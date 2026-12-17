@@ -226,6 +226,60 @@ const LESSONS = new Map<string, Lesson>(
   }),
 );
 
+const TRAIN_TRACKS_EN: Lesson = {
+  steps: [
+    {
+      bad: "The top row and the right column each have three track pieces.",
+      good: "The line is built. The real board is bigger, the rule is the same.",
+      prompt: "Draw the line from one marked cell to the other, from cell to neighbouring cell",
+      say: "The numbers count the track pieces in each row and column.",
+      task: {
+        cols: 3,
+        fixed: [0, 8],
+        kind: "cells",
+        rails: true,
+        rows: 3,
+        target: [0, 1, 2, 5, 8],
+      },
+    },
+    {
+      bad: "No forks.",
+      good: "One line from entrance to exit, with no forks or crossings.",
+      prompt: "Can the line fork?",
+      say: "There is one line.",
+      task: { correct: 1, kind: "choice", options: ["Yes, as much as it likes", "No, it is one line"] },
+    },
+  ],
+};
+
+const BATTLESHIPS_EN: Lesson = {
+  steps: [
+    {
+      bad: "The whole ship is in one row: see the numbers on the right.",
+      good: "Ship found. The real game has several.",
+      prompt: "Find the ship of three cells",
+      say: "The numbers count the ship cells in each row and column.",
+      task: { cols: 3, fixed: [], kind: "cells", rows: 3, target: [3, 4, 5] },
+    },
+    {
+      bad: "Ships do not touch.",
+      good: "Every ship is surrounded by water, diagonally too.",
+      prompt: "Can ships touch each other?",
+      say: "Ships stand apart.",
+      task: { correct: 0, kind: "choice", options: ["No, not even at the corners", "Yes, side by side"] },
+    },
+  ],
+};
+
+/** Lessons of the English interface (`src/lib/lang.ts`). */
+const EN_LESSONS = new Map<string, Lesson>(
+  Object.entries({
+    "anagram-daily": ANAGRAM_DAILY,
+    battleships: BATTLESHIPS_EN,
+    "train-tracks": TRAIN_TRACKS_EN,
+  }),
+);
+
 /** Ids of the games that have an interactive lesson. */
 export const LESSON_GAMES: ReadonlyArray<string> = [...LESSONS.keys()];
 
@@ -233,8 +287,12 @@ export const LESSON_GAMES: ReadonlyArray<string> = [...LESSONS.keys()];
  * Finds the interactive «Как играть» of a game.
  *
  * @param game - Game id, as on the hub.
+ * @param lang - Language of the game's interface; the English lessons cover the English games.
  * @returns The lesson, or null when the game only has written rules.
  */
-export function lessonOf(game: string): Lesson | null {
+export function lessonOf(game: string, lang = "ru"): Lesson | null {
+  if (lang === "en") {
+    return EN_LESSONS.get(game) ?? null;
+  }
   return LESSONS.get(game) ?? null;
 }

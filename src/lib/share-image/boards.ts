@@ -1,25 +1,39 @@
 import { formatPlayTime } from "@/lib/game/timer";
 import type { FleetDay } from "@/lib/games/battleships";
 import type { TrackDay } from "@/lib/games/train-tracks";
-import { hubGame } from "@/lib/hub/games";
+import { hubGame, localGame } from "@/lib/hub/games";
+import type { Lang } from "@/lib/lang";
 
 import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
   gameId: "train-tracks" | "battleships",
-  input: { dayIndex: number; elapsedMs: number; leading: boolean; rows: number; cols: number },
+  input: {
+    dayIndex: number;
+    elapsedMs: number;
+    lang?: Lang;
+    leading: boolean;
+    rows: number;
+    cols: number;
+  },
   caption: string,
 ): ShareCard["frame"] {
-  const game = hubGame(gameId);
+  const lang = input.lang ?? "ru";
+  const en = lang === "en";
+  const game = localGame(hubGame(gameId), lang);
+  let headline = en ? "Solved" : "Решено";
+  if (input.elapsedMs > 0) {
+    headline = formatPlayTime(input.elapsedMs);
+  }
   return {
     caption,
-    headline: input.elapsedMs > 0 ? formatPlayTime(input.elapsedMs) : "Решено",
-    leaderLabel: leaderLabel("ru"),
+    headline,
+    leaderLabel: leaderLabel(lang),
     leading: input.leading,
     link: shareLink(game.path),
-    note: `поле ${String(input.rows)}×${String(input.cols)}`,
-    subtitle: daySubtitle(game.anchor, input.dayIndex, "ru"),
+    note: `${en ? "board" : "поле"} ${String(input.rows)}×${String(input.cols)}`,
+    subtitle: daySubtitle(game.anchor, input.dayIndex, lang),
     title: game.name,
     tone: "text",
   };
@@ -33,6 +47,7 @@ function boardFrame(
  * @param input.day - The puzzle.
  * @param input.dayIndex - Day index.
  * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
  * @param input.leading - Whether the player tops the table of the day so far.
  * @returns The picture's data.
  */
@@ -40,6 +55,7 @@ export function tracksCard(input: {
   day: Readonly<TrackDay>;
   dayIndex: number;
   elapsedMs: number;
+  lang?: Lang;
   leading: boolean;
 }): ShareCard {
   const { day } = input;
@@ -49,7 +65,7 @@ export function tracksCard(input: {
     frame: boardFrame(
       "train-tracks",
       { ...input, cols: day.cols, rows: day.rows },
-      "Дорога построена",
+      input.lang === "en" ? "The line is built" : "Дорога построена",
     ),
     hero: {
       colClues: [...day.colClues],
@@ -72,6 +88,7 @@ export function tracksCard(input: {
  * @param input.day - The puzzle.
  * @param input.dayIndex - Day index.
  * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
  * @param input.leading - Whether the player tops the table of the day so far.
  * @returns The picture's data.
  */
@@ -79,19 +96,25 @@ export function fleetCard(input: {
   day: Readonly<FleetDay>;
   dayIndex: number;
   elapsedMs: number;
+  lang?: Lang;
   leading: boolean;
 }): ShareCard {
   const { day } = input;
+  const en = input.lang === "en";
   return {
     mascot: { game: "battleships", mood: "good" },
     fileName: `battleships-${String(input.dayIndex)}.png`,
-    frame: boardFrame("battleships", { ...input, cols: day.cols, rows: day.rows }, "Флот найден"),
+    frame: boardFrame(
+      "battleships",
+      { ...input, cols: day.cols, rows: day.rows },
+      en ? "Fleet found" : "Флот найден",
+    ),
     hero: {
       colClues: [...day.colClues],
       cols: day.cols,
       exits: [],
       fleet: day.fleet.toSorted((left, right) => right - left),
-      fleetLabel: "Флот",
+      fleetLabel: en ? "Fleet" : "Флот",
       kind: "fleet",
       rowClues: [...day.rowClues],
       rows: day.rows,

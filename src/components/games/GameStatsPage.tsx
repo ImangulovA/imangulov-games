@@ -10,6 +10,7 @@ import { dayIndexSince } from "@/lib/game/calendar";
 import { loadProgress } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
 import { formatPlayTime } from "@/lib/game/timer";
+import { useGameLang } from "@/hooks/use-lang";
 import { hubGame } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 import type { LegacyRecord } from "@/lib/legacy/storage";
@@ -167,7 +168,7 @@ export interface GameStatsPageProps {
 export function GameStatsPage(props: GameStatsPageProps): ReactElement {
   const game = hubGame(props.game);
   const spec = RESULTS_GAMES.get(game.id);
-  const words = WORDS.get(spec?.lang ?? "ru");
+  const words = WORDS.get(useGameLang(game.id));
   const [saved, setSaved] = useState<{ records: ReadonlyMap<number, LegacyRecord>; progress: Progress } | null>(
     null,
   );

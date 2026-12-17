@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/lang";
+
 /** Russian word forms and dates of the account pages. */
 
 const HUNDRED = 100;
@@ -33,12 +35,13 @@ export function plural(count: number, one: string, few: string, many: string): s
  *
  * @param ms - Moment in ms since epoch.
  * @param now - Current time.
+ * @param lang - Language of the interface: English prints «5 December».
  * @returns The date.
  */
-export function shortDate(ms: number, now: number = Date.now()): string {
+export function shortDate(ms: number, now: number = Date.now(), lang: Lang = "ru"): string {
   const date = new Date(ms);
   const sameYear = date.getFullYear() === new Date(now).getFullYear();
   return date
-    .toLocaleDateString("ru-RU", sameYear ? { day: "numeric", month: "long" } : { day: "numeric", month: "long", year: "numeric" })
+    .toLocaleDateString(lang === "en" ? "en-GB" : "ru-RU", sameYear ? { day: "numeric", month: "long" } : { day: "numeric", month: "long", year: "numeric" })
     .replace(/\s*г\.$/u, "");
 }

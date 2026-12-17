@@ -21,6 +21,7 @@ export interface DayNavProps {
 }
 
 const RU_OTHER_GAMES = "Сыграть в другие игры дня";
+const EN_OTHER_GAMES = "Play the other daily games";
 
 /**
  * Buttons at the end of a day, two rows of two: the same game for the day before and, once it opens, the day after;
@@ -72,7 +73,7 @@ export function DayNav(props: DayNavProps): ReactElement {
           </Link>
         )}
         <Link className={button} to="/">
-          {props.otherGames ?? RU_OTHER_GAMES}
+          {props.otherGames ?? (lang === "en" ? EN_OTHER_GAMES : RU_OTHER_GAMES)}
         </Link>
       </div>
     </div>

@@ -12,9 +12,9 @@ import { entryOf, streakOf } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
 import { LIVE_SITE } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
+import type { Lang } from "@/lib/lang";
 
 const WEEK = 7;
-const SHORT_DATE = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" });
 
 interface StripDay {
   /** Day index. */
@@ -28,23 +28,25 @@ interface StripDay {
 }
 
 function lastWeek(
+  lang: Lang,
   game: Readonly<HubGame>,
   player: Readonly<Player>,
   progress: Readonly<Progress>,
   today: number,
 ): Array<StripDay> {
+  const shortDate = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long" });
   return Array.from({ length: WEEK }, (_, offset) => {
     const index = today - (WEEK - 1) + offset;
     if (!game.local) {
       const entry = entryOf(progress, game.id, index);
-      const date = SHORT_DATE.format(dateSince(game.anchor, index));
+      const date = shortDate.format(dateSince(game.anchor, index));
       if (entry === null) {
         return { date, detail: "", index, state: "todo" };
       }
       return { date, detail: entry.summary, index, state: entry.finished ? "done" : "progress" };
     }
     const record = game.local ? recordOf(player, index) : null;
-    const date = SHORT_DATE.format(dateSince(game.anchor, index));
+    const date = shortDate.format(dateSince(game.anchor, index));
     if (record !== null && isFinished(record)) {
       const detail = `${formatPoints(pointsOf(record.results))}/${String(record.results.length)}`;
       return { date, detail, index, state: "done" };
@@ -62,7 +64,42 @@ function keepOwnTarget(event: MouseEvent<HTMLDivElement>): void {
   event.stopPropagation();
 }
 
-const STATE_WORDS = { done: "сыграно", progress: "начато", todo: "не сыграно" };
+const WORDS = {
+  en: {
+    archive: "Archive",
+    newGame: "New",
+    newTab: " (opens in a new tab)",
+    play: "Play",
+    played: (detail: string) => `Played · ${detail}`,
+    resume: "Continue",
+    started: "Started",
+    states: { done: "played", progress: "started", todo: "not played" },
+    streak: (streak: number, played: number) => (
+      <>
+        Streak: <strong>{streak}</strong> · days played: <strong>{played}</strong>
+      </>
+    ),
+    todo: "Not played today yet",
+    week: "Last seven days",
+  },
+  ru: {
+    archive: "Архив",
+    newGame: "Новая",
+    newTab: " (в новой вкладке)",
+    play: "Играть",
+    played: (detail: string) => `Сыграно · ${detail}`,
+    resume: "Продолжить",
+    started: "Начато",
+    states: { done: "сыграно", progress: "начато", todo: "не сыграно" },
+    streak: (streak: number, played: number) => (
+      <>
+        Серия: <strong>{streak}</strong> {daysWord(streak)} · сыграно дней: <strong>{played}</strong>
+      </>
+    ),
+    todo: "Сегодня ещё не сыграно",
+    week: "Последние семь дней",
+  },
+};
 
 export interface GameCardProps {
   /** The game. */
@@ -75,6 +112,8 @@ export interface GameCardProps {
   stats: Stats;
   /** Current time in ms since epoch. */
   now: number;
+  /** Language of the card; Russian when left out. */
+  lang?: Lang;
 }
 
 /**
@@ -85,22 +124,24 @@ export interface GameCardProps {
  */
 export function GameCard(props: GameCardProps): ReactElement {
   const { game, player, progress, stats, now } = props;
+  const lang = props.lang ?? "ru";
+  const words = WORDS[lang];
   const today = dayIndexSince(game.anchor, now);
-  const week = lastWeek(game, player, progress, today);
+  const week = lastWeek(lang, game, player, progress, today);
   const current = week.at(-1);
   const state = current?.state ?? "todo";
-  let status = "Сегодня ещё не сыграно";
+  let status = words.todo;
   if (state === "done") {
-    status = `Сыграно · ${current?.detail ?? ""}`;
+    status = words.played(current?.detail ?? "");
   } else if (state === "progress") {
-    status = "Начато";
+    status = words.started;
   }
   const taken = useTakenDays(game.id, progress);
   const streak = game.local ? stats.streak : streakOf(progress, game.id, today, taken);
   const played = game.local
     ? Object.values(player.days).filter((record) => isStarted(record)).length
     : Object.keys(progress.days[game.id] ?? {}).length;
-  const playLabel = state === "todo" ? "Играть" : "Продолжить";
+  const playLabel = state === "todo" ? words.play : words.resume;
   const titleId = `game-${game.id}`;
   const navigate = useNavigate();
   const route = game.route;
@@ -126,7 +167,7 @@ export function GameCard(props: GameCardProps): ReactElement {
         <div className="kr-answer">
           <h2 id={titleId} className="kr-card__title">
             {game.name}
-            {game.isNew ? <span className="kr-badge kr-gamecard__new">Новая</span> : null}
+            {game.isNew ? <span className="kr-badge kr-gamecard__new">{words.newGame}</span> : null}
           </h2>
           <p className="pb-body">{game.tagline}</p>
         </div>
@@ -141,7 +182,7 @@ export function GameCard(props: GameCardProps): ReactElement {
       <p className="pb-body">
         <span className={cx("kr-badge", state === "done" && "kr-badge--win")}>{status}</span>
       </p>
-      <ol className="kr-strip" aria-label="Последние семь дней">
+      <ol className="kr-strip" aria-label={words.week}>
         {week.map((day) => (
           <li
             key={day.index}
@@ -153,16 +194,13 @@ export function GameCard(props: GameCardProps): ReactElement {
           >
             <span aria-hidden="true">{day.state === "done" ? "✓" : ""}</span>
             <span className="sr-only">
-              {day.date}: {STATE_WORDS[day.state]}
+              {day.date}: {words.states[day.state]}
               {day.detail === "" ? "" : `, ${day.detail}`}
             </span>
           </li>
         ))}
       </ol>
-      <p className="pb-body">
-        Серия: <strong>{streak}</strong> {daysWord(streak)} · сыграно дней:{" "}
-        <strong>{played}</strong>
-      </p>
+      <p className="pb-body">{words.streak(streak, played)}</p>
       <div className="kr-row" onClick={keepOwnTarget}>
         {game.route === null ? (
           <>
@@ -174,7 +212,7 @@ export function GameCard(props: GameCardProps): ReactElement {
               aria-describedby={titleId}
             >
               {playLabel}
-              <span className="sr-only"> (в новой вкладке)</span>
+              <span className="sr-only">{words.newTab}</span>
             </a>
             <a
               className="pb-btn pb-btn--ghost"
@@ -183,8 +221,8 @@ export function GameCard(props: GameCardProps): ReactElement {
               rel="noopener noreferrer"
               aria-describedby={titleId}
             >
-              Архив
-              <span className="sr-only"> (в новой вкладке)</span>
+              {words.archive}
+              <span className="sr-only">{words.newTab}</span>
             </a>
           </>
         ) : (
@@ -202,7 +240,7 @@ export function GameCard(props: GameCardProps): ReactElement {
                 to="/kotoryb/archive"
                 aria-describedby={titleId}
               >
-                Архив
+                {words.archive}
               </Link>
             ) : null}
           </>

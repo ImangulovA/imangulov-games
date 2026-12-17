@@ -10,13 +10,119 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/design-system/reading-room/Button";
+import { useLang } from "@/hooks/use-lang";
 import { displayName, sendSignInLink, signInWithGoogle } from "@/lib/account/client";
 import type { AccountState } from "@/lib/account/client";
 import type { EmailPrefs } from "@/lib/account/friends";
+import type { Lang } from "@/lib/lang";
 
 import { RulesList } from "./RulesList";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
+
+interface SignInWords {
+  checkMail: string;
+  resentPrefix: string;
+  sentRest: string;
+  resend: string;
+  otherAddress: string;
+  google: string;
+  orByMail: string;
+  placeholder: string;
+  invalidEmail: string;
+  failed: string;
+  sendLink: string;
+}
+
+interface AccountWords {
+  signIn: string;
+  signInDescription: string;
+  account: string;
+  signedInAs: (name: string) => string;
+  progress: string;
+  stats: string;
+  friends: string;
+  settings: string;
+  signOut: string;
+  emailsTitle: string;
+  emailsDescription: string;
+  emailsLegend: string;
+  emailsFriend: string;
+  emailsNewDay: string;
+  save: string;
+  notNow: string;
+  nudgeDescription: string;
+}
+
+const SIGN_IN_WORDS: Record<Lang, SignInWords> = {
+  en: {
+    checkMail: "Check your email: we sent a sign-in link to",
+    failed: "Could not send it. Try again later.",
+    google: "Sign in with Google",
+    invalidEmail: "Enter an email address, for example you@example.com.",
+    orByMail: "Or by email",
+    otherAddress: "Another address",
+    placeholder: "you@example.com",
+    resend: "Send again",
+    resentPrefix: "Sent again. ",
+    sendLink: "Send the link",
+    sentRest: "The email arrives within a minute. Not there? Check Spam. The link works for 15 minutes.",
+  },
+  ru: {
+    checkMail: "Проверьте почту: мы отправили ссылку для входа на",
+    failed: "Не получилось отправить. Попробуйте позже.",
+    google: "Войти через Google",
+    invalidEmail: "Введите адрес почты, например вы@example.com.",
+    orByMail: "Или по почте",
+    otherAddress: "Другой адрес",
+    placeholder: "вы@example.com",
+    resend: "Отправить ещё раз",
+    resentPrefix: "Отправили ещё раз. ",
+    sendLink: "Прислать ссылку",
+    sentRest: "Письмо придёт в течение минуты. Нет письма? Загляните в «Спам». Ссылка действует 15 минут.",
+  },
+};
+
+const ACCOUNT_WORDS: Record<Lang, AccountWords> = {
+  en: {
+    account: "Account",
+    emailsDescription: "We have not emailed you and will not without your permission.",
+    emailsFriend: "When someone adds me as a friend",
+    emailsLegend: "What we may write about:",
+    emailsNewDay: "When a new day comes out in my games",
+    emailsTitle: "Emails from us",
+    friends: "Friends",
+    notNow: "Not now",
+    nudgeDescription: "With an account you can add friends, compare results and play on different devices.",
+    progress: "Your progress and streaks are saved on all your devices.",
+    save: "Save",
+    settings: "Settings",
+    signIn: "Sign in",
+    signInDescription: "Your history and streaks will be saved on all your devices.",
+    signOut: "Sign out",
+    signedInAs: (name) => `You are signed in as ${name}.`,
+    stats: "Statistics",
+  },
+  ru: {
+    account: "Аккаунт",
+    emailsDescription: "Мы не присылали вам писем и не будем присылать без вашего разрешения.",
+    emailsFriend: "Когда меня добавили в друзья",
+    emailsLegend: "О чём можно написать:",
+    emailsNewDay: "Когда вышел новый день в моих играх",
+    emailsTitle: "Письма от нас",
+    friends: "Друзья",
+    notNow: "Не сейчас",
+    nudgeDescription: "С аккаунтом можно добавлять друзей, сравнивать результаты и играть на разных устройствах.",
+    progress: "Прогресс и серии сохраняются на всех ваших устройствах.",
+    save: "Сохранить",
+    settings: "Настройки",
+    signIn: "Войти",
+    signInDescription: "История и серии сохранятся на всех ваших устройствах.",
+    signOut: "Выйти",
+    signedInAs: (name) => `Вы вошли как ${name}.`,
+    stats: "Статистика",
+  },
+};
 
 interface DialogProps {
   /** Whether the dialog is open. */
@@ -101,26 +207,30 @@ function SentNote({
   onResend: () => void;
   onOther: () => void;
 }): ReactElement {
+  const { lang } = useLang();
+  const words = SIGN_IN_WORDS[lang];
   return (
     <div className="kr-stack">
       <p className="pb-body" role="status">
-        Проверьте почту: мы отправили ссылку для входа на <strong>{to}</strong>.
+        {words.checkMail} <strong>{to}</strong>.
       </p>
       <p className="pb-body pb-muted">
-        {resent ? "Отправили ещё раз. " : ""}Письмо придёт в течение минуты. Нет письма? Загляните в
-        «Спам». Ссылка действует 15 минут.
+        {resent ? words.resentPrefix : ""}
+        {words.sentRest}
       </p>
       <Button variant="secondary" fullWidth disabled={busy} onClick={onResend}>
-        Отправить ещё раз
+        {words.resend}
       </Button>
       <Button variant="ghost" onClick={onOther}>
-        Другой адрес
+        {words.otherAddress}
       </Button>
     </div>
   );
 }
 
 function SignInForm(): ReactElement {
+  const { lang } = useLang();
+  const words = SIGN_IN_WORDS[lang];
   const [email, setEmail] = useState("");
   const [invalid, setInvalid] = useState(false);
   const [sending, setSending] = useState<Sending>("idle");
@@ -173,11 +283,11 @@ function SignInForm(): ReactElement {
         }}
       >
         <GoogleLogo />
-        Войти через Google
+        {words.google}
       </button>
       <form className="kr-field" onSubmit={send} noValidate>
         <label className="pb-caption" htmlFor="signin-email">
-          Или по почте
+          {words.orByMail}
         </label>
         <input
           id="signin-email"
@@ -185,7 +295,7 @@ function SignInForm(): ReactElement {
           type="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="вы@example.com"
+          placeholder={words.placeholder}
           value={email}
           aria-invalid={invalid}
           aria-describedby={invalid ? "signin-email-error" : undefined}
@@ -196,16 +306,16 @@ function SignInForm(): ReactElement {
         />
         {invalid ? (
           <p id="signin-email-error" className="kr-error" role="alert">
-            Введите адрес почты, например вы@example.com.
+            {words.invalidEmail}
           </p>
         ) : null}
         {sending === "failed" ? (
           <p className="kr-error" role="alert">
-            Не получилось отправить. Попробуйте позже.
+            {words.failed}
           </p>
         ) : null}
         <Button type="submit" fullWidth disabled={sending === "sending"}>
-          Прислать ссылку
+          {words.sendLink}
         </Button>
       </form>
     </div>
@@ -228,34 +338,32 @@ export interface AccountDialogProps extends DialogProps {
  */
 export function AccountDialog(props: AccountDialogProps): ReactElement {
   const { account, onSignOut } = props;
+  const { lang } = useLang();
+  const words = ACCOUNT_WORDS[lang];
   if (account.user === null) {
     return (
-      <Shell
-        {...props}
-        title="Войти"
-        description="История и серии сохранятся на всех ваших устройствах."
-      >
+      <Shell {...props} title={words.signIn} description={words.signInDescription}>
         <SignInForm />
       </Shell>
     );
   }
   return (
-    <Shell {...props} title="Аккаунт" description={`Вы вошли как ${displayName(account)}.`}>
+    <Shell {...props} title={words.account} description={words.signedInAs(displayName(account, lang))}>
       <div className="kr-stack">
-        <p className="pb-body">Прогресс и серии сохраняются на всех ваших устройствах.</p>
+        <p className="pb-body">{words.progress}</p>
         <div className="kr-links">
           <Link className="kr-link" to="/u/stats">
-            Статистика
+            {words.stats}
           </Link>
           <Link className="kr-link" to="/u/friends">
-            Друзья
+            {words.friends}
           </Link>
           <Link className="kr-link" to="/u/settings">
-            Настройки
+            {words.settings}
           </Link>
         </div>
         <Button variant="secondary" onClick={onSignOut}>
-          Выйти
+          {words.signOut}
         </Button>
       </div>
     </Shell>
@@ -279,18 +387,20 @@ export interface EmailConsentDialogProps extends DialogProps {
  */
 export function EmailConsentDialog(props: EmailConsentDialogProps): ReactElement {
   const { onSave, onLater, busy } = props;
+  const { lang } = useLang();
+  const words = ACCOUNT_WORDS[lang];
   const [friend, setFriend] = useState(false);
   const [newDay, setNewDay] = useState(false);
   return (
     <Shell
       {...props}
       onClose={onLater}
-      title="Письма от нас"
-      description="Мы не присылали вам писем и не будем присылать без вашего разрешения."
+      title={words.emailsTitle}
+      description={words.emailsDescription}
     >
       <div className="kr-stack">
         <fieldset className="kr-field kr-checks">
-          <legend className="pb-body">О чём можно написать:</legend>
+          <legend className="pb-body">{words.emailsLegend}</legend>
           <label className="kr-check">
             <input
               type="checkbox"
@@ -299,7 +409,7 @@ export function EmailConsentDialog(props: EmailConsentDialogProps): ReactElement
                 setFriend(event.target.checked);
               }}
             />
-            <span className="pb-body">Когда меня добавили в друзья</span>
+            <span className="pb-body">{words.emailsFriend}</span>
           </label>
           <label className="kr-check">
             <input
@@ -309,7 +419,7 @@ export function EmailConsentDialog(props: EmailConsentDialogProps): ReactElement
                 setNewDay(event.target.checked);
               }}
             />
-            <span className="pb-body">Когда вышел новый день в моих играх</span>
+            <span className="pb-body">{words.emailsNewDay}</span>
           </label>
         </fieldset>
         <div className="kr-row">
@@ -321,10 +431,10 @@ export function EmailConsentDialog(props: EmailConsentDialogProps): ReactElement
               onSave({ friend, newDay });
             }}
           >
-            Сохранить
+            {words.save}
           </Button>
           <Button variant="ghost" disabled={busy} onClick={onLater}>
-            Не сейчас
+            {words.notNow}
           </Button>
         </div>
       </div>
@@ -345,18 +455,16 @@ export interface SignUpNudgeDialogProps extends DialogProps {
  */
 export function SignUpNudgeDialog(props: SignUpNudgeDialogProps): ReactElement {
   const { onSignIn, onClose } = props;
+  const { lang } = useLang();
+  const words = ACCOUNT_WORDS[lang];
   return (
-    <Shell
-      {...props}
-      title="Аккаунт"
-      description="С аккаунтом можно добавлять друзей, сравнивать результаты и играть на разных устройствах."
-    >
+    <Shell {...props} title={words.account} description={words.nudgeDescription}>
       <div className="kr-row">
         <Button variant="secondary" className="kr-solid" onClick={onSignIn}>
-          Войти
+          {words.signIn}
         </Button>
         <Button variant="ghost" onClick={onClose}>
-          Не сейчас
+          {words.notNow}
         </Button>
       </div>
     </Shell>
