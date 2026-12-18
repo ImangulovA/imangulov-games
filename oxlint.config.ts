@@ -129,6 +129,8 @@ export default {
     ".vinxi/**",
     ".oj-cache/**",
     "src/routeTree.gen.ts",
+    // Copies of the logic-puzzle prototypes (bun run sync:purgatory); their source is the logic-puzzles sandbox.
+    "public/purgatory/**",
     // Agent tooling folders and the lint setup are not app source.
     ".agent/**",
     ".agents/**",

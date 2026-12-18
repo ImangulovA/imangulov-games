@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Звёздная битва</title>
+<style>
+:root { --ink:#26303b; --muted:#6b7683; --line:#c9d0d8; --bg:#f7f8fa; --accent:#2f6fdb; --bad:#d6403a; --good:#2e9a5b; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+main { max-width:560px; margin:0 auto; padding:14px 14px 40px; }
+h1 { font-size:22px; margin:6px 0 2px; }
+h2 { font-size:17px; margin:18px 0 8px; }
+.sub { color:var(--muted); margin:0 0 12px; font-size:14px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; }
+.card h3 { margin:0 0 6px; font-size:16px; }
+.card p { margin:6px 0; }
+.why { color:#35603f; background:#eaf6ee; border-radius:8px; padding:8px 10px; margin-top:8px; }
+.tier { display:inline-block; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:0 8px; margin-left:6px; vertical-align:middle; }
+.bar { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+button { font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:9px 14px; cursor:pointer; min-height:42px; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+.board { --n:6; display:grid; grid-template-columns:repeat(var(--n),1fr); width:min(100%,460px); margin:10px auto; border:3px solid #26303b; user-select:none; -webkit-user-select:none; touch-action:manipulation; background:#26303b; }
+.cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer; border:0 solid #26303b; border-right-width:1px; border-bottom-width:1px; }
+.cell.rb { border-right-width:3px; } .cell.bb { border-bottom-width:3px; }
+.cell.rb.last-c { border-right-width:0; } .cell.bb.last-r { border-bottom-width:0; }
+.cell.last-c { border-right-width:0; } .cell.last-r { border-bottom-width:0; }
+.cell svg { width:70%; height:70%; }
+.dot { width:16%; height:16%; border-radius:50%; background:#5b6672; }
+.cell.bad { box-shadow:inset 0 0 0 100px rgba(214,64,58,.35); }
+.cell.target { animation:pulse 1.1s ease-in-out infinite; z-index:1; }
+@keyframes pulse { 0%,100% { box-shadow:inset 0 0 0 3px var(--accent); } 50% { box-shadow:inset 0 0 0 6px var(--accent); } }
+.hint { font-size:13px; color:var(--muted); text-align:center; }
+.win { background:#eaf6ee; border:1px solid #9ad0ae; color:#1f6b3d; border-radius:12px; padding:12px; text-align:center; font-weight:600; margin:10px 0; }
+.list { display:flex; flex-wrap:wrap; gap:8px; }
+.list button { width:48px; padding:0; }
+.list button.solved { background:#dff3e6; border-color:#9ad0ae; }
+.progress { color:var(--muted); font-size:14px; }
+.hidden { display:none !important; }
+a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Звёздная битва</h1>
+  <p class="sub" id="sub"></p>
+
+  <section id="v-onboard" class="hidden">
+    <div class="card" id="ob-card"></div>
+    <div id="ob-board-wrap"></div>
+    <p class="hint">Нажатие по кругу: пусто, точка, звезда. Правая кнопка мыши или долгое нажатие: точка.</p>
+    <div class="bar">
+      <button id="ob-reset">Сбросить шаг</button>
+      <button id="ob-next" class="primary" disabled>Дальше</button>
+      <button id="ob-skip">К списку</button>
+    </div>
+  </section>
+
+  <section id="v-list" class="hidden">
+    <p>Расставьте звёзды: в каждой строке, столбце и области столько звёзд, сколько указано, и никакие две не касаются, даже по диагонали.</p>
+    <div class="bar"><button id="go-onboard">Обучение</button></div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="v-play" class="hidden">
+    <div id="play-info" class="progress"></div>
+    <div id="play-board-wrap"></div>
+    <div id="win" class="win hidden">Решено! Все звёзды на местах.</div>
+    <p class="hint">Нажатие по кругу: пусто, точка, звезда. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.</p>
+    <div class="bar">
+      <button id="play-reset">Сбросить</button>
+      <button id="play-list">К списку</button>
+      <button id="play-next" class="primary hidden">Следующая</button>
+    </div>
+  </section>
+</main>
+
+<script src="/purgatory/assets/star-battle/puzzles.js"></script>
+<script src="/purgatory/assets/mascot.js" data-game="star-battle" data-back="/purgatory"></script>
+<script>
+(function () {
+  "use strict";
+  var PUZZLES = window.PUZZLES || [];
+  var ONB = window.ONBOARDING || [];
+  var MS = window.Mascot || {screen: function () {}, feed: function () {}, react: function () {}};
+  function sbState(b, k) {
+    var bad = b.conflicts(), done = 0;
+    [b.counts.rows, b.counts.cols, b.counts.regs].forEach(function (g) {
+      g.forEach(function (l) { if (l.length === k && !l.some(function (p) { return bad[p]; })) done++; });
+    });
+    return {bad: Object.keys(bad).length, good: done};
+  }
+  var COLORS = ["#fbd5dc","#cfe6fa","#fff1b8","#d3efcf","#e2d6f5","#fddcc0","#c6ede8","#e3e3e3","#e6efb8","#ecd9c6"];
+  var DIFF = {easy:"Лёгкие (6x6, по 1 звезде)", medium:"Средние (8x8, по 1 звезде)", hard:"Сложные (10x10, по 2 звезды)"};
+  var STAR_SVG = '<svg viewBox="0 0 24 24"><polygon points="12,2.2 14.9,8.6 21.8,9.3 16.6,14 18.1,20.8 12,17.3 5.9,20.8 7.4,14 2.2,9.3 9.1,8.6" fill="#f2b705" stroke="#8a6500" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  var $ = function (id) { return document.getElementById(id); };
+  var solved = {};
+  try { solved = JSON.parse(localStorage.getItem("sb-solved") || "{}"); } catch (e) {}
+
+  function show(v) {
+    ["v-onboard", "v-list", "v-play"].forEach(function (x) { $(x).classList.toggle("hidden", x !== v); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- board component ---------- */
+  // marks: 0 empty, 1 star, 2 dot
+  function Board(wrap, spec, onChange, targets) {
+    var n = spec.size || spec.regions.length, k = spec.stars;
+    var reg = spec.regions.map(function (r) { return r.split("").map(function (ch) { return ch.charCodeAt(0) - 65; }); });
+    var marks = [];
+    var self = this;
+    var el = document.createElement("div");
+    el.className = "board";
+    el.style.setProperty("--n", n);
+    var cells = [];
+    for (var r = 0; r < n; r++) {
+      marks.push([]);
+      for (var c = 0; c < n; c++) {
+        marks[r].push(0);
+        var d = document.createElement("div");
+        d.className = "cell" + (c === n - 1 ? " last-c" : "") + (r === n - 1 ? " last-r" : "");
+        if (c < n - 1 && reg[r][c] !== reg[r][c + 1]) d.classList.add("rb");
+        if (r < n - 1 && reg[r][c] !== reg[r + 1][c]) d.classList.add("bb");
+        d.style.background = COLORS[reg[r][c] % COLORS.length];
+        d.dataset.r = r; d.dataset.c = c;
+        el.appendChild(d);
+        cells.push(d);
+      }
+    }
+    wrap.innerHTML = "";
+    wrap.appendChild(el);
+
+    function set(r, c, v) { marks[r][c] = v; self.paint(); onChange && onChange(self); }
+    function cycle(r, c) { set(r, c, (marks[r][c] + 1) % 3); }
+    function dotToggle(r, c) { set(r, c, marks[r][c] === 2 ? 0 : 2); }
+
+    var timer = null, longFired = false;
+    el.addEventListener("pointerdown", function (e) {
+      var t = e.target.closest(".cell"); if (!t) return;
+      longFired = false;
+      var r = +t.dataset.r, c = +t.dataset.c;
+      if (e.pointerType === "mouse" && e.button === 2) return;
+      timer = setTimeout(function () { longFired = true; dotToggle(r, c); }, 450);
+    });
+    function cancel() { clearTimeout(timer); }
+    el.addEventListener("pointerleave", cancel);
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("pointerup", function (e) {
+      cancel();
+      var t = e.target.closest(".cell"); if (!t) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (longFired) { longFired = false; return; }
+      cycle(+t.dataset.r, +t.dataset.c);
+    });
+    el.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      var t = e.target.closest(".cell"); if (!t) return;
+      if (e.pointerType === "touch" || longFired) return;
+      dotToggle(+t.dataset.r, +t.dataset.c);
+    });
+
+    this.n = n; this.k = k; this.marks = marks; this.reg = reg;
+    this.reset = function (pre) {
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+        var ch = pre ? pre[r][c] : "_";
+        marks[r][c] = ch === "*" ? 1 : ch === "x" ? 2 : 0;
+      }
+      this.paint();
+    };
+    this.conflicts = function () {
+      var bad = {}, rows = [], cols = [], regs = [], stars = [], i, j;
+      for (i = 0; i < n; i++) { rows.push([]); cols.push([]); regs.push([]); }
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (marks[r][c] === 1) {
+        stars.push([r, c]); rows[r].push([r, c]); cols[c].push([r, c]); regs[reg[r][c]].push([r, c]);
+      }
+      for (i = 0; i < stars.length; i++) for (j = i + 1; j < stars.length; j++) {
+        if (Math.abs(stars[i][0] - stars[j][0]) <= 1 && Math.abs(stars[i][1] - stars[j][1]) <= 1) {
+          bad[stars[i]] = bad[stars[j]] = true;
+        }
+      }
+      [rows, cols, regs].forEach(function (g) {
+        g.forEach(function (list) { if (list.length > k) list.forEach(function (p) { bad[p] = true; }); });
+      });
+      this.stars = stars; this.counts = {rows: rows, cols: cols, regs: regs};
+      return bad;
+    };
+    this.isWon = function () {
+      var bad = this.conflicts();
+      if (Object.keys(bad).length) return false;
+      var ok = function (g) { return g.every(function (l) { return l.length === k; }); };
+      return ok(this.counts.rows) && ok(this.counts.cols) && ok(this.counts.regs);
+    };
+    this.paint = function () {
+      var bad = this.conflicts();
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+        var d = cells[r * n + c], m = marks[r][c];
+        d.innerHTML = m === 1 ? STAR_SVG : m === 2 ? '<div class="dot"></div>' : "";
+        d.classList.toggle("bad", !!bad[[r, c]]);
+        var isT = false;
+        if (targets) targets.forEach(function (t) { if (t.r === r && t.c === c && marks[r][c] !== (t.mark === "star" ? 1 : 2)) isT = true; });
+        d.classList.toggle("target", isT);
+      }
+    };
+    this.reset(spec.pre);
+  }
+
+  /* ---------- onboarding ---------- */
+  var obIdx = 0, obBoard = null;
+  function obDone() {
+    var st = ONB[obIdx];
+    return st.targets.every(function (t) { return obBoard.marks[t.r][t.c] === (t.mark === "star" ? 1 : 2); });
+  }
+  function obRender() {
+    var st = ONB[obIdx];
+    $("sub").textContent = "Обучение: шаг " + (obIdx + 1) + " из " + ONB.length;
+    var card = $("ob-card");
+    card.innerHTML = "";
+    var h = document.createElement("h3");
+    h.textContent = st.title;
+    var tier = document.createElement("span");
+    tier.className = "tier"; tier.textContent = "уровень " + st.tier;
+    h.appendChild(tier);
+    var p = document.createElement("p"); p.textContent = st.text;
+    var why = document.createElement("div"); why.className = "why hidden"; why.id = "ob-why"; why.textContent = st.why;
+    card.appendChild(h); card.appendChild(p); card.appendChild(why);
+    MS.screen("tutorial");
+    obBoard = new Board($("ob-board-wrap"), st, obChanged, st.targets);
+    obChanged();
+    $("ob-next").textContent = obIdx === ONB.length - 1 ? "К списку головоломок" : "Дальше";
+  }
+  function obChanged() {
+    var done = obDone();
+    var hit = ONB[obIdx].targets.filter(function (t) { return obBoard.marks[t.r][t.c] === (t.mark === "star" ? 1 : 2); }).length;
+    MS.feed({bad: Object.keys(obBoard.conflicts()).length, good: hit, win: done});
+    $("ob-next").disabled = !done;
+    var w = $("ob-why"); if (w) w.classList.toggle("hidden", !done);
+  }
+  function startOnboard() { obIdx = 0; show("v-onboard"); obRender(); }
+  $("ob-reset").onclick = function () { obBoard.reset(ONB[obIdx].pre); obChanged(); };
+  $("ob-next").onclick = function () {
+    if (obIdx < ONB.length - 1) { obIdx++; obRender(); window.scrollTo(0, 0); } else showList();
+  };
+  $("ob-skip").onclick = function () { showList(); };
+  $("go-onboard").onclick = startOnboard;
+
+  /* ---------- list ---------- */
+  function showList() {
+    MS.screen("list");
+    $("sub").textContent = "Выберите головоломку";
+    var g = $("groups"); g.innerHTML = "";
+    ["easy", "medium", "hard"].forEach(function (d) {
+      var items = PUZZLES.map(function (p, i) { return [p, i]; }).filter(function (x) { return x[0].difficulty === d; });
+      var cnt = items.filter(function (x) { return solved[x[0].id]; }).length;
+      var h = document.createElement("h2"); h.textContent = DIFF[d] + " (решено " + cnt + " из " + items.length + ")";
+      var box = document.createElement("div"); box.className = "list";
+      items.forEach(function (x, j) {
+        var b = document.createElement("button");
+        b.textContent = j + 1;
+        b.className = solved[x[0].id] ? "solved" : "";
+        b.dataset.id = x[0].id;
+        b.onclick = function () { openPuzzle(x[1]); };
+        box.appendChild(b);
+      });
+      g.appendChild(h); g.appendChild(box);
+    });
+    show("v-list");
+  }
+
+  /* ---------- play ---------- */
+  var cur = -1, pBoard = null;
+  function openPuzzle(i) {
+    cur = i;
+    var p = PUZZLES[i];
+    var num = PUZZLES.filter(function (q, j) { return q.difficulty === p.difficulty && j <= i; }).length;
+    $("sub").textContent = "Головоломка " + p.size + "x" + p.size;
+    $("play-info").textContent = (p.difficulty === "easy" ? "Лёгкая" : p.difficulty === "medium" ? "Средняя" : "Сложная") +
+      " № " + num + ". По " + p.stars + " " + (p.stars === 1 ? "звезде" : "звезды") + " в каждой строке, столбце и области.";
+    $("win").classList.add("hidden");
+    $("play-next").classList.add("hidden");
+    MS.screen("game");
+    pBoard = new Board($("play-board-wrap"), p, playChanged, null);
+    MS.feed(sbState(pBoard, p.stars));
+    show("v-play");
+  }
+  function playChanged() {
+    var won = pBoard.isWon();
+    var st = sbState(pBoard, PUZZLES[cur].stars); st.win = won; MS.feed(st);
+    $("win").classList.toggle("hidden", !won);
+    $("play-next").classList.toggle("hidden", !(won && cur < PUZZLES.length - 1));
+    if (won) {
+      solved[PUZZLES[cur].id] = true;
+      try { localStorage.setItem("sb-solved", JSON.stringify(solved)); } catch (e) {}
+    }
+  }
+  $("play-reset").onclick = function () { pBoard.reset(null); playChanged(); };
+  $("play-list").onclick = showList;
+  $("play-next").onclick = function () { openPuzzle(cur + 1); };
+
+  /* test hooks */
+  window.sbApplySolution = function () {
+    var p = PUZZLES[cur];
+    pBoard.reset(p.solution.map(function (row) { return row.replace(/\./g, "_"); }));
+    playChanged();
+  };
+  window.sbOpenPuzzle = openPuzzle;
+
+  if (ONB.length) startOnboard(); else showList();
+})();
+</script>
+</body>
+</html>

@@ -25,6 +25,12 @@ Font: Onest 400/500/800/900 is self-hosted from @fontsource/onest, imported in s
   --pb-game-train-tracks: #D3EEDB;
   --pb-game-battleships: #CDEDE6;
   --pb-game-kotoryb: #FBF1C7;
+  /* Logic puzzles on /purgatory (test hub), one pastel per mascot. */
+  --pb-game-akari: #FBE6A6;
+  --pb-game-nurikabe: #E7E2D8;
+  --pb-game-kakuro: #E3ECCB;
+  --pb-game-star-battle: #D8DEF4;
+  --pb-game-troix: #F6DDE6;
 
   --pb-font: "Onest", system-ui, sans-serif;
   --pb-fs-title: 38px;

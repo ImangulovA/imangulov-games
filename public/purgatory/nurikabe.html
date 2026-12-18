@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нурикаби</title>
+<style>
+:root{--bg:#f6f5f1;--ink:#1d1d1f;--muted:#66666c;--line:#cfcbc0;--wall:#26282c;--acc:#2f6fed;--bad:#d64545;--ok:#2e8b57;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:16px 0 8px}
+p{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.rules{margin:6px 0 0;padding-left:20px}
+.rules li{margin:3px 0}
+.board-wrap{display:flex;justify-content:center;margin:14px 0}
+.board{display:grid;gap:2px;background:var(--line);padding:2px;border-radius:6px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cell{width:var(--cs);height:var(--cs);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--cs)*.52);cursor:pointer;position:relative}
+.cell.clue{background:#e8eefc;cursor:default}
+.cell.black{background:var(--wall)}
+.cell.dot::after{content:"";width:22%;height:22%;border-radius:50%;background:#7b8089}
+.cell.ctx{box-shadow:inset 0 0 0 3px #e3b341}
+.cell.bad{box-shadow:inset 0 0 0 3px var(--bad)}
+.cell.black.bad{background:#8b2d2d}
+.cell.hl{outline:3px solid var(--acc);outline-offset:-3px;animation:pulse 1s infinite}
+.cell.shake{animation:shake .25s}
+@keyframes pulse{50%{outline-color:rgba(47,111,237,.25)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.say{background:#eef3ff;border:1px solid #c9d7f7;border-radius:10px;padding:10px 12px;min-height:3.2em}
+.say.done{background:#e9f6ee;border-color:#b7dfc6}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.grid-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid-list button{padding:8px 0;font-weight:600}
+.grid-list button.solved{background:#e9f6ee;border-color:#b7dfc6}
+.grid-list button.solved::after{content:" \2713";color:var(--ok)}
+.win{background:#e9f6ee;border:1px solid #b7dfc6;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600;color:#1e6b43}
+.steps{font-size:14px;color:var(--muted);margin-bottom:4px}
+a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;font:inherit;min-height:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="tutorial" type="application/json">[{"title": "Единица и готовый остров", "grid": [".1.", "...", "1.1"], "pre": ["...", "...", "..."], "intro": "Цифра 1 означает остров из одной клетки. Белых клеток рядом с ней больше быть не может, поэтому все её соседи чёрные. То же верно для любого готового острова: когда в нём набралось столько клеток, сколько написано в числе, все соседи острова становятся чёрными.", "moves": [{"r": 1, "c": 1, "v": "b", "say": "Клетка прямо под верхней единицей. Единица уже готовый остров, значит её сосед чёрный. Нажмите на подсвеченную клетку один раз.", "ctx": []}, {"r": 0, "c": 0, "v": "b", "say": "Слева от верхней единицы. Тоже сосед готового острова: чёрная.", "ctx": []}, {"r": 0, "c": 2, "v": "b", "say": "Справа от верхней единицы: чёрная. Верхняя единица теперь окружена.", "ctx": []}, {"r": 1, "c": 0, "v": "b", "say": "Над левой нижней единицей: сосед, значит чёрная.", "ctx": []}, {"r": 2, "c": 1, "v": "b", "say": "Между двумя нижними единицами. Она сосед обеих, чёрная.", "ctx": []}, {"r": 1, "c": 2, "v": "b", "say": "Над правой нижней единицей: чёрная. Это последняя клетка.", "ctx": []}], "done": "Готово. Вокруг каждой единицы чёрная стена, и все чёрные клетки соединены в одну группу.", "solution": ["#1#", "###", "1#1"]}, {"title": "Клетка между двумя числами и недостижимые клетки", "grid": ["2..", "...", "2.."], "pre": ["...", "...", "..."], "intro": "Клетка, которая касается двух разных островов с числами, должна быть чёрной: иначе острова сольются в один. Ещё одно правило: если клетка слишком далека от каждого числа, ни один остров до неё не дорастёт, и она тоже чёрная.", "moves": [{"r": 1, "c": 0, "v": "b", "say": "Эта клетка касается обеих двоек (подсвечены жёлтым). Если сделать её белой, два острова станут одним. Закрасьте её.", "ctx": [[0, 0], [2, 0]]}, {"r": 0, "c": 2, "v": "b", "say": "Двойке нужна ещё одна клетка, то есть она дотянется только на один шаг от числа. До этой клетки от любой двойки два шага. Недостижима: чёрная.", "ctx": []}, {"r": 1, "c": 1, "v": "b", "say": "От обеих двоек два шага, а острову доступен только один. Чёрная.", "ctx": []}, {"r": 1, "c": 2, "v": "b", "say": "Ещё дальше от двоек. Чёрная.", "ctx": []}, {"r": 2, "c": 2, "v": "b", "say": "От нижней двойки два шага. Чёрная. После этого головоломка решена.", "ctx": []}], "done": "Готово. Остальные клетки (рядом с двойками) остаются белыми: они достраивают острова.", "solution": ["2.#", "###", "2.#"]}, {"title": "Запрет квадрата 2x2", "grid": ["2..", "...", "1.1"], "pre": ["..#", "###", ".#."], "intro": "Чёрные клетки не могут занимать квадрат 2x2 целиком. Если в таком квадрате уже три чёрные клетки, четвёртая обязана быть белой. Чёрные клетки на этом поле уже расставлены по приёмам из шагов 1 и 2.", "moves": [{"r": 0, "c": 1, "v": "w", "say": "Посмотрите на квадрат 2x2 в правом верхнем углу: три его клетки чёрные (подсвечены жёлтым). Четвёртая клетка не может быть чёрной, иначе получится запрещённый квадрат. Значит она белая. Нажмите на неё два раза: первый раз чёрная, второй раз точка (точка означает белую).", "ctx": [[0, 2], [1, 1], [1, 2]]}], "done": "Готово. Белая клетка достраивает остров 2 (двойка и клетка рядом с ней). Решение найдено.", "solution": ["2.#", "###", "1#1"]}, {"title": "Единственный выход", "grid": ["1..1", ".1..", "....", "1.3."], "pre": [".##.", "#.##", "##..", ".#.."], "intro": "Связность даёт два вывода. Первый: если чёрная группа может выйти к остальной стене только через одну клетку, эта клетка чёрная. Второй: если острову ещё нужны клетки, а путь для роста только один, эта клетка белая.", "moves": [{"r": 2, "c": 2, "v": "b", "say": "Левая чёрная группа (подсвечена жёлтым) отрезана от остальной стены. Свободная клетка рядом с ней только одна, эта. Через неё группа и выходит к стене, значит она чёрная.", "ctx": [[1, 0], [2, 0], [2, 1], [3, 1]]}, {"r": 3, "c": 3, "v": "w", "say": "Остров 3 в нижней строке. Слева и сверху от тройки уже чёрные клетки, свободна только клетка справа. Острову надо расти, а путь один: она белая. Нажмите два раза (чёрная, затем точка).", "ctx": [[3, 2]]}], "done": "Готово. Тройка растёт вправо и вверх: остров из трёх клеток замкнут.", "solution": ["1##1", "#1##", "###.", "1#3."]}, {"title": "Пробная постановка", "grid": ["...", "3..", "..1"], "pre": ["..#", "..#", ".#."], "intro": "Когда простые приёмы не помогают, можно предположить цвет клетки и пройти цепочку выводов. Если получилось противоречие, клетка имеет противоположный цвет. Глубже одного предположения заходить не нужно.", "moves": [{"r": 0, "c": 0, "v": "w", "say": "Допустим, левая верхняя клетка чёрная. Единственный выход для неё это соседняя справа, значит та тоже чёрная. Тогда клетка в центре белая (иначе квадрат 2x2). Острову 3 не хватает одной клетки, остаётся только левая нижняя. Но тогда чёрная клетка внизу посередине отрезана от стены. Противоречие, значит клетка белая. Нажмите два раза.", "ctx": [[1, 0]]}, {"r": 0, "c": 1, "v": "w", "say": "Допустим, эта клетка чёрная. Острову нужна ещё одна клетка: центр или левая нижняя. Если взять центр, левая нижняя чёрная, и две нижние чёрные клетки отрезаны от стены. Если взять левую нижнюю, центр чёрный и вместе с тремя соседями даёт квадрат 2x2. Оба варианта не работают: клетка белая.", "ctx": [[1, 0], [0, 0]]}, {"r": 1, "c": 1, "v": "b", "say": "Остров 3 готов (тройка и две клетки сверху). Центр касается готового острова: чёрная.", "ctx": []}, {"r": 2, "c": 0, "v": "b", "say": "Последняя соседка готового острова: чёрная.", "ctx": []}], "done": "Готово. Вы решили головоломку, где нужна пробная постановка.", "solution": ["..#", "3##", "##1"]}]</script>
+<script src="/purgatory/assets/nurikabe/puzzles.js"></script>
+<script src="/purgatory/assets/mascot.js" data-game="nurikabe" data-back="/purgatory"></script>
+<script>
+(function () {
+  "use strict";
+  var TUT = JSON.parse(document.getElementById("tutorial").textContent);
+  var MS = window.Mascot || {screen: function () {}, feed: function () {}, react: function () {}};
+  function nBad(info) { return Object.keys(info.bad).length; }
+  var PUZ = window.PUZZLES || [];
+  var NAMES = {easy: "Лёгкие", medium: "Средние", hard: "Сложные"};
+  var NAME1 = {easy: "Лёгкая", medium: "Средняя", hard: "Сложная"};
+  var app = document.getElementById("app");
+  var G = null;      // current game
+  var step = 0;      // tutorial step
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function btn(text, cls, fn) {
+    var b = el("button", cls, text);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    return b;
+  }
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem("nk-solved") || "{}"); } catch (e) { return {}; } },
+    mark: function (id) { try { var s = this.get(); s[id] = 1; localStorage.setItem("nk-solved", JSON.stringify(s)); } catch (e) {} }
+  };
+
+  // ---------- game model ----------
+  function newGame(p, pre, tut) {
+    var R = p.rows, C = p.cols, clue = [], sol = [], cells = [];
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      var ch = p.grid[r][c];
+      clue.push(ch === "." ? 0 : +ch);
+      sol.push(p.solution[r][c] === "#");
+      var v = 0;
+      if (pre) v = pre[r][c] === "#" ? 1 : pre[r][c] === "o" ? 2 : 0;
+      cells.push(v);
+    }
+    return {p: p, R: R, C: C, clue: clue, sol: sol, cells: cells, pre: cells.slice(), tut: tut || null, mi: 0, won: false};
+  }
+  function nbrs(g, i) {
+    var r = Math.floor(i / g.C), c = i % g.C, o = [];
+    if (r > 0) o.push(i - g.C);
+    if (r < g.R - 1) o.push(i + g.C);
+    if (c > 0) o.push(i - 1);
+    if (c < g.C - 1) o.push(i + 1);
+    return o;
+  }
+  function analyse(g) {
+    var bad = {}, i, j, k;
+    for (var r = 0; r < g.R - 1; r++) for (var c = 0; c < g.C - 1; c++) {
+      var a = r * g.C + c, q = [a, a + 1, a + g.C, a + g.C + 1];
+      if (q.every(function (x) { return g.cells[x] === 1; })) q.forEach(function (x) { bad[x] = 1; });
+    }
+    var seen = {}, islands = 0;
+    for (i = 0; i < g.cells.length; i++) {
+      if (seen[i] || !(g.clue[i] || g.cells[i] === 2)) continue;
+      var comp = [i], stack = [i], clues = [];
+      seen[i] = 1;
+      while (stack.length) {
+        var x = stack.pop();
+        if (g.clue[x]) clues.push(g.clue[x]);
+        nbrs(g, x).forEach(function (y) {
+          if (!seen[y] && (g.clue[y] || g.cells[y] === 2)) { seen[y] = 1; comp.push(y); stack.push(y); }
+        });
+      }
+      if (clues.length > 1 || (clues.length === 1 && comp.length > clues[0])) comp.forEach(function (x) { bad[x] = 1; });
+      else if (clues.length === 1 && comp.length === clues[0]) islands++;
+    }
+    var solved = true;
+    for (k = 0; k < g.cells.length; k++) {
+      if (g.clue[k]) continue;
+      if ((g.cells[k] === 1) !== g.sol[k]) { solved = false; break; }
+    }
+    return {bad: bad, solved: solved, islands: islands};
+  }
+
+  // ---------- board ----------
+  function cellSize(cols) {
+    var w = Math.min(window.innerWidth, 560) - 44;
+    return Math.max(24, Math.min(56, Math.floor((w - (cols + 1) * 2) / cols)));
+  }
+  function drawBoard(host, g) {
+    var info = analyse(g), m = g.tut ? g.tut.moves[g.mi] : null;
+    var ctx = {}, hl = -1;
+    if (m) { hl = m.r * g.C + m.c; (m.ctx || []).forEach(function (p) { ctx[p[0] * g.C + p[1]] = 1; }); }
+    host.innerHTML = "";
+    var b = el("div", "board");
+    b.style.gridTemplateColumns = "repeat(" + g.C + ", var(--cs))";
+    b.style.setProperty("--cs", cellSize(g.C) + "px");
+    b.setAttribute("role", "grid");
+    for (var i = 0; i < g.cells.length; i++) {
+      var d = el("div", "cell");
+      d.setAttribute("role", "gridcell");
+      d.dataset.i = i;
+      if (g.clue[i]) { d.classList.add("clue"); d.textContent = g.clue[i]; }
+      else if (g.cells[i] === 1) d.classList.add("black");
+      else if (g.cells[i] === 2) d.classList.add("dot");
+      if (info.bad[i]) d.classList.add("bad");
+      if (ctx[i]) d.classList.add("ctx");
+      if (i === hl) d.classList.add("hl");
+      b.appendChild(d);
+    }
+    b.addEventListener("click", function (e) { var t = e.target.closest(".cell"); if (t) tap(+t.dataset.i, false); });
+    b.addEventListener("contextmenu", function (e) { e.preventDefault(); var t = e.target.closest(".cell"); if (t) tap(+t.dataset.i, true); });
+    var wrap = el("div", "board-wrap");
+    wrap.appendChild(b);
+    host.appendChild(wrap);
+    return info;
+  }
+
+  var onUpdate = function () {};
+  function tap(i, right) {
+    if (!G || G.clue[i]) return;
+    var m = G.tut ? G.tut.moves[G.mi] : null;
+    if (m && i !== m.r * G.C + m.c) {
+      MS.react("bad");
+      var node = document.querySelector('.cell[data-i="' + i + '"]');
+      if (node) { node.classList.add("shake"); setTimeout(function () { node.classList.remove("shake"); }, 300); }
+      return;
+    }
+    G.cells[i] = right ? (G.cells[i] === 2 ? 0 : 2) : (G.cells[i] + 1) % 3;
+    if (m && ((m.v === "b" && G.cells[i] === 1) || (m.v === "w" && G.cells[i] === 2))) G.mi++;
+    onUpdate();
+  }
+
+  // ---------- screens ----------
+  function showTutorial() {
+    var s = TUT[step];
+    var p = {rows: s.grid.length, cols: s.grid[0].length, grid: s.grid, solution: s.solution};
+    G = newGame(p, s.pre, s);
+    MS.screen("tutorial");
+    app.innerHTML = "";
+    app.appendChild(el("h1", null, "Нурикаби"));
+    if (step === 0) {
+      var card = el("div", "card");
+      card.appendChild(el("strong", null, "Правила"));
+      var ul = el("ul", "rules");
+      ["Часть клеток нужно закрасить в чёрный цвет, остальные остаются белыми.",
+       "Белые клетки образуют острова. В каждом острове ровно одно число, и размер острова равен этому числу.",
+       "Все чёрные клетки образуют одну связную стену. Соседи считаются только по стороне, по диагонали стена не соединяется.",
+       "Чёрных квадратов 2x2 быть не должно.",
+       "Острова могут касаться друг друга только углами."].forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      card.appendChild(ul);
+      card.appendChild(el("p", "muted", "Управление: клик по клетке делает её чёрной, ещё клик ставит точку (белая), ещё клик очищает. Правая кнопка мыши ставит точку сразу."));
+      app.appendChild(card);
+    }
+    app.appendChild(el("div", "steps", "Обучение: шаг " + (step + 1) + " из " + TUT.length));
+    app.appendChild(el("h2", null, s.title));
+    app.appendChild(el("p", null, s.intro));
+    var host = el("div");
+    var say = el("div", "say");
+    say.setAttribute("aria-live", "polite");
+    var win = el("div");
+    var row = el("div", "row");
+    var next = btn(step === TUT.length - 1 ? "К списку головоломок" : "Дальше", "primary", function () {
+      if (step === TUT.length - 1) { showList(); } else { step++; showTutorial(); window.scrollTo(0, 0); }
+    });
+    row.appendChild(next);
+    row.appendChild(btn("Сбросить шаг", null, showTutorial));
+    if (step > 0) row.appendChild(btn("Назад", null, function () { step--; showTutorial(); window.scrollTo(0, 0); }));
+    app.appendChild(host); app.appendChild(say); app.appendChild(win); app.appendChild(row);
+    if (step < TUT.length - 1 || true) {
+      var skip = el("p", "muted");
+      skip.appendChild(btn("Пропустить обучение", "link", showList));
+      skip.firstChild.classList.add("link");
+      app.appendChild(skip);
+    }
+    onUpdate = function () {
+      var info = drawBoard(host, G), m = G.tut.moves[G.mi];
+      MS.feed({bad: nBad(info), good: G.mi, win: !m && info.solved});
+      say.className = "say" + (m ? "" : " done");
+      say.textContent = m ? m.say : G.tut.done;
+      win.innerHTML = "";
+      if (!m && info.solved) win.appendChild(el("div", "win", "Решено!"));
+      else if (!m) win.appendChild(el("p", "muted", "Если на поле остались ошибки, нажмите «Сбросить шаг»."));
+    };
+    onUpdate();
+  }
+
+  function showList() {
+    G = null;
+    MS.screen("list");
+    var done = store.get();
+    app.innerHTML = "";
+    app.appendChild(el("h1", null, "Нурикаби"));
+    app.appendChild(el("p", "muted", "Выберите головоломку. Решённые отмечены галочкой."));
+    ["easy", "medium", "hard"].forEach(function (d) {
+      var list = PUZ.filter(function (p) { return p.difficulty === d; });
+      if (!list.length) return;
+      var size = list[0].rows + "x" + list[0].cols;
+      app.appendChild(el("h2", null, NAMES[d] + ", " + size));
+      var g = el("div", "grid-list");
+      list.forEach(function (p, n) {
+        var b = btn(String(n + 1), done[p.id] ? "solved" : null, function () { openPuzzle(p.id); });
+        b.setAttribute("aria-label", NAME1[d] + " " + (n + 1));
+        g.appendChild(b);
+      });
+      app.appendChild(g);
+    });
+    var row = el("div", "row");
+    row.appendChild(btn("Пройти обучение заново", null, function () { step = 0; showTutorial(); }));
+    app.appendChild(row);
+  }
+
+  function openPuzzle(id) {
+    var idx = PUZ.findIndex(function (p) { return p.id === id; });
+    if (idx < 0) return;
+    var p = PUZ[idx];
+    G = newGame(p, null, null);
+    G.idx = idx;
+    MS.screen("game");
+    app.innerHTML = "";
+    app.appendChild(el("h1", null, "Нурикаби"));
+    var n = PUZ.filter(function (q) { return q.difficulty === p.difficulty; }).indexOf(p) + 1;
+    app.appendChild(el("p", "muted", NAME1[p.difficulty] + " " + n + ", " + p.rows + "x" + p.cols));
+    var host = el("div"), win = el("div");
+    var row = el("div", "row");
+    row.appendChild(btn("Сбросить", null, function () { G.cells = G.pre.slice(); G.won = false; onUpdate(); }));
+    row.appendChild(btn("К списку", null, showList));
+    app.appendChild(host); app.appendChild(win); app.appendChild(row);
+    app.appendChild(el("p", "muted", "Клик: чёрная, ещё клик: точка (белая), ещё клик: пусто. Правая кнопка мыши ставит точку. Красная рамка показывает конфликт."));
+    onUpdate = function () {
+      var info = drawBoard(host, G);
+      MS.feed({bad: nBad(info), good: info.islands, win: info.solved});
+      win.innerHTML = "";
+      if (info.solved) {
+        G.won = true;
+        store.mark(p.id);
+        win.appendChild(el("div", "win", "Решено! Все острова и стена на месте."));
+        var nx = PUZ[G.idx + 1];
+        if (nx) {
+          var r2 = el("div", "row");
+          r2.appendChild(btn("Следующая", "primary", function () { openPuzzle(nx.id); }));
+          win.appendChild(r2);
+        }
+      }
+    };
+    onUpdate();
+  }
+
+  window.addEventListener("resize", function () { if (G) onUpdate(); });
+  window.NK = {
+    openPuzzle: openPuzzle,
+    showList: showList,
+    solveCurrent: function () {
+      if (!G) return;
+      for (var i = 0; i < G.cells.length; i++) if (!G.clue[i]) G.cells[i] = G.sol[i] ? 1 : 0;
+      G.mi = G.tut ? G.tut.moves.length : 0;
+      onUpdate();
+    }
+  };
+  showTutorial();
+})();
+</script>
+</body>
+</html>

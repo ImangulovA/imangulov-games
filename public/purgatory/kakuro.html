@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какуро</title>
+<style>
+:root { --cell: 44px; --ink: #1f2430; --paper: #fafaf7; --line: #b9bcc6; --black: #262b36; --sel: #cfe3ff;
+  --bad: #fbd5d5; --badink: #b3261e; --ok: #1d7a46; --target: #ffe08a; --accent: #2f5fd0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink);
+  background: var(--paper); -webkit-text-size-adjust: 100%; }
+main { max-width: 560px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 22px; margin: 4px 0 8px; }
+h2 { font-size: 17px; margin: 14px 0 6px; }
+p { line-height: 1.4; margin: 6px 0; }
+button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 12px;
+  cursor: pointer; color: var(--ink); }
+button:hover { background: #f0f2f7; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #244ca8; }
+button[disabled] { opacity: .4; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.hidden { display: none !important; }
+#board { display: grid; margin: 10px auto; width: max-content; border: 2px solid var(--black); background: var(--black); }
+.cell { width: var(--cell); height: var(--cell); position: relative; background: #fff; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; font-size: calc(var(--cell) * .55); user-select: none;
+  -webkit-tap-highlight-color: transparent; }
+.cell.black { background: var(--black); border-color: var(--black); }
+.cell.clue { background: var(--black) linear-gradient(to bottom right, transparent calc(50% - 1px), #8d93a3 calc(50% - 1px),
+  #8d93a3 calc(50% + 1px), transparent calc(50% + 1px)); border-color: var(--black); }
+.cell.clue .r, .cell.clue .d { position: absolute; font-size: calc(var(--cell) * .3); color: #fff; font-weight: 600; line-height: 1; }
+.cell.clue .r { top: 12%; right: 10%; }
+.cell.clue .d { bottom: 12%; left: 10%; }
+.cell.white { cursor: pointer; }
+.cell.sel { background: var(--sel); }
+.cell.given { color: #6b7080; background: #eceef3; cursor: default; }
+.cell.bad { background: var(--bad); color: var(--badink); }
+.cell.target { background: var(--target); animation: pulse 1.2s ease-in-out infinite; }
+.cell.flash { animation: shake .3s; background: var(--bad); }
+@keyframes pulse { 50% { box-shadow: inset 0 0 0 3px #e0a800; } }
+@keyframes shake { 25% { transform: translateX(-3px);} 75% { transform: translateX(3px);} }
+.marks { position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  font-size: calc(var(--cell) * .24); color: #51586b; line-height: 1; }
+.marks span { display: flex; align-items: center; justify-content: center; }
+.pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 360px; margin: 8px auto; }
+.pad button { padding: 12px 0; font-size: 18px; }
+.pad button#btn-erase { font-size: 13px; padding: 12px 0; }
+.pad button#btn-pencil { grid-column: 1 / -1; font-size: 15px; padding: 10px 0; }
+.pad button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.panel { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.panel.ok { border-color: var(--ok); background: #eef8f1; }
+.panel.err { border-color: var(--badink); background: #fdf1f0; }
+.step { color: #6b7080; font-size: 13px; }
+#win { font-weight: 700; color: var(--ok); font-size: 18px; text-align: center; padding: 10px; border: 2px solid var(--ok);
+  border-radius: 10px; background: #eef8f1; margin: 8px 0; }
+.grid-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.grid-list button { min-width: 48px; }
+.grid-list button.done { background: #e4f3ea; border-color: var(--ok); }
+ul.rules { padding-left: 20px; margin: 6px 0; line-height: 1.4; }
+.dim { color: #6b7080; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="screen-tutorial" class="hidden">
+    <h1>Какуро: обучение</h1>
+    <ul class="rules" id="rules"></ul>
+    <div class="step" id="tut-step"></div>
+    <h2 id="tut-title"></h2>
+    <p id="tut-intro"></p>
+    <div id="tut-board-slot"></div>
+    <div class="panel" id="tut-msg"></div>
+    <div class="row">
+      <button id="tut-hint">Подсказка</button>
+      <button id="tut-next" class="primary hidden">Дальше</button>
+      <button id="tut-skip">Пропустить обучение</button>
+    </div>
+  </section>
+
+  <section id="screen-list" class="hidden">
+    <h1>Какуро</h1>
+    <p class="dim">Вписывайте цифры 1-9 так, чтобы каждое слово давало свою сумму без повторов.</p>
+    <div class="row"><button id="btn-tutorial">Обучение</button></div>
+    <div id="lists"></div>
+  </section>
+
+  <section id="screen-puzzle" class="hidden">
+    <div class="row">
+      <button id="btn-back">К списку</button>
+      <button id="btn-reset">Сбросить</button>
+      <strong id="puzzle-title"></strong>
+    </div>
+    <div id="puzzle-board-slot"></div>
+    <div id="win" class="hidden">Решено! Все суммы сходятся, повторов нет.</div>
+    <div id="pad-slot"></div>
+  </section>
+</main>
+
+<script type="application/json" id="tutorial-data"><!--TUT-->{"rules":["В каждую белую клетку впишите цифру от 1 до 9.","Чёрная клетка с подсказкой: число справа вверху это сумма слова вправо, число слева внизу это сумма слова вниз.","Слово это подряд идущие белые клетки. Его цифры дают указанную сумму.","Внутри одного слова цифры не повторяются.","У каждой головоломки ровно одно решение, угадывать не нужно."],"steps":[{"tier":1,"title":"Суммы с единственным набором","intro":"Сумма 3 из двух разных цифр собирается только как 1 и 2. Сумма 4 из двух цифр: только 1 и 3. Если клетка стоит сразу в двух таких словах, ей подходит только общая цифра.","cells":[[null,{"down":4,"right":null},{"down":7,"right":null}],[{"down":null,"right":3},0,0],[{"down":null,"right":8},0,0]],"solution":[[null,null,null],[null,1,2],[null,3,5]],"givens":[],"marks":{},"targets":[{"r":1,"c":1,"d":1,"why":"Левая верхняя клетка входит в строку с суммой 3 (набор 1 и 2) и в столбец с суммой 4 (набор 1 и 3). Общая цифра этих наборов одна: 1."},{"r":1,"c":2,"d":2,"why":"В строке с суммой 3 уже стоит 1, значит рядом 2."},{"r":2,"c":1,"d":3,"why":"В столбце с суммой 4 уже стоит 1, значит ниже 3."},{"r":2,"c":2,"d":5,"why":"Строка с суммой 8: 8 - 3 = 5. Проверка столбца: 2 + 5 = 7."}]},{"tier":1,"title":"Жёсткие наборы и общие клетки","intro":"Сумма 17 из двух цифр: только 8 и 9. Сумма 16 из двух цифр: только 7 и 9. Сумма 24 из трёх цифр: только 7, 8, 9. Начните с клетки, где такие слова пересекаются, а дальше вычёркивайте цифры, которые уже стоят в слове.","cells":[[null,null,{"down":19,"right":null},{"down":9,"right":null}],[null,{"down":16,"right":3},0,0],[{"down":null,"right":24},0,0,0],[{"down":null,"right":17},0,0,null]],"solution":[[null,null,null,null],[null,null,2,1],[null,7,9,8],[null,9,8,null]],"givens":[],"marks":{},"targets":[{"r":3,"c":1,"d":9,"why":"Левая нижняя клетка стоит в строке с суммой 17 (8 и 9) и в столбце с суммой 16 (7 и 9). Общая цифра: 9."},{"r":3,"c":2,"d":8,"why":"В строке с суммой 17 одна девятка уже есть, остаётся 8."},{"r":2,"c":1,"d":7,"why":"В столбце с суммой 16 внизу 9, значит вверху 7."},{"r":2,"c":2,"d":9,"why":"Строка с суммой 24 состоит из 7, 8, 9. Семёрка уже есть, для двух правых клеток остаются 8 и 9. Под этой клеткой в столбце стоит 8, повторять нельзя, значит здесь 9."},{"r":2,"c":3,"d":8,"why":"Из набора 7, 8, 9 остаётся 8."},{"r":1,"c":3,"d":1,"why":"Столбец с суммой 9: 9 - 8 = 1."},{"r":1,"c":2,"d":2,"why":"Строка с суммой 3: 3 - 1 = 2. Проверка столбца: 2 + 9 + 8 = 19."}]},{"tier":2,"title":"Единственное место для цифры","intro":"Серые цифры уже стоят. Сумма 23 из трёх цифр собирается только как 6, 8, 9. Если нужная слову цифра подходит лишь в одну клетку, она там.","cells":[[null,null,{"down":23,"right":null},{"down":15,"right":null}],[null,{"down":8,"right":16},0,0],[{"down":null,"right":21},0,0,0],[{"down":null,"right":9},0,0,null]],"solution":[[null,null,null,null],[null,null,9,7],[null,7,6,8],[null,1,8,null]],"givens":[[1,2,9],[1,3,7],[2,3,8]],"marks":{},"targets":[{"r":3,"c":2,"d":8,"why":"Столбец с суммой 23 состоит из 6, 8, 9. Девятка уже стоит, значит в двух нижних клетках 6 и 8. Средняя клетка не может быть 8, потому что в её строке справа уже есть 8. Единственное место для 8 в этом столбце: нижняя клетка."},{"r":2,"c":2,"d":6,"why":"Из пары 6 и 8 осталась шестёрка."},{"r":2,"c":1,"d":7,"why":"Строка с суммой 21: 21 - 6 - 8 = 7."},{"r":3,"c":1,"d":1,"why":"Строка с суммой 9: 9 - 8 = 1. Проверка столбца: 7 + 1 = 8."}]},{"tier":2,"title":"Последняя клетка слова: остаток","intro":"Когда в слове не хватает одной цифры, она равна сумме слова минус остальные. Серая девятка уже стоит.","cells":[[null,{"down":16,"right":null},{"down":11,"right":null}],[{"down":null,"right":10},0,0],[{"down":null,"right":17},0,0]],"solution":[[null,null,null],[null,7,3],[null,9,8]],"givens":[[2,1,9]],"marks":{},"targets":[{"r":1,"c":1,"d":7,"why":"Столбец с суммой 16: 16 - 9 = 7."},{"r":1,"c":2,"d":3,"why":"Строка с суммой 10: 10 - 7 = 3."},{"r":2,"c":2,"d":8,"why":"Строка с суммой 17: 17 - 9 = 8. Проверка столбца: 3 + 8 = 11."}]},{"tier":3,"title":"Проба: допустим и ищем противоречие","intro":"Здесь простые приёмы закончились: в клетках остались по две-три цифры (карандашные пометки). Выберите клетку с двумя кандидатами, допустите один из них и проследите цепочку. Если выйдет повтор или неверная сумма, этот кандидат отпадает. Глубже одного допущения идти не нужно.","cells":[[null,{"down":16,"right":null},{"down":17,"right":null},null,null],[{"down":null,"right":16},0,0,{"down":24,"right":null},null],[{"down":null,"right":21},0,0,0,{"down":6,"right":null}],[null,{"down":null,"right":17},0,0,0],[null,null,{"down":null,"right":9},0,0]],"solution":[[null,null,null,null,null],[null,7,9,null,null],[null,9,5,7,null],[null,null,3,9,5],[null,null,null,8,1]],"givens":[],"marks":{"1,1":"79","1,2":"79","2,1":"79","2,2":"456","2,3":"789","3,2":"346","3,3":"789","3,4":"45","4,3":"78","4,4":"12"},"targets":[{"r":1,"c":1,"d":7,"why":"Допустим, здесь 9. Тогда рядом в строке 7, и под клеткой в столбце с суммой 16 тоже 7. В строке с суммой 21 две оставшиеся клетки дают 14, причём семёрка им не подходит. Столбец с суммой 17: 17 - 7 = 10 на две нижние клетки, при кандидатах 4, 5, 6 и 3, 4, 6 это 6 и 4 (5 и 5 повторялись бы, а 4 сверху оставило бы 10 на правую клетку). Значит средняя 6, правая в строке 8, нижняя 4. В нижней строке с суммой 17 остаётся 13 на две клетки, при кандидате 4 или 5 справа это 5 и 8. Но 8 уже стоит выше в том же столбце. Противоречие, значит здесь 7."},{"r":1,"c":2,"d":9,"why":"Строка с суммой 16: 16 - 7 = 9."},{"r":2,"c":1,"d":9,"why":"Столбец с суммой 16: 16 - 7 = 9."},{"r":2,"c":2,"d":5,"why":"Столбец с суммой 17: сверху 9, значит две нижние дают 8. При кандидатах 4, 5, 6 и 3, 4, 6 подходят только 5 и 3 (4 и 4 повторяются). Здесь 5."},{"r":3,"c":2,"d":3,"why":"8 - 5 = 3."},{"r":2,"c":3,"d":7,"why":"Строка с суммой 21: 21 - 9 - 5 = 7."},{"r":4,"c":3,"d":8,"why":"Столбец с суммой 24 это 7, 8, 9. Сверху 7. Внизу кандидаты 7 и 8, значит 8."},{"r":3,"c":3,"d":9,"why":"Из набора 7, 8, 9 осталась девятка."},{"r":3,"c":4,"d":5,"why":"Строка с суммой 17: 17 - 3 - 9 = 5."},{"r":4,"c":4,"d":1,"why":"Строка с суммой 9: 9 - 8 = 1. Проверка столбца с суммой 6: 5 + 1 = 6."}]}]}<!--/TUT--></script>
+<script src="/purgatory/assets/kakuro/puzzles.js"></script>
+<script src="/purgatory/assets/mascot.js" data-game="kakuro" data-back="/purgatory"></script>
+<script>
+"use strict";
+(function () {
+  var TUTORIAL = JSON.parse(document.getElementById("tutorial-data").textContent.replace(/<!--\/?TUT-->/g, ""));
+  var RULES = TUTORIAL.rules;
+  var MS = window.Mascot || { screen: function () {}, feed: function () {}, react: function () {} };
+  function kState(g) {
+    var bad = g.conflicts(), done = 0;
+    g.runs.forEach(function (run) {
+      if (run.cells.every(function (p) { return g.vals[p[0]][p[1]] && !bad[p[0] + "," + p[1]]; })) done++;
+    });
+    return { bad: Object.keys(bad).length, good: done };
+  }
+  var STEPS = TUTORIAL.steps;
+  var PUZZLES = window.PUZZLES || [];
+  var LABEL = { easy: "Лёгкие 5x5", medium: "Средние 7x7", hard: "Сложные 9x9" };
+
+  var screens = { tutorial: el("screen-tutorial"), list: el("screen-list"), puzzle: el("screen-puzzle") };
+  function el(id) { return document.getElementById(id); }
+  function show(name) {
+    for (var k in screens) screens[k].classList.toggle("hidden", k !== name);
+  }
+  function isWhite(x) { return x === 0; }
+
+  /* ---------- game model ---------- */
+  function Game(puzzle, opts) {
+    opts = opts || {};
+    this.p = puzzle;
+    this.R = puzzle.cells.length;
+    this.C = puzzle.cells[0].length;
+    this.vals = []; this.marks = []; this.given = [];
+    for (var r = 0; r < this.R; r++) {
+      this.vals.push(new Array(this.C).fill(0));
+      this.marks.push(new Array(this.C).fill(""));
+      this.given.push(new Array(this.C).fill(false));
+    }
+    var self = this;
+    (opts.givens || []).forEach(function (g) { self.vals[g[0]][g[1]] = g[2]; self.given[g[0]][g[1]] = true; });
+    var m = opts.marks || {};
+    Object.keys(m).forEach(function (k) { var p = k.split(","); self.marks[+p[0]][+p[1]] = m[k]; });
+    this.sel = null;
+    this.pencil = false;
+    this.runs = this.buildRuns();
+  }
+  Game.prototype.buildRuns = function () {
+    var runs = [], cells = this.p.cells;
+    for (var r = 0; r < this.R; r++) for (var c = 0; c < this.C; c++) {
+      var x = cells[r][c];
+      if (!x || typeof x !== "object") continue;
+      [["right", 0, 1], ["down", 1, 0]].forEach(function (d) {
+        if (x[d[0]] == null) return;
+        var run = [], rr = r + d[1], cc = c + d[2];
+        while (rr < cells.length && cc < cells[0].length && isWhite(cells[rr][cc])) { run.push([rr, cc]); rr += d[1]; cc += d[2]; }
+        runs.push({ cells: run, sum: x[d[0]] });
+      });
+    }
+    return runs;
+  };
+  Game.prototype.conflicts = function () {
+    var bad = {}, self = this;
+    this.runs.forEach(function (run) {
+      var seen = {}, full = true, sum = 0;
+      run.cells.forEach(function (p) {
+        var v = self.vals[p[0]][p[1]];
+        if (!v) { full = false; return; }
+        sum += v;
+        (seen[v] = seen[v] || []).push(p);
+      });
+      Object.keys(seen).forEach(function (v) {
+        if (seen[v].length > 1) seen[v].forEach(function (p) { bad[p[0] + "," + p[1]] = true; });
+      });
+      if (full && sum !== run.sum) run.cells.forEach(function (p) { bad[p[0] + "," + p[1]] = true; });
+    });
+    return bad;
+  };
+  Game.prototype.solved = function () {
+    for (var r = 0; r < this.R; r++) for (var c = 0; c < this.C; c++)
+      if (isWhite(this.p.cells[r][c]) && !this.vals[r][c]) return false;
+    return Object.keys(this.conflicts()).length === 0;
+  };
+
+  /* ---------- board rendering ---------- */
+  function cellSize(cols) {
+    var w = Math.min(document.documentElement.clientWidth, 560) - 36;
+    return Math.max(24, Math.min(48, Math.floor(w / cols)));
+  }
+  function Board(game, slot, handlers) {
+    this.g = game; this.h = handlers || {};
+    this.target = null;
+    this.root = document.createElement("div");
+    this.root.id = "board";
+    slot.innerHTML = "";
+    slot.appendChild(this.root);
+    this.build();
+  }
+  Board.prototype.build = function () {
+    var g = this.g, self = this;
+    this.root.style.gridTemplateColumns = "repeat(" + g.C + ", var(--cell))";
+    this.root.style.setProperty("--cell", cellSize(g.C) + "px");
+    this.root.innerHTML = "";
+    this.nodes = [];
+    for (var r = 0; r < g.R; r++) {
+      this.nodes.push([]);
+      for (var c = 0; c < g.C; c++) {
+        var x = g.p.cells[r][c], d = document.createElement("div");
+        d.className = "cell";
+        if (isWhite(x)) {
+          d.classList.add("white");
+          d.dataset.r = r; d.dataset.c = c;
+          d.addEventListener("click", function (e) { self.h.click && self.h.click(+this.dataset.r, +this.dataset.c); });
+        } else if (x && typeof x === "object") {
+          d.classList.add("clue");
+          if (x.right != null) { var a = document.createElement("span"); a.className = "r"; a.textContent = x.right; d.appendChild(a); }
+          if (x.down != null) { var b = document.createElement("span"); b.className = "d"; b.textContent = x.down; d.appendChild(b); }
+        } else d.classList.add("black");
+        this.root.appendChild(d);
+        this.nodes[r].push(d);
+      }
+    }
+    this.refresh();
+  };
+  Board.prototype.refresh = function () {
+    var g = this.g, bad = g.conflicts();
+    for (var r = 0; r < g.R; r++) for (var c = 0; c < g.C; c++) {
+      if (!isWhite(g.p.cells[r][c])) continue;
+      var d = this.nodes[r][c], v = g.vals[r][c];
+      d.classList.toggle("sel", !!g.sel && g.sel[0] === r && g.sel[1] === c);
+      d.classList.toggle("given", g.given[r][c]);
+      d.classList.toggle("bad", !!bad[r + "," + c]);
+      d.classList.toggle("target", !!this.target && this.target[0] === r && this.target[1] === c);
+      d.innerHTML = "";
+      if (v) d.textContent = v;
+      else if (g.marks[r][c]) {
+        var m = document.createElement("div"); m.className = "marks";
+        for (var k = 1; k <= 9; k++) { var s = document.createElement("span"); s.textContent = g.marks[r][c].indexOf(k) >= 0 ? k : ""; m.appendChild(s); }
+        d.appendChild(m);
+      }
+    }
+  };
+  Board.prototype.flash = function (r, c) {
+    var d = this.nodes[r][c];
+    d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
+    setTimeout(function () { d.classList.remove("flash"); }, 350);
+  };
+
+  function makePad(slot, handlers, withPencil) {
+    slot.innerHTML = "";
+    var pad = document.createElement("div"); pad.className = "pad";
+    for (var d = 1; d <= 9; d++) {
+      (function (d) {
+        var b = document.createElement("button"); b.textContent = d;
+        b.addEventListener("click", function () { handlers.digit(d); });
+        pad.appendChild(b);
+      })(d);
+    }
+    var er = document.createElement("button"); er.textContent = "Стереть"; er.id = "btn-erase";
+    er.addEventListener("click", function () { handlers.erase(); });
+    pad.appendChild(er);
+    if (withPencil) {
+      var pb = document.createElement("button"); pb.textContent = "Карандаш"; pb.id = "btn-pencil";
+      pb.addEventListener("click", function () { handlers.pencil(pb); });
+      pad.appendChild(pb);
+    }
+    slot.appendChild(pad);
+  }
+
+  /* ---------- tutorial ---------- */
+  var tut = { i: 0, t: 0, game: null, board: null, shown: false };
+  function tutStart(i) {
+    tut.i = i; tut.t = 0; tut.shown = false;
+    MS.screen("tutorial"); MS.feed({ good: 0 });
+    var s = STEPS[i];
+    var puzzle = { cells: s.cells, solution: s.solution };
+    tut.game = new Game(puzzle, { givens: s.givens, marks: s.marks });
+    el("tut-step").textContent = "Шаг " + (i + 1) + " из " + STEPS.length;
+    el("tut-title").textContent = s.title;
+    el("tut-intro").textContent = s.intro;
+    el("rules").classList.toggle("hidden", i !== 0);
+    tut.board = new Board(tut.game, el("tut-board-slot"), { click: function () {} });
+    tutTarget();
+    el("tut-next").classList.add("hidden");
+    el("tut-hint").classList.remove("hidden");
+    el("tut-next").textContent = i === STEPS.length - 1 ? "К головоломкам" : "Дальше";
+    msg("Впишите цифру в подсвеченную клетку.", "");
+    show("tutorial");
+    var padSlot = document.createElement("div"); padSlot.id = "tut-pad";
+    var old = el("tut-pad"); if (old) old.remove();
+    el("tut-board-slot").appendChild(padSlot);
+    makePad(padSlot, { digit: tutDigit, erase: function () {}, pencil: function () {} }, false);
+  }
+  function msg(text, cls) {
+    var m = el("tut-msg"); m.textContent = text; m.className = "panel" + (cls ? " " + cls : "");
+  }
+  function tutTarget() {
+    var s = STEPS[tut.i], t = s.targets[tut.t];
+    tut.board.target = t ? [t.r, t.c] : null;
+    tut.game.sel = t ? [t.r, t.c] : null;
+    tut.board.refresh();
+  }
+  function tutDigit(d) {
+    var s = STEPS[tut.i], t = s.targets[tut.t];
+    if (!t) return;
+    if (d !== t.d) {
+      tut.board.flash(t.r, t.c);
+      MS.react("bad");
+      msg("Не подходит. Подумайте ещё или нажмите «Подсказка».", "err");
+      return;
+    }
+    tut.game.vals[t.r][t.c] = d;
+    tut.game.marks[t.r][t.c] = "";
+    tut.t++;
+    tut.shown = false;
+    var done = tut.t >= s.targets.length;
+    MS.feed({ good: tut.t, win: done });
+    tutTarget();
+    msg("Верно: " + t.why + (done ? " Шаг пройден." : ""), "ok");
+    if (done) { el("tut-next").classList.remove("hidden"); el("tut-hint").classList.add("hidden"); }
+  }
+  el("tut-hint").addEventListener("click", function () {
+    var t = STEPS[tut.i].targets[tut.t];
+    if (t) msg("Подсказка: " + t.why, "");
+  });
+  el("tut-next").addEventListener("click", function () {
+    if (tut.i + 1 < STEPS.length) tutStart(tut.i + 1); else showList();
+  });
+  el("tut-skip").addEventListener("click", showList);
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (!screens.tutorial.classList.contains("hidden")) {
+      if (/^[1-9]$/.test(k)) tutDigit(+k);
+      return;
+    }
+    if (screens.puzzle.classList.contains("hidden") || !cur) return;
+    if (/^[1-9]$/.test(k)) enter(+k);
+    else if (k === "Backspace" || k === "Delete" || k === "0") erase();
+    else if (k === "p" || k === "P" || k === "з" || k === "З") togglePencil();
+    else if (k.indexOf("Arrow") === 0) {
+      var g = cur.game, s = g.sel || [1, 1];
+      var dr = k === "ArrowDown" ? 1 : k === "ArrowUp" ? -1 : 0, dc = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0;
+      var r = s[0] + dr, c = s[1] + dc;
+      while (r >= 0 && c >= 0 && r < g.R && c < g.C && !isWhite(g.p.cells[r][c])) { r += dr; c += dc; }
+      if (r >= 0 && c >= 0 && r < g.R && c < g.C) select(r, c);
+      e.preventDefault();
+    }
+  });
+
+  /* ---------- list ---------- */
+  var solvedSet = {};
+  try { solvedSet = JSON.parse(localStorage.getItem("kakuro-solved") || "{}"); } catch (e) { solvedSet = {}; }
+  function showList() {
+    MS.screen("list");
+    var box = el("lists"); box.innerHTML = "";
+    ["easy", "medium", "hard"].forEach(function (diff) {
+      var h = document.createElement("h2"); h.textContent = LABEL[diff]; box.appendChild(h);
+      var wrap = document.createElement("div"); wrap.className = "grid-list";
+      var n = 0;
+      PUZZLES.forEach(function (p, idx) {
+        if (p.difficulty !== diff) return;
+        n++;
+        var b = document.createElement("button");
+        b.textContent = n; b.dataset.id = p.id;
+        if (solvedSet[p.id]) b.classList.add("done");
+        b.addEventListener("click", function () { openPuzzle(idx, LABEL[diff].split(" ")[0] + " " + n); });
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+    });
+    show("list");
+  }
+  el("btn-tutorial").addEventListener("click", function () { tutStart(0); });
+
+  /* ---------- puzzle ---------- */
+  var cur = null;
+  function openPuzzle(idx, title) {
+    var p = PUZZLES[idx];
+    cur = { idx: idx, title: title, game: new Game(p) };
+    MS.screen("game"); MS.feed(kState(cur.game));
+    el("puzzle-title").textContent = title;
+    cur.board = new Board(cur.game, el("puzzle-board-slot"), { click: select });
+    makePad(el("pad-slot"), { digit: enter, erase: erase, pencil: function () { togglePencil(); } }, true);
+    el("win").classList.add("hidden");
+    show("puzzle");
+  }
+  function select(r, c) { cur.game.sel = [r, c]; cur.board.refresh(); }
+  function enter(d) {
+    var g = cur.game, s = g.sel;
+    if (!s || g.given[s[0]][s[1]]) return;
+    if (g.pencil) {
+      var m = g.marks[s[0]][s[1]], ch = String(d);
+      g.marks[s[0]][s[1]] = m.indexOf(ch) >= 0 ? m.replace(ch, "") : (m + ch).split("").sort().join("");
+      g.vals[s[0]][s[1]] = 0;
+    } else {
+      g.vals[s[0]][s[1]] = d; g.marks[s[0]][s[1]] = "";
+    }
+    afterChange();
+  }
+  function erase() {
+    var g = cur.game, s = g.sel;
+    if (!s || g.given[s[0]][s[1]]) return;
+    g.vals[s[0]][s[1]] = 0; g.marks[s[0]][s[1]] = "";
+    afterChange();
+  }
+  function togglePencil() {
+    cur.game.pencil = !cur.game.pencil;
+    var b = el("btn-pencil"); if (b) b.classList.toggle("on", cur.game.pencil);
+  }
+  function afterChange() {
+    cur.board.refresh();
+    var ok = cur.game.solved();
+    var st = kState(cur.game); st.win = ok; MS.feed(st);
+    el("win").classList.toggle("hidden", !ok);
+    if (ok) {
+      solvedSet[PUZZLES[cur.idx].id] = true;
+      try { localStorage.setItem("kakuro-solved", JSON.stringify(solvedSet)); } catch (e) {}
+    }
+  }
+  el("btn-reset").addEventListener("click", function () { openPuzzle(cur.idx, cur.title); });
+  el("btn-back").addEventListener("click", showList);
+  window.addEventListener("resize", function () {
+    if (!screens.puzzle.classList.contains("hidden") && cur) cur.board.build();
+    if (!screens.tutorial.classList.contains("hidden") && tut.board) tut.board.build();
+  });
+
+  /* test hook: fill the open puzzle with its stored solution */
+  window.kakuro = {
+    applySolution: function () {
+      var g = cur.game, sol = g.p.solution;
+      for (var r = 0; r < g.R; r++) for (var c = 0; c < g.C; c++) if (isWhite(g.p.cells[r][c])) g.vals[r][c] = sol[r][c];
+      afterChange();
+    },
+    openPuzzle: function (i) { openPuzzle(i, "Тест " + i); },
+    tutorialSolveStep: function () {
+      var s = STEPS[tut.i];
+      while (tut.t < s.targets.length) tutDigit(s.targets[tut.t].d);
+    }
+  };
+
+  /* ---------- start ---------- */
+  var ul = el("rules");
+  RULES.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  tutStart(0);
+})();
+</script>
+</body>
+</html>

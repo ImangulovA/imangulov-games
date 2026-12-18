@@ -17,6 +17,7 @@ import { Route as Destination_unknownRouteImport } from './routes/destination_un
 import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
+import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
 import { Route as AcrosstikhArchiveRouteImport } from './routes/acrosstikh_.archive'
@@ -87,6 +88,11 @@ const InspirationsRoute = InspirationsRouteImport.update({
 const KrugozorRoute = KrugozorRouteImport.update({
   id: '/krugozor',
   path: '/krugozor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PurgatoryRoute = PurgatoryRouteImport.update({
+  id: '/purgatory',
+  path: '/purgatory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuAnagramDailyRoute = RuAnagramDailyRouteImport.update({
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh_/archive': typeof AcrosstikhArchiveRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
     | '/acrosstikh/archive'
@@ -424,6 +434,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
     | '/acrosstikh/archive'
@@ -465,6 +476,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
     | '/acrosstikh_/archive'
@@ -507,6 +519,7 @@ export interface RootRouteChildren {
   DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
   KrugozorRoute: typeof KrugozorRoute
+  PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
   TrainTracksRoute: typeof TrainTracksRoute
   AcrosstikhArchiveRoute: typeof AcrosstikhArchiveRoute
@@ -596,6 +609,13 @@ declare module '@tanstack/react-router' {
       path: '/krugozor'
       fullPath: '/krugozor'
       preLoaderRoute: typeof KrugozorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/purgatory': {
+      id: '/purgatory'
+      path: '/purgatory'
+      fullPath: '/purgatory'
+      preLoaderRoute: typeof PurgatoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru-anagram-daily': {
@@ -827,6 +847,7 @@ const rootRouteChildren: RootRouteChildren = {
   DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
   KrugozorRoute: KrugozorRoute,
+  PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
   TrainTracksRoute: TrainTracksRoute,
   AcrosstikhArchiveRoute: AcrosstikhArchiveRoute,
