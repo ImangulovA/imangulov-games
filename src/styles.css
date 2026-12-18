@@ -2406,6 +2406,11 @@ a.pb-btn:focus-visible {
   --kr-bubble-b: var(--pb-ok);
   --kr-bubble-c: var(--pb-text);
 }
+/* Кругозор: quiz cards in the day's menu keep the lift but not the bubble burst, which reads as confetti. */
+.kr-quizcard.kr-bubbles::before,
+.kr-quizcard.kr-bubbles::after {
+  content: none;
+}
 /* Springy lift on hover: the motion only, without the hard offset shadow the design system forbids. */
 .kr-bubbles.pb-btn {
   transition:

@@ -344,10 +344,14 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
             setAnnouncement(message);
             const right = (each: typeof next): number =>
               Object.values(each.ok).filter(Boolean).length;
-            if (quizzes.every((each) => each.done)) {
-              mascotReact("krugozor", "win");
-            } else if (next.hearts < quizState.hearts) {
+            const dayDone = (list: ReadonlyArray<typeof next>): boolean =>
+              list.every((each) => each.done);
+            // A miss never cheers; the day's win cheers once, when the day ends, not on every
+            // later move in a quiz that stays playable after its hearts are gone.
+            if (next.hearts < quizState.hearts) {
               mascotReact("krugozor", "bad");
+            } else if (dayDone(quizzes) && !dayDone(state.quizzes)) {
+              mascotReact("krugozor", "win");
             } else if (right(next) > right(quizState)) {
               mascotReact("krugozor", "good");
             }
