@@ -580,6 +580,29 @@ a.pb-btn:focus-visible {
   display: flex;
   align-items: center;
   gap: var(--pb-space-2);
+  margin-left: auto;
+}
+/* On a phone the title keeps one line and the header buttons move under it when they do not fit beside it. */
+.kr-hub__top {
+  flex-wrap: wrap;
+}
+.kr-hub__top > .kr-answer {
+  flex: 1 0 auto;
+}
+/* «Мои игры» (Shortlist.tsx): a pill next to the language switch, solid while only the player's games show. */
+.pb-btn.kr-mine {
+  padding: 0 var(--pb-space-3);
+  white-space: nowrap;
+}
+.pb-btn.kr-mine[aria-pressed="true"],
+.pb-btn.kr-mine[aria-pressed="true"]:hover {
+  background: var(--pb-text);
+  color: var(--pb-paper);
+  border-color: var(--pb-text);
+}
+.kr-hub__others {
+  margin: 0;
+  font-weight: 800;
 }
 /* Feedback form (FeedbackButton.tsx). */
 .kr-feedback__kinds {

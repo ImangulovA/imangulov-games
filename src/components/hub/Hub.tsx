@@ -24,8 +24,19 @@ import { completedToday, hubShareText } from "@/lib/hub/share";
 import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { shouldShowSignInPrompt } from "@/lib/onboarding";
+import {
+  emptyShortlistPrefs,
+  loadShortlistPrefs,
+  playedDaysOfGame,
+  playedEnough,
+  saveShortlistPrefs,
+  shortlistOf,
+  withPicked,
+} from "@/lib/hub/shortlist";
+import type { ShortlistPrefs } from "@/lib/hub/shortlist";
 
 import { GameCard } from "./GameCard";
+import { SHORTLIST_WORDS, ShortlistDialog, ShortlistToggle } from "./Shortlist";
 
 const DATE_PARTS: Intl.DateTimeFormatOptions = {
   day: "numeric",
@@ -125,6 +136,30 @@ export function Hub(): ReactElement {
   }, []);
   const today = now === null ? null : currentDay(now);
 
+  // «Мои игры»: only for players who have played some games often enough, and only when that is not every game.
+  const [prefs, setPrefs] = useState<ShortlistPrefs>(emptyShortlistPrefs);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  useEffect(() => {
+    setPrefs(loadShortlistPrefs());
+  }, []);
+  const updatePrefs = (next: ShortlistPrefs): void => {
+    setPrefs(next);
+    saveShortlistPrefs(next);
+  };
+  const auto =
+    player === null ? [] : playedEnough(games, (game) => playedDaysOfGame(game, player, progress));
+  const mine = shortlistOf(games, auto, prefs);
+  // New games are in «Мои игры» by default, but only a game the player plays (or ticked) makes the list theirs.
+  const canShort =
+    (auto.length > 0 || prefs.added.some((id) => games.some((game) => game.id === id))) &&
+    mine.length > 0 &&
+    mine.length < games.length;
+  const short = canShort && prefs.on;
+  const shownGames = short ? games.filter((game) => mine.includes(game.id)) : games;
+  const otherGames = short ? games.filter((game) => !mine.includes(game.id)) : [];
+  const shortWords = SHORTLIST_WORDS[lang];
+
   const completed =
     player === null || now === null ? [] : completedToday(player, progress, now, lang);
 
@@ -154,10 +189,22 @@ export function Hub(): ReactElement {
         <header className="kr-hub__top">
           <div className="kr-answer">
             <h1 className="pb-title">{words.title}</h1>
-            <p className="pb-body pb-muted">{now === null ? "\u00A0" : words.fullDate.format(now)}</p>
+            <p className="pb-body pb-muted">
+              {now === null ? "\u00A0" : words.fullDate.format(now)}
+            </p>
           </div>
           <div className="kr-hub__actions">
             <FeedbackButton />
+            {ready && canShort ? (
+              <ShortlistToggle
+                lang={lang}
+                on={prefs.on}
+                onToggle={() => {
+                  updatePrefs({ ...prefs, on: !prefs.on });
+                  setMoreOpen(false);
+                }}
+              />
+            ) : null}
             <LangSwitch />
             <AccountControl open={accountOpen} onOpenChange={setAccountOpen} />
           </div>
@@ -201,19 +248,79 @@ export function Hub(): ReactElement {
             />
           ) : null}
           {ready && today !== null ? (
-            <ul className="kr-hub__grid">
-              {games.map((game) => (
-                <GameCard
-                  key={game.id}
-                  game={localGame(game, lang)}
-                  lang={lang}
-                  player={player}
-                  progress={progress}
-                  stats={computeStats(player, today)}
-                  now={now}
-                />
-              ))}
-            </ul>
+            <>
+              <ul className="kr-hub__grid">
+                {shownGames.map((game) => (
+                  <GameCard
+                    key={game.id}
+                    game={localGame(game, lang)}
+                    lang={lang}
+                    player={player}
+                    progress={progress}
+                    stats={computeStats(player, today)}
+                    now={now}
+                  />
+                ))}
+              </ul>
+              {short ? (
+                <>
+                  {moreOpen ? (
+                    <section id="hub-more" className="kr-stack" aria-labelledby="hub-more-title">
+                      <h2 id="hub-more-title" className="pb-body kr-hub__others">
+                        {shortWords.others}
+                      </h2>
+                      <ul className="kr-hub__grid">
+                        {otherGames.map((game) => (
+                          <GameCard
+                            key={game.id}
+                            game={localGame(game, lang)}
+                            lang={lang}
+                            player={player}
+                            progress={progress}
+                            stats={computeStats(player, today)}
+                            now={now}
+                          />
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
+                  <div className="kr-row">
+                    <Button
+                      variant="secondary"
+                      className="kr-solid"
+                      aria-expanded={moreOpen}
+                      aria-controls="hub-more"
+                      onClick={() => {
+                        setMoreOpen(!moreOpen);
+                      }}
+                    >
+                      {moreOpen ? shortWords.fewer : shortWords.more}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        setEditOpen(true);
+                      }}
+                    >
+                      {shortWords.edit}
+                    </Button>
+                  </div>
+                </>
+              ) : null}
+              <ShortlistDialog
+                lang={lang}
+                open={editOpen}
+                games={games.map((game) => localGame(game, lang))}
+                picked={mine}
+                onClose={() => {
+                  setEditOpen(false);
+                }}
+                onSave={(picked) => {
+                  updatePrefs({ ...withPicked(prefs, games, auto, picked), on: true });
+                  setEditOpen(false);
+                }}
+              />
+            </>
           ) : (
             <Loader label={words.loading} />
           )}
