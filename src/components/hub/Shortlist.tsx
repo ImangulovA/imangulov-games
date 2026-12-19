@@ -65,6 +65,47 @@ export function ShortlistToggle(props: {
 }
 
 /**
+ * The ticks of «Мои игры», shared by the hub dialog and the settings page.
+ *
+ * @param props - Games and the ticked ids.
+ * @param props.lang - Language.
+ * @param props.games - Games of the hub in this language.
+ * @param props.ticked - Ids ticked now.
+ * @param props.onChange - Takes the new ticked ids.
+ * @returns The checkboxes.
+ */
+export function ShortlistChecks(props: {
+  lang: Lang;
+  games: ReadonlyArray<HubGame>;
+  ticked: ReadonlyArray<string>;
+  onChange: (ticked: Array<string>) => void;
+}): ReactElement {
+  const { lang, games, ticked, onChange } = props;
+  const words = SHORTLIST_WORDS[lang];
+  return (
+    <fieldset className="kr-field kr-checks">
+      <legend className="sr-only">{words.editTitle}</legend>
+      {games.map((game) => (
+        <label key={game.id} className="kr-check">
+          <input
+            type="checkbox"
+            checked={ticked.includes(game.id)}
+            onChange={(event) => {
+              const on = event.target.checked;
+              onChange(on ? [...ticked, game.id] : ticked.filter((id) => id !== game.id));
+            }}
+          />
+          <span className="pb-body">
+            {game.name}
+            {game.isNew ? <span className="pb-muted"> ({words.isNew})</span> : null}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+/**
  * The checklist of «Мои игры».
  *
  * @param props - Dialog state, the games and the current list.
@@ -111,27 +152,7 @@ export function ShortlistDialog(props: {
           </DialogDescription>
         </DialogHeader>
         <div className="kr-stack">
-          <fieldset className="kr-field kr-checks">
-            <legend className="sr-only">{words.editTitle}</legend>
-            {games.map((game) => (
-              <label key={game.id} className="kr-check">
-                <input
-                  type="checkbox"
-                  checked={ticked.includes(game.id)}
-                  onChange={(event) => {
-                    const on = event.target.checked;
-                    setTicked((now) =>
-                      on ? [...now, game.id] : now.filter((id) => id !== game.id),
-                    );
-                  }}
-                />
-                <span className="pb-body">
-                  {game.name}
-                  {game.isNew ? <span className="pb-muted"> ({words.isNew})</span> : null}
-                </span>
-              </label>
-            ))}
-          </fieldset>
+          <ShortlistChecks lang={lang} games={games} ticked={ticked} onChange={setTicked} />
           <div className="kr-row">
             <Button
               variant="secondary"

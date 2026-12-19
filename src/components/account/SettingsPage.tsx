@@ -3,9 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
 import { Loader } from "@/components/games/Loader";
+import { SHORTLIST_WORDS, ShortlistChecks } from "@/components/hub/Shortlist";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
+import { usePlayer } from "@/hooks/use-player";
 import { sendSignInLink, signInWithGoogle, signOutAccount } from "@/lib/account/client";
 import { saveEmailPrefs } from "@/lib/account/friends";
 import {
@@ -20,6 +22,18 @@ import {
 } from "@/lib/account/settings";
 import type { MeFull } from "@/lib/account/settings";
 import { shortDate } from "@/lib/account/words";
+import { emptyProgress, loadProgress } from "@/lib/games/progress";
+import { HUB_GAMES, localGame } from "@/lib/hub/games";
+import {
+  loadShortlistPrefs,
+  playedDaysOfGame,
+  playedEnough,
+  saveShortlistPrefs,
+  shortlistOf,
+  withPicked,
+} from "@/lib/hub/shortlist";
+import type { ShortlistPrefs } from "@/lib/hub/shortlist";
+import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 
 import { AccountPage, SignedOutNote } from "./AccountPage";
@@ -37,6 +51,7 @@ interface Words {
   replace: string;
   remove: string;
   avatarNote: string;
+  gamesNote: string;
   privacyTitle: string;
   hide: string;
   mailFriend: string;
@@ -87,6 +102,7 @@ const WORDS: Record<Lang, Words> = {
       last_identity: "This is your last sign-in method: without it you could not get into the account. Link another one first.",
     },
     failed: "That did not work. Try again.",
+    gamesNote: "After you save, the home page shows only the ticked games (the «Show all games» button brings the rest back). The list is kept in this browser.",
     hide: "Do not show me in the day's tables",
     lastSeen: (date) => `Last signed in ${date}`,
     linkGoogle: "Link Google",
@@ -135,6 +151,7 @@ const WORDS: Record<Lang, Words> = {
       last_identity: "Это последний способ входа: без него в аккаунт не попасть. Сначала привяжите другой.",
     },
     failed: "Не получилось. Попробуйте ещё раз.",
+    gamesNote: "После сохранения на главной останутся только отмеченные игры (вернуть остальные: кнопка «Показать все игры»). Список хранится в этом браузере.",
     hide: "Не показывать меня в таблицах дня",
     lastSeen: (date) => `Был вход ${date}`,
     linkGoogle: "Привязать Google",
@@ -386,6 +403,69 @@ function PrivacyPart(props: PartProps): ReactElement {
   );
 }
 
+/**
+ * «Мои игры»: the same checklist as on the hub, kept in this browser like the hub's.
+ *
+ * @returns The section.
+ */
+function GamesPart(): ReactElement {
+  const { lang } = useLang();
+  const words = WORDS[lang];
+  const shortWords = SHORTLIST_WORDS[lang];
+  const { player } = usePlayer();
+  const games = lang === "en" ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
+  const [progress, setProgress] = useState(emptyProgress);
+  const [prefs, setPrefs] = useState<ShortlistPrefs | null>(null);
+  const [ticked, setTicked] = useState<Array<string> | null>(null);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    setProgress(loadProgress());
+    setPrefs(loadShortlistPrefs());
+  }, []);
+  const auto =
+    player === null ? [] : playedEnough(games, (game) => playedDaysOfGame(game, player, progress));
+  // Until the player changes a tick, show «Мои игры» as the hub has them.
+  const shown = ticked ?? (prefs === null || player === null ? null : shortlistOf(games, auto, prefs));
+  return (
+    <Section id="games-title" title={shortWords.editTitle}>
+      <p className="pb-body">{shortWords.editDescription}</p>
+      {shown === null || prefs === null ? null : (
+        <>
+          <ShortlistChecks
+            lang={lang}
+            games={games.map((game) => localGame(game, lang))}
+            ticked={shown}
+            onChange={(next) => {
+              setTicked(next);
+              setSaved(false);
+            }}
+          />
+          <div className="kr-row">
+            <Button
+              variant="secondary"
+              className="kr-solid"
+              disabled={shown.length === 0}
+              onClick={() => {
+                const next = { ...withPicked(prefs, games, auto, shown), on: true };
+                saveShortlistPrefs(next);
+                setPrefs(next);
+                setTicked(null);
+                setSaved(true);
+              }}
+            >
+              {words.save}
+            </Button>
+            <span className="pb-body pb-muted" role="status">
+              {saved ? words.saved : null}
+            </span>
+          </div>
+        </>
+      )}
+      <p className="kr-meta">{words.gamesNote}</p>
+    </Section>
+  );
+}
+
 function SignInPart(props: PartProps): ReactElement {
   const { me, reload } = props;
   const [busy, setBusy] = useState(false);
@@ -606,7 +686,7 @@ function DataPart(): ReactElement {
 
 /**
  * Account settings, everything of the old personal cabinet that is not game stats: name, avatar, visibility and
- * emails, sign-in methods, devices, data export and deletion. Signed-in players only.
+ * emails, «Мои игры», sign-in methods, devices, data export and deletion. Signed-in players only.
  *
  * @returns The page.
  */
@@ -643,6 +723,7 @@ export function SettingsPage(): ReactElement {
         <NamePart me={me} reload={reload} />
         <AvatarPart me={me} reload={reload} />
         <PrivacyPart me={me} reload={reload} />
+        <GamesPart />
         <SignInPart me={me} reload={reload} />
         <DevicesPart me={me} reload={reload} />
         <DataPart />
