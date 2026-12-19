@@ -93,7 +93,7 @@ export interface AnagramHero {
 
 /** A board game: the empty grid with its public clues. */
 export interface BoardHero {
-  kind: "tracks" | "fleet";
+  kind: "tracks" | "fleet" | "islands";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;
@@ -104,6 +104,8 @@ export interface BoardHero {
   fleet: ReadonlyArray<number>;
   /** Caption above the fleet. */
   fleetLabel: string;
+  /** Nurikabe: the numbers inside the grid, `[row, col, number]`. */
+  numbers?: ReadonlyArray<readonly [number, number, number]>;
 }
 
 /** The game-specific middle of a picture. */

@@ -213,6 +213,52 @@ const ANAGRAM_DAILY: Lesson = {
   ],
 };
 
+// Steps of the sandbox's tutorial (`logic-puzzles/nurikabe/index.html`, `#tutorial`); given walls are its `pre`.
+const NURIKABE: Lesson = {
+  steps: [
+    {
+      bad: "Единица уже готовый остров: каждая клетка рядом с ней по стороне чёрная.",
+      good: "Вокруг каждой единицы стена, и все чёрные клетки соединены в одну группу.",
+      prompt: "Закрасьте все клетки рядом с единицами: одно нажатие делает клетку чёрной",
+      say: "Число 1 означает остров из одной клетки. Когда остров готов, все его соседи чёрные.",
+      task: { grid: [".1.", "...", "1.1"], kind: "islands", solution: ["#1#", "###", "1#1"] },
+    },
+    {
+      bad: "Клетка между двойками чёрная. Двойке нужна одна клетка рядом, всё дальше одного шага от двоек тоже чёрное.",
+      good: "Клетки рядом с двойками остаются белыми: они достраивают острова.",
+      prompt: "Закрасьте все чёрные клетки",
+      say: "Клетка, которая касается двух островов с числами, чёрная: иначе острова сольются. Клетка, до которой не дорастёт ни один остров, тоже чёрная.",
+      task: { grid: ["2..", "...", "2.."], kind: "islands", solution: ["2.#", "###", "2.#"] },
+    },
+    {
+      bad: "В квадрате 2x2 в правом верхнем углу три клетки уже чёрные.",
+      good: "Белая клетка достраивает остров 2.",
+      prompt: "Отметьте белую клетку точкой: два нажатия, правая кнопка мыши или долгое нажатие",
+      say: "Чёрные клетки не занимают квадрат 2x2 целиком: если в квадрате три чёрные клетки, четвёртая белая. Белую клетку отмечают точкой.",
+      task: { dots: [1], grid: ["2.#", "###", "1#1"], kind: "islands", solution: ["2.#", "###", "1#1"] },
+    },
+    {
+      bad: "Левая чёрная группа отрезана от стены, рядом с ней одна свободная клетка. У тройки свободна только клетка справа.",
+      good: "Тройка растёт вправо и вверх: остров из трёх клеток готов.",
+      prompt: "Соедините стену и отметьте точкой клетку, через которую растёт тройка",
+      say: "Если чёрная группа выходит к остальной стене только через одну клетку, эта клетка чёрная. Если острову некуда расти, кроме одной клетки, она белая.",
+      task: {
+        dots: [15],
+        grid: ["1##1", "#1##", "##..", "1#3."],
+        kind: "islands",
+        solution: ["1##1", "#1##", "###.", "1#3."],
+      },
+    },
+    {
+      bad: "Если левая верхняя клетка чёрная, нижняя часть стены оказывается отрезанной. Значит, остров 3 растёт вверх.",
+      good: "Остров 3: тройка и две клетки над ней. Поле решено.",
+      prompt: "Отметьте точками остров 3 и закрасьте остальные клетки",
+      say: "Когда простые приёмы не помогают, предположите цвет клетки и пройдите цепочку выводов. Если вышло противоречие, у клетки другой цвет.",
+      task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+    },
+  ],
+};
+
 const LESSONS = new Map<string, Lesson>(
   Object.entries({
     akrosstih: AKROSSTIH,
@@ -222,6 +268,7 @@ const LESSONS = new Map<string, Lesson>(
     kotoryb: KOTORYB,
     krugozor: KRUGOZOR,
     "kuda-letim": KUDA_LETIM,
+    nurikabe: NURIKABE,
     "train-tracks": TRAIN_TRACKS,
   }),
 );
@@ -271,11 +318,57 @@ const BATTLESHIPS_EN: Lesson = {
   ],
 };
 
+const NURIKABE_EN: Lesson = {
+  steps: [
+    {
+      bad: "A 1 is already a finished island: every cell next to it by a side is black.",
+      good: "Every 1 has a wall around it, and all black cells are joined in one group.",
+      prompt: "Paint every cell next to a 1: one tap makes a cell black",
+      say: "A 1 means an island of one cell. Once an island is finished, all its neighbors are black.",
+      task: { grid: [".1.", "...", "1.1"], kind: "islands", solution: ["#1#", "###", "1#1"] },
+    },
+    {
+      bad: "The cell between the 2s is black. A 2 needs one cell next to it, so everything farther than one step from the 2s is black too.",
+      good: "The cells next to the 2s stay white: they complete the islands.",
+      prompt: "Paint all the black cells",
+      say: "A cell that touches two numbered islands is black: otherwise the islands would merge. A cell no island can grow to is black too.",
+      task: { grid: ["2..", "...", "2.."], kind: "islands", solution: ["2.#", "###", "2.#"] },
+    },
+    {
+      bad: "In the 2x2 square in the top right corner, three cells are already black.",
+      good: "The white cell completes island 2.",
+      prompt: "Mark the white cell with a dot: two taps, right click or a long press",
+      say: "Black cells never fill a whole 2x2 square: if a square has three black cells, the fourth is white. A white cell is marked with a dot.",
+      task: { dots: [1], grid: ["2.#", "###", "1#1"], kind: "islands", solution: ["2.#", "###", "1#1"] },
+    },
+    {
+      bad: "The left black group is cut off from the wall and has one free cell next to it. The 3 has only the cell on its right free.",
+      good: "The 3 grows to the right and up: the island of three cells is finished.",
+      prompt: "Join the wall and dot the cell the 3 grows through",
+      say: "If a black group can reach the rest of the wall through only one cell, that cell is black. If an island can grow only through one cell, that cell is white.",
+      task: {
+        dots: [15],
+        grid: ["1##1", "#1##", "##..", "1#3."],
+        kind: "islands",
+        solution: ["1##1", "#1##", "###.", "1#3."],
+      },
+    },
+    {
+      bad: "If the top left cell were black, the bottom part of the wall would be cut off. So island 3 grows up.",
+      good: "Island 3: the 3 and the two cells above it. The board is solved.",
+      prompt: "Dot island 3 and paint the other cells",
+      say: "When the simple tricks do not help, assume a color for a cell and follow the conclusions. If they reach a contradiction, the cell has the other color.",
+      task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+    },
+  ],
+};
+
 /** Lessons of the English interface (`src/lib/lang.ts`). */
 const EN_LESSONS = new Map<string, Lesson>(
   Object.entries({
     "anagram-daily": ANAGRAM_DAILY,
     battleships: BATTLESHIPS_EN,
+    nurikabe: NURIKABE_EN,
     "train-tracks": TRAIN_TRACKS_EN,
   }),
 );

@@ -1,5 +1,7 @@
 import { formatPlayTime } from "@/lib/game/timer";
 import type { FleetDay } from "@/lib/games/battleships";
+import { clueAt } from "@/lib/games/nurikabe";
+import type { NurikabeDay } from "@/lib/games/nurikabe";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -8,7 +10,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships",
+  gameId: "train-tracks" | "battleships" | "nurikabe",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -117,6 +119,56 @@ export function fleetCard(input: {
       fleetLabel: en ? "Fleet" : "Флот",
       kind: "fleet",
       rowClues: [...day.rowClues],
+      rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function islandsCard(input: {
+  day: Readonly<NurikabeDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  const numbers: Array<readonly [number, number, number]> = [];
+  for (let row = 0; row < day.rows; row += 1) {
+    for (let col = 0; col < day.cols; col += 1) {
+      const number = clueAt(day, row, col);
+      if (number !== null) {
+        numbers.push([row, col, number]);
+      }
+    }
+  }
+  return {
+    mascot: { game: "nurikabe", mood: "good" },
+    fileName: `nurikabe-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "nurikabe",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "The islands are found" : "Острова найдены",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "islands",
+      numbers,
+      rowClues: [],
       rows: day.rows,
     },
   };

@@ -5,6 +5,8 @@ import kotoryb from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import krugozor from "@/design-system/reading-room/assets/krugozor.webp";
 import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
 import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
+// Stand-in until a clay illustration exists: the mascot (art: Tatiana Pridchenko).
+import nurikabe from "@/assets/mascots/nurikabe-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
@@ -20,6 +22,7 @@ export type GameRoute =
   | "/acrosstikh"
   | "/train-tracks"
   | "/battleships"
+  | "/nurikabe"
   | "/ru-anagram-daily"
   | "/anagram-daily";
 
@@ -50,6 +53,9 @@ export interface HubGame {
   /** Name and line of the English interface, for the games in `EN_GAMES` (`src/lib/lang.ts`). */
   en?: { name: string; tagline: string };
 }
+
+/** Day 0 of Nurikabe: day 1 of its schedule is 20 December 2026 (month is 0-based). */
+const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 
 /** Games of the hub, in the order of the original site. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
@@ -91,6 +97,23 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/acrosstikh/",
     route: "/acrosstikh",
     tagline: "Разгадайте подсказки: первые буквы ответов сложатся в скрытый факт.",
+  },
+  {
+    anchor: NURIKABE_ANCHOR,
+    archive: "archive",
+    color: "var(--pb-game-nurikabe)",
+    id: "nurikabe",
+    illustration: nurikabe,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Nurikabe",
+      tagline: "Paint one wall so that the numbers keep islands of their size.",
+    },
+    name: "Нурикаби",
+    path: "/nurikabe/",
+    route: "/nurikabe",
+    tagline: "Закрасьте стену так, чтобы вокруг чисел остались острова нужного размера.",
   },
   {
     anchor: { day: 3, month: 6, year: 2026 },

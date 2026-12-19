@@ -17,6 +17,7 @@ import { Route as Destination_unknownRouteImport } from './routes/destination_un
 import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
+import { Route as NurikabeRouteImport } from './routes/nurikabe'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
@@ -39,6 +40,9 @@ import { Route as KotorybStatsRouteImport } from './routes/kotoryb/stats'
 import { Route as KrugozorArchiveRouteImport } from './routes/krugozor_.archive'
 import { Route as KrugozorResultsRouteImport } from './routes/krugozor_.results'
 import { Route as KrugozorStatsRouteImport } from './routes/krugozor_.stats'
+import { Route as NurikabeArchiveRouteImport } from './routes/nurikabe_.archive'
+import { Route as NurikabeResultsRouteImport } from './routes/nurikabe_.results'
+import { Route as NurikabeStatsRouteImport } from './routes/nurikabe_.stats'
 import { Route as RuAnagramDailyArchiveRouteImport } from './routes/ru-anagram-daily_.archive'
 import { Route as RuAnagramDailyResultsRouteImport } from './routes/ru-anagram-daily_.results'
 import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-daily_.stats'
@@ -88,6 +92,11 @@ const InspirationsRoute = InspirationsRouteImport.update({
 const KrugozorRoute = KrugozorRouteImport.update({
   id: '/krugozor',
   path: '/krugozor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeRoute = NurikabeRouteImport.update({
+  id: '/nurikabe',
+  path: '/nurikabe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PurgatoryRoute = PurgatoryRouteImport.update({
@@ -203,6 +212,21 @@ const KrugozorStatsRoute = KrugozorStatsRouteImport.update({
   path: '/krugozor/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NurikabeArchiveRoute = NurikabeArchiveRouteImport.update({
+  id: '/nurikabe_/archive',
+  path: '/nurikabe/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeResultsRoute = NurikabeResultsRouteImport.update({
+  id: '/nurikabe_/results',
+  path: '/nurikabe/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeStatsRoute = NurikabeStatsRouteImport.update({
+  id: '/nurikabe_/stats',
+  path: '/nurikabe/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuAnagramDailyArchiveRoute = RuAnagramDailyArchiveRouteImport.update({
   id: '/ru-anagram-daily_/archive',
   path: '/ru-anagram-daily/archive',
@@ -263,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -284,6 +309,9 @@ export interface FileRoutesByFullPath {
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
+  '/nurikabe/archive': typeof NurikabeArchiveRoute
+  '/nurikabe/results': typeof NurikabeResultsRoute
+  '/nurikabe/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
@@ -305,6 +333,7 @@ export interface FileRoutesByTo {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -326,6 +355,9 @@ export interface FileRoutesByTo {
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
+  '/nurikabe/archive': typeof NurikabeArchiveRoute
+  '/nurikabe/results': typeof NurikabeResultsRoute
+  '/nurikabe/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
@@ -348,6 +380,7 @@ export interface FileRoutesById {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -369,6 +402,9 @@ export interface FileRoutesById {
   '/krugozor_/archive': typeof KrugozorArchiveRoute
   '/krugozor_/results': typeof KrugozorResultsRoute
   '/krugozor_/stats': typeof KrugozorStatsRoute
+  '/nurikabe_/archive': typeof NurikabeArchiveRoute
+  '/nurikabe_/results': typeof NurikabeResultsRoute
+  '/nurikabe_/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily_/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily_/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily_/stats': typeof RuAnagramDailyStatsRoute
@@ -392,6 +428,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
@@ -413,6 +450,9 @@ export interface FileRouteTypes {
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
+    | '/nurikabe/archive'
+    | '/nurikabe/results'
+    | '/nurikabe/stats'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
@@ -434,6 +474,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
@@ -455,6 +496,9 @@ export interface FileRouteTypes {
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
+    | '/nurikabe/archive'
+    | '/nurikabe/results'
+    | '/nurikabe/stats'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
@@ -476,6 +520,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
@@ -497,6 +542,9 @@ export interface FileRouteTypes {
     | '/krugozor_/archive'
     | '/krugozor_/results'
     | '/krugozor_/stats'
+    | '/nurikabe_/archive'
+    | '/nurikabe_/results'
+    | '/nurikabe_/stats'
     | '/ru-anagram-daily_/archive'
     | '/ru-anagram-daily_/results'
     | '/ru-anagram-daily_/stats'
@@ -519,6 +567,7 @@ export interface RootRouteChildren {
   DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
   KrugozorRoute: typeof KrugozorRoute
+  NurikabeRoute: typeof NurikabeRoute
   PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
   TrainTracksRoute: typeof TrainTracksRoute
@@ -540,6 +589,9 @@ export interface RootRouteChildren {
   KrugozorArchiveRoute: typeof KrugozorArchiveRoute
   KrugozorResultsRoute: typeof KrugozorResultsRoute
   KrugozorStatsRoute: typeof KrugozorStatsRoute
+  NurikabeArchiveRoute: typeof NurikabeArchiveRoute
+  NurikabeResultsRoute: typeof NurikabeResultsRoute
+  NurikabeStatsRoute: typeof NurikabeStatsRoute
   RuAnagramDailyArchiveRoute: typeof RuAnagramDailyArchiveRoute
   RuAnagramDailyResultsRoute: typeof RuAnagramDailyResultsRoute
   RuAnagramDailyStatsRoute: typeof RuAnagramDailyStatsRoute
@@ -609,6 +661,13 @@ declare module '@tanstack/react-router' {
       path: '/krugozor'
       fullPath: '/krugozor'
       preLoaderRoute: typeof KrugozorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe': {
+      id: '/nurikabe'
+      path: '/nurikabe'
+      fullPath: '/nurikabe'
+      preLoaderRoute: typeof NurikabeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/purgatory': {
@@ -765,6 +824,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KrugozorStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nurikabe_/archive': {
+      id: '/nurikabe_/archive'
+      path: '/nurikabe/archive'
+      fullPath: '/nurikabe/archive'
+      preLoaderRoute: typeof NurikabeArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe_/results': {
+      id: '/nurikabe_/results'
+      path: '/nurikabe/results'
+      fullPath: '/nurikabe/results'
+      preLoaderRoute: typeof NurikabeResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe_/stats': {
+      id: '/nurikabe_/stats'
+      path: '/nurikabe/stats'
+      fullPath: '/nurikabe/stats'
+      preLoaderRoute: typeof NurikabeStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru-anagram-daily_/archive': {
       id: '/ru-anagram-daily_/archive'
       path: '/ru-anagram-daily/archive'
@@ -847,6 +927,7 @@ const rootRouteChildren: RootRouteChildren = {
   DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
   KrugozorRoute: KrugozorRoute,
+  NurikabeRoute: NurikabeRoute,
   PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
   TrainTracksRoute: TrainTracksRoute,
@@ -868,6 +949,9 @@ const rootRouteChildren: RootRouteChildren = {
   KrugozorArchiveRoute: KrugozorArchiveRoute,
   KrugozorResultsRoute: KrugozorResultsRoute,
   KrugozorStatsRoute: KrugozorStatsRoute,
+  NurikabeArchiveRoute: NurikabeArchiveRoute,
+  NurikabeResultsRoute: NurikabeResultsRoute,
+  NurikabeStatsRoute: NurikabeStatsRoute,
   RuAnagramDailyArchiveRoute: RuAnagramDailyArchiveRoute,
   RuAnagramDailyResultsRoute: RuAnagramDailyResultsRoute,
   RuAnagramDailyStatsRoute: RuAnagramDailyStatsRoute,

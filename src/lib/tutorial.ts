@@ -117,15 +117,104 @@ export interface TilesTask {
   answer: string;
 }
 
+/** A small Nurikabe board: the player paints the wall and dots the cells kept white. */
+export interface IslandsTask {
+  kind: "islands";
+  /** Rows of the board: a digit is a number, `#` a wall given from the start, `.` an open cell. */
+  grid: ReadonlyArray<string>;
+  /** Rows of the answer: `#` a wall, anything else white. */
+  solution: ReadonlyArray<string>;
+  /** Cells, by index row by row, that must carry a dot: the white cells the step is about. */
+  dots?: ReadonlyArray<number>;
+}
+
+/** What a cell of an islands board shows. */
+export type IslandCell = "empty" | "black" | "dot";
+
+/**
+ * Splits the rows of an islands board into cells, row by row (the boards are plain ASCII).
+ *
+ * @param rows - Rows of characters.
+ * @returns One character per cell.
+ */
+export function islandChars(rows: ReadonlyArray<string>): Array<string> {
+  return rows.flatMap((row) => Array.from({ length: row.length }, (_, col) => row.charAt(col)));
+}
+
+/**
+ * Tells whether a cell of an islands board is given: a number or a wall drawn from the start.
+ *
+ * @param task - The board.
+ * @param cell - Index of the cell, row by row.
+ * @returns True when the player cannot change it.
+ */
+export function islandFixed(task: Readonly<IslandsTask>, cell: number): boolean {
+  const char = islandChars(task.grid)[cell] ?? ".";
+  return char === "#" || /\d/u.test(char);
+}
+
+/**
+ * The marks an islands board starts with: the given walls.
+ *
+ * @param task - The board.
+ * @returns A mark for every cell, row by row.
+ */
+export function islandStart(task: Readonly<IslandsTask>): Array<IslandCell> {
+  return islandChars(task.grid).map((char) => (char === "#" ? "black" : "empty"));
+}
+
+/**
+ * The marks of the answer, for the moment the lesson gives it away: the walls and the dots the step asks for.
+ *
+ * @param task - The board.
+ * @returns A mark for every cell, row by row.
+ */
+export function islandAnswer(task: Readonly<IslandsTask>): Array<IslandCell> {
+  return islandChars(task.solution).map((char, cell) => {
+    if (char === "#") {
+      return "black";
+    }
+    return task.dots?.includes(cell) === true ? "dot" : "empty";
+  });
+}
+
+/**
+ * The game's tap on a lesson board: a tap turns an empty cell black, a black cell into a dot, a dot back to empty;
+ * the right button or a long press puts a dot, or clears one. Given cells stay as they are.
+ *
+ * @param task - The board.
+ * @param marks - Current marks.
+ * @param tap - Index of the cell and whether only a dot is wanted.
+ * @returns Marks after the tap.
+ */
+export function islandTap(
+  task: Readonly<IslandsTask>,
+  marks: ReadonlyArray<IslandCell>,
+  tap: readonly [cell: number, dotOnly: boolean],
+): ReadonlyArray<IslandCell> {
+  const [cell, dotOnly] = tap;
+  const mark = marks[cell];
+  if (mark === undefined || islandFixed(task, cell)) {
+    return marks;
+  }
+  const cycle: Record<IslandCell, IslandCell> = { black: "dot", dot: "empty", empty: "black" };
+  let next = cycle[mark];
+  if (dotOnly) {
+    next = mark === "dot" ? "empty" : "dot";
+  }
+  return marks.map((each, index) => (index === cell ? next : each));
+}
+
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask;
+export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | IslandsTask;
 
 /** What the player did in a task. */
 export type TaskInput =
   | { kind: "choice"; picked: number }
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
-  | { kind: "tiles"; word: string };
+  | { kind: "tiles"; word: string }
+  | { kind: "islands"; marks: ReadonlyArray<IslandCell> };
 
 /** One step of a lesson. */
 export interface Step {
@@ -189,6 +278,11 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   }
   if (task.kind === "tiles" && input.kind === "tiles") {
     return plain(task.answer) === plain(input.word);
+  }
+  if (task.kind === "islands" && input.kind === "islands") {
+    const solution = islandChars(task.solution);
+    const wallsRight = solution.every((char, cell) => (char === "#") === (input.marks[cell] === "black"));
+    return wallsRight && (task.dots ?? []).every((cell) => input.marks[cell] === "dot");
   }
   return false;
 }

@@ -8,6 +8,8 @@ import krugozorBad from "@/assets/mascots/krugozor-bad.webp";
 import krugozorGood from "@/assets/mascots/krugozor-good.webp";
 import kudaLetimBad from "@/assets/mascots/kuda-letim-bad.webp";
 import kudaLetimGood from "@/assets/mascots/kuda-letim-good.webp";
+import nurikabeBad from "@/assets/mascots/nurikabe-bad.webp";
+import nurikabeWin from "@/assets/mascots/nurikabe-win.webp";
 import trainTracksBad from "@/assets/mascots/train-tracks-bad.webp";
 import trainTracksGood from "@/assets/mascots/train-tracks-good.webp";
 import kotorybGood from "@/design-system/reading-room/assets/kotoryb-correct.webp";
@@ -30,6 +32,7 @@ const POSES = new Map<string, MascotPoses>(
     kotoryb: { bad: kotorybBad, good: kotorybGood },
     krugozor: { bad: krugozorBad, good: krugozorGood },
     "kuda-letim": { bad: kudaLetimBad, good: kudaLetimGood },
+    nurikabe: { bad: nurikabeBad, good: nurikabeWin },
     "train-tracks": { bad: trainTracksBad, good: trainTracksGood },
   }),
 );

@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-20",
+    games: ["nurikabe"],
+    id: "nurikabe-launch",
+    text: "Новая ежедневная головоломка «Нурикаби»: закрасьте одну связную стену так, чтобы вокруг каждого числа остался остров такого же размера. Первые дни простые, поле 5 на 5.",
+    en: "A new daily puzzle, Nurikabe: paint one connected wall so that every number keeps an island of the same size. The first days are easy, on a 5 by 5 board.",
+  },
+  {
     date: "2026-12-19",
     games: [],
     id: "site-english-devlog",
