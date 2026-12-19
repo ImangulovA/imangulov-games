@@ -52,15 +52,13 @@ button[hidden]{display:none}
 <script id="tutorial" type="application/json">
 [
  {"title":"Ноль и угловая двойка",
-  "text":"Число в чёрной клетке показывает, сколько лампочек стоит в соседних клетках: сверху, снизу, слева и справа. Диагонали не считаются.",
+  "text":"Число в чёрной клетке показывает, сколько лампочек стоит в соседних клетках: сверху, снизу, слева и справа. Диагонали не считаются. Рядом с нулём лампочек нет, поэтому его соседей игра сразу закрыла точками.",
   "grid":["0..","...","..2"],
   "solution":["0..","..L",".L2"],
   "moves":[
-   {"r":0,"c":1,"kind":"dot","why":"Рядом с нулём лампочек нет. Ставим точку: здесь лампочки быть не может."},
-   {"r":1,"c":0,"kind":"dot","why":"То же со второй соседней клеткой нуля: точка."},
    {"r":1,"c":2,"kind":"bulb","why":"У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих."},
    {"r":2,"c":1,"kind":"bulb","why":"Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены."}],
-  "done":"Приём: если число равно количеству свободных соседей, лампочки идут во все; если число уже набрано (или ноль), остальных соседей закрываем точками."},
+  "done":"Приём: если число равно количеству свободных соседей, лампочки идут во все. Когда число набрано (или это ноль), игра сама ставит точки в остальных соседей."},
  {"title":"Клетка, которую может осветить только одна лампочка",
   "text":"Каждая белая клетка должна быть освещена. Иногда осветить клетку может лишь один вариант. Тогда лампочка стоит именно там.",
   "grid":["2..","...","..."],
@@ -100,9 +98,6 @@ button[hidden]{display:none}
   "grid":["....","...0","..1.","...."],
   "solution":["..L.","L..0",".L1.","...L"],
   "moves":[
-   {"r":0,"c":3,"kind":"dot","why":"Рядом с нулём лампочек нет. Сверху от нуля: точка."},
-   {"r":1,"c":2,"kind":"dot","why":"Слева от нуля: точка."},
-   {"r":2,"c":3,"kind":"dot","why":"Снизу от нуля: точка."},
    {"r":3,"c":3,"kind":"bulb","why":"Клетку под нулём может осветить только нижний угол: слева чёрная единица. Ставим лампочку."},
    {"r":2,"c":1,"kind":"bulb","why":"Нижняя лампочка освещает клетку под единицей, значит единица берёт клетку слева."},
    {"r":0,"c":0,"kind":"dot","why":"Пробуем лампочку в верхнем левом углу: она осветит верхнюю строку и левую колонку, и клетку слева от нуля не осветит никто. Противоречие, значит здесь точка."},
@@ -146,16 +141,26 @@ function analyze(m){
       }
     }
   }
-  let clueOk=true;
+  // auto dots: empty neighbours of a clue whose count is already reached (zeros included)
+  const auto=new Array(n).fill(false),clues=[];
   for(let r=0;r<m.R;r++)for(let c=0;c<m.C;c++){
     const ch=m.grid[r][c];
     if(ch<"0"||ch>"4")continue;
-    const need=+ch;let have=0,avail=0;
+    const need=+ch;let have=0;
+    for(const[dr,dc]of DIRS)if(white(m,r+dr,c+dc)&&m.st[(r+dr)*m.C+c+dc]===1)have++;
+    clues.push({r,c,need,have});
+    if(have===need)for(const[dr,dc]of DIRS){
+      const j=(r+dr)*m.C+c+dc;
+      if(white(m,r+dr,c+dc)&&m.st[j]===0)auto[j]=true;
+    }
+  }
+  let clueOk=true;
+  for(const{r,c,need,have}of clues){
+    let avail=0;
     for(const[dr,dc]of DIRS){
       if(!white(m,r+dr,c+dc))continue;
-      const s=m.st[(r+dr)*m.C+c+dc];
-      if(s===1)have++;
-      if(s!==2)avail++;
+      const j=(r+dr)*m.C+c+dc;
+      if(m.st[j]!==2&&!auto[j])avail++;
     }
     clue[r*m.C+c]={need,have,status:have>need||avail<need?"bad":have===need?"full":"open"};
     if(have!==need)clueOk=false;
@@ -166,7 +171,7 @@ function analyze(m){
     if(m.grid[r][c]==="."&&!lit[i])allLit=false;
     if(conflict[i])anyConf=true;
   }
-  return{lit,conflict,clue,win:allLit&&!anyConf&&clueOk};
+  return{lit,conflict,clue,auto,win:allLit&&!anyConf&&clueOk};
 }
 
 function cellSize(m){
@@ -187,7 +192,7 @@ function boardHTML(m,hint){
       let cls="cell";
       if(a.lit[i])cls+=" lit";
       if(m.st[i]===1)cls+=" bulb"+(a.conflict[i]?" conflict":"");
-      if(m.st[i]===2)cls+=" dot";
+      if(m.st[i]===2||a.auto[i])cls+=" dot";
       if(hint&&hint.r===r&&hint.c===c)cls+=" hint";
       h+=`<div class="${cls}" data-r="${r}" data-c="${c}" role="button"></div>`;
     }
@@ -226,18 +231,18 @@ function renderOnboarding(){
       <li>Освещена должна быть каждая белая клетка.</li>
       <li>Две лампочки не должны освещать друг друга.</li>
       <li>Число в чёрной клетке: сколько лампочек стоит в четырёх соседних клетках. Чёрная клетка без числа лампочек не требует и не запрещает.</li></ol>
-      <p class="tip">Клик по клетке: лампочка, ещё клик: точка («тут лампочки нет»), ещё клик: очистить. Правая кнопка мыши: точка.</p></div>`;
+      <p class="tip">Клик по клетке: лампочка, ещё клик: точка («тут лампочки нет»), ещё клик: очистить. Правая кнопка мыши: точка. Когда число набрано, точки вокруг него игра ставит сама.</p></div>`;
   }
   h+=`<div class="progress">Шаг ${tut.step+1} из ${TUT.length}</div>
     <div class="card"><strong>${t.title}</strong><p>${t.text}</p>
     <div class="board-wrap">${b.html}</div>
     <div class="msg" id="msg">${finished?"<b>Готово.</b> "+t.done:(tut.msg||"Нажмите на клетку с синей рамкой: "+(hint.kind==="bulb"?"здесь будет лампочка.":"здесь будет точка."))}</div>
     <div class="row"><button class="primary" id="next" ${finished?"":"hidden"}>${last?"К головоломкам":"Дальше"}</button>
-    <button class="link" id="skip">Пропустить обучение</button></div></div>`;
+    ${last?"":'<button class="link" id="skip">Пропустить обучение</button>'}</div></div>`;
   app.innerHTML=h;
   bindBoard(app,tutTap,tutTap);
   document.getElementById("next").onclick=()=>{last?showList():showOnboarding(tut.step+1)};
-  document.getElementById("skip").onclick=showList;
+  if(!last)document.getElementById("skip").onclick=showList;
 }
 function tutTap(r,c){
   const t=TUT[tut.step];
@@ -285,7 +290,7 @@ function renderGame(){
   app.innerHTML=`<h1>${NAME1[p.difficulty]} ${idx}<span class="muted"> · ${p.rows}×${p.cols}</span></h1>
     <div class="board-wrap">${b.html}</div>
     ${game.won?`<div class="win" id="win">Готово! Все клетки освещены, числа сошлись.</div>`:""}
-    <div class="legend"><span>Клик: лампочка, точка, пусто</span><span>Правая кнопка: точка</span></div>
+    <div class="legend"><span>Клик: лампочка, точка, пусто</span><span>Правая кнопка: точка</span><span>Вокруг набранного числа точки ставятся сами</span></div>
     <div class="row"><button id="reset">Сбросить</button><button id="tolist">К списку</button>
     ${game.won&&hasNext?`<button class="primary" id="nextp">Следующая</button>`:""}</div>`;
   bindBoard(app,(r,c)=>{
@@ -303,7 +308,7 @@ function renderGame(){
 
 window.addEventListener("resize",()=>{
   if(game&&app.querySelector("#reset"))renderGame();
-  else if(app.querySelector("#skip"))renderOnboarding();
+  else if(app.querySelector("#next"))renderOnboarding();
 });
 
 /* test hooks used by the render-check script */

@@ -199,6 +199,7 @@ function tutStep(i){
   $("tut-why").classList.add("hidden");
   $("tut-next").disabled=true;
   $("tut-next").textContent = i===T.steps.length-1 ? "к списку головоломок" : "дальше";
+  $("tut-skip").classList.toggle("hidden", i===T.steps.length-1);
   var done=false;
   MS.screen("tutorial"); MS.feed({good:0});
   makeBoard($("tut-board"), s.board, {

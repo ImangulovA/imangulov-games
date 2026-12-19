@@ -216,7 +216,7 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
     row.appendChild(btn("Сбросить шаг", null, showTutorial));
     if (step > 0) row.appendChild(btn("Назад", null, function () { step--; showTutorial(); window.scrollTo(0, 0); }));
     app.appendChild(host); app.appendChild(say); app.appendChild(win); app.appendChild(row);
-    if (step < TUT.length - 1 || true) {
+    if (step < TUT.length - 1) {
       var skip = el("p", "muted");
       skip.appendChild(btn("Пропустить обучение", "link", showList));
       skip.firstChild.classList.add("link");

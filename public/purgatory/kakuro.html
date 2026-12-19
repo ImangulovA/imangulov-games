@@ -286,6 +286,7 @@ ul.rules { padding-left: 20px; margin: 6px 0; line-height: 1.4; }
     el("tut-next").classList.add("hidden");
     el("tut-hint").classList.remove("hidden");
     el("tut-next").textContent = i === STEPS.length - 1 ? "К головоломкам" : "Дальше";
+    el("tut-skip").classList.toggle("hidden", i === STEPS.length - 1);
     msg(s.targets[0].ask || "Впишите цифру в подсвеченную клетку.", "");
     show("tutorial");
     var padSlot = document.createElement("div"); padSlot.id = "tut-pad";
