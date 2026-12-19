@@ -51,59 +51,69 @@ button[hidden]{display:none}
 
 <script id="tutorial" type="application/json">
 [
- {"title":"Ноль и угловая двойка",
+ {"title":"Ноль и угловая двойка","title_en":"Zero and the corner 2",
   "text":"Число в чёрной клетке показывает, сколько лампочек стоит в соседних клетках: сверху, снизу, слева и справа. Диагонали не считаются. Рядом с нулём лампочек нет, поэтому его соседей игра сразу закрыла точками.",
+  "text_en":"The number in a black cell shows how many bulbs stand in the cells next to it: above, below, left and right. Diagonals do not count. A zero has no bulbs next to it, so the game has already marked its neighbors with dots.",
   "grid":["0..","...","..2"],
   "solution":["0..","..L",".L2"],
   "moves":[
-   {"r":1,"c":2,"kind":"bulb","why":"У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих."},
-   {"r":2,"c":1,"kind":"bulb","why":"Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены."}],
-  "done":"Приём: если число равно количеству свободных соседей, лампочки идут во все. Когда число набрано (или это ноль), игра сама ставит точки в остальных соседей."},
- {"title":"Клетка, которую может осветить только одна лампочка",
+   {"r":1,"c":2,"kind":"bulb","why":"У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих.","why_en":"A corner 2 has only two white neighbors, and it needs two bulbs. So both get a bulb."},
+   {"r":2,"c":1,"kind":"bulb","why":"Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены.","why_en":"The second neighbor of the 2: a bulb too. Every cell is lit."}],
+  "done":"Приём: если число равно количеству свободных соседей, лампочки идут во все. Когда число набрано (или это ноль), игра сама ставит точки в остальных соседей.",
+  "done_en":"Trick: if the number equals the count of free neighbors, put bulbs in all of them. When a number is reached (or it is a zero), the game puts dots in the other neighbors by itself."},
+ {"title":"Клетка, которую может осветить только одна лампочка","title_en":"A cell that only one bulb can light",
   "text":"Каждая белая клетка должна быть освещена. Иногда осветить клетку может лишь один вариант. Тогда лампочка стоит именно там.",
+  "text_en":"Every white cell must be lit. Sometimes only one option can light a cell. Then the bulb goes exactly there.",
   "grid":["2..","...","..."],
   "solution":["2L.","L..","..L"],
   "moves":[
-   {"r":0,"c":1,"kind":"bulb","why":"Угловая двойка: обе соседние клетки получают лампочки."},
-   {"r":1,"c":0,"kind":"bulb","why":"Вторая соседняя клетка двойки: лампочка."},
-   {"r":2,"c":2,"kind":"bulb","why":"Правый нижний угол пока тёмный. Его строку и колонку уже закрывают соседние клетки, все они освещены и лампочек там быть не может. Осветить угол может только он сам: ставим лампочку."}],
-  "done":"Приём: найдите тёмную клетку и посчитайте, откуда её можно осветить. Остался один вариант: ставьте лампочку."},
- {"title":"Тройка и её диагонали",
+   {"r":0,"c":1,"kind":"bulb","why":"Угловая двойка: обе соседние клетки получают лампочки.","why_en":"Corner 2: both neighbors get bulbs."},
+   {"r":1,"c":0,"kind":"bulb","why":"Вторая соседняя клетка двойки: лампочка.","why_en":"The second neighbor of the 2: a bulb."},
+   {"r":2,"c":2,"kind":"bulb","why":"Правый нижний угол пока тёмный. Его строку и колонку уже закрывают соседние клетки, все они освещены и лампочек там быть не может. Осветить угол может только он сам: ставим лампочку.","why_en":"The bottom right corner is still dark. Its row and column are already covered by cells that are lit and cannot hold a bulb. Only the corner itself can light it: place a bulb."}],
+  "done":"Приём: найдите тёмную клетку и посчитайте, откуда её можно осветить. Остался один вариант: ставьте лампочку.",
+  "done_en":"Trick: find a dark cell and count where it can be lit from. Only one option left: place a bulb."},
+ {"title":"Тройка и её диагонали","title_en":"The 3 and its diagonals",
   "text":"Тройке нужны три лампочки из четырёх соседей. Лампочка в клетке по диагонали от тройки осветила бы сразу двух её соседей (они в одной строке или колонке с этой клеткой), и до трёх не добрать. Поэтому диагонали тройки всегда пустые.",
+  "text_en":"A 3 needs three bulbs out of four neighbors. A bulb on a diagonal of the 3 would light two of its neighbors at once (they share a row or column with that cell), and you could not reach three. So the diagonals of a 3 are always empty.",
   "grid":["....",".3..","....","1..."],
   "solution":[".L..","L3L.","...L","1L.."],
   "moves":[
-   {"r":0,"c":0,"kind":"dot","why":"Диагональ тройки: точка."},
-   {"r":0,"c":2,"kind":"dot","why":"Диагональ тройки: точка."},
-   {"r":2,"c":0,"kind":"dot","why":"Диагональ тройки: точка."},
-   {"r":2,"c":2,"kind":"dot","why":"Диагональ тройки: точка."},
-   {"r":3,"c":1,"kind":"bulb","why":"У единицы внизу слева два соседа. Верхний уже с точкой, значит лампочка справа от неё."},
-   {"r":0,"c":1,"kind":"bulb","why":"Клетку под тройкой освещает нижняя лампочка, поэтому там нет места ещё одной. Остальные три соседа тройки получают лампочки. Первая: сверху."},
-   {"r":1,"c":0,"kind":"bulb","why":"Вторая лампочка тройки: слева."},
-   {"r":1,"c":2,"kind":"bulb","why":"Третья лампочка тройки: справа."},
-   {"r":2,"c":3,"kind":"bulb","why":"Остался один тёмный участок: клетка в правой колонке. Осветить её может только она сама."}],
-  "done":"Приём: клетки по диагонали от тройки отмечаем точками сразу, как только увидели тройку."},
- {"title":"Единица по диагонали от двойки",
+   {"r":0,"c":0,"kind":"dot","why":"Диагональ тройки: точка.","why_en":"Diagonal of the 3: a dot."},
+   {"r":0,"c":2,"kind":"dot","why":"Диагональ тройки: точка.","why_en":"Diagonal of the 3: a dot."},
+   {"r":2,"c":0,"kind":"dot","why":"Диагональ тройки: точка.","why_en":"Diagonal of the 3: a dot."},
+   {"r":2,"c":2,"kind":"dot","why":"Диагональ тройки: точка.","why_en":"Diagonal of the 3: a dot."},
+   {"r":3,"c":1,"kind":"bulb","why":"У единицы внизу слева два соседа. Верхний уже с точкой, значит лампочка справа от неё.","why_en":"The 1 at the bottom left has two neighbors. The upper one already has a dot, so the bulb goes in the cell to its right."},
+   {"r":0,"c":1,"kind":"bulb","why":"Клетку под тройкой освещает нижняя лампочка, поэтому там нет места ещё одной. Остальные три соседа тройки получают лампочки. Первая: сверху.","why_en":"The bottom bulb lights the cell under the 3, so there is no room for another bulb there. The other three neighbors of the 3 get bulbs. First: above."},
+   {"r":1,"c":0,"kind":"bulb","why":"Вторая лампочка тройки: слева.","why_en":"Second bulb of the 3: left."},
+   {"r":1,"c":2,"kind":"bulb","why":"Третья лампочка тройки: справа.","why_en":"Third bulb of the 3: right."},
+   {"r":2,"c":3,"kind":"bulb","why":"Остался один тёмный участок: клетка в правой колонке. Осветить её может только она сама.","why_en":"One dark area is left: a cell in the right column. Only that cell itself can light it."}],
+  "done":"Приём: клетки по диагонали от тройки отмечаем точками сразу, как только увидели тройку.",
+  "done_en":"Trick: mark the cells diagonal to a 3 with dots as soon as you see the 3."},
+ {"title":"Единица по диагонали от двойки","title_en":"A 1 diagonal to a 2",
   "text":"Двойка в центре и единица по диагонали от неё делят две соседние клетки. В этих двух клетках может быть не больше одной лампочки (единица разрешает одну). Значит остальные лампочки двойки стоят вне этой пары.",
+  "text_en":"The 2 in the middle and the 1 diagonal to it share two neighboring cells. Those two cells can hold at most one bulb (the 1 allows one). So the other bulbs of the 2 go outside this pair.",
   "grid":["....",".1..","..2.","..1."],
   "solution":["L...",".1L.","..2L",".L1."],
   "moves":[
-   {"r":2,"c":3,"kind":"bulb","why":"У двойки три свободных соседа. Два из них общие с единицей, и там не больше одной лампочки. Значит третий сосед двойки (справа) получает лампочку."},
-   {"r":3,"c":1,"kind":"bulb","why":"У нижней единицы осталось два соседа. Правый освещён лампочкой сверху, там лампочки быть не может. Значит лампочка слева."},
-   {"r":1,"c":2,"kind":"bulb","why":"Нижняя лампочка освещает клетку слева от двойки. У двойки остаётся один вариант для второй лампочки: сверху."},
-   {"r":0,"c":0,"kind":"bulb","why":"Верхний левый угол ещё тёмный, и осветить его может только он сам."}],
-  "done":"Приём: если у двух чисел есть общие соседние клетки, считаем их вместе. Лампочек в общих клетках не больше, чем разрешает меньшее число."},
- {"title":"Пробная лампочка",
+   {"r":2,"c":3,"kind":"bulb","why":"У двойки три свободных соседа. Два из них общие с единицей, и там не больше одной лампочки. Значит третий сосед двойки (справа) получает лампочку.","why_en":"The 2 has three free neighbors. Two of them are shared with the 1, and they hold at most one bulb. So the third neighbor of the 2 (on the right) gets a bulb."},
+   {"r":3,"c":1,"kind":"bulb","why":"У нижней единицы осталось два соседа. Правый освещён лампочкой сверху, там лампочки быть не может. Значит лампочка слева.","why_en":"The bottom 1 has two neighbors left. The right one is lit by the bulb above, so it cannot hold a bulb. The bulb goes on the left."},
+   {"r":1,"c":2,"kind":"bulb","why":"Нижняя лампочка освещает клетку слева от двойки. У двойки остаётся один вариант для второй лампочки: сверху.","why_en":"The bottom bulb lights the cell to the left of the 2. The 2 has one option left for its second bulb: above."},
+   {"r":0,"c":0,"kind":"bulb","why":"Верхний левый угол ещё тёмный, и осветить его может только он сам.","why_en":"The top left corner is still dark, and only that cell itself can light it."}],
+  "done":"Приём: если у двух чисел есть общие соседние клетки, считаем их вместе. Лампочек в общих клетках не больше, чем разрешает меньшее число.",
+  "done_en":"Trick: if two numbers share neighboring cells, count those cells together. The shared cells hold no more bulbs than the smaller number allows."},
+ {"title":"Пробная лампочка","title_en":"A trial bulb",
   "text":"Когда прямых ходов нет, возьмите свободную клетку и представьте в ней лампочку. Если из неё сразу следует противоречие (какая-то клетка остаётся без света или число перебирается), здесь точка.",
+  "text_en":"When there are no direct moves, take an empty cell and imagine a bulb in it. If that leads straight to a contradiction (some cell stays dark or a number is exceeded), this cell gets a dot.",
   "grid":["....","...0","..1.","...."],
   "solution":["..L.","L..0",".L1.","...L"],
   "moves":[
-   {"r":3,"c":3,"kind":"bulb","why":"Клетку под нулём может осветить только нижний угол: слева чёрная единица. Ставим лампочку."},
-   {"r":2,"c":1,"kind":"bulb","why":"Нижняя лампочка освещает клетку под единицей, значит единица берёт клетку слева."},
-   {"r":0,"c":0,"kind":"dot","why":"Пробуем лампочку в верхнем левом углу: она осветит верхнюю строку и левую колонку, и клетку слева от нуля не осветит никто. Противоречие, значит здесь точка."},
-   {"r":0,"c":2,"kind":"bulb","why":"Теперь клетку слева от нуля можно осветить только сверху: лампочка."},
-   {"r":1,"c":0,"kind":"bulb","why":"Последняя тёмная клетка: левая колонка. Лампочка."}],
-  "done":"Приём: пробная лампочка. Нашли противоречие: ставьте точку. Не нашли: ничего не меняйте, берите другую клетку."}
+   {"r":3,"c":3,"kind":"bulb","why":"Клетку под нулём может осветить только нижний угол: слева чёрная единица. Ставим лампочку.","why_en":"Only the bottom corner can light the cell under the 0: the 1 on the left is a black cell. Place a bulb."},
+   {"r":2,"c":1,"kind":"bulb","why":"Нижняя лампочка освещает клетку под единицей, значит единица берёт клетку слева.","why_en":"The bottom bulb lights the cell under the 1, so the 1 takes the cell on its left."},
+   {"r":0,"c":0,"kind":"dot","why":"Пробуем лампочку в верхнем левом углу: она осветит верхнюю строку и левую колонку, и клетку слева от нуля не осветит никто. Противоречие, значит здесь точка.","why_en":"Try a bulb in the top left corner: it lights the top row and the left column, and nobody lights the cell to the left of the 0. Contradiction, so this cell gets a dot."},
+   {"r":0,"c":2,"kind":"bulb","why":"Теперь клетку слева от нуля можно осветить только сверху: лампочка.","why_en":"Now the cell to the left of the 0 can only be lit from above: a bulb."},
+   {"r":1,"c":0,"kind":"bulb","why":"Последняя тёмная клетка: левая колонка. Лампочка.","why_en":"The last dark cell: the left column. A bulb."}],
+  "done":"Приём: пробная лампочка. Нашли противоречие: ставьте точку. Не нашли: ничего не меняйте, берите другую клетку.",
+  "done_en":"Trick: the trial bulb. Found a contradiction: place a dot. Found none: change nothing and try another cell."}
 ]
 </script>
 <script src="/purgatory/assets/akari/puzzles.js"></script>
@@ -111,11 +121,16 @@ button[hidden]{display:none}
 <script>
 "use strict";
 (function(){
+const LANG=(()=>{const m=/[?&]lang=(en|ru)\b/.exec(location.search)||/(?:^|;\s*)ig-lang=(en|ru)\b/.exec(document.cookie||"");return m?m[1]:"ru"})();
+const L=(ru,en)=>LANG==="en"?en:ru;
+const F=(o,k)=>LANG==="en"&&o[k+"_en"]?o[k+"_en"]:o[k];
+document.documentElement.lang=LANG;
+document.title=L("Akari: лампочки","Akari: light bulbs");
 const DIRS=[[0,1],[0,-1],[1,0],[-1,0]];
 const TUT=JSON.parse(document.getElementById("tutorial").textContent);
 const PUZ=(window.PUZZLES||[]);
-const NAMES={easy:"Лёгкие 7×7",medium:"Средние 8×8",hard:"Сложные 10×10"};
-const NAME1={easy:"Лёгкая",medium:"Средняя",hard:"Сложная"};
+const NAMES={easy:L("Лёгкие 7×7","Easy 7×7"),medium:L("Средние 8×8","Medium 8×8"),hard:L("Сложные 10×10","Hard 10×10")};
+const NAME1={easy:L("Лёгкая","Easy"),medium:L("Средняя","Medium"),hard:L("Сложная","Hard")};
 const app=document.getElementById("app");
 const MS=window.Mascot||{screen(){},feed(){},react(){}};
 
@@ -223,22 +238,22 @@ function renderOnboarding(){
   const hint=finished?null:t.moves[tut.move];
   const b=boardHTML(m,hint);
   MS.feed({good:tut.move,win:finished});
-  let h=`<h1>Akari: обучение</h1>`;
+  let h=`<h1>${L("Akari: обучение","Akari: tutorial")}</h1>`;
   if(tut.step===0){
-    h+=`<div class="card"><strong>Правила</strong><ol class="rules">
-      <li>Ставьте лампочки в белые клетки.</li>
-      <li>Лампочка освещает свою клетку, а также строку и колонку до чёрной клетки или края поля.</li>
-      <li>Освещена должна быть каждая белая клетка.</li>
-      <li>Две лампочки не должны освещать друг друга.</li>
-      <li>Число в чёрной клетке: сколько лампочек стоит в четырёх соседних клетках. Чёрная клетка без числа лампочек не требует и не запрещает.</li></ol>
-      <p class="tip">Клик по клетке: лампочка, ещё клик: точка («тут лампочки нет»), ещё клик: очистить. Правая кнопка мыши: точка. Когда число набрано, точки вокруг него игра ставит сама.</p></div>`;
+    h+=`<div class="card"><strong>${L("Правила","Rules")}</strong><ol class="rules">
+      <li>${L("Ставьте лампочки в белые клетки.","Place bulbs in white cells.")}</li>
+      <li>${L("Лампочка освещает свою клетку, а также строку и колонку до чёрной клетки или края поля.","A bulb lights its own cell, plus its row and column up to a black cell or the edge of the board.")}</li>
+      <li>${L("Освещена должна быть каждая белая клетка.","Every white cell must be lit.")}</li>
+      <li>${L("Две лампочки не должны освещать друг друга.","Two bulbs must not light each other.")}</li>
+      <li>${L("Число в чёрной клетке: сколько лампочек стоит в четырёх соседних клетках. Чёрная клетка без числа лампочек не требует и не запрещает.","A number in a black cell: how many bulbs stand in the four neighboring cells. A black cell without a number neither requires nor forbids bulbs.")}</li></ol>
+      <p class="tip">${L("Клик по клетке: лампочка, ещё клик: точка («тут лампочки нет»), ещё клик: очистить. Правая кнопка мыши: точка. Когда число набрано, точки вокруг него игра ставит сама.","Click a cell: bulb; click again: dot (\"no bulb here\"); again: clear. Right mouse button: dot. When a number is reached, the game puts the dots around it by itself.")}</p></div>`;
   }
-  h+=`<div class="progress">Шаг ${tut.step+1} из ${TUT.length}</div>
-    <div class="card"><strong>${t.title}</strong><p>${t.text}</p>
+  h+=`<div class="progress">${L("Шаг "+(tut.step+1)+" из "+TUT.length,"Step "+(tut.step+1)+" of "+TUT.length)}</div>
+    <div class="card"><strong>${F(t,"title")}</strong><p>${F(t,"text")}</p>
     <div class="board-wrap">${b.html}</div>
-    <div class="msg" id="msg">${finished?"<b>Готово.</b> "+t.done:(tut.msg||"Нажмите на клетку с синей рамкой: "+(hint.kind==="bulb"?"здесь будет лампочка.":"здесь будет точка."))}</div>
-    <div class="row"><button class="primary" id="next" ${finished?"":"hidden"}>${last?"К головоломкам":"Дальше"}</button>
-    ${last?"":'<button class="link" id="skip">Пропустить обучение</button>'}</div></div>`;
+    <div class="msg" id="msg">${finished?"<b>"+L("Готово.","Done.")+"</b> "+F(t,"done"):(tut.msg||L("Нажмите на клетку с синей рамкой: ","Click the cell with the blue frame: ")+(hint.kind==="bulb"?L("здесь будет лампочка.","a bulb goes here."):L("здесь будет точка.","a dot goes here.")))}</div>
+    <div class="row"><button class="primary" id="next" ${finished?"":"hidden"}>${last?L("К головоломкам","To the puzzles"):L("Дальше","Next")}</button>
+    ${last?"":'<button class="link" id="skip">'+L("Пропустить обучение","Skip the tutorial")+'</button>'}</div></div>`;
   app.innerHTML=h;
   bindBoard(app,tutTap,tutTap);
   document.getElementById("next").onclick=()=>{last?showList():showOnboarding(tut.step+1)};
@@ -248,9 +263,9 @@ function tutTap(r,c){
   const t=TUT[tut.step];
   if(tut.move>=t.moves.length)return;
   const mv=t.moves[tut.move];
-  if(mv.r!==r||mv.c!==c){MS.react("bad");tut.msg="Сейчас нужна клетка с синей рамкой.";renderOnboarding();return}
+  if(mv.r!==r||mv.c!==c){MS.react("bad");tut.msg=L("Сейчас нужна клетка с синей рамкой.","Click the cell with the blue frame.");renderOnboarding();return}
   tut.model.st[r*tut.model.C+c]=mv.kind==="bulb"?1:2;
-  tut.msg=mv.why;
+  tut.msg=F(mv,"why");
   tut.move++;
   renderOnboarding();
 }
@@ -258,14 +273,14 @@ function tutTap(r,c){
 /* ---------- list ---------- */
 function showList(){
   MS.screen("list");
-  let h=`<h1>Akari: головоломки</h1><p class="muted">Осветите все белые клетки, не освещая лампочку другой лампочкой, и сведите числа.</p><div class="groups">`;
+  let h=`<h1>${L("Akari: головоломки","Akari: puzzles")}</h1><p class="muted">${L("Осветите все белые клетки, не освещая лампочку другой лампочкой, и сведите числа.","Light every white cell, never let one bulb light another, and match the numbers.")}</p><div class="groups">`;
   for(const d of["easy","medium","hard"]){
     h+=`<h2>${NAMES[d]}</h2><div class="btns">`;
     let k=0;
     PUZ.forEach((p,i)=>{if(p.difficulty===d){k++;h+=`<button data-i="${i}" class="${solvedSet[p.id]?"done":""}">${k}</button>`}});
     h+=`</div>`;
   }
-  h+=`</div><div class="row"><button id="again">Пройти обучение ещё раз</button></div>`;
+  h+=`</div><div class="row"><button id="again">${L("Пройти обучение ещё раз","Replay the tutorial")}</button></div>`;
   app.innerHTML=h;
   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openPuzzle(+b.dataset.i));
   document.getElementById("again").onclick=()=>showOnboarding(0);
@@ -289,10 +304,10 @@ function renderGame(){
   const hasNext=game.i+1<PUZ.length;
   app.innerHTML=`<h1>${NAME1[p.difficulty]} ${idx}<span class="muted"> · ${p.rows}×${p.cols}</span></h1>
     <div class="board-wrap">${b.html}</div>
-    ${game.won?`<div class="win" id="win">Готово! Все клетки освещены, числа сошлись.</div>`:""}
-    <div class="legend"><span>Клик: лампочка, точка, пусто</span><span>Правая кнопка: точка</span><span>Вокруг набранного числа точки ставятся сами</span></div>
-    <div class="row"><button id="reset">Сбросить</button><button id="tolist">К списку</button>
-    ${game.won&&hasNext?`<button class="primary" id="nextp">Следующая</button>`:""}</div>`;
+    ${game.won?`<div class="win" id="win">${L("Готово! Все клетки освещены, числа сошлись.","Done! Every cell is lit and the numbers match.")}</div>`:""}
+    <div class="legend"><span>${L("Клик: лампочка, точка, пусто","Click: bulb, dot, empty")}</span><span>${L("Правая кнопка: точка","Right button: dot")}</span><span>${L("Вокруг набранного числа точки ставятся сами","Dots around a completed number appear on their own")}</span></div>
+    <div class="row"><button id="reset">${L("Сбросить","Reset")}</button><button id="tolist">${L("К списку","Back to the list")}</button>
+    ${game.won&&hasNext?`<button class="primary" id="nextp">${L("Следующая","Next")}</button>`:""}</div>`;
   bindBoard(app,(r,c)=>{
     if(game.won)return;
     const j=r*m.C+c;m.st[j]=(m.st[j]+1)%3;renderGame();

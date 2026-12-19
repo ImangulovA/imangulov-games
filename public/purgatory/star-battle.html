@@ -44,14 +44,14 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
 </head>
 <body>
 <main>
-  <h1>Звёздная битва</h1>
+  <h1 id="h1">Звёздная битва</h1>
   <p class="sub" id="sub"></p>
 
   <section id="v-onboard" class="hidden">
     <div class="card" id="ob-card"></div>
     <div id="ob-board-wrap"></div>
-    <p class="hint">Нажатие по кругу: пусто, точка, звезда. Правая кнопка мыши или долгое нажатие: точка.</p>
-    <p class="hint">В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.</p>
+    <p class="hint" id="t-ob-hint1">Нажатие по кругу: пусто, точка, звезда. Правая кнопка мыши или долгое нажатие: точка.</p>
+    <p class="hint" id="t-ob-hint2">В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.</p>
     <div class="bar">
       <button id="ob-reset">Сбросить шаг</button>
       <button id="ob-next" class="primary" disabled>Дальше</button>
@@ -60,7 +60,7 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
   </section>
 
   <section id="v-list" class="hidden">
-    <p>Расставьте звёзды: в каждой строке, столбце и области по 2 звезды, и никакие две не касаются, даже по диагонали.</p>
+    <p id="t-list-intro">Расставьте звёзды: в каждой строке, столбце и области по 2 звезды, и никакие две не касаются, даже по диагонали.</p>
     <div class="bar"><button id="go-onboard">Обучение</button></div>
     <div id="groups"></div>
   </section>
@@ -69,7 +69,7 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
     <div id="play-info" class="progress"></div>
     <div id="play-board-wrap"></div>
     <div id="win" class="win hidden">Решено! Все звёзды на местах.</div>
-    <p class="hint">Нажатие по кругу: пусто, точка, звезда. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.</p>
+    <p class="hint" id="t-play-hint">Нажатие по кругу: пусто, точка, звезда. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.</p>
     <div class="bar">
       <button id="play-reset">Сбросить</button>
       <button id="play-list">К списку</button>
@@ -83,6 +83,11 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
 <script>
 (function () {
   "use strict";
+  var LANG = (function () { var m = /[?&]lang=(en|ru)\b/.exec(location.search) || /(?:^|;\s*)ig-lang=(en|ru)\b/.exec(document.cookie || ""); return m ? m[1] : "ru"; })();
+  function L(ru, en) { return LANG === "en" ? en : ru; }
+  function F(o, k) { return LANG === "en" && o[k + "_en"] ? o[k + "_en"] : o[k]; }
+  document.documentElement.lang = LANG;
+  document.title = L("Звёздная битва", "Star Battle");
   var PUZZLES = window.PUZZLES || [];
   var ONB = window.ONBOARDING || [];
   var MS = window.Mascot || {screen: function () {}, feed: function () {}, react: function () {}};
@@ -94,10 +99,21 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
     return {bad: Object.keys(bad).length, good: done};
   }
   var COLORS = ["#fbd5dc","#cfe6fa","#fff1b8","#d3efcf","#e2d6f5","#fddcc0","#c6ede8","#e3e3e3","#e6efb8","#ecd9c6"];
-  var DIFF = {easy:"Лёгкие (8x8)", medium:"Средние (9x9)", hard:"Сложные (10x10)"};
+  var DIFF = {easy:L("Лёгкие (8x8)", "Easy (8x8)"), medium:L("Средние (9x9)", "Medium (9x9)"), hard:L("Сложные (10x10)", "Hard (10x10)")};
   var STAR_SVG = '<svg viewBox="0 0 24 24"><polygon points="12,2.2 14.9,8.6 21.8,9.3 16.6,14 18.1,20.8 12,17.3 5.9,20.8 7.4,14 2.2,9.3 9.1,8.6" fill="#f2b705" stroke="#8a6500" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
   var solved = {};
+  if (LANG === "en") {
+    var T = {h1: "Star Battle",
+      "t-ob-hint1": "Each click cycles through: empty, dot, star. Right mouse button or long press: dot.",
+      "t-ob-hint2": "In the tutorial the boards are small, with 1 star each. In the puzzles there are 2 stars in every row, column and region; the tricks are the same.",
+      "ob-reset": "Reset step", "ob-skip": "To the list",
+      "t-list-intro": "Place the stars: 2 in every row, column and region, and no two touch, even diagonally.",
+      "go-onboard": "Tutorial", win: "Solved! All stars are in place.",
+      "t-play-hint": "Each click cycles through: empty, dot, star. Right button or long press: dot. Conflicts are highlighted in red.",
+      "play-reset": "Reset", "play-list": "To the list", "play-next": "Next"};
+    Object.keys(T).forEach(function (k) { $(k).textContent = T[k]; });
+  }
   try { solved = JSON.parse(localStorage.getItem("sb-solved") || "{}"); } catch (e) {}
 
   function show(v) {
@@ -215,21 +231,21 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
   }
   function obRender() {
     var st = ONB[obIdx];
-    $("sub").textContent = "Обучение: шаг " + (obIdx + 1) + " из " + ONB.length;
+    $("sub").textContent = L("Обучение: шаг " + (obIdx + 1) + " из " + ONB.length, "Tutorial: step " + (obIdx + 1) + " of " + ONB.length);
     var card = $("ob-card");
     card.innerHTML = "";
     var h = document.createElement("h3");
-    h.textContent = st.title;
+    h.textContent = F(st, "title");
     var tier = document.createElement("span");
-    tier.className = "tier"; tier.textContent = "уровень " + st.tier;
+    tier.className = "tier"; tier.textContent = L("уровень ", "level ") + st.tier;
     h.appendChild(tier);
-    var p = document.createElement("p"); p.textContent = st.text;
-    var why = document.createElement("div"); why.className = "why hidden"; why.id = "ob-why"; why.textContent = st.why;
+    var p = document.createElement("p"); p.textContent = F(st, "text");
+    var why = document.createElement("div"); why.className = "why hidden"; why.id = "ob-why"; why.textContent = F(st, "why");
     card.appendChild(h); card.appendChild(p); card.appendChild(why);
     MS.screen("tutorial");
     obBoard = new Board($("ob-board-wrap"), st, obChanged, st.targets);
     obChanged();
-    $("ob-next").textContent = obIdx === ONB.length - 1 ? "К списку головоломок" : "Дальше";
+    $("ob-next").textContent = obIdx === ONB.length - 1 ? L("К списку головоломок", "To the puzzle list") : L("Дальше", "Next");
     $("ob-skip").classList.toggle("hidden", obIdx === ONB.length - 1);
   }
   function obChanged() {
@@ -250,12 +266,12 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
   /* ---------- list ---------- */
   function showList() {
     MS.screen("list");
-    $("sub").textContent = "Выберите головоломку";
+    $("sub").textContent = L("Выберите головоломку", "Pick a puzzle");
     var g = $("groups"); g.innerHTML = "";
     ["easy", "medium", "hard"].forEach(function (d) {
       var items = PUZZLES.map(function (p, i) { return [p, i]; }).filter(function (x) { return x[0].difficulty === d; });
       var cnt = items.filter(function (x) { return solved[x[0].id]; }).length;
-      var h = document.createElement("h2"); h.textContent = DIFF[d] + " (решено " + cnt + " из " + items.length + ")";
+      var h = document.createElement("h2"); h.textContent = DIFF[d] + L(" (решено " + cnt + " из " + items.length + ")", " (solved " + cnt + " of " + items.length + ")");
       var box = document.createElement("div"); box.className = "list";
       items.forEach(function (x, j) {
         var b = document.createElement("button");
@@ -276,8 +292,10 @@ a.link { color:var(--accent); cursor:pointer; text-decoration:underline; }
     cur = i;
     var p = PUZZLES[i];
     var num = PUZZLES.filter(function (q, j) { return q.difficulty === p.difficulty && j <= i; }).length;
-    $("sub").textContent = "Головоломка " + p.size + "x" + p.size;
-    $("play-info").textContent = (p.difficulty === "easy" ? "Лёгкая" : p.difficulty === "medium" ? "Средняя" : "Сложная") +
+    $("sub").textContent = L("Головоломка ", "Puzzle ") + p.size + "x" + p.size;
+    $("play-info").textContent = LANG === "en"
+      ? (p.difficulty === "easy" ? "Easy" : p.difficulty === "medium" ? "Medium" : "Hard") + " #" + num + ". " + p.stars + " " + (p.stars === 1 ? "star" : "stars") + " in every row, column and region."
+      : (p.difficulty === "easy" ? "Лёгкая" : p.difficulty === "medium" ? "Средняя" : "Сложная") +
       " № " + num + ". По " + p.stars + " " + (p.stars === 1 ? "звезде" : "звезды") + " в каждой строке, столбце и области.";
     $("win").classList.add("hidden");
     $("play-next").classList.add("hidden");

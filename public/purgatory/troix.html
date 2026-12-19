@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer}
 <main>
 <section id="screen-onboarding">
   <h1>Troix</h1>
-  <p class="muted">Логическая головоломка с тремя символами.</p>
+  <p class="muted" id="t-sub">Логическая головоломка с тремя символами.</p>
   <div class="card" id="rules"></div>
   <div id="tut">
     <div class="step" id="tut-step"></div>
@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 
 <section id="screen-list" class="hidden">
   <h1>Troix</h1>
-  <p class="muted">Выберите головоломку. Решённые отмечены зелёным.</p>
+  <p class="muted" id="t-pick">Выберите головоломку. Решённые отмечены зелёным.</p>
   <div id="groups"></div>
   <div class="row"><button class="btn ghost" id="to-tutorial">пройти обучение ещё раз</button></div>
 </section>
@@ -93,6 +93,10 @@ button{font:inherit;cursor:pointer}
 <script>
 (function(){
 "use strict";
+var LANG=(function(){var m=/[?&]lang=(en|ru)\b/.exec(location.search)||/(?:^|;\s*)ig-lang=(en|ru)\b/.exec(document.cookie||"");return m?m[1]:"ru";})();
+function L(ru,en){return LANG==="en"?en:ru;}
+function F(o,k){return LANG==="en"&&o[k+"_en"]?o[k+"_en"]:o[k];}
+document.documentElement.lang=LANG;
 var SYMS = ["X","O","I"];
 var CLS = {X:"sx", O:"so", I:"si"};
 var GLYPH = {
@@ -102,6 +106,12 @@ var GLYPH = {
 };
 function glyph(s){ return '<svg viewBox="0 0 24 24" class="'+CLS[s]+'" aria-hidden="true">'+GLYPH[s]+'</svg>'; }
 function $(id){ return document.getElementById(id); }
+if(LANG==="en"){
+  var TX={"t-sub":"A logic puzzle with three symbols.","tut-next":"next","tut-skip":"to the puzzle list","t-pick":"Pick a puzzle. Solved ones are marked green.",
+    "to-tutorial":"replay the tutorial","win":"Done! The puzzle is solved.",
+    "game-hint":"Click a cell to cycle X, O, I, empty. Right click cycles backwards. Violations are highlighted in red.","reset":"reset","back":"to the list"};
+  Object.keys(TX).forEach(function(k){ $(k).textContent=TX[k]; });
+}
 var MS = window.Mascot || {screen:function(){}, feed:function(){}, react:function(){}};
 function trState(g){
   var bad=conflicts(g), n=0, good=0, h=g.length, w=g[0].length, r, c;
@@ -160,7 +170,7 @@ function makeBoard(host, rows, opts){
       var canEdit=!given[r][c] && opts.editable(r,c);
       if(given[r][c]) b.classList.add("given"); else if(!canEdit) b.classList.add("locked");
       if(opts.target && opts.target[0]===r && opts.target[1]===c) b.classList.add("target");
-      b.setAttribute("aria-label","строка "+(r+1)+", столбец "+(c+1));
+      b.setAttribute("aria-label",L("строка "+(r+1)+", столбец "+(c+1),"row "+(r+1)+", column "+(c+1)));
       function step(dir){
         if(!canEdit) return;
         var i=grid[r][c]===""?-1:SYMS.indexOf(grid[r][c]);
@@ -187,18 +197,18 @@ function makeBoard(host, rows, opts){
 
 /* ---------- onboarding ---------- */
 var T = window.TUTORIAL, tutIdx = 0;
-$("rules").innerHTML = "<b class='k'>Правила</b><ul class='rules'>" + T.rules.map(function(r){return "<li>"+r+"</li>";}).join("") + "</ul>";
+$("rules").innerHTML = "<b class='k'>"+L("Правила","Rules")+"</b><ul class='rules'>" + (LANG==="en"&&T.rules_en?T.rules_en:T.rules).map(function(r){return "<li>"+r+"</li>";}).join("") + "</ul>";
 function tutStep(i){
   tutIdx=i;
   var s=T.steps[i];
-  $("tut-step").textContent="Шаг "+(i+1)+" из "+T.steps.length;
-  $("tut-title").textContent=s.title;
-  $("tut-task").textContent=s.task;
-  $("tut-feedback").textContent="Кликайте по клетке с жёлтой рамкой.";
+  $("tut-step").textContent=L("Шаг "+(i+1)+" из "+T.steps.length,"Step "+(i+1)+" of "+T.steps.length);
+  $("tut-title").textContent=F(s,"title");
+  $("tut-task").textContent=F(s,"task");
+  $("tut-feedback").textContent=L("Кликайте по клетке с жёлтой рамкой.","Click the cell with the yellow frame.");
   $("tut-feedback").className="muted";
   $("tut-why").classList.add("hidden");
   $("tut-next").disabled=true;
-  $("tut-next").textContent = i===T.steps.length-1 ? "к списку головоломок" : "дальше";
+  $("tut-next").textContent = i===T.steps.length-1 ? L("к списку головоломок","to the puzzle list") : L("дальше","next");
   $("tut-skip").classList.toggle("hidden", i===T.steps.length-1);
   var done=false;
   MS.screen("tutorial"); MS.feed({good:0});
@@ -210,10 +220,10 @@ function tutStep(i){
       if(v===s.answer){
         done=true;
         MS.feed({good:1, win:true});
-        $("tut-feedback").textContent="Верно.";
+        $("tut-feedback").textContent=L("Верно.","Correct.");
         $("tut-feedback").className="ok";
-        $("tut-why-text").textContent=s.why;
-        $("tut-rule").textContent=s.rule;
+        $("tut-why-text").textContent=F(s,"why");
+        $("tut-rule").textContent=F(s,"rule");
         $("tut-why").classList.remove("hidden");
         $("tut-next").disabled=false;
       } else {
@@ -221,8 +231,8 @@ function tutStep(i){
         $("tut-next").disabled=true;
         MS.feed({good:0, win:false});
         if(v!=="") MS.react("bad");
-        if(v===""){ $("tut-feedback").textContent="Кликайте по клетке с жёлтой рамкой."; $("tut-feedback").className="muted"; }
-        else { $("tut-feedback").textContent="Пока не то, листайте дальше."; $("tut-feedback").className="warn"; }
+        if(v===""){ $("tut-feedback").textContent=L("Кликайте по клетке с жёлтой рамкой.","Click the cell with the yellow frame."); $("tut-feedback").className="muted"; }
+        else { $("tut-feedback").textContent=L("Пока не то, листайте дальше.","Not that one yet, keep cycling."); $("tut-feedback").className="warn"; }
       }
     }
   });
@@ -237,7 +247,7 @@ $("to-tutorial").addEventListener("click", function(){ show("onboarding"); tutSt
 var solved = {};
 try { solved = JSON.parse(localStorage.getItem("troix-solved")||"{}"); } catch(e){ solved = {}; }
 function saveSolved(id){ solved[id]=1; try{ localStorage.setItem("troix-solved", JSON.stringify(solved)); }catch(e){} }
-var NAMES = {easy:"Лёгкие (6 на 6)", medium:"Средние (9 на 9)", hard:"Сложные (9 на 9)"};
+var NAMES = {easy:L("Лёгкие (6 на 6)","Easy (6 by 6)"), medium:L("Средние (9 на 9)","Medium (9 by 9)"), hard:L("Сложные (9 на 9)","Hard (9 by 9)")};
 function openList(){
   MS.screen("list");
   var host=$("groups"); host.innerHTML="";
@@ -247,7 +257,7 @@ function openList(){
     window.PUZZLES.filter(function(p){return p.difficulty===d;}).forEach(function(p,i){
       var b=document.createElement("button"); b.type="button";
       b.className="pbtn"+(solved[p.id]?" done":""); b.textContent=String(i+1);
-      b.setAttribute("aria-label", NAMES[d]+", номер "+(i+1));
+      b.setAttribute("aria-label", NAMES[d]+L(", номер ",", number ")+(i+1));
       b.addEventListener("click", function(){ openPuzzle(p.id); });
       list.appendChild(b);
     });
@@ -260,7 +270,7 @@ var cur=null, board=null;
 function openPuzzle(id){
   cur=window.PUZZLES.filter(function(p){return p.id===id;})[0];
   var idx=window.PUZZLES.filter(function(p){return p.difficulty===cur.difficulty;}).indexOf(cur)+1;
-  $("game-title").textContent=NAMES[cur.difficulty]+", номер "+idx;
+  $("game-title").textContent=NAMES[cur.difficulty]+L(", номер ",", number ")+idx;
   $("win").classList.add("hidden");
   MS.screen("game");
   board=makeBoard($("game-board"), cur.grid, {

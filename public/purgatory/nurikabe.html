@@ -48,18 +48,23 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
 </head>
 <body>
 <main id="app"></main>
-<script id="tutorial" type="application/json">[{"title": "Единица и готовый остров", "grid": [".1.", "...", "1.1"], "pre": ["...", "...", "..."], "intro": "Цифра 1 означает остров из одной клетки. Белых клеток рядом с ней больше быть не может, поэтому все её соседи чёрные. То же верно для любого готового острова: когда в нём набралось столько клеток, сколько написано в числе, все соседи острова становятся чёрными.", "moves": [{"r": 1, "c": 1, "v": "b", "say": "Клетка прямо под верхней единицей. Единица уже готовый остров, значит её сосед чёрный. Нажмите на подсвеченную клетку один раз.", "ctx": []}, {"r": 0, "c": 0, "v": "b", "say": "Слева от верхней единицы. Тоже сосед готового острова: чёрная.", "ctx": []}, {"r": 0, "c": 2, "v": "b", "say": "Справа от верхней единицы: чёрная. Верхняя единица теперь окружена.", "ctx": []}, {"r": 1, "c": 0, "v": "b", "say": "Над левой нижней единицей: сосед, значит чёрная.", "ctx": []}, {"r": 2, "c": 1, "v": "b", "say": "Между двумя нижними единицами. Она сосед обеих, чёрная.", "ctx": []}, {"r": 1, "c": 2, "v": "b", "say": "Над правой нижней единицей: чёрная. Это последняя клетка.", "ctx": []}], "done": "Готово. Вокруг каждой единицы чёрная стена, и все чёрные клетки соединены в одну группу.", "solution": ["#1#", "###", "1#1"]}, {"title": "Клетка между двумя числами и недостижимые клетки", "grid": ["2..", "...", "2.."], "pre": ["...", "...", "..."], "intro": "Клетка, которая касается двух разных островов с числами, должна быть чёрной: иначе острова сольются в один. Ещё одно правило: если клетка слишком далека от каждого числа, ни один остров до неё не дорастёт, и она тоже чёрная.", "moves": [{"r": 1, "c": 0, "v": "b", "say": "Эта клетка касается обеих двоек (подсвечены жёлтым). Если сделать её белой, два острова станут одним. Закрасьте её.", "ctx": [[0, 0], [2, 0]]}, {"r": 0, "c": 2, "v": "b", "say": "Двойке нужна ещё одна клетка, то есть она дотянется только на один шаг от числа. До этой клетки от любой двойки два шага. Недостижима: чёрная.", "ctx": []}, {"r": 1, "c": 1, "v": "b", "say": "От обеих двоек два шага, а острову доступен только один. Чёрная.", "ctx": []}, {"r": 1, "c": 2, "v": "b", "say": "Ещё дальше от двоек. Чёрная.", "ctx": []}, {"r": 2, "c": 2, "v": "b", "say": "От нижней двойки два шага. Чёрная. После этого головоломка решена.", "ctx": []}], "done": "Готово. Остальные клетки (рядом с двойками) остаются белыми: они достраивают острова.", "solution": ["2.#", "###", "2.#"]}, {"title": "Запрет квадрата 2x2", "grid": ["2..", "...", "1.1"], "pre": ["..#", "###", ".#."], "intro": "Чёрные клетки не могут занимать квадрат 2x2 целиком. Если в таком квадрате уже три чёрные клетки, четвёртая обязана быть белой. Чёрные клетки на этом поле уже расставлены по приёмам из шагов 1 и 2.", "moves": [{"r": 0, "c": 1, "v": "w", "say": "Посмотрите на квадрат 2x2 в правом верхнем углу: три его клетки чёрные (подсвечены жёлтым). Четвёртая клетка не может быть чёрной, иначе получится запрещённый квадрат. Значит она белая. Нажмите на неё два раза: первый раз чёрная, второй раз точка (точка означает белую).", "ctx": [[0, 2], [1, 1], [1, 2]]}], "done": "Готово. Белая клетка достраивает остров 2 (двойка и клетка рядом с ней). Решение найдено.", "solution": ["2.#", "###", "1#1"]}, {"title": "Единственный выход", "grid": ["1..1", ".1..", "....", "1.3."], "pre": [".##.", "#.##", "##..", ".#.."], "intro": "Связность даёт два вывода. Первый: если чёрная группа может выйти к остальной стене только через одну клетку, эта клетка чёрная. Второй: если острову ещё нужны клетки, а путь для роста только один, эта клетка белая.", "moves": [{"r": 2, "c": 2, "v": "b", "say": "Левая чёрная группа (подсвечена жёлтым) отрезана от остальной стены. Свободная клетка рядом с ней только одна, эта. Через неё группа и выходит к стене, значит она чёрная.", "ctx": [[1, 0], [2, 0], [2, 1], [3, 1]]}, {"r": 3, "c": 3, "v": "w", "say": "Остров 3 в нижней строке. Слева и сверху от тройки уже чёрные клетки, свободна только клетка справа. Острову надо расти, а путь один: она белая. Нажмите два раза (чёрная, затем точка).", "ctx": [[3, 2]]}], "done": "Готово. Тройка растёт вправо и вверх: остров из трёх клеток замкнут.", "solution": ["1##1", "#1##", "###.", "1#3."]}, {"title": "Пробная постановка", "grid": ["...", "3..", "..1"], "pre": ["..#", "..#", ".#."], "intro": "Когда простые приёмы не помогают, можно предположить цвет клетки и пройти цепочку выводов. Если получилось противоречие, клетка имеет противоположный цвет. Глубже одного предположения заходить не нужно.", "moves": [{"r": 0, "c": 0, "v": "w", "say": "Допустим, левая верхняя клетка чёрная. Единственный выход для неё это соседняя справа, значит та тоже чёрная. Тогда клетка в центре белая (иначе квадрат 2x2). Острову 3 не хватает одной клетки, остаётся только левая нижняя. Но тогда чёрная клетка внизу посередине отрезана от стены. Противоречие, значит клетка белая. Нажмите два раза.", "ctx": [[1, 0]]}, {"r": 0, "c": 1, "v": "w", "say": "Допустим, эта клетка чёрная. Острову нужна ещё одна клетка: центр или левая нижняя. Если взять центр, левая нижняя чёрная, и две нижние чёрные клетки отрезаны от стены. Если взять левую нижнюю, центр чёрный и вместе с тремя соседями даёт квадрат 2x2. Оба варианта не работают: клетка белая.", "ctx": [[1, 0], [0, 0]]}, {"r": 1, "c": 1, "v": "b", "say": "Остров 3 готов (тройка и две клетки сверху). Центр касается готового острова: чёрная.", "ctx": []}, {"r": 2, "c": 0, "v": "b", "say": "Последняя соседка готового острова: чёрная.", "ctx": []}], "done": "Готово. Вы решили головоломку, где нужна пробная постановка.", "solution": ["..#", "3##", "##1"]}]</script>
+<script id="tutorial" type="application/json">[{"title": "Единица и готовый остров", "grid": [".1.", "...", "1.1"], "pre": ["...", "...", "..."], "intro": "Цифра 1 означает остров из одной клетки. Белых клеток рядом с ней больше быть не может, поэтому все её соседи чёрные. То же верно для любого готового острова: когда в нём набралось столько клеток, сколько написано в числе, все соседи острова становятся чёрными.", "moves": [{"r": 1, "c": 1, "v": "b", "say": "Клетка прямо под верхней единицей. Единица уже готовый остров, значит её сосед чёрный. Нажмите на подсвеченную клетку один раз.", "ctx": [], "say_en": "The cell right under the top 1. The 1 is already a finished island, so its neighbor is black. Click the highlighted cell once."}, {"r": 0, "c": 0, "v": "b", "say": "Слева от верхней единицы. Тоже сосед готового острова: чёрная.", "ctx": [], "say_en": "To the left of the top 1. Also a neighbor of a finished island: black."}, {"r": 0, "c": 2, "v": "b", "say": "Справа от верхней единицы: чёрная. Верхняя единица теперь окружена.", "ctx": [], "say_en": "To the right of the top 1: black. The top 1 is now surrounded."}, {"r": 1, "c": 0, "v": "b", "say": "Над левой нижней единицей: сосед, значит чёрная.", "ctx": [], "say_en": "Above the bottom left 1: a neighbor, so black."}, {"r": 2, "c": 1, "v": "b", "say": "Между двумя нижними единицами. Она сосед обеих, чёрная.", "ctx": [], "say_en": "Between the two bottom 1s. It is a neighbor of both: black."}, {"r": 1, "c": 2, "v": "b", "say": "Над правой нижней единицей: чёрная. Это последняя клетка.", "ctx": [], "say_en": "Above the bottom right 1: black. This is the last cell."}], "done": "Готово. Вокруг каждой единицы чёрная стена, и все чёрные клетки соединены в одну группу.", "solution": ["#1#", "###", "1#1"], "title_en": "A 1 and a finished island", "intro_en": "A 1 means an island of one cell. No more white cells can touch it, so all its neighbors are black. The same holds for any finished island: when it has as many cells as its number says, all of its neighbors become black.", "done_en": "Done. Every 1 has a black wall around it, and all black cells are joined in one group."}, {"title": "Клетка между двумя числами и недостижимые клетки", "grid": ["2..", "...", "2.."], "pre": ["...", "...", "..."], "intro": "Клетка, которая касается двух разных островов с числами, должна быть чёрной: иначе острова сольются в один. Ещё одно правило: если клетка слишком далека от каждого числа, ни один остров до неё не дорастёт, и она тоже чёрная.", "moves": [{"r": 1, "c": 0, "v": "b", "say": "Эта клетка касается обеих двоек (подсвечены жёлтым). Если сделать её белой, два острова станут одним. Закрасьте её.", "ctx": [[0, 0], [2, 0]], "say_en": "This cell touches both 2s (marked in yellow). If it were white, the two islands would become one. Paint it black."}, {"r": 0, "c": 2, "v": "b", "say": "Двойке нужна ещё одна клетка, то есть она дотянется только на один шаг от числа. До этой клетки от любой двойки два шага. Недостижима: чёрная.", "ctx": [], "say_en": "A 2 needs just one more cell, so it reaches only one step from its number. This cell is two steps from either 2. Unreachable: black."}, {"r": 1, "c": 1, "v": "b", "say": "От обеих двоек два шага, а острову доступен только один. Чёрная.", "ctx": [], "say_en": "Two steps from both 2s, and an island can reach only one. Black."}, {"r": 1, "c": 2, "v": "b", "say": "Ещё дальше от двоек. Чёрная.", "ctx": [], "say_en": "Even farther from the 2s. Black."}, {"r": 2, "c": 2, "v": "b", "say": "От нижней двойки два шага. Чёрная. После этого головоломка решена.", "ctx": [], "say_en": "Two steps from the bottom 2. Black. The puzzle is solved after this."}], "done": "Готово. Остальные клетки (рядом с двойками) остаются белыми: они достраивают острова.", "solution": ["2.#", "###", "2.#"], "title_en": "A cell between two numbers and unreachable cells", "intro_en": "A cell that touches two different numbered islands must be black: otherwise the islands would merge into one. One more rule: if a cell is too far from every number, no island can grow to it, so it is black too.", "done_en": "Done. The remaining cells (next to the 2s) stay white: they complete the islands."}, {"title": "Запрет квадрата 2x2", "grid": ["2..", "...", "1.1"], "pre": ["..#", "###", ".#."], "intro": "Чёрные клетки не могут занимать квадрат 2x2 целиком. Если в таком квадрате уже три чёрные клетки, четвёртая обязана быть белой. Чёрные клетки на этом поле уже расставлены по приёмам из шагов 1 и 2.", "moves": [{"r": 0, "c": 1, "v": "w", "say": "Посмотрите на квадрат 2x2 в правом верхнем углу: три его клетки чёрные (подсвечены жёлтым). Четвёртая клетка не может быть чёрной, иначе получится запрещённый квадрат. Значит она белая. Нажмите на неё два раза: первый раз чёрная, второй раз точка (точка означает белую).", "ctx": [[0, 2], [1, 1], [1, 2]], "say_en": "Look at the 2x2 square in the top right corner: three of its cells are black (marked in yellow). The fourth cell cannot be black, or it would make a forbidden square. So it is white. Click it twice: the first click makes it black, the second makes it a dot (a dot means white)."}], "done": "Готово. Белая клетка достраивает остров 2 (двойка и клетка рядом с ней). Решение найдено.", "solution": ["2.#", "###", "1#1"], "title_en": "No 2x2 black squares", "intro_en": "Black cells cannot fill a whole 2x2 square. If such a square already has three black cells, the fourth must be white. The black cells on this board are already placed using the tricks from steps 1 and 2.", "done_en": "Done. The white cell completes island 2 (the 2 and the cell next to it). Solved."}, {"title": "Единственный выход", "grid": ["1..1", ".1..", "....", "1.3."], "pre": [".##.", "#.##", "##..", ".#.."], "intro": "Связность даёт два вывода. Первый: если чёрная группа может выйти к остальной стене только через одну клетку, эта клетка чёрная. Второй: если острову ещё нужны клетки, а путь для роста только один, эта клетка белая.", "moves": [{"r": 2, "c": 2, "v": "b", "say": "Левая чёрная группа (подсвечена жёлтым) отрезана от остальной стены. Свободная клетка рядом с ней только одна, эта. Через неё группа и выходит к стене, значит она чёрная.", "ctx": [[1, 0], [2, 0], [2, 1], [3, 1]], "say_en": "The left black group (marked in yellow) is cut off from the rest of the wall. It has only one free cell next to it, this one. The group reaches the wall through it, so it is black."}, {"r": 3, "c": 3, "v": "w", "say": "Остров 3 в нижней строке. Слева и сверху от тройки уже чёрные клетки, свободна только клетка справа. Острову надо расти, а путь один: она белая. Нажмите два раза (чёрная, затем точка).", "ctx": [[3, 2]], "say_en": "The island 3 in the bottom row. The cells to the left of and above the 3 are already black, so only the cell to the right is free. The island must grow, and there is only one way: this cell is white. Click twice (black, then dot)."}], "done": "Готово. Тройка растёт вправо и вверх: остров из трёх клеток замкнут.", "solution": ["1##1", "#1##", "###.", "1#3."], "title_en": "The only way out", "intro_en": "Connectivity gives two conclusions. First: if a black group can reach the rest of the wall through only one cell, that cell is black. Second: if an island still needs cells and has only one way to grow, that cell is white.", "done_en": "Done. The 3 grows to the right and up: the island of three cells is closed."}, {"title": "Пробная постановка", "grid": ["...", "3..", "..1"], "pre": ["..#", "..#", ".#."], "intro": "Когда простые приёмы не помогают, можно предположить цвет клетки и пройти цепочку выводов. Если получилось противоречие, клетка имеет противоположный цвет. Глубже одного предположения заходить не нужно.", "moves": [{"r": 0, "c": 0, "v": "w", "say": "Допустим, левая верхняя клетка чёрная. Единственный выход для неё это соседняя справа, значит та тоже чёрная. Тогда клетка в центре белая (иначе квадрат 2x2). Острову 3 не хватает одной клетки, остаётся только левая нижняя. Но тогда чёрная клетка внизу посередине отрезана от стены. Противоречие, значит клетка белая. Нажмите два раза.", "ctx": [[1, 0]], "say_en": "Suppose the top left cell is black. Its only way out is the neighbor on the right, so that one is black too. Then the center cell is white (otherwise there is a 2x2 square). The island 3 is missing one cell, and only the bottom left is left. But then the black cell in the bottom middle is cut off from the wall. A contradiction, so this cell is white. Click twice."}, {"r": 0, "c": 1, "v": "w", "say": "Допустим, эта клетка чёрная. Острову нужна ещё одна клетка: центр или левая нижняя. Если взять центр, левая нижняя чёрная, и две нижние чёрные клетки отрезаны от стены. Если взять левую нижнюю, центр чёрный и вместе с тремя соседями даёт квадрат 2x2. Оба варианта не работают: клетка белая.", "ctx": [[1, 0], [0, 0]], "say_en": "Suppose this cell is black. The island needs one more cell: the center or the bottom left. If it takes the center, the bottom left is black, and the two bottom black cells are cut off from the wall. If it takes the bottom left, the center is black and makes a 2x2 square with its three neighbors. Neither option works: this cell is white."}, {"r": 1, "c": 1, "v": "b", "say": "Остров 3 готов (тройка и две клетки сверху). Центр касается готового острова: чёрная.", "ctx": [], "say_en": "The island 3 is ready (the 3 and the two cells at the top). The center touches a finished island: black."}, {"r": 2, "c": 0, "v": "b", "say": "Последняя соседка готового острова: чёрная.", "ctx": [], "say_en": "The last neighbor of the finished island: black."}], "done": "Готово. Вы решили головоломку, где нужна пробная постановка.", "solution": ["..#", "3##", "##1"], "title_en": "A trial placement", "intro_en": "When the simple tricks do not help, you can assume a color for a cell and follow the chain of conclusions. If you reach a contradiction, the cell has the opposite color. Do not go deeper than one assumption.", "done_en": "Done. You solved a puzzle that needs a trial placement."}]</script>
 <script src="/purgatory/assets/nurikabe/puzzles.js"></script>
 <script src="/purgatory/assets/mascot.js" data-game="nurikabe" data-back="/purgatory"></script>
 <script>
 (function () {
   "use strict";
+  var LANG = (function () { var m = /[?&]lang=(en|ru)\b/.exec(location.search) || /(?:^|;\s*)ig-lang=(en|ru)\b/.exec(document.cookie || ""); return m ? m[1] : "ru"; })();
+  function L(ru, en) { return LANG === "en" ? en : ru; }
+  function F(o, k) { return LANG === "en" && o[k + "_en"] ? o[k + "_en"] : o[k]; }
+  document.documentElement.lang = LANG;
+  document.title = L("Нурикаби", "Nurikabe");
   var TUT = JSON.parse(document.getElementById("tutorial").textContent);
   var MS = window.Mascot || {screen: function () {}, feed: function () {}, react: function () {}};
   function nBad(info) { return Object.keys(info.bad).length; }
   var PUZ = window.PUZZLES || [];
-  var NAMES = {easy: "Лёгкие", medium: "Средние", hard: "Сложные"};
-  var NAME1 = {easy: "Лёгкая", medium: "Средняя", hard: "Сложная"};
+  var NAMES = {easy: L("Лёгкие", "Easy"), medium: L("Средние", "Medium"), hard: L("Сложные", "Hard")};
+  var NAME1 = {easy: L("Лёгкая", "Easy"), medium: L("Средняя", "Medium"), hard: L("Сложная", "Hard")};
   var app = document.getElementById("app");
   var G = null;      // current game
   var step = 0;      // tutorial step
@@ -187,38 +192,38 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
     G = newGame(p, s.pre, s);
     MS.screen("tutorial");
     app.innerHTML = "";
-    app.appendChild(el("h1", null, "Нурикаби"));
+    app.appendChild(el("h1", null, L("Нурикаби", "Nurikabe")));
     if (step === 0) {
       var card = el("div", "card");
-      card.appendChild(el("strong", null, "Правила"));
+      card.appendChild(el("strong", null, L("Правила", "Rules")));
       var ul = el("ul", "rules");
-      ["Часть клеток нужно закрасить в чёрный цвет, остальные остаются белыми.",
-       "Белые клетки образуют острова. В каждом острове ровно одно число, и размер острова равен этому числу.",
-       "Все чёрные клетки образуют одну связную стену. Соседи считаются только по стороне, по диагонали стена не соединяется.",
-       "Чёрных квадратов 2x2 быть не должно.",
-       "Острова могут касаться друг друга только углами."].forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      [L("Часть клеток нужно закрасить в чёрный цвет, остальные остаются белыми.", "Some cells must be painted black; the rest stay white."),
+       L("Белые клетки образуют острова. В каждом острове ровно одно число, и размер острова равен этому числу.", "White cells form islands. Each island has exactly one number, and its size equals that number."),
+       L("Все чёрные клетки образуют одну связную стену. Соседи считаются только по стороне, по диагонали стена не соединяется.", "All black cells form one connected wall. Cells count as neighbors only by a side; the wall does not connect diagonally."),
+       L("Чёрных квадратов 2x2 быть не должно.", "There must be no black 2x2 squares."),
+       L("Острова могут касаться друг друга только углами.", "Islands may touch each other only at corners.")].forEach(function (t) { ul.appendChild(el("li", null, t)); });
       card.appendChild(ul);
-      card.appendChild(el("p", "muted", "Управление: клик по клетке делает её чёрной, ещё клик ставит точку (белая), ещё клик очищает. Правая кнопка мыши ставит точку сразу."));
+      card.appendChild(el("p", "muted", L("Управление: клик по клетке делает её чёрной, ещё клик ставит точку (белая), ещё клик очищает. Правая кнопка мыши ставит точку сразу.", "Controls: click a cell to make it black, click again to make it a dot (white), click again to clear it. The right mouse button makes a dot right away.")));
       app.appendChild(card);
     }
-    app.appendChild(el("div", "steps", "Обучение: шаг " + (step + 1) + " из " + TUT.length));
-    app.appendChild(el("h2", null, s.title));
-    app.appendChild(el("p", null, s.intro));
+    app.appendChild(el("div", "steps", L("Обучение: шаг " + (step + 1) + " из " + TUT.length, "Tutorial: step " + (step + 1) + " of " + TUT.length)));
+    app.appendChild(el("h2", null, F(s, "title")));
+    app.appendChild(el("p", null, F(s, "intro")));
     var host = el("div");
     var say = el("div", "say");
     say.setAttribute("aria-live", "polite");
     var win = el("div");
     var row = el("div", "row");
-    var next = btn(step === TUT.length - 1 ? "К списку головоломок" : "Дальше", "primary", function () {
+    var next = btn(step === TUT.length - 1 ? L("К списку головоломок", "To the puzzle list") : L("Дальше", "Next"), "primary", function () {
       if (step === TUT.length - 1) { showList(); } else { step++; showTutorial(); window.scrollTo(0, 0); }
     });
     row.appendChild(next);
-    row.appendChild(btn("Сбросить шаг", null, showTutorial));
-    if (step > 0) row.appendChild(btn("Назад", null, function () { step--; showTutorial(); window.scrollTo(0, 0); }));
+    row.appendChild(btn(L("Сбросить шаг", "Reset step"), null, showTutorial));
+    if (step > 0) row.appendChild(btn(L("Назад", "Back"), null, function () { step--; showTutorial(); window.scrollTo(0, 0); }));
     app.appendChild(host); app.appendChild(say); app.appendChild(win); app.appendChild(row);
     if (step < TUT.length - 1) {
       var skip = el("p", "muted");
-      skip.appendChild(btn("Пропустить обучение", "link", showList));
+      skip.appendChild(btn(L("Пропустить обучение", "Skip the tutorial"), "link", showList));
       skip.firstChild.classList.add("link");
       app.appendChild(skip);
     }
@@ -226,10 +231,10 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
       var info = drawBoard(host, G), m = G.tut.moves[G.mi];
       MS.feed({bad: nBad(info), good: G.mi, win: !m && info.solved});
       say.className = "say" + (m ? "" : " done");
-      say.textContent = m ? m.say : G.tut.done;
+      say.textContent = m ? F(m, "say") : F(G.tut, "done");
       win.innerHTML = "";
-      if (!m && info.solved) win.appendChild(el("div", "win", "Решено!"));
-      else if (!m) win.appendChild(el("p", "muted", "Если на поле остались ошибки, нажмите «Сбросить шаг»."));
+      if (!m && info.solved) win.appendChild(el("div", "win", L("Решено!", "Solved!")));
+      else if (!m) win.appendChild(el("p", "muted", L("Если на поле остались ошибки, нажмите «Сбросить шаг».", "If mistakes are left on the board, click \"Reset step\".")));
     };
     onUpdate();
   }
@@ -239,8 +244,8 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
     MS.screen("list");
     var done = store.get();
     app.innerHTML = "";
-    app.appendChild(el("h1", null, "Нурикаби"));
-    app.appendChild(el("p", "muted", "Выберите головоломку. Решённые отмечены галочкой."));
+    app.appendChild(el("h1", null, L("Нурикаби", "Nurikabe")));
+    app.appendChild(el("p", "muted", L("Выберите головоломку. Решённые отмечены галочкой.", "Pick a puzzle. Solved ones have a checkmark.")));
     ["easy", "medium", "hard"].forEach(function (d) {
       var list = PUZ.filter(function (p) { return p.difficulty === d; });
       if (!list.length) return;
@@ -255,7 +260,7 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
       app.appendChild(g);
     });
     var row = el("div", "row");
-    row.appendChild(btn("Пройти обучение заново", null, function () { step = 0; showTutorial(); }));
+    row.appendChild(btn(L("Пройти обучение заново", "Replay the tutorial"), null, function () { step = 0; showTutorial(); }));
     app.appendChild(row);
   }
 
@@ -267,15 +272,15 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
     G.idx = idx;
     MS.screen("game");
     app.innerHTML = "";
-    app.appendChild(el("h1", null, "Нурикаби"));
+    app.appendChild(el("h1", null, L("Нурикаби", "Nurikabe")));
     var n = PUZ.filter(function (q) { return q.difficulty === p.difficulty; }).indexOf(p) + 1;
     app.appendChild(el("p", "muted", NAME1[p.difficulty] + " " + n + ", " + p.rows + "x" + p.cols));
     var host = el("div"), win = el("div");
     var row = el("div", "row");
-    row.appendChild(btn("Сбросить", null, function () { G.cells = G.pre.slice(); G.won = false; onUpdate(); }));
-    row.appendChild(btn("К списку", null, showList));
+    row.appendChild(btn(L("Сбросить", "Reset"), null, function () { G.cells = G.pre.slice(); G.won = false; onUpdate(); }));
+    row.appendChild(btn(L("К списку", "To the list"), null, showList));
     app.appendChild(host); app.appendChild(win); app.appendChild(row);
-    app.appendChild(el("p", "muted", "Клик: чёрная, ещё клик: точка (белая), ещё клик: пусто. Правая кнопка мыши ставит точку. Красная рамка показывает конфликт."));
+    app.appendChild(el("p", "muted", L("Клик: чёрная, ещё клик: точка (белая), ещё клик: пусто. Правая кнопка мыши ставит точку. Красная рамка показывает конфликт.", "Click: black, click again: dot (white), again: empty. The right mouse button makes a dot. A red frame shows a conflict.")));
     onUpdate = function () {
       var info = drawBoard(host, G);
       MS.feed({bad: nBad(info), good: info.islands, win: info.solved});
@@ -283,11 +288,11 @@ a.link{color:var(--acc);cursor:pointer;text-decoration:underline;background:none
       if (info.solved) {
         G.won = true;
         store.mark(p.id);
-        win.appendChild(el("div", "win", "Решено! Все острова и стена на месте."));
+        win.appendChild(el("div", "win", L("Решено! Все острова и стена на месте.", "Solved! All islands and the wall are in place.")));
         var nx = PUZ[G.idx + 1];
         if (nx) {
           var r2 = el("div", "row");
-          r2.appendChild(btn("Следующая", "primary", function () { openPuzzle(nx.id); }));
+          r2.appendChild(btn(L("Следующая", "Next"), "primary", function () { openPuzzle(nx.id); }));
           win.appendChild(r2);
         }
       }

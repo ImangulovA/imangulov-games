@@ -15,6 +15,12 @@
   var me = document.currentScript;
   var game = (me && me.dataset.game) || "akari";
   var back = me && me.dataset.back;
+  var lang = (function () {
+    var m = /[?&]lang=(en|ru)\b/.exec(location.search);
+    if (m) return m[1];
+    m = /(?:^|;\s*)ig-lang=(en|ru)\b/.exec(document.cookie || "");
+    return m ? m[1] : "ru";
+  })();
   var base = me ? new URL("mascots/", me.src).href : "mascots/";
   var POSES = ["think", "good", "bad", "win", "sleep"];
   var FLASH_MS = 1600, SLEEP_MS = 60000;
@@ -38,7 +44,7 @@
   if (back) {
     var a = document.createElement("a");
     a.href = back;
-    a.textContent = "← Чистилище";
+    a.textContent = lang === "en" ? "\u2190 Purgatory" : "← Чистилище";
     bar.appendChild(a);
   }
   var box = document.createElement("div");
