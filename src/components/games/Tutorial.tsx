@@ -542,7 +542,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     }
     case "stars": {
       control = (
-        <form id={FORM_ID} className="kr-stack" onSubmit={submit}>
+        <form id={FORM_ID} className="kr-stack kr-star-lesson" onSubmit={submit}>
           <StarsBoard
             task={task}
             marks={play.marks}

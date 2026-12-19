@@ -1598,6 +1598,23 @@ a.pb-btn:focus-visible {
 .kr-star__star {
   fill: var(--pb-text);
 }
+/* On a wide screen the lesson's long step texts leave little height: the small board gets 48px cells and the input
+   note stands beside it, so a step fits one screen. */
+@container (min-width: 1040px) {
+  .kr-star-lesson {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .kr-star-lesson .kr-board--bare {
+    --kr-cell-max: 48px;
+    width: calc(var(--kr-cols) * var(--kr-cell-max));
+  }
+  /* The prototype's step texts run to five lines; a smaller size keeps them and the board on one screen. */
+  .pb-game .pb-game__body .kr-panel:has(.kr-star-lesson) .pb-question {
+    font-size: calc(var(--kr-fs-question) * 0.75);
+  }
+}
 .kr-star__dot {
   fill: var(--pb-text);
 }
