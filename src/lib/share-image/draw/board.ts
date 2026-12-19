@@ -37,8 +37,8 @@ function drawExit(
 }
 
 /**
- * Draws the empty board of Train Tracks or Battleships with its row and column clues, the track entrances or the
- * fleet as lengths; never the solution or the given pieces.
+ * Draws the empty board of Train Tracks, Battleships or Nurikabe with its public clues: row and column numbers, the
+ * track entrances, the fleet as lengths or the numbers inside the grid; never the solution or the given pieces.
  *
  * @param context - Canvas.
  * @param hero - Board size and public clues.
@@ -52,11 +52,12 @@ export function drawBoard(
   palette: Readonly<SharePalette>,
 ): void {
   const room = hero.kind === "fleet" ? FLEET_ROOM : 0;
-  const cell = Math.min(MAX_CELL, box.w / (hero.cols + CLUE), (box.h - room) / (hero.rows + CLUE));
-  const width = (hero.cols + CLUE) * cell;
-  const height = (hero.rows + CLUE) * cell;
-  const left = box.x + (box.w - width) / 2 + CLUE * cell;
-  const top = box.y + (box.h - room - height) / 2 + CLUE * cell;
+  const edge = hero.kind === "islands" ? 0 : CLUE;
+  const cell = Math.min(MAX_CELL, box.w / (hero.cols + edge), (box.h - room) / (hero.rows + edge));
+  const width = (hero.cols + edge) * cell;
+  const height = (hero.rows + edge) * cell;
+  const left = box.x + (box.w - width) / 2 + edge * cell;
+  const top = box.y + (box.h - room - height) / 2 + edge * cell;
   const fill = hero.kind === "fleet" ? palette.game : palette.paper;
   context.fillStyle = fill;
   context.fillRect(left, top, hero.cols * cell, hero.rows * cell);
@@ -88,6 +89,9 @@ export function drawBoard(
   hero.rowClues.forEach((clue, index) => {
     context.fillText(String(clue), left - (CLUE * cell) / 2, top + index * cell + cell / 2);
   });
+  for (const [row, col, number] of hero.numbers ?? []) {
+    context.fillText(String(number), left + col * cell + cell / 2, top + row * cell + cell / 2);
+  }
   context.textBaseline = "alphabetic";
 
   for (const exit of hero.exits) {

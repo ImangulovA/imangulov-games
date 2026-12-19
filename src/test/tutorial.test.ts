@@ -3,7 +3,19 @@ import { describe, expect, it } from "vitest";
 import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
 import { EN_GAMES } from "@/lib/lang";
-import { answerText, cellClues, checkTask, railDrag, railDragAdds } from "@/lib/tutorial";
+import { followsRules } from "@/lib/games/nurikabe";
+import { cellKey } from "@/lib/games/train-tracks";
+import {
+  answerText,
+  cellClues,
+  checkTask,
+  islandAnswer,
+  islandChars,
+  islandStart,
+  islandTap,
+  railDrag,
+  railDragAdds,
+} from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
 function solution(task: Task): TaskInput {
@@ -20,6 +32,8 @@ function solution(task: Task): TaskInput {
     return { kind: "symbol", value: task.answer };
   if (task.kind === "akari") {
     return { kind: "akari", moves: task.moves.length };
+  if (task.kind === "islands") {
+    return { kind: "islands", marks: islandAnswer(task) };
   }
   return { kind: "tiles", word: task.answer };
 }
@@ -122,5 +136,34 @@ describe("интерактивное «Как играть»", () => {
     expect(railDrag(task, on, [8, 5, false])).toContain(8);
     // Cells that only look adjacent across a row break are not neighbours.
     expect(railDrag(task, [2], [2, 3, true])).toEqual([2]);
+  });
+
+  it("острова в уроке Нурикаби решаются по правилам игры и засчитывают только стену и нужные точки", () => {
+    for (const lang of ["ru", "en"]) {
+      for (const step of lessonOf("nurikabe", lang)?.steps ?? []) {
+        const { task } = step;
+        if (task.kind === "islands") {
+          const cols = task.solution[0]?.length ?? 0;
+          const walls = islandChars(task.solution).flatMap((char, cell) =>
+            char === "#" ? [cellKey(Math.floor(cell / cols), cell % cols)] : [],
+          );
+          expect(followsRules({ cols, grid: task.solution, rows: task.solution.length }, walls)).toBe(true);
+          expect(checkTask(task, { kind: "islands", marks: islandStart(task) })).toBe(false);
+        }
+      }
+    }
+    const task: Task = { dots: [1], grid: ["2.#", "###", "1#1"], kind: "islands", solution: ["2.#", "###", "1#1"] };
+    const start = islandStart(task);
+    expect(checkTask(task, { kind: "islands", marks: start })).toBe(false);
+    const black = islandTap(task, start, [1, false]);
+    expect(black[1]).toBe("black");
+    expect(checkTask(task, { kind: "islands", marks: black })).toBe(false);
+    const dot = islandTap(task, black, [1, false]);
+    expect(checkTask(task, { kind: "islands", marks: dot })).toBe(true);
+    expect(islandTap(task, dot, [1, false])[1]).toBe("empty");
+    expect(islandTap(task, start, [1, true])[1]).toBe("dot");
+    // Numbers and given walls do not change.
+    expect(islandTap(task, start, [0, false])).toBe(start);
+    expect(islandTap(task, start, [2, true])).toBe(start);
   });
 });

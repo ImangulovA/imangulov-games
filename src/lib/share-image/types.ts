@@ -96,6 +96,7 @@ export interface BoardHero {
   /** Train Tracks, Battleships, or a bare grid without clues (Troix). */
   kind: "tracks" | "fleet" | "grid";
   kind: "tracks" | "fleet" | "akari";
+  kind: "tracks" | "fleet" | "islands";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;
@@ -106,6 +107,8 @@ export interface BoardHero {
   fleet: ReadonlyArray<number>;
   /** Caption above the fleet. */
   fleetLabel: string;
+  /** Nurikabe: the numbers inside the grid, `[row, col, number]`. */
+  numbers?: ReadonlyArray<readonly [number, number, number]>;
 }
 
 /** The game-specific middle of a picture. */

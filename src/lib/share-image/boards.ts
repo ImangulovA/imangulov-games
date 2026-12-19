@@ -2,6 +2,8 @@ import { formatPlayTime } from "@/lib/game/timer";
 import type { AkariDay } from "@/lib/games/akari";
 import type { FleetDay } from "@/lib/games/battleships";
 import type { TroixDay } from "@/lib/games/troix";
+import { clueAt } from "@/lib/games/nurikabe";
+import type { NurikabeDay } from "@/lib/games/nurikabe";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -12,6 +14,7 @@ import type { ShareCard } from "./types";
 function boardFrame(
   gameId: "train-tracks" | "battleships" | "troix",
   gameId: "train-tracks" | "battleships" | "akari",
+  gameId: "train-tracks" | "battleships" | "nurikabe",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -128,6 +131,7 @@ export function fleetCard(input: {
 /**
  * The result picture of a solved Troix day: the time and the empty grid; no symbols, neither given nor placed.
  * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
+ * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
  *
  * @param input - What the end screen knows.
  * @param input.day - The puzzle.
@@ -141,6 +145,8 @@ export function troixCard(input: {
   day: Readonly<TroixDay>;
 export function akariCard(input: {
   day: Readonly<AkariDay>;
+export function islandsCard(input: {
+  day: Readonly<NurikabeDay>;
   dayIndex: number;
   elapsedMs: number;
   lang?: Lang;
@@ -170,6 +176,22 @@ export function akariCard(input: {
       "akari",
       { ...input, cols: day.cols, rows: day.rows },
       input.lang === "en" ? "Every cell is lit" : "Всё поле освещено",
+  const numbers: Array<readonly [number, number, number]> = [];
+  for (let row = 0; row < day.rows; row += 1) {
+    for (let col = 0; col < day.cols; col += 1) {
+      const number = clueAt(day, row, col);
+      if (number !== null) {
+        numbers.push([row, col, number]);
+      }
+    }
+  }
+  return {
+    mascot: { game: "nurikabe", mood: "good" },
+    fileName: `nurikabe-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "nurikabe",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "The islands are found" : "Острова найдены",
     ),
     hero: {
       colClues: [],
@@ -178,6 +200,8 @@ export function akariCard(input: {
       fleet: [],
       fleetLabel: "",
       kind: "akari",
+      kind: "islands",
+      numbers,
       rowClues: [],
       rows: day.rows,
     },

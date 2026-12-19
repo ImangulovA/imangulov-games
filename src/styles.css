@@ -3421,3 +3421,30 @@ a.kr-devlog__tag:hover {
   align-items: center;
   gap: 3px;
 }
+/* Nurikabe: numbers, a black wall and dots for cells kept white; the board has no clue rows. */
+.kr-islands {
+  width: 100%;
+  max-width: calc(var(--kr-cols) * var(--kr-cell-max));
+  --kr-cell-max: 64px;
+}
+.kr-island--black {
+  background: var(--pb-text);
+}
+.kr-island--clue {
+  cursor: default;
+}
+.kr-island--conflict {
+  box-shadow: inset 0 0 0 3px var(--pb-bad);
+}
+.kr-island__clue {
+  fill: var(--pb-text);
+  font-size: 52px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.kr-island__dot {
+  fill: var(--pb-muted);
+}
+.kr-island--black:focus-visible {
+  outline-color: var(--pb-accent);
+}

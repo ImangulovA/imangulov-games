@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
+import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -11,17 +12,34 @@ import { RailPiece } from "@/components/games/boards/Rail";
 import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
 import { akariWords } from "@/components/games/boards/words";
 import type { Lang } from "@/lib/lang";
+import { IslandMark } from "@/components/games/boards/IslandMark";
+import { RailPiece } from "@/components/games/boards/Rail";
+import { useIslandPress } from "@/hooks/use-island-press";
 import type { RailSide } from "@/components/games/boards/Rail";
 import {
   answerText,
   cellClues,
   checkTask,
+  islandAnswer,
+  islandChars,
+  islandFixed,
+  islandStart,
+  islandTap,
   MISSES_BEFORE_ANSWER,
   railDrag,
   railDragAdds,
   railSides,
 } from "@/lib/tutorial";
 import type { CellsTask, Lesson, Step, SymbolTask, TaskInput, TilesTask } from "@/lib/tutorial";
+import type {
+  CellsTask,
+  IslandCell,
+  IslandsTask,
+  Lesson,
+  Step,
+  TaskInput,
+  TilesTask,
+} from "@/lib/tutorial";
 
 const FORM_ID = "tutorial-form";
 const PERCENT = 100;
@@ -62,6 +80,8 @@ export interface TutorialWords {
   drag: string;
   /** Content of an empty cell of a symbol grid. */
   empty: string;
+  /** Names of the marks of an islands board, for screen readers. */
+  marks: Readonly<Record<IslandCell, string>>;
 }
 
 /** Russian words of the lesson. */
@@ -73,6 +93,7 @@ export const RU_TUTORIAL: TutorialWords = {
   empty: "пусто",
   given: "Дано",
   lang: "ru",
+  marks: { black: "стена", dot: "точка", empty: "пусто" },
   next: "Дальше",
   play: "Играть",
   right: "Верно",
@@ -93,6 +114,7 @@ export const EN_TUTORIAL: TutorialWords = {
   empty: "empty",
   given: "Given",
   lang: "en",
+  marks: { black: "wall", dot: "dot", empty: "empty" },
   next: "Next",
   play: "Play",
   right: "Right",
@@ -113,6 +135,8 @@ interface Play {
   text: string;
   /** Marked cells of the board. */
   on: ReadonlyArray<number>;
+  /** Marks of an islands board, cell by cell. */
+  marks: ReadonlyArray<IslandCell>;
   /** Chosen letters, as indexes into the bank. */
   order: ReadonlyArray<number>;
   /** Whether the step is done. */
@@ -136,6 +160,7 @@ function fresh(index: number, step: Step | undefined): Play {
     note: "",
     verdict: "",
     ok: null,
+    marks: step?.task.kind === "islands" ? islandStart(step.task) : [],
     on: step?.task.kind === "cells" ? step.task.fixed : [],
     order: [],
     picked: null,
@@ -336,6 +361,60 @@ function SymbolGrid(props: {
           );
         }),
       )}
+function Islands(props: {
+  task: IslandsTask;
+  marks: ReadonlyArray<IslandCell>;
+  locked: boolean;
+  words: TutorialWords;
+  onTap: (cell: number, dotOnly: boolean) => void;
+}): ReactElement {
+  const { task, marks, locked, words, onTap } = props;
+  const cols = task.grid[0]?.length ?? 0;
+  const chars = islandChars(task.grid);
+  const pressOf = useIslandPress((cell, dotOnly) => {
+    onTap(Number(cell), dotOnly);
+  }, locked);
+  const key = (event: KeyboardEvent<HTMLButtonElement>, cell: number): void => {
+    if (!locked && (event.key === "Enter" || event.key === " " || event.key === ".")) {
+      event.preventDefault();
+      onTap(cell, event.key === ".");
+    }
+  };
+  return (
+    <div
+      className="kr-board__grid kr-islands kr-tut__islands"
+      style={cssVars({ "--kr-cols": String(cols) })}
+      onContextMenu={(event) => {
+        event.preventDefault();
+      }}
+    >
+      {chars.map((char, cell) => {
+        const clue = /\d/u.test(char) ? Number(char) : null;
+        const mark = marks[cell] ?? "empty";
+        const place = words.cell
+          .replace("{row}", String(Math.floor(cell / cols) + 1))
+          .replace("{col}", String((cell % cols) + 1));
+        return (
+          <button
+            // Cells never reorder.
+            key={cell}
+            type="button"
+            className={cx(
+              "kr-cell",
+              clue !== null && "kr-island--clue",
+              mark === "black" && "kr-island--black",
+            )}
+            aria-label={`${place}: ${clue === null ? words.marks[mark] : String(clue)}`}
+            aria-disabled={locked || islandFixed(task, cell)}
+            onKeyDown={(event) => {
+              key(event, cell);
+            }}
+            {...pressOf(String(cell))}
+          >
+            <IslandMark clue={clue} mark={mark} />
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -459,6 +538,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         note,
         ok: false,
         on: task.kind === "cells" ? task.target : play.on,
+        marks: task.kind === "islands" ? islandAnswer(task) : play.marks,
         solved: true,
         verdict: answer === "" ? words.shown : `${words.shown} ${answer}`,
       });
@@ -474,6 +554,8 @@ export function useTutorial(args: TutorialArgs): TutorialView {
       settle({ kind: "type", text: play.text }, {});
     } else if (task.kind === "cells") {
       settle({ kind: "cells", on: play.on }, {});
+    } else if (task.kind === "islands") {
+      settle({ kind: "islands", marks: play.marks }, {});
     }
   };
 
@@ -573,6 +655,19 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             }
           }}
         />
+    case "islands": {
+      control = (
+        <form id={FORM_ID} onSubmit={submit}>
+          <Islands
+            task={task}
+            marks={play.marks}
+            locked={play.solved}
+            words={words}
+            onTap={(cell, dotOnly) => {
+              setPlay((current) => ({ ...current, marks: islandTap(task, current.marks, [cell, dotOnly]) }));
+            }}
+          />
+        </form>
       );
       break;
     }
@@ -662,8 +757,10 @@ export function useTutorial(args: TutorialArgs): TutorialView {
 
   let action: ReactNode = null;
   if (play.solved) {
+    // Own keys: React must not turn the clicked «Next» into the next step's submit button, or the click submits it.
     action = (
       <Button
+        key="next"
         fullWidth
         className="kr-bubbles"
         onClick={() => {
@@ -677,9 +774,9 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         {last ? words.play : words.next}
       </Button>
     );
-  } else if (task.kind === "type" || task.kind === "cells") {
+  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "islands") {
     action = (
-      <Button type="submit" form={FORM_ID} fullWidth>
+      <Button key="check" type="submit" form={FORM_ID} fullWidth>
         {words.check}
       </Button>
     );

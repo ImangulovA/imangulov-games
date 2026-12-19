@@ -68,11 +68,15 @@ const BATTLESHIP_TIERS = new Map(
   }),
 );
 
+const NURIKABE_TIERS = new Map(Object.entries({ easy: "🟢", hard: "🟠", medium: "🟡" }));
+
 /**
  * Picks the difficulty dot the original board games put in their share text (`TIER_EMOJI` in each
  * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Troix (easy, medium, hard) uses the
  * Train Tracks dots.
  * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Akari (easy, medium, hard) uses the same dots.
+ * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Nurikabe uses the same dots for
+ * the three levels of its schedule.
  *
  * @param game - Which board game.
  * @param tier - Difficulty of the day.
@@ -80,6 +84,10 @@ const BATTLESHIP_TIERS = new Map(
  */
 export function tierEmoji(game: "battleships" | "train-tracks" | "troix", tier: string): string {
 export function tierEmoji(game: "battleships" | "train-tracks" | "akari", tier: string): string {
+export function tierEmoji(game: "battleships" | "train-tracks" | "nurikabe", tier: string): string {
+  if (game === "nurikabe") {
+    return NURIKABE_TIERS.get(tier) ?? "";
+  }
   return (game === "battleships" ? BATTLESHIP_TIERS : TRAIN_TIERS).get(tier) ?? "";
 }
 

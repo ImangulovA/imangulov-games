@@ -8,6 +8,8 @@ import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
 import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
 // Stand-in until Troix gets its own card illustration: the mascot's good pose (art: Tatiana Pridchenko).
 import troix from "@/assets/mascots/troix-good.webp";
+// Stand-in until a clay illustration exists: the mascot (art: Tatiana Pridchenko).
+import nurikabe from "@/assets/mascots/nurikabe-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
@@ -24,6 +26,7 @@ export type GameRoute =
   | "/train-tracks"
   | "/battleships"
   | "/troix"
+  | "/nurikabe"
   | "/ru-anagram-daily"
   | "/anagram-daily"
   | "/akari";
@@ -58,6 +61,8 @@ export interface HubGame {
 
 /** Day 0 of Akari: day 1 is 20 December 2026 (months count from 0). */
 export const AKARI_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
+/** Day 0 of Nurikabe: day 1 of its schedule is 20 December 2026 (month is 0-based). */
+const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 
 /** Games of the hub, in the order of the original site. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
@@ -135,6 +140,21 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/troix/",
     route: "/troix",
     tagline: "Логическая головоломка с тремя символами: X, O и I.",
+    anchor: NURIKABE_ANCHOR,
+    archive: "archive",
+    color: "var(--pb-game-nurikabe)",
+    id: "nurikabe",
+    illustration: nurikabe,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Nurikabe",
+      tagline: "Paint one wall so that the numbers keep islands of their size.",
+    },
+    name: "Нурикаби",
+    path: "/nurikabe/",
+    route: "/nurikabe",
+    tagline: "Закрасьте стену так, чтобы вокруг чисел остались острова нужного размера.",
   },
   {
     anchor: { day: 3, month: 6, year: 2026 },

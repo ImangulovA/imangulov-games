@@ -105,6 +105,19 @@ async function byField(repo: string): Promise<Days> {
   return new Map(DAYS.map((day) => [day.day, day]));
 }
 
+/**
+ * Reads the daily schedule of a logic puzzle from the sandbox (`logic-puzzles/<game>/daily/schedule.json`): one
+ * entry per day, numbered by its `day` field.
+ *
+ * @param game - Folder of the puzzle in `logic-puzzles`.
+ * @returns The days by index.
+ */
+function bySchedule(game: string): Promise<Days> {
+  const file = path.join(SOURCE, "logic-puzzles", game, "daily/schedule.json");
+  const days = scheduleSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  return Promise.resolve(new Map(days.map((day) => [day.day, day])));
+}
+
 function byFile(repo: string, folder = path.join(SOURCE, repo, "app/src/lib/game/data/days")): Promise<Days> {
   const days: Days = new Map();
   for (const name of readdirSync(folder)) {
@@ -133,6 +146,7 @@ const GAMES = [
   { folder: "acrosstikh", id: "akrosstih", read: () => byFile("acrosstikh") },
   { folder: "troix", id: "troix", read: () => bySchedule("troix") },
   { folder: "akari", id: "akari", read: () => bySchedule("akari") },
+  { folder: "nurikabe", id: "nurikabe", read: () => bySchedule("nurikabe") },
   {
     folder: "../days",
     id: "kotoryb",

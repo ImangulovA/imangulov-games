@@ -199,6 +199,16 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
         result.won === true && result.flights !== undefined ? -result.flights : null,
       stats: null,
     },
+    nurikabe: {
+      colsOf: () => null,
+      formatScore: String,
+      lang: "ru",
+      legacyId: "nurikabe",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
     "train-tracks": {
       colsOf: () => null,
       formatScore: String,

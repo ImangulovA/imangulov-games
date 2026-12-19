@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/lang";
 import type { CellKind } from "@/lib/games/battleships";
 import type { ClueStatus } from "@/lib/games/akari";
+import type { NurikabeMark } from "@/lib/games/nurikabe";
 import type { Side } from "@/lib/games/train-tracks";
 
 /** Words both boards share. */
@@ -77,6 +78,19 @@ export interface AkariWords extends BoardWords {
   white: { bulb: string; dot: string; empty: string; lit: string; conflict: string };
   /** Content of a black cell, with its number and how it stands. */
   black: (clue: number | null, status: ClueStatus | null) => string;
+/** Words of «Нурикаби» / Nurikabe. */
+export interface NurikabeWords extends BoardWords {
+  rules: ReadonlyArray<string>;
+  kinds: Readonly<Record<NurikabeMark, string>>;
+  /** Content of a cell with a number. */
+  clue: (n: number) => string;
+  /** Added to the name of a cell that breaks a rule. */
+  conflictSuffix: string;
+  givenHint: string;
+  solved: string;
+  intro: string;
+  /** Finished islands out of all. */
+  islands: (done: number, total: number) => string;
 }
 
 const RU_BOARD: BoardWords = {
@@ -238,12 +252,58 @@ const EN_TROIX: TroixWords = {
 
 /**
  * Words of Troix in a language.
+const RU_NURIKABE: NurikabeWords = {
+  ...RU_BOARD,
+  clue: (n) => `число ${String(n)}`,
+  conflictSuffix: ", нарушает правила",
+  givenHint: "Клетка с числом всегда белая, её не изменить.",
+  intro: "Нажатие: стена, точка, пусто. Долгое нажатие или правая кнопка ставит точку.",
+  islands: (done, total) => `Готово островов: ${String(done)} из ${String(total)}`,
+  kinds: { black: "стена", dot: "точка, белая клетка", empty: "пусто" },
+  rules: [
+    "Часть клеток нужно закрасить в чёрный цвет, остальные остаются белыми.",
+    "Белые клетки образуют острова. В каждом острове ровно одно число, и размер острова равен этому числу.",
+    "Все чёрные клетки образуют одну связную стену. Соседи считаются только по стороне, по диагонали стена не соединяется.",
+    "Чёрных квадратов 2x2 быть не должно.",
+    "Острова могут касаться друг друга только углами.",
+    "Нажатие на клетку делает её чёрной, второе ставит точку (белая клетка), третье очищает. Правая кнопка мыши или долгое нажатие ставит точку сразу.",
+    "Клетки, которые нарушают правила, обведены красным.",
+    "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку, клавиша «.» ставит точку.",
+  ],
+  solved: "🏝️ Решено",
+};
+
+const EN_NURIKABE: NurikabeWords = {
+  ...EN_BOARD,
+  clue: (n) => `number ${String(n)}`,
+  conflictSuffix: ", breaks a rule",
+  givenHint: "A cell with a number is always white; it can't be changed.",
+  intro: "Tap: wall, dot, empty. A long press or right click puts a dot.",
+  islands: (done, total) => `Islands done: ${String(done)} of ${String(total)}`,
+  kinds: { black: "wall", dot: "dot, white cell", empty: "empty" },
+  rules: [
+    "Some cells must be painted black; the rest stay white.",
+    "White cells form islands. Each island has exactly one number, and its size equals that number.",
+    "All black cells form one connected wall. Cells count as neighbors only by a side; the wall does not connect diagonally.",
+    "There must be no black 2x2 squares.",
+    "Islands may touch each other only at corners.",
+    "Tap a cell to make it black, tap again to make it a dot (white), tap again to clear it. Right click or a long press puts a dot right away.",
+    "Cells that break a rule are framed in red.",
+    "With a keyboard: arrows move between cells, Space or Enter change the mark, the . key puts a dot.",
+  ],
+  solved: "🏝️ Solved",
+};
+
+/**
+ * Words of Nurikabe in a language.
  *
  * @param lang - Language of the game.
  * @returns The words.
  */
 export function troixWords(lang: Lang): TroixWords {
   return lang === "en" ? EN_TROIX : RU_TROIX;
+export function nurikabeWords(lang: Lang): NurikabeWords {
+  return lang === "en" ? EN_NURIKABE : RU_NURIKABE;
 }
 
 /**
