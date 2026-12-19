@@ -11,19 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcrosstikhRouteImport } from './routes/acrosstikh'
+import { Route as AkariRouteImport } from './routes/akari'
 import { Route as AnagramDailyRouteImport } from './routes/anagram-daily'
 import { Route as BattleshipsRouteImport } from './routes/battleships'
 import { Route as Destination_unknownRouteImport } from './routes/destination_unknown'
 import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
+import { Route as KakuroRouteImport } from './routes/kakuro'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
+import { Route as NurikabeRouteImport } from './routes/nurikabe'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
+import { Route as StarBattleRouteImport } from './routes/star-battle'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
 import { Route as TroixRouteImport } from './routes/troix'
 import { Route as AcrosstikhArchiveRouteImport } from './routes/acrosstikh_.archive'
 import { Route as AcrosstikhResultsRouteImport } from './routes/acrosstikh_.results'
 import { Route as AcrosstikhStatsRouteImport } from './routes/acrosstikh_.stats'
+import { Route as AkariArchiveRouteImport } from './routes/akari_.archive'
+import { Route as AkariResultsRouteImport } from './routes/akari_.results'
+import { Route as AkariStatsRouteImport } from './routes/akari_.stats'
 import { Route as AnagramDailyArchiveRouteImport } from './routes/anagram-daily_.archive'
 import { Route as AnagramDailyResultsRouteImport } from './routes/anagram-daily_.results'
 import { Route as AnagramDailyStatsRouteImport } from './routes/anagram-daily_.stats'
@@ -33,6 +40,9 @@ import { Route as BattleshipsStatsRouteImport } from './routes/battleships_.stat
 import { Route as Destination_unknownArchiveRouteImport } from './routes/destination_unknown_.archive'
 import { Route as Destination_unknownResultsRouteImport } from './routes/destination_unknown_.results'
 import { Route as Destination_unknownStatsRouteImport } from './routes/destination_unknown_.stats'
+import { Route as KakuroArchiveRouteImport } from './routes/kakuro_.archive'
+import { Route as KakuroResultsRouteImport } from './routes/kakuro_.results'
+import { Route as KakuroStatsRouteImport } from './routes/kakuro_.stats'
 import { Route as KotorybIndexRouteImport } from './routes/kotoryb/index'
 import { Route as KotorybArchiveRouteImport } from './routes/kotoryb/archive'
 import { Route as KotorybResultsRouteImport } from './routes/kotoryb/results'
@@ -40,9 +50,15 @@ import { Route as KotorybStatsRouteImport } from './routes/kotoryb/stats'
 import { Route as KrugozorArchiveRouteImport } from './routes/krugozor_.archive'
 import { Route as KrugozorResultsRouteImport } from './routes/krugozor_.results'
 import { Route as KrugozorStatsRouteImport } from './routes/krugozor_.stats'
+import { Route as NurikabeArchiveRouteImport } from './routes/nurikabe_.archive'
+import { Route as NurikabeResultsRouteImport } from './routes/nurikabe_.results'
+import { Route as NurikabeStatsRouteImport } from './routes/nurikabe_.stats'
 import { Route as RuAnagramDailyArchiveRouteImport } from './routes/ru-anagram-daily_.archive'
 import { Route as RuAnagramDailyResultsRouteImport } from './routes/ru-anagram-daily_.results'
 import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-daily_.stats'
+import { Route as StarBattleArchiveRouteImport } from './routes/star-battle_.archive'
+import { Route as StarBattleResultsRouteImport } from './routes/star-battle_.results'
+import { Route as StarBattleStatsRouteImport } from './routes/star-battle_.stats'
 import { Route as TrainTracksArchiveRouteImport } from './routes/train-tracks_.archive'
 import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
@@ -62,6 +78,11 @@ const IndexRoute = IndexRouteImport.update({
 const AcrosstikhRoute = AcrosstikhRouteImport.update({
   id: '/acrosstikh',
   path: '/acrosstikh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariRoute = AkariRouteImport.update({
+  id: '/akari',
+  path: '/akari',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnagramDailyRoute = AnagramDailyRouteImport.update({
@@ -89,9 +110,19 @@ const InspirationsRoute = InspirationsRouteImport.update({
   path: '/inspirations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KakuroRoute = KakuroRouteImport.update({
+  id: '/kakuro',
+  path: '/kakuro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KrugozorRoute = KrugozorRouteImport.update({
   id: '/krugozor',
   path: '/krugozor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeRoute = NurikabeRouteImport.update({
+  id: '/nurikabe',
+  path: '/nurikabe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PurgatoryRoute = PurgatoryRouteImport.update({
@@ -102,6 +133,11 @@ const PurgatoryRoute = PurgatoryRouteImport.update({
 const RuAnagramDailyRoute = RuAnagramDailyRouteImport.update({
   id: '/ru-anagram-daily',
   path: '/ru-anagram-daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleRoute = StarBattleRouteImport.update({
+  id: '/star-battle',
+  path: '/star-battle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainTracksRoute = TrainTracksRouteImport.update({
@@ -127,6 +163,21 @@ const AcrosstikhResultsRoute = AcrosstikhResultsRouteImport.update({
 const AcrosstikhStatsRoute = AcrosstikhStatsRouteImport.update({
   id: '/acrosstikh_/stats',
   path: '/acrosstikh/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariArchiveRoute = AkariArchiveRouteImport.update({
+  id: '/akari_/archive',
+  path: '/akari/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariResultsRoute = AkariResultsRouteImport.update({
+  id: '/akari_/results',
+  path: '/akari/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariStatsRoute = AkariStatsRouteImport.update({
+  id: '/akari_/stats',
+  path: '/akari/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnagramDailyArchiveRoute = AnagramDailyArchiveRouteImport.update({
@@ -177,6 +228,21 @@ const Destination_unknownStatsRoute =
     path: '/destination_unknown/stats',
     getParentRoute: () => rootRouteImport,
   } as any)
+const KakuroArchiveRoute = KakuroArchiveRouteImport.update({
+  id: '/kakuro_/archive',
+  path: '/kakuro/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KakuroResultsRoute = KakuroResultsRouteImport.update({
+  id: '/kakuro_/results',
+  path: '/kakuro/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KakuroStatsRoute = KakuroStatsRouteImport.update({
+  id: '/kakuro_/stats',
+  path: '/kakuro/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KotorybIndexRoute = KotorybIndexRouteImport.update({
   id: '/kotoryb/',
   path: '/kotoryb/',
@@ -212,6 +278,21 @@ const KrugozorStatsRoute = KrugozorStatsRouteImport.update({
   path: '/krugozor/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NurikabeArchiveRoute = NurikabeArchiveRouteImport.update({
+  id: '/nurikabe_/archive',
+  path: '/nurikabe/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeResultsRoute = NurikabeResultsRouteImport.update({
+  id: '/nurikabe_/results',
+  path: '/nurikabe/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NurikabeStatsRoute = NurikabeStatsRouteImport.update({
+  id: '/nurikabe_/stats',
+  path: '/nurikabe/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuAnagramDailyArchiveRoute = RuAnagramDailyArchiveRouteImport.update({
   id: '/ru-anagram-daily_/archive',
   path: '/ru-anagram-daily/archive',
@@ -225,6 +306,21 @@ const RuAnagramDailyResultsRoute = RuAnagramDailyResultsRouteImport.update({
 const RuAnagramDailyStatsRoute = RuAnagramDailyStatsRouteImport.update({
   id: '/ru-anagram-daily_/stats',
   path: '/ru-anagram-daily/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleArchiveRoute = StarBattleArchiveRouteImport.update({
+  id: '/star-battle_/archive',
+  path: '/star-battle/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleResultsRoute = StarBattleResultsRouteImport.update({
+  id: '/star-battle_/results',
+  path: '/star-battle/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleStatsRoute = StarBattleStatsRouteImport.update({
+  id: '/star-battle_/stats',
+  path: '/star-battle/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainTracksArchiveRoute = TrainTracksArchiveRouteImport.update({
@@ -281,19 +377,26 @@ const UStatsRoute = UStatsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/troix': typeof TroixRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
+  '/akari/archive': typeof AkariArchiveRoute
+  '/akari/results': typeof AkariResultsRoute
+  '/akari/stats': typeof AkariStatsRoute
   '/anagram-daily/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily/results': typeof AnagramDailyResultsRoute
   '/anagram-daily/stats': typeof AnagramDailyStatsRoute
@@ -303,15 +406,24 @@ export interface FileRoutesByFullPath {
   '/destination_unknown/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/destination_unknown/stats': typeof Destination_unknownStatsRoute
+  '/kakuro/archive': typeof KakuroArchiveRoute
+  '/kakuro/results': typeof KakuroResultsRoute
+  '/kakuro/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
+  '/nurikabe/archive': typeof NurikabeArchiveRoute
+  '/nurikabe/results': typeof NurikabeResultsRoute
+  '/nurikabe/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle/archive': typeof StarBattleArchiveRoute
+  '/star-battle/results': typeof StarBattleResultsRoute
+  '/star-battle/stats': typeof StarBattleStatsRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -327,19 +439,26 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/troix': typeof TroixRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
+  '/akari/archive': typeof AkariArchiveRoute
+  '/akari/results': typeof AkariResultsRoute
+  '/akari/stats': typeof AkariStatsRoute
   '/anagram-daily/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily/results': typeof AnagramDailyResultsRoute
   '/anagram-daily/stats': typeof AnagramDailyStatsRoute
@@ -349,15 +468,24 @@ export interface FileRoutesByTo {
   '/destination_unknown/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/destination_unknown/stats': typeof Destination_unknownStatsRoute
+  '/kakuro/archive': typeof KakuroArchiveRoute
+  '/kakuro/results': typeof KakuroResultsRoute
+  '/kakuro/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
+  '/nurikabe/archive': typeof NurikabeArchiveRoute
+  '/nurikabe/results': typeof NurikabeResultsRoute
+  '/nurikabe/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle/archive': typeof StarBattleArchiveRoute
+  '/star-battle/results': typeof StarBattleResultsRoute
+  '/star-battle/stats': typeof StarBattleStatsRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -374,19 +502,26 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
+  '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/troix': typeof TroixRoute
   '/acrosstikh_/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh_/results': typeof AcrosstikhResultsRoute
   '/acrosstikh_/stats': typeof AcrosstikhStatsRoute
+  '/akari_/archive': typeof AkariArchiveRoute
+  '/akari_/results': typeof AkariResultsRoute
+  '/akari_/stats': typeof AkariStatsRoute
   '/anagram-daily_/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily_/results': typeof AnagramDailyResultsRoute
   '/anagram-daily_/stats': typeof AnagramDailyStatsRoute
@@ -396,15 +531,24 @@ export interface FileRoutesById {
   '/destination_unknown_/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown_/results': typeof Destination_unknownResultsRoute
   '/destination_unknown_/stats': typeof Destination_unknownStatsRoute
+  '/kakuro_/archive': typeof KakuroArchiveRoute
+  '/kakuro_/results': typeof KakuroResultsRoute
+  '/kakuro_/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
   '/krugozor_/archive': typeof KrugozorArchiveRoute
   '/krugozor_/results': typeof KrugozorResultsRoute
   '/krugozor_/stats': typeof KrugozorStatsRoute
+  '/nurikabe_/archive': typeof NurikabeArchiveRoute
+  '/nurikabe_/results': typeof NurikabeResultsRoute
+  '/nurikabe_/stats': typeof NurikabeStatsRoute
   '/ru-anagram-daily_/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily_/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily_/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle_/archive': typeof StarBattleArchiveRoute
+  '/star-battle_/results': typeof StarBattleResultsRoute
+  '/star-battle_/stats': typeof StarBattleStatsRoute
   '/train-tracks_/archive': typeof TrainTracksArchiveRoute
   '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
@@ -422,19 +566,26 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/troix'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
+    | '/akari/archive'
+    | '/akari/results'
+    | '/akari/stats'
     | '/anagram-daily/archive'
     | '/anagram-daily/results'
     | '/anagram-daily/stats'
@@ -444,15 +595,24 @@ export interface FileRouteTypes {
     | '/destination_unknown/archive'
     | '/destination_unknown/results'
     | '/destination_unknown/stats'
+    | '/kakuro/archive'
+    | '/kakuro/results'
+    | '/kakuro/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
+    | '/nurikabe/archive'
+    | '/nurikabe/results'
+    | '/nurikabe/stats'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
+    | '/star-battle/archive'
+    | '/star-battle/results'
+    | '/star-battle/stats'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -468,19 +628,26 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/troix'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
+    | '/akari/archive'
+    | '/akari/results'
+    | '/akari/stats'
     | '/anagram-daily/archive'
     | '/anagram-daily/results'
     | '/anagram-daily/stats'
@@ -490,15 +657,24 @@ export interface FileRouteTypes {
     | '/destination_unknown/archive'
     | '/destination_unknown/results'
     | '/destination_unknown/stats'
+    | '/kakuro/archive'
+    | '/kakuro/results'
+    | '/kakuro/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
+    | '/nurikabe/archive'
+    | '/nurikabe/results'
+    | '/nurikabe/stats'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
+    | '/star-battle/archive'
+    | '/star-battle/results'
+    | '/star-battle/stats'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -514,19 +690,26 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
+    | '/nurikabe'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/troix'
     | '/acrosstikh_/archive'
     | '/acrosstikh_/results'
     | '/acrosstikh_/stats'
+    | '/akari_/archive'
+    | '/akari_/results'
+    | '/akari_/stats'
     | '/anagram-daily_/archive'
     | '/anagram-daily_/results'
     | '/anagram-daily_/stats'
@@ -536,15 +719,24 @@ export interface FileRouteTypes {
     | '/destination_unknown_/archive'
     | '/destination_unknown_/results'
     | '/destination_unknown_/stats'
+    | '/kakuro_/archive'
+    | '/kakuro_/results'
+    | '/kakuro_/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
     | '/krugozor_/archive'
     | '/krugozor_/results'
     | '/krugozor_/stats'
+    | '/nurikabe_/archive'
+    | '/nurikabe_/results'
+    | '/nurikabe_/stats'
     | '/ru-anagram-daily_/archive'
     | '/ru-anagram-daily_/results'
     | '/ru-anagram-daily_/stats'
+    | '/star-battle_/archive'
+    | '/star-battle_/results'
+    | '/star-battle_/stats'
     | '/train-tracks_/archive'
     | '/train-tracks_/results'
     | '/train-tracks_/stats'
@@ -561,19 +753,26 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcrosstikhRoute: typeof AcrosstikhRoute
+  AkariRoute: typeof AkariRoute
   AnagramDailyRoute: typeof AnagramDailyRoute
   BattleshipsRoute: typeof BattleshipsRoute
   Destination_unknownRoute: typeof Destination_unknownRoute
   DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
+  KakuroRoute: typeof KakuroRoute
   KrugozorRoute: typeof KrugozorRoute
+  NurikabeRoute: typeof NurikabeRoute
   PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
+  StarBattleRoute: typeof StarBattleRoute
   TrainTracksRoute: typeof TrainTracksRoute
   TroixRoute: typeof TroixRoute
   AcrosstikhArchiveRoute: typeof AcrosstikhArchiveRoute
   AcrosstikhResultsRoute: typeof AcrosstikhResultsRoute
   AcrosstikhStatsRoute: typeof AcrosstikhStatsRoute
+  AkariArchiveRoute: typeof AkariArchiveRoute
+  AkariResultsRoute: typeof AkariResultsRoute
+  AkariStatsRoute: typeof AkariStatsRoute
   AnagramDailyArchiveRoute: typeof AnagramDailyArchiveRoute
   AnagramDailyResultsRoute: typeof AnagramDailyResultsRoute
   AnagramDailyStatsRoute: typeof AnagramDailyStatsRoute
@@ -583,15 +782,24 @@ export interface RootRouteChildren {
   Destination_unknownArchiveRoute: typeof Destination_unknownArchiveRoute
   Destination_unknownResultsRoute: typeof Destination_unknownResultsRoute
   Destination_unknownStatsRoute: typeof Destination_unknownStatsRoute
+  KakuroArchiveRoute: typeof KakuroArchiveRoute
+  KakuroResultsRoute: typeof KakuroResultsRoute
+  KakuroStatsRoute: typeof KakuroStatsRoute
   KotorybArchiveRoute: typeof KotorybArchiveRoute
   KotorybResultsRoute: typeof KotorybResultsRoute
   KotorybStatsRoute: typeof KotorybStatsRoute
   KrugozorArchiveRoute: typeof KrugozorArchiveRoute
   KrugozorResultsRoute: typeof KrugozorResultsRoute
   KrugozorStatsRoute: typeof KrugozorStatsRoute
+  NurikabeArchiveRoute: typeof NurikabeArchiveRoute
+  NurikabeResultsRoute: typeof NurikabeResultsRoute
+  NurikabeStatsRoute: typeof NurikabeStatsRoute
   RuAnagramDailyArchiveRoute: typeof RuAnagramDailyArchiveRoute
   RuAnagramDailyResultsRoute: typeof RuAnagramDailyResultsRoute
   RuAnagramDailyStatsRoute: typeof RuAnagramDailyStatsRoute
+  StarBattleArchiveRoute: typeof StarBattleArchiveRoute
+  StarBattleResultsRoute: typeof StarBattleResultsRoute
+  StarBattleStatsRoute: typeof StarBattleStatsRoute
   TrainTracksArchiveRoute: typeof TrainTracksArchiveRoute
   TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
@@ -619,6 +827,13 @@ declare module '@tanstack/react-router' {
       path: '/acrosstikh'
       fullPath: '/acrosstikh'
       preLoaderRoute: typeof AcrosstikhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari': {
+      id: '/akari'
+      path: '/akari'
+      fullPath: '/akari'
+      preLoaderRoute: typeof AkariRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anagram-daily': {
@@ -656,11 +871,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InspirationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kakuro': {
+      id: '/kakuro'
+      path: '/kakuro'
+      fullPath: '/kakuro'
+      preLoaderRoute: typeof KakuroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/krugozor': {
       id: '/krugozor'
       path: '/krugozor'
       fullPath: '/krugozor'
       preLoaderRoute: typeof KrugozorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe': {
+      id: '/nurikabe'
+      path: '/nurikabe'
+      fullPath: '/nurikabe'
+      preLoaderRoute: typeof NurikabeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/purgatory': {
@@ -675,6 +904,13 @@ declare module '@tanstack/react-router' {
       path: '/ru-anagram-daily'
       fullPath: '/ru-anagram-daily'
       preLoaderRoute: typeof RuAnagramDailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle': {
+      id: '/star-battle'
+      path: '/star-battle'
+      fullPath: '/star-battle'
+      preLoaderRoute: typeof StarBattleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/train-tracks': {
@@ -710,6 +946,27 @@ declare module '@tanstack/react-router' {
       path: '/acrosstikh/stats'
       fullPath: '/acrosstikh/stats'
       preLoaderRoute: typeof AcrosstikhStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/archive': {
+      id: '/akari_/archive'
+      path: '/akari/archive'
+      fullPath: '/akari/archive'
+      preLoaderRoute: typeof AkariArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/results': {
+      id: '/akari_/results'
+      path: '/akari/results'
+      fullPath: '/akari/results'
+      preLoaderRoute: typeof AkariResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/stats': {
+      id: '/akari_/stats'
+      path: '/akari/stats'
+      fullPath: '/akari/stats'
+      preLoaderRoute: typeof AkariStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anagram-daily_/archive': {
@@ -775,6 +1032,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Destination_unknownStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kakuro_/archive': {
+      id: '/kakuro_/archive'
+      path: '/kakuro/archive'
+      fullPath: '/kakuro/archive'
+      preLoaderRoute: typeof KakuroArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro_/results': {
+      id: '/kakuro_/results'
+      path: '/kakuro/results'
+      fullPath: '/kakuro/results'
+      preLoaderRoute: typeof KakuroResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro_/stats': {
+      id: '/kakuro_/stats'
+      path: '/kakuro/stats'
+      fullPath: '/kakuro/stats'
+      preLoaderRoute: typeof KakuroStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kotoryb/': {
       id: '/kotoryb/'
       path: '/kotoryb'
@@ -824,6 +1102,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KrugozorStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nurikabe_/archive': {
+      id: '/nurikabe_/archive'
+      path: '/nurikabe/archive'
+      fullPath: '/nurikabe/archive'
+      preLoaderRoute: typeof NurikabeArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe_/results': {
+      id: '/nurikabe_/results'
+      path: '/nurikabe/results'
+      fullPath: '/nurikabe/results'
+      preLoaderRoute: typeof NurikabeResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nurikabe_/stats': {
+      id: '/nurikabe_/stats'
+      path: '/nurikabe/stats'
+      fullPath: '/nurikabe/stats'
+      preLoaderRoute: typeof NurikabeStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru-anagram-daily_/archive': {
       id: '/ru-anagram-daily_/archive'
       path: '/ru-anagram-daily/archive'
@@ -843,6 +1142,27 @@ declare module '@tanstack/react-router' {
       path: '/ru-anagram-daily/stats'
       fullPath: '/ru-anagram-daily/stats'
       preLoaderRoute: typeof RuAnagramDailyStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle_/archive': {
+      id: '/star-battle_/archive'
+      path: '/star-battle/archive'
+      fullPath: '/star-battle/archive'
+      preLoaderRoute: typeof StarBattleArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle_/results': {
+      id: '/star-battle_/results'
+      path: '/star-battle/results'
+      fullPath: '/star-battle/results'
+      preLoaderRoute: typeof StarBattleResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle_/stats': {
+      id: '/star-battle_/stats'
+      path: '/star-battle/stats'
+      fullPath: '/star-battle/stats'
+      preLoaderRoute: typeof StarBattleStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/train-tracks_/archive': {
@@ -921,19 +1241,26 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcrosstikhRoute: AcrosstikhRoute,
+  AkariRoute: AkariRoute,
   AnagramDailyRoute: AnagramDailyRoute,
   BattleshipsRoute: BattleshipsRoute,
   Destination_unknownRoute: Destination_unknownRoute,
   DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
+  KakuroRoute: KakuroRoute,
   KrugozorRoute: KrugozorRoute,
+  NurikabeRoute: NurikabeRoute,
   PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
+  StarBattleRoute: StarBattleRoute,
   TrainTracksRoute: TrainTracksRoute,
   TroixRoute: TroixRoute,
   AcrosstikhArchiveRoute: AcrosstikhArchiveRoute,
   AcrosstikhResultsRoute: AcrosstikhResultsRoute,
   AcrosstikhStatsRoute: AcrosstikhStatsRoute,
+  AkariArchiveRoute: AkariArchiveRoute,
+  AkariResultsRoute: AkariResultsRoute,
+  AkariStatsRoute: AkariStatsRoute,
   AnagramDailyArchiveRoute: AnagramDailyArchiveRoute,
   AnagramDailyResultsRoute: AnagramDailyResultsRoute,
   AnagramDailyStatsRoute: AnagramDailyStatsRoute,
@@ -943,15 +1270,24 @@ const rootRouteChildren: RootRouteChildren = {
   Destination_unknownArchiveRoute: Destination_unknownArchiveRoute,
   Destination_unknownResultsRoute: Destination_unknownResultsRoute,
   Destination_unknownStatsRoute: Destination_unknownStatsRoute,
+  KakuroArchiveRoute: KakuroArchiveRoute,
+  KakuroResultsRoute: KakuroResultsRoute,
+  KakuroStatsRoute: KakuroStatsRoute,
   KotorybArchiveRoute: KotorybArchiveRoute,
   KotorybResultsRoute: KotorybResultsRoute,
   KotorybStatsRoute: KotorybStatsRoute,
   KrugozorArchiveRoute: KrugozorArchiveRoute,
   KrugozorResultsRoute: KrugozorResultsRoute,
   KrugozorStatsRoute: KrugozorStatsRoute,
+  NurikabeArchiveRoute: NurikabeArchiveRoute,
+  NurikabeResultsRoute: NurikabeResultsRoute,
+  NurikabeStatsRoute: NurikabeStatsRoute,
   RuAnagramDailyArchiveRoute: RuAnagramDailyArchiveRoute,
   RuAnagramDailyResultsRoute: RuAnagramDailyResultsRoute,
   RuAnagramDailyStatsRoute: RuAnagramDailyStatsRoute,
+  StarBattleArchiveRoute: StarBattleArchiveRoute,
+  StarBattleResultsRoute: StarBattleResultsRoute,
+  StarBattleStatsRoute: StarBattleStatsRoute,
   TrainTracksArchiveRoute: TrainTracksArchiveRoute,
   TrainTracksResultsRoute: TrainTracksResultsRoute,
   TrainTracksStatsRoute: TrainTracksStatsRoute,

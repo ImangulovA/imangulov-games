@@ -14,11 +14,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships" | "troix",
-  gameId: "train-tracks" | "battleships" | "akari",
-  gameId: "train-tracks" | "battleships" | "nurikabe",
-  gameId: "train-tracks" | "battleships" | "star-battle",
-  gameId: "train-tracks" | "battleships" | "kakuro",
+  gameId: "train-tracks" | "battleships" | "troix" | "akari" | "nurikabe" | "star-battle" | "kakuro",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -134,11 +130,6 @@ export function fleetCard(input: {
 
 /**
  * The result picture of a solved Troix day: the time and the empty grid; no symbols, neither given nor placed.
- * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
- * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
- * The result picture of a solved Star Battle day: the time and the empty board with the number of stars per row and
- * column; no star positions.
- * The result picture of a solved Kakuro day: the time, the grid size and the mascot; no sums, no digits.
  *
  * @param input - What the end screen knows.
  * @param input.day - The puzzle.
@@ -150,14 +141,6 @@ export function fleetCard(input: {
  */
 export function troixCard(input: {
   day: Readonly<TroixDay>;
-export function akariCard(input: {
-  day: Readonly<AkariDay>;
-export function islandsCard(input: {
-  day: Readonly<NurikabeDay>;
-export function starsCard(input: {
-  day: Readonly<StarDay>;
-export function kakuroCard(input: {
-  day: Readonly<Pick<KakuroDay, "cols" | "rows">>;
   dayIndex: number;
   elapsedMs: number;
   lang?: Lang;
@@ -174,17 +157,6 @@ export function kakuroCard(input: {
     ),
     hero: {
       colClues: [],
-  const line = Array.from({ length: day.size }, () => day.stars);
-  return {
-    mascot: { game: "star-battle", mood: "good" },
-    fileName: `star-battle-${String(input.dayIndex)}.png`,
-    frame: boardFrame(
-      "star-battle",
-      { ...input, cols: day.size, rows: day.size },
-      input.lang === "en" ? "All stars are in place" : "Все звёзды на местах",
-    ),
-    hero: {
-      colClues: line,
       cols: day.size,
       exits: [],
       fleet: [],
@@ -192,12 +164,69 @@ export function kakuroCard(input: {
       kind: "grid",
       rowClues: [],
       rows: day.size,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function akariCard(input: {
+  day: Readonly<AkariDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  return {
     mascot: { game: "akari", mood: "good" },
     fileName: `akari-${String(input.dayIndex)}.png`,
     frame: boardFrame(
       "akari",
       { ...input, cols: day.cols, rows: day.rows },
       input.lang === "en" ? "Every cell is lit" : "Всё поле освещено",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "akari",
+      rowClues: [],
+      rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function islandsCard(input: {
+  day: Readonly<NurikabeDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
   const numbers: Array<readonly [number, number, number]> = [];
   for (let row = 0; row < day.rows; row += 1) {
     for (let col = 0; col < day.cols; col += 1) {
@@ -214,6 +243,83 @@ export function kakuroCard(input: {
       "nurikabe",
       { ...input, cols: day.cols, rows: day.rows },
       input.lang === "en" ? "The islands are found" : "Острова найдены",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "islands",
+      numbers,
+      rowClues: [],
+      rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Star Battle day: the time and the empty board with the number of stars per row and
+ * column; no star positions.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function starsCard(input: {
+  day: Readonly<StarDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  const line = Array.from({ length: day.size }, () => day.stars);
+  return {
+    mascot: { game: "star-battle", mood: "good" },
+    fileName: `star-battle-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "star-battle",
+      { ...input, cols: day.size, rows: day.size },
+      input.lang === "en" ? "All stars are in place" : "Все звёзды на местах",
+    ),
+    hero: {
+      colClues: line,
+      cols: day.size,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "stars",
+      rowClues: line,
+      rows: day.size,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Kakuro day: the time, the grid size and the mascot; no sums, no digits.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function kakuroCard(input: {
+  day: Readonly<Pick<KakuroDay, "cols" | "rows">>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  return {
     mascot: { game: "kakuro", mood: "good" },
     fileName: `kakuro-${String(input.dayIndex)}.png`,
     frame: boardFrame(
@@ -227,14 +333,6 @@ export function kakuroCard(input: {
       exits: [],
       fleet: [],
       fleetLabel: "",
-      kind: "akari",
-      kind: "islands",
-      numbers,
-      rowClues: [],
-      rows: day.rows,
-      kind: "stars",
-      rowClues: line,
-      rows: day.size,
       kind: "kakuro",
       rowClues: [],
       rows: day.rows,

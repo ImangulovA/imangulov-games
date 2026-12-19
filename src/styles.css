@@ -1688,6 +1688,7 @@ a.pb-btn:focus-visible {
   z-index: 1;
   outline: 4px solid var(--pb-accent);
   outline-offset: -4px;
+}
 /* Какуро: clue cells carry the sums, white cells take a digit or pencil marks; sizes follow the grid's width. */
 .kr-board.kr-kakuro {
   grid-template-columns: minmax(0, 1fr);

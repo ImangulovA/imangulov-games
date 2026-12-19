@@ -4,6 +4,7 @@ import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
 import { EN_GAMES } from "@/lib/lang";
 import { followsRules } from "@/lib/games/nurikabe";
+import { checkStars } from "@/lib/games/star-battle";
 import { cellKey } from "@/lib/games/train-tracks";
 import {
   answerText,
@@ -15,9 +16,8 @@ import {
   islandTap,
   railDrag,
   railDragAdds,
+  starsAnswer,
 } from "@/lib/tutorial";
-import { checkStars } from "@/lib/games/star-battle";
-import { answerText, cellClues, checkTask, railDrag, railDragAdds, starsAnswer } from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
 function solution(task: Task): TaskInput {
@@ -32,12 +32,16 @@ function solution(task: Task): TaskInput {
   }
   if (task.kind === "symbol") {
     return { kind: "symbol", value: task.answer };
+  }
   if (task.kind === "akari") {
     return { kind: "akari", moves: task.moves.length };
+  }
   if (task.kind === "islands") {
     return { kind: "islands", marks: islandAnswer(task) };
+  }
   if (task.kind === "stars") {
     return { kind: "stars", marks: starsAnswer(task) };
+  }
   if (task.kind === "kakuro") {
     return { entered: task.targets.map((target) => target.d), kind: "kakuro" };
   }
@@ -87,6 +91,10 @@ describe("интерактивное «Как играть»", () => {
           expect(checkTask(task, { kind: "symbol", value })).toBe(false);
         }
         expect(answerText(task)).toBe(task.answer);
+      }
+    }
+  });
+
   it("звёздная битва: шаг засчитан, когда стоят все нужные отметки, и только тогда", () => {
     for (const lang of ["ru", "en"]) {
       for (const step of lessonOf("star-battle", lang)?.steps ?? []) {

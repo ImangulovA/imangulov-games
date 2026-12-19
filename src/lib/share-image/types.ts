@@ -91,18 +91,10 @@ export interface AnagramHero {
   rows: ReadonlyArray<{ label: string; cells: ReadonlyArray<AnagramCell> }>;
 }
 
-/** A board game: the empty grid with its public clues (Akari: no edge clues, drawn as a plain grid). */
+/** A board game: the empty grid with its public clues (Akari, Kakuro, Troix: a plain grid; Nurikabe: its numbers; Star Battle: the stars per line). */
 export interface BoardHero {
-  /** Train Tracks, Battleships, or a bare grid without clues (Troix). */
-  kind: "tracks" | "fleet" | "grid";
-  kind: "tracks" | "fleet" | "akari";
-  kind: "tracks" | "fleet" | "islands";
-/** A board game: the empty grid with its public clues (Star Battle: the stars per line). */
-export interface BoardHero {
-  kind: "tracks" | "fleet" | "stars";
-/** A board game: the empty grid with its public clues (Kakuro: the empty grid alone). */
-export interface BoardHero {
-  kind: "tracks" | "fleet" | "kakuro";
+  /** Train Tracks, Battleships, or one of the logic puzzles. */
+  kind: "tracks" | "fleet" | "grid" | "akari" | "islands" | "stars" | "kakuro";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;

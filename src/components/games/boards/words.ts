@@ -71,6 +71,8 @@ export interface TroixWords extends BoardWords {
   givenHint: string;
   solved: string;
   intro: string;
+}
+
 /** Words of Akari. */
 export interface AkariWords extends BoardWords {
   rules: ReadonlyArray<string>;
@@ -80,6 +82,8 @@ export interface AkariWords extends BoardWords {
   white: { bulb: string; dot: string; empty: string; lit: string; conflict: string };
   /** Content of a black cell, with its number and how it stands. */
   black: (clue: number | null, status: ClueStatus | null) => string;
+}
+
 /** Words of «Нурикаби» / Nurikabe. */
 export interface NurikabeWords extends BoardWords {
   rules: ReadonlyArray<string>;
@@ -93,6 +97,8 @@ export interface NurikabeWords extends BoardWords {
   intro: string;
   /** Finished islands out of all. */
   islands: (done: number, total: number) => string;
+}
+
 /** Words of «Звёздная битва» / Star Battle. */
 export interface StarWords extends BoardWords {
   rules: ReadonlyArray<string>;
@@ -103,6 +109,8 @@ export interface StarWords extends BoardWords {
   /** How to mark cells, under the board. */
   hint: string;
   solved: string;
+}
+
 /** Words of «Какуро» / Kakuro. */
 export interface KakuroWords extends BoardWords {
   rules: ReadonlyArray<string>;
@@ -299,6 +307,14 @@ const EN_TROIX: TroixWords = {
 
 /**
  * Words of Troix in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function troixWords(lang: Lang): TroixWords {
+  return lang === "en" ? EN_TROIX : RU_TROIX;
+}
+
 const RU_NURIKABE: NurikabeWords = {
   ...RU_BOARD,
   clue: (n) => `число ${String(n)}`,
@@ -343,6 +359,50 @@ const EN_NURIKABE: NurikabeWords = {
 
 /**
  * Words of Nurikabe in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function nurikabeWords(lang: Lang): NurikabeWords {
+  return lang === "en" ? EN_NURIKABE : RU_NURIKABE;
+}
+
+// Texts of the prototype (logic-puzzles/star-battle/index.html: t-list-intro, t-play-hint), with the tap order
+// written as the prototype's code cycles it (`cycle`: nothing, star, dot).
+const RU_STARS: StarWords = {
+  ...RU_BOARD,
+  badSuffix: ", конфликт",
+  hint: "Нажатие по кругу: пусто, звезда, точка. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.",
+  intro: "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды, и никакие две не касаются, даже по диагонали.",
+  marks: { dot: "точка", empty: "пусто", star: "звезда" },
+  rules: [
+    "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды.",
+    "Никакие две звезды не касаются, даже по диагонали.",
+    "Нажатие меняет клетку по кругу: пусто, звезда, точка. Точка значит «здесь звезды нет».",
+    "Правая кнопка мыши или долгое нажатие ставит или снимает точку.",
+    "Красным подсвечены конфликты: звёзды касаются или в ряду или области их больше двух.",
+    "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку, X ставит точку.",
+  ],
+  solved: "⭐ Решено! Все звёзды на местах.",
+};
+
+const EN_STARS: StarWords = {
+  ...EN_BOARD,
+  badSuffix: ", conflict",
+  hint: "Each click cycles through: empty, star, dot. Right button or long press: dot. Conflicts are highlighted in red.",
+  intro: "Place the stars: 2 in every row, column and region, and no two touch, even diagonally.",
+  marks: { dot: "dot", empty: "empty", star: "star" },
+  rules: [
+    "Place the stars: 2 in every row, column and region.",
+    "No two stars touch, not even diagonally.",
+    "A click cycles the cell through: empty, star, dot. A dot means no star here.",
+    "Right click or a long press sets or clears a dot.",
+    "Conflicts are highlighted in red: stars that touch, or more than two in a line or region.",
+    "With a keyboard: arrows move between cells, Space or Enter change the mark, X sets a dot.",
+  ],
+  solved: "⭐ Solved! All stars are in place.",
+};
+
 const RU_KAKURO: KakuroWords = {
   ...RU_BOARD,
   ask: "Впишите цифру в подсвеченную клетку.",
@@ -415,48 +475,6 @@ const EN_KAKURO: KakuroWords = {
  * @param lang - Language of the game.
  * @returns The words.
  */
-export function troixWords(lang: Lang): TroixWords {
-  return lang === "en" ? EN_TROIX : RU_TROIX;
-export function nurikabeWords(lang: Lang): NurikabeWords {
-  return lang === "en" ? EN_NURIKABE : RU_NURIKABE;
-}
-
-// Texts of the prototype (logic-puzzles/star-battle/index.html: t-list-intro, t-play-hint), with the tap order
-// written as the prototype's code cycles it (`cycle`: nothing, star, dot).
-const RU_STARS: StarWords = {
-  ...RU_BOARD,
-  badSuffix: ", конфликт",
-  hint: "Нажатие по кругу: пусто, звезда, точка. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.",
-  intro: "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды, и никакие две не касаются, даже по диагонали.",
-  marks: { dot: "точка", empty: "пусто", star: "звезда" },
-  rules: [
-    "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды.",
-    "Никакие две звезды не касаются, даже по диагонали.",
-    "Нажатие меняет клетку по кругу: пусто, звезда, точка. Точка значит «здесь звезды нет».",
-    "Правая кнопка мыши или долгое нажатие ставит или снимает точку.",
-    "Красным подсвечены конфликты: звёзды касаются или в ряду или области их больше двух.",
-    "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку, X ставит точку.",
-  ],
-  solved: "⭐ Решено! Все звёзды на местах.",
-};
-
-const EN_STARS: StarWords = {
-  ...EN_BOARD,
-  badSuffix: ", conflict",
-  hint: "Each click cycles through: empty, star, dot. Right button or long press: dot. Conflicts are highlighted in red.",
-  intro: "Place the stars: 2 in every row, column and region, and no two touch, even diagonally.",
-  marks: { dot: "dot", empty: "empty", star: "star" },
-  rules: [
-    "Place the stars: 2 in every row, column and region.",
-    "No two stars touch, not even diagonally.",
-    "A click cycles the cell through: empty, star, dot. A dot means no star here.",
-    "Right click or a long press sets or clears a dot.",
-    "Conflicts are highlighted in red: stars that touch, or more than two in a line or region.",
-    "With a keyboard: arrows move between cells, Space or Enter change the mark, X sets a dot.",
-  ],
-  solved: "⭐ Solved! All stars are in place.",
-};
-
 export function kakuroWords(lang: Lang): KakuroWords {
   return lang === "en" ? EN_KAKURO : RU_KAKURO;
 }
@@ -547,14 +565,20 @@ const EN_AKARI: AkariWords = {
 
 /**
  * Words of Akari in a language.
-/**
- * Words of Star Battle in a language.
  *
  * @param lang - Language of the game.
  * @returns The words.
  */
 export function akariWords(lang: Lang): AkariWords {
   return lang === "en" ? EN_AKARI : RU_AKARI;
+}
+
+/**
+ * Words of Star Battle in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
 export function starWords(lang: Lang): StarWords {
   return lang === "en" ? EN_STARS : RU_STARS;
 }

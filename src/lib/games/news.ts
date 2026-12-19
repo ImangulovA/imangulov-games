@@ -27,10 +27,10 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-20",
-    games: ["troix"],
-    id: "troix-launch",
-    text: "Новая игра: Troix. Расставьте X, O и I так, чтобы в каждой строке и каждом столбце их было поровну и нигде не стояло трёх одинаковых подряд. Каждый день новое поле: лёгкие 6×6 и посложнее 9×9.",
-    en: "A new game: Troix. Place X, O and I so that every row and column holds each of them equally often, with never three of a kind in a row. A new grid every day: easy ones are 6×6, harder ones 9×9.",
+    games: [],
+    id: "logic-puzzles-launch",
+    text: "Пять новых ежедневных головоломок: Akari, Нурикаби, Какуро, Звёздная битва и Troix. Каждый день новое поле в каждой, первая неделя лёгкая, дальше лёгкие, средние и сложные по очереди. Перед первой задачей короткое обучение на маленьких полях.",
+    en: "Five new daily puzzles: Akari, Nurikabe, Kakuro, Star Battle and Troix. A new board in each every day; the first week is easy, then easy, medium and hard take turns. A short tutorial on small boards comes before the first puzzle.",
   },
   {
     date: "2026-12-19",

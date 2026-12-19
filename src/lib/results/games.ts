@@ -204,6 +204,11 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       formatScore: String,
       lang: "ru",
       legacyId: "nurikabe",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
     // Какуро keeps no legacy record yet (no adapter in `src/lib/legacy`), so its tables stay empty until one exists.
     kakuro: {
       colsOf: () => null,
@@ -230,6 +235,11 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       formatScore: String,
       lang: "ru",
       legacyId: "troix",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
     // New here, with no original platform record: time only, as the other board games; no stats Worker.
     "star-battle": {
       colsOf: () => null,

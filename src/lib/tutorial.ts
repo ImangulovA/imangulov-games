@@ -133,8 +133,6 @@ export interface SymbolTask {
   answer: string;
 }
 
-/** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | SymbolTask;
 /** One move of a guided Akari board: the framed cell and what it gets. */
 export interface AkariMove {
   row: number;
@@ -155,8 +153,6 @@ export interface AkariTask {
   hint: Readonly<Record<AkariMove["mark"], string>>;
 }
 
-/** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | AkariTask;
 /** A small Nurikabe board: the player paints the wall and dots the cells kept white. */
 export interface IslandsTask {
   kind: "islands";
@@ -245,8 +241,7 @@ export function islandTap(
   return marks.map((each, index) => (index === cell ? next : each));
 }
 
-/** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | IslandsTask;
+/**
  * A small Star Battle board (sandbox `logic-puzzles/star-battle/onboarding.json`): the player puts the asked marks,
  * with the game's own input; other marks do not matter.
  */
@@ -277,8 +272,6 @@ export function starsAnswer(task: Readonly<StarsTask>): ReadonlyArray<string> {
   );
 }
 
-/** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | StarsTask;
 /** One cell the Kakuro lesson highlights, with the digit it takes and why. */
 export interface KakuroTarget {
   /** Row. */
@@ -313,7 +306,16 @@ export interface KakuroTask {
 }
 
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | KakuroTask;
+export type Task =
+  | ChoiceTask
+  | TypeTask
+  | CellsTask
+  | TilesTask
+  | SymbolTask
+  | AkariTask
+  | IslandsTask
+  | StarsTask
+  | KakuroTask;
 
 /** What the player did in a task. */
 export type TaskInput =
@@ -321,10 +323,10 @@ export type TaskInput =
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
   | { kind: "tiles"; word: string }
-  | { kind: "symbol"; value: string };
-  | { kind: "akari"; moves: number };
-  | { kind: "islands"; marks: ReadonlyArray<IslandCell> };
-  | { kind: "stars"; marks: ReadonlyArray<string> };
+  | { kind: "symbol"; value: string }
+  | { kind: "akari"; moves: number }
+  | { kind: "islands"; marks: ReadonlyArray<IslandCell> }
+  | { kind: "stars"; marks: ReadonlyArray<string> }
   | { kind: "kakuro"; entered: ReadonlyArray<number> };
 
 /** One step of a lesson. */
@@ -392,15 +394,20 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   }
   if (task.kind === "symbol" && input.kind === "symbol") {
     return input.value === task.answer;
+  }
   if (task.kind === "akari" && input.kind === "akari") {
     return input.moves >= task.moves.length;
+  }
   if (task.kind === "islands" && input.kind === "islands") {
     const solution = islandChars(task.solution);
     const wallsRight = solution.every((char, cell) => (char === "#") === (input.marks[cell] === "black"));
     return wallsRight && (task.dots ?? []).every((cell) => input.marks[cell] === "dot");
+  }
   if (task.kind === "stars" && input.kind === "stars") {
     return task.targets.every(
       (target) => markAt(input.marks, target.row, target.col) === target.mark,
+    );
+  }
   if (task.kind === "kakuro" && input.kind === "kakuro") {
     return (
       input.entered.length === task.targets.length &&

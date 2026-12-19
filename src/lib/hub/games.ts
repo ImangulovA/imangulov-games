@@ -67,6 +67,7 @@ export interface HubGame {
 
 /** Day 0 of Akari: day 1 is 20 December 2026 (months count from 0). */
 export const AKARI_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
+
 /** Day 0 of Nurikabe: day 1 of its schedule is 20 December 2026 (month is 0-based). */
 const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 
@@ -146,6 +147,8 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/troix/",
     route: "/troix",
     tagline: "Логическая головоломка с тремя символами: X, O и I.",
+  },
+  {
     anchor: NURIKABE_ANCHOR,
     archive: "archive",
     color: "var(--pb-game-nurikabe)",
@@ -161,6 +164,8 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/nurikabe/",
     route: "/nurikabe",
     tagline: "Закрасьте стену так, чтобы вокруг чисел остались острова нужного размера.",
+  },
+  {
     // Day 1 of the schedule is 20 December 2026.
     anchor: { day: 19, month: 11, year: 2026 },
     archive: "archive",
@@ -177,6 +182,8 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/star-battle/",
     route: "/star-battle",
     tagline: "Звёзды в каждой строке, столбце и области, и никакие две не касаются.",
+  },
+  {
     anchor: { day: 19, month: 11, year: 2026 },
     archive: "archive",
     color: "var(--pb-game-kakuro)",

@@ -72,28 +72,21 @@ const NURIKABE_TIERS = new Map(Object.entries({ easy: "🟢", hard: "🟠", medi
 
 /**
  * Picks the difficulty dot the original board games put in their share text (`TIER_EMOJI` in each
- * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Troix (easy, medium, hard) uses the
- * Train Tracks dots.
- * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Akari (easy, medium, hard) uses the same dots.
- * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Nurikabe uses the same dots for
- * the three levels of its schedule.
- * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Star Battle has only easy, medium and
- * hard, which read as in both.
- * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Kakuro (easy, medium, hard; its sandbox has
- * no share text) takes the Train Tracks dots.
+ * repo's `app/src/lib/game/index.js`; the two differ only for "master"). The logic puzzles (Troix, Akari,
+ * Star Battle, Kakuro: easy, medium, hard) take the Train Tracks dots; Nurikabe has its own map with the same
+ * dots.
  *
  * @param game - Which board game.
  * @param tier - Difficulty of the day.
  * @returns The emoji, or "" for an unknown tier.
  */
-export function tierEmoji(game: "battleships" | "train-tracks" | "troix", tier: string): string {
-export function tierEmoji(game: "battleships" | "train-tracks" | "akari", tier: string): string {
-export function tierEmoji(game: "battleships" | "train-tracks" | "nurikabe", tier: string): string {
+export function tierEmoji(
+  game: "battleships" | "train-tracks" | "troix" | "akari" | "nurikabe" | "star-battle" | "kakuro",
+  tier: string,
+): string {
   if (game === "nurikabe") {
     return NURIKABE_TIERS.get(tier) ?? "";
   }
-export function tierEmoji(game: "battleships" | "train-tracks" | "star-battle", tier: string): string {
-export function tierEmoji(game: "battleships" | "train-tracks" | "kakuro", tier: string): string {
   return (game === "battleships" ? BATTLESHIP_TIERS : TRAIN_TIERS).get(tier) ?? "";
 }
 
@@ -118,7 +111,7 @@ export interface BoardShare {
 }
 
 /**
- * Builds the share text of Train Tracks, Battleships and Troix as the originals' `shareLine`
+ * Builds the share text of the board games and logic puzzles as the originals' `shareLine`
  * (`badge tier size · time · score`), plus a cup when the player is the fastest of the day so far.
  *
  * @param share - Parts of the text.

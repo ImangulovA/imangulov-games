@@ -251,6 +251,10 @@ const TROIX: Lesson = {
       prompt: "Эта клетка решается только догадкой с проверкой. Предположите X в подсвеченной клетке (кликните один раз), посмотрите, к чему это ведёт, затем поставьте то, что остаётся.",
       say: "Предположение",
       task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+    },
+  ],
+};
+
 /** Akari, after the sandbox tutorial (`logic-puzzles/akari/index.html`): tap the framed cells in order. */
 const AKARI: Lesson = {
   steps: [
@@ -266,25 +270,6 @@ const AKARI: Lesson = {
         moves: [
           { col: 2, mark: "bulb", row: 1, why: "У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих." },
           { col: 1, mark: "bulb", row: 2, why: "Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены." },
-// «Звёздная битва»: the prototype's onboarding (logic-puzzles/star-battle/onboarding.json), boards with 1 star per line.
-const STARS_NOTE = "Нажатие по кругу: пусто, звезда, точка. Правая кнопка мыши или долгое нажатие: точка. В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.";
-
-const STAR_BATTLE: Lesson = {
-  steps: [
-    {
-      bad: "Подсвеченные клетки ещё ждут своих отметок.",
-      good: "Звёзды не касаются друг друга, даже по диагонали, поэтому все 8 соседей звезды пустые. Точка значит: здесь звезды нет.",
-      prompt: "Зелёная область состоит из одной клетки (строка 4, столбец 2). Звезда в ней обязана стоять: нажимайте на клетку, пока не появится звезда. Затем поставьте точку на клетку прямо над звездой (строка 3, столбец 2).",
-      say: "Звезда и её соседи",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "star", row: 3 },
-          { col: 1, mark: "dot", row: 2 },
         ],
       },
     },
@@ -301,20 +286,6 @@ const STAR_BATTLE: Lesson = {
           { col: 1, mark: "bulb", row: 0, why: "Угловая двойка: обе соседние клетки получают лампочки." },
           { col: 0, mark: "bulb", row: 1, why: "Вторая соседняя клетка двойки: лампочка." },
           { col: 2, mark: "bulb", row: 2, why: "Правый нижний угол пока тёмный. Его строку и колонку уже закрывают соседние клетки, все они освещены и лампочек там быть не может. Осветить угол может только он сам: ставим лампочку." },
-      bad: "Подсвеченные клетки ещё ждут своих отметок.",
-      good: "В каждой строке, столбце и области ровно одна звезда. Когда она найдена, остальные клетки этого ряда пусты. Обратное тоже верно: если свободных клеток столько, сколько ещё нужно звёзд, во все них ставьте звёзды.",
-      prompt: "Звезда в строке 4 и в столбце 2 уже есть. Поставьте точки на оставшиеся свободные клетки строки 4 (столбец 4) и столбца 2 (строки 1 и 2).",
-      say: "Готовая строка и готовый столбец",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE,
-        pre: ["____", "____", "xxx_", "x*x_"],
-        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
-        stars: 1,
-        targets: [
-          { col: 3, mark: "dot", row: 3 },
-          { col: 1, mark: "dot", row: 0 },
-          { col: 1, mark: "dot", row: 1 },
         ],
       },
     },
@@ -337,18 +308,6 @@ const STAR_BATTLE: Lesson = {
           { col: 0, mark: "bulb", row: 1, why: "Вторая лампочка тройки: слева." },
           { col: 2, mark: "bulb", row: 1, why: "Третья лампочка тройки: справа." },
           { col: 3, mark: "bulb", row: 2, why: "Остался один тёмный участок: клетка в правой колонке. Осветить её может только она сама." },
-      bad: "Подсвеченные клетки ещё ждут своих отметок.",
-      good: "Какую бы клетку жёлтой области ни выбрала звезда, клетка строки 3, столбца 2 окажется её соседом. Значит, она пуста в любом случае. Тот же приём работает для частей области, влезающих в квадрат 2x2: звезда в таком квадрате одна, и остальные клетки квадрата, не принадлежащие области, пусты.",
-      prompt: "Жёлтая область занимает левый столбец со строки 2 по строку 4 и клетку правее нижней (строка 4, столбец 2). Звезда будет в одной из этих четырёх клеток. Поставьте точку на клетку строки 3, столбца 2: она соседняя со всеми четырьмя.",
-      say: "Общий сосед",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AAAB", "CABB", "CADB", "CCDB"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 2 },
         ],
       },
     },
@@ -366,18 +325,6 @@ const STAR_BATTLE: Lesson = {
           { col: 1, mark: "bulb", row: 3, why: "У нижней единицы осталось два соседа. Правый освещён лампочкой сверху, там лампочки быть не может. Значит лампочка слева." },
           { col: 2, mark: "bulb", row: 1, why: "Нижняя лампочка освещает клетку слева от двойки. У двойки остаётся один вариант для второй лампочки: сверху." },
           { col: 0, mark: "bulb", row: 0, why: "Верхний левый угол ещё тёмный, и осветить его может только он сам." },
-      bad: "Подсвеченные клетки ещё ждут своих отметок.",
-      good: "Звезда столбца 1 обязательно стоит в розовой области, а у области звезда одна. Значит, остальные клетки розовой области (вне столбца 1) пусты.",
-      prompt: "Весь столбец 1 лежит в розовой области. Поставьте точку на клетку розовой области вне этого столбца: строка 1, столбец 2.",
-      say: "Ряд целиком внутри области",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AABC", "ABBC", "ABDC", "ADDD"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 0 },
         ],
       },
     },
@@ -398,6 +345,10 @@ const STAR_BATTLE: Lesson = {
           { col: 0, mark: "bulb", row: 1, why: "Последняя тёмная клетка: левая колонка. Лампочка." },
         ],
       },
+    },
+  ],
+};
+
 // Steps of the sandbox's tutorial (`logic-puzzles/nurikabe/index.html`, `#tutorial`); given walls are its `pre`.
 const NURIKABE: Lesson = {
   steps: [
@@ -440,6 +391,83 @@ const NURIKABE: Lesson = {
       prompt: "Отметьте точками остров 3 и закрасьте остальные клетки",
       say: "Когда простые приёмы не помогают, предположите цвет клетки и пройдите цепочку выводов. Если вышло противоречие, у клетки другой цвет.",
       task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+    },
+  ],
+};
+
+// «Звёздная битва»: the prototype's onboarding (logic-puzzles/star-battle/onboarding.json), boards with 1 star per line.
+const STARS_NOTE = "Нажатие по кругу: пусто, звезда, точка. Правая кнопка мыши или долгое нажатие: точка. В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.";
+
+const STAR_BATTLE: Lesson = {
+  steps: [
+    {
+      bad: "Подсвеченные клетки ещё ждут своих отметок.",
+      good: "Звёзды не касаются друг друга, даже по диагонали, поэтому все 8 соседей звезды пустые. Точка значит: здесь звезды нет.",
+      prompt: "Зелёная область состоит из одной клетки (строка 4, столбец 2). Звезда в ней обязана стоять: нажимайте на клетку, пока не появится звезда. Затем поставьте точку на клетку прямо над звездой (строка 3, столбец 2).",
+      say: "Звезда и её соседи",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "star", row: 3 },
+          { col: 1, mark: "dot", row: 2 },
+        ],
+      },
+    },
+    {
+      bad: "Подсвеченные клетки ещё ждут своих отметок.",
+      good: "В каждой строке, столбце и области ровно одна звезда. Когда она найдена, остальные клетки этого ряда пусты. Обратное тоже верно: если свободных клеток столько, сколько ещё нужно звёзд, во все них ставьте звёзды.",
+      prompt: "Звезда в строке 4 и в столбце 2 уже есть. Поставьте точки на оставшиеся свободные клетки строки 4 (столбец 4) и столбца 2 (строки 1 и 2).",
+      say: "Готовая строка и готовый столбец",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE,
+        pre: ["____", "____", "xxx_", "x*x_"],
+        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
+        stars: 1,
+        targets: [
+          { col: 3, mark: "dot", row: 3 },
+          { col: 1, mark: "dot", row: 0 },
+          { col: 1, mark: "dot", row: 1 },
+        ],
+      },
+    },
+    {
+      bad: "Подсвеченные клетки ещё ждут своих отметок.",
+      good: "Какую бы клетку жёлтой области ни выбрала звезда, клетка строки 3, столбца 2 окажется её соседом. Значит, она пуста в любом случае. Тот же приём работает для частей области, влезающих в квадрат 2x2: звезда в таком квадрате одна, и остальные клетки квадрата, не принадлежащие области, пусты.",
+      prompt: "Жёлтая область занимает левый столбец со строки 2 по строку 4 и клетку правее нижней (строка 4, столбец 2). Звезда будет в одной из этих четырёх клеток. Поставьте точку на клетку строки 3, столбца 2: она соседняя со всеми четырьмя.",
+      say: "Общий сосед",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AAAB", "CABB", "CADB", "CCDB"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "dot", row: 2 },
+        ],
+      },
+    },
+    {
+      bad: "Подсвеченные клетки ещё ждут своих отметок.",
+      good: "Звезда столбца 1 обязательно стоит в розовой области, а у области звезда одна. Значит, остальные клетки розовой области (вне столбца 1) пусты.",
+      prompt: "Весь столбец 1 лежит в розовой области. Поставьте точку на клетку розовой области вне этого столбца: строка 1, столбец 2.",
+      say: "Ряд целиком внутри области",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AABC", "ABBC", "ABDC", "ADDD"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "dot", row: 0 },
+        ],
+      },
+    },
+    {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "Два столбца дают две звезды, и обе лежат в голубой и сиреневой областях. Но у этих двух областей ровно две звезды на двоих, значит, все они в столбцах 4 и 5. Остальные клетки этих областей пусты. Такой приём называется сговором контейнеров; он работает и для строк.",
       prompt: "Столбцы 4 и 5 целиком лежат в двух областях: голубой и сиреневой. Поставьте точки на клетки сиреневой области вне этих столбцов: строка 4 столбец 3, строка 5 столбцы 2 и 3.",
@@ -559,6 +587,10 @@ const TROIX_EN: Lesson = {
       prompt: "This cell can only be solved by guessing and checking. Assume X in the highlighted cell (click once), see where it leads, then put what is left.",
       say: "An assumption",
       task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+    },
+  ],
+};
+
 /** Akari, English, after the same sandbox tutorial. */
 const AKARI_EN: Lesson = {
   steps: [
@@ -574,24 +606,6 @@ const AKARI_EN: Lesson = {
         moves: [
           { col: 2, mark: "bulb", row: 1, why: "A corner 2 has only two white neighbors, and it needs two bulbs. So both get a bulb." },
           { col: 1, mark: "bulb", row: 2, why: "The second neighbor of the 2: a bulb too. Every cell is lit." },
-const STARS_NOTE_EN = "Each click cycles through: empty, star, dot. Right mouse button or long press: dot. In the tutorial the boards are small, with 1 star each. In the puzzles there are 2 stars in every row, column and region; the tricks are the same.";
-
-const STAR_BATTLE_EN: Lesson = {
-  steps: [
-    {
-      bad: "The highlighted cells still need their marks.",
-      good: "Stars do not touch each other, even diagonally, so all 8 neighbors of a star are empty. A dot means: no star here.",
-      prompt: "The green region is a single cell (row 4, column 2). A star must stand in it: click the cell until a star appears. Then put a dot on the cell right above the star (row 3, column 2).",
-      say: "A star and its neighbors",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE_EN,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "star", row: 3 },
-          { col: 1, mark: "dot", row: 2 },
         ],
       },
     },
@@ -608,20 +622,6 @@ const STAR_BATTLE_EN: Lesson = {
           { col: 1, mark: "bulb", row: 0, why: "Corner 2: both neighbors get bulbs." },
           { col: 0, mark: "bulb", row: 1, why: "The second neighbor of the 2: a bulb." },
           { col: 2, mark: "bulb", row: 2, why: "The bottom right corner is still dark. Its row and column are already covered by cells that are lit and cannot hold a bulb. Only the corner itself can light it: place a bulb." },
-      bad: "The highlighted cells still need their marks.",
-      good: "Each row, column and region has exactly one star. When it is found, the other cells of that line are empty. The reverse also holds: if the number of free cells equals the number of stars still needed, put stars in all of them.",
-      prompt: "The star in row 4 and in column 2 is already there. Put dots on the remaining free cells of row 4 (column 4) and of column 2 (rows 1 and 2).",
-      say: "A finished row and a finished column",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE_EN,
-        pre: ["____", "____", "xxx_", "x*x_"],
-        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
-        stars: 1,
-        targets: [
-          { col: 3, mark: "dot", row: 3 },
-          { col: 1, mark: "dot", row: 0 },
-          { col: 1, mark: "dot", row: 1 },
         ],
       },
     },
@@ -644,18 +644,6 @@ const STAR_BATTLE_EN: Lesson = {
           { col: 0, mark: "bulb", row: 1, why: "Second bulb of the 3: left." },
           { col: 2, mark: "bulb", row: 1, why: "Third bulb of the 3: right." },
           { col: 3, mark: "bulb", row: 2, why: "One dark area is left: a cell in the right column. Only that cell itself can light it." },
-      bad: "The highlighted cells still need their marks.",
-      good: "Whichever cell of the yellow region the star picks, the cell in row 3, column 2 is its neighbor. So it is empty in any case. The same trick works for parts of a region that fit in a 2x2 square: such a square holds one star, and the cells of the square that do not belong to the region are empty.",
-      prompt: "The yellow region fills the left column from row 2 to row 4, plus the cell to the right of the bottom one (row 4, column 2). The star will be in one of these four cells. Put a dot on the cell in row 3, column 2: it touches all four.",
-      say: "A shared neighbor",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE_EN,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AAAB", "CABB", "CADB", "CCDB"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 2 },
         ],
       },
     },
@@ -673,18 +661,6 @@ const STAR_BATTLE_EN: Lesson = {
           { col: 1, mark: "bulb", row: 3, why: "The bottom 1 has two neighbors left. The right one is lit by the bulb above, so it cannot hold a bulb. The bulb goes on the left." },
           { col: 2, mark: "bulb", row: 1, why: "The bottom bulb lights the cell to the left of the 2. The 2 has one option left for its second bulb: above." },
           { col: 0, mark: "bulb", row: 0, why: "The top left corner is still dark, and only that cell itself can light it." },
-      bad: "The highlighted cells still need their marks.",
-      good: "The star of column 1 must stand in the pink region, and a region has one star. So the other cells of the pink region (outside column 1) are empty.",
-      prompt: "The whole of column 1 lies in the pink region. Put a dot on the cell of the pink region outside this column: row 1, column 2.",
-      say: "A line entirely inside a region",
-      task: {
-        kind: "stars",
-        note: STARS_NOTE_EN,
-        pre: ["____", "____", "____", "____"],
-        regions: ["AABC", "ABBC", "ABDC", "ADDD"],
-        stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 0 },
         ],
       },
     },
@@ -705,6 +681,10 @@ const STAR_BATTLE_EN: Lesson = {
           { col: 0, mark: "bulb", row: 1, why: "The last dark cell: the left column. A bulb." },
         ],
       },
+    },
+  ],
+};
+
 const NURIKABE_EN: Lesson = {
   steps: [
     {
@@ -746,6 +726,82 @@ const NURIKABE_EN: Lesson = {
       prompt: "Dot island 3 and paint the other cells",
       say: "When the simple tricks do not help, assume a color for a cell and follow the conclusions. If they reach a contradiction, the cell has the other color.",
       task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+    },
+  ],
+};
+
+const STARS_NOTE_EN = "Each click cycles through: empty, star, dot. Right mouse button or long press: dot. In the tutorial the boards are small, with 1 star each. In the puzzles there are 2 stars in every row, column and region; the tricks are the same.";
+
+const STAR_BATTLE_EN: Lesson = {
+  steps: [
+    {
+      bad: "The highlighted cells still need their marks.",
+      good: "Stars do not touch each other, even diagonally, so all 8 neighbors of a star are empty. A dot means: no star here.",
+      prompt: "The green region is a single cell (row 4, column 2). A star must stand in it: click the cell until a star appears. Then put a dot on the cell right above the star (row 3, column 2).",
+      say: "A star and its neighbors",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE_EN,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "star", row: 3 },
+          { col: 1, mark: "dot", row: 2 },
+        ],
+      },
+    },
+    {
+      bad: "The highlighted cells still need their marks.",
+      good: "Each row, column and region has exactly one star. When it is found, the other cells of that line are empty. The reverse also holds: if the number of free cells equals the number of stars still needed, put stars in all of them.",
+      prompt: "The star in row 4 and in column 2 is already there. Put dots on the remaining free cells of row 4 (column 4) and of column 2 (rows 1 and 2).",
+      say: "A finished row and a finished column",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE_EN,
+        pre: ["____", "____", "xxx_", "x*x_"],
+        regions: ["AAAB", "CAAB", "CAAB", "CDAB"],
+        stars: 1,
+        targets: [
+          { col: 3, mark: "dot", row: 3 },
+          { col: 1, mark: "dot", row: 0 },
+          { col: 1, mark: "dot", row: 1 },
+        ],
+      },
+    },
+    {
+      bad: "The highlighted cells still need their marks.",
+      good: "Whichever cell of the yellow region the star picks, the cell in row 3, column 2 is its neighbor. So it is empty in any case. The same trick works for parts of a region that fit in a 2x2 square: such a square holds one star, and the cells of the square that do not belong to the region are empty.",
+      prompt: "The yellow region fills the left column from row 2 to row 4, plus the cell to the right of the bottom one (row 4, column 2). The star will be in one of these four cells. Put a dot on the cell in row 3, column 2: it touches all four.",
+      say: "A shared neighbor",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE_EN,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AAAB", "CABB", "CADB", "CCDB"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "dot", row: 2 },
+        ],
+      },
+    },
+    {
+      bad: "The highlighted cells still need their marks.",
+      good: "The star of column 1 must stand in the pink region, and a region has one star. So the other cells of the pink region (outside column 1) are empty.",
+      prompt: "The whole of column 1 lies in the pink region. Put a dot on the cell of the pink region outside this column: row 1, column 2.",
+      say: "A line entirely inside a region",
+      task: {
+        kind: "stars",
+        note: STARS_NOTE_EN,
+        pre: ["____", "____", "____", "____"],
+        regions: ["AABC", "ABBC", "ABDC", "ADDD"],
+        stars: 1,
+        targets: [
+          { col: 1, mark: "dot", row: 0 },
+        ],
+      },
+    },
+    {
       bad: "The highlighted cells still need their marks.",
       good: "Two columns hold two stars, and both lie in the light blue and lilac regions. But these two regions have exactly two stars between them, so all of them are in columns 4 and 5. The other cells of these regions are empty. This trick works for rows too.",
       prompt: "Columns 4 and 5 lie entirely inside two regions: light blue and lilac. Put dots on the cells of the lilac region outside these columns: row 4 column 3, row 5 columns 2 and 3.",

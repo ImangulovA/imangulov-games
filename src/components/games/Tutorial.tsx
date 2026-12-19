@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
-import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
+import type { KeyboardEvent, MouseEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -8,16 +7,13 @@ import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
 import { AkariLesson } from "@/components/games/boards/AkariField";
-import { RailPiece } from "@/components/games/boards/Rail";
-import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
-import { akariWords } from "@/components/games/boards/words";
-import type { Lang } from "@/lib/lang";
 import { IslandMark } from "@/components/games/boards/IslandMark";
-import { RailPiece } from "@/components/games/boards/Rail";
-import { useIslandPress } from "@/hooks/use-island-press";
 import { KakuroLesson } from "@/components/games/boards/KakuroLesson";
 import { RailPiece } from "@/components/games/boards/Rail";
-import { kakuroWords } from "@/components/games/boards/words";
+import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
+import { akariWords, kakuroWords } from "@/components/games/boards/words";
+import type { Lang } from "@/lib/lang";
+import { useIslandPress } from "@/hooks/use-island-press";
 import type { RailSide } from "@/components/games/boards/Rail";
 import { StarGrid } from "@/components/games/boards/StarGrid";
 import { checkStars, cycledMark, dottedMark, markAt, withMark } from "@/lib/games/star-battle";
@@ -38,17 +34,17 @@ import {
   railSides,
   starsAnswer,
 } from "@/lib/tutorial";
-import type { CellsTask, Lesson, Step, SymbolTask, TaskInput, TilesTask } from "@/lib/tutorial";
 import type {
   CellsTask,
   IslandCell,
   IslandsTask,
   Lesson,
+  StarsTask,
   Step,
+  SymbolTask,
   TaskInput,
   TilesTask,
 } from "@/lib/tutorial";
-import type { CellsTask, Lesson, StarsTask, Step, TaskInput, TilesTask } from "@/lib/tutorial";
 
 const FORM_ID = "tutorial-form";
 const PERCENT = 100;
@@ -57,10 +53,8 @@ const SYMBOLS = [".", "X", "O", "I"];
 
 /** Words of the interactive «Как играть». */
 export interface TutorialWords {
-  /** Language of the lesson. */
-  lang: Lang;
   /** Language of the lesson, for the boards that bring their own words. */
-  lang: "ru" | "en";
+  lang: Lang;
   /** Title of the lesson, for screen readers. */
   title: string;
   /** Progress line; `{n}` and `{total}` are replaced. */
@@ -155,7 +149,7 @@ interface Play {
   /** Chosen letters, as indexes into the bank. */
   order: ReadonlyArray<number>;
   /** Marks of a Star Battle board. */
-  marks: ReadonlyArray<string>;
+  stars: ReadonlyArray<string>;
   /** Whether the step is done. */
   solved: boolean;
   /** Whether the last try was right; null before any try. */
@@ -178,7 +172,7 @@ function fresh(index: number, step: Step | undefined): Play {
     verdict: "",
     ok: null,
     marks: step?.task.kind === "islands" ? islandStart(step.task) : [],
-    marks: step?.task.kind === "stars" ? step.task.pre : [],
+    stars: step?.task.kind === "stars" ? step.task.pre : [],
     on: step?.task.kind === "cells" ? step.task.fixed : [],
     order: [],
     picked: null,
@@ -379,6 +373,10 @@ function SymbolGrid(props: {
           );
         }),
       )}
+    </div>
+  );
+}
+
 function Islands(props: {
   task: IslandsTask;
   marks: ReadonlyArray<IslandCell>;
@@ -434,6 +432,9 @@ function Islands(props: {
         );
       })}
     </div>
+  );
+}
+
 /**
  * A Star Battle board of the lesson: the game's board and input; the asked cells stay highlighted until marked, as
  * in the prototype's onboarding.
@@ -597,7 +598,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         ...next,
         misses,
         note,
-        marks: task.kind === "stars" ? starsAnswer(task) : play.marks,
+        stars: task.kind === "stars" ? starsAnswer(task) : play.stars,
         ok: false,
         on: task.kind === "cells" ? task.target : play.on,
         marks: task.kind === "islands" ? islandAnswer(task) : play.marks,
@@ -619,7 +620,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     } else if (task.kind === "islands") {
       settle({ kind: "islands", marks: play.marks }, {});
     } else if (task.kind === "stars") {
-      settle({ kind: "stars", marks: play.marks }, {});
+      settle({ kind: "stars", marks: play.stars }, {});
     }
   };
 
@@ -719,14 +720,13 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             }
           }}
         />
+      );
+      break;
+    }
     case "islands": {
       control = (
         <form id={FORM_ID} onSubmit={submit}>
           <Islands
-    case "stars": {
-      control = (
-        <form id={FORM_ID} className="kr-stack kr-star-lesson" onSubmit={submit}>
-          <StarsBoard
             task={task}
             marks={play.marks}
             locked={play.solved}
@@ -735,16 +735,31 @@ export function useTutorial(args: TutorialArgs): TutorialView {
               setPlay((current) => ({ ...current, marks: islandTap(task, current.marks, [cell, dotOnly]) }));
             }}
           />
+        </form>
+      );
+      break;
+    }
+    case "stars": {
+      control = (
+        <form id={FORM_ID} className="kr-stack kr-star-lesson" onSubmit={submit}>
+          <StarsBoard
+            task={task}
+            marks={play.stars}
+            locked={play.solved}
+            words={words}
             onMarks={(marks) => {
               if (checkTask(task, { kind: "stars", marks })) {
-                settle({ kind: "stars", marks }, { marks });
+                settle({ kind: "stars", marks }, { stars: marks });
               } else {
-                setPlay({ ...play, marks });
+                setPlay({ ...play, stars: marks });
               }
             }}
           />
           <p className="pb-caption pb-muted">{task.note}</p>
         </form>
+      );
+      break;
+    }
     case "kakuro": {
       control = (
         <KakuroLesson
@@ -861,8 +876,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         {last ? words.play : words.next}
       </Button>
     );
-  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "islands") {
-  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "stars") {
+  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "islands" || task.kind === "stars") {
     action = (
       <Button key="check" type="submit" form={FORM_ID} fullWidth>
         {words.check}
