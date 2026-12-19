@@ -198,6 +198,16 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       scoreOf: () => null,
       stats: { api: "https://train-tracks-stats.ru-catfishing.workers.dev", game: "train-tracks" },
     },
+    troix: {
+      colsOf: () => null,
+      formatScore: String,
+      lang: "ru",
+      legacyId: "troix",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
   } satisfies Record<string, ResultsGame>),
 );
 

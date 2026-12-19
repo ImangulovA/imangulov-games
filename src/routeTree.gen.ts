@@ -20,6 +20,7 @@ import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
+import { Route as TroixRouteImport } from './routes/troix'
 import { Route as AcrosstikhArchiveRouteImport } from './routes/acrosstikh_.archive'
 import { Route as AcrosstikhResultsRouteImport } from './routes/acrosstikh_.results'
 import { Route as AcrosstikhStatsRouteImport } from './routes/acrosstikh_.stats'
@@ -45,6 +46,9 @@ import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-dai
 import { Route as TrainTracksArchiveRouteImport } from './routes/train-tracks_.archive'
 import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
+import { Route as TroixArchiveRouteImport } from './routes/troix_.archive'
+import { Route as TroixResultsRouteImport } from './routes/troix_.results'
+import { Route as TroixStatsRouteImport } from './routes/troix_.stats'
 import { Route as UPidRouteImport } from './routes/u.$pid'
 import { Route as UFriendsRouteImport } from './routes/u.friends'
 import { Route as USettingsRouteImport } from './routes/u.settings'
@@ -103,6 +107,11 @@ const RuAnagramDailyRoute = RuAnagramDailyRouteImport.update({
 const TrainTracksRoute = TrainTracksRouteImport.update({
   id: '/train-tracks',
   path: '/train-tracks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TroixRoute = TroixRouteImport.update({
+  id: '/troix',
+  path: '/troix',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcrosstikhArchiveRoute = AcrosstikhArchiveRouteImport.update({
@@ -233,6 +242,21 @@ const TrainTracksStatsRoute = TrainTracksStatsRouteImport.update({
   path: '/train-tracks/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TroixArchiveRoute = TroixArchiveRouteImport.update({
+  id: '/troix_/archive',
+  path: '/troix/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TroixResultsRoute = TroixResultsRouteImport.update({
+  id: '/troix_/results',
+  path: '/troix/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TroixStatsRoute = TroixStatsRouteImport.update({
+  id: '/troix_/stats',
+  path: '/troix/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UPidRoute = UPidRouteImport.update({
   id: '/u/$pid',
   path: '/u/$pid',
@@ -266,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/troix': typeof TroixRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
@@ -290,6 +315,9 @@ export interface FileRoutesByFullPath {
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
+  '/troix/archive': typeof TroixArchiveRoute
+  '/troix/results': typeof TroixResultsRoute
+  '/troix/stats': typeof TroixStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
   '/u/settings': typeof USettingsRoute
@@ -308,6 +336,7 @@ export interface FileRoutesByTo {
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/troix': typeof TroixRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
@@ -332,6 +361,9 @@ export interface FileRoutesByTo {
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
+  '/troix/archive': typeof TroixArchiveRoute
+  '/troix/results': typeof TroixResultsRoute
+  '/troix/stats': typeof TroixStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
   '/u/settings': typeof USettingsRoute
@@ -351,6 +383,7 @@ export interface FileRoutesById {
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/train-tracks': typeof TrainTracksRoute
+  '/troix': typeof TroixRoute
   '/acrosstikh_/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh_/results': typeof AcrosstikhResultsRoute
   '/acrosstikh_/stats': typeof AcrosstikhStatsRoute
@@ -375,6 +408,9 @@ export interface FileRoutesById {
   '/train-tracks_/archive': typeof TrainTracksArchiveRoute
   '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
+  '/troix_/archive': typeof TroixArchiveRoute
+  '/troix_/results': typeof TroixResultsRoute
+  '/troix_/stats': typeof TroixStatsRoute
   '/u/$pid': typeof UPidRoute
   '/u/friends': typeof UFriendsRoute
   '/u/settings': typeof USettingsRoute
@@ -395,6 +431,7 @@ export interface FileRouteTypes {
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/troix'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
@@ -419,6 +456,9 @@ export interface FileRouteTypes {
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
+    | '/troix/archive'
+    | '/troix/results'
+    | '/troix/stats'
     | '/u/$pid'
     | '/u/friends'
     | '/u/settings'
@@ -437,6 +477,7 @@ export interface FileRouteTypes {
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/troix'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
@@ -461,6 +502,9 @@ export interface FileRouteTypes {
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
+    | '/troix/archive'
+    | '/troix/results'
+    | '/troix/stats'
     | '/u/$pid'
     | '/u/friends'
     | '/u/settings'
@@ -479,6 +523,7 @@ export interface FileRouteTypes {
     | '/purgatory'
     | '/ru-anagram-daily'
     | '/train-tracks'
+    | '/troix'
     | '/acrosstikh_/archive'
     | '/acrosstikh_/results'
     | '/acrosstikh_/stats'
@@ -503,6 +548,9 @@ export interface FileRouteTypes {
     | '/train-tracks_/archive'
     | '/train-tracks_/results'
     | '/train-tracks_/stats'
+    | '/troix_/archive'
+    | '/troix_/results'
+    | '/troix_/stats'
     | '/u/$pid'
     | '/u/friends'
     | '/u/settings'
@@ -522,6 +570,7 @@ export interface RootRouteChildren {
   PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
   TrainTracksRoute: typeof TrainTracksRoute
+  TroixRoute: typeof TroixRoute
   AcrosstikhArchiveRoute: typeof AcrosstikhArchiveRoute
   AcrosstikhResultsRoute: typeof AcrosstikhResultsRoute
   AcrosstikhStatsRoute: typeof AcrosstikhStatsRoute
@@ -546,6 +595,9 @@ export interface RootRouteChildren {
   TrainTracksArchiveRoute: typeof TrainTracksArchiveRoute
   TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
+  TroixArchiveRoute: typeof TroixArchiveRoute
+  TroixResultsRoute: typeof TroixResultsRoute
+  TroixStatsRoute: typeof TroixStatsRoute
   UPidRoute: typeof UPidRoute
   UFriendsRoute: typeof UFriendsRoute
   USettingsRoute: typeof USettingsRoute
@@ -630,6 +682,13 @@ declare module '@tanstack/react-router' {
       path: '/train-tracks'
       fullPath: '/train-tracks'
       preLoaderRoute: typeof TrainTracksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/troix': {
+      id: '/troix'
+      path: '/troix'
+      fullPath: '/troix'
+      preLoaderRoute: typeof TroixRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/acrosstikh_/archive': {
@@ -807,6 +866,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainTracksStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/troix_/archive': {
+      id: '/troix_/archive'
+      path: '/troix/archive'
+      fullPath: '/troix/archive'
+      preLoaderRoute: typeof TroixArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/troix_/results': {
+      id: '/troix_/results'
+      path: '/troix/results'
+      fullPath: '/troix/results'
+      preLoaderRoute: typeof TroixResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/troix_/stats': {
+      id: '/troix_/stats'
+      path: '/troix/stats'
+      fullPath: '/troix/stats'
+      preLoaderRoute: typeof TroixStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/u/$pid': {
       id: '/u/$pid'
       path: '/u/$pid'
@@ -850,6 +930,7 @@ const rootRouteChildren: RootRouteChildren = {
   PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
   TrainTracksRoute: TrainTracksRoute,
+  TroixRoute: TroixRoute,
   AcrosstikhArchiveRoute: AcrosstikhArchiveRoute,
   AcrosstikhResultsRoute: AcrosstikhResultsRoute,
   AcrosstikhStatsRoute: AcrosstikhStatsRoute,
@@ -874,6 +955,9 @@ const rootRouteChildren: RootRouteChildren = {
   TrainTracksArchiveRoute: TrainTracksArchiveRoute,
   TrainTracksResultsRoute: TrainTracksResultsRoute,
   TrainTracksStatsRoute: TrainTracksStatsRoute,
+  TroixArchiveRoute: TroixArchiveRoute,
+  TroixResultsRoute: TroixResultsRoute,
+  TroixStatsRoute: TroixStatsRoute,
   UPidRoute: UPidRoute,
   UFriendsRoute: UFriendsRoute,
   USettingsRoute: USettingsRoute,

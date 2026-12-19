@@ -9,7 +9,8 @@
  * A file with no day left in the original is reported, never removed. Кругозор pictures (`img: "img/<quiz>/<n>.jpg"`,
  * served by the original from `app/static/img`) are copied to `public/games/krugozor/img` and the paths rewritten to
  * `/games/krugozor/img/...`, so they load on every host; the original's `_z<N>` zoom crops are not copied (the new
- * design zooms the full picture).
+ * design zooms the full picture). Logic puzzles (Troix) come from the sandbox `logic-puzzles/<game>/daily/schedule.json`, one
+ * file per `day` of the schedule.
  */
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -31,6 +32,7 @@ const keyedSchema = z.object({ DAYS: z.record(z.string(), z.json()) });
 const datedSchema = z.object({ DAYS: z.array(z.looseObject({ day: z.number().int() })) });
 const rankSchema = z.object({ mysteryRank: z.function({ input: [z.number()], output: z.number() }) });
 const flightsSchema = z.object({ days: z.record(z.string(), z.object({ mystery: z.number() })) });
+const scheduleSchema = z.array(z.looseObject({ day: z.number().int() }));
 
 async function daysModule<T>(repo: string, file: string, schema: z.ZodType<T>): Promise<T> {
   const url = pathToFileURL(path.join(SOURCE, repo, "app/src/lib/game", file)).href;
@@ -113,6 +115,12 @@ function byFile(repo: string, folder = path.join(SOURCE, repo, "app/src/lib/game
   return Promise.resolve(days);
 }
 
+function bySchedule(game: string): Promise<Days> {
+  const file = path.join(SOURCE, "logic-puzzles", game, "daily/schedule.json");
+  const days = scheduleSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  return Promise.resolve(new Map(days.map((day) => [day.day, day])));
+}
+
 const GAMES = [
   { folder: "krugozor", id: "krugozor", read: () => byPosition("krugozor") },
   { folder: "battleships", id: "battleships", read: () => byKey("battleships") },
@@ -120,6 +128,7 @@ const GAMES = [
   { folder: "anagram-daily", id: "anagram-daily", read: () => byField("anagram-daily") },
   { folder: "ru-anagram-daily", id: "anagramma", read: () => byField("ru-anagram-daily") },
   { folder: "acrosstikh", id: "akrosstih", read: () => byFile("acrosstikh") },
+  { folder: "troix", id: "troix", read: () => bySchedule("troix") },
   {
     folder: "../days",
     id: "kotoryb",
@@ -145,6 +154,7 @@ function readText(file: string): string | null {
 
 function syncGame(folder: string, days: Days): number {
   const target = path.join(ROOT, "public/games", folder);
+  mkdirSync(target, { recursive: true });
   let changes = 0;
   for (const [index, day] of days) {
     const file = path.join(target, `day${String(index)}.json`);

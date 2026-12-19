@@ -7,7 +7,7 @@ export const LANG_COOKIE = "ig-lang";
 const COOKIE_MAX_AGE_S = 10 * 365 * 24 * 60 * 60;
 
 /** Games with an English interface. Only these are listed on the English hub. */
-export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleships", "anagram-daily"]);
+export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleships", "anagram-daily", "troix"]);
 
 /** Games whose content is English whatever the site's language. */
 const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
@@ -16,7 +16,7 @@ const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
  * Addresses that have an English interface: the hub, the changelog, the English games with their pages, and the account
  * pages.
  */
-const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily)(\/.*)?$/u, /^\/u(\/.*)?$/u];
+const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily|troix)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 
 /**
  * Reads a stored language.

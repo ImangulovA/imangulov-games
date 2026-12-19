@@ -93,7 +93,8 @@ export interface AnagramHero {
 
 /** A board game: the empty grid with its public clues. */
 export interface BoardHero {
-  kind: "tracks" | "fleet";
+  /** Train Tracks, Battleships, or a bare grid without clues (Troix). */
+  kind: "tracks" | "fleet" | "grid";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;

@@ -117,15 +117,30 @@ export interface TilesTask {
   answer: string;
 }
 
+/**
+ * A task on a small symbol grid (Troix): the player cycles the highlighted cell through the symbols until the right
+ * one shows; the other cells are given.
+ */
+export interface SymbolTask {
+  kind: "symbol";
+  /** Rows of the grid, `.` for an empty cell. */
+  board: ReadonlyArray<string>;
+  /** Row and column of the cell to fill. */
+  target: readonly [number, number];
+  /** The symbol that belongs there. */
+  answer: string;
+}
+
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask;
+export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | SymbolTask;
 
 /** What the player did in a task. */
 export type TaskInput =
   | { kind: "choice"; picked: number }
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
-  | { kind: "tiles"; word: string };
+  | { kind: "tiles"; word: string }
+  | { kind: "symbol"; value: string };
 
 /** One step of a lesson. */
 export interface Step {
@@ -190,6 +205,9 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   if (task.kind === "tiles" && input.kind === "tiles") {
     return plain(task.answer) === plain(input.word);
   }
+  if (task.kind === "symbol" && input.kind === "symbol") {
+    return input.value === task.answer;
+  }
   return false;
 }
 
@@ -206,7 +224,7 @@ export function answerText(task: Readonly<Task>): string {
   if (task.kind === "type") {
     return task.answers[0] ?? "";
   }
-  return task.kind === "tiles" ? task.answer : "";
+  return task.kind === "tiles" || task.kind === "symbol" ? task.answer : "";
 }
 
 /** The numbers on the edges of a board task. */

@@ -213,6 +213,47 @@ const ANAGRAM_DAILY: Lesson = {
   ],
 };
 
+// Troix: the five steps of the sandbox tutorial (`logic-puzzles/troix/tutorial.js`), word for word.
+const TROIX: Lesson = {
+  steps: [
+    {
+      bad: "Пока не то, листайте дальше.",
+      good: "Слева от клетки стоят два X подряд, значит третий X ставить нельзя. Справа стоят два O подряд, значит и O ставить нельзя. Остаётся I. Правило пары: после двух одинаковых символов подряд с обеих сторон от пары стоит другой символ.",
+      prompt: "В строке из 9 клеток нужно найти клетку, куда подходит только один символ. Кликайте по подсвеченной клетке, пока в ней не появится нужный символ.",
+      say: "Пара",
+      task: { answer: "I", board: ["XX.OO...."], kind: "symbol", target: [0, 2] },
+    },
+    {
+      bad: "Пока не то, листайте дальше.",
+      good: "В строке 3 слева и справа от клетки стоят I: если поставить I в середину, получатся три I подряд. В столбце 2 над клеткой стоят две O подряд, третья O невозможна. Остаётся X. Правило сэндвича: между двумя одинаковыми символами, стоящими через клетку, такой же символ стоять не может.",
+      prompt: "Найдите подсвеченную клетку в строке 3 и поставьте в неё нужный символ.",
+      say: "Через одну клетку",
+      task: { answer: "X", board: [".O.......", ".O.......", "I.I......", ".........", ".........", ".........", ".........", ".........", "........."], kind: "symbol", target: [2, 1] },
+    },
+    {
+      bad: "Пока не то, листайте дальше.",
+      good: "В строке на каждый символ приходится по 2 клетки. X уже два, I уже два, значит последняя клетка это O. Правило счёта: если символ уже набрал свою норму в строке или столбце, в остальных клетках его быть не может. Когда в клетке остаётся один вариант, ставим его.",
+      prompt: "В строке из 6 клеток осталась одна пустая. Поставьте в неё нужный символ.",
+      say: "Счёт",
+      task: { answer: "O", board: ["XIXIO."], kind: "symbol", target: [0, 5] },
+    },
+    {
+      bad: "Пока не то, листайте дальше.",
+      good: "I уже три (позиции 4, 6, 8), O стоят на позициях 7 и 9, значит осталась одна O. Свободны клетки 1, 2, 3 и 5, в них нужно разместить X, X, X и O. Клетки 1, 2, 3 подряд не могут быть тремя X, значит среди них есть O. Эта единственная O занята, поэтому в клетке 5 стоит X. Перебор строки: выпишите, как можно заполнить оставшиеся клетки одной строки по всем правилам, и оставьте только то, что встречается в каждом варианте.",
+      prompt: "Простые правила здесь молчат. Подсвеченная клетка всё равно определяется. Попробуйте понять какая, прежде чем читать объяснение.",
+      say: "Перебор строки",
+      task: { answer: "X", board: ["...I.IOIO"], kind: "symbol", target: [0, 4] },
+    },
+    {
+      bad: "Пока не то, листайте дальше.",
+      good: "Допустим в клетке стоит X. Тогда в столбце 3 два X (строки 3 и 5), а два I уже есть (строки 4 и 6), значит клетки в строках 1 и 2 этого столбца это O. Теперь в строках 1 и 2 по две O, больше O в этих строках нет. Строка 5 тоже закрыта по O. В столбце 2 тогда O можно поставить только в строку 4, а нужно две. Противоречие, значит X в клетке быть не может. Остаётся O. Предположение на один шаг: допустите значение, проведите простые правила, и если получилось противоречие, значение исключено. Глубже одного допущения не нужно.",
+      prompt: "Эта клетка решается только догадкой с проверкой. Предположите X в подсвеченной клетке (кликните один раз), посмотрите, к чему это ведёт, затем поставьте то, что остаётся.",
+      say: "Предположение",
+      task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+    },
+  ],
+};
+
 const LESSONS = new Map<string, Lesson>(
   Object.entries({
     akrosstih: AKROSSTIH,
@@ -223,6 +264,7 @@ const LESSONS = new Map<string, Lesson>(
     krugozor: KRUGOZOR,
     "kuda-letim": KUDA_LETIM,
     "train-tracks": TRAIN_TRACKS,
+    troix: TROIX,
   }),
 );
 
@@ -271,12 +313,53 @@ const BATTLESHIPS_EN: Lesson = {
   ],
 };
 
+const TROIX_EN: Lesson = {
+  steps: [
+    {
+      bad: "Not that one yet, keep cycling.",
+      good: "Two X in a row stand to the left of the cell, so a third X is not allowed. Two O in a row stand to the right, so O is not allowed either. I is left. The pair rule: next to two identical symbols in a row, on both sides of the pair, stands a different symbol.",
+      prompt: "In a row of 9 cells, find the cell where only one symbol fits. Click the highlighted cell until the right symbol appears.",
+      say: "A pair",
+      task: { answer: "I", board: ["XX.OO...."], kind: "symbol", target: [0, 2] },
+    },
+    {
+      bad: "Not that one yet, keep cycling.",
+      good: "In row 3 there is an I on each side of the cell: an I in the middle would make three I in a row. In column 2 two O stand above the cell, so a third O is impossible. X is left. The sandwich rule: between two identical symbols with one cell between them, the same symbol cannot stand.",
+      prompt: "Find the highlighted cell in row 3 and put the right symbol in it.",
+      say: "One cell apart",
+      task: { answer: "X", board: [".O.......", ".O.......", "I.I......", ".........", ".........", ".........", ".........", ".........", "........."], kind: "symbol", target: [2, 1] },
+    },
+    {
+      bad: "Not that one yet, keep cycling.",
+      good: "In a row each symbol gets 2 cells. There are already two X and two I, so the last cell is O. The counting rule: if a symbol has already reached its quota in a row or column, it cannot stand in the other cells. When only one option is left in a cell, place it.",
+      prompt: "One empty cell is left in a row of 6. Put the right symbol in it.",
+      say: "Counting",
+      task: { answer: "O", board: ["XIXIO."], kind: "symbol", target: [0, 5] },
+    },
+    {
+      bad: "Not that one yet, keep cycling.",
+      good: "There are already three I (positions 4, 6, 8), and the O stand at positions 7 and 9, so one O is left. Cells 1, 2, 3 and 5 are free, and they must hold X, X, X and O. Cells 1, 2, 3 cannot be three X in a row, so one of them is O. That single O is used up, so cell 5 is X. Trying the row: write out how the remaining cells of one row can be filled under all the rules, and keep only what appears in every variant.",
+      prompt: "The simple rules say nothing here. The highlighted cell is still determined. Try to work out which symbol before you read the explanation.",
+      say: "Trying the row",
+      task: { answer: "X", board: ["...I.IOIO"], kind: "symbol", target: [0, 4] },
+    },
+    {
+      bad: "Not that one yet, keep cycling.",
+      good: "Suppose the cell holds X. Then column 3 has two X (rows 3 and 5), and two I are already there (rows 4 and 6), so the cells in rows 1 and 2 of this column are O. Now rows 1 and 2 have two O each, and no more O fit in these rows. Row 5 is also closed for O. In column 2, O can then only go in row 4, but two are needed. A contradiction, so X cannot be in the cell. O is left. A one-step assumption: assume a value, apply the simple rules, and if you get a contradiction, the value is ruled out. Do not go deeper than one assumption.",
+      prompt: "This cell can only be solved by guessing and checking. Assume X in the highlighted cell (click once), see where it leads, then put what is left.",
+      say: "An assumption",
+      task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+    },
+  ],
+};
+
 /** Lessons of the English interface (`src/lib/lang.ts`). */
 const EN_LESSONS = new Map<string, Lesson>(
   Object.entries({
     "anagram-daily": ANAGRAM_DAILY,
     battleships: BATTLESHIPS_EN,
     "train-tracks": TRAIN_TRACKS_EN,
+    troix: TROIX_EN,
   }),
 );
 

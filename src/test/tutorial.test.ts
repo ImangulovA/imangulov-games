@@ -16,6 +16,9 @@ function solution(task: Task): TaskInput {
   if (task.kind === "cells") {
     return { kind: "cells", on: task.target };
   }
+  if (task.kind === "symbol") {
+    return { kind: "symbol", value: task.answer };
+  }
   return { kind: "tiles", word: task.answer };
 }
 
@@ -44,6 +47,24 @@ describe("интерактивное «Как играть»", () => {
       }
       if (game !== "anagram-daily") {
         expect(en.map((step) => step.task.kind)).toEqual(ru.map((step) => step.task.kind));
+      }
+    }
+  });
+
+  it("в уроке Troix засчитывает только нужный символ в пустой подсвеченной клетке", () => {
+    for (const lang of ["ru", "en"]) {
+      for (const step of lessonOf("troix", lang)?.steps ?? []) {
+        const { task } = step;
+        if (task.kind !== "symbol") {
+          throw new Error("troix lessons use symbol tasks");
+        }
+        const [row, col] = task.target;
+        expect(task.board[row]?.[col]).toBe(".");
+        expect(["X", "O", "I"]).toContain(task.answer);
+        for (const value of ["X", "O", "I", "."].filter((each) => each !== task.answer)) {
+          expect(checkTask(task, { kind: "symbol", value })).toBe(false);
+        }
+        expect(answerText(task)).toBe(task.answer);
       }
     }
   });
