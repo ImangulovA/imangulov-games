@@ -244,7 +244,7 @@ const RU_KAKURO: KakuroWords = {
   solved: "Решено! Все суммы сходятся, повторов нет.",
   solvedSay: "🔢 Решено.",
   stepDone: "Шаг пройден.",
-  wrongDigit: "Не подходит. Подумайте ещё или нажмите «Подсказка».",
+  wrongDigit: "Не подходит. Подумайте ещё или нажмите «?», подсказку.",
 };
 
 const EN_KAKURO: KakuroWords = {
@@ -277,7 +277,7 @@ const EN_KAKURO: KakuroWords = {
   solved: "Solved! All sums match, no repeats.",
   solvedSay: "🔢 Solved.",
   stepDone: "Step complete.",
-  wrongDigit: 'That does not fit. Think again or press "Hint".',
+  wrongDigit: 'That does not fit. Think again or press "?" for a hint.',
 };
 
 /**

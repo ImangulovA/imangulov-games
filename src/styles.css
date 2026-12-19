@@ -1667,6 +1667,7 @@ a.pb-btn:focus-visible {
   flex-direction: column;
   gap: var(--pb-space-2);
   width: 100%;
+  max-width: calc(5 * 64px + 4 * var(--pb-space-2));
 }
 .kr-pad__digits {
   display: grid;
@@ -1700,11 +1701,24 @@ a.pb-btn:focus-visible {
 .kr-pad .kr-row > * {
   flex: 1;
 }
+/* The lesson: the board and, beside it or under it, the message and the pad. */
 .kr-kakuro-lesson {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: flex-start;
+  gap: var(--pb-space-4);
+}
+.kr-kakuro-lesson > .kr-board {
+  --kr-cell-max: 56px;
+  flex: 1 1 calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-kakuro-lesson__side {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
   gap: var(--pb-space-3);
+  max-width: calc(5 * var(--kr-pad-key) + 4 * var(--pb-space-2));
+  --kr-pad-key: 64px;
 }
 .kr-kakuro-lesson__msg--ok {
   color: var(--pb-ok);

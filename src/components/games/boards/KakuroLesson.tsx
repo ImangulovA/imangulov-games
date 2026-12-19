@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
-import { Button } from "@/design-system/reading-room/Button";
 import { cx } from "@/design-system/reading-room/cx";
 import {
   kakuroConflicts,
@@ -100,29 +99,37 @@ export function KakuroLesson(props: {
         locked
         words={words}
       />
-      <p
-        className={cx(
-          "pb-body kr-kakuro-lesson__msg",
-          message.tone === "ok" && "kr-kakuro-lesson__msg--ok",
-          message.tone === "err" && "kr-kakuro-lesson__msg--err",
+      <div className="kr-kakuro-lesson__side">
+        <p
+          className={cx(
+            "pb-body",
+            message.tone === "ok" && "kr-kakuro-lesson__msg--ok",
+            message.tone === "err" && "kr-kakuro-lesson__msg--err",
+          )}
+          role="status"
+        >
+          {message.text}
+        </p>
+        {target === null ? null : (
+          <DigitPad
+            words={words}
+            onDigit={digit}
+            extra={
+              <button
+                type="button"
+                className="kr-pad__key"
+                aria-label={words.hint}
+                title={words.hint}
+                onClick={() => {
+                  setMessage({ text: `${words.hintSay} ${target.why}`, tone: "" });
+                }}
+              >
+                ?
+              </button>
+            }
+          />
         )}
-        role="status"
-      >
-        {message.text}
-      </p>
-      {target === null ? null : (
-        <>
-          <DigitPad words={words} onDigit={digit} />
-          <Button
-            variant="ghost"
-            onClick={() => {
-              setMessage({ text: `${words.hintSay} ${target.why}`, tone: "" });
-            }}
-          >
-            {words.hint}
-          </Button>
-        </>
-      )}
+      </div>
     </div>
   );
 }

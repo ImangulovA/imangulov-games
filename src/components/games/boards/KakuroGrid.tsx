@@ -168,6 +168,8 @@ export interface DigitPadProps {
   pencil?: boolean;
   onPencil?: () => void;
   disabled?: boolean;
+  /** A key for the tenth slot of the pad, such as the lesson's «Подсказка». */
+  extra?: ReactElement;
 }
 
 /**
@@ -177,7 +179,7 @@ export interface DigitPadProps {
  * @returns The pad.
  */
 export function DigitPad(props: DigitPadProps): ReactElement {
-  const { words, onDigit, onErase, pencil, onPencil, disabled = false } = props;
+  const { words, onDigit, onErase, pencil, onPencil, disabled = false, extra } = props;
   return (
     <div className="kr-pad" role="group" aria-label={words.pad}>
       <div className="kr-pad__digits">
@@ -194,6 +196,7 @@ export function DigitPad(props: DigitPadProps): ReactElement {
             {digit}
           </button>
         ))}
+        {extra}
       </div>
       {onErase === undefined && onPencil === undefined ? null : (
         <div className="kr-row">
