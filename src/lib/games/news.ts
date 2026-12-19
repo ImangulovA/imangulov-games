@@ -28,6 +28,13 @@ export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-19",
     games: [],
+    id: "settings-my-games",
+    text: "Список «Мои игры» теперь можно поправить и в настройках аккаунта: меню аккаунта, «Настройки», раздел «Мои игры». Там тот же чеклист, что под играми на главной.",
+    en: "You can now edit “My games” in your account settings too: account menu, “Settings”, the “My games” section. It is the same checklist as under the games on the home page.",
+  },
+  {
+    date: "2026-12-19",
+    games: [],
     id: "site-english-devlog",
     text: "У английской версии сайта появилась своя страница «Что нового» и свои заметки об изменениях: в них только то, что касается английских игр и всего сайта.",
     en: "The English site now has its own “What's new” page: changes to the whole site and to the English games, day by day. You'll find the link at the bottom of the home page.",
