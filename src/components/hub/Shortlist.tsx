@@ -21,8 +21,8 @@ export const SHORTLIST_WORDS = {
     isNew: "new",
     editTitle: "My games",
     fewer: "Hide the other games",
-    mine: "My games",
-    mineLabel: "Show only my games",
+    all: "Show all games",
+    mine: "Keep only my games",
     more: "Show more games",
     others: "Other games",
     save: "Save",
@@ -34,8 +34,8 @@ export const SHORTLIST_WORDS = {
     isNew: "новая",
     editTitle: "Мои игры",
     fewer: "Скрыть остальные игры",
-    mine: "Мои игры",
-    mineLabel: "Показывать только мои игры",
+    all: "Показать все игры",
+    mine: "Оставить только мои игры",
     more: "Показать больше игр",
     others: "Остальные игры",
     save: "Сохранить",
@@ -43,7 +43,7 @@ export const SHORTLIST_WORDS = {
 };
 
 /**
- * Header button «Мои игры», next to the language switch on the hub: keeps only the player's games.
+ * Header button next to the language switch on the hub: «Оставить только мои игры», and «Показать все игры» back.
  *
  * @param props - Language, state and the switch.
  * @param props.lang - Language.
@@ -58,14 +58,8 @@ export function ShortlistToggle(props: {
 }): ReactElement {
   const words = SHORTLIST_WORDS[props.lang];
   return (
-    <Button
-      variant="secondary"
-      className="kr-mine"
-      aria-pressed={props.on}
-      title={words.mineLabel}
-      onClick={props.onToggle}
-    >
-      {words.mine}
+    <Button variant="secondary" className="kr-mine" onClick={props.onToggle}>
+      {props.on ? words.all : words.mine}
     </Button>
   );
 }
