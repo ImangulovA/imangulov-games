@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HUB_GAMES } from "@/lib/hub/games";
-import { markNewsSeen, NEWS, NOTES_SINCE, unseenNewsOf } from "@/lib/games/news";
+import { markNewsSeen, NEWS, newsIn, NOTES_SINCE, unseenNewsOf } from "@/lib/games/news";
+import { EN_GAMES } from "@/lib/lang";
 
 /**
  * Minimal storage: the test environment has no localStorage of its own.
@@ -57,6 +58,19 @@ describe("game news notes", () => {
   it("keeps the first note seen for players who saw it under its bare id", () => {
     localStorage.setItem("ig-news-seen", JSON.stringify(["kuda-letim-rank-hints-first"]));
     expect(unseenNewsOf("kuda-letim")).toBeNull();
+  });
+
+  it("gives English text to every item about the whole site or an English game, and only to those", () => {
+    for (const item of NEWS) {
+      const english = item.games.length === 0 || item.games.some((game) => EN_GAMES.has(game));
+      expect(item.en !== undefined, item.id).toBe(english);
+    }
+  });
+
+  it("shows English notes only from items with English text", () => {
+    expect(newsIn("en").every((item) => item.en !== undefined)).toBe(true);
+    expect(unseenNewsOf("akrosstih", "en")).toBeNull();
+    expect(unseenNewsOf(null, "en")?.en).toBeDefined();
   });
 
   it("lists items newest first", () => {

@@ -12,23 +12,39 @@ export interface NewsItem {
   games: ReadonlyArray<string>;
   /** One or two short sentences in Russian. */
   text: string;
+  /**
+   * The same in English, for the English site: given to items about the whole site or about a game with an English
+   * interface (`EN_GAMES` in `src/lib/lang.ts`). Items without it are left out of the English changelog and notes.
+   */
+  en?: string;
 }
+
+import type { Lang } from "@/lib/lang";
 
 /** Items before this day were written for the changelog after the fact and never show as notes. */
 export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-19",
+    games: [],
+    id: "site-english-devlog",
+    text: "У английской версии сайта появилась своя страница «Что нового» и свои заметки об изменениях: в них только то, что касается английских игр и всего сайта.",
+    en: "The English site now has its own “What's new” page: changes to the whole site and to the English games, day by day. You'll find the link at the bottom of the home page.",
+  },
+  {
     date: "2026-12-18",
     games: [],
     id: "hub-my-games",
     text: "Если вы играете не во все игры: вверху главной, рядом с кнопкой EN, появилась кнопка «Оставить только мои игры». Она оставляет игры, в которые вы заходили хотя бы три дня, и новые игры, а остальные откроет кнопка «Показать больше игр» внизу. Добавить игры в этот список или убрать из него можно простым чеклистом: «Изменить список» под играми.",
+    en: "If you don't play every game: at the top of the home page, next to the language switch, there is now a “Keep only my games” button. It keeps the games you have played on at least three days, plus new games; “Show more games” at the bottom opens the rest. To add games to this list or take them off, tick them under “Edit the list” below the games.",
   },
   {
     date: "2026-12-17",
     games: [],
     id: "site-english-version",
     text: "У сайта появилась английская версия с тремя играми: Train Tracks, Battleships и Anagram Daily. Язык переключается кнопкой EN / RU вверху страницы, рядом с кнопкой «Сообщить об ошибке».",
+    en: "The site now has an English version with three games: Train Tracks, Battleships and Anagram Daily. Switch the language with the EN / RU button at the top of the page, next to the “Report a bug” button.",
   },
   {
     date: "2026-12-16",
@@ -53,12 +69,14 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     games: [],
     id: "day-nav-archive",
     text: "Кнопки в конце игры теперь стоят парами: вчера и завтра в первом ряду, а во втором архив этой игры и другие игры дня.",
+    en: "The buttons at the end of a game now come in pairs: yesterday and tomorrow in the first row, this game's archive and the other games of the day in the second.",
   },
   {
     date: "2026-12-14",
     games: [],
     id: "day-nav-buttons",
     text: "В конце каждой игры появились кнопки на вчерашний и завтрашний день той же игры: завтрашний, когда он откроется. Так удобнее проходить пропущенные дни подряд.",
+    en: "At the end of every game there are now buttons for yesterday's and tomorrow's puzzle of the same game (tomorrow's once it opens). Handy for catching up on missed days in a row.",
   },
   {
     date: "2026-12-14",
@@ -95,6 +113,7 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     games: [],
     id: "site-account-menu",
     text: "Меню аккаунта: своя статистика, друзья и настройки. Можно поставить аватар, он виден в таблицах результатов и в профиле.",
+    en: "Account menu: your stats, friends and settings. You can set an avatar; it shows in leaderboards and on your profile.",
   },
   {
     date: "2026-12-10",
@@ -113,18 +132,21 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     games: [],
     id: "site-analytics-switch",
     text: "Внизу главной страницы появился переключатель «Не собирать статистику».",
+    en: "At the bottom of the home page there is now a “Do not collect usage statistics” switch.",
   },
   {
     date: "2026-12-09",
     games: [],
     id: "site-result-pictures",
     text: "У каждой игры есть картинка с результатом без спойлеров: счёт, время и рисунок дня, но не ответы. Её можно отправить, скачать или скопировать.",
+    en: "Every game has a result picture without spoilers: score, time and the day's pattern, but no answers. You can share, download or copy it.",
   },
   {
     date: "2026-12-09",
     games: [],
     id: "site-profiles-friends",
     text: "Профили игроков и страница друзей: можно добавить друга и сравнить с ним статистику.",
+    en: "Player profiles and a friends page: add a friend and compare your stats.",
   },
   {
     date: "2026-12-09",
@@ -143,6 +165,7 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     games: [],
     id: "site-leader-cup",
     text: "Пока вы первый в таблице дня, в тексте для отправки стоит кубок, а на финише написано «Пока вы лидируете».",
+    en: "While you are first in the day's leaderboard, your share text carries a cup and the finish screen says “You're in the lead so far”.",
   },
   {
     date: "2026-12-08",
@@ -167,6 +190,7 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     games: ["train-tracks", "battleships"],
     id: "boards-taps",
     text: "В Рельсах нажатие на клетку ставит рельс. В Морском бое данные клетки выглядят как подсказки. В тексте для отправки у обеих игр теперь есть время.",
+    en: "In Train Tracks, tapping a cell places a track. In Battleships, the given cells look like clues. The share text of both games now includes your time.",
   },
   {
     date: "2026-12-08",
@@ -197,18 +221,40 @@ const inScope = (item: Readonly<NewsItem>, scope: NewsScope): boolean =>
 const seenKey = (item: Readonly<NewsItem>, scope: NewsScope): string => `${scope ?? "site"}:${item.id}`;
 
 /**
+ * The items of the changelog in a language: all of them in Russian, only those with English text in English.
+ *
+ * @param lang - Language of the page.
+ * @returns The items, newest first.
+ */
+export function newsIn(lang: Lang): ReadonlyArray<NewsItem> {
+  return lang === "en" ? NEWS.filter((item) => item.en !== undefined) : NEWS;
+}
+
+/**
+ * Text of an item in a language.
+ *
+ * @param item - The item.
+ * @param lang - Language of the page.
+ * @returns English text on the English site when there is one, else the Russian text.
+ */
+export function newsText(item: Readonly<NewsItem>, lang: Lang): string {
+  return lang === "en" ? (item.en ?? item.text) : item.text;
+}
+
+/**
  * The newest note of a scope the player has not seen yet.
  *
  * @param scope - Hub game id, or null for the hub.
+ * @param lang - Language of the page: English shows only items with English text.
  * @returns The note, or null when there is none or storage is unavailable.
  */
-export function unseenNewsOf(scope: NewsScope): NewsItem | null {
+export function unseenNewsOf(scope: NewsScope, lang: Lang = "ru"): NewsItem | null {
   if (typeof window === "undefined") {
     return null;
   }
   const seen = new Set(readSeen());
   return (
-    NEWS.find(
+    newsIn(lang).find(
       (item) =>
         item.date >= NOTES_SINCE &&
         inScope(item, scope) &&

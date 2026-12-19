@@ -104,13 +104,12 @@ export function Hub(): ReactElement {
   const [news, setNews] = useState<NewsItem | null>(null);
   const [newsChecked, setNewsChecked] = useState(false);
   useEffect(() => {
-    // Change notes are written in Russian, for the Russian hub.
-    if (player === null || newsChecked || english) {
+    if (player === null || newsChecked) {
       return;
     }
     setNewsChecked(true);
     // Site-wide change notes are for returning players; a new one is marked seen unshown, as in GameShell.
-    const item = unseenNewsOf(null);
+    const item = unseenNewsOf(null, lang);
     if (item !== null) {
       markNewsSeen(null);
       // Returning: Которыб days (player) or any other game's days (progress).
@@ -118,7 +117,7 @@ export function Hub(): ReactElement {
         setNews(item);
       }
     }
-  }, [player, newsChecked, english]);
+  }, [player, newsChecked, lang]);
 
   useEffect(() => {
     const refresh = (): void => {
@@ -213,7 +212,8 @@ export function Hub(): ReactElement {
           {news === null ? null : (
             <NewsNote
               item={news}
-              dismissLabel="Скрыть"
+              lang={lang}
+              dismissLabel={english ? "Hide" : "Скрыть"}
               onDismiss={() => {
                 setNews(null);
               }}
@@ -358,19 +358,17 @@ export function Hub(): ReactElement {
             )}
           </div>
           {english ? null : (
-            <>
-              <p className="pb-body">
-                <Link className="kr-link" to="/inspirations">
-                  Игры других авторов, которые меня вдохновляют
-                </Link>
-              </p>
-              <p className="pb-body">
-                <Link className="kr-link" to="/devlog">
-                  Что нового: изменения в играх по дням
-                </Link>
-              </p>
-            </>
+            <p className="pb-body">
+              <Link className="kr-link" to="/inspirations">
+                Игры других авторов, которые меня вдохновляют
+              </Link>
+            </p>
           )}
+          <p className="pb-body">
+            <Link className="kr-link" to="/devlog">
+              {english ? "What's new: changes day by day" : "Что нового: изменения в играх по дням"}
+            </Link>
+          </p>
         </main>
         <footer className="kr-hub__foot pb-body">
           <span>{words.madeBy}</span>

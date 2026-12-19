@@ -53,11 +53,11 @@ describe("pages with an English interface", () => {
     expect(hasEnglishPage("/train-tracks")).toBe(true);
     expect(hasEnglishPage("/battleships/archive")).toBe(true);
     expect(hasEnglishPage("/u/friends")).toBe(true);
+    expect(hasEnglishPage("/devlog")).toBe(true);
   });
 
   it("leaves the Russian games out", () => {
     expect(hasEnglishPage("/krugozor")).toBe(false);
     expect(hasEnglishPage("/ru-anagram-daily")).toBe(false);
-    expect(hasEnglishPage("/devlog")).toBe(false);
   });
 });

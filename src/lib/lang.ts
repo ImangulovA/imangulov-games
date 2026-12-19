@@ -12,8 +12,11 @@ export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleshi
 /** Games whose content is English whatever the site's language. */
 const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
 
-/** Addresses that have an English interface: the hub, the English games with their pages, and the account pages. */
-const EN_PATHS = [/^\/$/u, /^\/(train-tracks|battleships|anagram-daily)(\/.*)?$/u, /^\/u(\/.*)?$/u];
+/**
+ * Addresses that have an English interface: the hub, the changelog, the English games with their pages, and the account
+ * pages.
+ */
+const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 
 /**
  * Reads a stored language.

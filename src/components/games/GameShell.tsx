@@ -189,11 +189,11 @@ export function GameShell(props: GameShellProps): ReactElement {
         onDismissRules();
       }
       // A change note is for returning players; a new one never knew the old way, so it is marked seen unshown.
-      const item = unseenNewsOf(game.id);
+      const noteLang = words.lang === "en" ? "en" : "ru";
+      const item = unseenNewsOf(game.id, noteLang);
       if (item !== null) {
         markNewsSeen(game.id);
-        // Change notes are written in Russian: the English interface does not show them.
-        if (!firstIntro && words.lang === "ru") {
+        if (!firstIntro) {
           setNews(item);
         }
       }
@@ -346,6 +346,7 @@ export function GameShell(props: GameShellProps): ReactElement {
           {playing && news !== null ? (
             <NewsNote
               item={news}
+              lang={words.lang === "en" ? "en" : "ru"}
               dismissLabel={words.dismiss}
               onDismiss={() => {
                 setNews(null);
