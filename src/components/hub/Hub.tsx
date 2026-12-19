@@ -150,11 +150,11 @@ export function Hub(): ReactElement {
   const auto =
     player === null ? [] : playedEnough(games, (game) => playedDaysOfGame(game, player, progress));
   const mine = shortlistOf(games, auto, prefs);
-  // New games are in «Мои игры» by default, but only a game the player plays (or ticked) makes the list theirs.
+  // New games are in «Мои игры» by default, but only a game the player plays (or ticked) makes the list theirs. The
+  // button shows even when the list holds every game: the checklist is how a regular player trims it.
   const canShort =
     (auto.length > 0 || prefs.added.some((id) => games.some((game) => game.id === id))) &&
-    mine.length > 0 &&
-    mine.length < games.length;
+    mine.length > 0;
   const short = canShort && prefs.on;
   const shownGames = short ? games.filter((game) => mine.includes(game.id)) : games;
   const otherGames = short ? games.filter((game) => !mine.includes(game.id)) : [];
@@ -264,7 +264,7 @@ export function Hub(): ReactElement {
               </ul>
               {short ? (
                 <>
-                  {moreOpen ? (
+                  {moreOpen && otherGames.length > 0 ? (
                     <section id="hub-more" className="kr-stack" aria-labelledby="hub-more-title">
                       <h2 id="hub-more-title" className="pb-body kr-hub__others">
                         {shortWords.others}
@@ -285,17 +285,19 @@ export function Hub(): ReactElement {
                     </section>
                   ) : null}
                   <div className="kr-row">
-                    <Button
-                      variant="secondary"
-                      className="kr-solid"
-                      aria-expanded={moreOpen}
-                      aria-controls="hub-more"
-                      onClick={() => {
-                        setMoreOpen(!moreOpen);
-                      }}
-                    >
-                      {moreOpen ? shortWords.fewer : shortWords.more}
-                    </Button>
+                    {otherGames.length === 0 ? null : (
+                      <Button
+                        variant="secondary"
+                        className="kr-solid"
+                        aria-expanded={moreOpen}
+                        aria-controls="hub-more"
+                        onClick={() => {
+                          setMoreOpen(!moreOpen);
+                        }}
+                      >
+                        {moreOpen ? shortWords.fewer : shortWords.more}
+                      </Button>
+                    )}
                     <Button
                       variant="ghost"
                       onClick={() => {
