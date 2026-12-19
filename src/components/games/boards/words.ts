@@ -1,3 +1,4 @@
+import { KAKURO_RULES, KAKURO_RULES_EN } from "@/lib/games/kakuro-lesson";
 import type { Lang } from "@/lib/lang";
 import type { CellKind } from "@/lib/games/battleships";
 import type { Side } from "@/lib/games/train-tracks";
@@ -53,6 +54,43 @@ export interface FleetWords extends BoardWords {
   shipOf: (size: number, done: boolean) => string;
   shipTool: string;
   waterTool: string;
+}
+
+/** Words of «Какуро» / Kakuro. */
+export interface KakuroWords extends BoardWords {
+  rules: ReadonlyArray<string>;
+  intro: string;
+  solved: string;
+  /** Spoken when the day is solved. */
+  solvedSay: string;
+  /** Name of the digit pad. */
+  pad: string;
+  erase: string;
+  pencil: string;
+  /** Content of an empty cell. */
+  empty: string;
+  /** Content of a cell with pencil marks. */
+  marks: (digits: string) => string;
+  /** Added to a cell that repeats a digit or misses a sum. */
+  conflict: string;
+  /** Added to a printed digit of the lesson. */
+  given: string;
+  /** A clue cell: sums of the run to the right and the run down, null when there is none. */
+  clue: (right: number | null, down: number | null) => string;
+  /** A plain black cell. */
+  black: string;
+  /** Button that shows why the highlighted digit goes there. */
+  hint: string;
+  /** Put before the reason when the hint is shown. */
+  hintSay: string;
+  /** Put before the reason of a right digit. */
+  correct: string;
+  /** Said to a wrong digit when the target has no question of its own. */
+  wrongDigit: string;
+  /** Added when a lesson step is done. */
+  stepDone: string;
+  /** Said when a lesson step opens and the first target has no question of its own. */
+  ask: string;
 }
 
 const RU_BOARD: BoardWords = {
@@ -175,6 +213,82 @@ const EN_FLEET: FleetWords = {
   solved: "⚓ Solved",
   waterTool: "Water",
 };
+
+const RU_KAKURO: KakuroWords = {
+  ...RU_BOARD,
+  ask: "Впишите цифру в подсвеченную клетку.",
+  black: "чёрная клетка",
+  clue: (right, down) =>
+    [
+      right === null ? "" : `сумма вправо ${String(right)}`,
+      down === null ? "" : `сумма вниз ${String(down)}`,
+    ]
+      .filter((part) => part !== "")
+      .join(", "),
+  conflict: ", ошибка: повтор или неверная сумма",
+  correct: "Верно:",
+  empty: "пусто",
+  erase: "Стереть",
+  given: ", дано",
+  hint: "Подсказка",
+  hintSay: "Подсказка:",
+  intro: "Вписывайте цифры 1-9 так, чтобы каждое слово давало свою сумму без повторов.",
+  marks: (digits) => `пометки ${digits.split("").join(", ")}`,
+  pad: "Цифры",
+  pencil: "Карандаш",
+  rules: [
+    ...KAKURO_RULES,
+    "Выберите белую клетку и нажмите цифру. «Карандаш» ставит и снимает пометки вместо цифры, «Стереть» очищает клетку.",
+    "С клавиатуры: цифры 1-9 вписывают, Backspace, Delete или 0 стирают, P (или З) включает карандаш, стрелки переходят по белым клеткам.",
+  ],
+  solved: "Решено! Все суммы сходятся, повторов нет.",
+  solvedSay: "🔢 Решено.",
+  stepDone: "Шаг пройден.",
+  wrongDigit: "Не подходит. Подумайте ещё или нажмите «Подсказка».",
+};
+
+const EN_KAKURO: KakuroWords = {
+  ...EN_BOARD,
+  ask: "Enter a digit in the highlighted cell.",
+  black: "black cell",
+  clue: (right, down) =>
+    [
+      right === null ? "" : `sum right ${String(right)}`,
+      down === null ? "" : `sum down ${String(down)}`,
+    ]
+      .filter((part) => part !== "")
+      .join(", "),
+  conflict: ", error: a repeat or a wrong sum",
+  correct: "Correct:",
+  empty: "empty",
+  erase: "Erase",
+  given: ", given",
+  hint: "Hint",
+  hintSay: "Hint:",
+  intro: "Enter digits 1-9 so that every run adds up to its sum, with no repeats.",
+  marks: (digits) => `notes ${digits.split("").join(", ")}`,
+  pad: "Digits",
+  pencil: "Pencil",
+  rules: [
+    ...KAKURO_RULES_EN,
+    "Pick a white cell and press a digit. Pencil sets and clears notes instead of a digit, Erase clears the cell.",
+    "With a keyboard: digits 1-9 enter, Backspace, Delete or 0 erase, P turns the pencil on and off, arrows move between white cells.",
+  ],
+  solved: "Solved! All sums match, no repeats.",
+  solvedSay: "🔢 Solved.",
+  stepDone: "Step complete.",
+  wrongDigit: 'That does not fit. Think again or press "Hint".',
+};
+
+/**
+ * Words of Kakuro in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function kakuroWords(lang: Lang): KakuroWords {
+  return lang === "en" ? EN_KAKURO : RU_KAKURO;
+}
 
 /**
  * Words of Train Tracks in a language.

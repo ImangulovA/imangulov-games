@@ -16,6 +16,7 @@ import { Route as BattleshipsRouteImport } from './routes/battleships'
 import { Route as Destination_unknownRouteImport } from './routes/destination_unknown'
 import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
+import { Route as KakuroRouteImport } from './routes/kakuro'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
@@ -32,6 +33,9 @@ import { Route as BattleshipsStatsRouteImport } from './routes/battleships_.stat
 import { Route as Destination_unknownArchiveRouteImport } from './routes/destination_unknown_.archive'
 import { Route as Destination_unknownResultsRouteImport } from './routes/destination_unknown_.results'
 import { Route as Destination_unknownStatsRouteImport } from './routes/destination_unknown_.stats'
+import { Route as KakuroArchiveRouteImport } from './routes/kakuro_.archive'
+import { Route as KakuroResultsRouteImport } from './routes/kakuro_.results'
+import { Route as KakuroStatsRouteImport } from './routes/kakuro_.stats'
 import { Route as KotorybIndexRouteImport } from './routes/kotoryb/index'
 import { Route as KotorybArchiveRouteImport } from './routes/kotoryb/archive'
 import { Route as KotorybResultsRouteImport } from './routes/kotoryb/results'
@@ -83,6 +87,11 @@ const DevlogRoute = DevlogRouteImport.update({
 const InspirationsRoute = InspirationsRouteImport.update({
   id: '/inspirations',
   path: '/inspirations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KakuroRoute = KakuroRouteImport.update({
+  id: '/kakuro',
+  path: '/kakuro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KrugozorRoute = KrugozorRouteImport.update({
@@ -168,6 +177,21 @@ const Destination_unknownStatsRoute =
     path: '/destination_unknown/stats',
     getParentRoute: () => rootRouteImport,
   } as any)
+const KakuroArchiveRoute = KakuroArchiveRouteImport.update({
+  id: '/kakuro_/archive',
+  path: '/kakuro/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KakuroResultsRoute = KakuroResultsRouteImport.update({
+  id: '/kakuro_/results',
+  path: '/kakuro/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KakuroStatsRoute = KakuroStatsRouteImport.update({
+  id: '/kakuro_/stats',
+  path: '/kakuro/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KotorybIndexRoute = KotorybIndexRouteImport.update({
   id: '/kotoryb/',
   path: '/kotoryb/',
@@ -262,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -278,6 +303,9 @@ export interface FileRoutesByFullPath {
   '/destination_unknown/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/destination_unknown/stats': typeof Destination_unknownStatsRoute
+  '/kakuro/archive': typeof KakuroArchiveRoute
+  '/kakuro/results': typeof KakuroResultsRoute
+  '/kakuro/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
@@ -304,6 +332,7 @@ export interface FileRoutesByTo {
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -320,6 +349,9 @@ export interface FileRoutesByTo {
   '/destination_unknown/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown/results': typeof Destination_unknownResultsRoute
   '/destination_unknown/stats': typeof Destination_unknownStatsRoute
+  '/kakuro/archive': typeof KakuroArchiveRoute
+  '/kakuro/results': typeof KakuroResultsRoute
+  '/kakuro/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
@@ -347,6 +379,7 @@ export interface FileRoutesById {
   '/destination_unknown': typeof Destination_unknownRoute
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
+  '/kakuro': typeof KakuroRoute
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
@@ -363,6 +396,9 @@ export interface FileRoutesById {
   '/destination_unknown_/archive': typeof Destination_unknownArchiveRoute
   '/destination_unknown_/results': typeof Destination_unknownResultsRoute
   '/destination_unknown_/stats': typeof Destination_unknownStatsRoute
+  '/kakuro_/archive': typeof KakuroArchiveRoute
+  '/kakuro_/results': typeof KakuroResultsRoute
+  '/kakuro_/stats': typeof KakuroStatsRoute
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
@@ -391,6 +427,7 @@ export interface FileRouteTypes {
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
@@ -407,6 +444,9 @@ export interface FileRouteTypes {
     | '/destination_unknown/archive'
     | '/destination_unknown/results'
     | '/destination_unknown/stats'
+    | '/kakuro/archive'
+    | '/kakuro/results'
+    | '/kakuro/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
@@ -433,6 +473,7 @@ export interface FileRouteTypes {
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
@@ -449,6 +490,9 @@ export interface FileRouteTypes {
     | '/destination_unknown/archive'
     | '/destination_unknown/results'
     | '/destination_unknown/stats'
+    | '/kakuro/archive'
+    | '/kakuro/results'
+    | '/kakuro/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
@@ -475,6 +519,7 @@ export interface FileRouteTypes {
     | '/destination_unknown'
     | '/devlog'
     | '/inspirations'
+    | '/kakuro'
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
@@ -491,6 +536,9 @@ export interface FileRouteTypes {
     | '/destination_unknown_/archive'
     | '/destination_unknown_/results'
     | '/destination_unknown_/stats'
+    | '/kakuro_/archive'
+    | '/kakuro_/results'
+    | '/kakuro_/stats'
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
@@ -518,6 +566,7 @@ export interface RootRouteChildren {
   Destination_unknownRoute: typeof Destination_unknownRoute
   DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
+  KakuroRoute: typeof KakuroRoute
   KrugozorRoute: typeof KrugozorRoute
   PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
@@ -534,6 +583,9 @@ export interface RootRouteChildren {
   Destination_unknownArchiveRoute: typeof Destination_unknownArchiveRoute
   Destination_unknownResultsRoute: typeof Destination_unknownResultsRoute
   Destination_unknownStatsRoute: typeof Destination_unknownStatsRoute
+  KakuroArchiveRoute: typeof KakuroArchiveRoute
+  KakuroResultsRoute: typeof KakuroResultsRoute
+  KakuroStatsRoute: typeof KakuroStatsRoute
   KotorybArchiveRoute: typeof KotorybArchiveRoute
   KotorybResultsRoute: typeof KotorybResultsRoute
   KotorybStatsRoute: typeof KotorybStatsRoute
@@ -602,6 +654,13 @@ declare module '@tanstack/react-router' {
       path: '/inspirations'
       fullPath: '/inspirations'
       preLoaderRoute: typeof InspirationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro': {
+      id: '/kakuro'
+      path: '/kakuro'
+      fullPath: '/kakuro'
+      preLoaderRoute: typeof KakuroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/krugozor': {
@@ -714,6 +773,27 @@ declare module '@tanstack/react-router' {
       path: '/destination_unknown/stats'
       fullPath: '/destination_unknown/stats'
       preLoaderRoute: typeof Destination_unknownStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro_/archive': {
+      id: '/kakuro_/archive'
+      path: '/kakuro/archive'
+      fullPath: '/kakuro/archive'
+      preLoaderRoute: typeof KakuroArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro_/results': {
+      id: '/kakuro_/results'
+      path: '/kakuro/results'
+      fullPath: '/kakuro/results'
+      preLoaderRoute: typeof KakuroResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kakuro_/stats': {
+      id: '/kakuro_/stats'
+      path: '/kakuro/stats'
+      fullPath: '/kakuro/stats'
+      preLoaderRoute: typeof KakuroStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kotoryb/': {
@@ -846,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   Destination_unknownRoute: Destination_unknownRoute,
   DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
+  KakuroRoute: KakuroRoute,
   KrugozorRoute: KrugozorRoute,
   PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
@@ -862,6 +943,9 @@ const rootRouteChildren: RootRouteChildren = {
   Destination_unknownArchiveRoute: Destination_unknownArchiveRoute,
   Destination_unknownResultsRoute: Destination_unknownResultsRoute,
   Destination_unknownStatsRoute: Destination_unknownStatsRoute,
+  KakuroArchiveRoute: KakuroArchiveRoute,
+  KakuroResultsRoute: KakuroResultsRoute,
+  KakuroStatsRoute: KakuroStatsRoute,
   KotorybArchiveRoute: KotorybArchiveRoute,
   KotorybResultsRoute: KotorybResultsRoute,
   KotorybStatsRoute: KotorybStatsRoute,

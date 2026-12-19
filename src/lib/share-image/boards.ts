@@ -1,5 +1,6 @@
 import { formatPlayTime } from "@/lib/game/timer";
 import type { FleetDay } from "@/lib/games/battleships";
+import type { KakuroDay } from "@/lib/games/kakuro";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -8,7 +9,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships",
+  gameId: "train-tracks" | "battleships" | "kakuro",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -117,6 +118,46 @@ export function fleetCard(input: {
       fleetLabel: en ? "Fleet" : "Флот",
       kind: "fleet",
       rowClues: [...day.rowClues],
+      rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Kakuro day: the time, the grid size and the mascot; no sums, no digits.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function kakuroCard(input: {
+  day: Readonly<Pick<KakuroDay, "cols" | "rows">>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  return {
+    mascot: { game: "kakuro", mood: "good" },
+    fileName: `kakuro-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "kakuro",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "All sums match" : "Все суммы сходятся",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "kakuro",
+      rowClues: [],
       rows: day.rows,
     },
   };

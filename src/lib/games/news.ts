@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-20",
+    games: [],
+    id: "kakuro-launch",
+    text: "Новая ежедневная головоломка: Какуро. Это кроссворд из цифр: в каждом слове цифры от 1 до 9 дают указанную сумму и не повторяются. Перед первой партией короткое обучение на пяти маленьких полях.",
+    en: "A new daily puzzle: Kakuro. It is a crossword of digits: in every run the digits 1 to 9 add up to the given sum and never repeat. Before your first game there is a short tutorial on five small boards.",
+  },
+  {
     date: "2026-12-19",
     games: [],
     id: "site-english-devlog",

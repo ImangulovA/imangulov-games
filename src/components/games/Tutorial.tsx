@@ -6,7 +6,9 @@ import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
+import { KakuroLesson } from "@/components/games/boards/KakuroLesson";
 import { RailPiece } from "@/components/games/boards/Rail";
+import { kakuroWords } from "@/components/games/boards/words";
 import type { RailSide } from "@/components/games/boards/Rail";
 import {
   answerText,
@@ -24,6 +26,8 @@ const PERCENT = 100;
 
 /** Words of the interactive «Как играть». */
 export interface TutorialWords {
+  /** Language of the lesson, for the boards that bring their own words. */
+  lang: "ru" | "en";
   /** Title of the lesson, for screen readers. */
   title: string;
   /** Progress line; `{n}` and `{total}` are replaced. */
@@ -61,6 +65,7 @@ export const RU_TUTORIAL: TutorialWords = {
   check: "Проверить",
   drag: "Рельсы прокладываются движением от клетки к соседней клетке.",
   given: "Дано",
+  lang: "ru",
   next: "Дальше",
   play: "Играть",
   right: "Верно",
@@ -79,6 +84,7 @@ export const EN_TUTORIAL: TutorialWords = {
   check: "Check",
   drag: "Rails are laid by dragging from a cell to the next one.",
   given: "Given",
+  lang: "en",
   next: "Next",
   play: "Play",
   right: "Right",
@@ -476,6 +482,19 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             }}
           />
         </form>
+      );
+      break;
+    }
+    case "kakuro": {
+      control = (
+        <KakuroLesson
+          key={play.index}
+          task={task}
+          words={kakuroWords(words.lang)}
+          onSolved={() => {
+            setPlay((current) => ({ ...current, ok: true, solved: true }));
+          }}
+        />
       );
       break;
     }

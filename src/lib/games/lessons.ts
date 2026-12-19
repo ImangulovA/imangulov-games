@@ -1,3 +1,4 @@
+import { KAKURO_LESSON, KAKURO_LESSON_EN } from "@/lib/games/kakuro-lesson";
 import type { Lesson } from "@/lib/tutorial";
 
 const KOTORYB: Lesson = {
@@ -219,6 +220,7 @@ const LESSONS = new Map<string, Lesson>(
     anagramma: ANAGRAMMA,
     "anagram-daily": ANAGRAM_DAILY,
     battleships: BATTLESHIPS,
+    kakuro: KAKURO_LESSON,
     kotoryb: KOTORYB,
     krugozor: KRUGOZOR,
     "kuda-letim": KUDA_LETIM,
@@ -276,6 +278,7 @@ const EN_LESSONS = new Map<string, Lesson>(
   Object.entries({
     "anagram-daily": ANAGRAM_DAILY,
     battleships: BATTLESHIPS_EN,
+    kakuro: KAKURO_LESSON_EN,
     "train-tracks": TRAIN_TRACKS_EN,
   }),
 );
