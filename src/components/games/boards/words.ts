@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/lang";
 import type { CellKind } from "@/lib/games/battleships";
+import type { ClueStatus } from "@/lib/games/akari";
 import type { Side } from "@/lib/games/train-tracks";
 
 /** Words both boards share. */
@@ -67,6 +68,15 @@ export interface TroixWords extends BoardWords {
   givenHint: string;
   solved: string;
   intro: string;
+/** Words of Akari. */
+export interface AkariWords extends BoardWords {
+  rules: ReadonlyArray<string>;
+  intro: string;
+  solved: string;
+  /** Content of a white cell. */
+  white: { bulb: string; dot: string; empty: string; lit: string; conflict: string };
+  /** Content of a black cell, with its number and how it stands. */
+  black: (clue: number | null, status: ClueStatus | null) => string;
 }
 
 const RU_BOARD: BoardWords = {
@@ -254,4 +264,78 @@ export function tracksWords(lang: Lang): TracksWords {
  */
 export function fleetWords(lang: Lang): FleetWords {
   return lang === "en" ? EN_FLEET : RU_FLEET;
+}
+
+const RU_CLUE: Readonly<Record<ClueStatus, string>> = {
+  bad: "так не сойдётся",
+  full: "набрано",
+  open: "не набрано",
+};
+
+const EN_CLUE: Readonly<Record<ClueStatus, string>> = {
+  bad: "can't work out",
+  full: "reached",
+  open: "not reached yet",
+};
+
+const RU_AKARI: AkariWords = {
+  ...RU_BOARD,
+  black: (clue, status) =>
+    clue === null
+      ? "чёрная клетка"
+      : `чёрная клетка, число ${String(clue)}${status === null ? "" : `, ${RU_CLUE[status]}`}`,
+  intro: "Осветите все белые клетки, не освещая лампочку другой лампочкой, и сведите числа.",
+  rules: [
+    "Ставьте лампочки в белые клетки.",
+    "Лампочка освещает свою клетку, а также строку и колонку до чёрной клетки или края поля.",
+    "Освещена должна быть каждая белая клетка.",
+    "Две лампочки не должны освещать друг друга.",
+    "Число в чёрной клетке: сколько лампочек стоит в четырёх соседних клетках. Чёрная клетка без числа лампочек не требует и не запрещает.",
+    "Клик по клетке: лампочка, ещё клик: точка («тут лампочки нет»), ещё клик: очистить. Правая кнопка мыши: точка. Когда число набрано, точки вокруг него игра ставит сама.",
+    "С клавиатуры: стрелки переходят по белым клеткам, пробел или Enter меняют отметку, клавиша X ставит или снимает точку.",
+  ],
+  solved: "Готово! Все клетки освещены, числа сошлись.",
+  white: {
+    bulb: "лампочка",
+    conflict: "её освещает другая лампочка",
+    dot: "точка",
+    empty: "пусто",
+    lit: "освещено",
+  },
+};
+
+const EN_AKARI: AkariWords = {
+  ...EN_BOARD,
+  black: (clue, status) =>
+    clue === null
+      ? "black cell"
+      : `black cell, number ${String(clue)}${status === null ? "" : `, ${EN_CLUE[status]}`}`,
+  intro: "Light every white cell, never let one bulb light another, and match the numbers.",
+  rules: [
+    "Place bulbs in white cells.",
+    "A bulb lights its own cell, plus its row and column up to a black cell or the edge of the board.",
+    "Every white cell must be lit.",
+    "Two bulbs must not light each other.",
+    "A number in a black cell: how many bulbs stand in the four neighboring cells. A black cell without a number neither requires nor forbids bulbs.",
+    "Click a cell: bulb; click again: dot (“no bulb here”); again: clear. Right mouse button: dot. When a number is reached, the game puts the dots around it by itself.",
+    "With a keyboard: arrows move between white cells, Space or Enter change the mark, X sets or clears a dot.",
+  ],
+  solved: "Done! Every cell is lit and the numbers match.",
+  white: {
+    bulb: "bulb",
+    conflict: "lit by another bulb",
+    dot: "dot",
+    empty: "empty",
+    lit: "lit",
+  },
+};
+
+/**
+ * Words of Akari in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function akariWords(lang: Lang): AkariWords {
+  return lang === "en" ? EN_AKARI : RU_AKARI;
 }

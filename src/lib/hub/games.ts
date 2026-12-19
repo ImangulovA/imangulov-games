@@ -1,3 +1,4 @@
+import akariGood from "@/assets/mascots/akari-good.webp";
 import akrosstih from "@/design-system/reading-room/assets/akrosstih.webp";
 import anagramma from "@/design-system/reading-room/assets/anagramma.webp";
 import battleships from "@/design-system/reading-room/assets/battleships.webp";
@@ -24,7 +25,8 @@ export type GameRoute =
   | "/battleships"
   | "/troix"
   | "/ru-anagram-daily"
-  | "/anagram-daily";
+  | "/anagram-daily"
+  | "/akari";
 
 /** One game of the hub. */
 export interface HubGame {
@@ -54,8 +56,29 @@ export interface HubGame {
   en?: { name: string; tagline: string };
 }
 
+/** Day 0 of Akari: day 1 is 20 December 2026 (months count from 0). */
+export const AKARI_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
+
 /** Games of the hub, in the order of the original site. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
+  {
+    anchor: AKARI_ANCHOR,
+    archive: "archive",
+    color: "var(--pb-game-akari)",
+    id: "akari",
+    // Stand-in until the game has its own clay illustration.
+    illustration: akariGood,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Akari",
+      tagline: "Light every white cell, never let one bulb light another, and match the numbers.",
+    },
+    name: "Akari",
+    path: "/akari/",
+    route: "/akari",
+    tagline: "Осветите все белые клетки, не освещая лампочку другой лампочкой, и сведите числа.",
+  },
   {
     anchor: { day: 4, month: 11, year: 2026 },
     archive: "archive",

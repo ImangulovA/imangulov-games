@@ -8,6 +8,12 @@ const COOKIE_MAX_AGE_S = 10 * 365 * 24 * 60 * 60;
 
 /** Games with an English interface. Only these are listed on the English hub. */
 export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleships", "anagram-daily", "troix"]);
+export const EN_GAMES: ReadonlySet<string> = new Set([
+  "train-tracks",
+  "battleships",
+  "anagram-daily",
+  "akari",
+]);
 
 /** Games whose content is English whatever the site's language. */
 const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
@@ -17,6 +23,7 @@ const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
  * pages.
  */
 const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily|troix)(\/.*)?$/u, /^\/u(\/.*)?$/u];
+const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily|akari)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 
 /**
  * Reads a stored language.

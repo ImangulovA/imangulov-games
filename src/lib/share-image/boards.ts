@@ -1,4 +1,5 @@
 import { formatPlayTime } from "@/lib/game/timer";
+import type { AkariDay } from "@/lib/games/akari";
 import type { FleetDay } from "@/lib/games/battleships";
 import type { TroixDay } from "@/lib/games/troix";
 import type { TrackDay } from "@/lib/games/train-tracks";
@@ -10,6 +11,7 @@ import type { ShareCard } from "./types";
 
 function boardFrame(
   gameId: "train-tracks" | "battleships" | "troix",
+  gameId: "train-tracks" | "battleships" | "akari",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -125,6 +127,7 @@ export function fleetCard(input: {
 
 /**
  * The result picture of a solved Troix day: the time and the empty grid; no symbols, neither given nor placed.
+ * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
  *
  * @param input - What the end screen knows.
  * @param input.day - The puzzle.
@@ -136,6 +139,8 @@ export function fleetCard(input: {
  */
 export function troixCard(input: {
   day: Readonly<TroixDay>;
+export function akariCard(input: {
+  day: Readonly<AkariDay>;
   dayIndex: number;
   elapsedMs: number;
   lang?: Lang;
@@ -159,6 +164,22 @@ export function troixCard(input: {
       kind: "grid",
       rowClues: [],
       rows: day.size,
+    mascot: { game: "akari", mood: "good" },
+    fileName: `akari-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "akari",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "Every cell is lit" : "Всё поле освещено",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "akari",
+      rowClues: [],
+      rows: day.rows,
     },
   };
 }

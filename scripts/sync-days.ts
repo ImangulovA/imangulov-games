@@ -5,14 +5,15 @@
  *
  * Run `bun run sync:days` after a game repo got new days; `bun run sync:days --check` only reports and fails when
  * the copy is out of date. The original repos are looked up next to this one (`../<repo>`) or under `DAYS_SRC`.
- * Которыб days (`game-designer/app/src/lib/days/day<N>.json`) go to `public/days/`.
+ * Которыб days (`game-designer/app/src/lib/days/day<N>.json`) go to `public/days/`. Logic puzzles (Akari) come from
+ * the sandbox `logic-puzzles/<game>/daily/schedule.json`, one entry per `day`.
  * A file with no day left in the original is reported, never removed. Кругозор pictures (`img: "img/<quiz>/<n>.jpg"`,
  * served by the original from `app/static/img`) are copied to `public/games/krugozor/img` and the paths rewritten to
  * `/games/krugozor/img/...`, so they load on every host; the original's `_z<N>` zoom crops are not copied (the new
  * design zooms the full picture). Logic puzzles (Troix) come from the sandbox `logic-puzzles/<game>/daily/schedule.json`, one
  * file per `day` of the schedule.
  */
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -115,6 +116,8 @@ function byFile(repo: string, folder = path.join(SOURCE, repo, "app/src/lib/game
   return Promise.resolve(days);
 }
 
+const scheduleSchema = z.array(z.looseObject({ day: z.number().int() }));
+
 function bySchedule(game: string): Promise<Days> {
   const file = path.join(SOURCE, "logic-puzzles", game, "daily/schedule.json");
   const days = scheduleSchema.parse(JSON.parse(readFileSync(file, "utf8")));
@@ -129,6 +132,7 @@ const GAMES = [
   { folder: "ru-anagram-daily", id: "anagramma", read: () => byField("ru-anagram-daily") },
   { folder: "acrosstikh", id: "akrosstih", read: () => byFile("acrosstikh") },
   { folder: "troix", id: "troix", read: () => bySchedule("troix") },
+  { folder: "akari", id: "akari", read: () => bySchedule("akari") },
   {
     folder: "../days",
     id: "kotoryb",
@@ -156,6 +160,9 @@ function syncGame(folder: string, days: Days): number {
   const target = path.join(ROOT, "public/games", folder);
   mkdirSync(target, { recursive: true });
   let changes = 0;
+  if (!CHECK) {
+    mkdirSync(target, { recursive: true });
+  }
   for (const [index, day] of days) {
     const file = path.join(target, `day${String(index)}.json`);
     const text = JSON.stringify(day);
@@ -168,7 +175,7 @@ function syncGame(folder: string, days: Days): number {
       }
     }
   }
-  for (const name of readdirSync(target)) {
+  for (const name of existsSync(target) ? readdirSync(target) : []) {
     const match = /^day(-?\d+)\.json$/u.exec(name);
     if (match?.[1] !== undefined && !days.has(Number(match[1]))) {
       changes += 1;

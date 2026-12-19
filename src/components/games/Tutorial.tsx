@@ -6,8 +6,11 @@ import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
+import { AkariLesson } from "@/components/games/boards/AkariField";
 import { RailPiece } from "@/components/games/boards/Rail";
 import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
+import { akariWords } from "@/components/games/boards/words";
+import type { Lang } from "@/lib/lang";
 import type { RailSide } from "@/components/games/boards/Rail";
 import {
   answerText,
@@ -27,6 +30,8 @@ const SYMBOLS = [".", "X", "O", "I"];
 
 /** Words of the interactive «Как играть». */
 export interface TutorialWords {
+  /** Language of the lesson. */
+  lang: Lang;
   /** Title of the lesson, for screen readers. */
   title: string;
   /** Progress line; `{n}` and `{total}` are replaced. */
@@ -67,6 +72,7 @@ export const RU_TUTORIAL: TutorialWords = {
   drag: "Рельсы прокладываются движением от клетки к соседней клетке.",
   empty: "пусто",
   given: "Дано",
+  lang: "ru",
   next: "Дальше",
   play: "Играть",
   right: "Верно",
@@ -86,6 +92,7 @@ export const EN_TUTORIAL: TutorialWords = {
   drag: "Rails are laid by dragging from a cell to the next one.",
   empty: "empty",
   given: "Given",
+  lang: "en",
   next: "Next",
   play: "Play",
   right: "Right",
@@ -588,6 +595,21 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             const word = order.map((each) => task.letters[each] ?? "").join("");
             const right = checkTask(task, { kind: "tiles", word });
             settle({ kind: "tiles", word }, { order: right ? order : [] });
+          }}
+        />
+      );
+      break;
+    }
+    case "akari": {
+      control = (
+        <AkariLesson
+          key={play.index}
+          task={task}
+          words={akariWords(words.lang)}
+          bad={step.bad}
+          locked={play.solved}
+          onDone={() => {
+            settle({ kind: "akari", moves: task.moves.length }, {});
           }}
         />
       );

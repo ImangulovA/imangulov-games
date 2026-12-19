@@ -16,6 +16,7 @@ const GAME_EMOJI = new Map([
   ["train-tracks", "🚂"],
   ["battleships", "🚢"],
   ["troix", "❌"],
+  ["akari", "💡"],
   ["kotoryb", "🐱🐠"],
   ["anagramma", "🔤"],
   ["anagram-daily", "🔤"],

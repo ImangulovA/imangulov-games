@@ -18,6 +18,8 @@ function solution(task: Task): TaskInput {
   }
   if (task.kind === "symbol") {
     return { kind: "symbol", value: task.answer };
+  if (task.kind === "akari") {
+    return { kind: "akari", moves: task.moves.length };
   }
   return { kind: "tiles", word: task.answer };
 }
