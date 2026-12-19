@@ -1,5 +1,6 @@
 import { formatPlayTime } from "@/lib/game/timer";
 import type { FleetDay } from "@/lib/games/battleships";
+import type { TroixDay } from "@/lib/games/troix";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -8,7 +9,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships",
+  gameId: "train-tracks" | "battleships" | "troix",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -118,6 +119,46 @@ export function fleetCard(input: {
       kind: "fleet",
       rowClues: [...day.rowClues],
       rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Troix day: the time and the empty grid; no symbols, neither given nor placed.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function troixCard(input: {
+  day: Readonly<TroixDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  return {
+    mascot: { game: "troix", mood: "good" },
+    fileName: `troix-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "troix",
+      { ...input, cols: day.size, rows: day.size },
+      input.lang === "en" ? "Puzzle solved" : "Головоломка решена",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.size,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "grid",
+      rowClues: [],
+      rows: day.size,
     },
   };
 }

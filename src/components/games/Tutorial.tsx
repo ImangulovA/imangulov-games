@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
+import type { MouseEvent, PointerEvent, ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
@@ -7,6 +7,7 @@ import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
 import { RailPiece } from "@/components/games/boards/Rail";
+import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
 import type { RailSide } from "@/components/games/boards/Rail";
 import {
   answerText,
@@ -17,10 +18,12 @@ import {
   railDragAdds,
   railSides,
 } from "@/lib/tutorial";
-import type { CellsTask, Lesson, Step, TaskInput, TilesTask } from "@/lib/tutorial";
+import type { CellsTask, Lesson, Step, SymbolTask, TaskInput, TilesTask } from "@/lib/tutorial";
 
 const FORM_ID = "tutorial-form";
 const PERCENT = 100;
+/** Order a tap steps a symbol cell through, as in Troix: empty, X, O, I, empty. */
+const SYMBOLS = [".", "X", "O", "I"];
 
 /** Words of the interactive «Как играть». */
 export interface TutorialWords {
@@ -52,6 +55,8 @@ export interface TutorialWords {
   given: string;
   /** Said when a fixed cell of a rail board is tapped: how rails are laid. */
   drag: string;
+  /** Content of an empty cell of a symbol grid. */
+  empty: string;
 }
 
 /** Russian words of the lesson. */
@@ -60,6 +65,7 @@ export const RU_TUTORIAL: TutorialWords = {
   cell: "Ряд {row}, столбец {col}",
   check: "Проверить",
   drag: "Рельсы прокладываются движением от клетки к соседней клетке.",
+  empty: "пусто",
   given: "Дано",
   next: "Дальше",
   play: "Играть",
@@ -78,6 +84,7 @@ export const EN_TUTORIAL: TutorialWords = {
   cell: "Row {row}, column {col}",
   check: "Check",
   drag: "Rails are laid by dragging from a cell to the next one.",
+  empty: "empty",
   given: "Given",
   next: "Next",
   play: "Play",
@@ -111,6 +118,8 @@ interface Play {
   verdict: string;
   /** Wrong tries so far. */
   misses: number;
+  /** Symbol in the highlighted cell of a symbol grid, `.` for none. */
+  value: string;
 }
 
 function fresh(index: number, step: Step | undefined): Play {
@@ -125,6 +134,7 @@ function fresh(index: number, step: Step | undefined): Play {
     picked: null,
     solved: false,
     text: "",
+    value: ".",
   };
 }
 
@@ -263,6 +273,62 @@ function Board(props: {
           </span>
         </div>
       ))}
+    </div>
+  );
+}
+
+function SymbolGrid(props: {
+  task: SymbolTask;
+  value: string;
+  locked: boolean;
+  words: TutorialWords;
+  onCycle: (backwards: boolean) => void;
+}): ReactElement {
+  const { task, value, locked, words, onCycle } = props;
+  const [targetRow, targetCol] = task.target;
+  const cols = task.board[0]?.length ?? 0;
+  const back = (event: MouseEvent<HTMLButtonElement>): void => {
+    event.preventDefault();
+    if (!locked) {
+      onCycle(true);
+    }
+  };
+  return (
+    <div className="kr-tut__symbols" style={cssVars({ "--kr-tut-cols": cols })}>
+      {task.board.map((line, row) =>
+        line.split("").map((given, col) => {
+          const target = row === targetRow && col === targetCol;
+          const mark = target ? value : given;
+          const label = words.cell.replace("{row}", String(row + 1)).replace("{col}", String(col + 1));
+          const content = mark === "." ? words.empty : mark;
+          return target ? (
+            <button
+              // Cells never reorder.
+              key={`${String(row)}-${String(col)}`}
+              type="button"
+              className="kr-tut__symbol kr-tut__symbol--target"
+              aria-label={`${label}: ${content}`}
+              disabled={locked}
+              onClick={() => {
+                onCycle(false);
+              }}
+              onContextMenu={back}
+            >
+              <TroixGlyph mark={mark} />
+            </button>
+          ) : (
+            <span
+              // Cells never reorder.
+              key={`${String(row)}-${String(col)}`}
+              className={cx("kr-tut__symbol", mark !== "." && "kr-tut__symbol--given")}
+              role="img"
+              aria-label={`${label}: ${content}`}
+            >
+              <TroixGlyph mark={mark} />
+            </span>
+          );
+        }),
+      )}
     </div>
   );
 }
@@ -476,6 +542,30 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             }}
           />
         </form>
+      );
+      break;
+    }
+    case "symbol": {
+      control = (
+        <SymbolGrid
+          task={task}
+          value={play.value}
+          locked={play.solved}
+          words={words}
+          onCycle={(backwards) => {
+            const at = SYMBOLS.indexOf(play.value);
+            const value = SYMBOLS[(at + (backwards ? SYMBOLS.length - 1 : 1)) % SYMBOLS.length] ?? ".";
+            if (checkTask(task, { kind: "symbol", value })) {
+              settle({ kind: "symbol", value }, { value });
+              return;
+            }
+            // As in the sandbox: a wrong symbol is a step of the cycle, not a miss; the player keeps cycling.
+            setPlay({ ...play, note: value === "." ? "" : step.bad, ok: null, value, verdict: "" });
+            if (value !== ".") {
+              mascotPose("bad");
+            }
+          }}
+        />
       );
       break;
     }

@@ -5,6 +5,8 @@ import kotoryb from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import krugozor from "@/design-system/reading-room/assets/krugozor.webp";
 import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
 import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
+// Stand-in until Troix gets its own card illustration: the mascot's good pose (art: Tatiana Pridchenko).
+import troix from "@/assets/mascots/troix-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
@@ -20,6 +22,7 @@ export type GameRoute =
   | "/acrosstikh"
   | "/train-tracks"
   | "/battleships"
+  | "/troix"
   | "/ru-anagram-daily"
   | "/anagram-daily";
 
@@ -91,6 +94,24 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/acrosstikh/",
     route: "/acrosstikh",
     tagline: "Разгадайте подсказки: первые буквы ответов сложатся в скрытый факт.",
+  },
+  {
+    // Day 1 is 20 December 2026 (months count from 0).
+    anchor: { day: 19, month: 11, year: 2026 },
+    archive: "archive",
+    color: "var(--pb-game-troix)",
+    id: "troix",
+    illustration: troix,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Troix",
+      tagline: "A logic puzzle with three symbols: X, O and I.",
+    },
+    name: "Troix",
+    path: "/troix/",
+    route: "/troix",
+    tagline: "Логическая головоломка с тремя символами: X, O и I.",
   },
   {
     anchor: { day: 3, month: 6, year: 2026 },

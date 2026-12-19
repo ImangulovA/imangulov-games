@@ -97,7 +97,7 @@ function drawWithMascot(
   mascot: HTMLImageElement,
 ): void {
   const hero = card.hero;
-  if (hero.kind === "tracks" || hero.kind === "fleet") {
+  if (hero.kind === "tracks" || hero.kind === "fleet" || hero.kind === "grid") {
     drawFrame(context, card.frame, palette);
     drawPicture(context, mascot, { ...HERO, h: HERO.h - 20 });
   } else if (hero.kind === "acrostic") {

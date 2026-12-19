@@ -110,7 +110,7 @@ describe("troix moves", () => {
     const day = dayOne();
     let state = newTroixState(day);
     day.solution.forEach((row, r) => {
-      [...row].forEach((value, c) => {
+      row.split("").forEach((value, c) => {
         if (value === "X" || value === "O" || value === "I") {
           state = setTroixCell(state, day, [r, c, value]);
         }

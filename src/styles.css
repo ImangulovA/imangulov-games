@@ -2844,12 +2844,92 @@ a.kr-devlog__tag:hover {
   flex-wrap: wrap;
   gap: var(--pb-space-2);
 }
+/* Troix in the lesson: a small symbol grid; only the highlighted cell takes taps. */
+.kr-tut__symbols {
+  display: grid;
+  grid-template-columns: repeat(var(--kr-tut-cols), minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: calc(var(--kr-tut-cols) * 52px);
+}
+.kr-tut__symbol {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid color-mix(in oklab, var(--pb-text) 22%, transparent);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+}
+.kr-tut__symbol--given {
+  background: color-mix(in oklab, var(--pb-text) 7%, var(--pb-paper));
+}
+.kr-tut__symbol--target {
+  border: 3px solid var(--pb-accent);
+  background: var(--pb-game-troix);
+  cursor: pointer;
+  transition: transform 0.12s var(--pb-ease);
+}
+.kr-tut__symbol--target:active {
+  transform: scale(0.94);
+}
+.kr-tut__symbol--target:disabled {
+  cursor: default;
+}
+.kr-tut__symbol--target:focus-visible {
+  outline: 2px solid var(--pb-text);
+  outline-offset: 3px;
+}
+/* Troix symbols: X in the accent, O in ink, I in green, drawn as strokes like the sandbox. */
+.kr-troix {
+  display: block;
+  width: 72%;
+  height: 72%;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kr-troix--x {
+  stroke: var(--pb-accent);
+}
+.kr-troix--o {
+  stroke: var(--pb-text);
+}
+.kr-troix--i {
+  stroke: var(--pb-ok);
+}
+/* The Troix board has no clues: the grid takes the whole width. */
+.kr-board--bare {
+  grid-template-columns: repeat(var(--kr-cols), minmax(0, 1fr));
+  max-width: calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-cell--troix {
+  display: grid;
+  place-items: center;
+}
+.kr-cell--troix svg.kr-troix {
+  width: 72%;
+  height: 72%;
+}
+.kr-cell--given .kr-troix {
+  stroke-width: 3.2;
+}
+.kr-cell--bad {
+  background: color-mix(in oklab, var(--pb-bad) 18%, var(--pb-paper));
+  box-shadow: inset 0 0 0 2px var(--pb-bad);
+}
+.kr-cell--given.kr-cell--bad {
+  background: color-mix(in oklab, var(--pb-bad) 24%, var(--pb-paper));
+}
 @media (prefers-reduced-motion: reduce) {
   .kr-mascot__bubble {
     animation: none;
   }
   .kr-tut__bar span,
-  .kr-tut__cell {
+  .kr-tut__cell,
+  .kr-tut__symbol--target {
     transition: none;
   }
 }

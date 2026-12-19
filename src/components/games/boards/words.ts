@@ -55,6 +55,20 @@ export interface FleetWords extends BoardWords {
   waterTool: string;
 }
 
+/** Words of Troix. */
+export interface TroixWords extends BoardWords {
+  rules: ReadonlyArray<string>;
+  /** Content of an empty cell. */
+  empty: string;
+  /** Added to the name of a given cell. */
+  givenSuffix: string;
+  /** Added to the name of a cell that breaks a rule. */
+  badSuffix: string;
+  givenHint: string;
+  solved: string;
+  intro: string;
+}
+
 const RU_BOARD: BoardWords = {
   cell: (row, col, content) => `Строка ${String(row)}, столбец ${String(col)}: ${content}`,
   col: (n) => `Столбец ${String(n)}`,
@@ -175,6 +189,52 @@ const EN_FLEET: FleetWords = {
   solved: "⚓ Solved",
   waterTool: "Water",
 };
+
+const RU_TROIX: TroixWords = {
+  ...RU_BOARD,
+  badSuffix: ", нарушение",
+  empty: "пусто",
+  givenHint: "Это готовый символ, его не изменить.",
+  givenSuffix: ", готовый символ",
+  intro: "Касание клетки листает X, O, I, пусто. Красным подсвечены нарушения.",
+  rules: [
+    "Поле 6 на 6 или 9 на 9. В каждую клетку нужно поставить один из трёх символов: X, O или I.",
+    "Нельзя ставить три одинаковых символа подряд, ни по горизонтали, ни по вертикали.",
+    "В каждой строке и в каждом столбце всех символов поровну: на поле 6 на 6 по 2 каждого, на поле 9 на 9 по 3.",
+    "Одинаковые строки допустимы. У каждой головоломки ровно одно решение, угадывать не нужно.",
+    "Клик или касание листает X, O, I, пусто. Правый клик или долгое нажатие листает назад. Клетки с готовыми символами менять нельзя.",
+    "С клавиатуры: стрелки переходят по клеткам, пробел или Enter листают символ, клавиши X, O, I ставят его, Backspace стирает.",
+  ],
+  solved: "Готово! Головоломка решена.",
+};
+
+const EN_TROIX: TroixWords = {
+  ...EN_BOARD,
+  badSuffix: ", breaks a rule",
+  empty: "empty",
+  givenHint: "This symbol is given; it can't be changed.",
+  givenSuffix: ", given",
+  intro: "Tap a cell to cycle X, O, I, empty. Violations are highlighted in red.",
+  rules: [
+    "The board is 6 by 6 or 9 by 9. Every cell gets one of three symbols: X, O or I.",
+    "Never put three identical symbols in a row, horizontally or vertically.",
+    "Every row and every column has the same number of each symbol: 2 of each on a 6 by 6 board, 3 of each on a 9 by 9 board.",
+    "Identical rows are allowed. Every puzzle has exactly one solution, so you never need to guess.",
+    "Click or tap a cell to cycle X, O, I, empty. Right click or a long press cycles backwards. Cells with given symbols cannot be changed.",
+    "With a keyboard: arrows move between cells, Space or Enter cycle the symbol, the X, O and I keys set it, Backspace clears it.",
+  ],
+  solved: "Done! The puzzle is solved.",
+};
+
+/**
+ * Words of Troix in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function troixWords(lang: Lang): TroixWords {
+  return lang === "en" ? EN_TROIX : RU_TROIX;
+}
 
 /**
  * Words of Train Tracks in a language.

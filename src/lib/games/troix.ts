@@ -99,29 +99,35 @@ function lines(grid: ReadonlyArray<string>): Array<Array<readonly [number, numbe
 export function troixConflicts(grid: ReadonlyArray<string>): Set<string> {
   const bad = new Set<string>();
   for (const line of lines(grid)) {
-    const values = line.map(([row, col]) => cellOf(grid, row, col));
-    for (let index = 0; index + RUN - 1 < values.length; index += 1) {
-      const first = values[index];
-      if (first !== EMPTY && first === values[index + 1] && first === values[index + 2]) {
-        for (let step = 0; step < RUN; step += 1) {
-          const [row, col] = line[index + step] ?? [0, 0];
-          bad.add(troixKey(row, col));
-        }
-      }
-    }
-    if (line.length >= RUN && line.length % RUN === 0) {
-      const quota = line.length / RUN;
-      for (const mark of TROIX_MARKS) {
-        const hits = line.filter((_, index) => values[index] === mark);
-        if (hits.length > quota) {
-          for (const [row, col] of hits) {
-            bad.add(troixKey(row, col));
-          }
-        }
-      }
+    for (const [row, col] of lineConflicts(grid, line)) {
+      bad.add(troixKey(row, col));
     }
   }
   return bad;
+}
+
+function lineConflicts(
+  grid: ReadonlyArray<string>,
+  line: ReadonlyArray<readonly [number, number]>,
+): Array<readonly [number, number]> {
+  const values = line.map(([row, col]) => cellOf(grid, row, col));
+  const out: Array<readonly [number, number]> = [];
+  for (let index = 0; index + RUN - 1 < values.length; index += 1) {
+    const first = values[index];
+    if (first !== EMPTY && first === values[index + 1] && first === values[index + 2]) {
+      out.push(...line.slice(index, index + RUN));
+    }
+  }
+  if (line.length >= RUN && line.length % RUN === 0) {
+    const quota = line.length / RUN;
+    for (const mark of TROIX_MARKS) {
+      const hits = line.filter((_, index) => values[index] === mark);
+      if (hits.length > quota) {
+        out.push(...hits);
+      }
+    }
+  }
+  return out;
 }
 
 /**
@@ -152,7 +158,7 @@ export function isTroixSolved(day: Readonly<TroixDay>, grid: ReadonlyArray<strin
     return false;
   }
   const keeps = day.grid.every((row, r) =>
-    [...row].every((value, c) => value === EMPTY || cellOf(grid, r, c) === value),
+    row.split("").every((value, c) => value === EMPTY || cellOf(grid, r, c) === value),
   );
   const balanced = lines(grid).every((line) =>
     TROIX_MARKS.every(

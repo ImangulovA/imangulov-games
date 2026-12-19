@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-20",
+    games: ["troix"],
+    id: "troix-launch",
+    text: "Новая игра: Troix. Расставьте X, O и I так, чтобы в каждой строке и каждом столбце их было поровну и нигде не стояло трёх одинаковых подряд. Каждый день новое поле: лёгкие 6×6 и посложнее 9×9.",
+    en: "A new game: Troix. Place X, O and I so that every row and column holds each of them equally often, with never three of a kind in a row. A new grid every day: easy ones are 6×6, harder ones 9×9.",
+  },
+  {
     date: "2026-12-19",
     games: [],
     id: "site-english-devlog",

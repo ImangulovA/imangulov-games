@@ -1,0 +1,61 @@
+import { z } from "zod";
+
+import { troixStateSchema } from "@/lib/games/troix";
+import type { TroixDay, TroixState } from "@/lib/games/troix";
+
+import type { LegacyAdapter } from "./games";
+import type { LegacyJson } from "./storage";
+
+/** Saved grid in the shared day record: `{ grid, done }`, the same shape as this app's state. */
+const oldStateSchema = z.looseObject({
+  done: z.boolean().optional(),
+  grid: z.array(z.string().regex(/^[XOI.]+$/u)).optional(),
+});
+
+/** Result blob of a finished day: `{ won, tier, size }`, like the other logic boards. */
+const oldResultSchema = z.looseObject({
+  won: z.boolean().optional(),
+});
+
+/**
+ * Builds the result blob of a solved day (without `ms`), the shape the results table and the account sync read.
+ *
+ * @param state - Finished state.
+ * @param day - The day played.
+ * @returns The result blob `{ won, tier, size }`.
+ */
+export function troixLegacyResult(state: Readonly<TroixState>, day: Readonly<TroixDay>): LegacyJson {
+  return { size: `${String(day.size)}×${String(day.size)}`, tier: day.difficulty, won: state.done };
+}
+
+/**
+ * troix: the sandbox kept only a solved flag (`troix-solved`), so there are no old days to take in; the adapter writes
+ * the shared day record (`troix_day<N>`) that the results table and the account sync read.
+ */
+export const troixLegacy: LegacyAdapter = {
+  game: "troix",
+  legacyId: "troix",
+  toEntry: (record) => {
+    const parsed = oldStateSchema.safeParse(record.state ?? {});
+    const result = oldResultSchema.safeParse(record.result ?? {});
+    if (!parsed.success || parsed.data.grid === undefined) {
+      return null;
+    }
+    const finished = record.finished === true || (result.success && result.data.won === true);
+    return {
+      finished,
+      state: { done: finished || parsed.data.done === true, grid: parsed.data.grid },
+      summary: finished ? "✓" : "",
+    };
+  },
+  toLegacy: (state, finished, result) => {
+    const parsed = troixStateSchema.safeParse(state);
+    if (!parsed.success) {
+      return null;
+    }
+    return {
+      result: finished ? result : null,
+      state: { done: parsed.data.done, grid: parsed.data.grid },
+    };
+  },
+};
