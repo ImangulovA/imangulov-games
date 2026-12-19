@@ -649,8 +649,10 @@ export function useTutorial(args: TutorialArgs): TutorialView {
 
   let action: ReactNode = null;
   if (play.solved) {
+    // Own keys: React must not turn the clicked «Next» into the next step's submit button, or the click submits it.
     action = (
       <Button
+        key="next"
         fullWidth
         className="kr-bubbles"
         onClick={() => {
@@ -666,7 +668,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     );
   } else if (task.kind === "type" || task.kind === "cells" || task.kind === "islands") {
     action = (
-      <Button type="submit" form={FORM_ID} fullWidth>
+      <Button key="check" type="submit" form={FORM_ID} fullWidth>
         {words.check}
       </Button>
     );
