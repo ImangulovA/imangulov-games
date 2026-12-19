@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-20",
+    games: ["akari"],
+    id: "akari-launch",
+    text: "Новая игра: Akari. Ставьте лампочки так, чтобы осветить все белые клетки, следите, чтобы лампочки не освещали друг друга, и сводите числа в чёрных клетках. Перед первым днём короткое обучение на маленьких полях.",
+    en: "New game: Akari. Place bulbs so every white cell is lit, make sure no bulb lights another, and match the numbers in the black cells. A short tutorial on small boards comes before your first day.",
+  },
+  {
     date: "2026-12-19",
     games: [],
     id: "site-english-devlog",

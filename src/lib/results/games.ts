@@ -147,6 +147,17 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       },
       stats: null,
     },
+    akari: {
+      colsOf: () => null,
+      formatScore: String,
+      lang: "ru",
+      // No legacy adapter yet (`src/lib/legacy/`), so nothing is posted until the games-accounts side knows Akari.
+      legacyId: "akari",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
     "anagram-daily": anagram("anagram", "en", "anagram-daily"),
     anagramma: anagram("ruanagram", "ru", "ru-anagram-daily"),
     battleships: {

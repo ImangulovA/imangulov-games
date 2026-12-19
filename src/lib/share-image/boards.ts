@@ -1,4 +1,5 @@
 import { formatPlayTime } from "@/lib/game/timer";
+import type { AkariDay } from "@/lib/games/akari";
 import type { FleetDay } from "@/lib/games/battleships";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
@@ -8,7 +9,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships",
+  gameId: "train-tracks" | "battleships" | "akari",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -117,6 +118,46 @@ export function fleetCard(input: {
       fleetLabel: en ? "Fleet" : "Флот",
       kind: "fleet",
       rowClues: [...day.rowClues],
+      rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function akariCard(input: {
+  day: Readonly<AkariDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  return {
+    mascot: { game: "akari", mood: "good" },
+    fileName: `akari-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "akari",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "Every cell is lit" : "Всё поле освещено",
+    ),
+    hero: {
+      colClues: [],
+      cols: day.cols,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "akari",
+      rowClues: [],
       rows: day.rows,
     },
   };

@@ -1,3 +1,5 @@
+import akariBad from "@/assets/mascots/akari-bad.webp";
+import akariGood from "@/assets/mascots/akari-good.webp";
 import akrosstihBad from "@/assets/mascots/akrosstih-bad.webp";
 import akrosstihGood from "@/assets/mascots/akrosstih-good.webp";
 import anagrammaBad from "@/assets/mascots/anagramma-bad.webp";
@@ -23,6 +25,7 @@ export interface MascotPoses {
 
 const POSES = new Map<string, MascotPoses>(
   Object.entries({
+    akari: { bad: akariBad, good: akariGood },
     akrosstih: { bad: akrosstihBad, good: akrosstihGood },
     anagramma: { bad: anagrammaBad, good: anagrammaGood },
     "anagram-daily": { bad: anagrammaBad, good: anagrammaGood },

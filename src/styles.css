@@ -1542,6 +1542,59 @@ a.pb-btn:focus-visible {
   background: var(--pb-ok);
   color: var(--pb-on-accent);
 }
+/* Akari: no clue column; black cells carry the numbers, light is the game's pastel. */
+.kr-board--akari {
+  grid-template-columns: repeat(var(--kr-cols), minmax(0, 1fr));
+  max-width: calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-akari__black {
+  display: block;
+  aspect-ratio: 1;
+  background: var(--pb-text);
+  color: var(--pb-paper);
+  box-shadow: inset 0 0 0 0.5px var(--pb-ink-28);
+}
+.kr-akari__black svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kr-akari__black text {
+  fill: currentcolor;
+  font-size: 56px;
+  font-weight: 800;
+}
+.kr-akari__black--full {
+  color: var(--pb-ok);
+}
+.kr-akari__black--bad {
+  background: var(--pb-bad);
+  color: var(--pb-on-accent);
+}
+.kr-akari__cell--lit {
+  background: var(--pb-game-akari);
+}
+.kr-akari__bulb {
+  fill: var(--pb-accent);
+  stroke: var(--pb-text);
+  stroke-width: 5;
+}
+.kr-akari__cell--conflict {
+  background: color-mix(in oklab, var(--pb-bad) 22%, var(--pb-paper));
+}
+.kr-akari__cell--conflict .kr-akari__bulb {
+  fill: var(--pb-bad);
+}
+.kr-akari__dot {
+  fill: var(--pb-muted);
+}
+/* The lesson frames the cell of the next move. */
+.kr-akari__cell--framed {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid var(--pb-accent);
+  outline-offset: -4px;
+}
 /* Кругозор. */
 .kr-card--row {
   flex-direction: row;

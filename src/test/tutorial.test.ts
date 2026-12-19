@@ -16,6 +16,9 @@ function solution(task: Task): TaskInput {
   if (task.kind === "cells") {
     return { kind: "cells", on: task.target };
   }
+  if (task.kind === "akari") {
+    return { kind: "akari", moves: task.moves.length };
+  }
   return { kind: "tiles", word: task.answer };
 }
 

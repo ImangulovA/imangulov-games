@@ -70,13 +70,13 @@ const BATTLESHIP_TIERS = new Map(
 
 /**
  * Picks the difficulty dot the original board games put in their share text (`TIER_EMOJI` in each
- * repo's `app/src/lib/game/index.js`; the two differ only for "master").
+ * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Akari (easy, medium, hard) uses the same dots.
  *
  * @param game - Which board game.
  * @param tier - Difficulty of the day.
  * @returns The emoji, or "" for an unknown tier.
  */
-export function tierEmoji(game: "battleships" | "train-tracks", tier: string): string {
+export function tierEmoji(game: "battleships" | "train-tracks" | "akari", tier: string): string {
   return (game === "battleships" ? BATTLESHIP_TIERS : TRAIN_TIERS).get(tier) ?? "";
 }
 

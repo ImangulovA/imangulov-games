@@ -117,15 +117,36 @@ export interface TilesTask {
   answer: string;
 }
 
+/** One move of a guided Akari board: the framed cell and what it gets. */
+export interface AkariMove {
+  row: number;
+  col: number;
+  mark: "bulb" | "dot";
+  /** Why the move is right, shown once it is made. */
+  why: string;
+}
+
+/** A guided Akari board, as the sandbox tutorial: the player taps the framed cells in order. */
+export interface AkariTask {
+  kind: "akari";
+  /** The field, in the day files' notation (`.` white, `#` black, `0`-`4` numbers). */
+  grid: ReadonlyArray<string>;
+  /** Moves in order. */
+  moves: ReadonlyArray<AkariMove>;
+  /** Line under the board before each move, by what the framed cell gets. */
+  hint: Readonly<Record<AkariMove["mark"], string>>;
+}
+
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask;
+export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | AkariTask;
 
 /** What the player did in a task. */
 export type TaskInput =
   | { kind: "choice"; picked: number }
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
-  | { kind: "tiles"; word: string };
+  | { kind: "tiles"; word: string }
+  | { kind: "akari"; moves: number };
 
 /** One step of a lesson. */
 export interface Step {
@@ -189,6 +210,9 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   }
   if (task.kind === "tiles" && input.kind === "tiles") {
     return plain(task.answer) === plain(input.word);
+  }
+  if (task.kind === "akari" && input.kind === "akari") {
+    return input.moves >= task.moves.length;
   }
   return false;
 }

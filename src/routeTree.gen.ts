@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcrosstikhRouteImport } from './routes/acrosstikh'
+import { Route as AkariRouteImport } from './routes/akari'
 import { Route as AnagramDailyRouteImport } from './routes/anagram-daily'
 import { Route as BattleshipsRouteImport } from './routes/battleships'
 import { Route as Destination_unknownRouteImport } from './routes/destination_unknown'
@@ -23,6 +24,9 @@ import { Route as TrainTracksRouteImport } from './routes/train-tracks'
 import { Route as AcrosstikhArchiveRouteImport } from './routes/acrosstikh_.archive'
 import { Route as AcrosstikhResultsRouteImport } from './routes/acrosstikh_.results'
 import { Route as AcrosstikhStatsRouteImport } from './routes/acrosstikh_.stats'
+import { Route as AkariArchiveRouteImport } from './routes/akari_.archive'
+import { Route as AkariResultsRouteImport } from './routes/akari_.results'
+import { Route as AkariStatsRouteImport } from './routes/akari_.stats'
 import { Route as AnagramDailyArchiveRouteImport } from './routes/anagram-daily_.archive'
 import { Route as AnagramDailyResultsRouteImport } from './routes/anagram-daily_.results'
 import { Route as AnagramDailyStatsRouteImport } from './routes/anagram-daily_.stats'
@@ -58,6 +62,11 @@ const IndexRoute = IndexRouteImport.update({
 const AcrosstikhRoute = AcrosstikhRouteImport.update({
   id: '/acrosstikh',
   path: '/acrosstikh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariRoute = AkariRouteImport.update({
+  id: '/akari',
+  path: '/akari',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnagramDailyRoute = AnagramDailyRouteImport.update({
@@ -118,6 +127,21 @@ const AcrosstikhResultsRoute = AcrosstikhResultsRouteImport.update({
 const AcrosstikhStatsRoute = AcrosstikhStatsRouteImport.update({
   id: '/acrosstikh_/stats',
   path: '/acrosstikh/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariArchiveRoute = AkariArchiveRouteImport.update({
+  id: '/akari_/archive',
+  path: '/akari/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariResultsRoute = AkariResultsRouteImport.update({
+  id: '/akari_/results',
+  path: '/akari/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkariStatsRoute = AkariStatsRouteImport.update({
+  id: '/akari_/stats',
+  path: '/akari/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnagramDailyArchiveRoute = AnagramDailyArchiveRouteImport.update({
@@ -257,6 +281,7 @@ const UStatsRoute = UStatsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
@@ -269,6 +294,9 @@ export interface FileRoutesByFullPath {
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
+  '/akari/archive': typeof AkariArchiveRoute
+  '/akari/results': typeof AkariResultsRoute
+  '/akari/stats': typeof AkariStatsRoute
   '/anagram-daily/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily/results': typeof AnagramDailyResultsRoute
   '/anagram-daily/stats': typeof AnagramDailyStatsRoute
@@ -299,6 +327,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
@@ -311,6 +340,9 @@ export interface FileRoutesByTo {
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
   '/acrosstikh/stats': typeof AcrosstikhStatsRoute
+  '/akari/archive': typeof AkariArchiveRoute
+  '/akari/results': typeof AkariResultsRoute
+  '/akari/stats': typeof AkariStatsRoute
   '/anagram-daily/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily/results': typeof AnagramDailyResultsRoute
   '/anagram-daily/stats': typeof AnagramDailyStatsRoute
@@ -342,6 +374,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/acrosstikh': typeof AcrosstikhRoute
+  '/akari': typeof AkariRoute
   '/anagram-daily': typeof AnagramDailyRoute
   '/battleships': typeof BattleshipsRoute
   '/destination_unknown': typeof Destination_unknownRoute
@@ -354,6 +387,9 @@ export interface FileRoutesById {
   '/acrosstikh_/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh_/results': typeof AcrosstikhResultsRoute
   '/acrosstikh_/stats': typeof AcrosstikhStatsRoute
+  '/akari_/archive': typeof AkariArchiveRoute
+  '/akari_/results': typeof AkariResultsRoute
+  '/akari_/stats': typeof AkariStatsRoute
   '/anagram-daily_/archive': typeof AnagramDailyArchiveRoute
   '/anagram-daily_/results': typeof AnagramDailyResultsRoute
   '/anagram-daily_/stats': typeof AnagramDailyStatsRoute
@@ -386,6 +422,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
@@ -398,6 +435,9 @@ export interface FileRouteTypes {
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
+    | '/akari/archive'
+    | '/akari/results'
+    | '/akari/stats'
     | '/anagram-daily/archive'
     | '/anagram-daily/results'
     | '/anagram-daily/stats'
@@ -428,6 +468,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
@@ -440,6 +481,9 @@ export interface FileRouteTypes {
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
     | '/acrosstikh/stats'
+    | '/akari/archive'
+    | '/akari/results'
+    | '/akari/stats'
     | '/anagram-daily/archive'
     | '/anagram-daily/results'
     | '/anagram-daily/stats'
@@ -470,6 +514,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/acrosstikh'
+    | '/akari'
     | '/anagram-daily'
     | '/battleships'
     | '/destination_unknown'
@@ -482,6 +527,9 @@ export interface FileRouteTypes {
     | '/acrosstikh_/archive'
     | '/acrosstikh_/results'
     | '/acrosstikh_/stats'
+    | '/akari_/archive'
+    | '/akari_/results'
+    | '/akari_/stats'
     | '/anagram-daily_/archive'
     | '/anagram-daily_/results'
     | '/anagram-daily_/stats'
@@ -513,6 +561,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcrosstikhRoute: typeof AcrosstikhRoute
+  AkariRoute: typeof AkariRoute
   AnagramDailyRoute: typeof AnagramDailyRoute
   BattleshipsRoute: typeof BattleshipsRoute
   Destination_unknownRoute: typeof Destination_unknownRoute
@@ -525,6 +574,9 @@ export interface RootRouteChildren {
   AcrosstikhArchiveRoute: typeof AcrosstikhArchiveRoute
   AcrosstikhResultsRoute: typeof AcrosstikhResultsRoute
   AcrosstikhStatsRoute: typeof AcrosstikhStatsRoute
+  AkariArchiveRoute: typeof AkariArchiveRoute
+  AkariResultsRoute: typeof AkariResultsRoute
+  AkariStatsRoute: typeof AkariStatsRoute
   AnagramDailyArchiveRoute: typeof AnagramDailyArchiveRoute
   AnagramDailyResultsRoute: typeof AnagramDailyResultsRoute
   AnagramDailyStatsRoute: typeof AnagramDailyStatsRoute
@@ -567,6 +619,13 @@ declare module '@tanstack/react-router' {
       path: '/acrosstikh'
       fullPath: '/acrosstikh'
       preLoaderRoute: typeof AcrosstikhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari': {
+      id: '/akari'
+      path: '/akari'
+      fullPath: '/akari'
+      preLoaderRoute: typeof AkariRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anagram-daily': {
@@ -651,6 +710,27 @@ declare module '@tanstack/react-router' {
       path: '/acrosstikh/stats'
       fullPath: '/acrosstikh/stats'
       preLoaderRoute: typeof AcrosstikhStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/archive': {
+      id: '/akari_/archive'
+      path: '/akari/archive'
+      fullPath: '/akari/archive'
+      preLoaderRoute: typeof AkariArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/results': {
+      id: '/akari_/results'
+      path: '/akari/results'
+      fullPath: '/akari/results'
+      preLoaderRoute: typeof AkariResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akari_/stats': {
+      id: '/akari_/stats'
+      path: '/akari/stats'
+      fullPath: '/akari/stats'
+      preLoaderRoute: typeof AkariStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/anagram-daily_/archive': {
@@ -841,6 +921,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcrosstikhRoute: AcrosstikhRoute,
+  AkariRoute: AkariRoute,
   AnagramDailyRoute: AnagramDailyRoute,
   BattleshipsRoute: BattleshipsRoute,
   Destination_unknownRoute: Destination_unknownRoute,
@@ -853,6 +934,9 @@ const rootRouteChildren: RootRouteChildren = {
   AcrosstikhArchiveRoute: AcrosstikhArchiveRoute,
   AcrosstikhResultsRoute: AcrosstikhResultsRoute,
   AcrosstikhStatsRoute: AcrosstikhStatsRoute,
+  AkariArchiveRoute: AkariArchiveRoute,
+  AkariResultsRoute: AkariResultsRoute,
+  AkariStatsRoute: AkariStatsRoute,
   AnagramDailyArchiveRoute: AnagramDailyArchiveRoute,
   AnagramDailyResultsRoute: AnagramDailyResultsRoute,
   AnagramDailyStatsRoute: AnagramDailyStatsRoute,
