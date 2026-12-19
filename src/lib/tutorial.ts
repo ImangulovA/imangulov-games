@@ -117,15 +117,49 @@ export interface TilesTask {
   answer: string;
 }
 
+/** One cell the Kakuro lesson highlights, with the digit it takes and why. */
+export interface KakuroTarget {
+  /** Row. */
+  r: number;
+  /** Column. */
+  c: number;
+  /** The digit. */
+  d: number;
+  /** Why the digit goes there; said once it is entered. */
+  why: string;
+  /** Said when the cell is highlighted, instead of the general prompt. */
+  ask?: string;
+  /** The digit is part of a trial: it is drawn apart and wiped by a reset. */
+  probe?: boolean;
+  /** The digit shows that the trial fails. */
+  clash?: boolean;
+  /** The digit ends a failed trial: the trial digits are wiped and their pencil marks come back. */
+  reset?: boolean;
+}
+
+/** A Kakuro board where the player enters digits in the highlighted cells, one after another. */
+export interface KakuroTask {
+  kind: "kakuro";
+  /** Cells: null for black, 0 for white, an object for a clue. */
+  cells: ReadonlyArray<ReadonlyArray<null | 0 | { down: number | null; right: number | null }>>;
+  /** Printed digits: row, column, digit. */
+  givens: ReadonlyArray<readonly [number, number, number]>;
+  /** Pencil marks at the start, by `row,col`. */
+  marks: Readonly<Record<string, string>>;
+  /** The cells to fill, in order. */
+  targets: ReadonlyArray<KakuroTarget>;
+}
+
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask;
+export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | KakuroTask;
 
 /** What the player did in a task. */
 export type TaskInput =
   | { kind: "choice"; picked: number }
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
-  | { kind: "tiles"; word: string };
+  | { kind: "tiles"; word: string }
+  | { kind: "kakuro"; entered: ReadonlyArray<number> };
 
 /** One step of a lesson. */
 export interface Step {
@@ -189,6 +223,12 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   }
   if (task.kind === "tiles" && input.kind === "tiles") {
     return plain(task.answer) === plain(input.word);
+  }
+  if (task.kind === "kakuro" && input.kind === "kakuro") {
+    return (
+      input.entered.length === task.targets.length &&
+      task.targets.every((target, index) => target.d === input.entered[index])
+    );
   }
   return false;
 }

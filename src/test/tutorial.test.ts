@@ -16,6 +16,9 @@ function solution(task: Task): TaskInput {
   if (task.kind === "cells") {
     return { kind: "cells", on: task.target };
   }
+  if (task.kind === "kakuro") {
+    return { entered: task.targets.map((target) => target.d), kind: "kakuro" };
+  }
   return { kind: "tiles", word: task.answer };
 }
 
