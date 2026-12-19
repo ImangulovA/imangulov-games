@@ -198,6 +198,17 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       scoreOf: () => null,
       stats: { api: "https://train-tracks-stats.ru-catfishing.workers.dev", game: "train-tracks" },
     },
+    // New here, with no original platform record: time only, as the other board games; no stats Worker.
+    "star-battle": {
+      colsOf: () => null,
+      formatScore: String,
+      lang: "ru",
+      legacyId: "star-battle",
+      outcomeOf: defaultOutcome,
+      scoreLabel: null,
+      scoreOf: () => null,
+      stats: null,
+    },
   } satisfies Record<string, ResultsGame>),
 );
 

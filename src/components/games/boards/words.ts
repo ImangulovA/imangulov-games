@@ -1,5 +1,6 @@
 import type { Lang } from "@/lib/lang";
 import type { CellKind } from "@/lib/games/battleships";
+import type { StarMark } from "@/lib/games/star-battle";
 import type { Side } from "@/lib/games/train-tracks";
 
 /** Words both boards share. */
@@ -53,6 +54,18 @@ export interface FleetWords extends BoardWords {
   shipOf: (size: number, done: boolean) => string;
   shipTool: string;
   waterTool: string;
+}
+
+/** Words of «Звёздная битва» / Star Battle. */
+export interface StarWords extends BoardWords {
+  rules: ReadonlyArray<string>;
+  marks: Readonly<Record<StarMark, string>>;
+  /** Added to the name of a cell in conflict. */
+  badSuffix: string;
+  intro: string;
+  /** How to mark cells, under the board. */
+  hint: string;
+  solved: string;
 }
 
 const RU_BOARD: BoardWords = {
@@ -176,6 +189,42 @@ const EN_FLEET: FleetWords = {
   waterTool: "Water",
 };
 
+// Texts of the prototype (logic-puzzles/star-battle/index.html: t-list-intro, t-play-hint), with the tap order
+// written as the prototype's code cycles it (`cycle`: nothing, star, dot).
+const RU_STARS: StarWords = {
+  ...RU_BOARD,
+  badSuffix: ", конфликт",
+  hint: "Нажатие по кругу: пусто, звезда, точка. Правая кнопка или долгое нажатие: точка. Красным подсвечены конфликты.",
+  intro: "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды, и никакие две не касаются, даже по диагонали.",
+  marks: { dot: "точка", empty: "пусто", star: "звезда" },
+  rules: [
+    "Расставьте звёзды: в каждой строке, столбце и области по 2 звезды.",
+    "Никакие две звезды не касаются, даже по диагонали.",
+    "Нажатие меняет клетку по кругу: пусто, звезда, точка. Точка значит «здесь звезды нет».",
+    "Правая кнопка мыши или долгое нажатие ставит или снимает точку.",
+    "Красным подсвечены конфликты: звёзды касаются или в ряду или области их больше двух.",
+    "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку, X ставит точку.",
+  ],
+  solved: "⭐ Решено! Все звёзды на местах.",
+};
+
+const EN_STARS: StarWords = {
+  ...EN_BOARD,
+  badSuffix: ", conflict",
+  hint: "Each click cycles through: empty, star, dot. Right button or long press: dot. Conflicts are highlighted in red.",
+  intro: "Place the stars: 2 in every row, column and region, and no two touch, even diagonally.",
+  marks: { dot: "dot", empty: "empty", star: "star" },
+  rules: [
+    "Place the stars: 2 in every row, column and region.",
+    "No two stars touch, not even diagonally.",
+    "A click cycles the cell through: empty, star, dot. A dot means no star here.",
+    "Right click or a long press sets or clears a dot.",
+    "Conflicts are highlighted in red: stars that touch, or more than two in a line or region.",
+    "With a keyboard: arrows move between cells, Space or Enter change the mark, X sets a dot.",
+  ],
+  solved: "⭐ Solved! All stars are in place.",
+};
+
 /**
  * Words of Train Tracks in a language.
  *
@@ -194,4 +243,14 @@ export function tracksWords(lang: Lang): TracksWords {
  */
 export function fleetWords(lang: Lang): FleetWords {
   return lang === "en" ? EN_FLEET : RU_FLEET;
+}
+
+/**
+ * Words of Star Battle in a language.
+ *
+ * @param lang - Language of the game.
+ * @returns The words.
+ */
+export function starWords(lang: Lang): StarWords {
+  return lang === "en" ? EN_STARS : RU_STARS;
 }

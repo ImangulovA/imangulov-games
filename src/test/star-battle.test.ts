@@ -97,7 +97,7 @@ describe("Star Battle rules, as the sandbox prototype", () => {
     const day = dayOne();
     let state = newStarState(day);
     const stars = solutionMarks(day).flatMap((line, row) =>
-      [...line].flatMap((char, col) => (char === "*" ? [[row, col] as const] : [])),
+      line.split("").flatMap((char, col) => (char === "*" ? [[row, col] as const] : [])),
     );
     for (const cell of stars) {
       expect(state.done).toBe(false);

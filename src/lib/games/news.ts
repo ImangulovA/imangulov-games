@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-20",
+    games: [],
+    id: "star-battle-launch",
+    text: "Новая игра «Звёздная битва»: расставьте по две звезды в каждой строке, столбце и области так, чтобы никакие две не касались, даже углами. Перед первой головоломкой есть короткое обучение на маленьких полях.",
+    en: "New game: Star Battle. Place two stars in every row, column and region so that no two touch, not even at the corners. A short tutorial on small boards comes before your first puzzle.",
+  },
+  {
     date: "2026-12-19",
     games: [],
     id: "site-english-devlog",

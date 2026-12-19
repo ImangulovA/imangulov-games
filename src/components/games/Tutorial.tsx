@@ -8,6 +8,10 @@ import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
 import { RailPiece } from "@/components/games/boards/Rail";
 import type { RailSide } from "@/components/games/boards/Rail";
+import { StarGrid } from "@/components/games/boards/StarGrid";
+import { checkStars, cycledMark, dottedMark, markAt, withMark } from "@/lib/games/star-battle";
+import type { StarMark } from "@/lib/games/star-battle";
+import { cellKey } from "@/lib/games/train-tracks";
 import {
   answerText,
   cellClues,
@@ -16,8 +20,9 @@ import {
   railDrag,
   railDragAdds,
   railSides,
+  starsAnswer,
 } from "@/lib/tutorial";
-import type { CellsTask, Lesson, Step, TaskInput, TilesTask } from "@/lib/tutorial";
+import type { CellsTask, Lesson, StarsTask, Step, TaskInput, TilesTask } from "@/lib/tutorial";
 
 const FORM_ID = "tutorial-form";
 const PERCENT = 100;
@@ -52,6 +57,8 @@ export interface TutorialWords {
   given: string;
   /** Said when a fixed cell of a rail board is tapped: how rails are laid. */
   drag: string;
+  /** Names of the marks of a Star Battle board. */
+  starMarks: Readonly<Record<StarMark, string>>;
 }
 
 /** Russian words of the lesson. */
@@ -66,6 +73,7 @@ export const RU_TUTORIAL: TutorialWords = {
   right: "Верно",
   shown: "Верный ответ:",
   skip: "Пропустить обучение",
+  starMarks: { dot: "точка", empty: "пусто", star: "звезда" },
   stepOf: "Шаг {n} из {total}",
   title: "Как играть",
   wrong: "Неверно",
@@ -84,6 +92,7 @@ export const EN_TUTORIAL: TutorialWords = {
   right: "Right",
   shown: "The answer:",
   skip: "Skip the tutorial",
+  starMarks: { dot: "dot", empty: "empty", star: "star" },
   stepOf: "Step {n} of {total}",
   title: "How to play",
   wrong: "Wrong",
@@ -101,6 +110,8 @@ interface Play {
   on: ReadonlyArray<number>;
   /** Chosen letters, as indexes into the bank. */
   order: ReadonlyArray<number>;
+  /** Marks of a Star Battle board. */
+  marks: ReadonlyArray<string>;
   /** Whether the step is done. */
   solved: boolean;
   /** Whether the last try was right; null before any try. */
@@ -120,6 +131,7 @@ function fresh(index: number, step: Step | undefined): Play {
     note: "",
     verdict: "",
     ok: null,
+    marks: step?.task.kind === "stars" ? step.task.pre : [],
     on: step?.task.kind === "cells" ? step.task.fixed : [],
     order: [],
     picked: null,
@@ -267,6 +279,52 @@ function Board(props: {
   );
 }
 
+/**
+ * A Star Battle board of the lesson: the game's board and input; the asked cells stay highlighted until marked, as
+ * in the prototype's onboarding.
+ *
+ * @param props - The step and its marks.
+ * @param props.task - The step.
+ * @param props.marks - Current marks.
+ * @param props.locked - Whether the step is over.
+ * @param props.words - Words of the lesson.
+ * @param props.onMarks - Called with the new marks.
+ * @returns The board.
+ */
+function StarsBoard(props: {
+  task: StarsTask;
+  marks: ReadonlyArray<string>;
+  locked: boolean;
+  words: TutorialWords;
+  onMarks: (marks: ReadonlyArray<string>) => void;
+}): ReactElement {
+  const { task, marks, locked, words, onMarks } = props;
+  const targets = new Set(
+    locked
+      ? []
+      : task.targets
+          .filter((target) => markAt(marks, target.row, target.col) !== target.mark)
+          .map((target) => cellKey(target.row, target.col)),
+  );
+  return (
+    <StarGrid
+      regions={task.regions}
+      marks={marks}
+      bad={checkStars(task, marks).bad}
+      targets={targets}
+      locked={locked}
+      label={words.title}
+      cellLabel={(row, col, mark) =>
+        `${words.cell.replace("{row}", String(row)).replace("{col}", String(col))}: ${words.starMarks[mark]}`
+      }
+      onInput={(row, col, kind) => {
+        const mark = markAt(marks, row, col);
+        onMarks(withMark(marks, [row, col], kind === "cycle" ? cycledMark(mark) : dottedMark(mark)));
+      }}
+    />
+  );
+}
+
 function Tiles(props: {
   task: TilesTask;
   order: ReadonlyArray<number>;
@@ -384,6 +442,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         ...next,
         misses,
         note,
+        marks: task.kind === "stars" ? starsAnswer(task) : play.marks,
         ok: false,
         on: task.kind === "cells" ? task.target : play.on,
         solved: true,
@@ -401,6 +460,8 @@ export function useTutorial(args: TutorialArgs): TutorialView {
       settle({ kind: "type", text: play.text }, {});
     } else if (task.kind === "cells") {
       settle({ kind: "cells", on: play.on }, {});
+    } else if (task.kind === "stars") {
+      settle({ kind: "stars", marks: play.marks }, {});
     }
   };
 
@@ -475,6 +536,27 @@ export function useTutorial(args: TutorialArgs): TutorialView {
               setPlay({ ...play, on });
             }}
           />
+        </form>
+      );
+      break;
+    }
+    case "stars": {
+      control = (
+        <form id={FORM_ID} className="kr-stack" onSubmit={submit}>
+          <StarsBoard
+            task={task}
+            marks={play.marks}
+            locked={play.solved}
+            words={words}
+            onMarks={(marks) => {
+              if (checkTask(task, { kind: "stars", marks })) {
+                settle({ kind: "stars", marks }, { marks });
+              } else {
+                setPlay({ ...play, marks });
+              }
+            }}
+          />
+          <p className="pb-caption pb-muted">{task.note}</p>
         </form>
       );
       break;
@@ -565,7 +647,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         {last ? words.play : words.next}
       </Button>
     );
-  } else if (task.kind === "type" || task.kind === "cells") {
+  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "stars") {
     action = (
       <Button type="submit" form={FORM_ID} fullWidth>
         {words.check}

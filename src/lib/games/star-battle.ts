@@ -65,7 +65,9 @@ export function markAt(marks: ReadonlyArray<string>, row: number, col: number): 
  * @returns Region index per cell, row by row.
  */
 export function regionGrid(regions: ReadonlyArray<string>): Array<Array<number>> {
-  return regions.map((line) => [...line].map((char) => char.charCodeAt(0) - REGION_BASE));
+  return regions.map((line) =>
+    Array.from({ length: line.length }, (_, col) => (line.codePointAt(col) ?? REGION_BASE) - REGION_BASE),
+  );
 }
 
 /**

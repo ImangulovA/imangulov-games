@@ -91,9 +91,9 @@ export interface AnagramHero {
   rows: ReadonlyArray<{ label: string; cells: ReadonlyArray<AnagramCell> }>;
 }
 
-/** A board game: the empty grid with its public clues. */
+/** A board game: the empty grid with its public clues (Star Battle: the stars per line). */
 export interface BoardHero {
-  kind: "tracks" | "fleet";
+  kind: "tracks" | "fleet" | "stars";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;

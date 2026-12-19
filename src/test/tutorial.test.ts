@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
 import { EN_GAMES } from "@/lib/lang";
-import { answerText, cellClues, checkTask, railDrag, railDragAdds } from "@/lib/tutorial";
+import { checkStars } from "@/lib/games/star-battle";
+import { answerText, cellClues, checkTask, railDrag, railDragAdds, starsAnswer } from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
 function solution(task: Task): TaskInput {
@@ -15,6 +16,9 @@ function solution(task: Task): TaskInput {
   }
   if (task.kind === "cells") {
     return { kind: "cells", on: task.target };
+  }
+  if (task.kind === "stars") {
+    return { kind: "stars", marks: starsAnswer(task) };
   }
   return { kind: "tiles", word: task.answer };
 }
@@ -44,6 +48,21 @@ describe("интерактивное «Как играть»", () => {
       }
       if (game !== "anagram-daily") {
         expect(en.map((step) => step.task.kind)).toEqual(ru.map((step) => step.task.kind));
+      }
+    }
+  });
+
+  it("звёздная битва: шаг засчитан, когда стоят все нужные отметки, и только тогда", () => {
+    for (const lang of ["ru", "en"]) {
+      for (const step of lessonOf("star-battle", lang)?.steps ?? []) {
+        const { task } = step;
+        if (task.kind !== "stars") {
+          throw new Error("every Star Battle step is a board");
+        }
+        expect(checkTask(task, { kind: "stars", marks: task.pre })).toBe(false);
+        expect(checkTask(task, { kind: "stars", marks: starsAnswer(task) })).toBe(true);
+        // The asked marks never break a rule.
+        expect(checkStars(task, starsAnswer(task)).bad.size).toBe(0);
       }
     }
   });

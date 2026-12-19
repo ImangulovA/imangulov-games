@@ -19,6 +19,7 @@ import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
+import { Route as StarBattleRouteImport } from './routes/star-battle'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
 import { Route as AcrosstikhArchiveRouteImport } from './routes/acrosstikh_.archive'
 import { Route as AcrosstikhResultsRouteImport } from './routes/acrosstikh_.results'
@@ -42,6 +43,9 @@ import { Route as KrugozorStatsRouteImport } from './routes/krugozor_.stats'
 import { Route as RuAnagramDailyArchiveRouteImport } from './routes/ru-anagram-daily_.archive'
 import { Route as RuAnagramDailyResultsRouteImport } from './routes/ru-anagram-daily_.results'
 import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-daily_.stats'
+import { Route as StarBattleArchiveRouteImport } from './routes/star-battle_.archive'
+import { Route as StarBattleResultsRouteImport } from './routes/star-battle_.results'
+import { Route as StarBattleStatsRouteImport } from './routes/star-battle_.stats'
 import { Route as TrainTracksArchiveRouteImport } from './routes/train-tracks_.archive'
 import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
@@ -98,6 +102,11 @@ const PurgatoryRoute = PurgatoryRouteImport.update({
 const RuAnagramDailyRoute = RuAnagramDailyRouteImport.update({
   id: '/ru-anagram-daily',
   path: '/ru-anagram-daily',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleRoute = StarBattleRouteImport.update({
+  id: '/star-battle',
+  path: '/star-battle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainTracksRoute = TrainTracksRouteImport.update({
@@ -218,6 +227,21 @@ const RuAnagramDailyStatsRoute = RuAnagramDailyStatsRouteImport.update({
   path: '/ru-anagram-daily/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StarBattleArchiveRoute = StarBattleArchiveRouteImport.update({
+  id: '/star-battle_/archive',
+  path: '/star-battle/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleResultsRoute = StarBattleResultsRouteImport.update({
+  id: '/star-battle_/results',
+  path: '/star-battle/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StarBattleStatsRoute = StarBattleStatsRouteImport.update({
+  id: '/star-battle_/stats',
+  path: '/star-battle/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainTracksArchiveRoute = TrainTracksArchiveRouteImport.update({
   id: '/train-tracks_/archive',
   path: '/train-tracks/archive',
@@ -265,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
@@ -287,6 +312,9 @@ export interface FileRoutesByFullPath {
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle/archive': typeof StarBattleArchiveRoute
+  '/star-battle/results': typeof StarBattleResultsRoute
+  '/star-battle/stats': typeof StarBattleStatsRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -307,6 +335,7 @@ export interface FileRoutesByTo {
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh/results': typeof AcrosstikhResultsRoute
@@ -329,6 +358,9 @@ export interface FileRoutesByTo {
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle/archive': typeof StarBattleArchiveRoute
+  '/star-battle/results': typeof StarBattleResultsRoute
+  '/star-battle/stats': typeof StarBattleStatsRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -350,6 +382,7 @@ export interface FileRoutesById {
   '/krugozor': typeof KrugozorRoute
   '/purgatory': typeof PurgatoryRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
+  '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
   '/acrosstikh_/archive': typeof AcrosstikhArchiveRoute
   '/acrosstikh_/results': typeof AcrosstikhResultsRoute
@@ -372,6 +405,9 @@ export interface FileRoutesById {
   '/ru-anagram-daily_/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily_/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily_/stats': typeof RuAnagramDailyStatsRoute
+  '/star-battle_/archive': typeof StarBattleArchiveRoute
+  '/star-battle_/results': typeof StarBattleResultsRoute
+  '/star-battle_/stats': typeof StarBattleStatsRoute
   '/train-tracks_/archive': typeof TrainTracksArchiveRoute
   '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
@@ -394,6 +430,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
@@ -416,6 +453,9 @@ export interface FileRouteTypes {
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
+    | '/star-battle/archive'
+    | '/star-battle/results'
+    | '/star-battle/stats'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -436,6 +476,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/acrosstikh/archive'
     | '/acrosstikh/results'
@@ -458,6 +499,9 @@ export interface FileRouteTypes {
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
+    | '/star-battle/archive'
+    | '/star-battle/results'
+    | '/star-battle/stats'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -478,6 +522,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/purgatory'
     | '/ru-anagram-daily'
+    | '/star-battle'
     | '/train-tracks'
     | '/acrosstikh_/archive'
     | '/acrosstikh_/results'
@@ -500,6 +545,9 @@ export interface FileRouteTypes {
     | '/ru-anagram-daily_/archive'
     | '/ru-anagram-daily_/results'
     | '/ru-anagram-daily_/stats'
+    | '/star-battle_/archive'
+    | '/star-battle_/results'
+    | '/star-battle_/stats'
     | '/train-tracks_/archive'
     | '/train-tracks_/results'
     | '/train-tracks_/stats'
@@ -521,6 +569,7 @@ export interface RootRouteChildren {
   KrugozorRoute: typeof KrugozorRoute
   PurgatoryRoute: typeof PurgatoryRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
+  StarBattleRoute: typeof StarBattleRoute
   TrainTracksRoute: typeof TrainTracksRoute
   AcrosstikhArchiveRoute: typeof AcrosstikhArchiveRoute
   AcrosstikhResultsRoute: typeof AcrosstikhResultsRoute
@@ -543,6 +592,9 @@ export interface RootRouteChildren {
   RuAnagramDailyArchiveRoute: typeof RuAnagramDailyArchiveRoute
   RuAnagramDailyResultsRoute: typeof RuAnagramDailyResultsRoute
   RuAnagramDailyStatsRoute: typeof RuAnagramDailyStatsRoute
+  StarBattleArchiveRoute: typeof StarBattleArchiveRoute
+  StarBattleResultsRoute: typeof StarBattleResultsRoute
+  StarBattleStatsRoute: typeof StarBattleStatsRoute
   TrainTracksArchiveRoute: typeof TrainTracksArchiveRoute
   TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
@@ -623,6 +675,13 @@ declare module '@tanstack/react-router' {
       path: '/ru-anagram-daily'
       fullPath: '/ru-anagram-daily'
       preLoaderRoute: typeof RuAnagramDailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle': {
+      id: '/star-battle'
+      path: '/star-battle'
+      fullPath: '/star-battle'
+      preLoaderRoute: typeof StarBattleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/train-tracks': {
@@ -786,6 +845,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuAnagramDailyStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/star-battle_/archive': {
+      id: '/star-battle_/archive'
+      path: '/star-battle/archive'
+      fullPath: '/star-battle/archive'
+      preLoaderRoute: typeof StarBattleArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle_/results': {
+      id: '/star-battle_/results'
+      path: '/star-battle/results'
+      fullPath: '/star-battle/results'
+      preLoaderRoute: typeof StarBattleResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/star-battle_/stats': {
+      id: '/star-battle_/stats'
+      path: '/star-battle/stats'
+      fullPath: '/star-battle/stats'
+      preLoaderRoute: typeof StarBattleStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/train-tracks_/archive': {
       id: '/train-tracks_/archive'
       path: '/train-tracks/archive'
@@ -849,6 +929,7 @@ const rootRouteChildren: RootRouteChildren = {
   KrugozorRoute: KrugozorRoute,
   PurgatoryRoute: PurgatoryRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
+  StarBattleRoute: StarBattleRoute,
   TrainTracksRoute: TrainTracksRoute,
   AcrosstikhArchiveRoute: AcrosstikhArchiveRoute,
   AcrosstikhResultsRoute: AcrosstikhResultsRoute,
@@ -871,6 +952,9 @@ const rootRouteChildren: RootRouteChildren = {
   RuAnagramDailyArchiveRoute: RuAnagramDailyArchiveRoute,
   RuAnagramDailyResultsRoute: RuAnagramDailyResultsRoute,
   RuAnagramDailyStatsRoute: RuAnagramDailyStatsRoute,
+  StarBattleArchiveRoute: StarBattleArchiveRoute,
+  StarBattleResultsRoute: StarBattleResultsRoute,
+  StarBattleStatsRoute: StarBattleStatsRoute,
   TrainTracksArchiveRoute: TrainTracksArchiveRoute,
   TrainTracksResultsRoute: TrainTracksResultsRoute,
   TrainTracksStatsRoute: TrainTracksStatsRoute,

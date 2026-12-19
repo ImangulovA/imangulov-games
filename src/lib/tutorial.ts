@@ -1,3 +1,5 @@
+import { markAt, withMark } from "@/lib/games/star-battle";
+
 /** A task where the player picks one option; `correct` is null when every option teaches something. */
 export interface ChoiceTask {
   kind: "choice";
@@ -117,15 +119,47 @@ export interface TilesTask {
   answer: string;
 }
 
+/**
+ * A small Star Battle board (sandbox `logic-puzzles/star-battle/onboarding.json`): the player puts the asked marks,
+ * with the game's own input; other marks do not matter.
+ */
+export interface StarsTask {
+  kind: "stars";
+  /** One string per row; letters name the regions. */
+  regions: ReadonlyArray<string>;
+  /** Stars per row, column and region. */
+  stars: number;
+  /** Marks from the start, one string per row: `*` star, `x` dot, `_` nothing. */
+  pre: ReadonlyArray<string>;
+  /** The marks the step asks for. */
+  targets: ReadonlyArray<{ row: number; col: number; mark: "star" | "dot" }>;
+  /** Line under the board: how to mark, and how the lesson differs from the real puzzles. */
+  note: string;
+}
+
+/**
+ * The board of a Star Battle step with every asked mark in place.
+ *
+ * @param task - The step.
+ * @returns Rows of marks.
+ */
+export function starsAnswer(task: Readonly<StarsTask>): ReadonlyArray<string> {
+  return task.targets.reduce<ReadonlyArray<string>>(
+    (marks, target) => withMark(marks, [target.row, target.col], target.mark),
+    task.pre,
+  );
+}
+
 /** One small thing the player does in a lesson. */
-export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask;
+export type Task = ChoiceTask | TypeTask | CellsTask | TilesTask | StarsTask;
 
 /** What the player did in a task. */
 export type TaskInput =
   | { kind: "choice"; picked: number }
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
-  | { kind: "tiles"; word: string };
+  | { kind: "tiles"; word: string }
+  | { kind: "stars"; marks: ReadonlyArray<string> };
 
 /** One step of a lesson. */
 export interface Step {
@@ -189,6 +223,11 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
   }
   if (task.kind === "tiles" && input.kind === "tiles") {
     return plain(task.answer) === plain(input.word);
+  }
+  if (task.kind === "stars" && input.kind === "stars") {
+    return task.targets.every(
+      (target) => markAt(input.marks, target.row, target.col) === target.mark,
+    );
   }
   return false;
 }

@@ -1,5 +1,6 @@
 import { formatPlayTime } from "@/lib/game/timer";
 import type { FleetDay } from "@/lib/games/battleships";
+import type { StarDay } from "@/lib/games/star-battle";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -8,7 +9,7 @@ import { daySubtitle, leaderLabel, shareLink } from "./common";
 import type { ShareCard } from "./types";
 
 function boardFrame(
-  gameId: "train-tracks" | "battleships",
+  gameId: "train-tracks" | "battleships" | "star-battle",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -118,6 +119,48 @@ export function fleetCard(input: {
       kind: "fleet",
       rowClues: [...day.rowClues],
       rows: day.rows,
+    },
+  };
+}
+
+/**
+ * The result picture of a solved Star Battle day: the time and the empty board with the number of stars per row and
+ * column; no star positions.
+ *
+ * @param input - What the end screen knows.
+ * @param input.day - The puzzle.
+ * @param input.dayIndex - Day index.
+ * @param input.elapsedMs - Play time, 0 when unknown.
+ * @param input.lang - Language of the picture; Russian when left out.
+ * @param input.leading - Whether the player tops the table of the day so far.
+ * @returns The picture's data.
+ */
+export function starsCard(input: {
+  day: Readonly<StarDay>;
+  dayIndex: number;
+  elapsedMs: number;
+  lang?: Lang;
+  leading: boolean;
+}): ShareCard {
+  const { day } = input;
+  const line = Array.from({ length: day.size }, () => day.stars);
+  return {
+    mascot: { game: "star-battle", mood: "good" },
+    fileName: `star-battle-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "star-battle",
+      { ...input, cols: day.size, rows: day.size },
+      input.lang === "en" ? "All stars are in place" : "Все звёзды на местах",
+    ),
+    hero: {
+      colClues: line,
+      cols: day.size,
+      exits: [],
+      fleet: [],
+      fleetLabel: "",
+      kind: "stars",
+      rowClues: line,
+      rows: day.size,
     },
   };
 }
