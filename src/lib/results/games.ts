@@ -204,6 +204,12 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       formatScore: String,
       lang: "ru",
       legacyId: "nurikabe",
+    // Какуро keeps no legacy record yet (no adapter in `src/lib/legacy`), so its tables stay empty until one exists.
+    kakuro: {
+      colsOf: () => null,
+      formatScore: String,
+      lang: "ru",
+      legacyId: "kakuro",
       outcomeOf: defaultOutcome,
       scoreLabel: null,
       scoreOf: () => null,

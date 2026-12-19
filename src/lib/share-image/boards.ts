@@ -5,6 +5,7 @@ import type { TroixDay } from "@/lib/games/troix";
 import { clueAt } from "@/lib/games/nurikabe";
 import type { NurikabeDay } from "@/lib/games/nurikabe";
 import type { StarDay } from "@/lib/games/star-battle";
+import type { KakuroDay } from "@/lib/games/kakuro";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -17,6 +18,7 @@ function boardFrame(
   gameId: "train-tracks" | "battleships" | "akari",
   gameId: "train-tracks" | "battleships" | "nurikabe",
   gameId: "train-tracks" | "battleships" | "star-battle",
+  gameId: "train-tracks" | "battleships" | "kakuro",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -136,6 +138,7 @@ export function fleetCard(input: {
  * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
  * The result picture of a solved Star Battle day: the time and the empty board with the number of stars per row and
  * column; no star positions.
+ * The result picture of a solved Kakuro day: the time, the grid size and the mascot; no sums, no digits.
  *
  * @param input - What the end screen knows.
  * @param input.day - The puzzle.
@@ -153,6 +156,8 @@ export function islandsCard(input: {
   day: Readonly<NurikabeDay>;
 export function starsCard(input: {
   day: Readonly<StarDay>;
+export function kakuroCard(input: {
+  day: Readonly<Pick<KakuroDay, "cols" | "rows">>;
   dayIndex: number;
   elapsedMs: number;
   lang?: Lang;
@@ -209,6 +214,12 @@ export function starsCard(input: {
       "nurikabe",
       { ...input, cols: day.cols, rows: day.rows },
       input.lang === "en" ? "The islands are found" : "Острова найдены",
+    mascot: { game: "kakuro", mood: "good" },
+    fileName: `kakuro-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "kakuro",
+      { ...input, cols: day.cols, rows: day.rows },
+      input.lang === "en" ? "All sums match" : "Все суммы сходятся",
     ),
     hero: {
       colClues: [],
@@ -224,6 +235,9 @@ export function starsCard(input: {
       kind: "stars",
       rowClues: line,
       rows: day.size,
+      kind: "kakuro",
+      rowClues: [],
+      rows: day.rows,
     },
   };
 }

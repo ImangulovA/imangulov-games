@@ -38,6 +38,8 @@ function solution(task: Task): TaskInput {
     return { kind: "islands", marks: islandAnswer(task) };
   if (task.kind === "stars") {
     return { kind: "stars", marks: starsAnswer(task) };
+  if (task.kind === "kakuro") {
+    return { entered: task.targets.map((target) => target.d), kind: "kakuro" };
   }
   return { kind: "tiles", word: task.answer };
 }

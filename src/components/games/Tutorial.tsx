@@ -15,6 +15,9 @@ import type { Lang } from "@/lib/lang";
 import { IslandMark } from "@/components/games/boards/IslandMark";
 import { RailPiece } from "@/components/games/boards/Rail";
 import { useIslandPress } from "@/hooks/use-island-press";
+import { KakuroLesson } from "@/components/games/boards/KakuroLesson";
+import { RailPiece } from "@/components/games/boards/Rail";
+import { kakuroWords } from "@/components/games/boards/words";
 import type { RailSide } from "@/components/games/boards/Rail";
 import { StarGrid } from "@/components/games/boards/StarGrid";
 import { checkStars, cycledMark, dottedMark, markAt, withMark } from "@/lib/games/star-battle";
@@ -56,6 +59,8 @@ const SYMBOLS = [".", "X", "O", "I"];
 export interface TutorialWords {
   /** Language of the lesson. */
   lang: Lang;
+  /** Language of the lesson, for the boards that bring their own words. */
+  lang: "ru" | "en";
   /** Title of the lesson, for screen readers. */
   title: string;
   /** Progress line; `{n}` and `{total}` are replaced. */
@@ -740,6 +745,16 @@ export function useTutorial(args: TutorialArgs): TutorialView {
           />
           <p className="pb-caption pb-muted">{task.note}</p>
         </form>
+    case "kakuro": {
+      control = (
+        <KakuroLesson
+          key={play.index}
+          task={task}
+          words={kakuroWords(words.lang)}
+          onSolved={() => {
+            setPlay((current) => ({ ...current, ok: true, solved: true }));
+          }}
+        />
       );
       break;
     }

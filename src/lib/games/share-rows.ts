@@ -79,6 +79,8 @@ const NURIKABE_TIERS = new Map(Object.entries({ easy: "🟢", hard: "🟠", medi
  * the three levels of its schedule.
  * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Star Battle has only easy, medium and
  * hard, which read as in both.
+ * repo's `app/src/lib/game/index.js`; the two differ only for "master"). Kakuro (easy, medium, hard; its sandbox has
+ * no share text) takes the Train Tracks dots.
  *
  * @param game - Which board game.
  * @param tier - Difficulty of the day.
@@ -91,6 +93,7 @@ export function tierEmoji(game: "battleships" | "train-tracks" | "nurikabe", tie
     return NURIKABE_TIERS.get(tier) ?? "";
   }
 export function tierEmoji(game: "battleships" | "train-tracks" | "star-battle", tier: string): string {
+export function tierEmoji(game: "battleships" | "train-tracks" | "kakuro", tier: string): string {
   return (game === "battleships" ? BATTLESHIP_TIERS : TRAIN_TIERS).get(tier) ?? "";
 }
 

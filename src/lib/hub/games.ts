@@ -2,6 +2,8 @@ import akariGood from "@/assets/mascots/akari-good.webp";
 import akrosstih from "@/design-system/reading-room/assets/akrosstih.webp";
 import anagramma from "@/design-system/reading-room/assets/anagramma.webp";
 import battleships from "@/design-system/reading-room/assets/battleships.webp";
+// The hub illustration of Какуро is its mascot's calm pose until a clay card picture is drawn.
+import kakuro from "@/assets/mascots/kakuro-good.webp";
 import kotoryb from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import krugozor from "@/design-system/reading-room/assets/krugozor.webp";
 import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
@@ -30,6 +32,7 @@ export type GameRoute =
   | "/troix"
   | "/nurikabe"
   | "/star-battle"
+  | "/kakuro"
   | "/ru-anagram-daily"
   | "/anagram-daily"
   | "/akari";
@@ -174,6 +177,21 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/star-battle/",
     route: "/star-battle",
     tagline: "Звёзды в каждой строке, столбце и области, и никакие две не касаются.",
+    anchor: { day: 19, month: 11, year: 2026 },
+    archive: "archive",
+    color: "var(--pb-game-kakuro)",
+    id: "kakuro",
+    illustration: kakuro,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Kakuro",
+      tagline: "A crossword of digits: every run adds up to its sum, with no repeats.",
+    },
+    name: "Какуро",
+    path: "/kakuro/",
+    route: "/kakuro",
+    tagline: "Кроссворд из цифр: суммы в строках и столбцах, без повторов внутри слова.",
   },
   {
     anchor: { day: 3, month: 6, year: 2026 },

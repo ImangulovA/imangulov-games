@@ -1688,6 +1688,189 @@ a.pb-btn:focus-visible {
   z-index: 1;
   outline: 4px solid var(--pb-accent);
   outline-offset: -4px;
+/* Какуро: clue cells carry the sums, white cells take a digit or pencil marks; sizes follow the grid's width. */
+.kr-board.kr-kakuro {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-kakuro .kr-board__grid {
+  grid-column: 1;
+  container-type: inline-size;
+  --kr-kcell: calc(100cqi / var(--kr-cols));
+}
+.kr-kcell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px var(--pb-ink-28);
+  background: transparent;
+  color: var(--pb-text);
+  font: inherit;
+  font-weight: 800;
+  font-size: calc(var(--kr-kcell) * 0.5);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.kr-kcell--black {
+  background: var(--pb-text);
+}
+.kr-kcell--clue {
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      color-mix(in oklab, var(--pb-paper) 45%, transparent) 50%,
+      transparent calc(50% + 0.75px)
+    ),
+    var(--pb-text);
+  color: var(--pb-paper);
+  font-size: calc(var(--kr-kcell) * 0.27);
+}
+.kr-kcell__right {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+}
+.kr-kcell__down {
+  position: absolute;
+  bottom: 8%;
+  left: 10%;
+}
+.kr-kcell--white {
+  cursor: pointer;
+}
+.kr-kcell--white:disabled {
+  color: var(--pb-text);
+  cursor: default;
+}
+.kr-kcell--white:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--pb-text);
+  outline-offset: -3px;
+}
+.kr-kcell--selected {
+  background: color-mix(in oklab, var(--pb-accent) 22%, transparent);
+  box-shadow: inset 0 0 0 2px var(--pb-accent);
+}
+.kr-kcell--target {
+  background: var(--pb-tint);
+  animation: kr-kcell-pulse 1.2s var(--pb-ease) infinite;
+}
+.kr-kcell--given,
+.kr-kcell--given:disabled {
+  color: var(--pb-muted);
+}
+.kr-kcell--probe,
+.kr-kcell--probe:disabled {
+  background: var(--pb-game-kuda-letim);
+  color: color-mix(in oklab, var(--pb-game-star-battle) 30%, var(--pb-text));
+  font-style: italic;
+}
+.kr-kcell--bad,
+.kr-kcell--bad:disabled {
+  background: color-mix(in oklab, var(--pb-bad) 20%, transparent);
+  color: var(--pb-bad);
+}
+.kr-kcell--flash {
+  animation: kr-kcell-flash 0.5s var(--pb-ease);
+}
+.kr-kcell__marks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  color: var(--pb-muted);
+  font-weight: 600;
+  font-size: calc(var(--kr-kcell) * 0.22);
+}
+.kr-kcell__marks > span {
+  display: grid;
+  place-items: center;
+}
+@keyframes kr-kcell-pulse {
+  50% {
+    background: color-mix(in oklab, var(--pb-tint) 45%, transparent);
+  }
+}
+@keyframes kr-kcell-flash {
+  30% {
+    background: color-mix(in oklab, var(--pb-bad) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-kcell--target,
+  .kr-kcell--flash {
+    animation: none;
+  }
+}
+/* The digit pad: big keys for a finger, in two rows on every screen. */
+.kr-pad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-2);
+  width: 100%;
+  max-width: calc(5 * 64px + 4 * var(--pb-space-2));
+}
+.kr-pad__digits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  gap: var(--pb-space-2);
+}
+.kr-pad__key {
+  min-height: 48px;
+  border: 2px solid var(--pb-text);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+  color: var(--pb-text);
+  font: inherit;
+  font-weight: 800;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kr-pad__key:active {
+  background: color-mix(in oklab, var(--pb-accent) 22%, var(--pb-paper));
+}
+.kr-pad__key:focus-visible {
+  outline: 3px solid var(--pb-accent);
+  outline-offset: 2px;
+}
+.kr-pad__key--pencil {
+  color: var(--pb-muted);
+  font-weight: 600;
+  font-style: italic;
+}
+.kr-pad .kr-row > * {
+  flex: 1;
+}
+/* The lesson: the board and, beside it or under it, the message and the pad. */
+.kr-kakuro-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--pb-space-4);
+}
+.kr-kakuro-lesson > .kr-board {
+  --kr-cell-max: 56px;
+  flex: 1 1 calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-kakuro-lesson__side {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+  max-width: calc(5 * var(--kr-pad-key) + 4 * var(--pb-space-2));
+  --kr-pad-key: 64px;
+}
+.kr-kakuro-lesson__msg--ok {
+  color: var(--pb-ok);
+}
+.kr-kakuro-lesson__msg--err {
+  color: var(--pb-bad);
 }
 /* Кругозор. */
 .kr-card--row {

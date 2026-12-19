@@ -8,6 +8,8 @@ import battleshipsBad from "@/assets/mascots/battleships-bad.webp";
 import battleshipsGood from "@/assets/mascots/battleships-good.webp";
 import starBattleBad from "@/assets/mascots/star-battle-bad.webp";
 import starBattleWin from "@/assets/mascots/star-battle-win.webp";
+import kakuroBad from "@/assets/mascots/kakuro-bad.webp";
+import kakuroGood from "@/assets/mascots/kakuro-good.webp";
 import krugozorBad from "@/assets/mascots/krugozor-bad.webp";
 import krugozorGood from "@/assets/mascots/krugozor-good.webp";
 import kudaLetimBad from "@/assets/mascots/kuda-letim-bad.webp";
@@ -36,6 +38,7 @@ const POSES = new Map<string, MascotPoses>(
     anagramma: { bad: anagrammaBad, good: anagrammaGood },
     "anagram-daily": { bad: anagrammaBad, good: anagrammaGood },
     battleships: { bad: battleshipsBad, good: battleshipsGood },
+    kakuro: { bad: kakuroBad, good: kakuroGood },
     kotoryb: { bad: kotorybBad, good: kotorybGood },
     krugozor: { bad: krugozorBad, good: krugozorGood },
     "kuda-letim": { bad: kudaLetimBad, good: kudaLetimGood },

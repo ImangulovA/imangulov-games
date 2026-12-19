@@ -16,6 +16,7 @@ export const EN_GAMES: ReadonlySet<string> = new Set([
   "nurikabe",
 ]);
 export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleships", "star-battle", "anagram-daily"]);
+export const EN_GAMES: ReadonlySet<string> = new Set(["train-tracks", "battleships", "kakuro", "anagram-daily"]);
 
 /** Games whose content is English whatever the site's language. */
 const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
@@ -28,6 +29,7 @@ const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-
 const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily|akari)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|anagram-daily|nurikabe)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|star-battle|anagram-daily)(\/.*)?$/u, /^\/u(\/.*)?$/u];
+const EN_PATHS = [/^\/$/u, /^\/devlog$/u, /^\/(train-tracks|battleships|kakuro|anagram-daily)(\/.*)?$/u, /^\/u(\/.*)?$/u];
 
 /**
  * Reads a stored language.
