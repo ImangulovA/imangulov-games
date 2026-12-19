@@ -1524,6 +1524,100 @@ a.pb-btn:focus-visible {
   stroke-width: 6;
   stroke-linecap: round;
 }
+/* Star Battle: coloured regions with thick borders between them (the prototype's .rb/.bb), stars and dots; a red
+   cell breaks a rule. The board has no clue column. */
+.kr-board--bare {
+  grid-template-columns: repeat(var(--kr-cols), minmax(0, 1fr));
+  max-width: calc(var(--kr-cols) * var(--kr-cell-max));
+}
+.kr-star__grid {
+  -webkit-touch-callout: none;
+}
+.kr-star {
+  --kr-star-n: 0 0 transparent;
+  --kr-star-s: 0 0 transparent;
+  --kr-star-w: 0 0 transparent;
+  --kr-star-e: 0 0 transparent;
+  box-shadow:
+    var(--kr-star-n),
+    var(--kr-star-s),
+    var(--kr-star-w),
+    var(--kr-star-e),
+    inset 0 0 0 0.5px var(--pb-ink-28);
+}
+.kr-star--n {
+  --kr-star-n: inset 0 2px var(--pb-text);
+}
+.kr-star--s {
+  --kr-star-s: inset 0 -2px var(--pb-text);
+}
+.kr-star--w {
+  --kr-star-w: inset 2px 0 var(--pb-text);
+}
+.kr-star--e {
+  --kr-star-e: inset -2px 0 var(--pb-text);
+}
+/* Region colours in the prototype's order: pink, light blue, yellow, green, lilac, orange, teal, grey, lime, blue. */
+.kr-star--r0 {
+  background: var(--pb-game-anagramma);
+}
+.kr-star--r1 {
+  background: var(--pb-game-kuda-letim);
+}
+.kr-star--r2 {
+  background: var(--pb-game-akari);
+}
+.kr-star--r3 {
+  background: var(--pb-game-train-tracks);
+}
+.kr-star--r4 {
+  background: var(--pb-game-krugozor);
+}
+.kr-star--r5 {
+  background: var(--pb-game-akrosstih);
+}
+.kr-star--r6 {
+  background: var(--pb-game-battleships);
+}
+.kr-star--r7 {
+  background: var(--pb-game-nurikabe);
+}
+.kr-star--r8 {
+  background: var(--pb-game-kakuro);
+}
+.kr-star--r9 {
+  background: var(--pb-game-star-battle);
+}
+.kr-star.kr-star--bad {
+  background: color-mix(in oklab, var(--pb-bad) 40%, var(--pb-paper));
+}
+.kr-star--target {
+  outline: 3px dashed var(--pb-accent);
+  outline-offset: -5px;
+}
+.kr-star__star {
+  fill: var(--pb-text);
+}
+/* On a wide screen the lesson's long step texts leave little height: the small board gets 48px cells and the input
+   note stands beside it, so a step fits one screen. */
+@container (min-width: 1040px) {
+  .kr-star-lesson {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .kr-star-lesson .kr-board--bare {
+    --kr-cell-max: 48px;
+    width: calc(var(--kr-cols) * var(--kr-cell-max));
+  }
+  /* The prototype's step texts run to five lines; a smaller size keeps them and the board on one screen. */
+  .pb-game .pb-game__body .kr-panel:has(.kr-star-lesson) .pb-question {
+    font-size: calc(var(--kr-fs-question) * 0.75);
+  }
+}
+.kr-star__dot {
+  fill: var(--pb-text);
+}
 .kr-fleet {
   display: flex;
   flex-wrap: wrap;

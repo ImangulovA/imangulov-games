@@ -97,6 +97,9 @@ export interface BoardHero {
   kind: "tracks" | "fleet" | "grid";
   kind: "tracks" | "fleet" | "akari";
   kind: "tracks" | "fleet" | "islands";
+/** A board game: the empty grid with its public clues (Star Battle: the stars per line). */
+export interface BoardHero {
+  kind: "tracks" | "fleet" | "stars";
   rows: number;
   cols: number;
   rowClues: ReadonlyArray<number>;

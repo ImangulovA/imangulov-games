@@ -1,0 +1,48 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type { ReactElement } from "react";
+
+import { GameResults } from "@/components/games/GameResults";
+import { daySearchSchema } from "@/lib/game/calendar";
+import { pageText } from "@/lib/lang";
+
+const TITLE = "Таблица дня · Звёздная битва";
+const DESCRIPTION = "Результаты игроков за день: места и время.";
+const EN_TEXT = {
+  description: "Players' results for the day: places and time.",
+  title: "Daily leaderboard · Star Battle",
+};
+
+function ResultsRoute(): ReactElement {
+  const { day } = Route.useSearch();
+  return (
+    <GameResults
+      key={day ?? "today"}
+      game="star-battle"
+      route="/star-battle/results"
+      gameRoute="/star-battle"
+      requestedDay={day}
+    />
+  );
+}
+
+export const Route = createFileRoute("/star-battle_/results")({
+  component: ResultsRoute,
+  head: ({ match }) => {
+    const text = pageText(
+      match.context.storedLang,
+      { description: DESCRIPTION, title: TITLE },
+      EN_TEXT,
+    );
+    return {
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        { content: text.title, property: "og:title" },
+        { content: text.description, property: "og:description" },
+        { content: "website", property: "og:type" },
+        { content: "summary", name: "twitter:card" },
+      ],
+    };
+  },
+  validateSearch: daySearchSchema,
+});

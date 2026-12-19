@@ -7,6 +7,8 @@
  * the copy is out of date. The original repos are looked up next to this one (`../<repo>`) or under `DAYS_SRC`.
  * Которыб days (`game-designer/app/src/lib/days/day<N>.json`) go to `public/days/`. Logic puzzles (Akari) come from
  * the sandbox `logic-puzzles/<game>/daily/schedule.json`, one entry per `day`.
+ * Которыб days (`game-designer/app/src/lib/days/day<N>.json`) go to `public/days/`. The logic puzzles (Star Battle) come
+ * from the sandbox `logic-puzzles/<game>/daily/schedule.json`, one entry per day keyed by its `day`.
  * A file with no day left in the original is reported, never removed. Кругозор pictures (`img: "img/<quiz>/<n>.jpg"`,
  * served by the original from `app/static/img`) are copied to `public/games/krugozor/img` and the paths rewritten to
  * `/games/krugozor/img/...`, so they load on every host; the original's `_z<N>` zoom crops are not copied (the new
@@ -152,6 +154,7 @@ const GAMES = [
     id: "kotoryb",
     read: () => byFile("game-designer", path.join(SOURCE, "game-designer/app/src/lib/days")),
   },
+  { folder: "star-battle", id: "star-battle", read: () => bySchedule("star-battle") },
 ];
 
 function readBytes(file: string): Buffer | null {

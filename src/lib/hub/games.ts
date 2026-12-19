@@ -10,6 +10,8 @@ import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
 import troix from "@/assets/mascots/troix-good.webp";
 // Stand-in until a clay illustration exists: the mascot (art: Tatiana Pridchenko).
 import nurikabe from "@/assets/mascots/nurikabe-good.webp";
+// Stand-in until the card has its own clay illustration: the calm pose of the prototype's mascot.
+import starBattle from "@/assets/mascots/star-battle-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
@@ -27,6 +29,7 @@ export type GameRoute =
   | "/battleships"
   | "/troix"
   | "/nurikabe"
+  | "/star-battle"
   | "/ru-anagram-daily"
   | "/anagram-daily"
   | "/akari";
@@ -155,6 +158,22 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/nurikabe/",
     route: "/nurikabe",
     tagline: "Закрасьте стену так, чтобы вокруг чисел остались острова нужного размера.",
+    // Day 1 of the schedule is 20 December 2026.
+    anchor: { day: 19, month: 11, year: 2026 },
+    archive: "archive",
+    color: "var(--pb-game-star-battle)",
+    id: "star-battle",
+    illustration: starBattle,
+    isNew: true,
+    local: false,
+    en: {
+      name: "Star Battle",
+      tagline: "Stars in every row, column and region, and no two touch.",
+    },
+    name: "Звёздная битва",
+    path: "/star-battle/",
+    route: "/star-battle",
+    tagline: "Звёзды в каждой строке, столбце и области, и никакие две не касаются.",
   },
   {
     anchor: { day: 3, month: 6, year: 2026 },

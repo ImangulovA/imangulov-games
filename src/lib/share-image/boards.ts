@@ -4,6 +4,7 @@ import type { FleetDay } from "@/lib/games/battleships";
 import type { TroixDay } from "@/lib/games/troix";
 import { clueAt } from "@/lib/games/nurikabe";
 import type { NurikabeDay } from "@/lib/games/nurikabe";
+import type { StarDay } from "@/lib/games/star-battle";
 import type { TrackDay } from "@/lib/games/train-tracks";
 import { hubGame, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
@@ -15,6 +16,7 @@ function boardFrame(
   gameId: "train-tracks" | "battleships" | "troix",
   gameId: "train-tracks" | "battleships" | "akari",
   gameId: "train-tracks" | "battleships" | "nurikabe",
+  gameId: "train-tracks" | "battleships" | "star-battle",
   input: {
     dayIndex: number;
     elapsedMs: number;
@@ -132,6 +134,8 @@ export function fleetCard(input: {
  * The result picture of a solved Troix day: the time and the empty grid; no symbols, neither given nor placed.
  * The result picture of a solved Akari day: the time, the board size and the mascot; no bulbs, no numbers.
  * The result picture of a solved Nurikabe day: the time and the empty grid with its numbers; no black cells.
+ * The result picture of a solved Star Battle day: the time and the empty board with the number of stars per row and
+ * column; no star positions.
  *
  * @param input - What the end screen knows.
  * @param input.day - The puzzle.
@@ -147,6 +151,8 @@ export function akariCard(input: {
   day: Readonly<AkariDay>;
 export function islandsCard(input: {
   day: Readonly<NurikabeDay>;
+export function starsCard(input: {
+  day: Readonly<StarDay>;
   dayIndex: number;
   elapsedMs: number;
   lang?: Lang;
@@ -163,6 +169,17 @@ export function islandsCard(input: {
     ),
     hero: {
       colClues: [],
+  const line = Array.from({ length: day.size }, () => day.stars);
+  return {
+    mascot: { game: "star-battle", mood: "good" },
+    fileName: `star-battle-${String(input.dayIndex)}.png`,
+    frame: boardFrame(
+      "star-battle",
+      { ...input, cols: day.size, rows: day.size },
+      input.lang === "en" ? "All stars are in place" : "Все звёзды на местах",
+    ),
+    hero: {
+      colClues: line,
       cols: day.size,
       exits: [],
       fleet: [],
@@ -204,6 +221,9 @@ export function islandsCard(input: {
       numbers,
       rowClues: [],
       rows: day.rows,
+      kind: "stars",
+      rowClues: line,
+      rows: day.size,
     },
   };
 }

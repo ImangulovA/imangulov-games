@@ -100,6 +100,7 @@ function drawWithMascot(
   if (hero.kind === "tracks" || hero.kind === "fleet" || hero.kind === "grid") {
   if (hero.kind === "tracks" || hero.kind === "fleet" || hero.kind === "akari") {
   if (hero.kind === "tracks" || hero.kind === "fleet" || hero.kind === "islands") {
+  if (hero.kind === "tracks" || hero.kind === "fleet" || hero.kind === "stars") {
     drawFrame(context, card.frame, palette);
     drawPicture(context, mascot, { ...HERO, h: HERO.h - 20 });
   } else if (hero.kind === "acrostic") {
