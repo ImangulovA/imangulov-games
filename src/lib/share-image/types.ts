@@ -128,6 +128,27 @@ export interface KrillionerHero {
   top: number;
 }
 
+/** One prompt on the picture with answers: the player's answer, its share and sum, and the column data. */
+export interface KrillionerRow extends KrillionerColumn {
+  /** The player's answer, or «Время вышло». */
+  answer: string;
+  /** Share of players such as «0,3%»; empty when unknown or on a timeout. */
+  share: string;
+  /** Roubles of the prompt, such as «+ 8 000 ₽». */
+  sum: string;
+}
+
+/**
+ * «Кто хочет стать криллионером?» with answers (PURGATORY_PLAN § 6): per played mode a list of numbered rows, the
+ * modes side by side. The one picture that names answers: the player picks it on purpose.
+ */
+export interface KrillionerRowsHero {
+  kind: "krillioner-rows";
+  groups: ReadonlyArray<{ label: string; total: string; rows: ReadonlyArray<KrillionerRow> }>;
+  /** Highest step: a full bar. */
+  top: number;
+}
+
 /** The game-specific middle of a picture. */
 export type ShareHero =
   | KrugozorHero
@@ -136,6 +157,7 @@ export type ShareHero =
   | KotorybHero
   | AnagramHero
   | KrillionerHero
+  | KrillionerRowsHero
   | BoardHero;
 
 /** The game's mascot on the picture: glad after a good day, upset after a bad one. */
@@ -145,7 +167,7 @@ export interface ShareMascot {
   mood: "good" | "bad";
 }
 
-/** Everything one result picture shows. Plain data: no answers, no names of articles or cities. */
+/** Everything one result picture shows. Plain data: no answers, no names of articles or cities (except the Krillioner picture with answers, which the player picks on purpose). */
 export interface ShareCard {
   frame: ShareFrame;
   hero: ShareHero;

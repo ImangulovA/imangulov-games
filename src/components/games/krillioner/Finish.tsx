@@ -136,6 +136,7 @@ export function Finish(props: FinishProps): ReactElement {
   const { day, states, played, onPlay, onAnnounce } = props;
   const holder = useRef<HTMLDivElement>(null);
   const [colors, setColors] = useState<ReadonlyArray<string>>([]);
+  const [withAnswers, setWithAnswers] = useState(false);
   useEffect(() => {
     if (holder.current !== null) {
       setColors(stageColors(holder.current));
@@ -184,8 +185,32 @@ export function Finish(props: FinishProps): ReactElement {
         manual="Скопируйте результат"
         onAnnounce={onAnnounce}
       />
+      <div className="kr-row" role="group" aria-label="Картинка для шеринга">
+        <Button
+          variant="secondary"
+          aria-pressed={!withAnswers}
+          className={withAnswers ? undefined : "kr-solid"}
+          onClick={() => {
+            setWithAnswers(false);
+          }}
+        >
+          Без ответов
+        </Button>
+        <Button
+          variant="secondary"
+          aria-pressed={withAnswers}
+          className={withAnswers ? "kr-solid" : undefined}
+          onClick={() => {
+            setWithAnswers(true);
+          }}
+        >
+          С ответами
+        </Button>
+      </div>
       <ShareImage
-        card={() => krillionerCard({ colors, date: today(), played: results })}
+        card={() =>
+          krillionerCard({ answers: withAnswers, colors, date: today(), played: results })
+        }
         gameColor={GAME_COLOR}
         onAnnounce={onAnnounce}
       />

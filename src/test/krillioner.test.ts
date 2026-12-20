@@ -352,6 +352,46 @@ describe("krillioner picture", () => {
     expect(card.hero).toMatchObject({ kind: "krillioner", top: 15 });
   });
 
+  it("shows the answers, shares and sums on the picture with answers", () => {
+    const answers = rare.map((answer, index) =>
+      Object.assign({}, answer, { share: index === 0 ? 0.003 : null }),
+    );
+    const card = krillionerCard({
+      answers: true,
+      colors: ["red"],
+      date: "21 декабря",
+      played: [
+        { answers, mode: "rare" },
+        {
+          answers: [
+            {
+              canonical: "",
+              golden: false,
+              raw: "",
+              rub: 0,
+              share: null,
+              source: "timeout" as const,
+              step: 0,
+            },
+          ],
+          mode: "common",
+        },
+      ],
+    });
+    expect(card.fileName).toBe("krillioner-1-answers.png");
+    expect(card.frame.headline).toBe("1\u00A0062\u00A0500\u00A0₽");
+    expect(card.hero).toMatchObject({ kind: "krillioner-rows", top: 15 });
+    if (card.hero.kind !== "krillioner-rows") {
+      throw new Error("wrong hero");
+    }
+    const [rareGroup, commonGroup] = card.hero.groups;
+    expect(rareGroup?.rows).toHaveLength(7);
+    expect(rareGroup?.rows[0]).toMatchObject({ answer: "Ответ 0", color: "red", share: "0,3%" });
+    expect(rareGroup?.rows[1]?.share).toBe("");
+    expect(rareGroup?.rows[6]?.golden).toBe(true);
+    expect(commonGroup?.rows[0]).toMatchObject({ answer: "Время вышло", share: "", sum: "0\u00A0₽" });
+  });
+
   it("names no answer", () => {
     const card = krillionerCard({
       colors: [],
