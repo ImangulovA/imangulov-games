@@ -3726,3 +3726,289 @@ a.kr-devlog__tag:hover {
 .kr-island--black:focus-visible {
   outline-color: var(--pb-accent);
 }
+
+/* «Кто хочет стать криллионером?» (purgatory): the road scene, the prompt, the reveal and the results. */
+.kr-krill-scene {
+  --kr-stage: color-mix(in srgb, var(--pb-game-star-battle) 70%, var(--pb-text));
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  border: 1.5px solid var(--pb-text);
+  border-radius: var(--pb-r-md);
+  background: var(--kr-stage);
+  transition: background-color 0.6s var(--pb-ease);
+}
+.kr-krill-scene[data-stage="1"] {
+  --kr-stage: var(--pb-game-kuda-letim);
+}
+.kr-krill-scene[data-stage="2"] {
+  --kr-stage: var(--pb-game-battleships);
+}
+.kr-krill-scene[data-stage="3"] {
+  --kr-stage: var(--pb-game-train-tracks);
+}
+.kr-krill-scene[data-stage="4"] {
+  --kr-stage: var(--pb-game-kakuro);
+}
+.kr-krill-scene[data-stage="5"] {
+  --kr-stage: var(--pb-game-akari);
+}
+.kr-krill-scene[data-stage="6"] {
+  --kr-stage: var(--pb-game-akrosstih);
+}
+.kr-krill-scene[data-stage="7"] {
+  --kr-stage: var(--pb-game-anagramma);
+}
+.kr-krill-scene__road {
+  position: absolute;
+  inset: auto 0 18px;
+  height: 3px;
+  background: var(--pb-text);
+}
+.kr-krill-scene__mark {
+  position: absolute;
+  left: var(--kr-x);
+  top: -5px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--pb-text);
+  border-radius: var(--pb-r-pill);
+  background: var(--pb-paper);
+  translate: -50% 0;
+}
+.kr-krill-scene__mark--passed {
+  background: var(--pb-text);
+}
+.kr-krill-scene__chair {
+  position: absolute;
+  left: var(--kr-x);
+  bottom: 21px;
+  width: calc(44px * var(--kr-scale));
+  translate: -50% 0;
+  color: var(--pb-text);
+  transition:
+    left 0.8s var(--pb-ease),
+    width 0.8s var(--pb-ease);
+}
+.kr-krill-scene__hop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+.kr-krill-scene__fill {
+  fill: var(--pb-paper);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+.kr-krill-scene__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.kr-krill-scene__hop--jump {
+  animation: kr-krill-hop 0.8s var(--pb-ease) 1;
+}
+@keyframes kr-krill-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 calc(-1 * var(--kr-lift));
+  }
+}
+.kr-krill-play {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+}
+.kr-krill-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pb-space-2);
+}
+.kr-krill-clock {
+  min-width: 3.5em;
+  font-size: var(--pb-fs-title);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.kr-krill-clock--low {
+  color: var(--pb-bad);
+}
+.kr-krill-prompt {
+  margin: 0;
+  font-size: var(--pb-fs-question);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.kr-krill-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--pb-space-2);
+  align-items: center;
+}
+.kr-krill-shake {
+  animation: pb-shake 0.3s var(--pb-ease) 1;
+}
+.kr-krill-status {
+  min-height: 1.5em;
+  margin: 0;
+}
+.kr-krill-judging::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: var(--pb-space-2);
+  border: 2px solid var(--pb-text);
+  border-top-color: transparent;
+  border-radius: var(--pb-r-pill);
+  animation: kr-krill-spin 0.8s linear infinite;
+}
+@keyframes kr-krill-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.kr-krill-hint {
+  padding: var(--pb-space-3);
+  border-radius: var(--pb-r-md);
+  background: var(--pb-paper);
+}
+.kr-krill-bank {
+  margin: 0;
+  font-weight: 800;
+}
+.kr-krill-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-1);
+}
+.kr-krill-meter__cells {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 3px;
+}
+.kr-krill-meter__cell {
+  height: 14px;
+  border: 1.5px solid var(--pb-text);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+}
+.kr-krill-meter__cell--on {
+  background: var(--pb-text);
+}
+.kr-krill-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-2);
+}
+.kr-krill-reveal p {
+  margin: 0;
+}
+.kr-krill-reveal__answer {
+  font-size: var(--pb-fs-question);
+  font-weight: 900;
+}
+.kr-krill-reveal__money,
+.kr-krill-total {
+  margin: 0;
+  font-size: var(--pb-fs-title);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.kr-krill-plus {
+  color: var(--pb-ok);
+}
+.kr-krill-minus {
+  color: var(--pb-bad);
+}
+.kr-krill-title {
+  margin: 0;
+  font-weight: 800;
+}
+.kr-krill-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-1);
+}
+.kr-krill-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pb-space-2);
+}
+.kr-krill-cell .kr-badge {
+  margin-left: 0;
+}
+.kr-krill-ask .pb-muted {
+  font-size: var(--pb-fs-label);
+}
+@container (max-width: 699.98px) {
+  .kr-krill-table .kr-table__num,
+  .kr-krill-table th {
+    font-size: var(--pb-fs-label);
+  }
+}
+.kr-krill-note {
+  margin: 0;
+}
+.kr-krill-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-1);
+  margin: 0;
+  padding-left: var(--pb-space-5);
+}
+.kr-krill-mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-2);
+  padding: var(--pb-space-4);
+  border: 1.5px solid var(--pb-text);
+  border-radius: var(--pb-r-lg);
+  background: var(--pb-paper);
+}
+.kr-krill-mode p {
+  margin: 0;
+}
+@container (min-width: 700px) {
+  .kr-krill-scene {
+    height: 136px;
+  }
+  .kr-krill-scene__chair {
+    width: calc(64px * var(--kr-scale));
+  }
+  .kr-krill-prompt,
+  .kr-krill-reveal__answer {
+    font-size: var(--pb-fs-question-web);
+  }
+  .kr-krill-clock,
+  .kr-krill-reveal__money,
+  .kr-krill-total {
+    font-size: var(--pb-fs-title-web);
+  }
+}
+/* The long game name fits the narrow title column of wide screens. */
+@container (min-width: 1040px) {
+  .kr-krill-page .pb-game .pb-game__hero .pb-title {
+    font-size: clamp(26px, 2.3cqi, 34px);
+    overflow-wrap: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-krill-scene,
+  .kr-krill-scene__chair {
+    transition: none;
+  }
+  .kr-krill-scene__hop--jump,
+  .kr-krill-shake,
+  .kr-krill-judging::after {
+    animation: none;
+  }
+}

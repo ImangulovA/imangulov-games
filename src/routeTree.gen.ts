@@ -53,6 +53,7 @@ import { Route as KrugozorStatsRouteImport } from './routes/krugozor_.stats'
 import { Route as NurikabeArchiveRouteImport } from './routes/nurikabe_.archive'
 import { Route as NurikabeResultsRouteImport } from './routes/nurikabe_.results'
 import { Route as NurikabeStatsRouteImport } from './routes/nurikabe_.stats'
+import { Route as PurgatoryKrillionerRouteImport } from './routes/purgatory_.krillioner'
 import { Route as RuAnagramDailyArchiveRouteImport } from './routes/ru-anagram-daily_.archive'
 import { Route as RuAnagramDailyResultsRouteImport } from './routes/ru-anagram-daily_.results'
 import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-daily_.stats'
@@ -293,6 +294,11 @@ const NurikabeStatsRoute = NurikabeStatsRouteImport.update({
   path: '/nurikabe/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PurgatoryKrillionerRoute = PurgatoryKrillionerRouteImport.update({
+  id: '/purgatory_/krillioner',
+  path: '/purgatory/krillioner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuAnagramDailyArchiveRoute = RuAnagramDailyArchiveRouteImport.update({
   id: '/ru-anagram-daily_/archive',
   path: '/ru-anagram-daily/archive',
@@ -418,6 +424,7 @@ export interface FileRoutesByFullPath {
   '/nurikabe/archive': typeof NurikabeArchiveRoute
   '/nurikabe/results': typeof NurikabeResultsRoute
   '/nurikabe/stats': typeof NurikabeStatsRoute
+  '/purgatory/krillioner': typeof PurgatoryKrillionerRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/nurikabe/archive': typeof NurikabeArchiveRoute
   '/nurikabe/results': typeof NurikabeResultsRoute
   '/nurikabe/stats': typeof NurikabeStatsRoute
+  '/purgatory/krillioner': typeof PurgatoryKrillionerRoute
   '/ru-anagram-daily/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily/stats': typeof RuAnagramDailyStatsRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/nurikabe_/archive': typeof NurikabeArchiveRoute
   '/nurikabe_/results': typeof NurikabeResultsRoute
   '/nurikabe_/stats': typeof NurikabeStatsRoute
+  '/purgatory_/krillioner': typeof PurgatoryKrillionerRoute
   '/ru-anagram-daily_/archive': typeof RuAnagramDailyArchiveRoute
   '/ru-anagram-daily_/results': typeof RuAnagramDailyResultsRoute
   '/ru-anagram-daily_/stats': typeof RuAnagramDailyStatsRoute
@@ -607,6 +616,7 @@ export interface FileRouteTypes {
     | '/nurikabe/archive'
     | '/nurikabe/results'
     | '/nurikabe/stats'
+    | '/purgatory/krillioner'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
@@ -669,6 +679,7 @@ export interface FileRouteTypes {
     | '/nurikabe/archive'
     | '/nurikabe/results'
     | '/nurikabe/stats'
+    | '/purgatory/krillioner'
     | '/ru-anagram-daily/archive'
     | '/ru-anagram-daily/results'
     | '/ru-anagram-daily/stats'
@@ -731,6 +742,7 @@ export interface FileRouteTypes {
     | '/nurikabe_/archive'
     | '/nurikabe_/results'
     | '/nurikabe_/stats'
+    | '/purgatory_/krillioner'
     | '/ru-anagram-daily_/archive'
     | '/ru-anagram-daily_/results'
     | '/ru-anagram-daily_/stats'
@@ -794,6 +806,7 @@ export interface RootRouteChildren {
   NurikabeArchiveRoute: typeof NurikabeArchiveRoute
   NurikabeResultsRoute: typeof NurikabeResultsRoute
   NurikabeStatsRoute: typeof NurikabeStatsRoute
+  PurgatoryKrillionerRoute: typeof PurgatoryKrillionerRoute
   RuAnagramDailyArchiveRoute: typeof RuAnagramDailyArchiveRoute
   RuAnagramDailyResultsRoute: typeof RuAnagramDailyResultsRoute
   RuAnagramDailyStatsRoute: typeof RuAnagramDailyStatsRoute
@@ -1123,6 +1136,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NurikabeStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/purgatory_/krillioner': {
+      id: '/purgatory_/krillioner'
+      path: '/purgatory/krillioner'
+      fullPath: '/purgatory/krillioner'
+      preLoaderRoute: typeof PurgatoryKrillionerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ru-anagram-daily_/archive': {
       id: '/ru-anagram-daily_/archive'
       path: '/ru-anagram-daily/archive'
@@ -1282,6 +1302,7 @@ const rootRouteChildren: RootRouteChildren = {
   NurikabeArchiveRoute: NurikabeArchiveRoute,
   NurikabeResultsRoute: NurikabeResultsRoute,
   NurikabeStatsRoute: NurikabeStatsRoute,
+  PurgatoryKrillionerRoute: PurgatoryKrillionerRoute,
   RuAnagramDailyArchiveRoute: RuAnagramDailyArchiveRoute,
   RuAnagramDailyResultsRoute: RuAnagramDailyResultsRoute,
   RuAnagramDailyStatsRoute: RuAnagramDailyStatsRoute,
