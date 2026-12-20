@@ -22,6 +22,7 @@ import {
   stem,
   stepBar,
   timeLeft,
+  signedRub,
   timedOut,
   titleOf,
   tolerance,
@@ -36,12 +37,15 @@ const prompt: Prompt = {
     { a: [], c: "Гоголь", s: 0.02 },
     { a: [], c: "Карамзин", s: 0.01 },
     { a: [], c: "Каразин", s: 0.005 },
+    { a: [], c: "Бальмонт", s: 0.004 },
+    { a: [], c: "Бунин", s: 0.003 },
   ],
   golden: { c: "Гоголь", why: "" },
   id: "t1",
   judgeHint: "",
   note: "",
-  reject: ["толстой"],
+  reject: ["толстой", "косово", "бальзак", "гогель"],
+  rejectWhy: { косово: "спорная территория" },
   strip: ["поэт"],
   text: "Назовите писателя",
 };
@@ -164,14 +168,26 @@ describe("krillioner matching", () => {
   });
 
   it("rejects listed wrong answers and bad lengths without the judge", () => {
-    expect(matchAnswer(prompt, "Толстой")).toEqual({ kind: "reject" });
+    expect(matchAnswer(prompt, "Толстой")).toEqual({ kind: "reject", why: "" });
+    expect(matchAnswer(prompt, "Косово")).toEqual({ kind: "reject", why: "спорная территория" });
     expect(matchAnswer(prompt, "я")).toEqual({ kind: "length", tooShort: true });
     expect(matchAnswer(prompt, "а".repeat(61))).toEqual({ kind: "length", tooShort: false });
   });
 
-  it("forgives typos within tolerance", () => {
+  it("corrects one typo in a 6-letter answer to the list answer", () => {
+    expect(matchAnswer(prompt, "Гоголл")).toEqual({ how: "fuzzy", index: 2, kind: "list" });
     expect(matchAnswer(prompt, "Лермантов")).toEqual({ how: "fuzzy", index: 1, kind: "list" });
-    expect(matchAnswer(prompt, "Гогаль")).toEqual({ how: "fuzzy", index: 2, kind: "list" });
+    const done = scoreAccepted({ fuzzy: true, listIndex: 2, mode: "rare", prompt, raw: "Гоголл" });
+    expect(done.canonical).toBe("Гоголь");
+    expect(done.source).toBe("fuzzy");
+  });
+
+  it("does not accept a typo nearest to a reject entry", () => {
+    expect(matchAnswer(prompt, "Косова")).toEqual({ kind: "reject", why: "спорная территория" });
+    // «бальмон» is one letter from «бальмонт» and three from «бальзак»: the answer is taken.
+    expect(matchAnswer(prompt, "Бальмон")).toEqual({ how: "fuzzy", index: 5, kind: "list" });
+    // «гогаль» is one letter from both «гоголь» and the reject entry «гогель»: a tie is not accepted.
+    expect(matchAnswer(prompt, "Гогаль")).toEqual({ kind: "reject", why: "" });
   });
 
   it("sends a typo close to two answers to the judge", () => {
@@ -182,12 +198,19 @@ describe("krillioner matching", () => {
     expect(stem("пушкина")).toBe("пушкин");
     expect(stem("гоголем")).toBe("гогол");
     expect(stem("нос")).toBe("нос");
-    expect(matchAnswer(prompt, "Лермонтовым")).toEqual({ how: "fuzzy", index: 1, kind: "list" });
+    expect(matchAnswer(prompt, "Лермонтовом")).toEqual({ how: "stem", index: 1, kind: "list" });
     expect(matchAnswer(prompt, "Пушкинами")).toEqual({ how: "stem", index: 0, kind: "list" });
   });
 
   it("leaves unknown answers to the judge", () => {
     expect(matchAnswer(prompt, "Достоевский")).toEqual({ kind: "judge", norm: "достоевский" });
+  });
+});
+
+describe("krillioner money", () => {
+  it("signs sums except zero", () => {
+    expect(signedRub("+", 4000)).toBe("+\u00A04\u00A0000\u00A0₽");
+    expect(signedRub("-", 0)).toBe("0\u00A0₽");
   });
 });
 

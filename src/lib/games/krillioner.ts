@@ -100,6 +100,8 @@ const promptSchema = z.object({
   judgeHint: z.string().optional().default(""),
   note: z.string().optional().default(""),
   reject: z.array(z.string()),
+  /** Short reasons shown under «Не засчитано» for some reject entries, keyed by the entry. */
+  rejectWhy: z.record(z.string(), z.string()).optional().default({}),
   strip: z.array(z.string()),
   text: z.string(),
 });
@@ -115,7 +117,7 @@ export type Prompt = z.infer<typeof promptSchema>;
 export type ListAnswer = z.infer<typeof answerSchema>;
 
 /** Where the verdict on an answer came from. */
-export const sourceSchema = z.enum(["list", "cache", "llm", "fallback", "timeout"]);
+export const sourceSchema = z.enum(["list", "fuzzy", "cache", "llm", "fallback", "timeout"]);
 export type Source = z.infer<typeof sourceSchema>;
 
 const doneSchema = z.object({
@@ -136,7 +138,7 @@ export type DoneAnswer = z.infer<typeof doneSchema>;
 
 /** What a player did in one mode, kept in localStorage (DESIGN § 5.8 item 3). */
 export const modeStateSchema = z.object({
-  /** Index of the current prompt. */
+  /** Index of the shown prompt; its reveal is up while `answers` already holds it; past the last prompt = finished. */
   qi: z.number().int().min(0),
   /** When the current prompt's time runs out, ms since epoch; null before the prompt starts. */
   deadlineAt: z.number().nullable(),
@@ -176,7 +178,49 @@ export function stateKey(mode: Mode): string {
  * @returns True when finished.
  */
 export function isFinished(state: Readonly<ModeState>, prompts: ReadonlyArray<Prompt>): boolean {
-  return state.answers.length >= prompts.length;
+  return state.qi >= prompts.length;
+}
+
+/**
+ * Whether the reveal of the shown prompt is up: the prompt is closed but the player has not moved on.
+ *
+ * @param state - The mode's state.
+ * @returns True during the reveal.
+ */
+export function isRevealed(state: Readonly<ModeState>): boolean {
+  return state.answers.length > state.qi;
+}
+
+/**
+ * Starts the first prompt of a mode.
+ *
+ * @param now - Current time, ms.
+ * @returns The state with the clock running.
+ */
+export function startMode(now: number): ModeState {
+  return { ...newModeState(), deadlineAt: now + PROMPT_SECONDS * 1000 };
+}
+
+/**
+ * Closes the shown prompt with an answer or a timeout; the reveal comes up.
+ *
+ * @param state - The mode's state.
+ * @param done - How the prompt was closed.
+ * @returns The new state.
+ */
+export function closePrompt(state: Readonly<ModeState>, done: Readonly<DoneAnswer>): ModeState {
+  return { ...state, answers: [...state.answers, done], deadlineAt: null, pausedAt: null };
+}
+
+/**
+ * Leaves the reveal for the next prompt, whose clock starts now.
+ *
+ * @param state - The mode's state.
+ * @param now - Current time, ms.
+ * @returns The new state.
+ */
+export function nextPrompt(state: Readonly<ModeState>, now: number): ModeState {
+  return { ...state, deadlineAt: now + PROMPT_SECONDS * 1000, pausedAt: null, qi: state.qi + 1 };
 }
 
 /**
@@ -271,10 +315,13 @@ export function stem(answer: string): string {
     .join(" ");
 }
 
-/** What the client-side check decided (DESIGN § 5.1 steps 1-5). */
+/**
+ * What the client-side check decided (DESIGN § 5.1 steps 1-5, step 4 as changed in BUILD_SPEC § 3): a list answer,
+ * a listed wrong answer with its reason ("" if none), a bad length, or the judge.
+ */
 export type Match =
   | { kind: "list"; index: number; how: "exact" | "fuzzy" | "stem" }
-  | { kind: "reject" }
+  | { kind: "reject"; why: string }
   | { kind: "length"; tooShort: boolean }
   | { kind: "judge"; norm: string };
 
@@ -295,8 +342,70 @@ function uniqueIndex(indexes: ReadonlyArray<number>): number | "none" | "many" {
 }
 
 /**
- * Checks an answer against the prompt's list: normalisation, exact match, rejects, typos with the ambiguity rule,
- * then one-ending stems. What is left goes to the judge.
+ * The reason shown under «Не засчитано» for a reject entry.
+ *
+ * @param prompt - The prompt.
+ * @param entry - The reject entry as the day file has it.
+ * @returns The reason, or "".
+ */
+function rejectWhyOf(prompt: Readonly<Prompt>, entry: string): string {
+  const norm = normalise(entry, prompt.strip);
+  const found = Object.entries(prompt.rejectWhy).find(
+    ([key]) => normalise(key, prompt.strip) === norm,
+  );
+  return found?.[1] ?? "";
+}
+
+/**
+ * Near misses within tolerance (BUILD_SPEC § 3): a reject entry when it is the nearest candidate or ties with the
+ * nearest list answer; else one list answer is taken as typed correctly, and two or more go to the judge.
+ *
+ * @param prompt - The prompt.
+ * @param keys - Normalised keys of each list answer.
+ * @param norm - The normalised answer.
+ * @returns The decision, or null when nothing is near.
+ */
+function nearMiss(
+  prompt: Readonly<Prompt>,
+  keys: ReadonlyArray<ReadonlyArray<string>>,
+  norm: string,
+): Match | null {
+  const allowed = tolerance(norm);
+  if (allowed === 0) {
+    return null;
+  }
+  const near = keys
+    .flatMap((list, index) => {
+      const distance = Math.min(...list.map((key) => levenshtein(key, norm)));
+      return distance <= allowed ? [{ distance, index }] : [];
+    })
+    .toSorted((left, right) => left.distance - right.distance || left.index - right.index);
+  const rejects = prompt.reject
+    .flatMap((entry) => {
+      const distance = levenshtein(normalise(entry, prompt.strip), norm);
+      return distance <= allowed ? [{ distance, entry }] : [];
+    })
+    .toSorted((left, right) => left.distance - right.distance);
+  const [nearestReject] = rejects;
+  const [nearest] = near;
+  if (
+    nearestReject !== undefined &&
+    (nearest === undefined || nearestReject.distance <= nearest.distance)
+  ) {
+    return { kind: "reject", why: rejectWhyOf(prompt, nearestReject.entry) };
+  }
+  if (nearest === undefined) {
+    return null;
+  }
+  return near.length === 1
+    ? { how: "fuzzy", index: nearest.index, kind: "list" }
+    : { kind: "judge", norm };
+}
+
+/**
+ * Checks an answer against the prompt's list: normalisation, exact match and aliases, exact rejects, one-ending
+ * stems, then near misses within the typo tolerance (one list answer near: taken; a reject entry as near: refused).
+ * What is left goes to the judge.
  *
  * @param prompt - The prompt.
  * @param raw - What the player typed.
@@ -313,30 +422,20 @@ export function matchAnswer(prompt: Readonly<Prompt>, raw: string): Match {
   if (exact !== -1) {
     return { how: "exact", index: exact, kind: "list" };
   }
-  if (prompt.reject.some((word) => normalise(word, prompt.strip) === norm)) {
-    return { kind: "reject" };
-  }
-  const allowed = tolerance(norm);
-  if (allowed > 0) {
-    const near = keys.flatMap((list, index) =>
-      list.some((key) => levenshtein(key, norm) <= allowed) ? [index] : [],
-    );
-    const fuzzy = uniqueIndex(near);
-    if (fuzzy === "many") {
-      return { kind: "judge", norm };
-    }
-    if (fuzzy !== "none") {
-      return { how: "fuzzy", index: fuzzy, kind: "list" };
-    }
+  const rejected = prompt.reject.find((entry) => normalise(entry, prompt.strip) === norm);
+  if (rejected !== undefined) {
+    return { kind: "reject", why: rejectWhyOf(prompt, rejected) };
   }
   const root = stem(norm);
   const same = uniqueIndex(
-    keys.flatMap((list, index) => (list.some((key) => stem(key) === root) ? [index] : [])),
+    keys.flatMap((list, index) =>
+      list.some((key) => key === root || stem(key) === root) ? [index] : [],
+    ),
   );
   if (same !== "none" && same !== "many") {
     return { how: "stem", index: same, kind: "list" };
   }
-  return { kind: "judge", norm };
+  return nearMiss(prompt, keys, norm) ?? { kind: "judge", norm };
 }
 
 /**
@@ -453,8 +552,10 @@ export function scoreAccepted(input: {
   raw: string;
   listIndex: number;
   verdict?: Readonly<JudgeVerdict>;
+  /** True when a typo was corrected to the list answer. */
+  fuzzy?: boolean;
 }): DoneAnswer {
-  const { mode, prompt, raw, listIndex, verdict } = input;
+  const { mode, prompt, raw, listIndex, verdict, fuzzy } = input;
   const listed = prompt.answers[listIndex];
   const golden = (canonical: string): boolean =>
     prompt.golden !== null && normalise(prompt.golden.c) === normalise(canonical);
@@ -473,9 +574,12 @@ export function scoreAccepted(input: {
     step,
   });
   if (verdict?.source === "fallback") {
-    return close(1, null, verdict.canonical === "" ? raw : verdict.canonical, "fallback");
+    return close(1, null, raw.trim(), "fallback");
   }
-  const source: Source = verdict === undefined ? "list" : verdict.source;
+  let source: Source = verdict === undefined ? "list" : verdict.source;
+  if (fuzzy === true) {
+    source = "fuzzy";
+  }
   if (listed !== undefined) {
     const step = mode === "rare" ? rareStep(listed.s) : commonStep(listed.s, leaderShare(prompt));
     return close(step, listed.s, listed.c, source);
@@ -582,6 +686,18 @@ export function formatRub(rub: number, space = " "): string {
   const digits = String(Math.round(Math.abs(rub)));
   const groups = digits.replaceAll(/\B(?=(\d{3})+(?!\d))/gu, space);
   return `${rub < 0 ? "-" : ""}${groups}${space}₽`;
+}
+
+/**
+ * Money won or lost on a prompt; nothing won or lost has no sign.
+ *
+ * @param sign - "+" in the rare mode, "-" in the common one.
+ * @param rub - The sum.
+ * @returns Text such as «+ 4 000 ₽» or «0 ₽», with no-break spaces.
+ */
+export function signedRub(sign: "+" | "-", rub: number): string {
+  const sum = formatRub(rub, "\u00A0");
+  return rub === 0 ? sum : `${sign}\u00A0${sum}`;
 }
 
 /**
