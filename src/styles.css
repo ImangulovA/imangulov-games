@@ -3782,6 +3782,11 @@ a.kr-devlog__tag:hover {
   aspect-ratio: 400 / 560;
   overflow: visible;
   translate: -50% 0;
+  transition: bottom var(--kr-ms) cubic-bezier(0.6, 0, 0.2, 1);
+}
+/* At the start the chair stands in the drawn contestant's chair, further back on the set: castors 123 units up. */
+.kr-krill-stage[data-desk="true"] .kr-krill-chair {
+  bottom: calc(100cqh * 123 / 560);
 }
 .kr-krill-chair__jet {
   transform: translateX(0);
@@ -4229,6 +4234,7 @@ a.kr-devlog__tag:hover {
 }
 @media (prefers-reduced-motion: reduce) {
   .kr-krill-road,
+  .kr-krill-chair,
   .kr-krill-ladder {
     transition-duration: 0.01ms;
   }

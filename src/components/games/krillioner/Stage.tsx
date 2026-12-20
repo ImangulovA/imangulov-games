@@ -184,6 +184,7 @@ export function Stage(props: Readonly<StageProps>): ReactElement {
     <div
       className="kr-krill-stage"
       data-phase={phase}
+      data-desk={shown <= 0}
       style={cssVars({ "--kr-ms": `${String(flight)}ms` })}
       aria-hidden="true"
     >
