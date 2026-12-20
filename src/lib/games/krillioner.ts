@@ -1,0 +1,674 @@
+/**
+ * Rules of «Кто хочет стать криллионером?»: the day file, answer matching, steps, money and the share text.
+ * Source of the rules: `rare-answer-game/docs/DESIGN.md` §§ 2, 3.2, 3.4, 3.6, 5.1 and `docs/BUILD_SPEC.md` §§ 1-3.
+ */
+
+import { z } from "zod";
+
+/** Game id: namespaces localStorage keys and the judge's rows; never changes. */
+export const KRILLIONER_ID = "krillioner";
+/** The only day of the purgatory test; there is no calendar anchor yet. */
+export const KRILLIONER_DAY = 1;
+/** Path of the game on the site. */
+export const KRILLIONER_PATH = "/purgatory/krillioner";
+/** Seconds per prompt. */
+export const PROMPT_SECONDS = 30;
+/** Longest pause of the prompt timer while the judge works, ms (DESIGN § 5.5: 1 + 4 + 4 s). */
+export const JUDGE_MAX_MS = 9000;
+/** Highest step. */
+export const TOP_STEP = 15;
+/** Money of the rare mode by step 0..15, in roubles (DESIGN § 3.2). */
+export const LADDER: ReadonlyArray<number> = [
+  0, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16_000, 32_000, 64_000, 125_000, 250_000, 500_000,
+  1_000_000,
+];
+/** Bank the common mode starts with (DESIGN § 3.6). */
+export const COMMON_START = 7_000_000;
+/** Loss for a wrong answer or a timeout in the common mode. */
+export const MISS_LOSS = 1_000_000;
+/** Highest share an answer the judge accepts outside the list can have (DESIGN § 3.2). */
+export const NEW_ANSWER_CAP = 0.025;
+/** Shortest and longest answer after normalisation (DESIGN § 5.1 step 1). */
+export const MIN_LENGTH = 2;
+export const MAX_LENGTH = 60;
+/** How many answers the hint and the timeout line show. */
+export const HINT_SIZE = 3;
+
+/** Lower bounds of the share for steps 1..14 of the rare mode; below the last one is step 15 (DESIGN § 3.2). */
+const RARE_FLOORS: ReadonlyArray<number> = [
+  0.4, 0.25, 0.16, 0.1, 0.063, 0.04, 0.025, 0.016, 0.01, 0.0063, 0.004, 0.0025, 0.0016, 0.001,
+];
+/** Lower bounds of `r` (share / leader share) for steps 14..2 of the common mode; below is step 1 (DESIGN § 3.6). */
+const COMMON_FLOORS: ReadonlyArray<number> = [
+  0.63, 0.4, 0.25, 0.16, 0.1, 0.063, 0.04, 0.025, 0.016, 0.01, 0.0063, 0.004, 0.0025,
+];
+/** Endings cut once from words of 5+ letters, longest first (DESIGN § 5.1 step 5). */
+const ENDINGS: ReadonlyArray<string> = [
+  "ого",
+  "его",
+  "ому",
+  "ему",
+  "ами",
+  "ями",
+  "ом",
+  "ем",
+  "ой",
+  "ей",
+  "ах",
+  "ях",
+  "а",
+  "я",
+  "у",
+  "ю",
+  "е",
+  "и",
+  "ы",
+].toSorted((left, right) => right.length - left.length);
+const STEM_MIN = 5;
+const BARS = "▁▂▃▄▅▆▇█";
+const BAR_LEVELS = 8;
+const MISS_BAR = "·";
+const PERCENT = 100;
+const FUZZY_SHORT = 4;
+const FUZZY_MEDIUM = 8;
+
+/** The two modes of a day. */
+export type Mode = "rare" | "common";
+export const MODES: ReadonlyArray<Mode> = ["rare", "common"];
+
+/** Name of a mode as the start screen shows it. */
+export const MODE_NAMES: Readonly<Record<Mode, string>> = {
+  common: "Самый частый",
+  rare: "Самый редкий",
+};
+
+const answerSchema = z.object({
+  /** Words the player can type besides the canonical form, lower case. */
+  a: z.array(z.string()),
+  /** Canonical display form. */
+  c: z.string(),
+  /** Estimated share of players giving this answer, 0..1. */
+  s: z.number().min(0).max(1),
+});
+
+const promptSchema = z.object({
+  answers: z.array(answerSchema).min(1),
+  golden: z.object({ c: z.string(), why: z.string() }).nullable(),
+  id: z.string(),
+  judgeHint: z.string().optional().default(""),
+  note: z.string().optional().default(""),
+  reject: z.array(z.string()),
+  strip: z.array(z.string()),
+  text: z.string(),
+});
+
+/** One day: seven prompts per mode (BUILD_SPEC § 1). */
+export const krillionerDaySchema = z.object({
+  common: z.array(promptSchema).min(1),
+  day: z.number().int(),
+  rare: z.array(promptSchema).min(1),
+});
+export type KrillionerDay = z.infer<typeof krillionerDaySchema>;
+export type Prompt = z.infer<typeof promptSchema>;
+export type ListAnswer = z.infer<typeof answerSchema>;
+
+/** Where the verdict on an answer came from. */
+export const sourceSchema = z.enum(["list", "cache", "llm", "fallback", "timeout"]);
+export type Source = z.infer<typeof sourceSchema>;
+
+const doneSchema = z.object({
+  /** What the player typed; empty on a timeout. */
+  raw: z.string(),
+  /** Canonical form of the answer; empty on a timeout. */
+  canonical: z.string(),
+  /** Share of players with this answer; null when unknown (judge failure, timeout). */
+  share: z.number().nullable(),
+  step: z.number().int().min(0).max(TOP_STEP),
+  /** Roubles won (rare) or lost (common) on this prompt. */
+  rub: z.number(),
+  source: sourceSchema,
+  /** Whether this is the golden answer of the prompt. */
+  golden: z.boolean(),
+});
+export type DoneAnswer = z.infer<typeof doneSchema>;
+
+/** What a player did in one mode, kept in localStorage (DESIGN § 5.8 item 3). */
+export const modeStateSchema = z.object({
+  /** Index of the current prompt. */
+  qi: z.number().int().min(0),
+  /** When the current prompt's time runs out, ms since epoch; null before the prompt starts. */
+  deadlineAt: z.number().nullable(),
+  /** When the judge started on the current attempt, ms since epoch; the timer stands still meanwhile. */
+  pausedAt: z.number().nullable(),
+  /** Closed prompts, in order. */
+  answers: z.array(doneSchema),
+  /** Prompt index where the hint was opened (rare mode, once per day). */
+  hintAt: z.number().int().nullable(),
+});
+export type ModeState = z.infer<typeof modeStateSchema>;
+
+/**
+ * Fresh state of a mode: on the first prompt, timer not started.
+ *
+ * @returns The state.
+ */
+export function newModeState(): ModeState {
+  return { answers: [], deadlineAt: null, hintAt: null, pausedAt: null, qi: 0 };
+}
+
+/**
+ * localStorage key of a mode's state.
+ *
+ * @param mode - The mode.
+ * @returns Key such as `krillioner_day1_rare`.
+ */
+export function stateKey(mode: Mode): string {
+  return `${KRILLIONER_ID}_day${String(KRILLIONER_DAY)}_${mode}`;
+}
+
+/**
+ * Whether all prompts of a mode are closed.
+ *
+ * @param state - The mode's state.
+ * @param prompts - Prompts of the mode.
+ * @returns True when finished.
+ */
+export function isFinished(state: Readonly<ModeState>, prompts: ReadonlyArray<Prompt>): boolean {
+  return state.answers.length >= prompts.length;
+}
+
+/**
+ * Normalises a typed answer (DESIGN § 5.1 step 1, § 5.7): lower case, ё -> е, quotes, dots, commas and brackets
+ * removed, dashes and runs of spaces -> one space, only letters, digits and spaces kept, service words removed.
+ *
+ * @param raw - What the player typed.
+ * @param strip - Service words of the prompt.
+ * @returns The normalised answer.
+ */
+export function normalise(raw: string, strip: ReadonlyArray<string> = []): string {
+  const base = raw
+    .toLowerCase()
+    .replaceAll("ё", "е")
+    .replaceAll(/[-‐-―_/]/gu, " ")
+    .replaceAll(/[^\p{L}\p{N} ]/gu, "")
+    .replaceAll(/\s+/gu, " ")
+    .trim();
+  if (strip.length === 0) {
+    return base;
+  }
+  const service = new Set(strip.map((word) => normalise(word)));
+  const words = base.split(" ");
+  const kept = words.filter((word) => !service.has(word));
+  let joined = kept.join(" ");
+  for (const phrase of service) {
+    if (phrase.includes(" ")) {
+      joined = ` ${joined} `.replaceAll(` ${phrase} `, " ").trim();
+    }
+  }
+  return joined;
+}
+
+/**
+ * Levenshtein distance of two strings.
+ *
+ * @param left - One string.
+ * @param right - Other string.
+ * @returns Edits needed.
+ */
+export function levenshtein(left: string, right: string): number {
+  const a = Array.from(left);
+  const b = Array.from(right);
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= a.length; row += 1) {
+    const current = [row];
+    for (let col = 1; col <= b.length; col += 1) {
+      const cost = a[row - 1] === b[col - 1] ? 0 : 1;
+      current.push(
+        Math.min(
+          (previous[col] ?? 0) + 1,
+          (current[col - 1] ?? 0) + 1,
+          (previous[col - 1] ?? 0) + cost,
+        ),
+      );
+    }
+    previous = current;
+  }
+  return previous[b.length] ?? 0;
+}
+
+/**
+ * Typos allowed for an answer of this length (DESIGN § 5.1 step 4): up to 4 letters 0, 5..8 one, 9+ two.
+ *
+ * @param answer - Normalised answer.
+ * @returns Allowed distance.
+ */
+export function tolerance(answer: string): number {
+  const length = answer.replaceAll(" ", "").length;
+  if (length <= FUZZY_SHORT) {
+    return 0;
+  }
+  return length <= FUZZY_MEDIUM ? 1 : 2;
+}
+
+/**
+ * Cuts one ending off every word of 5+ letters (DESIGN § 5.1 step 5): «пушкина» -> «пушкин».
+ *
+ * @param answer - Normalised answer.
+ * @returns The stem.
+ */
+export function stem(answer: string): string {
+  return answer
+    .split(" ")
+    .map((word) => {
+      if (word.length < STEM_MIN) {
+        return word;
+      }
+      const ending = ENDINGS.find((each) => word.endsWith(each));
+      return ending === undefined ? word : word.slice(0, -ending.length);
+    })
+    .join(" ");
+}
+
+/** What the client-side check decided (DESIGN § 5.1 steps 1-5). */
+export type Match =
+  | { kind: "list"; index: number; how: "exact" | "fuzzy" | "stem" }
+  | { kind: "reject" }
+  | { kind: "length"; tooShort: boolean }
+  | { kind: "judge"; norm: string };
+
+function keysOf(prompt: Readonly<Prompt>, answer: Readonly<ListAnswer>): Array<string> {
+  return [answer.c, ...answer.a].flatMap((key) => {
+    const norm = normalise(key, prompt.strip);
+    return norm === "" ? [] : [norm];
+  });
+}
+
+function uniqueIndex(indexes: ReadonlyArray<number>): number | "none" | "many" {
+  const set = new Set(indexes);
+  if (set.size === 0) {
+    return "none";
+  }
+  const [only] = set;
+  return set.size === 1 && only !== undefined ? only : "many";
+}
+
+/**
+ * Checks an answer against the prompt's list: normalisation, exact match, rejects, typos with the ambiguity rule,
+ * then one-ending stems. What is left goes to the judge.
+ *
+ * @param prompt - The prompt.
+ * @param raw - What the player typed.
+ * @returns The decision.
+ */
+export function matchAnswer(prompt: Readonly<Prompt>, raw: string): Match {
+  const norm = normalise(raw, prompt.strip);
+  const length = norm.length;
+  if (length < MIN_LENGTH || length > MAX_LENGTH) {
+    return { kind: "length", tooShort: length < MIN_LENGTH };
+  }
+  const keys = prompt.answers.map((answer) => keysOf(prompt, answer));
+  const exact = keys.findIndex((list) => list.includes(norm));
+  if (exact !== -1) {
+    return { how: "exact", index: exact, kind: "list" };
+  }
+  if (prompt.reject.some((word) => normalise(word, prompt.strip) === norm)) {
+    return { kind: "reject" };
+  }
+  const allowed = tolerance(norm);
+  if (allowed > 0) {
+    const near = keys.flatMap((list, index) =>
+      list.some((key) => levenshtein(key, norm) <= allowed) ? [index] : [],
+    );
+    const fuzzy = uniqueIndex(near);
+    if (fuzzy === "many") {
+      return { kind: "judge", norm };
+    }
+    if (fuzzy !== "none") {
+      return { how: "fuzzy", index: fuzzy, kind: "list" };
+    }
+  }
+  const root = stem(norm);
+  const same = uniqueIndex(
+    keys.flatMap((list, index) => (list.some((key) => stem(key) === root) ? [index] : [])),
+  );
+  if (same !== "none" && same !== "many") {
+    return { how: "stem", index: same, kind: "list" };
+  }
+  return { kind: "judge", norm };
+}
+
+/**
+ * Index of the list answer whose canonical form or alias equals a canonical name, such as the judge's.
+ *
+ * @param prompt - The prompt.
+ * @param canonical - Name to look up.
+ * @returns The index, or -1.
+ */
+export function listIndexOf(prompt: Readonly<Prompt>, canonical: string): number {
+  const norm = normalise(canonical, prompt.strip);
+  if (norm === "") {
+    return -1;
+  }
+  return prompt.answers.findIndex((answer) => keysOf(prompt, answer).includes(norm));
+}
+
+/**
+ * Step of the rare mode for a share of players (DESIGN § 3.2, lower bounds inclusive).
+ *
+ * @param share - Share of players, 0..1.
+ * @returns Step 1..15.
+ */
+export function rareStep(share: number): number {
+  const index = RARE_FLOORS.findIndex((floor) => share >= floor);
+  return index === -1 ? TOP_STEP : index + 1;
+}
+
+/**
+ * Step of the common mode: how close the answer is to the prompt's leader (DESIGN § 3.6).
+ *
+ * @param share - Share of the answer.
+ * @param leader - Share of the most common answer of the prompt.
+ * @returns Step 1..15; the leader and answers as common as it get 15.
+ */
+export function commonStep(share: number, leader: number): number {
+  if (leader <= 0 || share >= leader) {
+    return TOP_STEP;
+  }
+  const ratio = share / leader;
+  const index = COMMON_FLOORS.findIndex((floor) => ratio >= floor);
+  return index === -1 ? 1 : TOP_STEP - 1 - index;
+}
+
+/**
+ * Roubles a step wins in the rare mode.
+ *
+ * @param step - Step 0..15.
+ * @returns Roubles.
+ */
+export function rareMoney(step: number): number {
+  return LADDER[step] ?? 0;
+}
+
+/**
+ * Roubles a step loses in the common mode: the ladder read from the other end; the leader loses nothing, a miss
+ * loses 1 000 000.
+ *
+ * @param step - Step 0..15.
+ * @returns Roubles lost.
+ */
+export function commonLoss(step: number): number {
+  if (step <= 0) {
+    return MISS_LOSS;
+  }
+  return step >= TOP_STEP ? 0 : (LADDER[TOP_STEP - step] ?? 0);
+}
+
+/**
+ * Bank of a mode after the closed prompts.
+ *
+ * @param mode - The mode.
+ * @param answers - Closed prompts.
+ * @returns Roubles.
+ */
+export function bankOf(mode: Mode, answers: ReadonlyArray<Pick<DoneAnswer, "rub">>): number {
+  const sum = answers.reduce((total, answer) => total + answer.rub, 0);
+  return mode === "rare" ? sum : Math.max(0, COMMON_START - sum);
+}
+
+/**
+ * Share of the prompt's most common answer.
+ *
+ * @param prompt - The prompt.
+ * @returns The leader's share.
+ */
+export function leaderShare(prompt: Readonly<Prompt>): number {
+  return Math.max(...prompt.answers.map((answer) => answer.s));
+}
+
+/** The judge's verdict as the client receives it (BUILD_SPEC § 4). */
+export interface JudgeVerdict {
+  valid: boolean;
+  canonical: string;
+  share: number;
+  source: "cache" | "llm" | "fallback";
+}
+
+/**
+ * Scores an accepted answer: a list answer by its share, a judge's new answer by the capped share (rare) or as
+ * step 1 (common), a judge failure as step 1 in both modes (BUILD_SPEC § 2).
+ *
+ * @param input - What was accepted.
+ * @param input.mode - The mode.
+ * @param input.prompt - The prompt.
+ * @param input.raw - What the player typed.
+ * @param input.listIndex - Index of the list answer, or -1 for an answer outside the list.
+ * @param input.verdict - The judge's verdict when the judge decided.
+ * @returns The closed prompt.
+ */
+export function scoreAccepted(input: {
+  mode: Mode;
+  prompt: Readonly<Prompt>;
+  raw: string;
+  listIndex: number;
+  verdict?: Readonly<JudgeVerdict>;
+}): DoneAnswer {
+  const { mode, prompt, raw, listIndex, verdict } = input;
+  const listed = prompt.answers[listIndex];
+  const golden = (canonical: string): boolean =>
+    prompt.golden !== null && normalise(prompt.golden.c) === normalise(canonical);
+  const close = (
+    step: number,
+    share: number | null,
+    canonical: string,
+    source: Source,
+  ): DoneAnswer => ({
+    canonical,
+    golden: golden(canonical),
+    raw,
+    rub: mode === "rare" ? rareMoney(step) : commonLoss(step),
+    share,
+    source,
+    step,
+  });
+  if (verdict?.source === "fallback") {
+    return close(1, null, verdict.canonical === "" ? raw : verdict.canonical, "fallback");
+  }
+  const source: Source = verdict === undefined ? "list" : verdict.source;
+  if (listed !== undefined) {
+    const step = mode === "rare" ? rareStep(listed.s) : commonStep(listed.s, leaderShare(prompt));
+    return close(step, listed.s, listed.c, source);
+  }
+  const canonical = verdict === undefined || verdict.canonical === "" ? raw : verdict.canonical;
+  if (mode === "common") {
+    return close(1, verdict?.share ?? null, canonical, source);
+  }
+  const share = Math.min(verdict?.share ?? NEW_ANSWER_CAP, NEW_ANSWER_CAP);
+  return close(rareStep(share), share, canonical, source);
+}
+
+/**
+ * A prompt closed by the clock: 0 ₽ in the rare mode, a 1 000 000 loss in the common one.
+ *
+ * @param mode - The mode.
+ * @returns The closed prompt.
+ */
+export function timedOut(mode: Mode): DoneAnswer {
+  return {
+    canonical: "",
+    golden: false,
+    raw: "",
+    rub: mode === "rare" ? 0 : MISS_LOSS,
+    share: null,
+    source: "timeout",
+    step: 0,
+  };
+}
+
+/**
+ * The rarest answers of the list, shown after a timeout in the rare mode.
+ *
+ * @param prompt - The prompt.
+ * @returns Up to three canonical forms, rarest first.
+ */
+export function rarestAnswers(prompt: Readonly<Prompt>): Array<string> {
+  return prompt.answers
+    .toSorted((left, right) => left.s - right.s)
+    .slice(0, HINT_SIZE)
+    .map((answer) => answer.c);
+}
+
+/**
+ * The most common answers of the list: the hint of the rare mode.
+ *
+ * @param prompt - The prompt.
+ * @returns Up to three canonical forms, most common first.
+ */
+export function commonestAnswers(prompt: Readonly<Prompt>): Array<string> {
+  return prompt.answers
+    .toSorted((left, right) => right.s - left.s)
+    .slice(0, HINT_SIZE)
+    .map((answer) => answer.c);
+}
+
+const RARE_TITLES: ReadonlyArray<readonly [number, string]> = [
+  [7_000_000, "Криллионер"],
+  [1_000_000, "Миллионер"],
+  [100_000, "Скоростная полоса"],
+  [1, "Попутчик"],
+];
+const COMMON_TITLES: ReadonlyArray<readonly [number, string]> = [
+  [7_000_000, "Криллионер"],
+  [6_900_000, "Душа компании"],
+  [1_000_000, "Миллионер"],
+  [1, "Сам по себе"],
+];
+const STALLED = "Кресло заглохло";
+
+/**
+ * Title of the day by its result (DESIGN § 3.4 for the rare mode, § 3.6 for the common one).
+ *
+ * @param mode - The mode.
+ * @param bank - Result of the day, roubles.
+ * @returns The title.
+ */
+export function titleOf(mode: Mode, bank: number): string {
+  const table = mode === "rare" ? RARE_TITLES : COMMON_TITLES;
+  return table.find(([floor]) => bank >= floor)?.[1] ?? STALLED;
+}
+
+/**
+ * Bar of one prompt in the share text: step 0 = `·`, steps 1..15 -> `▁..█` by `ceil(step x 8 / 15)`.
+ *
+ * @param step - Step 0..15.
+ * @returns One character.
+ */
+export function stepBar(step: number): string {
+  if (step <= 0) {
+    return MISS_BAR;
+  }
+  return BARS[Math.ceil((step * BAR_LEVELS) / TOP_STEP) - 1] ?? MISS_BAR;
+}
+
+/**
+ * Formats roubles with spaces between thousands: `126 500 ₽`.
+ *
+ * @param rub - Roubles.
+ * @param space - Space between groups; a no-break space in the interface.
+ * @returns Text.
+ */
+export function formatRub(rub: number, space = " "): string {
+  const digits = String(Math.round(Math.abs(rub)));
+  const groups = digits.replaceAll(/\B(?=(\d{3})+(?!\d))/gu, space);
+  return `${rub < 0 ? "-" : ""}${groups}${space}₽`;
+}
+
+/**
+ * Share of players as the reveal shows it: «~12%», «~0,8%», «меньше 0,1%».
+ *
+ * @param share - Share, 0..1.
+ * @returns Text.
+ */
+export function formatShare(share: number): string {
+  const percent = share * PERCENT;
+  if (percent < 0.1) {
+    return "меньше 0,1%";
+  }
+  const digits = percent >= 10 ? 0 : 1;
+  return `~${percent.toFixed(digits).replace(".", ",")}%`;
+}
+
+/** One finished mode, as the share text needs it. */
+export interface ModeResult {
+  mode: Mode;
+  steps: ReadonlyArray<number>;
+  bank: number;
+}
+
+/**
+ * The text to copy (PURGATORY_PLAN § 2.1): per finished mode a line with the link, day, mode and result, then a
+ * line of bars; both modes in one message when both are played.
+ *
+ * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
+ * @param results - Finished modes, rare first.
+ * @returns The text.
+ */
+export function shareText(link: string, results: ReadonlyArray<ModeResult>): string {
+  return results
+    .map(
+      (result) =>
+        `${link} #${String(KRILLIONER_DAY)} ${MODE_NAMES[result.mode]} -- ${formatRub(result.bank)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
+    )
+    .join("\n\n");
+}
+
+/**
+ * Scene stage the chair reaches on a prompt: stage 0 is the studio, stage N comes with prompt N (DESIGN § 4.1).
+ *
+ * @param promptIndex - Prompt index, from 0.
+ * @returns Stage 1..7.
+ */
+export function stageOf(promptIndex: number): number {
+  return promptIndex + 1;
+}
+
+/**
+ * Length of the chair's jump on the reveal, as a share of the way to the next mark: 30% + 70% x step / 15
+ * (DESIGN § 4.1).
+ *
+ * @param step - Step 0..15.
+ * @returns 0.3..1.
+ */
+export function jumpOf(step: number): number {
+  const base = 0.3;
+  return base + ((1 - base) * Math.min(Math.max(step, 0), TOP_STEP)) / TOP_STEP;
+}
+
+/**
+ * Milliseconds left on the current prompt; the clock stands still while the judge works.
+ *
+ * @param state - The mode's state.
+ * @param now - Current time, ms.
+ * @returns Milliseconds left, not below 0; the full time before the prompt starts.
+ */
+export function timeLeft(state: Readonly<ModeState>, now: number): number {
+  if (state.deadlineAt === null) {
+    return PROMPT_SECONDS * 1000;
+  }
+  const at = state.pausedAt ?? now;
+  return Math.max(0, state.deadlineAt - at);
+}
+
+/**
+ * Restarts the clock after the judge: the deadline moves by the time the judge took, at most 9 s.
+ *
+ * @param state - The mode's state.
+ * @param now - Current time, ms.
+ * @returns The state with the clock running.
+ */
+export function resumeClock(state: Readonly<ModeState>, now: number): ModeState {
+  if (state.pausedAt === null || state.deadlineAt === null) {
+    return { ...state, pausedAt: null };
+  }
+  const paused = Math.min(Math.max(0, now - state.pausedAt), JUDGE_MAX_MS);
+  return { ...state, deadlineAt: state.deadlineAt + paused, pausedAt: null };
+}

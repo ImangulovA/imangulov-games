@@ -1,0 +1,259 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  COMMON_START,
+  LADDER,
+  bankOf,
+  commonLoss,
+  commonStep,
+  formatRub,
+  formatShare,
+  jumpOf,
+  krillionerDaySchema,
+  levenshtein,
+  matchAnswer,
+  newModeState,
+  normalise,
+  rareMoney,
+  rareStep,
+  resumeClock,
+  scoreAccepted,
+  shareText,
+  stem,
+  stepBar,
+  timeLeft,
+  timedOut,
+  titleOf,
+  tolerance,
+} from "@/lib/games/krillioner";
+import type { Prompt } from "@/lib/games/krillioner";
+
+const prompt: Prompt = {
+  answers: [
+    { a: ["пушкин ас"], c: "Пушкин", s: 0.3 },
+    { a: [], c: "Лермонтов", s: 0.1 },
+    { a: [], c: "Гоголь", s: 0.02 },
+    { a: [], c: "Карамзин", s: 0.01 },
+    { a: [], c: "Каразин", s: 0.005 },
+  ],
+  golden: { c: "Гоголь", why: "" },
+  id: "t1",
+  judgeHint: "",
+  note: "",
+  reject: ["толстой"],
+  strip: ["поэт"],
+  text: "Назовите писателя",
+};
+
+describe("krillioner ladder", () => {
+  it("has 16 rungs from 0 to a million", () => {
+    expect(LADDER).toHaveLength(16);
+    expect(rareMoney(0)).toBe(0);
+    expect(rareMoney(1)).toBe(100);
+    expect(rareMoney(15)).toBe(1_000_000);
+  });
+
+  it("maps shares to rare steps with inclusive lower bounds", () => {
+    expect(rareStep(1)).toBe(1);
+    expect(rareStep(0.4)).toBe(1);
+    expect(rareStep(0.399)).toBe(2);
+    expect(rareStep(0.025)).toBe(7);
+    expect(rareStep(0.0249)).toBe(8);
+    expect(rareStep(0.001)).toBe(14);
+    expect(rareStep(0.00099)).toBe(15);
+    expect(rareStep(0)).toBe(15);
+  });
+
+  it("maps ratios to the leader to common steps", () => {
+    expect(commonStep(0.3, 0.3)).toBe(15);
+    expect(commonStep(0.3 * 0.63, 0.3)).toBe(14);
+    expect(commonStep(0.3 * 0.62, 0.3)).toBe(13);
+    expect(commonStep(0.3 * 0.0025, 0.3)).toBe(2);
+    expect(commonStep(0.3 * 0.002, 0.3)).toBe(1);
+  });
+
+  it("reads losses from the other end of the ladder", () => {
+    expect(commonLoss(15)).toBe(0);
+    expect(commonLoss(14)).toBe(100);
+    expect(commonLoss(1)).toBe(500_000);
+    expect(commonLoss(0)).toBe(1_000_000);
+  });
+
+  it("matches the common-mode example of DESIGN § 3.6", () => {
+    const rub = [15, 14, 13, 10, 7, 15, 0].map((step) => ({ rub: commonLoss(step) }));
+    expect(COMMON_START - bankOf("common", rub)).toBe(1_009_300);
+    expect(bankOf("common", rub)).toBe(5_990_700);
+  });
+
+  it("never lets the common bank go below zero", () => {
+    expect(
+      bankOf(
+        "common",
+        Array.from({ length: 8 }, () => ({ rub: 1_000_000 })),
+      ),
+    ).toBe(0);
+  });
+});
+
+describe("krillioner titles", () => {
+  it("names rare results", () => {
+    expect(titleOf("rare", 0)).toBe("Кресло заглохло");
+    expect(titleOf("rare", 99_999)).toBe("Попутчик");
+    expect(titleOf("rare", 100_000)).toBe("Скоростная полоса");
+    expect(titleOf("rare", 1_000_000)).toBe("Миллионер");
+    expect(titleOf("rare", 7_000_000)).toBe("Криллионер");
+  });
+
+  it("names common results", () => {
+    expect(titleOf("common", 7_000_000)).toBe("Криллионер");
+    expect(titleOf("common", 6_900_000)).toBe("Душа компании");
+    expect(titleOf("common", 6_899_999)).toBe("Миллионер");
+    expect(titleOf("common", 999_999)).toBe("Сам по себе");
+    expect(titleOf("common", 0)).toBe("Кресло заглохло");
+  });
+});
+
+describe("krillioner share text", () => {
+  it("draws the bars of DESIGN § 2", () => {
+    expect([6, 8, 10, 4, 7, 9, 11].map((step) => stepBar(step)).join("")).toBe("▄▅▆▃▄▅▆");
+    expect(stepBar(0)).toBe("·");
+    expect(stepBar(1)).toBe("▁");
+    expect(stepBar(15)).toBe("█");
+  });
+
+  it("puts both modes in one message", () => {
+    const text = shareText("https://imangulov.uk/purgatory/krillioner", [
+      { bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] },
+      { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
+    ]);
+    expect(text).toBe(
+      "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n▄▅▆▃▄▅▆\n\n" +
+        "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n██▇▆▄█·",
+    );
+  });
+
+  it("formats money and shares", () => {
+    expect(formatRub(1_000_000)).toBe("1 000 000 ₽");
+    expect(formatRub(100)).toBe("100 ₽");
+    expect(formatShare(0.22)).toBe("~22%");
+    expect(formatShare(0.012)).toBe("~1,2%");
+    expect(formatShare(0.0006)).toBe("меньше 0,1%");
+  });
+});
+
+describe("krillioner matching", () => {
+  it("normalises case, ё, punctuation, dashes and service words", () => {
+    expect(normalise("  «Ёжик»  в  ТУМАНЕ. ")).toBe("ежик в тумане");
+    expect(normalise("Винни-Пух")).toBe("винни пух");
+    expect(normalise("Что? Где? Когда?")).toBe("что где когда");
+    expect(normalise("поэт Пушкин", ["поэт"])).toBe("пушкин");
+  });
+
+  it("measures typos by answer length", () => {
+    expect(levenshtein("пушкин", "пушкен")).toBe(1);
+    expect(tolerance("клён")).toBe(0);
+    expect(tolerance("пушкин")).toBe(1);
+    expect(tolerance("лермонтов")).toBe(2);
+  });
+
+  it("accepts exact answers, aliases and stripped words", () => {
+    expect(matchAnswer(prompt, "ПУШКИН")).toEqual({ how: "exact", index: 0, kind: "list" });
+    expect(matchAnswer(prompt, "Пушкин АС")).toEqual({ how: "exact", index: 0, kind: "list" });
+    expect(matchAnswer(prompt, "поэт Лермонтов")).toEqual({ how: "exact", index: 1, kind: "list" });
+  });
+
+  it("rejects listed wrong answers and bad lengths without the judge", () => {
+    expect(matchAnswer(prompt, "Толстой")).toEqual({ kind: "reject" });
+    expect(matchAnswer(prompt, "я")).toEqual({ kind: "length", tooShort: true });
+    expect(matchAnswer(prompt, "а".repeat(61))).toEqual({ kind: "length", tooShort: false });
+  });
+
+  it("forgives typos within tolerance", () => {
+    expect(matchAnswer(prompt, "Лермантов")).toEqual({ how: "fuzzy", index: 1, kind: "list" });
+    expect(matchAnswer(prompt, "Гогаль")).toEqual({ how: "fuzzy", index: 2, kind: "list" });
+  });
+
+  it("sends a typo close to two answers to the judge", () => {
+    expect(matchAnswer(prompt, "Карамин")).toEqual({ kind: "judge", norm: "карамин" });
+  });
+
+  it("cuts one ending from long words", () => {
+    expect(stem("пушкина")).toBe("пушкин");
+    expect(stem("гоголем")).toBe("гогол");
+    expect(stem("нос")).toBe("нос");
+    expect(matchAnswer(prompt, "Лермонтовым")).toEqual({ how: "fuzzy", index: 1, kind: "list" });
+    expect(matchAnswer(prompt, "Пушкинами")).toEqual({ how: "stem", index: 0, kind: "list" });
+  });
+
+  it("leaves unknown answers to the judge", () => {
+    expect(matchAnswer(prompt, "Достоевский")).toEqual({ kind: "judge", norm: "достоевский" });
+  });
+});
+
+describe("krillioner scoring", () => {
+  it("scores list answers by share and marks the golden one", () => {
+    const done = scoreAccepted({ listIndex: 2, mode: "rare", prompt, raw: "гоголь" });
+    expect(done).toMatchObject({ canonical: "Гоголь", golden: true, rub: 8000, step: 8 });
+    const common = scoreAccepted({ listIndex: 0, mode: "common", prompt, raw: "пушкин" });
+    expect(common).toMatchObject({ rub: 0, step: 15 });
+  });
+
+  it("caps new answers of the rare mode and gives step 1 in the common one", () => {
+    const verdict = { canonical: "Достоевский", share: 0.3, source: "llm", valid: true } as const;
+    expect(scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict })).toMatchObject(
+      {
+        share: 0.025,
+        step: 7,
+      },
+    );
+    expect(
+      scoreAccepted({ listIndex: -1, mode: "common", prompt, raw: "x", verdict }),
+    ).toMatchObject({
+      rub: 500_000,
+      step: 1,
+    });
+  });
+
+  it("gives step 1 when the judge fails", () => {
+    const verdict = { canonical: "", share: 0, source: "fallback", valid: true } as const;
+    expect(scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict })).toMatchObject(
+      {
+        rub: 100,
+        source: "fallback",
+        step: 1,
+      },
+    );
+  });
+
+  it("closes a timed-out prompt with nothing", () => {
+    expect(timedOut("rare")).toMatchObject({ rub: 0, step: 0 });
+    expect(timedOut("common")).toMatchObject({ rub: 1_000_000, step: 0 });
+  });
+
+  it("jumps further for higher steps", () => {
+    expect(jumpOf(0)).toBeCloseTo(0.3);
+    expect(jumpOf(15)).toBeCloseTo(1);
+  });
+});
+
+describe("krillioner clock", () => {
+  it("stands still while the judge works, at most 9 s", () => {
+    const running = { ...newModeState(), deadlineAt: 30_000 };
+    expect(timeLeft(running, 10_000)).toBe(20_000);
+    const paused = { ...running, pausedAt: 10_000 };
+    expect(timeLeft(paused, 15_000)).toBe(20_000);
+    expect(resumeClock(paused, 14_000).deadlineAt).toBe(34_000);
+    expect(resumeClock(paused, 40_000).deadlineAt).toBe(39_000);
+  });
+});
+
+describe("krillioner day file", () => {
+  it("parses the shipped day", () => {
+    const raw: unknown = JSON.parse(readFileSync("public/games/krillioner/day1.json", "utf8"));
+    const day = krillionerDaySchema.parse(raw);
+    expect(day.day).toBe(1);
+    expect(day.rare).toHaveLength(7);
+    expect(day.common).toHaveLength(7);
+    expect(day.common.every((each) => each.golden === null)).toBe(true);
+  });
+});
