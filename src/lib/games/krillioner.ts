@@ -639,7 +639,7 @@ const RARE_TITLES: ReadonlyArray<readonly [number, string]> = [
 ];
 const COMMON_TITLES: ReadonlyArray<readonly [number, string]> = [
   [7_000_000, "Криллионер"],
-  [6_500_000, "Душа компании"],
+  [6_000_000, "Душа компании"],
   [1_000_000, "Миллионер"],
   [1, "Сам по себе"],
 ];

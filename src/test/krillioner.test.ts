@@ -120,8 +120,8 @@ describe("krillioner titles", () => {
 
   it("names common results", () => {
     expect(titleOf("common", 7_000_000)).toBe("Криллионер");
-    expect(titleOf("common", 6_500_000)).toBe("Душа компании");
-    expect(titleOf("common", 6_499_999)).toBe("Миллионер");
+    expect(titleOf("common", 6_000_000)).toBe("Душа компании");
+    expect(titleOf("common", 5_999_999)).toBe("Миллионер");
     expect(titleOf("common", 999_999)).toBe("Сам по себе");
     expect(titleOf("common", 0)).toBe("Кресло заглохло");
   });
