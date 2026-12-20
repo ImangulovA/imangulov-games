@@ -10,6 +10,7 @@ import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
+import { boardLegacyResult } from "@/lib/legacy/logic-boards";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
@@ -69,7 +70,7 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
     }
     setHistory((past) => [...past, current].slice(-MAX_HISTORY));
     latest.current = next;
-    store.save(next, next.done ? "✓" : undefined);
+    store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solved);
       mascotReact("star-battle", "win");

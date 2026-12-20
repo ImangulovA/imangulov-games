@@ -27,6 +27,13 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-20",
+    games: ["akari", "nurikabe", "kakuro", "star-battle", "troix"],
+    id: "logic-puzzles-tables",
+    text: "У новых головоломок заработала таблица дня: после решения видно ваше место среди всех, кто решил это поле, по времени.",
+    en: "The new puzzles now have a daily leaderboard: once you solve the board, you see your place among everyone who solved it, by time.",
+  },
+  {
+    date: "2026-12-20",
     games: [],
     id: "logic-puzzles-launch",
     text: "Пять новых ежедневных головоломок: Akari, Нурикаби, Какуро, Звёздная битва и Troix. Каждый день новое поле в каждой, первая неделя лёгкая, дальше лёгкие, средние и сложные по очереди. Перед первой задачей короткое обучение на маленьких полях.",

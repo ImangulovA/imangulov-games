@@ -151,7 +151,6 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       colsOf: () => null,
       formatScore: String,
       lang: "ru",
-      // No legacy adapter yet (`src/lib/legacy/`), so nothing is posted until the games-accounts side knows Akari.
       legacyId: "akari",
       outcomeOf: defaultOutcome,
       scoreLabel: null,
@@ -209,7 +208,6 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       scoreOf: () => null,
       stats: null,
     },
-    // Какуро keeps no legacy record yet (no adapter in `src/lib/legacy`), so its tables stay empty until one exists.
     kakuro: {
       colsOf: () => null,
       formatScore: String,
@@ -240,7 +238,7 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       scoreOf: () => null,
       stats: null,
     },
-    // New here, with no original platform record: time only, as the other board games; no stats Worker.
+    // The logic boards (akari, kakuro, nurikabe, troix, star-battle): time only, record from `src/lib/legacy/logic-boards.ts`.
     "star-battle": {
       colsOf: () => null,
       formatScore: String,
