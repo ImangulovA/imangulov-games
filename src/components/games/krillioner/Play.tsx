@@ -18,6 +18,8 @@ import {
   PROMPT_SECONDS,
   rarestAnswers,
   resumeClock,
+  rideMs,
+  routeOf,
   scoreAccepted,
   signedRub,
   timedOut,
@@ -31,8 +33,10 @@ import type { Verdict } from "./net";
 
 const NBSP = "\u00A0";
 const TICK_MS = 250;
-/** How long the reveal stays before the next prompt (DESIGN § 2). */
+/** Shortest stay of the reveal before the next prompt (DESIGN § 2). */
 const REVEAL_MS = 2500;
+/** Time to read the reveal after the chair has stopped. */
+const READ_MS = 1500;
 const SECOND = 1000;
 
 const WORDS = {
@@ -92,29 +96,21 @@ function clockText(ms: number): string {
 }
 
 /**
- * The step meter: 15 cells, the reached ones filled.
+ * How long the reveal of the shown prompt stays: until the chair has ridden and the reveal is read.
  *
- * @param props - The step.
- * @param props.step - Step 0..15.
- * @returns The meter.
+ * @param mode - The mode.
+ * @param state - The mode's state, with the reveal up.
+ * @returns Milliseconds.
  */
-function StepMeter(props: { step: number }): ReactElement {
-  const { step } = props;
-  return (
-    <div className="kr-krill-meter">
-      <div className="kr-krill-meter__cells" aria-hidden="true">
-        {Array.from({ length: TOP_STEP }, (_, index) => (
-          <span
-            key={index}
-            className={cx("kr-krill-meter__cell", index < step && "kr-krill-meter__cell--on")}
-          />
-        ))}
-      </div>
-      <p className="pb-caption">
-        Ступень {String(step)} из {String(TOP_STEP)}
-      </p>
-    </div>
-  );
+function revealMs(mode: Mode, state: Readonly<ModeState>): number {
+  const done = state.answers[state.qi];
+  if (done === undefined) {
+    return REVEAL_MS;
+  }
+  const distance =
+    routeOf(mode, state.answers.slice(0, state.qi + 1)) -
+    routeOf(mode, state.answers.slice(0, state.qi));
+  return Math.max(REVEAL_MS, rideMs(done.step, distance) + READ_MS);
 }
 
 /**
@@ -154,7 +150,9 @@ function Reveal(props: {
       : done.raw.trim();
   return (
     <div className="kr-krill-reveal">
-      <StepMeter step={done.step} />
+      <p className="pb-caption">
+        Ступень {String(done.step)} из {String(TOP_STEP)}
+      </p>
       <p className="kr-krill-reveal__answer">
         {done.source === "timeout" ? WORDS.timeout : `«${done.canonical}»`}
       </p>
@@ -263,7 +261,7 @@ export function Play(props: PlayProps): ReactElement {
     if (revealed) {
       next.current?.focus();
       if (!last) {
-        timer = window.setTimeout(advance, REVEAL_MS);
+        timer = window.setTimeout(advance, revealMs(mode, latest.current));
       }
     } else {
       field.current?.focus();
@@ -347,7 +345,10 @@ export function Play(props: PlayProps): ReactElement {
   const counter = `Задание ${String(state.qi + 1)} из ${String(prompts.length)}`;
 
   return (
-    <section className="kr-krill-play" aria-label={counter}>
+    <section
+      className={cx("kr-krill-play", revealed && "kr-krill-play--revealed")}
+      aria-label={counter}
+    >
       <div className="kr-krill-bar">
         <span className="pb-label">{counter}</span>
         <span

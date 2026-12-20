@@ -7,8 +7,14 @@ import {
   commonLoss,
   commonStep,
   formatRub,
+  flightMs,
   formatShare,
-  jumpOf,
+  ladderRunMs,
+  poseAfter,
+  rideMs,
+  routeAt,
+  routeOf,
+  ZONES,
   krillionerDaySchema,
   levenshtein,
   matchAnswer,
@@ -253,10 +259,48 @@ describe("krillioner scoring", () => {
     expect(timedOut("rare")).toMatchObject({ rub: 0, step: 0 });
     expect(timedOut("common")).toMatchObject({ rub: 1_000_000, step: 0 });
   });
+});
 
-  it("jumps further for higher steps", () => {
-    expect(jumpOf(0)).toBeCloseTo(0.3);
-    expect(jumpOf(15)).toBeCloseTo(1);
+describe("krillioner ride", () => {
+  it("runs the ladder 200 + 80 x step ms", () => {
+    expect([ladderRunMs(0), ladderRunMs(1), ladderRunMs(15)]).toEqual([0, 280, 1400]);
+  });
+
+  it("shocks on nothing, shrugs below step 10, rejoices from it", () => {
+    expect([poseAfter(0), poseAfter(9), poseAfter(10), poseAfter(15)]).toEqual([
+      "shock",
+      "meh",
+      "joy",
+      "joy",
+    ]);
+  });
+
+  it("puts the chair on the road by money: desk at 0, palace only at 7 000 000", () => {
+    expect(ZONES).toHaveLength(10);
+    expect(routeAt(0)).toBe(0);
+    expect(routeAt(1000)).toBe(0.5);
+    expect(routeAt(250_000)).toBe(4);
+    expect(routeAt(1_000_000)).toBe(5);
+    expect(routeAt(6_999_999)).toBeLessThan(9);
+    expect(routeAt(7_000_000)).toBe(9);
+    expect(routeAt(9_000_000)).toBe(9);
+  });
+
+  it("drives the rare mode by the bank and the common one by what each prompt kept", () => {
+    expect(routeOf("rare", [{ rub: 1_000_000 }, { rub: 0 }])).toBe(5);
+    const leaders = Array.from({ length: 7 }, () => ({ rub: 0 }));
+    expect(routeOf("common", leaders)).toBe(9);
+    expect(routeOf("common", [{ rub: 1_000_000 }])).toBe(0);
+    expect(routeOf("common", [{ rub: 0 }])).toBe(5);
+  });
+
+  it("flies longer for longer ways, stays for none, at most 7 s", () => {
+    expect(flightMs(routeAt(4000), 7)).toBe(2057);
+    expect(flightMs(routeAt(1_000_000), 15)).toBe(6300);
+    expect(flightMs(0, 0)).toBe(0);
+    expect(flightMs(9, 15)).toBe(7000);
+    expect(rideMs(0, 0)).toBe(900 + 600);
+    expect(rideMs(15, 5)).toBe(1400 + 900 + 6300);
   });
 });
 

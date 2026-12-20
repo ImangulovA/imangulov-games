@@ -19,7 +19,7 @@ import { LIVE_SITE } from "@/lib/hub/games";
 import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
-import { GAME_COLOR, STAGE_TOKENS } from "./Scene";
+import { GAME_COLOR, STAGE_TOKENS } from "./colors";
 
 const NBSP = "\u00A0";
 

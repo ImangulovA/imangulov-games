@@ -5,7 +5,6 @@ import type { ReactElement, ReactNode } from "react";
 
 import { Loader } from "@/components/games/Loader";
 import { Button } from "@/design-system/reading-room/Button";
-import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack } from "@/design-system/reading-room/Icons";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
@@ -13,41 +12,41 @@ import {
   formatRub,
   isFinished,
   isRevealed,
-  jumpOf,
   KRILLIONER_DAY,
   KRILLIONER_ID,
   KRILLIONER_NAME,
   krillionerDaySchema,
   MODE_NAMES,
   MODES,
+  poseAfter,
   PROMPT_SECONDS,
   resumeClock,
+  routeOf,
   startMode,
 } from "@/lib/games/krillioner";
-import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
+import type { KrillionerDay, Mode, ModeState, Pose } from "@/lib/games/krillioner";
 
 import { Finish } from "./Finish";
 import { loadModeState, markSolved, saveModeState } from "./net";
 import { Play } from "./Play";
-import { GAME_COLOR, Scene } from "./Scene";
+import { Stage } from "./Stage";
+import type { Beat } from "./Stage";
 
 const NBSP = "\u00A0";
-/** Mark of the road the chair reaches after the last prompt. */
-const LAST_MARK = 7;
-
+/** From this stretch on (the street outside the TV centre, 1 000 000 ₽) the shrimp ends the day happy. */
+const FAR = 5;
 /** Which screen is up. */
 type View = "start" | "finish" | Mode;
 
 type States = Record<Mode, ModeState | null>;
 
-/** Where the chair stands on the road and the colour of the road. */
+/** Where the chair stands on the road, how the shrimp looks, and whose ladder is up. */
 interface SceneAt {
-  /** Colour band: 0 before the first prompt, then the prompt number, 7 at the results. */
-  stage: number;
-  /** Position on the road in marks. */
-  at: number;
-  /** Height of the jump just made, or null when the chair stands. */
-  jump: number | null;
+  /** Stretches from the host's desk. */
+  route: number;
+  rest: Pose;
+  /** Mode whose ladder to show, or null. */
+  ladder: Mode | null;
 }
 
 const ABOUT: Readonly<Record<Mode, string>> = {
@@ -56,25 +55,42 @@ const ABOUT: Readonly<Record<Mode, string>> = {
 };
 
 /**
- * Where the chair stands and what colour the road is on the current screen.
+ * Where the chair stands and how the shrimp looks on the current screen: at the desk on the start screen, where the
+ * mode's money has taken it during play, at the furthest place reached on the results.
  *
  * @param view - The screen.
- * @param state - State of the mode in play, if any.
- * @returns Stage, position and jump of the scene.
+ * @param states - States of both modes.
+ * @param played - Finished modes.
+ * @returns Place, pose and ladder of the scene.
  */
-function sceneOf(view: View, state: Readonly<ModeState> | null): SceneAt {
-  if (view === "finish") {
-    return { at: LAST_MARK, jump: null, stage: LAST_MARK };
+function sceneOf(
+  view: View,
+  states: Readonly<States> | null,
+  played: ReadonlyArray<Mode>,
+): SceneAt {
+  if (view === "start" || states === null) {
+    return { ladder: null, rest: "think", route: 0 };
   }
-  if (view === "start" || state === null) {
-    return { at: 0, jump: null, stage: 0 };
+  if (view === "finish") {
+    const route = Math.max(0, ...played.map((mode) => routeOf(mode, states[mode]?.answers ?? [])));
+    let rest: Pose = "meh";
+    if (route <= 0) {
+      rest = "shock";
+    } else if (route >= FAR) {
+      rest = "joy";
+    }
+    return { ladder: null, rest, route };
+  }
+  const state = states[view];
+  if (state === null) {
+    return { ladder: view, rest: "think", route: 0 };
   }
   const done = isRevealed(state) ? state.answers[state.qi] : undefined;
-  if (done === undefined) {
-    return { at: state.qi, jump: null, stage: state.qi + 1 };
-  }
-  const jump = jumpOf(done.step);
-  return { at: state.qi + jump, jump, stage: state.qi + 1 };
+  return {
+    ladder: view,
+    rest: done === undefined ? "think" : poseAfter(done.step),
+    route: routeOf(view, state.answers),
+  };
 }
 
 /**
@@ -176,6 +192,7 @@ export function Krillioner(): ReactElement {
   const [states, setStates] = useState<States | null>(null);
   const [view, setView] = useState<View | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [beat, setBeat] = useState<Beat | null>(null);
   const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -201,6 +218,16 @@ export function Krillioner(): ReactElement {
 
   const change = (mode: Mode, next: ModeState): void => {
     saveModeState(mode, next);
+    const before = states?.[mode]?.answers ?? [];
+    const done = next.answers.at(-1);
+    if (done !== undefined && next.answers.length === before.length + 1) {
+      setBeat({
+        from: routeOf(mode, before),
+        id: `${mode}-${String(next.answers.length)}`,
+        step: done.step,
+        to: routeOf(mode, next.answers),
+      });
+    }
     setStates((previous) => (previous === null ? previous : { ...previous, [mode]: next }));
     if (day !== undefined && isFinished(next, day[mode])) {
       markSolved(mode);
@@ -217,7 +244,8 @@ export function Krillioner(): ReactElement {
   };
 
   const modeState = view === "rare" || view === "common" ? (states?.[view] ?? null) : null;
-  const scene = sceneOf(view ?? "start", modeState);
+  const played = day === undefined || states === null ? [] : playedOf(day, states);
+  const scene = sceneOf(view ?? "start", states, played);
   let subtitle = `День ${String(KRILLIONER_DAY)}`;
   if (view === "rare" || view === "common") {
     subtitle = `${subtitle} · ${MODE_NAMES[view]}`;
@@ -262,7 +290,7 @@ export function Krillioner(): ReactElement {
         <Finish
           day={day}
           states={states}
-          played={playedOf(day, states)}
+          played={played}
           onPlay={play}
           onAnnounce={setAnnouncement}
         />
@@ -285,31 +313,30 @@ export function Krillioner(): ReactElement {
 
   return (
     <div className="pb-root kr-proto kr-krill-page" lang="ru">
-      <GameScreen
-        title={KRILLIONER_NAME}
-        subtitle={subtitle}
-        color={GAME_COLOR}
-        illustration=""
-        mascot={false}
-        header={
-          <header className="pb-header">
-            <div className="pb-header__inner">
-              <Link className="pb-btn pb-btn--ghost" to="/purgatory">
-                <IconBack />
-                Чистилище
-              </Link>
-            </div>
-          </header>
-        }
-      >
-        <div ref={panel} className="kr-panel" tabIndex={-1}>
-          <Scene stage={scene.stage} at={scene.at} jump={scene.jump} />
-          {body}
-        </div>
-        <p className="sr-only" role="status" aria-live="polite">
-          {announcement}
-        </p>
-      </GameScreen>
+      <Stage mode={scene.ladder} route={scene.route} rest={scene.rest} beat={beat} />
+      <div className="kr-krill-ui" data-ladder={scene.ladder !== null}>
+        <a className="kr-skip" href="#main">
+          К игре
+        </a>
+        <header className="kr-krill-top">
+          <Link className="pb-btn pb-btn--ghost kr-krill-back" to="/purgatory">
+            <IconBack />
+            Чистилище
+          </Link>
+          <div className="kr-krill-head">
+            <h1 className="kr-krill-name">{KRILLIONER_NAME}</h1>
+            <p className="pb-caption">{subtitle}</p>
+          </div>
+        </header>
+        <main id="main" className="kr-krill-main" tabIndex={-1}>
+          <div ref={panel} className="kr-panel kr-krill-card" tabIndex={-1}>
+            {body}
+          </div>
+        </main>
+      </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
     </div>
   );
 }

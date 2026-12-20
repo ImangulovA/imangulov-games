@@ -739,26 +739,140 @@ export function shareText(link: string, results: ReadonlyArray<ModeResult>): str
     .join("\n\n");
 }
 
+/** A stretch of the drawn road from the host's desk to the palace, by the day's money (Tanya's art, 2026-12-20). */
+export interface Zone {
+  /** Money from which the chair stands in this stretch, roubles. */
+  from: number;
+  /** Name of the stretch, for screen readers. */
+  name: string;
+}
+
+/** The ten stretches of the road; the chair reaches the palace only with 7 000 000 ₽. */
+export const ZONES: ReadonlyArray<Zone> = [
+  { from: 0, name: "Стол ведущего" },
+  { from: 2000, name: "Камеры и софиты" },
+  { from: 16_000, name: "Зрительный зал" },
+  { from: 64_000, name: "Закулисье" },
+  { from: 250_000, name: "Парковка телецентра" },
+  { from: 1_000_000, name: "Улица у телецентра" },
+  { from: 2_500_000, name: "Шоссе" },
+  { from: 4_000_000, name: "Въезд в город" },
+  { from: 5_500_000, name: "Центр города" },
+  { from: 7_000_000, name: "Дворец и Биг-Бен" },
+];
+
+/** Steps the ladder marks as milestones. */
+export const MILESTONES: ReadonlyArray<number> = [5, 10];
+/** Pause between the ladder stopping and the chair moving, ms. */
+export const HOLD_MS = 900;
+/** How long the wheels spin in place after an answer that moves nothing, ms. */
+export const SPIN_MS = 600;
+
+const RUN_BASE_MS = 200;
+const RUN_STEP_MS = 80;
+const JOY_FROM = 10;
+const FLY_BASE_MS = 800;
+const FLY_ZONE_MS = 1100;
+const FLY_STEP_BASE_MS = 600;
+const FLY_STEP_MS = 150;
+const FLY_MAX_MS = 7000;
+
+/** A pose of the shrimp in the chair. */
+export type Pose = "think" | "joy" | "meh" | "shock" | "hold";
+
 /**
- * Scene stage the chair reaches on a prompt: stage 0 is the studio, stage N comes with prompt N (DESIGN § 4.1).
+ * How long the highlight runs up the ladder: 200 + 80 x step ms, nothing for step 0.
  *
- * @param promptIndex - Prompt index, from 0.
- * @returns Stage 1..7.
+ * @param step - Step 0..15.
+ * @returns Milliseconds.
  */
-export function stageOf(promptIndex: number): number {
-  return promptIndex + 1;
+export function ladderRunMs(step: number): number {
+  return step <= 0 ? 0 : RUN_BASE_MS + RUN_STEP_MS * step;
 }
 
 /**
- * Length of the chair's jump on the reveal, as a share of the way to the next mark: 30% + 70% x step / 15
- * (DESIGN § 4.1).
+ * The pose the shrimp takes once the ladder stops.
  *
  * @param step - Step 0..15.
- * @returns 0.3..1.
+ * @returns Shock for step 0, joy from step 10, a shrug between.
  */
-export function jumpOf(step: number): number {
-  const base = 0.3;
-  return base + ((1 - base) * Math.min(Math.max(step, 0), TOP_STEP)) / TOP_STEP;
+export function poseAfter(step: number): Pose {
+  if (step <= 0) {
+    return "shock";
+  }
+  return step >= JOY_FROM ? "joy" : "meh";
+}
+
+/**
+ * Where on the road the chair stands with some money: piecewise linear between the stretches.
+ *
+ * @param rub - Roubles.
+ * @returns Stretches from the host's desk, 0..9.
+ */
+export function routeAt(rub: number): number {
+  const last = ZONES.length - 1;
+  for (let index = 0; index < last; index += 1) {
+    const here = ZONES[index];
+    const next = ZONES[index + 1];
+    if (here !== undefined && next !== undefined && rub < next.from) {
+      return index + Math.max(0, rub - here.from) / (next.from - here.from);
+    }
+  }
+  return last;
+}
+
+/**
+ * Money that moves the chair: the bank in the rare mode; in the common mode what each prompt kept of its
+ * 1 000 000 ₽, so seven leaders reach the palace and a miss leaves the chair where it stands.
+ *
+ * @param mode - The mode.
+ * @param answers - Closed prompts.
+ * @returns Roubles.
+ */
+export function rideMoney(mode: Mode, answers: ReadonlyArray<Pick<DoneAnswer, "rub">>): number {
+  if (mode === "rare") {
+    return bankOf(mode, answers);
+  }
+  return answers.reduce((total, answer) => total + Math.max(0, MISS_LOSS - answer.rub), 0);
+}
+
+/**
+ * Where the chair stands after the closed prompts of a mode.
+ *
+ * @param mode - The mode.
+ * @param answers - Closed prompts.
+ * @returns Stretches from the host's desk, 0..9.
+ */
+export function routeOf(mode: Mode, answers: ReadonlyArray<Pick<DoneAnswer, "rub">>): number {
+  return routeAt(rideMoney(mode, answers));
+}
+
+/**
+ * How long the chair flies after an answer: longer for a longer way and for a higher step, at most 7 s.
+ *
+ * @param distance - Stretches to fly.
+ * @param step - Step 0..15.
+ * @returns Milliseconds, 0 when the chair stays.
+ */
+export function flightMs(distance: number, step: number): number {
+  if (distance <= 0) {
+    return 0;
+  }
+  const byWay = FLY_BASE_MS + FLY_ZONE_MS * distance;
+  const byStep = FLY_STEP_BASE_MS + FLY_STEP_MS * step;
+  return Math.min(FLY_MAX_MS, Math.round(Math.max(byWay, byStep)));
+}
+
+/**
+ * Length of the whole ride after an answer: the ladder, the pause, then the flight or the spin in place.
+ *
+ * @param step - Step 0..15.
+ * @param distance - Stretches to fly.
+ * @returns Milliseconds.
+ */
+export function rideMs(step: number, distance: number): number {
+  const flight = flightMs(distance, step);
+  return ladderRunMs(step) + HOLD_MS + (flight > 0 ? flight : SPIN_MS);
 }
 
 /**
