@@ -126,7 +126,7 @@ function sceneOf(
     return { ladder: null, rest: "think", route: 0 };
   }
   if (view === "finish") {
-    const route = Math.max(0, ...played.map((mode) => routeOf(mode, states[mode]?.answers ?? [])));
+    const route = Math.max(0, ...played.map((mode) => routeOf(states[mode]?.answers ?? [])));
     let rest: Pose = "meh";
     if (route <= 0) {
       rest = "shock";
@@ -143,7 +143,7 @@ function sceneOf(
   return {
     ladder: view,
     rest: done === undefined ? "think" : poseAfter(done.step),
-    route: routeOf(view, state.answers),
+    route: routeOf(state.answers),
   };
 }
 
@@ -283,10 +283,10 @@ export function Krillioner(): ReactElement {
     const done = next.answers.at(-1);
     if (done !== undefined && next.answers.length === before.length + 1) {
       setBeat({
-        from: routeOf(mode, before),
+        from: routeOf(before),
         id: `${mode}-${String(next.answers.length)}`,
         step: done.step,
-        to: routeOf(mode, next.answers),
+        to: routeOf(next.answers),
       });
     }
     setStates((previous) => (previous === null ? previous : { ...previous, [mode]: next }));

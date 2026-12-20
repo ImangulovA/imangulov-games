@@ -15,7 +15,7 @@ import {
   poseAfter,
   promptWords,
   rideMs,
-  routeAt,
+  RIDE_PROMPTS,
   routeOf,
   ZONES,
   krillionerDaySchema,
@@ -282,32 +282,27 @@ describe("krillioner ride", () => {
     ]);
   });
 
-  it("puts the chair on the road by money: desk at 0, palace only at 7 000 000", () => {
+  it("moves the chair by steps: the same way for every prompt, the palace only with seven top steps", () => {
     expect(ZONES).toHaveLength(10);
-    expect(routeAt(0)).toBe(0);
-    expect(routeAt(1000)).toBe(0.5);
-    expect(routeAt(250_000)).toBe(4);
-    expect(routeAt(1_000_000)).toBe(5);
-    expect(routeAt(6_999_999)).toBeLessThan(9);
-    expect(routeAt(7_000_000)).toBe(9);
-    expect(routeAt(9_000_000)).toBe(9);
-  });
-
-  it("drives the rare mode by the bank and the common one by what each prompt kept", () => {
-    expect(routeOf("rare", [{ rub: 1_000_000 }, { rub: 0 }])).toBe(5);
-    const leaders = Array.from({ length: 7 }, () => ({ rub: 0 }));
-    expect(routeOf("common", leaders)).toBe(9);
-    expect(routeOf("common", [{ rub: 1_000_000 }])).toBe(0);
-    expect(routeOf("common", [{ rub: 0 }])).toBe(5);
+    expect(RIDE_PROMPTS).toBe(7);
+    expect(routeOf([])).toBe(0);
+    expect(routeOf([{ step: 0 }])).toBe(0);
+    const top = 9 / 7;
+    expect(routeOf([{ step: 15 }])).toBeCloseTo(top);
+    expect(routeOf([{ step: 15 }, { step: 15 }]) - routeOf([{ step: 15 }])).toBeCloseTo(top);
+    expect(routeOf([{ step: 5 }])).toBeCloseTo(top / 3);
+    const leaders = Array.from({ length: 7 }, () => ({ step: 15 }));
+    expect(routeOf(leaders)).toBe(9);
+    expect(routeOf(leaders.slice(1))).toBeLessThan(9);
   });
 
   it("flies longer for longer ways, stays for none, at most 7 s", () => {
-    expect(flightMs(routeAt(4000), 7)).toBe(2057);
-    expect(flightMs(routeAt(1_000_000), 15)).toBe(6300);
+    expect(flightMs(0.5, 7)).toBe(1650);
+    expect(flightMs(2, 15)).toBe(3000);
     expect(flightMs(0, 0)).toBe(0);
     expect(flightMs(9, 15)).toBe(7000);
     expect(rideMs(0, 0)).toBe(900 + 600);
-    expect(rideMs(15, 5)).toBe(1400 + 900 + 6300);
+    expect(rideMs(15, 2)).toBe(1400 + 900 + 3000);
   });
 });
 

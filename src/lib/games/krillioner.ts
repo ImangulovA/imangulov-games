@@ -848,29 +848,29 @@ export function shareText(
     .join("\n\n");
 }
 
-/** A stretch of the drawn road from the host's desk to the palace, by the day's money (Tanya's art, 2026-12-20). */
+/** A stretch of the drawn road from the host's desk to the palace (Tanya's art, 2026-12-20). */
 export interface Zone {
-  /** Money from which the chair stands in this stretch, roubles. */
-  from: number;
   /** Name of the stretch, for screen readers. */
   name: string;
   /** The same in English. */
   en: string;
 }
 
-/** The ten stretches of the road; the chair reaches the palace only with 7 000 000 ₽. */
+/** The ten stretches of the road; the chair reaches the palace only with the top step on every prompt. */
 export const ZONES: ReadonlyArray<Zone> = [
-  { from: 0, name: "Стол ведущего", en: "Host's desk" },
-  { from: 2000, name: "Камеры и софиты", en: "Cameras and lights" },
-  { from: 16_000, name: "Зрительный зал", en: "Studio audience" },
-  { from: 64_000, name: "Закулисье", en: "Backstage" },
-  { from: 250_000, name: "Парковка телецентра", en: "TV centre car park" },
-  { from: 1_000_000, name: "Улица у телецентра", en: "Street outside the TV centre" },
-  { from: 2_500_000, name: "Шоссе", en: "Motorway" },
-  { from: 4_000_000, name: "Въезд в город", en: "Edge of the city" },
-  { from: 5_500_000, name: "Центр города", en: "City centre" },
-  { from: 7_000_000, name: "Дворец и Биг-Бен", en: "Palace and Big Ben" },
+  { name: "Стол ведущего", en: "Host's desk" },
+  { name: "Камеры и софиты", en: "Cameras and lights" },
+  { name: "Зрительный зал", en: "Studio audience" },
+  { name: "Закулисье", en: "Backstage" },
+  { name: "Парковка телецентра", en: "TV centre car park" },
+  { name: "Улица у телецентра", en: "Street outside the TV centre" },
+  { name: "Шоссе", en: "Motorway" },
+  { name: "Въезд в город", en: "Edge of the city" },
+  { name: "Центр города", en: "City centre" },
+  { name: "Дворец и Биг-Бен", en: "Palace and Big Ben" },
 ];
+/** Prompts a mode has in a day: seven top steps take the chair to the palace. */
+export const RIDE_PROMPTS = 7;
 
 /** Steps the ladder marks as milestones. */
 export const MILESTONES: ReadonlyArray<number> = [5, 10];
@@ -915,47 +915,18 @@ export function poseAfter(step: number): Pose {
 }
 
 /**
- * Where on the road the chair stands with some money: piecewise linear between the stretches.
+ * Where the chair stands after the closed prompts of a mode: every prompt moves it by its step, the same way in both
+ * modes and for the first prompt as for the last, so seven top steps reach the palace and a miss leaves it in place.
+ * Steps, not money: the ladder doubles per step, and money made the first million fly half the road (Amal,
+ * 2026-12-20).
  *
- * @param rub - Roubles.
+ * @param answers - Closed prompts.
  * @returns Stretches from the host's desk, 0..9.
  */
-export function routeAt(rub: number): number {
+export function routeOf(answers: ReadonlyArray<Pick<DoneAnswer, "step">>): number {
+  const steps = answers.reduce((total, answer) => total + answer.step, 0);
   const last = ZONES.length - 1;
-  for (let index = 0; index < last; index += 1) {
-    const here = ZONES[index];
-    const next = ZONES[index + 1];
-    if (here !== undefined && next !== undefined && rub < next.from) {
-      return index + Math.max(0, rub - here.from) / (next.from - here.from);
-    }
-  }
-  return last;
-}
-
-/**
- * Money that moves the chair: the bank in the rare mode; in the common mode what each prompt kept of its
- * 1 000 000 ₽, so seven leaders reach the palace and a miss leaves the chair where it stands.
- *
- * @param mode - The mode.
- * @param answers - Closed prompts.
- * @returns Roubles.
- */
-export function rideMoney(mode: Mode, answers: ReadonlyArray<Pick<DoneAnswer, "rub">>): number {
-  if (mode === "rare") {
-    return bankOf(mode, answers);
-  }
-  return answers.reduce((total, answer) => total + Math.max(0, MISS_LOSS - answer.rub), 0);
-}
-
-/**
- * Where the chair stands after the closed prompts of a mode.
- *
- * @param mode - The mode.
- * @param answers - Closed prompts.
- * @returns Stretches from the host's desk, 0..9.
- */
-export function routeOf(mode: Mode, answers: ReadonlyArray<Pick<DoneAnswer, "rub">>): number {
-  return routeAt(rideMoney(mode, answers));
+  return Math.min(last, (last * steps) / (TOP_STEP * RIDE_PROMPTS));
 }
 
 /**

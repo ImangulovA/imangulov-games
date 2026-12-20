@@ -144,18 +144,17 @@ function clockText(ms: number): string {
 /**
  * How long the reveal of the shown prompt stays: until the chair has ridden and the reveal is read.
  *
- * @param mode - The mode.
  * @param state - The mode's state, with the reveal up.
  * @returns Milliseconds.
  */
-function revealMs(mode: Mode, state: Readonly<ModeState>): number {
+function revealMs(state: Readonly<ModeState>): number {
   const done = state.answers[state.qi];
   if (done === undefined) {
     return REVEAL_MS;
   }
   const distance =
-    routeOf(mode, state.answers.slice(0, state.qi + 1)) -
-    routeOf(mode, state.answers.slice(0, state.qi));
+    routeOf(state.answers.slice(0, state.qi + 1)) -
+    routeOf(state.answers.slice(0, state.qi));
   return Math.max(REVEAL_MS, rideMs(done.step, distance) + READ_MS);
 }
 
@@ -316,7 +315,7 @@ export function Play(props: PlayProps): ReactElement {
     if (revealed) {
       next.current?.focus();
       if (!last) {
-        timer = window.setTimeout(advance, revealMs(mode, latest.current));
+        timer = window.setTimeout(advance, revealMs(latest.current));
       }
     } else {
       field.current?.focus();

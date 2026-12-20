@@ -52,7 +52,7 @@ function stopOf(zone: number): number {
 /**
  * Where the chair stands on the drawn road.
  *
- * @param route - Stretches from the host's desk, from `routeAt`.
+ * @param route - Stretches from the host's desk, from `routeOf`.
  * @returns Distance from the left edge of the road, in road units.
  */
 function roadX(route: number): number {
