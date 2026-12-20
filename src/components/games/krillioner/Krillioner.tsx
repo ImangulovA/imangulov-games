@@ -51,7 +51,7 @@ interface SceneAt {
 
 const ABOUT: Readonly<Record<Mode, string>> = {
   common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ ничего не стоит; чем ответ реже, тем больше потеря.`,
-  rare: `Чем реже ответ, тем больше денег: от 100${NBSP}₽ до 1${NBSP}000${NBSP}000${NBSP}₽ за задание. Одна подсказка на день.`,
+  rare: `Чем реже ответ, тем больше денег: от 100${NBSP}₽ до 1${NBSP}000${NBSP}000${NBSP}₽ за задание.`,
 };
 
 /**

@@ -4127,11 +4127,6 @@ a.kr-devlog__tag:hover {
     rotate: 1turn;
   }
 }
-.kr-krill-hint {
-  padding: var(--pb-space-3);
-  border-radius: var(--pb-r-md);
-  background: var(--pb-paper);
-}
 .kr-krill-bank {
   margin: 0;
   font-weight: 800;
@@ -4239,5 +4234,127 @@ a.kr-devlog__tag:hover {
   .kr-krill-shake,
   .kr-krill-judging::after {
     animation: none;
+  }
+}
+/* Phones: a tighter frame. A media query, as the frame is the container the queries below measure. */
+@media (max-width: 723.98px) {
+  .kr-krill-ui {
+    gap: var(--pb-space-2);
+    padding: var(--pb-space-2);
+  }
+}
+/*
+ * Phones: the top bar and the play card stay in the top half of the screen, so the chair below them stays in
+ * sight. The chair's top is at about 52% of the screen height (40cqh tall, 48/560 of it above the bottom).
+ * Small type throughout; the answer field keeps 16px so iOS does not zoom in on focus.
+ */
+@container (max-width: 699.98px) {
+  .kr-krill-top {
+    gap: var(--pb-space-1);
+    height: 44px;
+    min-height: 0;
+    padding: 0 var(--pb-space-2) 0 0;
+  }
+  .kr-krill-back {
+    height: 44px;
+    font-size: var(--pb-fs-label);
+  }
+  .kr-krill-name {
+    font-size: var(--pb-fs-label);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kr-krill-head .pb-caption {
+    font-size: 10px;
+  }
+  .kr-krill-card:has(.kr-krill-play) {
+    gap: var(--pb-space-2);
+    /* 50dvh minus the page's top padding, the 44px bar and the gap under it. */
+    max-height: calc(50dvh - var(--pb-space-2) * 2 - 44px);
+    overflow-y: auto;
+    padding: var(--pb-space-2) var(--pb-space-3);
+    border-radius: var(--pb-r-md);
+    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+  }
+  .kr-krill-play,
+  .kr-krill-reveal {
+    gap: var(--pb-space-1);
+  }
+  .kr-krill-play .pb-body,
+  .kr-krill-play .pb-label,
+  .kr-krill-status {
+    font-size: var(--pb-fs-label);
+    line-height: 1.3;
+  }
+  .kr-krill-play .pb-caption {
+    font-size: 10px;
+  }
+  .kr-krill-clock {
+    font-size: 17px;
+  }
+  .kr-krill-prompt,
+  .kr-krill-reveal__answer {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .kr-krill-reveal__money {
+    font-size: 20px;
+  }
+  /* The field's label stays for screen readers only. */
+  .kr-krill-play .kr-field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .kr-krill-play .kr-input {
+    min-height: 40px;
+    padding: 0 var(--pb-space-3);
+    font-size: 16px;
+    outline-offset: 1px;
+  }
+  .kr-krill-play .kr-input:focus,
+  .kr-krill-play .kr-input:focus-visible {
+    outline-offset: 2px;
+  }
+  .kr-krill-play .pb-btn--primary {
+    height: 40px;
+    padding: 0 var(--pb-space-4);
+    font-size: var(--pb-fs-body);
+    box-shadow: none;
+  }
+  .kr-krill-status {
+    min-height: 1.3em;
+  }
+  /* Before the answer: the prompt and the field only. The bank and the step come with the reveal and the ladder. */
+  .kr-krill-bank--play,
+  .kr-krill-play--revealed .kr-krill-bar,
+  .kr-krill-reveal__step {
+    display: none;
+  }
+  /* The reveal leaves room on the right for the ladder, which runs up in the top half too. */
+  .kr-krill-card:has(.kr-krill-play--revealed) {
+    width: calc(100% - var(--kr-ladder-w) - var(--pb-space-2));
+  }
+}
+.kr-krill-page {
+  --kr-ladder-w: 96px;
+}
+/* Phones: the ladder sits under the top bar, right of the reveal, inside the top half. */
+@container (max-width: 699.98px) {
+  .kr-krill-ladder {
+    top: calc(var(--pb-space-2) * 2 + 44px);
+    right: var(--pb-space-2);
+    bottom: auto;
+    width: var(--kr-ladder-w);
+    height: calc(50cqh - var(--pb-space-2) * 3 - 44px);
+    border-radius: var(--pb-r-md);
+    transform: translateX(calc(100% + var(--pb-space-2)));
+  }
+  .kr-krill-row {
+    font-size: 11px;
   }
 }

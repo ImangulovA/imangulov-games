@@ -195,7 +195,7 @@ export function Stage(props: Readonly<StageProps>): ReactElement {
         </g>
       </svg>
       {mode === null ? null : (
-        <ol className="kr-krill-ladder" data-open={phase === "ladder"}>
+        <ol className="kr-krill-ladder" data-open={phase !== "idle"}>
           {ROWS.map((row) => {
             const state = rowState(row, lit, stopped);
             return (

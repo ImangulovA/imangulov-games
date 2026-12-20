@@ -45,11 +45,8 @@ const WORDS = {
   continue: "Дальше",
   fallback: "Судья не успел. Ответ засчитан условно: 100 ₽, проверим позже",
   finish: "К итогам",
-  hint: "Подсказка: самые частые ответы",
-  hintNote: "Подсказка одна на день",
-  hintShown: "Самые частые ответы",
+  commonest: "Самые частые ответы",
   judging: "Судья проверяет ответ...",
-  leader: "Самый частый ответ",
   long: "Слишком длинный ответ",
   missed: "Можно было",
   newAnswer: "Этого ответа нет в нашем списке",
@@ -131,7 +128,6 @@ function Reveal(props: {
 }): ReactElement {
   const { mode, prompt, done, bank } = props;
   const listed = listIndexOf(prompt, done.canonical) !== -1;
-  const [leader] = commonestAnswers(prompt);
   const sign: "+" | "-" = mode === "rare" ? "+" : "-";
   const golden = prompt.golden;
   let shareLine = "";
@@ -150,7 +146,7 @@ function Reveal(props: {
       : done.raw.trim();
   return (
     <div className="kr-krill-reveal">
-      <p className="pb-caption">
+      <p className="pb-caption kr-krill-reveal__step">
         Ступень {String(done.step)} из {String(TOP_STEP)}
       </p>
       <p className="kr-krill-reveal__answer">
@@ -171,11 +167,9 @@ function Reveal(props: {
           {WORDS.missed}: {rarestAnswers(prompt).join(", ")}
         </p>
       ) : null}
-      {mode === "common" && done.rub > 0 && leader !== undefined ? (
-        <p className="pb-body">
-          {WORDS.leader}: {leader}
-        </p>
-      ) : null}
+      <p className="pb-body">
+        {WORDS.commonest}: {commonestAnswers(prompt).join(", ")}
+      </p>
       {mode === "rare" && golden !== null && !done.golden ? (
         <p className="pb-body">А миллион давал ответ {golden.c}</p>
       ) : null}
@@ -197,7 +191,7 @@ export interface PlayProps {
 }
 
 /**
- * One mode in play: the prompt with its clock, the answer field and the hint, then the reveal of each closed prompt.
+ * One mode in play: the prompt with its clock and the answer field, then the reveal of each closed prompt with the commonest answers.
  *
  * @param props - The mode, its prompts and state.
  * @returns The prompt or the reveal.
@@ -341,7 +335,6 @@ export function Play(props: PlayProps): ReactElement {
   }
   const done = revealed ? state.answers[state.qi] : undefined;
   const bank = bankOf(mode, state.answers);
-  const hintHere = state.hintAt === state.qi;
   const counter = `Задание ${String(state.qi + 1)} из ${String(prompts.length)}`;
 
   return (
@@ -401,25 +394,7 @@ export function Play(props: PlayProps): ReactElement {
               <span className="pb-muted">{` (${error.why})`}</span>
             ) : null}
           </p>
-          {mode === "rare" && state.hintAt === null ? (
-            <div className="kr-row">
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  onChange({ ...state, hintAt: state.qi });
-                }}
-              >
-                {WORDS.hint}
-              </Button>
-              <span className="pb-body pb-muted">{WORDS.hintNote}</span>
-            </div>
-          ) : null}
-          {mode === "rare" && hintHere ? (
-            <p className="pb-body kr-krill-hint">
-              {WORDS.hintShown}: {commonestAnswers(prompt).join(", ")}
-            </p>
-          ) : null}
-          <p className="pb-body kr-krill-bank">
+          <p className="pb-body kr-krill-bank kr-krill-bank--play">
             {WORDS.bank}: {formatRub(bank, NBSP)}
           </p>
         </>
