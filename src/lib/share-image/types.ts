@@ -109,9 +109,34 @@ export interface BoardHero {
   numbers?: ReadonlyArray<readonly [number, number, number]>;
 }
 
+/** One column of «Кто хочет стать криллионером?»: the step reached on one prompt. */
+export interface KrillionerColumn {
+  /** Step 0..15; 0 is a wrong answer or a timeout. */
+  step: number;
+  /** CSS colour of the prompt's stage of the road. */
+  color: string;
+  /** Whether the answer was the golden one. */
+  golden: boolean;
+}
+
+/** «Кто хочет стать криллионером?»: one row of columns per played mode, no answers. */
+export interface KrillionerHero {
+  kind: "krillioner";
+  /** One group per mode: its name, its result and a column per prompt. */
+  groups: ReadonlyArray<{ label: string; total: string; columns: ReadonlyArray<KrillionerColumn> }>;
+  /** Highest step: a full column. */
+  top: number;
+}
+
 /** The game-specific middle of a picture. */
 export type ShareHero =
-  KrugozorHero | FlightsHero | AcrosticHero | KotorybHero | AnagramHero | BoardHero;
+  | KrugozorHero
+  | FlightsHero
+  | AcrosticHero
+  | KotorybHero
+  | AnagramHero
+  | KrillionerHero
+  | BoardHero;
 
 /** The game's mascot on the picture: glad after a good day, upset after a bad one. */
 export interface ShareMascot {

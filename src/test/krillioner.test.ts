@@ -27,6 +27,7 @@ import {
   tolerance,
 } from "@/lib/games/krillioner";
 import type { Prompt } from "@/lib/games/krillioner";
+import { krillionerCard } from "@/lib/share-image/krillioner";
 
 const prompt: Prompt = {
   answers: [
@@ -255,5 +256,41 @@ describe("krillioner day file", () => {
     expect(day.rare).toHaveLength(7);
     expect(day.common).toHaveLength(7);
     expect(day.common.every((each) => each.golden === null)).toBe(true);
+  });
+});
+
+describe("krillioner picture", () => {
+  const rare = [6, 8, 10, 4, 7, 9, 15].map((step, index) => ({
+    canonical: `Ответ ${String(index)}`,
+    golden: step === 15,
+    raw: `ответ ${String(index)}`,
+    rub: rareMoney(step),
+    share: null,
+    source: "list" as const,
+    step,
+  }));
+
+  it("shows the sum, title, golden count and one column per prompt", () => {
+    const card = krillionerCard({
+      colors: ["red"],
+      date: "21 декабря",
+      played: [{ answers: rare, mode: "rare" }],
+    });
+    expect(card.frame.headline).toBe("1\u00A0062\u00A0500\u00A0₽");
+    expect(card.frame.caption).toBe("Миллионер");
+    expect(card.frame.tone).toBe("ok");
+    expect(card.frame.note).toBe("Золотых ответов: 1 из 7");
+    expect(card.frame.subtitle).toBe("День 1, 21 декабря");
+    expect(card.frame.link).toBe("imangulov.uk/purgatory/krillioner");
+    expect(card.hero).toMatchObject({ kind: "krillioner", top: 15 });
+  });
+
+  it("names no answer", () => {
+    const card = krillionerCard({
+      colors: [],
+      date: "21 декабря",
+      played: [{ answers: rare, mode: "rare" }],
+    });
+    expect(JSON.stringify(card)).not.toContain("Ответ");
   });
 });

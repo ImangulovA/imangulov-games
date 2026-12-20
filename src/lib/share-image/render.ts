@@ -7,6 +7,7 @@ import { drawAnagram } from "./draw/anagram";
 import { drawBoard } from "./draw/board";
 import { drawFlights, flightsHeight } from "./draw/flights";
 import { drawKotoryb } from "./draw/kotoryb";
+import { drawKrillioner } from "./draw/krillioner";
 import { drawKrugozor } from "./draw/krugozor";
 import { drawPicture } from "./draw/picture";
 import type { ShareCard, ShareMascot } from "./types";
@@ -147,6 +148,8 @@ function drawHero(
     drawKotoryb(context, hero, HERO, palette);
   } else if (hero.kind === "anagram") {
     drawAnagram(context, hero, HERO, palette);
+  } else if (hero.kind === "krillioner") {
+    drawKrillioner(context, hero, HERO, palette);
   } else {
     drawBoard(context, hero, HERO, palette);
   }

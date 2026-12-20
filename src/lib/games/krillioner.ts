@@ -7,6 +7,8 @@ import { z } from "zod";
 
 /** Game id: namespaces localStorage keys and the judge's rows; never changes. */
 export const KRILLIONER_ID = "krillioner";
+/** Name of the game. */
+export const KRILLIONER_NAME = "Кто хочет стать криллионером?";
 /** The only day of the purgatory test; there is no calendar anchor yet. */
 export const KRILLIONER_DAY = 1;
 /** Path of the game on the site. */
