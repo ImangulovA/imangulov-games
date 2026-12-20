@@ -4,24 +4,70 @@ import type { ReactElement } from "react";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
+import { useLang } from "@/hooks/use-lang";
 import {
   bankOf,
+  canonicalLabel,
   formatRub,
-  formatShare,
   KRILLIONER_PATH,
   MODE_NAMES,
+  promptWords,
   shareText,
+  shortShare,
   signedRub,
   titleOf,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
 import { LIVE_SITE } from "@/lib/hub/games";
+import type { Lang } from "@/lib/lang";
 import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
 import { GAME_COLOR, STAGE_TOKENS } from "./colors";
 
 const NBSP = "\u00A0";
+
+const RU_WORDS = {
+  answer: "Ответ",
+  answers: "Ответы",
+  copied: "Результат скопирован",
+  copy: "Скопировать результат",
+  golden: "золотой",
+  manual: "Скопируйте результат",
+  picture: "Картинка для шеринга",
+  share: "Доля",
+  sum: "Сумма",
+  timeout: "Время вышло",
+  withAnswers: "С ответами",
+  withoutAnswers: "Без ответов",
+  play: (mode: string): string => `Сыграть «${mode}»`,
+};
+type Words = typeof RU_WORDS;
+const EN_WORDS: Words = {
+  answer: "Answer",
+  answers: "Answers",
+  copied: "Result copied",
+  copy: "Copy result",
+  golden: "golden",
+  manual: "Copy the result",
+  picture: "Picture to share",
+  share: "Share",
+  sum: "Sum",
+  timeout: "Time's up",
+  withAnswers: "With answers",
+  withoutAnswers: "Without answers",
+  play: (mode: string): string => `Play “${mode}”`,
+};
+
+/**
+ * Words of the finish screen in one language.
+ *
+ * @param lang - Language of the interface.
+ * @returns The words.
+ */
+function wordsOf(lang: Lang): Words {
+  return lang === "en" ? EN_WORDS : RU_WORDS;
+}
 
 /**
  * Colours of the stages of the road, read from the design tokens around an element.
@@ -35,12 +81,16 @@ function stageColors(element: Element): Array<string> {
 }
 
 /**
- * Today's date as the picture names it: «21 декабря».
+ * Today's date as the picture names it: «21 декабря», `21 December`.
  *
+ * @param lang - Language of the picture.
  * @returns Text.
  */
-function today(): string {
-  return new Intl.DateTimeFormat("ru", { day: "numeric", month: "long" }).format(new Date());
+function today(lang: Lang): string {
+  return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru", {
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
 }
 
 /**
@@ -50,59 +100,69 @@ function today(): string {
  * @param props.mode - The mode.
  * @param props.day - The day.
  * @param props.state - What the player did.
+ * @param props.lang - Language of the interface.
  * @returns The block.
  */
 function ModeTable(props: {
   mode: Mode;
   day: Readonly<KrillionerDay>;
   state: Readonly<ModeState>;
+  lang: Lang;
 }): ReactElement {
-  const { mode, day, state } = props;
+  const { mode, day, state, lang } = props;
+  const words = wordsOf(lang);
+  const name = MODE_NAMES[lang][mode];
   const bank = bankOf(mode, state.answers);
   const sign: "+" | "-" = mode === "rare" ? "+" : "-";
   return (
     <section className="kr-stack" aria-labelledby={`krillioner-${mode}`}>
       <div className="kr-answer">
         <h2 id={`krillioner-${mode}`} className="pb-label">
-          {MODE_NAMES[mode]}
+          {name}
         </h2>
-        <p className="kr-krill-total">{formatRub(bank, NBSP)}</p>
-        <p className="pb-body kr-krill-title">{titleOf(mode, bank)}</p>
+        <p className="kr-krill-total">{formatRub(bank, NBSP, lang)}</p>
+        <p className="pb-body kr-krill-title">{titleOf(mode, bank, lang)}</p>
       </div>
-      <div className="kr-tablewrap" tabIndex={0} aria-label={`Ответы: ${MODE_NAMES[mode]}`}>
+      <div className="kr-tablewrap" tabIndex={0} aria-label={`${words.answers}: ${name}`}>
         <table className="kr-table kr-table--fit kr-krill-table">
           <thead>
             <tr>
-              <th scope="col">Ответ</th>
-              <th scope="col">Доля</th>
-              <th scope="col">Сумма</th>
+              <th scope="col">{words.answer}</th>
+              <th scope="col">{words.share}</th>
+              <th scope="col">{words.sum}</th>
             </tr>
           </thead>
           <tbody>
             {state.answers.map((answer, index) => {
               const timeout = answer.source === "timeout";
-              let share =
-                answer.share === null
-                  ? "?"
-                  : formatShare(answer.share).replace("~", "").replace("меньше ", "<");
+              const prompt = day[mode][index];
+              let share = answer.share === null ? "?" : shortShare(answer.share, lang);
               if (timeout) {
                 share = "";
               }
+              let label = answer.canonical;
+              if (timeout) {
+                label = words.timeout;
+              } else if (prompt !== undefined) {
+                label = canonicalLabel(prompt, answer.canonical, lang);
+              }
               return (
-                <tr key={day[mode][index]?.id ?? index}>
+                <tr key={prompt?.id ?? index}>
                   <td className="kr-table__name">
                     <div className="kr-krill-ask">
                       <span className="kr-krill-cell">
-                        <strong>{timeout ? "Время вышло" : answer.canonical}</strong>
+                        <strong>{label}</strong>
                         {answer.golden ? (
-                          <span className="kr-badge kr-badge--win">золотой</span>
+                          <span className="kr-badge kr-badge--win">{words.golden}</span>
                         ) : null}
                       </span>
-                      <span className="pb-muted">{day[mode][index]?.text ?? ""}</span>
+                      <span className="pb-muted">
+                        {prompt === undefined ? "" : promptWords(prompt, lang).text}
+                      </span>
                     </div>
                   </td>
                   <td className="kr-table__num">{share}</td>
-                  <td className="kr-table__num">{signedRub(sign, answer.rub)}</td>
+                  <td className="kr-table__num">{signedRub(sign, answer.rub, lang)}</td>
                 </tr>
               );
             })}
@@ -134,6 +194,8 @@ export interface FinishProps {
  */
 export function Finish(props: FinishProps): ReactElement {
   const { day, states, played, onPlay, onAnnounce } = props;
+  const { lang } = useLang();
+  const words = wordsOf(lang);
   const holder = useRef<HTMLDivElement>(null);
   const [colors, setColors] = useState<ReadonlyArray<string>>([]);
   const [withAnswers, setWithAnswers] = useState(false);
@@ -153,7 +215,7 @@ export function Finish(props: FinishProps): ReactElement {
       {results.map((result) => {
         const state = states[result.mode];
         return state === null ? null : (
-          <ModeTable key={result.mode} mode={result.mode} day={day} state={state} />
+          <ModeTable key={result.mode} mode={result.mode} day={day} state={state} lang={lang} />
         );
       })}
       {left.map((mode) => (
@@ -165,7 +227,7 @@ export function Finish(props: FinishProps): ReactElement {
               onPlay(mode);
             }}
           >
-            Сыграть «{MODE_NAMES[mode]}»
+            {words.play(MODE_NAMES[lang][mode])}
           </Button>
         </div>
       ))}
@@ -178,14 +240,15 @@ export function Finish(props: FinishProps): ReactElement {
               mode: result.mode,
               steps: result.answers.map((answer) => answer.step),
             })),
+            lang,
           )
         }
-        label="Скопировать результат"
-        copied="Результат скопирован"
-        manual="Скопируйте результат"
+        label={words.copy}
+        copied={words.copied}
+        manual={words.manual}
         onAnnounce={onAnnounce}
       />
-      <div className="kr-row" role="group" aria-label="Картинка для шеринга">
+      <div className="kr-row" role="group" aria-label={words.picture}>
         <Button
           variant="secondary"
           aria-pressed={!withAnswers}
@@ -194,7 +257,7 @@ export function Finish(props: FinishProps): ReactElement {
             setWithAnswers(false);
           }}
         >
-          Без ответов
+          {words.withoutAnswers}
         </Button>
         <Button
           variant="secondary"
@@ -204,14 +267,22 @@ export function Finish(props: FinishProps): ReactElement {
             setWithAnswers(true);
           }}
         >
-          С ответами
+          {words.withAnswers}
         </Button>
       </div>
       <ShareImage
         card={() =>
-          krillionerCard({ answers: withAnswers, colors, date: today(), played: results })
+          krillionerCard({
+            answers: withAnswers,
+            colors,
+            date: today(lang),
+            day,
+            lang,
+            played: results,
+          })
         }
         gameColor={GAME_COLOR}
+        lang={lang}
         onAnnounce={onAnnounce}
       />
     </div>

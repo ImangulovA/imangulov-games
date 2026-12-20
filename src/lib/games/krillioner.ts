@@ -5,10 +5,17 @@
 
 import { z } from "zod";
 
+import type { Lang } from "@/lib/lang";
+
 /** Game id: namespaces localStorage keys and the judge's rows; never changes. */
 export const KRILLIONER_ID = "krillioner";
 /** Name of the game. */
 export const KRILLIONER_NAME = "Кто хочет стать криллионером?";
+/** Name of the game in each language (DESIGN § 3.5 item 4). */
+export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
+  en: "Who Wants to Be a Krillioner?",
+  ru: KRILLIONER_NAME,
+};
 /** The only day of the purgatory test; there is no calendar anchor yet. */
 export const KRILLIONER_DAY = 1;
 /** Path of the game on the site. */
@@ -74,10 +81,10 @@ const FUZZY_MEDIUM = 8;
 export type Mode = "rare" | "common";
 export const MODES: ReadonlyArray<Mode> = ["rare", "common"];
 
-/** Name of a mode as the start screen shows it. */
-export const MODE_NAMES: Readonly<Record<Mode, string>> = {
-  common: "Самый частый",
-  rare: "Самый редкий",
+/** Name of a mode as the start screen shows it, per language. */
+export const MODE_NAMES: Readonly<Record<Lang, Readonly<Record<Mode, string>>>> = {
+  en: { common: "Most common", rare: "Rarest" },
+  ru: { common: "Самый частый", rare: "Самый редкий" },
 };
 
 const answerSchema = z.object({
@@ -87,6 +94,20 @@ const answerSchema = z.object({
   c: z.string(),
   /** Estimated share of players giving this answer, 0..1. */
   s: z.number().min(0).max(1),
+  /** English display form; the English interface shows it instead of `c` (scripts/add_en.py). */
+  en: z.string().optional(),
+});
+
+/** The English layer of a prompt (content/en/dayN_en.txt, merged by scripts/add_en.py). */
+const promptEnSchema = z.object({
+  text: z.string(),
+  note: z.string().optional().default(""),
+  /** Extra instructions for the judge in English. */
+  hint: z.string().optional().default(""),
+  /** Why the golden answer is golden, in English. */
+  golden: z.string().optional().default(""),
+  /** Reasons for English reject entries, keyed by the entry. */
+  rejectWhy: z.record(z.string(), z.string()).optional().default({}),
 });
 
 const promptSchema = z.object({
@@ -100,6 +121,7 @@ const promptSchema = z.object({
   rejectWhy: z.record(z.string(), z.string()).optional().default({}),
   strip: z.array(z.string()),
   text: z.string(),
+  en: promptEnSchema.optional(),
 });
 
 /** One day: seven prompts per mode (BUILD_SPEC § 1). */
@@ -111,6 +133,7 @@ export const krillionerDaySchema = z.object({
 export type KrillionerDay = z.infer<typeof krillionerDaySchema>;
 export type Prompt = z.infer<typeof promptSchema>;
 export type ListAnswer = z.infer<typeof answerSchema>;
+export type PromptEn = z.infer<typeof promptEnSchema>;
 
 /** Where the verdict on an answer came from. */
 export const sourceSchema = z.enum(["list", "fuzzy", "cache", "llm", "fallback", "timeout"]);
@@ -344,13 +367,13 @@ function uniqueIndex(indexes: ReadonlyArray<number>): number | "none" | "many" {
  *
  * @param prompt - The prompt.
  * @param entry - The reject entry as the day file has it.
+ * @param lang - Language of the reason: English reasons are keyed by English entries.
  * @returns The reason, or "".
  */
-function rejectWhyOf(prompt: Readonly<Prompt>, entry: string): string {
+function rejectWhyOf(prompt: Readonly<Prompt>, entry: string, lang: Lang): string {
   const norm = normalise(entry, prompt.strip);
-  const found = Object.entries(prompt.rejectWhy).find(
-    ([key]) => normalise(key, prompt.strip) === norm,
-  );
+  const reasons = lang === "en" ? (prompt.en?.rejectWhy ?? {}) : prompt.rejectWhy;
+  const found = Object.entries(reasons).find(([key]) => normalise(key, prompt.strip) === norm);
   return found?.[1] ?? "";
 }
 
@@ -361,12 +384,14 @@ function rejectWhyOf(prompt: Readonly<Prompt>, entry: string): string {
  * @param prompt - The prompt.
  * @param keys - Normalised keys of each list answer.
  * @param norm - The normalised answer.
+ * @param lang - Language of the reject reason.
  * @returns The decision, or null when nothing is near.
  */
 function nearMiss(
   prompt: Readonly<Prompt>,
   keys: ReadonlyArray<ReadonlyArray<string>>,
   norm: string,
+  lang: Lang,
 ): Match | null {
   const allowed = tolerance(norm);
   if (allowed === 0) {
@@ -390,7 +415,7 @@ function nearMiss(
     nearestReject !== undefined &&
     (nearest === undefined || nearestReject.distance <= nearest.distance)
   ) {
-    return { kind: "reject", why: rejectWhyOf(prompt, nearestReject.entry) };
+    return { kind: "reject", why: rejectWhyOf(prompt, nearestReject.entry, lang) };
   }
   if (nearest === undefined) {
     return null;
@@ -407,9 +432,10 @@ function nearMiss(
  *
  * @param prompt - The prompt.
  * @param raw - What the player typed.
+ * @param lang - Language of the reject reason.
  * @returns The decision.
  */
-export function matchAnswer(prompt: Readonly<Prompt>, raw: string): Match {
+export function matchAnswer(prompt: Readonly<Prompt>, raw: string, lang: Lang = "ru"): Match {
   const norm = normalise(raw, prompt.strip);
   const length = norm.length;
   if (length < MIN_LENGTH || length > MAX_LENGTH) {
@@ -422,7 +448,7 @@ export function matchAnswer(prompt: Readonly<Prompt>, raw: string): Match {
   }
   const rejected = prompt.reject.find((entry) => normalise(entry, prompt.strip) === norm);
   if (rejected !== undefined) {
-    return { kind: "reject", why: rejectWhyOf(prompt, rejected) };
+    return { kind: "reject", why: rejectWhyOf(prompt, rejected, lang) };
   }
   const root = stem(norm);
   const same = uniqueIndex(
@@ -433,7 +459,7 @@ export function matchAnswer(prompt: Readonly<Prompt>, raw: string): Match {
   if (same !== "none" && same !== "many") {
     return { how: "stem", index: same, kind: "list" };
   }
-  return nearMiss(prompt, keys, norm) ?? { kind: "judge", norm };
+  return nearMiss(prompt, keys, norm, lang) ?? { kind: "judge", norm };
 }
 
 /**
@@ -606,55 +632,118 @@ export function timedOut(mode: Mode): DoneAnswer {
 }
 
 /**
+ * How a list answer is shown: its English form in the English interface, else the canonical one.
+ *
+ * @param answer - The list answer.
+ * @param lang - Language of the interface.
+ * @returns Text.
+ */
+export function answerLabel(answer: Readonly<ListAnswer>, lang: Lang): string {
+  return lang === "en" && answer.en !== undefined && answer.en !== "" ? answer.en : answer.c;
+}
+
+/**
+ * How a closed answer's canonical form is shown: a list answer in the interface's language, anything else as is.
+ *
+ * @param prompt - The prompt.
+ * @param canonical - Canonical form, as the closed prompt keeps it.
+ * @param lang - Language of the interface.
+ * @returns Text.
+ */
+export function canonicalLabel(prompt: Readonly<Prompt>, canonical: string, lang: Lang): string {
+  if (lang === "ru") {
+    return canonical;
+  }
+  const listed = prompt.answers[listIndexOf(prompt, canonical)];
+  return listed === undefined ? canonical : answerLabel(listed, lang);
+}
+
+/** What a prompt says in one language: the text, the note under it and why its golden answer is golden. */
+export interface PromptWords {
+  text: string;
+  note: string;
+  golden: string;
+}
+
+/**
+ * The prompt's words in the interface's language; Russian when the prompt has no English layer.
+ *
+ * @param prompt - The prompt.
+ * @param lang - Language of the interface.
+ * @returns Text, note and golden reason.
+ */
+export function promptWords(prompt: Readonly<Prompt>, lang: Lang): PromptWords {
+  if (lang === "en" && prompt.en !== undefined) {
+    return { golden: prompt.en.golden, note: prompt.en.note, text: prompt.en.text };
+  }
+  return { golden: prompt.golden?.why ?? "", note: prompt.note, text: prompt.text };
+}
+
+/**
+ * The golden answer as the interface shows it.
+ *
+ * @param prompt - The prompt.
+ * @param lang - Language of the interface.
+ * @returns Text, or null when the prompt has no golden answer.
+ */
+export function goldenLabel(prompt: Readonly<Prompt>, lang: Lang): string | null {
+  return prompt.golden === null ? null : canonicalLabel(prompt, prompt.golden.c, lang);
+}
+
+/**
  * The rarest answers of the list, shown after a timeout in the rare mode.
  *
  * @param prompt - The prompt.
- * @returns Up to three canonical forms, rarest first.
+ * @param lang - Language of the interface.
+ * @returns Up to three answers, rarest first.
  */
-export function rarestAnswers(prompt: Readonly<Prompt>): Array<string> {
+export function rarestAnswers(prompt: Readonly<Prompt>, lang: Lang = "ru"): Array<string> {
   return prompt.answers
     .toSorted((left, right) => left.s - right.s)
     .slice(0, HINT_SIZE)
-    .map((answer) => answer.c);
+    .map((answer) => answerLabel(answer, lang));
 }
 
 /**
  * The most common answers of the list: the hint of the rare mode.
  *
  * @param prompt - The prompt.
- * @returns Up to three canonical forms, most common first.
+ * @param lang - Language of the interface.
+ * @returns Up to three answers, most common first.
  */
-export function commonestAnswers(prompt: Readonly<Prompt>): Array<string> {
+export function commonestAnswers(prompt: Readonly<Prompt>, lang: Lang = "ru"): Array<string> {
   return prompt.answers
     .toSorted((left, right) => right.s - left.s)
     .slice(0, HINT_SIZE)
-    .map((answer) => answer.c);
+    .map((answer) => answerLabel(answer, lang));
 }
 
-const RARE_TITLES: ReadonlyArray<readonly [number, string]> = [
-  [7_000_000, "Криллионер"],
-  [1_000_000, "Миллионер"],
-  [100_000, "Скоростная полоса"],
-  [1, "Попутчик"],
+type Titles = ReadonlyArray<readonly [number, Readonly<Record<Lang, string>>]>;
+const RARE_TITLES: Titles = [
+  [7_000_000, { en: "Krillioner", ru: "Криллионер" }],
+  [1_000_000, { en: "Millionaire", ru: "Миллионер" }],
+  [100_000, { en: "Fast lane", ru: "Скоростная полоса" }],
+  [1, { en: "Passenger", ru: "Попутчик" }],
 ];
-const COMMON_TITLES: ReadonlyArray<readonly [number, string]> = [
-  [7_000_000, "Криллионер"],
-  [6_000_000, "Душа компании"],
-  [1_000_000, "Миллионер"],
-  [1, "Сам по себе"],
+const COMMON_TITLES: Titles = [
+  [7_000_000, { en: "Krillioner", ru: "Криллионер" }],
+  [6_000_000, { en: "Life of the party", ru: "Душа компании" }],
+  [1_000_000, { en: "Millionaire", ru: "Миллионер" }],
+  [1, { en: "Lone wolf", ru: "Сам по себе" }],
 ];
-const STALLED = "Кресло заглохло";
+const STALLED: Readonly<Record<Lang, string>> = { en: "The chair stalled", ru: "Кресло заглохло" };
 
 /**
  * Title of the day by its result (DESIGN § 3.4 for the rare mode, § 3.6 for the common one).
  *
  * @param mode - The mode.
  * @param bank - Result of the day, roubles.
+ * @param lang - Language of the interface.
  * @returns The title.
  */
-export function titleOf(mode: Mode, bank: number): string {
+export function titleOf(mode: Mode, bank: number, lang: Lang = "ru"): string {
   const table = mode === "rare" ? RARE_TITLES : COMMON_TITLES;
-  return table.find(([floor]) => bank >= floor)?.[1] ?? STALLED;
+  return (table.find(([floor]) => bank >= floor)?.[1] ?? STALLED)[lang];
 }
 
 /**
@@ -671,16 +760,22 @@ export function stepBar(step: number): string {
 }
 
 /**
- * Formats roubles with spaces between thousands: `126 500 ₽`.
+ * Formats the money of the day: roubles with spaces between thousands (`126 500 ₽`), or in the English interface
+ * pounds with commas (`£126,500`, DESIGN § 3.5 item 1: same numbers, other currency).
  *
- * @param rub - Roubles.
- * @param space - Space between groups; a no-break space in the interface.
+ * @param rub - The sum.
+ * @param space - Space between groups and before ₽; a no-break space in the interface.
+ * @param lang - Language of the interface.
  * @returns Text.
  */
-export function formatRub(rub: number, space = " "): string {
+export function formatRub(rub: number, space = " ", lang: Lang = "ru"): string {
   const digits = String(Math.round(Math.abs(rub)));
+  const sign = rub < 0 ? "-" : "";
+  if (lang === "en") {
+    return `${sign}£${digits.replaceAll(/\B(?=(\d{3})+(?!\d))/gu, ",")}`;
+  }
   const groups = digits.replaceAll(/\B(?=(\d{3})+(?!\d))/gu, space);
-  return `${rub < 0 ? "-" : ""}${groups}${space}₽`;
+  return `${sign}${groups}${space}₽`;
 }
 
 /**
@@ -688,26 +783,40 @@ export function formatRub(rub: number, space = " "): string {
  *
  * @param sign - "+" in the rare mode, "-" in the common one.
  * @param rub - The sum.
+ * @param lang - Language of the interface.
  * @returns Text such as «+ 4 000 ₽» or «0 ₽», with no-break spaces.
  */
-export function signedRub(sign: "+" | "-", rub: number): string {
-  const sum = formatRub(rub, "\u00A0");
+export function signedRub(sign: "+" | "-", rub: number, lang: Lang = "ru"): string {
+  const sum = formatRub(rub, "\u00A0", lang);
   return rub === 0 ? sum : `${sign}\u00A0${sum}`;
 }
 
 /**
- * Share of players as the reveal shows it: «~12%», «~0,8%», «меньше 0,1%».
+ * Share of players as the reveal shows it: «~12%», «~0,8%», «меньше 0,1%»; in English `~0.8%`, `under 0.1%`.
  *
  * @param share - Share, 0..1.
+ * @param lang - Language of the interface.
  * @returns Text.
  */
-export function formatShare(share: number): string {
+export function formatShare(share: number, lang: Lang = "ru"): string {
   const percent = share * PERCENT;
   if (percent < 0.1) {
-    return "меньше 0,1%";
+    return lang === "en" ? "under 0.1%" : "меньше 0,1%";
   }
   const digits = percent >= 10 ? 0 : 1;
-  return `~${percent.toFixed(digits).replace(".", ",")}%`;
+  const text = percent.toFixed(digits);
+  return `~${lang === "en" ? text : text.replace(".", ",")}%`;
+}
+
+/**
+ * Share in a narrow table column: `12%`, `<0.1%`.
+ *
+ * @param share - Share, 0..1.
+ * @param lang - Language of the interface.
+ * @returns Text.
+ */
+export function shortShare(share: number, lang: Lang = "ru"): string {
+  return formatShare(share, lang).replace("~", "").replace("меньше ", "<").replace("under ", "<");
 }
 
 /** One finished mode, as the share text needs it. */
@@ -723,13 +832,18 @@ export interface ModeResult {
  *
  * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
  * @param results - Finished modes, rare first.
+ * @param lang - Language of the interface.
  * @returns The text.
  */
-export function shareText(link: string, results: ReadonlyArray<ModeResult>): string {
+export function shareText(
+  link: string,
+  results: ReadonlyArray<ModeResult>,
+  lang: Lang = "ru",
+): string {
   return results
     .map(
       (result) =>
-        `${link} #${String(KRILLIONER_DAY)} ${MODE_NAMES[result.mode]} -- ${formatRub(result.bank)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
+        `${link} #${String(KRILLIONER_DAY)} ${MODE_NAMES[lang][result.mode]} -- ${formatRub(result.bank, " ", lang)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
     )
     .join("\n\n");
 }
@@ -740,20 +854,22 @@ export interface Zone {
   from: number;
   /** Name of the stretch, for screen readers. */
   name: string;
+  /** The same in English. */
+  en: string;
 }
 
 /** The ten stretches of the road; the chair reaches the palace only with 7 000 000 ₽. */
 export const ZONES: ReadonlyArray<Zone> = [
-  { from: 0, name: "Стол ведущего" },
-  { from: 2000, name: "Камеры и софиты" },
-  { from: 16_000, name: "Зрительный зал" },
-  { from: 64_000, name: "Закулисье" },
-  { from: 250_000, name: "Парковка телецентра" },
-  { from: 1_000_000, name: "Улица у телецентра" },
-  { from: 2_500_000, name: "Шоссе" },
-  { from: 4_000_000, name: "Въезд в город" },
-  { from: 5_500_000, name: "Центр города" },
-  { from: 7_000_000, name: "Дворец и Биг-Бен" },
+  { from: 0, name: "Стол ведущего", en: "Host's desk" },
+  { from: 2000, name: "Камеры и софиты", en: "Cameras and lights" },
+  { from: 16_000, name: "Зрительный зал", en: "Studio audience" },
+  { from: 64_000, name: "Закулисье", en: "Backstage" },
+  { from: 250_000, name: "Парковка телецентра", en: "TV centre car park" },
+  { from: 1_000_000, name: "Улица у телецентра", en: "Street outside the TV centre" },
+  { from: 2_500_000, name: "Шоссе", en: "Motorway" },
+  { from: 4_000_000, name: "Въезд в город", en: "Edge of the city" },
+  { from: 5_500_000, name: "Центр города", en: "City centre" },
+  { from: 7_000_000, name: "Дворец и Биг-Бен", en: "Palace and Big Ben" },
 ];
 
 /** Steps the ladder marks as milestones. */

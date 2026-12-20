@@ -1,16 +1,18 @@
 import {
   bankOf,
+  canonicalLabel,
   formatRub,
-  formatShare,
   KRILLIONER_DAY,
-  KRILLIONER_NAME,
+  KRILLIONER_NAMES,
   KRILLIONER_PATH,
   MODE_NAMES,
+  shortShare,
   signedRub,
   titleOf,
   TOP_STEP,
 } from "@/lib/games/krillioner";
-import type { DoneAnswer, Mode } from "@/lib/games/krillioner";
+import type { DoneAnswer, KrillionerDay, Mode } from "@/lib/games/krillioner";
+import type { Lang } from "@/lib/lang";
 
 import { leaderLabel, shareLink } from "./common";
 import type { KrillionerRow, ShareCard, ShareHero } from "./types";
@@ -18,6 +20,20 @@ import type { KrillionerRow, ShareCard, ShareHero } from "./types";
 const NBSP = "\u00A0";
 /** A result from this sum on is a good day: the headline turns green. */
 const GOOD_BANK = 1_000_000;
+
+const RU_CARD = {
+  golden: (count: number, total: number): string =>
+    `Золотых ответов: ${String(count)} из ${String(total)}`,
+  subtitle: (date: string): string => `День ${String(KRILLIONER_DAY)}, ${date}`,
+  timeout: "Время вышло",
+};
+type CardWords = typeof RU_CARD;
+const EN_CARD: CardWords = {
+  golden: (count: number, total: number): string =>
+    `Golden answers: ${String(count)} of ${String(total)}`,
+  subtitle: (date: string): string => `Day ${String(KRILLIONER_DAY)}, ${date}`,
+  timeout: "Time's up",
+};
 
 /** One finished mode. */
 export interface KrillionerPlayed {
@@ -31,21 +47,26 @@ export interface KrillionerPlayed {
  * @param mode - The mode: rare wins roubles, common loses them.
  * @param answer - What the player did on the prompt.
  * @param color - CSS colour of the prompt's stage.
+ * @param label - How the answer is shown.
+ * @param lang - Language of the picture.
  * @returns The row.
  */
-function rowOf(mode: Mode, answer: Readonly<DoneAnswer>, color: string): KrillionerRow {
+function rowOf(
+  mode: Mode,
+  answer: Readonly<DoneAnswer>,
+  color: string,
+  label: string,
+  lang: Lang,
+): KrillionerRow {
   const timeout = answer.source === "timeout";
-  const share =
-    timeout || answer.share === null
-      ? ""
-      : formatShare(answer.share).replace("~", "").replace("меньше ", "<");
+  const share = timeout || answer.share === null ? "" : shortShare(answer.share, lang);
   return {
-    answer: timeout ? "Время вышло" : answer.canonical,
+    answer: timeout ? (lang === "en" ? EN_CARD : RU_CARD).timeout : label,
     color,
     golden: answer.golden,
     share,
     step: answer.step,
-    sum: signedRub(mode === "rare" ? "+" : "-", answer.rub),
+    sum: signedRub(mode === "rare" ? "+" : "-", answer.rub, lang),
   };
 }
 
@@ -59,6 +80,8 @@ function rowOf(mode: Mode, answer: Readonly<DoneAnswer>, color: string): Krillio
  * @param input.colors - CSS colour of each prompt's stage, by prompt index.
  * @param input.date - Date of the day, such as «21 декабря».
  * @param input.answers - Whether the picture shows the answers.
+ * @param input.day - The day, to show list answers in the picture's language.
+ * @param input.lang - Language of the picture; Russian by default.
  * @returns The picture's data.
  */
 export function krillionerCard(input: {
@@ -66,8 +89,12 @@ export function krillionerCard(input: {
   colors: ReadonlyArray<string>;
   date: string;
   answers?: boolean;
+  day?: Readonly<KrillionerDay>;
+  lang?: Lang;
 }): ShareCard {
-  const { played, colors, date } = input;
+  const { played, colors, date, day } = input;
+  const lang = input.lang ?? "ru";
+  const words = lang === "en" ? EN_CARD : RU_CARD;
   const withAnswers = input.answers === true;
   const [main] = played;
   const mode = main?.mode ?? "rare";
@@ -76,20 +103,17 @@ export function krillionerCard(input: {
   return {
     fileName: `krillioner-${String(KRILLIONER_DAY)}${withAnswers ? "-answers" : ""}.png`,
     frame: {
-      caption: titleOf(mode, bank),
-      headline: formatRub(bank, NBSP),
-      leaderLabel: leaderLabel("ru"),
+      caption: titleOf(mode, bank, lang),
+      headline: formatRub(bank, NBSP, lang),
+      leaderLabel: leaderLabel(lang),
       leading: false,
       link: shareLink(KRILLIONER_PATH),
-      note:
-        golden > 0
-          ? `Золотых ответов: ${String(golden)} из ${String(main?.answers.length ?? 0)}`
-          : "",
-      subtitle: `День ${String(KRILLIONER_DAY)}, ${date}`,
-      title: KRILLIONER_NAME,
+      note: golden > 0 ? words.golden(golden, main?.answers.length ?? 0) : "",
+      subtitle: words.subtitle(date),
+      title: KRILLIONER_NAMES[lang],
       tone: bank >= GOOD_BANK ? "ok" : "text",
     },
-    hero: withAnswers ? rowsHero(played, colors) : columnsHero(played, colors),
+    hero: withAnswers ? rowsHero(played, colors, lang, day) : columnsHero(played, colors, lang),
   };
 }
 
@@ -98,11 +122,13 @@ export function krillionerCard(input: {
  *
  * @param played - Finished modes.
  * @param colors - Stage colour per prompt.
+ * @param lang - Language of the picture.
  * @returns The hero.
  */
 function columnsHero(
   played: ReadonlyArray<KrillionerPlayed>,
   colors: ReadonlyArray<string>,
+  lang: Lang,
 ): ShareHero {
   return {
     groups: played.map((each) => ({
@@ -111,8 +137,8 @@ function columnsHero(
         golden: answer.golden,
         step: answer.step,
       })),
-      label: MODE_NAMES[each.mode],
-      total: formatRub(bankOf(each.mode, each.answers), NBSP),
+      label: MODE_NAMES[lang][each.mode],
+      total: formatRub(bankOf(each.mode, each.answers), NBSP, lang),
     })),
     kind: "krillioner",
     top: TOP_STEP,
@@ -124,14 +150,26 @@ function columnsHero(
  *
  * @param played - Finished modes.
  * @param colors - Stage colour per prompt.
+ * @param lang - Language of the picture.
+ * @param day - The day, to show list answers in the picture's language.
  * @returns The hero.
  */
-function rowsHero(played: ReadonlyArray<KrillionerPlayed>, colors: ReadonlyArray<string>): ShareHero {
+function rowsHero(
+  played: ReadonlyArray<KrillionerPlayed>,
+  colors: ReadonlyArray<string>,
+  lang: Lang,
+  day: Readonly<KrillionerDay> | undefined,
+): ShareHero {
   return {
     groups: played.map((each) => ({
-      label: MODE_NAMES[each.mode],
-      rows: each.answers.map((answer, index) => rowOf(each.mode, answer, colors[index] ?? "")),
-      total: formatRub(bankOf(each.mode, each.answers), NBSP),
+      label: MODE_NAMES[lang][each.mode],
+      rows: each.answers.map((answer, index) => {
+        const prompt = day?.[each.mode][index];
+        const label =
+          prompt === undefined ? answer.canonical : canonicalLabel(prompt, answer.canonical, lang);
+        return rowOf(each.mode, answer, colors[index] ?? "", label, lang);
+      }),
+      total: formatRub(bankOf(each.mode, each.answers), NBSP, lang),
     })),
     kind: "krillioner-rows",
     top: TOP_STEP,

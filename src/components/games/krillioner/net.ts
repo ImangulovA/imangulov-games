@@ -8,6 +8,7 @@ import {
   stateKey,
 } from "@/lib/games/krillioner";
 import type { JudgeVerdict, Mode, ModeState, Source } from "@/lib/games/krillioner";
+import type { Lang } from "@/lib/lang";
 
 /** The judge Worker (BUILD_SPEC § 4). */
 export const JUDGE_API = "https://krillioner-judge.ru-catfishing.workers.dev";
@@ -106,12 +107,17 @@ const FALLBACK: JudgeVerdict = { canonical: "", share: 0, source: "fallback", va
  *
  * @param promptId - The prompt.
  * @param answer - The normalised answer.
+ * @param lang - Language of the interface; the judge words its reason in it.
  * @returns The verdict.
  */
-export async function askJudge(promptId: string, answer: string): Promise<JudgeVerdict> {
+export async function askJudge(
+  promptId: string,
+  answer: string,
+  lang: Lang = "ru",
+): Promise<JudgeVerdict> {
   try {
     const response = await fetch(`${JUDGE_API}/judge`, {
-      body: JSON.stringify({ answer, clientId: clientId(), promptId }),
+      body: JSON.stringify({ answer, clientId: clientId(), lang, promptId }),
       headers: { "Content-Type": "text/plain" },
       method: "POST",
       signal: AbortSignal.timeout(JUDGE_MAX_MS),
@@ -141,6 +147,8 @@ export interface AttemptLog {
   step: number;
   /** Time from the prompt's start to the attempt, ms. */
   ms: number;
+  /** Language of the interface. */
+  lang: Lang;
 }
 
 /**

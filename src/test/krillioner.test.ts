@@ -4,6 +4,8 @@ import {
   COMMON_START,
   LADDER,
   bankOf,
+  canonicalLabel,
+  commonestAnswers,
   commonLoss,
   commonStep,
   formatRub,
@@ -11,6 +13,7 @@ import {
   formatShare,
   ladderRunMs,
   poseAfter,
+  promptWords,
   rideMs,
   routeAt,
   routeOf,
@@ -25,6 +28,7 @@ import {
   resumeClock,
   scoreAccepted,
   shareText,
+  shortShare,
   stem,
   stepBar,
   timeLeft,
@@ -402,5 +406,113 @@ describe("krillioner picture", () => {
       played: [{ answers: rare, mode: "rare" }],
     });
     expect(JSON.stringify(card)).not.toContain("Ответ");
+  });
+});
+
+describe("krillioner in English", () => {
+  const day = krillionerDaySchema.parse(
+    JSON.parse(readFileSync("public/games/krillioner/day1.json", "utf8")),
+  );
+  const [first] = day.rare;
+
+  it("gives every prompt and list answer an English form", () => {
+    for (const each of [...day.rare, ...day.common]) {
+      expect(each.en?.text).not.toBe("");
+      expect(each.answers.every((answer) => answer.en !== undefined && answer.en !== "")).toBe(
+        true,
+      );
+      if (each.golden !== null) {
+        expect(each.en?.golden).not.toBe("");
+      }
+    }
+  });
+
+  it("formats pounds and shares the British way", () => {
+    expect(formatRub(1_000_000, " ", "en")).toBe("£1,000,000");
+    expect(formatRub(100, "\u00A0", "en")).toBe("£100");
+    expect(signedRub("+", 4000, "en")).toBe("+\u00A0£4,000");
+    expect(signedRub("-", 0, "en")).toBe("£0");
+    expect(formatShare(0.012, "en")).toBe("~1.2%");
+    expect(formatShare(0.0006, "en")).toBe("under 0.1%");
+    expect(shortShare(0.0006, "en")).toBe("<0.1%");
+    expect(shortShare(0.0006)).toBe("<0,1%");
+  });
+
+  it("names titles and modes in English", () => {
+    expect(titleOf("rare", 7_000_000, "en")).toBe("Krillioner");
+    expect(titleOf("common", 0, "en")).toBe("The chair stalled");
+    expect(
+      shareText(
+        "https://imangulov.uk/purgatory/krillioner",
+        [{ bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] }],
+        "en",
+      ),
+    ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n▄▅▆▃▄▅▆");
+  });
+
+  it("accepts English answers with the same shares in both languages", () => {
+    if (first === undefined) {
+      throw new Error("no prompt");
+    }
+    const english = matchAnswer(first, "Switzerland", "en");
+    const russian = matchAnswer(first, "Швейцария", "en");
+    expect(english).toEqual(russian);
+    expect(matchAnswer(first, "switzerland")).toMatchObject({ kind: "list" });
+  });
+
+  it("shows list answers and prompt text in the interface's language", () => {
+    if (first === undefined) {
+      throw new Error("no prompt");
+    }
+    expect(canonicalLabel(first, "Швейцария", "en")).toBe("Switzerland");
+    expect(canonicalLabel(first, "Швейцария", "ru")).toBe("Швейцария");
+    expect(canonicalLabel(first, "Атлантида", "en")).toBe("Атлантида");
+    expect(promptWords(first, "en").text).toBe("Name a landlocked country");
+    expect(promptWords(first, "ru").text).toBe(first.text);
+    expect(commonestAnswers(first, "en")[0]).toBe("Switzerland");
+  });
+
+  it("gives English reject reasons in English", () => {
+    if (first === undefined) {
+      throw new Error("no prompt");
+    }
+    expect(matchAnswer(first, "Kosovo", "en")).toEqual({
+      kind: "reject",
+      why: "disputed territory",
+    });
+    expect(matchAnswer(first, "Косово")).toEqual({ kind: "reject", why: "спорная территория" });
+  });
+
+  it("draws the picture in English", () => {
+    const card = krillionerCard({
+      answers: true,
+      colors: [],
+      date: "21 December",
+      day,
+      lang: "en",
+      played: [
+        {
+          answers: [
+            {
+              canonical: "Швейцария",
+              golden: false,
+              raw: "switzerland",
+              rub: 100,
+              share: 0.2,
+              source: "list",
+              step: 1,
+            },
+          ],
+          mode: "rare",
+        },
+      ],
+    });
+    expect(card.frame.title).toBe("Who Wants to Be a Krillioner?");
+    expect(card.frame.headline).toBe("£100");
+    expect(card.frame.subtitle).toBe("Day 1, 21 December");
+    if (card.hero.kind !== "krillioner-rows") {
+      throw new Error("wrong hero");
+    }
+    expect(card.hero.groups[0]?.rows[0]).toMatchObject({ answer: "Switzerland", share: "20%" });
   });
 });

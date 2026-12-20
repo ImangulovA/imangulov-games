@@ -4016,6 +4016,10 @@ a.kr-devlog__tag:hover {
 .kr-krill-back {
   flex: none;
 }
+.kr-krill-lang {
+  flex: none;
+  margin-left: auto;
+}
 .kr-krill-head {
   display: flex;
   flex-direction: column;
@@ -4185,6 +4189,13 @@ a.kr-devlog__tag:hover {
 }
 .kr-krill-note {
   margin: 0;
+}
+.kr-krill-warning {
+  margin: 0;
+  padding: var(--pb-space-2) var(--pb-space-3);
+  border-left: 4px solid var(--pb-accent);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-surface);
 }
 .kr-krill-rules {
   display: flex;

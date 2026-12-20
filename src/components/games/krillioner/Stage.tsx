@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
 import { cssVars } from "@/design-system/reading-room/css-vars";
+import { useLang } from "@/hooks/use-lang";
 import {
   commonLoss,
   flightMs,
@@ -15,6 +16,7 @@ import {
   TOP_STEP,
 } from "@/lib/games/krillioner";
 import type { Mode, Pose } from "@/lib/games/krillioner";
+import type { Lang } from "@/lib/lang";
 
 import { Chair, SHRIMP } from "./Chair";
 import type { Wheels } from "./Chair";
@@ -64,14 +66,15 @@ export interface StageProps {
  *
  * @param mode - The mode.
  * @param step - Step 1..15.
+ * @param lang - Language of the interface.
  * @returns Text.
  */
-function rowMoney(mode: Mode, step: number): string {
+function rowMoney(mode: Mode, step: number, lang: Lang): string {
   if (mode === "rare") {
-    return formatRub(rareMoney(step), NBSP);
+    return formatRub(rareMoney(step), NBSP, lang);
   }
   const loss = commonLoss(step);
-  return loss === 0 ? formatRub(0, NBSP) : `-${NBSP}${formatRub(loss, NBSP)}`;
+  return loss === 0 ? formatRub(0, NBSP, lang) : `-${NBSP}${formatRub(loss, NBSP, lang)}`;
 }
 
 /**
@@ -112,6 +115,7 @@ function wheelsOf(phase: Phase): Wheels {
  */
 export function Stage(props: Readonly<StageProps>): ReactElement {
   const { mode, route, rest, beat } = props;
+  const { lang } = useLang();
   const [phase, setPhase] = useState<Phase>("idle");
   const [pose, setPose] = useState<Pose | null>(null);
   const [lit, setLit] = useState(0);
@@ -214,7 +218,7 @@ export function Stage(props: Readonly<StageProps>): ReactElement {
                     height={21}
                   />
                 ) : null}
-                {rowMoney(mode, row)}
+                {rowMoney(mode, row, lang)}
               </li>
             );
           })}

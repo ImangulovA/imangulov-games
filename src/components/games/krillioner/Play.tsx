@@ -3,12 +3,15 @@ import type { ReactElement, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cx } from "@/design-system/reading-room/cx";
+import { useLang } from "@/hooks/use-lang";
 import {
   bankOf,
+  canonicalLabel,
   closePrompt,
   commonestAnswers,
   formatRub,
   formatShare,
+  goldenLabel,
   isRevealed,
   listIndexOf,
   matchAnswer,
@@ -16,6 +19,7 @@ import {
   nextPrompt,
   normalise,
   PROMPT_SECONDS,
+  promptWords,
   rarestAnswers,
   resumeClock,
   rideMs,
@@ -27,6 +31,7 @@ import {
   TOP_STEP,
 } from "@/lib/games/krillioner";
 import type { DoneAnswer, Mode, ModeState, Prompt } from "@/lib/games/krillioner";
+import type { Lang } from "@/lib/lang";
 
 import { askJudge, logAttempt } from "./net";
 import type { Verdict } from "./net";
@@ -39,22 +44,66 @@ const REVEAL_MS = 2500;
 const READ_MS = 1500;
 const SECOND = 1000;
 
-const WORDS = {
+const RU_WORDS = {
   answer: "Ваш ответ",
   bank: "Банк дня",
+  commonest: "Самые частые ответы",
   continue: "Дальше",
   fallback: "Судья не успел. Ответ засчитан условно: 100 ₽, проверим позже",
   finish: "К итогам",
-  commonest: "Самые частые ответы",
   judging: "Судья проверяет ответ...",
   long: "Слишком длинный ответ",
   missed: "Можно было",
   newAnswer: "Этого ответа нет в нашем списке",
   short: "Слишком короткий ответ",
   submit: "OK",
+  timeLeft: "Осталось времени",
   timeout: "Время вышло",
+  typed: "Вы ввели",
+  judge: "Судья",
   wrong: "Не засчитано",
-} as const;
+  counter: (index: number, total: number): string =>
+    `Задание ${String(index)} из ${String(total)}`,
+  golden: (answer: string): string => `А миллион давал ответ ${answer}`,
+  quoted: (answer: string): string => `«${answer}»`,
+  share: (share: string): string => `Так ответили ${share} игроков`,
+  step: (step: number): string => `Ступень ${String(step)} из ${String(TOP_STEP)}`,
+};
+type Words = typeof RU_WORDS;
+const EN_WORDS: Words = {
+  answer: "Your answer",
+  bank: "Today's bank",
+  commonest: "Most common answers",
+  continue: "Next",
+  fallback: "The judge ran out of time. Counted for now as £100; we will check it later",
+  finish: "Results",
+  judging: "The judge is checking the answer...",
+  long: "Answer too long",
+  missed: "Could have said",
+  newAnswer: "This answer is not on our list",
+  short: "Answer too short",
+  submit: "OK",
+  timeLeft: "Time left",
+  timeout: "Time's up",
+  judge: "Judge",
+  typed: "You typed",
+  wrong: "Not accepted",
+  counter: (index: number, total: number): string => `Prompt ${String(index)} of ${String(total)}`,
+  golden: (answer: string): string => `The £1,000,000 answer: ${answer}`,
+  quoted: (answer: string): string => `“${answer}”`,
+  share: (share: string): string => `${share} of players gave this answer`,
+  step: (step: number): string => `Step ${String(step)} of ${String(TOP_STEP)}`,
+};
+
+/**
+ * Words of the play screen in one language.
+ *
+ * @param lang - Language of the interface.
+ * @returns The words.
+ */
+function wordsOf(lang: Lang): Words {
+  return lang === "en" ? EN_WORDS : RU_WORDS;
+}
 
 /**
  * Current time, refreshed a few times a second while the prompt runs.
@@ -118,6 +167,7 @@ function revealMs(mode: Mode, state: Readonly<ModeState>): number {
  * @param props.prompt - The prompt.
  * @param props.done - How it was closed.
  * @param props.bank - Bank of the day after it.
+ * @param props.lang - Language of the interface.
  * @returns The reveal lines.
  */
 function Reveal(props: {
@@ -125,57 +175,64 @@ function Reveal(props: {
   prompt: Readonly<Prompt>;
   done: Readonly<DoneAnswer>;
   bank: number;
+  lang: Lang;
 }): ReactElement {
-  const { mode, prompt, done, bank } = props;
+  const { mode, prompt, done, bank, lang } = props;
+  const words = wordsOf(lang);
   const listed = listIndexOf(prompt, done.canonical) !== -1;
   const sign: "+" | "-" = mode === "rare" ? "+" : "-";
-  const golden = prompt.golden;
+  const golden = goldenLabel(prompt, lang);
+  const label = canonicalLabel(prompt, done.canonical, lang);
   let shareLine = "";
   if (done.source === "fallback") {
-    shareLine = WORDS.fallback;
+    shareLine = words.fallback;
   } else if (done.share !== null && listed) {
-    shareLine = `Так ответили ${formatShare(done.share)} игроков`;
+    shareLine = words.share(formatShare(done.share, lang));
   } else if (done.source !== "timeout") {
-    shareLine = WORDS.newAnswer;
+    shareLine = words.newAnswer;
   }
   // The row shows the list (or judge) form; what was typed stays visible when it differs (BUILD_SPEC § 3).
   const typed =
     done.source === "timeout" ||
-    normalise(done.raw, prompt.strip) === normalise(done.canonical, prompt.strip)
+    normalise(done.raw, prompt.strip) === normalise(label, prompt.strip)
       ? ""
       : done.raw.trim();
   return (
     <div className="kr-krill-reveal">
-      <p className="pb-caption kr-krill-reveal__step">
-        Ступень {String(done.step)} из {String(TOP_STEP)}
-      </p>
+      <p className="pb-caption kr-krill-reveal__step">{words.step(done.step)}</p>
       <p className="kr-krill-reveal__answer">
-        {done.source === "timeout" ? WORDS.timeout : `«${done.canonical}»`}
+        {done.source === "timeout" ? words.timeout : words.quoted(label)}
       </p>
-      {typed === "" ? null : <p className="pb-body pb-muted">Вы ввели: {typed}</p>}
+      {typed === "" ? null : (
+        <p className="pb-body pb-muted">
+          {words.typed}: {typed}
+        </p>
+      )}
       {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
-      {done.note === undefined ? null : <p className="pb-body pb-muted">Судья: {done.note}</p>}
+      {done.note === undefined ? null : <p className="pb-body pb-muted">
+          {words.judge}: {done.note}
+        </p>}
       <p
         className={cx(
           "kr-krill-reveal__money",
           mode === "rare" ? "kr-krill-plus" : "kr-krill-minus",
         )}
       >
-        {signedRub(sign, done.rub)}
+        {signedRub(sign, done.rub, lang)}
       </p>
       {mode === "rare" && done.source === "timeout" ? (
         <p className="pb-body">
-          {WORDS.missed}: {rarestAnswers(prompt).join(", ")}
+          {words.missed}: {rarestAnswers(prompt, lang).join(", ")}
         </p>
       ) : null}
       <p className="pb-body">
-        {WORDS.commonest}: {commonestAnswers(prompt).join(", ")}
+        {words.commonest}: {commonestAnswers(prompt, lang).join(", ")}
       </p>
       {mode === "rare" && golden !== null && !done.golden ? (
-        <p className="pb-body">А миллион давал ответ {golden.c}</p>
+        <p className="pb-body">{words.golden(golden)}</p>
       ) : null}
       <p className="pb-body kr-krill-bank">
-        {WORDS.bank}: {formatRub(bank, NBSP)}
+        {words.bank}: {formatRub(bank, NBSP, lang)}
       </p>
     </div>
   );
@@ -199,6 +256,8 @@ export interface PlayProps {
  */
 export function Play(props: PlayProps): ReactElement {
   const { mode, prompts, state, onChange, onAnnounce } = props;
+  const { lang } = useLang();
+  const words = wordsOf(lang);
   const prompt = prompts[state.qi];
   const revealed = isRevealed(state);
   const [busy, setBusy] = useState(false);
@@ -226,6 +285,7 @@ export function Play(props: PlayProps): ReactElement {
       promptId: prompt.id,
       raw,
       source: done?.source ?? "",
+      lang,
       step: done?.step ?? 0,
       verdict,
     });
@@ -282,13 +342,13 @@ export function Play(props: PlayProps): ReactElement {
     const paused = { ...state, pausedAt: Date.now() };
     onChange(paused);
     setBusy(true);
-    const verdict = await askJudge(prompt.id, norm);
+    const verdict = await askJudge(prompt.id, norm, lang);
     setBusy(false);
     const resumed = resumeClock(latest.current, Date.now());
     if (!verdict.valid) {
       onChange(resumed);
       log(raw, "wrong", null);
-      fail(WORDS.wrong, verdict.reason ?? "");
+      fail(words.wrong, verdict.reason ?? "");
       return;
     }
     const done = scoreAccepted({
@@ -308,13 +368,13 @@ export function Play(props: PlayProps): ReactElement {
     if (raw === "" || busy || prompt === undefined || revealed) {
       return;
     }
-    const match = matchAnswer(prompt, raw);
+    const match = matchAnswer(prompt, raw, lang);
     if (match.kind === "length") {
       log(raw, "length", null);
-      fail(match.tooShort ? WORDS.short : WORDS.long);
+      fail(match.tooShort ? words.short : words.long);
     } else if (match.kind === "reject") {
       log(raw, "reject", null);
-      fail(WORDS.wrong, match.why);
+      fail(words.wrong, match.why);
     } else if (match.kind === "list") {
       const done = scoreAccepted({
         fuzzy: match.how === "fuzzy",
@@ -336,7 +396,8 @@ export function Play(props: PlayProps): ReactElement {
   }
   const done = revealed ? state.answers[state.qi] : undefined;
   const bank = bankOf(mode, state.answers);
-  const counter = `Задание ${String(state.qi + 1)} из ${String(prompts.length)}`;
+  const counter = words.counter(state.qi + 1, prompts.length);
+  const said = promptWords(prompt, lang);
 
   return (
     <section
@@ -351,18 +412,18 @@ export function Play(props: PlayProps): ReactElement {
             left <= 10 * SECOND && !revealed && "kr-krill-clock--low",
           )}
           role="timer"
-          aria-label="Осталось времени"
+          aria-label={words.timeLeft}
         >
           {revealed ? "" : clockText(left)}
         </span>
       </div>
-      <p className="kr-krill-prompt">{prompt.text}</p>
-      {prompt.note === "" ? null : <p className="pb-body pb-muted kr-krill-note">{prompt.note}</p>}
+      <p className="kr-krill-prompt">{said.text}</p>
+      {said.note === "" ? null : <p className="pb-body pb-muted kr-krill-note">{said.note}</p>}
       {done === undefined ? (
         <>
           <form className="kr-field" onSubmit={submit}>
             <label className="pb-caption" htmlFor="krillioner-answer">
-              {WORDS.answer}
+              {words.answer}
             </label>
             <div className="kr-krill-entry">
               <input
@@ -384,27 +445,27 @@ export function Play(props: PlayProps): ReactElement {
                 }}
               />
               <Button type="submit" variant="primary" disabled={busy}>
-                {WORDS.submit}
+                {words.submit}
               </Button>
             </div>
           </form>
           <p id="krillioner-status" className="kr-krill-status" role="status">
-            {busy ? <span className="kr-krill-judging">{WORDS.judging}</span> : null}
+            {busy ? <span className="kr-krill-judging">{words.judging}</span> : null}
             {!busy && error !== null ? <span className="kr-error">{error.text}</span> : null}
             {!busy && error !== null && error.why !== "" ? (
               <span className="pb-muted">{` (${error.why})`}</span>
             ) : null}
           </p>
           <p className="pb-body kr-krill-bank kr-krill-bank--play">
-            {WORDS.bank}: {formatRub(bank, NBSP)}
+            {words.bank}: {formatRub(bank, NBSP, lang)}
           </p>
         </>
       ) : (
         <>
-          <Reveal mode={mode} prompt={prompt} done={done} bank={bank} />
+          <Reveal mode={mode} prompt={prompt} done={done} bank={bank} lang={lang} />
           <div className="kr-row">
             <button ref={next} type="button" className="pb-btn pb-btn--primary" onClick={advance}>
-              {last ? WORDS.finish : WORDS.continue}
+              {last ? words.finish : words.continue}
             </button>
           </div>
         </>

@@ -22,14 +22,15 @@ export const EN_GAMES: ReadonlySet<string> = new Set([
 const ALWAYS_EN: ReadonlySet<string> = new Set(["anagram-daily"]);
 
 /**
- * Addresses that have an English interface: the hub, the changelog, the English games with their pages, and the account
- * pages.
+ * Addresses that have an English interface: the hub, the changelog, the English games with their pages, the account
+ * pages, and «Кто хочет стать криллионером?» in the purgatory.
  */
 const EN_PATHS = [
   /^\/$/u,
   /^\/devlog$/u,
   /^\/(train-tracks|battleships|anagram-daily|troix|akari|nurikabe|star-battle|kakuro)(\/.*)?$/u,
   /^\/u(\/.*)?$/u,
+  /^\/purgatory\/krillioner$/u,
 ];
 
 /**

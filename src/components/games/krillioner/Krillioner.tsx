@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { Loader } from "@/components/games/Loader";
+import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
 import { IconBack } from "@/design-system/reading-room/Icons";
+import { useLang } from "@/hooks/use-lang";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
   COMMON_START,
@@ -14,7 +16,7 @@ import {
   isRevealed,
   KRILLIONER_DAY,
   KRILLIONER_ID,
-  KRILLIONER_NAME,
+  KRILLIONER_NAMES,
   krillionerDaySchema,
   MODE_NAMES,
   MODES,
@@ -25,6 +27,7 @@ import {
   startMode,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState, Pose } from "@/lib/games/krillioner";
+import type { Lang } from "@/lib/lang";
 
 import { Finish } from "./Finish";
 import { loadModeState, markSolved, saveModeState } from "./net";
@@ -49,10 +52,61 @@ interface SceneAt {
   ladder: Mode | null;
 }
 
-const ABOUT: Readonly<Record<Mode, string>> = {
-  common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ ничего не стоит; чем ответ реже, тем больше потеря.`,
-  rare: `Чем реже ответ, тем больше денег: от 100${NBSP}₽ до 1${NBSP}000${NBSP}000${NBSP}₽ за задание.`,
+const RU_WORDS = {
+  about: {
+    common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ ничего не стоит; чем ответ реже, тем больше потеря.`,
+    rare: `Чем реже ответ, тем больше денег: от ${formatRub(100, NBSP)} до ${formatRub(1_000_000, NBSP)} за задание.`,
+  },
+  back: "Чистилище",
+  day: "День",
+  failed: "Задания не загрузились.",
+  loading: "Загружаем задания",
+  play: "Играть",
+  results: "Итоги",
+  retry: "Загрузить ещё раз",
+  rules: [
+    "Ответов можно вводить сколько угодно: засчитывается первый принятый.",
+    "Каждый режим играется один раз; результат хранится в этом браузере.",
+  ],
+  skip: "К игре",
+  /** Shown only in the English interface (DESIGN § 3.5 item 2). */
+  warning: "",
+  prompts: (count: number, seconds: number): string =>
+    `${String(count)} заданий, на каждое ${String(seconds)} секунд.`,
 };
+type Words = typeof RU_WORDS;
+const EN_WORDS: Words = {
+  about: {
+    common: `The bank starts at ${formatRub(COMMON_START, NBSP, "en")}. The most common answer costs nothing; the rarer the answer, the more you lose.`,
+    rare: `The rarer the answer, the more money: from ${formatRub(100, NBSP, "en")} to ${formatRub(1_000_000, NBSP, "en")} per prompt.`,
+  },
+  back: "Purgatory",
+  day: "Day",
+  failed: "The prompts did not load.",
+  loading: "Loading the prompts",
+  play: "Play",
+  results: "Results",
+  retry: "Load again",
+  rules: [
+    "Type as many answers as you like: the first accepted one counts.",
+    "Each mode is played once; the result is kept in this browser.",
+  ],
+  skip: "Skip to the game",
+  warning:
+    "Heads-up: many prompts come from our Russian edition, so Russian names, places and culture can and will come up. Any valid answer counts, wherever it comes from, and the rarer it is, the more it pays.",
+  prompts: (count: number, seconds: number): string =>
+    `${String(count)} prompts, ${String(seconds)} seconds each.`,
+};
+
+/**
+ * Words of the page in one language.
+ *
+ * @param lang - Language of the interface.
+ * @returns The words.
+ */
+function wordsOf(lang: Lang): Words {
+  return lang === "en" ? EN_WORDS : RU_WORDS;
+}
 
 /**
  * Where the chair stands and how the shrimp looks on the current screen: at the desk on the start screen, where the
@@ -133,6 +187,7 @@ function firstView(day: Readonly<KrillionerDay>, states: Readonly<States>): View
  * @param props.states - States of both modes.
  * @param props.onPlay - Opens a mode.
  * @param props.onResults - Opens the results.
+ * @param props.lang - Language of the interface.
  * @returns The screen.
  */
 function Start(props: {
@@ -140,14 +195,18 @@ function Start(props: {
   states: Readonly<States>;
   onPlay: (mode: Mode) => void;
   onResults: () => void;
+  lang: Lang;
 }): ReactElement {
-  const { day, states, onPlay, onResults } = props;
+  const { day, states, onPlay, onResults, lang } = props;
+  const words = wordsOf(lang);
   return (
     <div className="kr-stack">
+      {words.warning === "" ? null : <p className="pb-body kr-krill-warning">{words.warning}</p>}
       <ul className="pb-body kr-krill-rules">
-        <li>{`${String(day.rare.length)} заданий, на каждое ${String(PROMPT_SECONDS)} секунд.`}</li>
-        <li>Ответов можно вводить сколько угодно: засчитывается первый принятый.</li>
-        <li>Каждый режим играется один раз; результат хранится в этом браузере.</li>
+        <li>{words.prompts(day.rare.length, PROMPT_SECONDS)}</li>
+        {words.rules.map((rule) => (
+          <li key={rule}>{rule}</li>
+        ))}
       </ul>
       {MODES.map((mode) => {
         const state = states[mode];
@@ -155,9 +214,9 @@ function Start(props: {
         return (
           <section key={mode} className="kr-krill-mode" aria-labelledby={`krillioner-mode-${mode}`}>
             <h2 id={`krillioner-mode-${mode}`} className="kr-card__title">
-              {MODE_NAMES[mode]}
+              {MODE_NAMES[lang][mode]}
             </h2>
-            <p className="pb-body">{ABOUT[mode]}</p>
+            <p className="pb-body">{words.about[mode]}</p>
             <div className="kr-row">
               <Button
                 variant={done ? "secondary" : "primary"}
@@ -170,7 +229,7 @@ function Start(props: {
                   }
                 }}
               >
-                {done ? "Итоги" : "Играть"}
+                {done ? words.results : words.play}
               </Button>
             </div>
           </section>
@@ -188,6 +247,8 @@ function Start(props: {
  */
 export function Krillioner(): ReactElement {
   const query = useQuery(gameDayQuery(KRILLIONER_ID, KRILLIONER_DAY, krillionerDaySchema));
+  const { lang } = useLang();
+  const words = wordsOf(lang);
   const day = query.data;
   const [states, setStates] = useState<States | null>(null);
   const [view, setView] = useState<View | null>(null);
@@ -246,19 +307,19 @@ export function Krillioner(): ReactElement {
   const modeState = view === "rare" || view === "common" ? (states?.[view] ?? null) : null;
   const played = day === undefined || states === null ? [] : playedOf(day, states);
   const scene = sceneOf(view ?? "start", states, played);
-  let subtitle = `День ${String(KRILLIONER_DAY)}`;
+  let subtitle = `${words.day} ${String(KRILLIONER_DAY)}`;
   if (view === "rare" || view === "common") {
-    subtitle = `${subtitle} · ${MODE_NAMES[view]}`;
+    subtitle = `${subtitle} · ${MODE_NAMES[lang][view]}`;
   } else if (view === "finish") {
-    subtitle = `${subtitle} · Итоги`;
+    subtitle = `${subtitle} · ${words.results}`;
   }
 
-  let body: ReactNode = <Loader label="Загружаем задания" />;
+  let body: ReactNode = <Loader label={words.loading} />;
   if (query.isError) {
     body = (
       <div className="kr-stack">
         <p className="pb-body" role="status">
-          Задания не загрузились.
+          {words.failed}
         </p>
         <div className="kr-row">
           <Button
@@ -268,7 +329,7 @@ export function Krillioner(): ReactElement {
               void query.refetch();
             }}
           >
-            Загрузить ещё раз
+            {words.retry}
           </Button>
         </div>
       </div>
@@ -279,6 +340,7 @@ export function Krillioner(): ReactElement {
         <Start
           day={day}
           states={states}
+          lang={lang}
           onPlay={play}
           onResults={() => {
             show("finish");
@@ -312,20 +374,23 @@ export function Krillioner(): ReactElement {
   }
 
   return (
-    <div className="pb-root kr-proto kr-krill-page" lang="ru">
+    <div className="pb-root kr-proto kr-krill-page" lang={lang}>
       <Stage mode={scene.ladder} route={scene.route} rest={scene.rest} beat={beat} />
       <div className="kr-krill-ui" data-ladder={scene.ladder !== null}>
         <a className="kr-skip" href="#main">
-          К игре
+          {words.skip}
         </a>
         <header className="kr-krill-top">
           <Link className="pb-btn pb-btn--ghost kr-krill-back" to="/purgatory">
             <IconBack />
-            Чистилище
+            {words.back}
           </Link>
           <div className="kr-krill-head">
-            <h1 className="kr-krill-name">{KRILLIONER_NAME}</h1>
+            <h1 className="kr-krill-name">{KRILLIONER_NAMES[lang]}</h1>
             <p className="pb-caption">{subtitle}</p>
+          </div>
+          <div className="kr-krill-lang">
+            <LangSwitch />
           </div>
         </header>
         <main id="main" className="kr-krill-main" tabIndex={-1}>
