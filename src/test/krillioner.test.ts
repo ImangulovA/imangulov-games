@@ -239,10 +239,16 @@ describe("krillioner scoring", () => {
     const verdict = { canonical: "Достоевский", share: 0.3, source: "llm", valid: true } as const;
     expect(scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict })).toMatchObject(
       {
-        share: 0.025,
-        step: 7,
+        rub: 250_000,
+        share: 0.002,
+        step: 13,
       },
     );
+    const rarest = { canonical: "Достоевский", share: 0.0005, source: "llm", valid: true } as const;
+    expect(scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict: rarest })).toMatchObject({
+      rub: 1_000_000,
+      step: 15,
+    });
     expect(
       scoreAccepted({ listIndex: -1, mode: "common", prompt, raw: "x", verdict }),
     ).toMatchObject({

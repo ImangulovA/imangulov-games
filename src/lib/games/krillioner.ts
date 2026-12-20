@@ -35,8 +35,11 @@ export const LADDER: ReadonlyArray<number> = [
 export const COMMON_START = 7_000_000;
 /** Loss for a wrong answer or a timeout in the common mode. */
 export const MISS_LOSS = 1_000_000;
-/** Highest share an answer the judge accepts outside the list can have (DESIGN § 3.2). */
-export const NEW_ANSWER_CAP = 0.025;
+/**
+ * Highest share an answer the judge accepts outside the list can have: step 13, 250 000 (DESIGN § 3.2). Amal 2026-12-20:
+ * the judge rates such an answer's rarity 1..3, which the Worker turns into steps 13..15 (250 000 / 500 000 / 1 000 000).
+ */
+export const NEW_ANSWER_CAP = 0.002;
 /** Shortest and longest answer after normalisation (DESIGN § 5.1 step 1). */
 export const MIN_LENGTH = 2;
 export const MAX_LENGTH = 60;
