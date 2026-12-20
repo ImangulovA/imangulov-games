@@ -1,9 +1,11 @@
 /**
  * Games of the test hub /purgatory: logic-puzzle prototypes served as static pages from `public/purgatory/`
- * (copied by `bun run sync:purgatory`). A game moves to the main hub once it has its own route here.
+ * (copied by `bun run sync:purgatory`), and games built into the site whose route is not on the main hub yet.
  */
 
 import { z } from "zod";
+
+import { KRILLIONER_NAME, KRILLIONER_PATH } from "@/lib/games/krillioner";
 
 /** What a prototype keeps in localStorage: solved puzzle ids as keys. */
 const SOLVED = z.record(z.string(), z.unknown());
@@ -20,8 +22,12 @@ export interface PurgatoryGame {
   color: string;
   /** localStorage key where the prototype keeps solved puzzle ids. */
   solvedKey: string;
-  /** Puzzles in the prototype. */
+  /** Puzzles in the prototype; modes for a game with a route. */
   total: number;
+  /** In-app route of a game built into the site; static prototypes leave it out. Such games have no mascot. */
+  route?: typeof KRILLIONER_PATH;
+  /** Line under the progress badge; prototypes show their puzzle count. */
+  about?: string;
 }
 
 /**
@@ -30,8 +36,8 @@ export interface PurgatoryGame {
  * @param game - The game.
  * @returns The path.
  */
-export function purgatoryPath(game: Pick<PurgatoryGame, "id">): string {
-  return `/purgatory/${game.id}`;
+export function purgatoryPath(game: Pick<PurgatoryGame, "id" | "route">): string {
+  return game.route ?? `/purgatory/${game.id}`;
 }
 
 /**
@@ -41,7 +47,10 @@ export function purgatoryPath(game: Pick<PurgatoryGame, "id">): string {
  * @param pose - The pose.
  * @returns The path of the picture.
  */
-export function purgatoryMascot(game: Pick<PurgatoryGame, "id">, pose: "good" | "think" | "win"): string {
+export function purgatoryMascot(
+  game: Pick<PurgatoryGame, "id">,
+  pose: "good" | "think" | "win",
+): string {
   return `/purgatory/assets/mascots/${game.id}-${pose}.webp`;
 }
 
@@ -85,6 +94,17 @@ export const PURGATORY_GAMES: ReadonlyArray<PurgatoryGame> = [
     solvedKey: "troix-solved",
     tagline: "X, O и I поровну в каждой строке и столбце, без трёх одинаковых подряд.",
     total: 30,
+  },
+  {
+    about: "Два режима, в каждом 7 заданий по 30 секунд. Тестовый день 1.",
+    color: "var(--pb-game-kuda-letim)",
+    id: "krillioner",
+    name: KRILLIONER_NAME,
+    route: KRILLIONER_PATH,
+    solvedKey: "krillioner-solved",
+    tagline:
+      "Опрос на время: в одном режиме платят за самый редкий ответ, в другом за самый частый.",
+    total: 2,
   },
 ];
 

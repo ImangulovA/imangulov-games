@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 
@@ -20,7 +20,10 @@ function useSolved(): Record<string, number> {
     const read = (): void => {
       setSolved(
         Object.fromEntries(
-          PURGATORY_GAMES.map((game) => [game.id, solvedCount(localStorage.getItem(game.solvedKey))]),
+          PURGATORY_GAMES.map((game) => [
+            game.id,
+            solvedCount(localStorage.getItem(game.solvedKey)),
+          ]),
         ),
       );
     };
@@ -34,8 +37,8 @@ function useSolved(): Record<string, number> {
 }
 
 /**
- * One prototype, in the hub card's look: name, line, mascot, how many puzzles are solved and the Play button.
- * Prototypes are static pages, so the links are plain ones that load the page.
+ * One game, in the hub card's look: name, line, mascot, progress and the Play button. Prototypes are static pages,
+ * so their links are plain ones that load the page; games with a route open in the app.
  *
  * @param props - The game and the solved count.
  * @param props.game - The game.
@@ -44,15 +47,26 @@ function useSolved(): Record<string, number> {
  */
 function PurgatoryCard(props: { game: PurgatoryGame; solved: number }): ReactElement {
   const { game, solved } = props;
+  const navigate = useNavigate();
   const titleId = `purgatory-${game.id}`;
   const href = purgatoryPath(game);
+  const route = game.route;
   const done = solved >= game.total;
+  let badge = solved === 0 ? "Ещё не решали" : `Решено ${String(solved)} из ${String(game.total)}`;
+  if (route !== undefined) {
+    badge = solved === 0 ? "Ещё не играли" : `Сыграно ${String(solved)} из ${String(game.total)}`;
+  }
+  const play = solved === 0 ? "Играть" : "Продолжить";
   return (
     <li
       className="kr-gamecard kr-gamecard--link pb-grain"
       style={cssVars({ "--pb-game": game.color })}
       onClick={() => {
-        window.location.assign(href);
+        if (route === undefined) {
+          window.location.assign(href);
+        } else {
+          void navigate({ to: route });
+        }
       }}
     >
       <div className="kr-gamecard__head">
@@ -62,21 +76,22 @@ function PurgatoryCard(props: { game: PurgatoryGame; solved: number }): ReactEle
           </h2>
           <p className="pb-body">{game.tagline}</p>
         </div>
-        <img
-          className="pb-illustration pb-illustration--sm pb-illustration--none"
-          src={purgatoryMascot(game, "good")}
-          alt=""
-          height={64}
-          loading="lazy"
-        />
+        {route === undefined ? (
+          <img
+            className="pb-illustration pb-illustration--sm pb-illustration--none"
+            src={purgatoryMascot(game, "good")}
+            alt=""
+            height={64}
+            loading="lazy"
+          />
+        ) : null}
       </div>
       <p className="pb-body">
-        <span className={cx("kr-badge", done && "kr-badge--win")}>
-          {solved === 0 ? "Ещё не решали" : `Решено ${String(solved)} из ${String(game.total)}`}
-        </span>
+        <span className={cx("kr-badge", done && "kr-badge--win")}>{badge}</span>
       </p>
       <p className="pb-body">
-        {String(game.total)} головоломок: лёгкие, средние и сложные, по 10. Начинается с обучения.
+        {game.about ??
+          `${String(game.total)} головоломок: лёгкие, средние и сложные, по 10. Начинается с обучения.`}
       </p>
       <div
         className="kr-row"
@@ -84,9 +99,23 @@ function PurgatoryCard(props: { game: PurgatoryGame; solved: number }): ReactEle
           event.stopPropagation();
         }}
       >
-        <a className="pb-btn pb-btn--secondary kr-solid kr-bubbles" href={href} aria-describedby={titleId}>
-          {solved === 0 ? "Играть" : "Продолжить"}
-        </a>
+        {route === undefined ? (
+          <a
+            className="pb-btn pb-btn--secondary kr-solid kr-bubbles"
+            href={href}
+            aria-describedby={titleId}
+          >
+            {play}
+          </a>
+        ) : (
+          <Link
+            className="pb-btn pb-btn--secondary kr-solid kr-bubbles"
+            to={route}
+            aria-describedby={titleId}
+          >
+            {play}
+          </Link>
+        )}
       </div>
     </li>
   );
@@ -113,8 +142,8 @@ function PurgatoryPage(): ReactElement {
         </header>
         <main id="main" className="kr-hub__main" tabIndex={-1}>
           <p className="pb-body kr-lead">
-            Логические головоломки: правила, обучение и по 30 задач в каждой. Прогресс хранится только в этом
-            браузере.
+            Логические головоломки с обучением и по 30 задач в каждой, и опрос «Кто хочет стать
+            криллионером?». Прогресс хранится только в этом браузере.
           </p>
           <ul className="kr-hub__grid">
             {PURGATORY_GAMES.map((game) => (
