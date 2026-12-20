@@ -129,6 +129,8 @@ const doneSchema = z.object({
   source: sourceSchema,
   /** Whether this is the golden answer of the prompt. */
   golden: z.boolean(),
+  /** The judge's word on a new answer it accepted; absent otherwise. */
+  note: z.string().optional(),
 });
 export type DoneAnswer = z.infer<typeof doneSchema>;
 
@@ -522,6 +524,8 @@ export interface JudgeVerdict {
   canonical: string;
   share: number;
   source: "cache" | "llm" | "fallback";
+  /** The judge's short explanation for the player; absent on a judge failure. */
+  reason?: string | undefined;
 }
 
 /**
@@ -575,11 +579,12 @@ export function scoreAccepted(input: {
     return close(step, listed.s, listed.c, source);
   }
   const canonical = verdict === undefined || verdict.canonical === "" ? raw : verdict.canonical;
+  const note = verdict?.reason === undefined || verdict.reason === "" ? {} : { note: verdict.reason };
   if (mode === "common") {
-    return close(1, verdict?.share ?? null, canonical, source);
+    return { ...close(1, verdict?.share ?? null, canonical, source), ...note };
   }
   const share = Math.min(verdict?.share ?? NEW_ANSWER_CAP, NEW_ANSWER_CAP);
-  return close(rareStep(share), share, canonical, source);
+  return { ...close(rareStep(share), share, canonical, source), ...note };
 }
 
 /**

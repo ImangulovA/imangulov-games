@@ -19,6 +19,7 @@ export const SOLVED_KEY = `${KRILLIONER_ID}-solved`;
 const verdictSchema = z.object({
   canonical: z.string(),
   share: z.number().min(0).max(1),
+  reason: z.string().max(200).optional(),
   source: z.enum(["cache", "llm", "fallback"]),
   valid: z.boolean(),
 });

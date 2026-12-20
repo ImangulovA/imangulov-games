@@ -154,6 +154,7 @@ function Reveal(props: {
       </p>
       {typed === "" ? null : <p className="pb-body pb-muted">Вы ввели: {typed}</p>}
       {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
+      {done.note === undefined ? null : <p className="pb-body pb-muted">Судья: {done.note}</p>}
       <p
         className={cx(
           "kr-krill-reveal__money",
@@ -287,7 +288,7 @@ export function Play(props: PlayProps): ReactElement {
     if (!verdict.valid) {
       onChange(resumed);
       log(raw, "wrong", null);
-      fail(WORDS.wrong);
+      fail(WORDS.wrong, verdict.reason ?? "");
       return;
     }
     const done = scoreAccepted({
