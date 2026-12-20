@@ -75,25 +75,28 @@ describe("krillioner ladder", () => {
     expect(rareStep(0)).toBe(15);
   });
 
-  it("maps ratios to the leader to common steps", () => {
-    expect(commonStep(0.3, 0.3)).toBe(15);
-    expect(commonStep(0.3 * 0.63, 0.3)).toBe(14);
-    expect(commonStep(0.3 * 0.62, 0.3)).toBe(13);
-    expect(commonStep(0.3 * 0.0025, 0.3)).toBe(2);
-    expect(commonStep(0.3 * 0.002, 0.3)).toBe(1);
+  it("maps places in the list to common steps, equal shares sharing a place", () => {
+    const shares = [0.3, 0.2, 0.2, 0.1];
+    expect(commonStep(0.3, shares)).toBe(15);
+    expect(commonStep(0.2, shares)).toBe(14);
+    expect(commonStep(0.1, shares)).toBe(13);
+    const many = Array.from({ length: 20 }, (_, index) => 0.2 - index * 0.01);
+    expect(commonStep(0.06, many)).toBe(1);
+    expect(commonStep(0.001, many)).toBe(1);
   });
 
   it("reads losses from the other end of the ladder", () => {
     expect(commonLoss(15)).toBe(0);
-    expect(commonLoss(14)).toBe(100);
-    expect(commonLoss(1)).toBe(500_000);
+    expect(commonLoss(14)).toBe(500_000);
+    expect(commonLoss(13)).toBe(750_000);
+    expect(commonLoss(1)).toBe(999_900);
     expect(commonLoss(0)).toBe(1_000_000);
   });
 
-  it("matches the common-mode example of DESIGN § 3.6", () => {
+  it("sums the common-mode losses of a sample day", () => {
     const rub = [15, 14, 13, 10, 7, 15, 0].map((step) => ({ rub: commonLoss(step) }));
-    expect(COMMON_START - bankOf("common", rub)).toBe(1_009_300);
-    expect(bankOf("common", rub)).toBe(5_990_700);
+    expect(COMMON_START - bankOf("common", rub)).toBe(4_214_000);
+    expect(bankOf("common", rub)).toBe(2_786_000);
   });
 
   it("never lets the common bank go below zero", () => {
@@ -117,8 +120,8 @@ describe("krillioner titles", () => {
 
   it("names common results", () => {
     expect(titleOf("common", 7_000_000)).toBe("Криллионер");
-    expect(titleOf("common", 6_900_000)).toBe("Душа компании");
-    expect(titleOf("common", 6_899_999)).toBe("Миллионер");
+    expect(titleOf("common", 6_500_000)).toBe("Душа компании");
+    expect(titleOf("common", 6_499_999)).toBe("Миллионер");
     expect(titleOf("common", 999_999)).toBe("Сам по себе");
     expect(titleOf("common", 0)).toBe("Кресло заглохло");
   });
@@ -239,7 +242,7 @@ describe("krillioner scoring", () => {
     expect(
       scoreAccepted({ listIndex: -1, mode: "common", prompt, raw: "x", verdict }),
     ).toMatchObject({
-      rub: 500_000,
+      rub: 999_900,
       step: 1,
     });
   });

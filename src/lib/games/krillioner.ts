@@ -40,10 +40,6 @@ export const HINT_SIZE = 3;
 const RARE_FLOORS: ReadonlyArray<number> = [
   0.4, 0.25, 0.16, 0.1, 0.063, 0.04, 0.025, 0.016, 0.01, 0.0063, 0.004, 0.0025, 0.0016, 0.001,
 ];
-/** Lower bounds of `r` (share / leader share) for steps 14..2 of the common mode; below is step 1 (DESIGN § 3.6). */
-const COMMON_FLOORS: ReadonlyArray<number> = [
-  0.63, 0.4, 0.25, 0.16, 0.1, 0.063, 0.04, 0.025, 0.016, 0.01, 0.0063, 0.004, 0.0025,
-];
 /** Endings cut once from words of 5+ letters, longest first (DESIGN § 5.1 step 5). */
 const ENDINGS: ReadonlyArray<string> = [
   "ого",
@@ -465,19 +461,16 @@ export function rareStep(share: number): number {
 }
 
 /**
- * Step of the common mode: how close the answer is to the prompt's leader (DESIGN § 3.6).
+ * Step of the common mode by the answer's place in the list: the leader is step 15, the second place step 14 and so
+ * on down to step 1; equal shares share a place (Amal 2026-12-20: the second answer loses 500 000).
  *
  * @param share - Share of the answer.
- * @param leader - Share of the most common answer of the prompt.
- * @returns Step 1..15; the leader and answers as common as it get 15.
+ * @param shares - Shares of all list answers of the prompt.
+ * @returns Step 1..15.
  */
-export function commonStep(share: number, leader: number): number {
-  if (leader <= 0 || share >= leader) {
-    return TOP_STEP;
-  }
-  const ratio = share / leader;
-  const index = COMMON_FLOORS.findIndex((floor) => ratio >= floor);
-  return index === -1 ? 1 : TOP_STEP - 1 - index;
+export function commonStep(share: number, shares: ReadonlyArray<number>): number {
+  const above = new Set(shares.filter((other) => other > share)).size;
+  return Math.max(1, TOP_STEP - above);
 }
 
 /**
@@ -491,17 +484,14 @@ export function rareMoney(step: number): number {
 }
 
 /**
- * Roubles a step loses in the common mode: the ladder read from the other end; the leader loses nothing, a miss
- * loses 1 000 000.
+ * Roubles a step loses in the common mode: 1 000 000 minus the rare mode's prize of the same step, so the leader
+ * loses 0, the second place 500 000, the third 750 000; a miss loses 1 000 000.
  *
  * @param step - Step 0..15.
  * @returns Roubles lost.
  */
 export function commonLoss(step: number): number {
-  if (step <= 0) {
-    return MISS_LOSS;
-  }
-  return step >= TOP_STEP ? 0 : (LADDER[TOP_STEP - step] ?? 0);
+  return MISS_LOSS - rareMoney(step);
 }
 
 /**
@@ -581,7 +571,7 @@ export function scoreAccepted(input: {
     source = "fuzzy";
   }
   if (listed !== undefined) {
-    const step = mode === "rare" ? rareStep(listed.s) : commonStep(listed.s, leaderShare(prompt));
+    const step = mode === "rare" ? rareStep(listed.s) : commonStep(listed.s, prompt.answers.map((answer) => answer.s));
     return close(step, listed.s, listed.c, source);
   }
   const canonical = verdict === undefined || verdict.canonical === "" ? raw : verdict.canonical;
@@ -644,7 +634,7 @@ const RARE_TITLES: ReadonlyArray<readonly [number, string]> = [
 ];
 const COMMON_TITLES: ReadonlyArray<readonly [number, string]> = [
   [7_000_000, "Криллионер"],
-  [6_900_000, "Душа компании"],
+  [6_500_000, "Душа компании"],
   [1_000_000, "Миллионер"],
   [1, "Сам по себе"],
 ];
