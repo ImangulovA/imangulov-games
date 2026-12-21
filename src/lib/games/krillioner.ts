@@ -17,11 +17,11 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
   ru: KRILLIONER_NAME,
 };
 /**
- * The day the game shows. Amal 2026-12-21: the first purgatory set is day 0, dated 2026-12-20; today's set will be day 1.
+ * The day the game shows. Amal 2026-12-21: the first purgatory set is day 0 (2026-12-20), the next is day 1 (2026-12-21).
  */
-export const KRILLIONER_DAY = 0;
+export const KRILLIONER_DAY = 1;
 /** Calendar date of the shown day, `YYYY-MM-DD`. */
-export const KRILLIONER_DATE = "2026-12-20";
+export const KRILLIONER_DATE = "2026-12-21";
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
 const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 /** Path of the game on the site. */

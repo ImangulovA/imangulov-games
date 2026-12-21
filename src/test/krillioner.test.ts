@@ -145,8 +145,8 @@ describe("krillioner share text", () => {
       { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
     ]);
     expect(text).toBe(
-      "https://imangulov.uk/purgatory/krillioner #0 Самый редкий -- 126 500 ₽\n▄▅▆▃▄▅▆\n\n" +
-        "https://imangulov.uk/purgatory/krillioner #0 Самый частый -- 5 990 700 ₽\n██▇▆▄█·",
+      "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n▄▅▆▃▄▅▆\n\n" +
+        "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n██▇▆▄█·",
     );
   });
 
@@ -325,9 +325,9 @@ describe("krillioner clock", () => {
 
 describe("krillioner day file", () => {
   it("parses the shipped day", () => {
-    const raw: unknown = JSON.parse(readFileSync("public/games/krillioner/day0.json", "utf8"));
+    const raw: unknown = JSON.parse(readFileSync("public/games/krillioner/day1.json", "utf8"));
     const day = krillionerDaySchema.parse(raw);
-    expect(day.day).toBe(0);
+    expect(day.day).toBe(1);
     expect(day.rare).toHaveLength(7);
     expect(day.common).toHaveLength(7);
     expect(day.common.every((each) => each.golden === null)).toBe(true);
@@ -355,7 +355,7 @@ describe("krillioner picture", () => {
     expect(card.frame.caption).toBe("Миллионер");
     expect(card.frame.tone).toBe("ok");
     expect(card.frame.note).toBe("Золотых ответов: 1 из 7");
-    expect(card.frame.subtitle).toBe("День 0, 21 декабря");
+    expect(card.frame.subtitle).toBe("День 1, 21 декабря");
     expect(card.frame.link).toBe("imangulov.uk/purgatory/krillioner");
     expect(card.hero).toMatchObject({ kind: "krillioner", top: 15 });
   });
@@ -386,7 +386,7 @@ describe("krillioner picture", () => {
         },
       ],
     });
-    expect(card.fileName).toBe("krillioner-0-answers.png");
+    expect(card.fileName).toBe("krillioner-1-answers.png");
     expect(card.frame.headline).toBe("1\u00A0062\u00A0500\u00A0₽");
     expect(card.hero).toMatchObject({ kind: "krillioner-rows", top: 15 });
     if (card.hero.kind !== "krillioner-rows") {
@@ -448,7 +448,7 @@ describe("krillioner in English", () => {
         [{ bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] }],
         "en",
       ),
-    ).toBe("https://imangulov.uk/purgatory/krillioner #0 Rarest -- £126,500\n▄▅▆▃▄▅▆");
+    ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n▄▅▆▃▄▅▆");
   });
 
   it("accepts English answers with the same shares in both languages", () => {
@@ -510,7 +510,7 @@ describe("krillioner in English", () => {
     });
     expect(card.frame.title).toBe("Who Wants to Be a Krillioner?");
     expect(card.frame.headline).toBe("£100");
-    expect(card.frame.subtitle).toBe("Day 0, 21 December");
+    expect(card.frame.subtitle).toBe("Day 1, 21 December");
     if (card.hero.kind !== "krillioner-rows") {
       throw new Error("wrong hero");
     }

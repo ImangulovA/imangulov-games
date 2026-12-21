@@ -1,0 +1,7823 @@
+{
+ "day": 1,
+ "rare": [
+  {
+   "id": "d1r1",
+   "text": "Назовите страну Африки",
+   "note": "",
+   "strip": [
+    "страна",
+    "государство",
+    "республика",
+    "country",
+    "state",
+    "the",
+    "republic of"
+   ],
+   "answers": [
+    {
+     "c": "Египет",
+     "a": [
+      "egypt",
+      "yegipet",
+      "egipet"
+     ],
+     "s": 0.2,
+     "en": "Egypt"
+    },
+    {
+     "c": "ЮАР",
+     "a": [
+      "южно африканская республика",
+      "южная африка",
+      "south africa",
+      "republic of south africa",
+      "yuar",
+      "iuar"
+     ],
+     "s": 0.09,
+     "en": "South Africa"
+    },
+    {
+     "c": "Кения",
+     "a": [
+      "kenya",
+      "keniya",
+      "keniia",
+      "kenia"
+     ],
+     "s": 0.06,
+     "en": "Kenya"
+    },
+    {
+     "c": "Марокко",
+     "a": [
+      "morocco",
+      "marokko"
+     ],
+     "s": 0.06,
+     "en": "Morocco"
+    },
+    {
+     "c": "Нигерия",
+     "a": [
+      "nigeria",
+      "nigeriya",
+      "nigeriia"
+     ],
+     "s": 0.05,
+     "en": "Nigeria"
+    },
+    {
+     "c": "Эфиопия",
+     "a": [
+      "абиссиния",
+      "ethiopia",
+      "abyssinia",
+      "efiopiya",
+      "efiopiia"
+     ],
+     "s": 0.035,
+     "en": "Ethiopia"
+    },
+    {
+     "c": "Танзания",
+     "a": [
+      "tanzania",
+      "tanzaniya",
+      "tanzaniia"
+     ],
+     "s": 0.03,
+     "en": "Tanzania"
+    },
+    {
+     "c": "Тунис",
+     "a": [
+      "tunisia",
+      "tunis"
+     ],
+     "s": 0.03,
+     "en": "Tunisia"
+    },
+    {
+     "c": "Алжир",
+     "a": [
+      "algeria",
+      "alzhir"
+     ],
+     "s": 0.03,
+     "en": "Algeria"
+    },
+    {
+     "c": "Мадагаскар",
+     "a": [
+      "madagascar",
+      "madagaskar"
+     ],
+     "s": 0.03,
+     "en": "Madagascar"
+    },
+    {
+     "c": "Ливия",
+     "a": [
+      "libya",
+      "liviya",
+      "liviia",
+      "libia"
+     ],
+     "s": 0.025,
+     "en": "Libya"
+    },
+    {
+     "c": "Сомали",
+     "a": [
+      "somalia",
+      "somali"
+     ],
+     "s": 0.02,
+     "en": "Somalia"
+    },
+    {
+     "c": "Сенегал",
+     "a": [
+      "senegal"
+     ],
+     "s": 0.018,
+     "en": "Senegal"
+    },
+    {
+     "c": "Гана",
+     "a": [
+      "ghana",
+      "gana"
+     ],
+     "s": 0.018,
+     "en": "Ghana"
+    },
+    {
+     "c": "Камерун",
+     "a": [
+      "cameroon",
+      "kamerun"
+     ],
+     "s": 0.015,
+     "en": "Cameroon"
+    },
+    {
+     "c": "Республика Конго",
+     "a": [
+      "конго",
+      "конго браззавиль",
+      "republic of the congo",
+      "congo brazzaville",
+      "congo",
+      "respublika kongo"
+     ],
+     "s": 0.015,
+     "en": "Republic of the Congo"
+    },
+    {
+     "c": "Зимбабве",
+     "a": [
+      "zimbabwe",
+      "rhodesia",
+      "zimbabve"
+     ],
+     "s": 0.012,
+     "en": "Zimbabwe"
+    },
+    {
+     "c": "Ангола",
+     "a": [
+      "angola"
+     ],
+     "s": 0.012,
+     "en": "Angola"
+    },
+    {
+     "c": "Судан",
+     "a": [
+      "sudan"
+     ],
+     "s": 0.012,
+     "en": "Sudan"
+    },
+    {
+     "c": "Уганда",
+     "a": [
+      "uganda"
+     ],
+     "s": 0.01,
+     "en": "Uganda"
+    },
+    {
+     "c": "Мали",
+     "a": [
+      "mali"
+     ],
+     "s": 0.01,
+     "en": "Mali"
+    },
+    {
+     "c": "Чад",
+     "a": [
+      "chad"
+     ],
+     "s": 0.01,
+     "en": "Chad"
+    },
+    {
+     "c": "Нигер",
+     "a": [
+      "niger"
+     ],
+     "s": 0.009,
+     "en": "Niger"
+    },
+    {
+     "c": "Намибия",
+     "a": [
+      "namibia",
+      "namibiya",
+      "namibiia"
+     ],
+     "s": 0.009,
+     "en": "Namibia"
+    },
+    {
+     "c": "Сейшелы",
+     "a": [
+      "сейшельские острова",
+      "seychelles",
+      "the seychelles",
+      "seyshely",
+      "seysheliy",
+      "seyshelyy"
+     ],
+     "s": 0.004,
+     "en": "Seychelles"
+    },
+    {
+     "c": "Замбия",
+     "a": [
+      "zambia",
+      "zambiya",
+      "zambiia"
+     ],
+     "s": 0.007,
+     "en": "Zambia"
+    },
+    {
+     "c": "Мозамбик",
+     "a": [
+      "mozambique",
+      "mozambik"
+     ],
+     "s": 0.007,
+     "en": "Mozambique"
+    },
+    {
+     "c": "Ботсвана",
+     "a": [
+      "botswana",
+      "botsvana"
+     ],
+     "s": 0.006,
+     "en": "Botswana"
+    },
+    {
+     "c": "Кот-д'Ивуар",
+     "a": [
+      "кот д ивуар",
+      "котдивуар",
+      "берег слоновой кости",
+      "ivory coast",
+      "cote d'ivoire",
+      "côte d'ivoire",
+      "kot-d'ivuar"
+     ],
+     "s": 0.006,
+     "en": "Ivory Coast"
+    },
+    {
+     "c": "Гвинея",
+     "a": [
+      "guinea",
+      "guinea conakry",
+      "gvineya",
+      "gvineia"
+     ],
+     "s": 0.006,
+     "en": "Guinea"
+    },
+    {
+     "c": "ДР Конго",
+     "a": [
+      "демократическая республика конго",
+      "заир",
+      "конго киншаса",
+      "dr congo",
+      "democratic republic of the congo",
+      "drc",
+      "congo kinshasa",
+      "zaire",
+      "dr kongo"
+     ],
+     "s": 0.005,
+     "en": "DR Congo"
+    },
+    {
+     "c": "Руанда",
+     "a": [
+      "rwanda",
+      "ruanda"
+     ],
+     "s": 0.005,
+     "en": "Rwanda"
+    },
+    {
+     "c": "Маврикий",
+     "a": [
+      "mauritius",
+      "mavriky",
+      "mavrikiy",
+      "mavrikyy"
+     ],
+     "s": 0.003,
+     "en": "Mauritius"
+    },
+    {
+     "c": "Габон",
+     "a": [
+      "gabon"
+     ],
+     "s": 0.004,
+     "en": "Gabon"
+    },
+    {
+     "c": "Либерия",
+     "a": [
+      "liberia",
+      "liberiya",
+      "liberiia"
+     ],
+     "s": 0.004,
+     "en": "Liberia"
+    },
+    {
+     "c": "Того",
+     "a": [
+      "togo"
+     ],
+     "s": 0.004,
+     "en": "Togo"
+    },
+    {
+     "c": "Бенин",
+     "a": [
+      "дагомея",
+      "benin",
+      "dahomey"
+     ],
+     "s": 0.003,
+     "en": "Benin"
+    },
+    {
+     "c": "Сьерра-Леоне",
+     "a": [
+      "sierra leone",
+      "syerra-leone",
+      "serra-leone"
+     ],
+     "s": 0.003,
+     "en": "Sierra Leone"
+    },
+    {
+     "c": "Буркина-Фасо",
+     "a": [
+      "буркина",
+      "burkina faso",
+      "burkina"
+     ],
+     "s": 0.003,
+     "en": "Burkina Faso"
+    },
+    {
+     "c": "Мавритания",
+     "a": [
+      "mauritania",
+      "mavritaniya",
+      "mavritaniia"
+     ],
+     "s": 0.003,
+     "en": "Mauritania"
+    },
+    {
+     "c": "Эритрея",
+     "a": [
+      "eritrea",
+      "eritreya",
+      "eritreia"
+     ],
+     "s": 0.0025,
+     "en": "Eritrea"
+    },
+    {
+     "c": "Южный Судан",
+     "a": [
+      "south sudan",
+      "yuzhny sudan",
+      "iuzhny sudan",
+      "yuzhniy sudan",
+      "yuzhnyy sudan"
+     ],
+     "s": 0.002,
+     "en": "South Sudan"
+    },
+    {
+     "c": "Малави",
+     "a": [
+      "malawi",
+      "malavi"
+     ],
+     "s": 0.002,
+     "en": "Malawi"
+    },
+    {
+     "c": "Бурунди",
+     "a": [
+      "burundi"
+     ],
+     "s": 0.002,
+     "en": "Burundi"
+    },
+    {
+     "c": "Центральноафриканская Республика",
+     "a": [
+      "цар",
+      "central african republic",
+      "car",
+      "tsentralnoafrikanskaya respublika",
+      "tsentralnoafrikanskaia respublika"
+     ],
+     "s": 0.002,
+     "en": "Central African Republic"
+    },
+    {
+     "c": "Гамбия",
+     "a": [
+      "the gambia",
+      "gambia",
+      "gambiya",
+      "gambiia"
+     ],
+     "s": 0.002,
+     "en": "The Gambia"
+    },
+    {
+     "c": "Джибути",
+     "a": [
+      "djibouti",
+      "dzhibuti"
+     ],
+     "s": 0.002,
+     "en": "Djibouti"
+    },
+    {
+     "c": "Лесото",
+     "a": [
+      "lesotho",
+      "lesoto"
+     ],
+     "s": 0.0015,
+     "en": "Lesotho"
+    },
+    {
+     "c": "Гвинея-Бисау",
+     "a": [
+      "guinea-bissau",
+      "gvineya-bisau",
+      "gvineia-bisau"
+     ],
+     "s": 0.0015,
+     "en": "Guinea-Bissau"
+    },
+    {
+     "c": "Экваториальная Гвинея",
+     "a": [
+      "equatorial guinea",
+      "ekvatorialnaya gvineya",
+      "ekvatorialnaia gvineia"
+     ],
+     "s": 0.0015,
+     "en": "Equatorial Guinea"
+    },
+    {
+     "c": "Кабо-Верде",
+     "a": [
+      "острова зелёного мыса",
+      "cape verde",
+      "cabo verde",
+      "cape verde islands",
+      "kabo-verde"
+     ],
+     "s": 0.0008,
+     "en": "Cape Verde"
+    },
+    {
+     "c": "Эсватини",
+     "a": [
+      "свазиленд",
+      "eswatini",
+      "swaziland",
+      "esvatini"
+     ],
+     "s": 0.0008,
+     "en": "Eswatini"
+    },
+    {
+     "c": "Коморы",
+     "a": [
+      "коморские острова",
+      "comoros",
+      "the comoros",
+      "comoro islands",
+      "komory",
+      "komoriy",
+      "komoryy"
+     ],
+     "s": 0.0007,
+     "en": "Comoros"
+    },
+    {
+     "c": "Сан-Томе и Принсипи",
+     "a": [
+      "сан томе",
+      "sao tome and principe",
+      "sao tome",
+      "são tomé and príncipe",
+      "san-tome i prinsipi"
+     ],
+     "s": 0.0006,
+     "en": "Sao Tome and Principe"
+    }
+   ],
+   "reject": [
+    "западная сахара",
+    "сахарская арабская демократическая республика",
+    "садр",
+    "сомалиленд",
+    "африка",
+    "сахара",
+    "western sahara",
+    "sahrawi arab democratic republic",
+    "sadr",
+    "somaliland",
+    "africa",
+    "sahara"
+   ],
+   "golden": {
+    "c": "Кабо-Верде",
+    "why": "острова названы в честь мыса Зелёный (Кап-Вер) на побережье Сенегала, то есть в честь места в другой стране"
+   },
+   "judgeHint": "",
+   "rejectWhy": {
+    "западная сахара": "спорная территория",
+    "сахарская арабская демократическая республика": "спорная территория",
+    "садр": "спорная территория",
+    "сомалиленд": "спорная территория"
+   },
+   "en": {
+    "text": "Name an African country",
+    "golden": "the islands are named after Cape Verde (Cap-Vert) on the coast of Senegal, that is, after a place in another country",
+    "rejectWhy": {
+     "western sahara": "disputed territory",
+     "sahrawi arab democratic republic": "disputed territory",
+     "sadr": "disputed territory",
+     "somaliland": "disputed territory"
+    }
+   }
+  },
+  {
+   "id": "d1r2",
+   "text": "Назовите слово, которое пришло в русский язык из японского",
+   "note": "",
+   "strip": [
+    "слово",
+    "word",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Суши",
+     "a": [
+      "суси",
+      "sushi"
+     ],
+     "s": 0.173,
+     "en": "Sushi"
+    },
+    {
+     "c": "Самурай",
+     "a": [
+      "самураи",
+      "samurai",
+      "samuray"
+     ],
+     "s": 0.0693,
+     "en": "Samurai"
+    },
+    {
+     "c": "Карате",
+     "a": [
+      "каратэ",
+      "karate"
+     ],
+     "s": 0.052,
+     "en": "Karate"
+    },
+    {
+     "c": "Цунами",
+     "a": [
+      "tsunami"
+     ],
+     "s": 0.052,
+     "en": "Tsunami"
+    },
+    {
+     "c": "Аниме",
+     "a": [
+      "анимэ",
+      "anime"
+     ],
+     "s": 0.052,
+     "en": "Anime"
+    },
+    {
+     "c": "Ниндзя",
+     "a": [
+      "ninja",
+      "nindzya",
+      "nindzia"
+     ],
+     "s": 0.0433,
+     "en": "Ninja"
+    },
+    {
+     "c": "Гейша",
+     "a": [
+      "гейши",
+      "geisha",
+      "geysha"
+     ],
+     "s": 0.0347,
+     "en": "Geisha"
+    },
+    {
+     "c": "Кимоно",
+     "a": [
+      "kimono"
+     ],
+     "s": 0.0347,
+     "en": "Kimono"
+    },
+    {
+     "c": "Сакура",
+     "a": [
+      "sakura",
+      "cherry blossom",
+      "cherry blossoms"
+     ],
+     "s": 0.0303,
+     "en": "Sakura"
+    },
+    {
+     "c": "Камикадзе",
+     "a": [
+      "камикадзэ",
+      "kamikaze",
+      "kamikadze"
+     ],
+     "s": 0.026,
+     "en": "Kamikaze"
+    },
+    {
+     "c": "Харакири",
+     "a": [
+      "сэппуку",
+      "сеппуку",
+      "harakiri",
+      "seppuku",
+      "hara-kiri",
+      "kharakiri"
+     ],
+     "s": 0.026,
+     "en": "Harakiri"
+    },
+    {
+     "c": "Оригами",
+     "a": [
+      "origami"
+     ],
+     "s": 0.026,
+     "en": "Origami"
+    },
+    {
+     "c": "Манга",
+     "a": [
+      "manga"
+     ],
+     "s": 0.0217,
+     "en": "Manga"
+    },
+    {
+     "c": "Дзюдо",
+     "a": [
+      "judo",
+      "dzyudo",
+      "dziudo"
+     ],
+     "s": 0.0217,
+     "en": "Judo"
+    },
+    {
+     "c": "Караоке",
+     "a": [
+      "karaoke"
+     ],
+     "s": 0.0217,
+     "en": "Karaoke"
+    },
+    {
+     "c": "Судоку",
+     "a": [
+      "sudoku"
+     ],
+     "s": 0.0173,
+     "en": "Sudoku"
+    },
+    {
+     "c": "Васаби",
+     "a": [
+      "wasabi",
+      "vasabi"
+     ],
+     "s": 0.0173,
+     "en": "Wasabi"
+    },
+    {
+     "c": "Сумо",
+     "a": [
+      "sumo"
+     ],
+     "s": 0.0173,
+     "en": "Sumo"
+    },
+    {
+     "c": "Тамагочи",
+     "a": [
+      "tamagotchi",
+      "tamagochi"
+     ],
+     "s": 0.013,
+     "en": "Tamagotchi"
+    },
+    {
+     "c": "Саке",
+     "a": [
+      "сакэ",
+      "sake",
+      "saki"
+     ],
+     "s": 0.013,
+     "en": "Sake"
+    },
+    {
+     "c": "Хокку",
+     "a": [
+      "хайку",
+      "haiku",
+      "hokku",
+      "khokku"
+     ],
+     "s": 0.0104,
+     "en": "Haiku"
+    },
+    {
+     "c": "Сашими",
+     "a": [
+      "сасими",
+      "sashimi"
+     ],
+     "s": 0.0104,
+     "en": "Sashimi"
+    },
+    {
+     "c": "Рамен",
+     "a": [
+      "рамэн",
+      "ramen"
+     ],
+     "s": 0.0104,
+     "en": "Ramen"
+    },
+    {
+     "c": "Икебана",
+     "a": [
+      "икэбана",
+      "ikebana"
+     ],
+     "s": 0.0104,
+     "en": "Ikebana"
+    },
+    {
+     "c": "Бонсай",
+     "a": [
+      "бонсаи",
+      "bonsai",
+      "bonsay"
+     ],
+     "s": 0.0104,
+     "en": "Bonsai"
+    },
+    {
+     "c": "Татами",
+     "a": [
+      "tatami"
+     ],
+     "s": 0.00867,
+     "en": "Tatami"
+    },
+    {
+     "c": "Айкидо",
+     "a": [
+      "aikido",
+      "aykido"
+     ],
+     "s": 0.00867,
+     "en": "Aikido"
+    },
+    {
+     "c": "Сэнсэй",
+     "a": [
+      "сенсей",
+      "сенсэй",
+      "sensei",
+      "sensey"
+     ],
+     "s": 0.00867,
+     "en": "Sensei"
+    },
+    {
+     "c": "Сёгун",
+     "a": [
+      "shogun",
+      "syogun",
+      "segun"
+     ],
+     "s": 0.00693,
+     "en": "Shogun"
+    },
+    {
+     "c": "Якудза",
+     "a": [
+      "yakuza",
+      "yakudza",
+      "iakudza",
+      "iakuza"
+     ],
+     "s": 0.00693,
+     "en": "Yakuza"
+    },
+    {
+     "c": "Катана",
+     "a": [
+      "katana"
+     ],
+     "s": 0.00693,
+     "en": "Katana"
+    },
+    {
+     "c": "Джиу-джитсу",
+     "a": [
+      "дзюдзюцу",
+      "джиуджитсу",
+      "jujutsu",
+      "jiu-jitsu",
+      "ju-jitsu",
+      "jujitsu",
+      "jiujitsu",
+      "dzhiu-dzhitsu"
+     ],
+     "s": 0.0052,
+     "en": "Jujutsu"
+    },
+    {
+     "c": "Мисо",
+     "a": [
+      "miso"
+     ],
+     "s": 0.0052,
+     "en": "Miso"
+    },
+    {
+     "c": "Эмодзи",
+     "a": [
+      "эмоджи",
+      "emoji",
+      "emodzi"
+     ],
+     "s": 0.0052,
+     "en": "Emoji"
+    },
+    {
+     "c": "Дзен",
+     "a": [
+      "дзэн",
+      "zen",
+      "dzen"
+     ],
+     "s": 0.0052,
+     "en": "Zen"
+    },
+    {
+     "c": "Темпура",
+     "a": [
+      "тэмпура",
+      "tempura"
+     ],
+     "s": 0.00433,
+     "en": "Tempura"
+    },
+    {
+     "c": "Кабуки",
+     "a": [
+      "kabuki"
+     ],
+     "s": 0.00433,
+     "en": "Kabuki"
+    },
+    {
+     "c": "Тофу",
+     "a": [
+      "tofu"
+     ],
+     "s": 0.00347,
+     "en": "Tofu"
+    },
+    {
+     "c": "Нори",
+     "a": [
+      "nori"
+     ],
+     "s": 0.00347,
+     "en": "Nori"
+    },
+    {
+     "c": "Сюрикен",
+     "a": [
+      "сюрикэн",
+      "shuriken",
+      "throwing star",
+      "syuriken",
+      "siuriken"
+     ],
+     "s": 0.00347,
+     "en": "Shuriken"
+    },
+    {
+     "c": "Каваи",
+     "a": [
+      "кавай",
+      "кавайи",
+      "kawaii",
+      "kawai",
+      "kavai"
+     ],
+     "s": 0.00347,
+     "en": "Kawaii"
+    },
+    {
+     "c": "Кендо",
+     "a": [
+      "кэндо",
+      "kendo"
+     ],
+     "s": 0.00347,
+     "en": "Kendo"
+    },
+    {
+     "c": "Ронин",
+     "a": [
+      "ronin"
+     ],
+     "s": 0.0026,
+     "en": "Ronin"
+    },
+    {
+     "c": "Умами",
+     "a": [
+      "umami"
+     ],
+     "s": 0.0026,
+     "en": "Umami"
+    },
+    {
+     "c": "Бэнто",
+     "a": [
+      "бенто",
+      "bento",
+      "bento box"
+     ],
+     "s": 0.0026,
+     "en": "Bento"
+    },
+    {
+     "c": "Футон",
+     "a": [
+      "futon"
+     ],
+     "s": 0.0026,
+     "en": "Futon"
+    },
+    {
+     "c": "Нэцкэ",
+     "a": [
+      "нецке",
+      "netsuke",
+      "netske"
+     ],
+     "s": 0.00173,
+     "en": "Netsuke"
+    },
+    {
+     "c": "Иваси",
+     "a": [
+      "iwashi",
+      "ivasi"
+     ],
+     "s": 0.00173,
+     "en": "Iwashi"
+    },
+    {
+     "c": "Дайкон",
+     "a": [
+      "daikon",
+      "daykon"
+     ],
+     "s": 0.00173,
+     "en": "Daikon"
+    },
+    {
+     "c": "Цуба",
+     "a": [
+      "tsuba"
+     ],
+     "s": 0.000867,
+     "en": "Tsuba"
+    },
+    {
+     "c": "Кайдзю",
+     "a": [
+      "kaiju",
+      "kaydzyu",
+      "kaydziu"
+     ],
+     "s": 0.000867,
+     "en": "Kaiju"
+    },
+    {
+     "c": "Кайдзен",
+     "a": [
+      "кайзен",
+      "kaizen",
+      "kaydzen"
+     ],
+     "s": 0.000867,
+     "en": "Kaizen"
+    },
+    {
+     "c": "Сёги",
+     "a": [
+      "shogi",
+      "syogi",
+      "segi"
+     ],
+     "s": 0.000867,
+     "en": "Shogi"
+    },
+    {
+     "c": "Пачинко",
+     "a": [
+      "pachinko"
+     ],
+     "s": 0.000867,
+     "en": "Pachinko"
+    },
+    {
+     "c": "Юдзу",
+     "a": [
+      "юзу",
+      "yuzu",
+      "yudzu",
+      "iudzu",
+      "iuzu"
+     ],
+     "s": 0.000867,
+     "en": "Yuzu"
+    },
+    {
+     "c": "Ваби-саби",
+     "a": [
+      "wabi-sabi",
+      "vabi-sabi"
+     ],
+     "s": 0.000867,
+     "en": "Wabi-sabi"
+    }
+   ],
+   "reject": [
+    "роллы",
+    "ролл",
+    "вок",
+    "кетчуп",
+    "чай",
+    "rolls",
+    "roll",
+    "sushi roll",
+    "poke",
+    "ketchup",
+    "tea"
+   ],
+   "golden": {
+    "c": "Судоку",
+    "why": "название японское, а современную головоломку, скорее всего, придумал американец Говард Гарнс; в 1979 году её напечатали в США под названием Number Place"
+   },
+   "judgeHint": "Засчитывать слова японского происхождения, которые употребляются в русском языке (суши, цунами, карате, аниме и т. п.), в любой форме. «Роллы» не засчитывать: слово английское.",
+   "rejectWhy": {
+    "роллы": "слово английское",
+    "ролл": "слово английское"
+   },
+   "en": {
+    "text": "Name a word that came into Russian from Japanese",
+    "note": "Any word of Japanese origin used in Russian",
+    "hint": "Count words of Japanese origin used in Russian (sushi, tsunami, karate, anime, etc.) in any form. Do not count \"rolls\": the word is English.",
+    "golden": "the name is Japanese, but the modern puzzle was most likely invented by an American, Howard Garns; in 1979 it was published in the US as Number Place",
+    "rejectWhy": {
+     "rolls": "the word is English",
+     "roll": "the word is English"
+    }
+   }
+  },
+  {
+   "id": "d1r3",
+   "text": "Назовите супергероя или супергероиню",
+   "note": "Любой вселенной",
+   "strip": [
+    "супергерой",
+    "супергероиня",
+    "герой",
+    "superhero",
+    "superheroine",
+    "hero",
+    "heroine",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Человек-паук",
+     "a": [
+      "спайдермен",
+      "спайдер мен",
+      "питер паркер",
+      "spider-man",
+      "spiderman",
+      "peter parker",
+      "chelovek-pauk"
+     ],
+     "s": 0.18,
+     "en": "Spider-Man"
+    },
+    {
+     "c": "Бэтмен",
+     "a": [
+      "бетмен",
+      "бэтман",
+      "брюс уэйн",
+      "batman",
+      "bruce wayne",
+      "betmen"
+     ],
+     "s": 0.12,
+     "en": "Batman"
+    },
+    {
+     "c": "Супермен",
+     "a": [
+      "супермэн",
+      "кларк кент",
+      "superman",
+      "clark kent",
+      "supermen"
+     ],
+     "s": 0.12,
+     "en": "Superman"
+    },
+    {
+     "c": "Железный человек",
+     "a": [
+      "айронмен",
+      "тони старк",
+      "iron man",
+      "ironman",
+      "tony stark",
+      "zhelezny chelovek",
+      "zhelezniy chelovek",
+      "zheleznyy chelovek"
+     ],
+     "s": 0.08,
+     "en": "Iron Man"
+    },
+    {
+     "c": "Халк",
+     "a": [
+      "hulk",
+      "the hulk",
+      "bruce banner",
+      "khalk",
+      "halk"
+     ],
+     "s": 0.04,
+     "en": "Hulk"
+    },
+    {
+     "c": "Капитан Америка",
+     "a": [
+      "кэп",
+      "captain america",
+      "steve rogers",
+      "cap",
+      "kapitan amerika"
+     ],
+     "s": 0.04,
+     "en": "Captain America"
+    },
+    {
+     "c": "Тор",
+     "a": [
+      "thor",
+      "tor"
+     ],
+     "s": 0.035,
+     "en": "Thor"
+    },
+    {
+     "c": "Чудо-женщина",
+     "a": [
+      "вандер вумен",
+      "wonder woman",
+      "diana prince",
+      "chudo-zhenshchina",
+      "chudo-zhenschina"
+     ],
+     "s": 0.03,
+     "en": "Wonder Woman"
+    },
+    {
+     "c": "Росомаха",
+     "a": [
+      "вульверин",
+      "wolverine",
+      "logan",
+      "rosomakha",
+      "rosomaha"
+     ],
+     "s": 0.025,
+     "en": "Wolverine"
+    },
+    {
+     "c": "Флэш",
+     "a": [
+      "флеш",
+      "the flash",
+      "flash",
+      "flesh"
+     ],
+     "s": 0.025,
+     "en": "The Flash"
+    },
+    {
+     "c": "Дэдпул",
+     "a": [
+      "дедпул",
+      "deadpool",
+      "dedpul"
+     ],
+     "s": 0.025,
+     "en": "Deadpool"
+    },
+    {
+     "c": "Аквамен",
+     "a": [
+      "aquaman",
+      "akvamen"
+     ],
+     "s": 0.015,
+     "en": "Aquaman"
+    },
+    {
+     "c": "Чёрная вдова",
+     "a": [
+      "black widow",
+      "chyornaya vdova",
+      "chernaia vdova"
+     ],
+     "s": 0.015,
+     "en": "Black Widow"
+    },
+    {
+     "c": "Чёрная пантера",
+     "a": [
+      "black panther",
+      "chyornaya pantera",
+      "chernaia pantera"
+     ],
+     "s": 0.01,
+     "en": "Black Panther"
+    },
+    {
+     "c": "Доктор Стрэндж",
+     "a": [
+      "доктор стрендж",
+      "doctor strange",
+      "dr strange",
+      "doktor strendzh"
+     ],
+     "s": 0.01,
+     "en": "Doctor Strange"
+    },
+    {
+     "c": "Женщина-кошка",
+     "a": [
+      "catwoman",
+      "cat woman",
+      "zhenshchina-koshka",
+      "zhenschina-koshka"
+     ],
+     "s": 0.01,
+     "en": "Catwoman"
+    },
+    {
+     "c": "Человек-муравей",
+     "a": [
+      "ant-man",
+      "antman",
+      "chelovek-muravey"
+     ],
+     "s": 0.008,
+     "en": "Ant-Man"
+    },
+    {
+     "c": "Капитан Марвел",
+     "a": [
+      "captain marvel",
+      "carol danvers",
+      "kapitan marvel"
+     ],
+     "s": 0.008,
+     "en": "Captain Marvel"
+    },
+    {
+     "c": "Алая ведьма",
+     "a": [
+      "scarlet witch",
+      "wanda maximoff",
+      "alaya vedma",
+      "alaia vedma"
+     ],
+     "s": 0.008,
+     "en": "Scarlet Witch"
+    },
+    {
+     "c": "Чёрный Плащ",
+     "a": [
+      "darkwing duck",
+      "black cloak",
+      "chyorny plashch",
+      "cherny plasch",
+      "chyorniy plashch",
+      "chyornyy plashch"
+     ],
+     "s": 0.006,
+     "en": "Darkwing Duck"
+    },
+    {
+     "c": "Зелёный Фонарь",
+     "a": [
+      "green lantern",
+      "zelyony fonar",
+      "zeleny fonar",
+      "zelyoniy fonar",
+      "zelyonyy fonar"
+     ],
+     "s": 0.006,
+     "en": "Green Lantern"
+    },
+    {
+     "c": "Робин",
+     "a": [
+      "robin"
+     ],
+     "s": 0.006,
+     "en": "Robin"
+    },
+    {
+     "c": "Соколиный глаз",
+     "a": [
+      "hawkeye",
+      "hawk-eye",
+      "sokoliny glaz",
+      "hawkee",
+      "sokoliniy glaz",
+      "sokolinyy glaz"
+     ],
+     "s": 0.006,
+     "en": "Hawkeye"
+    },
+    {
+     "c": "Сорвиголова",
+     "a": [
+      "daredevil",
+      "sorvigolova"
+     ],
+     "s": 0.004,
+     "en": "Daredevil"
+    },
+    {
+     "c": "Майор Гром",
+     "a": [
+      "major grom",
+      "major thunder",
+      "thunder",
+      "mayor grom",
+      "maer grom"
+     ],
+     "s": 0.004,
+     "en": "Major Grom"
+    },
+    {
+     "c": "Грут",
+     "a": [
+      "groot",
+      "grut"
+     ],
+     "s": 0.004,
+     "en": "Groot"
+    },
+    {
+     "c": "Супергёрл",
+     "a": [
+      "supergirl",
+      "super girl",
+      "supergyorl",
+      "supergerl"
+     ],
+     "s": 0.004,
+     "en": "Supergirl"
+    },
+    {
+     "c": "Веном",
+     "a": [
+      "venom"
+     ],
+     "s": 0.004,
+     "en": "Venom"
+    },
+    {
+     "c": "Хеллбой",
+     "a": [
+      "hellboy",
+      "khellboy"
+     ],
+     "s": 0.004,
+     "en": "Hellboy"
+    },
+    {
+     "c": "Сейлор Мун",
+     "a": [
+      "сейлормун",
+      "sailor moon",
+      "seylor mun"
+     ],
+     "s": 0.004,
+     "en": "Sailor Moon"
+    },
+    {
+     "c": "Шазам",
+     "a": [
+      "shazam",
+      "captain marvel dc"
+     ],
+     "s": 0.003,
+     "en": "Shazam"
+    },
+    {
+     "c": "Циклоп",
+     "a": [
+      "cyclops",
+      "tsiklop"
+     ],
+     "s": 0.003,
+     "en": "Cyclops"
+    },
+    {
+     "c": "Шторм",
+     "a": [
+      "storm",
+      "ororo munroe",
+      "shtorm"
+     ],
+     "s": 0.003,
+     "en": "Storm"
+    },
+    {
+     "c": "Зелёная стрела",
+     "a": [
+      "green arrow",
+      "zelyonaya strela",
+      "zelenaia strela"
+     ],
+     "s": 0.003,
+     "en": "Green Arrow"
+    },
+    {
+     "c": "Сокол",
+     "a": [
+      "falcon",
+      "the falcon",
+      "sokol"
+     ],
+     "s": 0.003,
+     "en": "Falcon"
+    },
+    {
+     "c": "Вижн",
+     "a": [
+      "vision",
+      "the vision",
+      "vizhn"
+     ],
+     "s": 0.003,
+     "en": "Vision"
+    },
+    {
+     "c": "Звёздный Лорд",
+     "a": [
+      "star-lord",
+      "starlord",
+      "zvyozdny lord",
+      "zvezdny lord",
+      "zvyozdniy lord",
+      "zvyozdnyy lord"
+     ],
+     "s": 0.003,
+     "en": "Star-Lord"
+    },
+    {
+     "c": "Каратель",
+     "a": [
+      "the punisher",
+      "punisher",
+      "karatel"
+     ],
+     "s": 0.003,
+     "en": "The Punisher"
+    },
+    {
+     "c": "Блэйд",
+     "a": [
+      "блейд",
+      "blade",
+      "bleyd"
+     ],
+     "s": 0.003,
+     "en": "Blade"
+    },
+    {
+     "c": "Призрачный гонщик",
+     "a": [
+      "ghost rider",
+      "prizrachny gonshchik",
+      "prizrachny gonschik",
+      "prizrachniy gonshchik",
+      "prizrachnyy gonshchik"
+     ],
+     "s": 0.003,
+     "en": "Ghost Rider"
+    },
+    {
+     "c": "Мисс Марвел",
+     "a": [
+      "ms. marvel",
+      "miss marvel",
+      "kamala khan"
+     ],
+     "s": 0.002,
+     "en": "Ms. Marvel"
+    },
+    {
+     "c": "Джин Грей",
+     "a": [
+      "jean grey",
+      "phoenix",
+      "dzhin grey"
+     ],
+     "s": 0.002,
+     "en": "Jean Grey"
+    },
+    {
+     "c": "Профессор Икс",
+     "a": [
+      "профессор x",
+      "professor x",
+      "professor xavier",
+      "charles xavier",
+      "professor iks"
+     ],
+     "s": 0.002,
+     "en": "Professor X"
+    },
+    {
+     "c": "Зимний солдат",
+     "a": [
+      "winter soldier",
+      "the winter soldier",
+      "bucky barnes",
+      "zimny soldat",
+      "zimniy soldat",
+      "zimnyy soldat"
+     ],
+     "s": 0.002,
+     "en": "Winter Soldier"
+    },
+    {
+     "c": "Человек-факел",
+     "a": [
+      "human torch",
+      "the human torch",
+      "johnny storm",
+      "chelovek-fakel"
+     ],
+     "s": 0.002,
+     "en": "Human Torch"
+    },
+    {
+     "c": "Ракета",
+     "a": [
+      "енот ракета",
+      "rocket raccoon",
+      "rocket",
+      "raketa"
+     ],
+     "s": 0.002,
+     "en": "Rocket Raccoon"
+    },
+    {
+     "c": "Гамора",
+     "a": [
+      "gamora"
+     ],
+     "s": 0.002,
+     "en": "Gamora"
+    },
+    {
+     "c": "Киборг",
+     "a": [
+      "cyborg",
+      "kiborg"
+     ],
+     "s": 0.002,
+     "en": "Cyborg"
+    },
+    {
+     "c": "Спаун",
+     "a": [
+      "spawn",
+      "spaun"
+     ],
+     "s": 0.002,
+     "en": "Spawn"
+    },
+    {
+     "c": "Майлз Моралес",
+     "a": [
+      "miles morales",
+      "maylz morales"
+     ],
+     "s": 0.002,
+     "en": "Miles Morales"
+    },
+    {
+     "c": "Мистер Исключительный",
+     "a": [
+      "mr. incredible",
+      "mister incredible",
+      "mister isklyuchitelny",
+      "mister iskliuchitelny",
+      "mister isklyuchitelniy",
+      "mister isklyuchitelnyy"
+     ],
+     "s": 0.002,
+     "en": "Mr. Incredible"
+    },
+    {
+     "c": "Бэтгёрл",
+     "a": [
+      "batgirl",
+      "bat girl",
+      "betgyorl",
+      "betgerl"
+     ],
+     "s": 0.002,
+     "en": "Batgirl"
+    },
+    {
+     "c": "Мистер Фантастик",
+     "a": [
+      "mr. fantastic",
+      "mister fantastic",
+      "reed richards",
+      "mister fantastik"
+     ],
+     "s": 0.001,
+     "en": "Mr. Fantastic"
+    },
+    {
+     "c": "Невидимая леди",
+     "a": [
+      "невидимая женщина",
+      "invisible woman",
+      "invisible girl",
+      "sue storm",
+      "nevidimaya ledi",
+      "nevidimaia ledi"
+     ],
+     "s": 0.001,
+     "en": "Invisible Woman"
+    },
+    {
+     "c": "Существо",
+     "a": [
+      "the thing",
+      "thing",
+      "ben grimm",
+      "sushchestvo",
+      "suschestvo"
+     ],
+     "s": 0.001,
+     "en": "The Thing"
+    },
+    {
+     "c": "Бэтвумен",
+     "a": [
+      "batwoman",
+      "bat woman",
+      "betvumen"
+     ],
+     "s": 0.001,
+     "en": "Batwoman"
+    },
+    {
+     "c": "Девушка-белка",
+     "a": [
+      "squirrel girl",
+      "doreen green",
+      "devushka-belka"
+     ],
+     "s": 0.0005,
+     "en": "Squirrel Girl"
+    }
+   ],
+   "reject": [
+    "джокер",
+    "танос",
+    "лекс лютор",
+    "гарри поттер",
+    "joker",
+    "thanos",
+    "lex luthor",
+    "harry potter"
+   ],
+   "golden": {
+    "c": "Девушка-белка",
+    "why": "героиня Marvel (Squirrel Girl): в первом же своём комиксе победила Доктора Дума, а позже одолела и Таноса"
+   },
+   "judgeHint": "Засчитывать супергероев и супергероинь любой вселенной (Marvel, DC, аниме, российские комиксы и фильмы), включая антигероев вроде Венома и Дэдпула. Злодеев (Джокер, Танос) не засчитывать.",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a superhero or superheroine",
+    "note": "From any universe",
+    "hint": "Count superheroes and superheroines from any universe (Marvel, DC, anime, Russian comics and films), including antiheroes such as Venom and Deadpool. Do not count villains (Joker, Thanos).",
+    "golden": "a Marvel heroine (Squirrel Girl): in her very first comic she beat Doctor Doom, and later she defeated Thanos too"
+   }
+  },
+  {
+   "id": "d1r4",
+   "text": "Назовите сыр",
+   "note": "Сорт или вид",
+   "strip": [
+    "сыр",
+    "сорт",
+    "cheese",
+    "type of",
+    "kind of",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Моцарелла",
+     "a": [
+      "mozzarella",
+      "mozarella",
+      "motsarella"
+     ],
+     "s": 0.163,
+     "en": "Mozzarella"
+    },
+    {
+     "c": "Пармезан",
+     "a": [
+      "parmesan",
+      "parmigiano",
+      "parmigiano reggiano",
+      "parmezan"
+     ],
+     "s": 0.0904,
+     "en": "Parmesan"
+    },
+    {
+     "c": "Российский",
+     "a": [
+      "rossiysky",
+      "russian cheese",
+      "rossiiskiy",
+      "rossiyskiy",
+      "rossiyskyy"
+     ],
+     "s": 0.0723,
+     "en": "Rossiysky"
+    },
+    {
+     "c": "Гауда",
+     "a": [
+      "gouda",
+      "gauda"
+     ],
+     "s": 0.0542,
+     "en": "Gouda"
+    },
+    {
+     "c": "Чеддер",
+     "a": [
+      "cheddar",
+      "chedder"
+     ],
+     "s": 0.0542,
+     "en": "Cheddar"
+    },
+    {
+     "c": "Камамбер",
+     "a": [
+      "camembert",
+      "kamamber"
+     ],
+     "s": 0.0452,
+     "en": "Camembert"
+    },
+    {
+     "c": "Бри",
+     "a": [
+      "brie",
+      "bri"
+     ],
+     "s": 0.0362,
+     "en": "Brie"
+    },
+    {
+     "c": "Дор блю",
+     "a": [
+      "дорблю",
+      "дор блу",
+      "dorblu",
+      "dor blue",
+      "danablu",
+      "dolce blue",
+      "dor blyu",
+      "dor bliu"
+     ],
+     "s": 0.0362,
+     "en": "Dorblu"
+    },
+    {
+     "c": "Фета",
+     "a": [
+      "feta"
+     ],
+     "s": 0.0362,
+     "en": "Feta"
+    },
+    {
+     "c": "Сулугуни",
+     "a": [
+      "suluguni"
+     ],
+     "s": 0.0316,
+     "en": "Suluguni"
+    },
+    {
+     "c": "Маасдам",
+     "a": [
+      "maasdam",
+      "maasdamer",
+      "leerdammer"
+     ],
+     "s": 0.0271,
+     "en": "Maasdam"
+    },
+    {
+     "c": "Рокфор",
+     "a": [
+      "roquefort",
+      "rokfor"
+     ],
+     "s": 0.0271,
+     "en": "Roquefort"
+    },
+    {
+     "c": "Брынза",
+     "a": [
+      "brynza",
+      "bryndza"
+     ],
+     "s": 0.0226,
+     "en": "Brynza"
+    },
+    {
+     "c": "Адыгейский",
+     "a": [
+      "adyghe cheese",
+      "adygei",
+      "adyghe",
+      "adygea cheese",
+      "adygeysky",
+      "adygeyskiy",
+      "adygeyskyy"
+     ],
+     "s": 0.0181,
+     "en": "Adyghe cheese"
+    },
+    {
+     "c": "Голландский",
+     "a": [
+      "dutch cheese",
+      "dutch",
+      "gollandsky",
+      "gollandskiy",
+      "gollandskyy"
+     ],
+     "s": 0.0181,
+     "en": "Dutch cheese"
+    },
+    {
+     "c": "Эдам",
+     "a": [
+      "edam"
+     ],
+     "s": 0.0136,
+     "en": "Edam"
+    },
+    {
+     "c": "Горгонзола",
+     "a": [
+      "gorgonzola"
+     ],
+     "s": 0.0136,
+     "en": "Gorgonzola"
+    },
+    {
+     "c": "Рикотта",
+     "a": [
+      "ricotta",
+      "rikotta"
+     ],
+     "s": 0.0108,
+     "en": "Ricotta"
+    },
+    {
+     "c": "Маскарпоне",
+     "a": [
+      "mascarpone",
+      "maskarpone"
+     ],
+     "s": 0.0108,
+     "en": "Mascarpone"
+    },
+    {
+     "c": "Плавленый",
+     "a": [
+      "плавленный",
+      "плавленый сырок",
+      "processed cheese",
+      "processed",
+      "cream cheese spread",
+      "cheese spread",
+      "american cheese",
+      "plavlenyi",
+      "plavleny",
+      "plavleniy",
+      "plavlenyy"
+     ],
+     "s": 0.0108,
+     "en": "Processed cheese"
+    },
+    {
+     "c": "Сыр с плесенью",
+     "a": [
+      "плесневый",
+      "blue cheese",
+      "mold cheese",
+      "mould cheese",
+      "moldy cheese",
+      "mouldy cheese",
+      "bleu cheese",
+      "syr s plesenyu",
+      "syr s pleseniu"
+     ],
+     "s": 0.00723,
+     "en": "Blue cheese"
+    },
+    {
+     "c": "Тильзитер",
+     "a": [
+      "tilsiter",
+      "tilsit",
+      "tilsit cheese",
+      "tilziter"
+     ],
+     "s": 0.00723,
+     "en": "Tilsiter"
+    },
+    {
+     "c": "Костромской",
+     "a": [
+      "kostromskoy",
+      "kostroma cheese",
+      "kostromskoi"
+     ],
+     "s": 0.00723,
+     "en": "Kostromskoy"
+    },
+    {
+     "c": "Сливочный",
+     "a": [
+      "creamy cheese",
+      "cream cheese",
+      "smetannyi",
+      "slivochnyi",
+      "slivochny",
+      "slivochniy",
+      "slivochnyy"
+     ],
+     "s": 0.00723,
+     "en": "Creamy cheese"
+    },
+    {
+     "c": "Косичка",
+     "a": [
+      "braided cheese",
+      "string cheese",
+      "kosichka"
+     ],
+     "s": 0.00723,
+     "en": "Braided cheese"
+    },
+    {
+     "c": "Пошехонский",
+     "a": [
+      "poshekhonsky",
+      "poshekhonskiy",
+      "poshekhonskoi",
+      "poshehonsky",
+      "poshekhonskyy"
+     ],
+     "s": 0.00542,
+     "en": "Poshekhonsky"
+    },
+    {
+     "c": "Советский",
+     "a": [
+      "sovetsky",
+      "soviet cheese",
+      "sovetskiy",
+      "sovetskyy"
+     ],
+     "s": 0.00542,
+     "en": "Sovetsky"
+    },
+    {
+     "c": "Ламбер",
+     "a": [
+      "lamber",
+      "lambert"
+     ],
+     "s": 0.00542,
+     "en": "Lamber"
+    },
+    {
+     "c": "Творожный",
+     "a": [
+      "curd cheese",
+      "creamy curd cheese",
+      "quark",
+      "tvorozhny",
+      "tvorozhniy",
+      "tvorozhnyy"
+     ],
+     "s": 0.00542,
+     "en": "Curd cheese"
+    },
+    {
+     "c": "Филадельфия",
+     "a": [
+      "philadelphia",
+      "philly",
+      "philadelphia cream cheese",
+      "filadelfiya",
+      "filadelfiia"
+     ],
+     "s": 0.00542,
+     "en": "Philadelphia"
+    },
+    {
+     "c": "Эмменталь",
+     "a": [
+      "эмменталер",
+      "emmental",
+      "emmentaler",
+      "swiss",
+      "swiss cheese"
+     ],
+     "s": 0.00542,
+     "en": "Emmental"
+    },
+    {
+     "c": "Козий",
+     "a": [
+      "goat cheese",
+      "goat's cheese",
+      "chevre",
+      "kozy",
+      "koziy",
+      "kozyy"
+     ],
+     "s": 0.00542,
+     "en": "Goat cheese"
+    },
+    {
+     "c": "Чечил",
+     "a": [
+      "chechil",
+      "string cheese chechil"
+     ],
+     "s": 0.00452,
+     "en": "Chechil"
+    },
+    {
+     "c": "Буррата",
+     "a": [
+      "burrata"
+     ],
+     "s": 0.00452,
+     "en": "Burrata"
+    },
+    {
+     "c": "Халлуми",
+     "a": [
+      "halloumi",
+      "haloumi",
+      "halloumy",
+      "khallumi",
+      "hallumi"
+     ],
+     "s": 0.00362,
+     "en": "Halloumi"
+    },
+    {
+     "c": "Пекорино",
+     "a": [
+      "pecorino",
+      "pecorino romano",
+      "pekorino"
+     ],
+     "s": 0.00362,
+     "en": "Pecorino"
+    },
+    {
+     "c": "Грюйер",
+     "a": [
+      "gruyere",
+      "gruyère",
+      "gryuyer",
+      "griuer",
+      "gruere"
+     ],
+     "s": 0.00362,
+     "en": "Gruyere"
+    },
+    {
+     "c": "Копчёный",
+     "a": [
+      "smoked cheese",
+      "smoked",
+      "kopchyony",
+      "kopcheny",
+      "kopchyoniy",
+      "kopchyonyy"
+     ],
+     "s": 0.00362,
+     "en": "Smoked cheese"
+    },
+    {
+     "c": "Дружба",
+     "a": [
+      "druzhba",
+      "friendship cheese"
+     ],
+     "s": 0.00362,
+     "en": "Druzhba"
+    },
+    {
+     "c": "Радамер",
+     "a": [
+      "rademer",
+      "radamer"
+     ],
+     "s": 0.00271,
+     "en": "Rademer"
+    },
+    {
+     "c": "Гран Падано",
+     "a": [
+      "grana padano",
+      "gran padano"
+     ],
+     "s": 0.00271,
+     "en": "Grana Padano"
+    },
+    {
+     "c": "Манчего",
+     "a": [
+      "manchego"
+     ],
+     "s": 0.00271,
+     "en": "Manchego"
+    },
+    {
+     "c": "Раклет",
+     "a": [
+      "raclette",
+      "raklet"
+     ],
+     "s": 0.00271,
+     "en": "Raclette"
+    },
+    {
+     "c": "Имеретинский",
+     "a": [
+      "imeretian cheese",
+      "imeretian",
+      "imeruli",
+      "imeretinsky",
+      "imeretinskiy",
+      "imeretinskyy"
+     ],
+     "s": 0.00271,
+     "en": "Imeretian cheese"
+    },
+    {
+     "c": "Качотта",
+     "a": [
+      "cacciotta",
+      "caciotta",
+      "kachotta"
+     ],
+     "s": 0.00181,
+     "en": "Cacciotta"
+    },
+    {
+     "c": "Страчателла",
+     "a": [
+      "stracciatella",
+      "stracchino",
+      "strachatella"
+     ],
+     "s": 0.00181,
+     "en": "Stracciatella"
+    },
+    {
+     "c": "Скаморца",
+     "a": [
+      "scamorza",
+      "scamorza affumicata",
+      "skamortsa"
+     ],
+     "s": 0.00181,
+     "en": "Scamorza"
+    },
+    {
+     "c": "Проволоне",
+     "a": [
+      "provolone"
+     ],
+     "s": 0.00181,
+     "en": "Provolone"
+    },
+    {
+     "c": "Стилтон",
+     "a": [
+      "stilton"
+     ],
+     "s": 0.00181,
+     "en": "Stilton"
+    },
+    {
+     "c": "Джугас",
+     "a": [
+      "jugas",
+      "dzhugas"
+     ],
+     "s": 0.00181,
+     "en": "Jugas"
+    },
+    {
+     "c": "Панир",
+     "a": [
+      "paneer",
+      "panir"
+     ],
+     "s": 0.00181,
+     "en": "Paneer"
+    },
+    {
+     "c": "Осетинский",
+     "a": [
+      "ossetian cheese",
+      "ossetian",
+      "osetinsky",
+      "osetinskiy",
+      "osetinskyy"
+     ],
+     "s": 0.00181,
+     "en": "Ossetian cheese"
+    },
+    {
+     "c": "Таледжо",
+     "a": [
+      "taleggio",
+      "taledzho"
+     ],
+     "s": 0.000904,
+     "en": "Taleggio"
+    },
+    {
+     "c": "Конте",
+     "a": [
+      "comte",
+      "comté",
+      "konte"
+     ],
+     "s": 0.000904,
+     "en": "Comte"
+    },
+    {
+     "c": "Мюнстер",
+     "a": [
+      "munster",
+      "muenster",
+      "myunster",
+      "miunster"
+     ],
+     "s": 0.000904,
+     "en": "Munster"
+    },
+    {
+     "c": "Лимбургер",
+     "a": [
+      "limburger"
+     ],
+     "s": 0.000904,
+     "en": "Limburger"
+    },
+    {
+     "c": "Хаварти",
+     "a": [
+      "havarti",
+      "khavarti"
+     ],
+     "s": 0.000904,
+     "en": "Havarti"
+    },
+    {
+     "c": "Чанах",
+     "a": [
+      "chanakh",
+      "chanakh cheese",
+      "chanah"
+     ],
+     "s": 0.000904,
+     "en": "Chanakh"
+    },
+    {
+     "c": "Мимолет",
+     "a": [
+      "mimolette",
+      "mimolet"
+     ],
+     "s": 0.000904,
+     "en": "Mimolette"
+    },
+    {
+     "c": "Реблошон",
+     "a": [
+      "reblochon",
+      "rebloshon"
+     ],
+     "s": 0.000723,
+     "en": "Reblochon"
+    },
+    {
+     "c": "Бофор",
+     "a": [
+      "beaufort",
+      "bofor"
+     ],
+     "s": 0.000633,
+     "en": "Beaufort"
+    },
+    {
+     "c": "Валансе",
+     "a": [
+      "valencay",
+      "valençay",
+      "valanse"
+     ],
+     "s": 0.000633,
+     "en": "Valencay"
+    },
+    {
+     "c": "Сент-Мор",
+     "a": [
+      "sainte-maure",
+      "saint-maure",
+      "sainte-maure de touraine",
+      "sent-mor"
+     ],
+     "s": 0.000452,
+     "en": "Sainte-Maure"
+    },
+    {
+     "c": "Касу марцу",
+     "a": [
+      "касу марцзу",
+      "casu marzu",
+      "casu martzu",
+      "maggot cheese",
+      "kasu martsu"
+     ],
+     "s": 0.000271,
+     "en": "Casu Marzu"
+    }
+   ],
+   "reject": [
+    "творог",
+    "сырники",
+    "сметана",
+    "масло",
+    "тофу",
+    "cottage cheese",
+    "syrniki",
+    "sour cream",
+    "butter",
+    "tofu"
+   ],
+   "golden": {
+    "c": "Касу марцу",
+    "why": "сардинский овечий сыр, в который специально подселяют личинок сырной мухи"
+   },
+   "judgeHint": "Засчитывать сорта и виды сыра (моцарелла, плавленый, козий, сыр с плесенью), в том числе советские и российские названия (Российский, Пошехонский, Дружба).",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a cheese",
+    "note": "A variety or type",
+    "hint": "Count varieties and types of cheese (mozzarella, processed, goat, blue cheese), including Soviet and Russian names (Rossiysky, Poshekhonsky, Druzhba).",
+    "golden": "a Sardinian sheep's milk cheese into which cheese-fly larvae are deliberately introduced"
+   }
+  },
+  {
+   "id": "d1r5",
+   "text": "Назовите то, что бывает полосатым",
+   "note": "",
+   "strip": [],
+   "answers": [
+    {
+     "c": "Зебра",
+     "a": [
+      "зебры",
+      "zebra"
+     ],
+     "s": 0.18,
+     "en": "Zebra"
+    },
+    {
+     "c": "Тигр",
+     "a": [
+      "тигры",
+      "tiger",
+      "tigr"
+     ],
+     "s": 0.12,
+     "en": "Tiger"
+    },
+    {
+     "c": "Тельняшка",
+     "a": [
+      "тельник",
+      "telnyashka",
+      "sailor shirt",
+      "striped sailor shirt",
+      "breton shirt",
+      "breton top",
+      "sailor's striped shirt",
+      "telniashka"
+     ],
+     "s": 0.08,
+     "en": "Telnyashka"
+    },
+    {
+     "c": "Арбуз",
+     "a": [
+      "watermelon",
+      "arbuz"
+     ],
+     "s": 0.06,
+     "en": "Watermelon"
+    },
+    {
+     "c": "Пешеходный переход",
+     "a": [
+      "переход",
+      "zebra crossing",
+      "crosswalk",
+      "pedestrian crossing",
+      "pedestrian crosswalk",
+      "peshekhodny perekhod",
+      "peshehodny perehod",
+      "peshekhodniy perekhod",
+      "peshekhodnyy perekhod"
+     ],
+     "s": 0.04,
+     "en": "Zebra crossing"
+    },
+    {
+     "c": "Кот",
+     "a": [
+      "кошка",
+      "полосатый кот",
+      "cat",
+      "striped cat",
+      "tabby",
+      "tabby cat",
+      "kitten",
+      "kot"
+     ],
+     "s": 0.03,
+     "en": "Cat"
+    },
+    {
+     "c": "Оса",
+     "a": [
+      "осы",
+      "wasp",
+      "osa"
+     ],
+     "s": 0.03,
+     "en": "Wasp"
+    },
+    {
+     "c": "Матрас",
+     "a": [
+      "матрац",
+      "mattress",
+      "matras"
+     ],
+     "s": 0.03,
+     "en": "Mattress"
+    },
+    {
+     "c": "Жизнь",
+     "a": [
+      "черная полоса",
+      "белая полоса",
+      "life",
+      "black stripe",
+      "white stripe",
+      "zebra of life",
+      "zhizn"
+     ],
+     "s": 0.03,
+     "en": "Life"
+    },
+    {
+     "c": "Пчела",
+     "a": [
+      "пчелы",
+      "bee",
+      "honeybee",
+      "honey bee",
+      "pchela"
+     ],
+     "s": 0.025,
+     "en": "Bee"
+    },
+    {
+     "c": "Бурундук",
+     "a": [
+      "chipmunk",
+      "burunduk"
+     ],
+     "s": 0.015,
+     "en": "Chipmunk"
+    },
+    {
+     "c": "Носки",
+     "a": [
+      "носок",
+      "socks",
+      "sock",
+      "noski"
+     ],
+     "s": 0.015,
+     "en": "Socks"
+    },
+    {
+     "c": "Шлагбаум",
+     "a": [
+      "barrier gate",
+      "boom barrier",
+      "level crossing barrier",
+      "railway barrier",
+      "gate barrier",
+      "barrier",
+      "shlagbaum"
+     ],
+     "s": 0.012,
+     "en": "Barrier gate"
+    },
+    {
+     "c": "Футболка",
+     "a": [
+      "t-shirt",
+      "tshirt",
+      "tee",
+      "shirt",
+      "futbolka"
+     ],
+     "s": 0.01,
+     "en": "T-shirt"
+    },
+    {
+     "c": "Скунс",
+     "a": [
+      "skunk",
+      "skuns"
+     ],
+     "s": 0.008,
+     "en": "Skunk"
+    },
+    {
+     "c": "Шарф",
+     "a": [
+      "scarf",
+      "sharf"
+     ],
+     "s": 0.008,
+     "en": "Scarf"
+    },
+    {
+     "c": "Флаг",
+     "a": [
+      "flag"
+     ],
+     "s": 0.008,
+     "en": "Flag"
+    },
+    {
+     "c": "Рубашка",
+     "a": [
+      "rubashka"
+     ],
+     "s": 0.008,
+     "en": "Shirt"
+    },
+    {
+     "c": "Окунь",
+     "a": [
+      "perch",
+      "okun"
+     ],
+     "s": 0.008,
+     "en": "Perch"
+    },
+    {
+     "c": "Колорадский жук",
+     "a": [
+      "colorado beetle",
+      "colorado potato beetle",
+      "koloradsky zhuk",
+      "koloradskiy zhuk",
+      "koloradskyy zhuk"
+     ],
+     "s": 0.008,
+     "en": "Colorado beetle"
+    },
+    {
+     "c": "Енот",
+     "a": [
+      "raccoon",
+      "racoon",
+      "yenot",
+      "enot"
+     ],
+     "s": 0.006,
+     "en": "Raccoon"
+    },
+    {
+     "c": "Шмель",
+     "a": [
+      "bumblebee",
+      "bumble bee",
+      "shmel"
+     ],
+     "s": 0.006,
+     "en": "Bumblebee"
+    },
+    {
+     "c": "Сало",
+     "a": [
+      "salo",
+      "bacon fat",
+      "pork fat",
+      "streaky lard"
+     ],
+     "s": 0.006,
+     "en": "Salo"
+    },
+    {
+     "c": "Обои",
+     "a": [
+      "wallpaper",
+      "oboi"
+     ],
+     "s": 0.005,
+     "en": "Wallpaper"
+    },
+    {
+     "c": "Пижама",
+     "a": [
+      "pyjamas",
+      "pajamas",
+      "pyjama",
+      "pajama",
+      "pizhama"
+     ],
+     "s": 0.005,
+     "en": "Pyjamas"
+    },
+    {
+     "c": "Свитер",
+     "a": [
+      "sweater",
+      "jumper",
+      "pullover",
+      "sviter"
+     ],
+     "s": 0.004,
+     "en": "Sweater"
+    },
+    {
+     "c": "Штаны",
+     "a": [
+      "брюки",
+      "trousers",
+      "pants",
+      "slacks",
+      "shtany",
+      "shtaniy",
+      "shtanyy"
+     ],
+     "s": 0.004,
+     "en": "Trousers"
+    },
+    {
+     "c": "Костюм",
+     "a": [
+      "suit",
+      "kostyum",
+      "kostium"
+     ],
+     "s": 0.004,
+     "en": "Suit"
+    },
+    {
+     "c": "Галстук",
+     "a": [
+      "tie",
+      "necktie",
+      "galstuk"
+     ],
+     "s": 0.004,
+     "en": "Tie"
+    },
+    {
+     "c": "Дыня",
+     "a": [
+      "melon",
+      "dynya",
+      "dynia"
+     ],
+     "s": 0.004,
+     "en": "Melon"
+    },
+    {
+     "c": "Кабачок",
+     "a": [
+      "zucchini",
+      "courgette",
+      "marrow",
+      "kabachok"
+     ],
+     "s": 0.004,
+     "en": "Zucchini"
+    },
+    {
+     "c": "Змея",
+     "a": [
+      "snake",
+      "zmeya",
+      "zmeia"
+     ],
+     "s": 0.004,
+     "en": "Snake"
+    },
+    {
+     "c": "Маяк",
+     "a": [
+      "lighthouse",
+      "mayak",
+      "maiak"
+     ],
+     "s": 0.004,
+     "en": "Lighthouse"
+    },
+    {
+     "c": "Леденец",
+     "a": [
+      "карамельная трость",
+      "candy cane",
+      "lollipop",
+      "peppermint stick",
+      "ledenets"
+     ],
+     "s": 0.004,
+     "en": "Candy cane"
+    },
+    {
+     "c": "Радуга",
+     "a": [
+      "rainbow",
+      "raduga"
+     ],
+     "s": 0.004,
+     "en": "Rainbow"
+    },
+    {
+     "c": "Бекон",
+     "a": [
+      "bacon",
+      "bekon"
+     ],
+     "s": 0.004,
+     "en": "Bacon"
+    },
+    {
+     "c": "Шапка",
+     "a": [
+      "hat",
+      "beanie",
+      "cap",
+      "shapka"
+     ],
+     "s": 0.003,
+     "en": "Hat"
+    },
+    {
+     "c": "Зонт",
+     "a": [
+      "зонтик",
+      "umbrella",
+      "brolly",
+      "zont"
+     ],
+     "s": 0.003,
+     "en": "Umbrella"
+    },
+    {
+     "c": "Зубная паста",
+     "a": [
+      "toothpaste",
+      "striped toothpaste",
+      "zubnaya pasta",
+      "zubnaia pasta"
+     ],
+     "s": 0.003,
+     "en": "Toothpaste"
+    },
+    {
+     "c": "Жезл",
+     "a": [
+      "полосатая палочка",
+      "traffic baton",
+      "police baton",
+      "police wand",
+      "traffic wand",
+      "baton",
+      "zhezl"
+     ],
+     "s": 0.003,
+     "en": "Traffic baton"
+    },
+    {
+     "c": "Гиена",
+     "a": [
+      "полосатая гиена",
+      "hyena",
+      "striped hyena",
+      "giyena",
+      "giena",
+      "hena"
+     ],
+     "s": 0.002,
+     "en": "Hyena"
+    },
+    {
+     "c": "Юпитер",
+     "a": [
+      "jupiter",
+      "yupiter",
+      "iupiter"
+     ],
+     "s": 0.002,
+     "en": "Jupiter"
+    },
+    {
+     "c": "Дорожный конус",
+     "a": [
+      "traffic cone",
+      "road cone",
+      "cone",
+      "dorozhny konus",
+      "dorozhniy konus",
+      "dorozhnyy konus"
+     ],
+     "s": 0.002,
+     "en": "Traffic cone"
+    },
+    {
+     "c": "Шатёр",
+     "a": [
+      "тент",
+      "tent",
+      "marquee",
+      "circus tent",
+      "shatyor",
+      "shater"
+     ],
+     "s": 0.002,
+     "en": "Tent"
+    },
+    {
+     "c": "Агат",
+     "a": [
+      "agate",
+      "agat"
+     ],
+     "s": 0.001,
+     "en": "Agate"
+    },
+    {
+     "c": "Окапи",
+     "a": [
+      "okapi"
+     ],
+     "s": 0.0005,
+     "en": "Okapi"
+    }
+   ],
+   "reject": [],
+   "golden": {
+    "c": "Окапи",
+    "why": "полоски на ногах как у зебры, а ближайший родственник окапи жираф"
+   },
+   "judgeHint": "Засчитывать всё, у чего бывает полосатая окраска или узор: животные, одежда, предметы, еда. «Жизнь» засчитывать (жизнь полосатая: чёрная и белая полоса).",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name something that can be striped",
+    "hint": "Count anything that can have a striped colouring or pattern: animals, clothes, objects, food. Count \"life\" (life is striped: a black stripe and a white one).",
+    "golden": "it has zebra-like stripes on its legs, and the okapi's closest relative is the giraffe"
+   }
+  },
+  {
+   "id": "d1r6",
+   "text": "Назовите лауреата Нобелевской премии по литературе",
+   "note": "",
+   "strip": [
+    "писатель",
+    "поэт",
+    "лауреат",
+    "writer",
+    "poet",
+    "author",
+    "novelist",
+    "laureate",
+    "nobel"
+   ],
+   "answers": [
+    {
+     "c": "Бунин",
+     "a": [
+      "иван бунин",
+      "ivan bunin",
+      "bunin"
+     ],
+     "s": 0.17,
+     "en": "Ivan Bunin"
+    },
+    {
+     "c": "Пастернак",
+     "a": [
+      "борис пастернак",
+      "boris pasternak",
+      "pasternak"
+     ],
+     "s": 0.1,
+     "en": "Boris Pasternak"
+    },
+    {
+     "c": "Шолохов",
+     "a": [
+      "михаил шолохов",
+      "mikhail sholokhov",
+      "sholokhov",
+      "sholohov",
+      "mihail sholohov"
+     ],
+     "s": 0.09,
+     "en": "Mikhail Sholokhov"
+    },
+    {
+     "c": "Солженицын",
+     "a": [
+      "александр солженицын",
+      "aleksandr solzhenitsyn",
+      "solzhenitsyn",
+      "alexander solzhenitsyn",
+      "solzhenitzin"
+     ],
+     "s": 0.09,
+     "en": "Aleksandr Solzhenitsyn"
+    },
+    {
+     "c": "Бродский",
+     "a": [
+      "иосиф бродский",
+      "joseph brodsky",
+      "brodsky",
+      "iosif brodsky",
+      "joseph brodski",
+      "brodskiy",
+      "brodskyy"
+     ],
+     "s": 0.08,
+     "en": "Joseph Brodsky"
+    },
+    {
+     "c": "Хемингуэй",
+     "a": [
+      "эрнест хемингуэй",
+      "хэмингуэй",
+      "ernest hemingway",
+      "hemingway",
+      "kheminguey",
+      "heminguey"
+     ],
+     "s": 0.06,
+     "en": "Ernest Hemingway"
+    },
+    {
+     "c": "Алексиевич",
+     "a": [
+      "светлана алексиевич",
+      "svetlana alexievich",
+      "alexievich",
+      "alexiyevich",
+      "aleksievich",
+      "svetlana aleksievich",
+      "aleksiyevich"
+     ],
+     "s": 0.025,
+     "en": "Svetlana Alexievich"
+    },
+    {
+     "c": "Маркес",
+     "a": [
+      "габриэль гарсиа маркес",
+      "гарсиа маркес",
+      "gabriel garcia marquez",
+      "marquez",
+      "garcia marquez",
+      "gabo",
+      "gabriel garcía márquez",
+      "markes"
+     ],
+     "s": 0.025,
+     "en": "Gabriel Garcia Marquez"
+    },
+    {
+     "c": "Камю",
+     "a": [
+      "альбер камю",
+      "albert camus",
+      "camus",
+      "kamyu",
+      "kamiu"
+     ],
+     "s": 0.02,
+     "en": "Albert Camus"
+    },
+    {
+     "c": "Киплинг",
+     "a": [
+      "редьярд киплинг",
+      "rudyard kipling",
+      "kipling",
+      "rudiard kipling"
+     ],
+     "s": 0.015,
+     "en": "Rudyard Kipling"
+    },
+    {
+     "c": "Фолкнер",
+     "a": [
+      "уильям фолкнер",
+      "william faulkner",
+      "faulkner",
+      "folkner"
+     ],
+     "s": 0.01,
+     "en": "William Faulkner"
+    },
+    {
+     "c": "Стейнбек",
+     "a": [
+      "джон стейнбек",
+      "john steinbeck",
+      "steinbeck",
+      "steynbek"
+     ],
+     "s": 0.01,
+     "en": "John Steinbeck"
+    },
+    {
+     "c": "Томас Манн",
+     "a": [
+      "thomas mann",
+      "mann",
+      "tomas mann"
+     ],
+     "s": 0.01,
+     "en": "Thomas Mann"
+    },
+    {
+     "c": "Бернард Шоу",
+     "a": [
+      "джордж бернард шоу",
+      "george bernard shaw",
+      "bernard shaw",
+      "shaw",
+      "g.b. shaw",
+      "bernard shou"
+     ],
+     "s": 0.01,
+     "en": "George Bernard Shaw"
+    },
+    {
+     "c": "Исигуро",
+     "a": [
+      "кадзуо исигуро",
+      "kazuo ishiguro",
+      "ishiguro",
+      "isiguro"
+     ],
+     "s": 0.01,
+     "en": "Kazuo Ishiguro"
+    },
+    {
+     "c": "Боб Дилан",
+     "a": [
+      "дилан",
+      "bob dylan",
+      "dylan",
+      "bob dilan"
+     ],
+     "s": 0.01,
+     "en": "Bob Dylan"
+    },
+    {
+     "c": "Гессе",
+     "a": [
+      "герман гессе",
+      "hermann hesse",
+      "hesse",
+      "gesse"
+     ],
+     "s": 0.008,
+     "en": "Hermann Hesse"
+    },
+    {
+     "c": "Сартр",
+     "a": [
+      "жан поль сартр",
+      "jean-paul sartre",
+      "sartre",
+      "sartr"
+     ],
+     "s": 0.006,
+     "en": "Jean-Paul Sartre"
+    },
+    {
+     "c": "Тагор",
+     "a": [
+      "рабиндранат тагор",
+      "rabindranath tagore",
+      "tagore",
+      "tagor"
+     ],
+     "s": 0.006,
+     "en": "Rabindranath Tagore"
+    },
+    {
+     "c": "Неруда",
+     "a": [
+      "пабло неруда",
+      "pablo neruda",
+      "neruda"
+     ],
+     "s": 0.006,
+     "en": "Pablo Neruda"
+    },
+    {
+     "c": "Памук",
+     "a": [
+      "орхан памук",
+      "orhan pamuk",
+      "pamuk"
+     ],
+     "s": 0.006,
+     "en": "Orhan Pamuk"
+    },
+    {
+     "c": "Черчилль",
+     "a": [
+      "уинстон черчилль",
+      "winston churchill",
+      "churchill",
+      "cherchill"
+     ],
+     "s": 0.005,
+     "en": "Winston Churchill"
+    },
+    {
+     "c": "Элиот",
+     "a": [
+      "томас элиот",
+      "т с элиот",
+      "t. s. eliot",
+      "eliot",
+      "ts eliot",
+      "thomas stearns eliot"
+     ],
+     "s": 0.004,
+     "en": "T. S. Eliot"
+    },
+    {
+     "c": "Гамсун",
+     "a": [
+      "кнут гамсун",
+      "knut hamsun",
+      "hamsun",
+      "gamsun"
+     ],
+     "s": 0.004,
+     "en": "Knut Hamsun"
+    },
+    {
+     "c": "Беккет",
+     "a": [
+      "сэмюэл беккет",
+      "samuel beckett",
+      "beckett",
+      "bekket"
+     ],
+     "s": 0.004,
+     "en": "Samuel Beckett"
+    },
+    {
+     "c": "Голдинг",
+     "a": [
+      "уильям голдинг",
+      "william golding",
+      "golding"
+     ],
+     "s": 0.004,
+     "en": "William Golding"
+    },
+    {
+     "c": "Голсуорси",
+     "a": [
+      "джон голсуорси",
+      "john galsworthy",
+      "galsworthy",
+      "golsuorsi"
+     ],
+     "s": 0.004,
+     "en": "John Galsworthy"
+    },
+    {
+     "c": "Токарчук",
+     "a": [
+      "ольга токарчук",
+      "olga tokarczuk",
+      "tokarczuk",
+      "tokarchuk"
+     ],
+     "s": 0.004,
+     "en": "Olga Tokarczuk"
+    },
+    {
+     "c": "Йейтс",
+     "a": [
+      "уильям батлер йейтс",
+      "w. b. yeats",
+      "yeats",
+      "wb yeats",
+      "william butler yeats",
+      "yeyts",
+      "eyts",
+      "w. b. eats"
+     ],
+     "s": 0.003,
+     "en": "W. B. Yeats"
+    },
+    {
+     "c": "Метерлинк",
+     "a": [
+      "морис метерлинк",
+      "maurice maeterlinck",
+      "maeterlinck",
+      "meterlink"
+     ],
+     "s": 0.003,
+     "en": "Maurice Maeterlinck"
+    },
+    {
+     "c": "Кавабата",
+     "a": [
+      "ясунари кавабата",
+      "yasunari kawabata",
+      "kawabata",
+      "kavabata",
+      "iasunari kawabata"
+     ],
+     "s": 0.003,
+     "en": "Yasunari Kawabata"
+    },
+    {
+     "c": "Сенкевич",
+     "a": [
+      "генрик сенкевич",
+      "henryk sienkiewicz",
+      "sienkiewicz",
+      "senkevich"
+     ],
+     "s": 0.003,
+     "en": "Henryk Sienkiewicz"
+    },
+    {
+     "c": "Ромен Роллан",
+     "a": [
+      "роллан",
+      "romain rolland",
+      "rolland",
+      "romen rollan"
+     ],
+     "s": 0.003,
+     "en": "Romain Rolland"
+    },
+    {
+     "c": "Хан Ган",
+     "a": [
+      "han kang",
+      "hankang",
+      "khan gan",
+      "han gan"
+     ],
+     "s": 0.003,
+     "en": "Han Kang"
+    },
+    {
+     "c": "Пиранделло",
+     "a": [
+      "луиджи пиранделло",
+      "luigi pirandello",
+      "pirandello"
+     ],
+     "s": 0.002,
+     "en": "Luigi Pirandello"
+    },
+    {
+     "c": "Эрно",
+     "a": [
+      "анни эрно",
+      "annie ernaux",
+      "ernaux",
+      "erno"
+     ],
+     "s": 0.002,
+     "en": "Annie Ernaux"
+    },
+    {
+     "c": "Фоссе",
+     "a": [
+      "юн фоссе",
+      "jon fosse",
+      "fosse"
+     ],
+     "s": 0.002,
+     "en": "Jon Fosse"
+    },
+    {
+     "c": "Оэ",
+     "a": [
+      "кэндзабуро оэ",
+      "kenzaburo oe",
+      "oe",
+      "kenzaburō ōe"
+     ],
+     "s": 0.002,
+     "en": "Kenzaburo Oe"
+    },
+    {
+     "c": "Мо Янь",
+     "a": [
+      "mo yan",
+      "mo ian"
+     ],
+     "s": 0.002,
+     "en": "Mo Yan"
+    },
+    {
+     "c": "Синклер Льюис",
+     "a": [
+      "sinclair lewis",
+      "sinkler lyuis",
+      "sinkler liuis"
+     ],
+     "s": 0.002,
+     "en": "Sinclair Lewis"
+    },
+    {
+     "c": "Юджин О'Нил",
+     "a": [
+      "о нил",
+      "юджин о нил",
+      "eugene o'neill",
+      "oneill",
+      "yudzhin o'nil",
+      "iudzhin o'nil"
+     ],
+     "s": 0.002,
+     "en": "Eugene O'Neill"
+    },
+    {
+     "c": "Пёрл Бак",
+     "a": [
+      "pearl s. buck",
+      "pearl buck",
+      "buck",
+      "pyorl bak",
+      "perl bak"
+     ],
+     "s": 0.002,
+     "en": "Pearl S. Buck"
+    },
+    {
+     "c": "Андре Жид",
+     "a": [
+      "andre gide",
+      "gide",
+      "andré gide",
+      "andre zhid"
+     ],
+     "s": 0.002,
+     "en": "Andre Gide"
+    },
+    {
+     "c": "Анатоль Франс",
+     "a": [
+      "anatole france",
+      "anatol frans"
+     ],
+     "s": 0.002,
+     "en": "Anatole France"
+    },
+    {
+     "c": "Бертран Рассел",
+     "a": [
+      "рассел",
+      "bertrand russell",
+      "russell",
+      "bertran rassel"
+     ],
+     "s": 0.002,
+     "en": "Bertrand Russell"
+    },
+    {
+     "c": "Сарамаго",
+     "a": [
+      "жозе сарамаго",
+      "jose saramago",
+      "saramago",
+      "josé saramago"
+     ],
+     "s": 0.002,
+     "en": "Jose Saramago"
+    },
+    {
+     "c": "Гюнтер Грасс",
+     "a": [
+      "грасс",
+      "gunter grass",
+      "grass",
+      "günter grass",
+      "guenter grass",
+      "gyunter grass",
+      "giunter grass"
+     ],
+     "s": 0.002,
+     "en": "Gunter Grass"
+    },
+    {
+     "c": "Кутзее",
+     "a": [
+      "джон максвелл кутзее",
+      "j. m. coetzee",
+      "coetzee",
+      "jm coetzee",
+      "john maxwell coetzee",
+      "kutzeye",
+      "kutzee"
+     ],
+     "s": 0.002,
+     "en": "J. M. Coetzee"
+    },
+    {
+     "c": "Пинтер",
+     "a": [
+      "гарольд пинтер",
+      "harold pinter",
+      "pinter"
+     ],
+     "s": 0.002,
+     "en": "Harold Pinter"
+    },
+    {
+     "c": "Дорис Лессинг",
+     "a": [
+      "лессинг",
+      "doris lessing",
+      "lessing"
+     ],
+     "s": 0.002,
+     "en": "Doris Lessing"
+    },
+    {
+     "c": "Варгас Льоса",
+     "a": [
+      "марио варгас льоса",
+      "льоса",
+      "mario vargas llosa",
+      "vargas llosa",
+      "llosa",
+      "vargas losa"
+     ],
+     "s": 0.002,
+     "en": "Mario Vargas Llosa"
+    },
+    {
+     "c": "Генрих Бёлль",
+     "a": [
+      "бёлль",
+      "heinrich boll",
+      "boll",
+      "böll",
+      "heinrich böll",
+      "heinrich boell",
+      "genrikh byoll",
+      "genrih bell"
+     ],
+     "s": 0.002,
+     "en": "Heinrich Boll"
+    },
+    {
+     "c": "Тони Моррисон",
+     "a": [
+      "моррисон",
+      "toni morrison",
+      "morrison"
+     ],
+     "s": 0.002,
+     "en": "Toni Morrison"
+    },
+    {
+     "c": "Сельма Лагерлёф",
+     "a": [
+      "лагерлеф",
+      "selma lagerlof",
+      "lagerlof",
+      "selma lagerlöf",
+      "lagerlöf",
+      "selma lagerlyof",
+      "selma lagerlef"
+     ],
+     "s": 0.0015,
+     "en": "Selma Lagerlof"
+    },
+    {
+     "c": "Моммзен",
+     "a": [
+      "теодор моммзен",
+      "theodor mommsen",
+      "mommsen",
+      "mommzen"
+     ],
+     "s": 0.001,
+     "en": "Theodor Mommsen"
+    },
+    {
+     "c": "Гауптман",
+     "a": [
+      "герхарт гауптман",
+      "gerhart hauptmann",
+      "hauptmann",
+      "gauptman"
+     ],
+     "s": 0.001,
+     "en": "Gerhart Hauptmann"
+    },
+    {
+     "c": "Габриэла Мистраль",
+     "a": [
+      "gabriela mistral"
+     ],
+     "s": 0.001,
+     "en": "Gabriela Mistral"
+    },
+    {
+     "c": "Чеслав Милош",
+     "a": [
+      "милош",
+      "czeslaw milosz",
+      "milosz",
+      "czesław miłosz",
+      "cheslav milosh"
+     ],
+     "s": 0.001,
+     "en": "Czeslaw Milosz"
+    },
+    {
+     "c": "Вислава Шимборская",
+     "a": [
+      "шимборская",
+      "wislawa szymborska",
+      "szymborska",
+      "wisława szymborska",
+      "vislava shimborskaya",
+      "vislava shimborskaia"
+     ],
+     "s": 0.001,
+     "en": "Wislawa Szymborska"
+    },
+    {
+     "c": "Иво Андрич",
+     "a": [
+      "андрич",
+      "ivo andric",
+      "andric",
+      "ivo andrić",
+      "ivo andrich"
+     ],
+     "s": 0.001,
+     "en": "Ivo Andric"
+    },
+    {
+     "c": "Октавио Пас",
+     "a": [
+      "octavio paz",
+      "paz",
+      "oktavio pas"
+     ],
+     "s": 0.001,
+     "en": "Octavio Paz"
+    },
+    {
+     "c": "Нагиб Махфуз",
+     "a": [
+      "махфуз",
+      "naguib mahfouz",
+      "mahfouz",
+      "najib mahfuz",
+      "nagib makhfuz",
+      "nagib mahfuz"
+     ],
+     "s": 0.001,
+     "en": "Naguib Mahfouz"
+    },
+    {
+     "c": "Квазимодо",
+     "a": [
+      "сальваторе квазимодо",
+      "salvatore quasimodo",
+      "quasimodo",
+      "kvazimodo"
+     ],
+     "s": 0.001,
+     "en": "Salvatore Quasimodo"
+    },
+    {
+     "c": "Элис Манро",
+     "a": [
+      "манро",
+      "alice munro",
+      "munro",
+      "elis manro"
+     ],
+     "s": 0.001,
+     "en": "Alice Munro"
+    },
+    {
+     "c": "Модиано",
+     "a": [
+      "патрик модиано",
+      "patrick modiano",
+      "modiano"
+     ],
+     "s": 0.001,
+     "en": "Patrick Modiano"
+    },
+    {
+     "c": "Сол Беллоу",
+     "a": [
+      "беллоу",
+      "saul bellow",
+      "bellow",
+      "sol bellou"
+     ],
+     "s": 0.001,
+     "en": "Saul Bellow"
+    },
+    {
+     "c": "Найпол",
+     "a": [
+      "v. s. naipaul",
+      "naipaul",
+      "vs naipaul",
+      "naypol"
+     ],
+     "s": 0.001,
+     "en": "V. S. Naipaul"
+    },
+    {
+     "c": "Бьёрнсон",
+     "a": [
+      "bjornstjerne bjornson",
+      "bjornson",
+      "björnson",
+      "bjørnstjerne bjørnson",
+      "byornson",
+      "bernson"
+     ],
+     "s": 0.001,
+     "en": "Bjornstjerne Bjornson"
+    },
+    {
+     "c": "Сюлли-Прюдом",
+     "a": [
+      "sully prudhomme",
+      "prudhomme",
+      "syulli-pryudom",
+      "siulli-priudom"
+     ],
+     "s": 0.001,
+     "en": "Sully Prudhomme"
+    },
+    {
+     "c": "Херта Мюллер",
+     "a": [
+      "herta muller",
+      "muller",
+      "müller",
+      "herta müller",
+      "kherta myuller",
+      "herta miuller"
+     ],
+     "s": 0.0007,
+     "en": "Herta Muller"
+    },
+    {
+     "c": "Транстрёмер",
+     "a": [
+      "tomas transtromer",
+      "transtromer",
+      "tranströmer",
+      "tomas tranströmer",
+      "transtryomer",
+      "transtremer"
+     ],
+     "s": 0.0007,
+     "en": "Tomas Transtromer"
+    },
+    {
+     "c": "Канетти",
+     "a": [
+      "элиас канетти",
+      "elias canetti",
+      "canetti",
+      "kanetti"
+     ],
+     "s": 0.0007,
+     "en": "Elias Canetti"
+    },
+    {
+     "c": "Шеймус Хини",
+     "a": [
+      "хини",
+      "seamus heaney",
+      "heaney",
+      "sheymus khini",
+      "sheymus hini"
+     ],
+     "s": 0.0007,
+     "en": "Seamus Heaney"
+    },
+    {
+     "c": "Дарио Фо",
+     "a": [
+      "dario fo"
+     ],
+     "s": 0.0007,
+     "en": "Dario Fo"
+    },
+    {
+     "c": "Эльфрида Елинек",
+     "a": [
+      "елинек",
+      "elfriede jelinek",
+      "jelinek",
+      "elfrida yelinek",
+      "elfrida elinek"
+     ],
+     "s": 0.0007,
+     "en": "Elfriede Jelinek"
+    },
+    {
+     "c": "Краснахоркаи",
+     "a": [
+      "ласло краснахоркаи",
+      "laszlo krasznahorkai",
+      "krasznahorkai",
+      "lászló krasznahorkai",
+      "krasnakhorkai",
+      "krasnahorkai"
+     ],
+     "s": 0.0007,
+     "en": "Laszlo Krasznahorkai"
+    },
+    {
+     "c": "Гао Синцзянь",
+     "a": [
+      "gao xingjian",
+      "gao sintszyan",
+      "gao sintszian"
+     ],
+     "s": 0.0006,
+     "en": "Gao Xingjian"
+    },
+    {
+     "c": "Дерек Уолкотт",
+     "a": [
+      "уолкотт",
+      "derek walcott",
+      "walcott",
+      "derek uolkott"
+     ],
+     "s": 0.0005,
+     "en": "Derek Walcott"
+    },
+    {
+     "c": "Монтале",
+     "a": [
+      "эудженио монтале",
+      "eugenio montale",
+      "montale"
+     ],
+     "s": 0.0005,
+     "en": "Eugenio Montale"
+    },
+    {
+     "c": "Фредерик Мистраль",
+     "a": [
+      "frederic mistral",
+      "frédéric mistral",
+      "frederik mistral"
+     ],
+     "s": 0.0005,
+     "en": "Frederic Mistral"
+    },
+    {
+     "c": "Патрик Уайт",
+     "a": [
+      "patrick white",
+      "patrik uayt"
+     ],
+     "s": 0.0005,
+     "en": "Patrick White"
+    }
+   ],
+   "reject": [
+    "лев толстой",
+    "толстой",
+    "чехов",
+    "набоков",
+    "достоевский",
+    "горький",
+    "мураками",
+    "коэльо",
+    "ахматова",
+    "пушкин",
+    "leo tolstoy",
+    "lev tolstoy",
+    "tolstoy",
+    "chekhov",
+    "anton chekhov",
+    "nabokov",
+    "vladimir nabokov",
+    "dostoevsky",
+    "dostoyevsky",
+    "fyodor dostoevsky",
+    "gorky",
+    "maxim gorky",
+    "murakami",
+    "haruki murakami",
+    "coelho",
+    "paulo coelho",
+    "akhmatova",
+    "anna akhmatova",
+    "pushkin",
+    "alexander pushkin"
+   ],
+   "golden": {
+    "c": "Сельма Лагерлёф",
+    "why": "первая женщина с Нобелевской премией по литературе (1909), автор «Чудесного путешествия Нильса с дикими гусями»"
+   },
+   "judgeHint": "Засчитывать только лауреатов Нобелевской премии по литературе (1901-2025), включая отказавшихся (Сартр) и тех, кого власти заставили отказаться (Пастернак). Лев Толстой премию не получил.",
+   "rejectWhy": {
+    "лев толстой": "номинировался, но премию не получил",
+    "толстой": "номинировался, но премию не получил"
+   },
+   "en": {
+    "text": "Name a Nobel Prize laureate in Literature",
+    "hint": "Count only Nobel Prize in Literature laureates (1901-2025), including those who declined (Sartre) and those whom the authorities forced to decline (Pasternak). Leo Tolstoy did not receive the prize.",
+    "golden": "the first woman to win the Nobel Prize in Literature (1909), author of The Wonderful Adventures of Nils",
+    "rejectWhy": {
+     "leo tolstoy": "nominated but never received the prize",
+     "lev tolstoy": "nominated but never received the prize",
+     "tolstoy": "nominated but never received the prize"
+    }
+   }
+  },
+  {
+   "id": "d1r7",
+   "text": "Назовите реку России",
+   "note": "",
+   "strip": [
+    "река",
+    "р",
+    "river",
+    "the",
+    "r"
+   ],
+   "answers": [
+    {
+     "c": "Волга",
+     "a": [
+      "volga"
+     ],
+     "s": 0.25,
+     "en": "Volga"
+    },
+    {
+     "c": "Обь",
+     "a": [
+      "ob",
+      "the ob",
+      "ob river"
+     ],
+     "s": 0.07,
+     "en": "Ob"
+    },
+    {
+     "c": "Енисей",
+     "a": [
+      "yenisei",
+      "yenisey",
+      "yenisej",
+      "enisey",
+      "enisei"
+     ],
+     "s": 0.07,
+     "en": "Yenisei"
+    },
+    {
+     "c": "Лена",
+     "a": [
+      "lena"
+     ],
+     "s": 0.06,
+     "en": "Lena"
+    },
+    {
+     "c": "Дон",
+     "a": [
+      "don"
+     ],
+     "s": 0.06,
+     "en": "Don"
+    },
+    {
+     "c": "Амур",
+     "a": [
+      "amur"
+     ],
+     "s": 0.05,
+     "en": "Amur"
+    },
+    {
+     "c": "Ока",
+     "a": [
+      "oka"
+     ],
+     "s": 0.04,
+     "en": "Oka"
+    },
+    {
+     "c": "Нева",
+     "a": [
+      "neva"
+     ],
+     "s": 0.04,
+     "en": "Neva"
+    },
+    {
+     "c": "Кама",
+     "a": [
+      "kama"
+     ],
+     "s": 0.03,
+     "en": "Kama"
+    },
+    {
+     "c": "Иртыш",
+     "a": [
+      "irtysh"
+     ],
+     "s": 0.025,
+     "en": "Irtysh"
+    },
+    {
+     "c": "Ангара",
+     "a": [
+      "angara"
+     ],
+     "s": 0.02,
+     "en": "Angara"
+    },
+    {
+     "c": "Москва-река",
+     "a": [
+      "москва",
+      "moskva river",
+      "moskva",
+      "moscow river",
+      "moskva-reka"
+     ],
+     "s": 0.02,
+     "en": "Moskva River"
+    },
+    {
+     "c": "Урал",
+     "a": [
+      "ural",
+      "ural river"
+     ],
+     "s": 0.015,
+     "en": "Ural"
+    },
+    {
+     "c": "Северная Двина",
+     "a": [
+      "двина",
+      "northern dvina",
+      "dvina",
+      "north dvina",
+      "severnaya dvina",
+      "northern dvina river",
+      "severnaia dvina"
+     ],
+     "s": 0.008,
+     "en": "Northern Dvina"
+    },
+    {
+     "c": "Колыма",
+     "a": [
+      "kolyma"
+     ],
+     "s": 0.008,
+     "en": "Kolyma"
+    },
+    {
+     "c": "Печора",
+     "a": [
+      "pechora"
+     ],
+     "s": 0.006,
+     "en": "Pechora"
+    },
+    {
+     "c": "Кубань",
+     "a": [
+      "kuban"
+     ],
+     "s": 0.006,
+     "en": "Kuban"
+    },
+    {
+     "c": "Днепр",
+     "a": [
+      "dnieper",
+      "dnepr",
+      "dnipro"
+     ],
+     "s": 0.006,
+     "en": "Dnieper"
+    },
+    {
+     "c": "Волхов",
+     "a": [
+      "volkhov",
+      "volhov"
+     ],
+     "s": 0.005,
+     "en": "Volkhov"
+    },
+    {
+     "c": "Тобол",
+     "a": [
+      "tobol"
+     ],
+     "s": 0.004,
+     "en": "Tobol"
+    },
+    {
+     "c": "Томь",
+     "a": [
+      "tom"
+     ],
+     "s": 0.004,
+     "en": "Tom"
+    },
+    {
+     "c": "Катунь",
+     "a": [
+      "katun"
+     ],
+     "s": 0.004,
+     "en": "Katun"
+    },
+    {
+     "c": "Терек",
+     "a": [
+      "terek"
+     ],
+     "s": 0.004,
+     "en": "Terek"
+    },
+    {
+     "c": "Вятка",
+     "a": [
+      "vyatka",
+      "viatka"
+     ],
+     "s": 0.004,
+     "en": "Vyatka"
+    },
+    {
+     "c": "Белая",
+     "a": [
+      "агидель",
+      "belaya",
+      "white river",
+      "belaya river",
+      "agidel",
+      "ağıdel",
+      "belaia"
+     ],
+     "s": 0.003,
+     "en": "Belaya"
+    },
+    {
+     "c": "Чусовая",
+     "a": [
+      "chusovaya",
+      "chusovaia"
+     ],
+     "s": 0.003,
+     "en": "Chusovaya"
+    },
+    {
+     "c": "Онега",
+     "a": [
+      "onega"
+     ],
+     "s": 0.003,
+     "en": "Onega"
+    },
+    {
+     "c": "Клязьма",
+     "a": [
+      "klyazma",
+      "kliazma"
+     ],
+     "s": 0.003,
+     "en": "Klyazma"
+    },
+    {
+     "c": "Яуза",
+     "a": [
+      "yauza",
+      "iauza"
+     ],
+     "s": 0.003,
+     "en": "Yauza"
+    },
+    {
+     "c": "Селенга",
+     "a": [
+      "selenga",
+      "selenge"
+     ],
+     "s": 0.003,
+     "en": "Selenga"
+    },
+    {
+     "c": "Ишим",
+     "a": [
+      "ishim"
+     ],
+     "s": 0.003,
+     "en": "Ishim"
+    },
+    {
+     "c": "Яна",
+     "a": [
+      "yana",
+      "iana"
+     ],
+     "s": 0.002,
+     "en": "Yana"
+    },
+    {
+     "c": "Индигирка",
+     "a": [
+      "indigirka"
+     ],
+     "s": 0.002,
+     "en": "Indigirka"
+    },
+    {
+     "c": "Вилюй",
+     "a": [
+      "vilyuy",
+      "vilyui",
+      "viliui",
+      "viliuy"
+     ],
+     "s": 0.002,
+     "en": "Vilyuy"
+    },
+    {
+     "c": "Алдан",
+     "a": [
+      "aldan"
+     ],
+     "s": 0.002,
+     "en": "Aldan"
+    },
+    {
+     "c": "Витим",
+     "a": [
+      "vitim"
+     ],
+     "s": 0.002,
+     "en": "Vitim"
+    },
+    {
+     "c": "Бия",
+     "a": [
+      "biya",
+      "biia"
+     ],
+     "s": 0.002,
+     "en": "Biya"
+    },
+    {
+     "c": "Свирь",
+     "a": [
+      "svir"
+     ],
+     "s": 0.002,
+     "en": "Svir"
+    },
+    {
+     "c": "Западная Двина",
+     "a": [
+      "даугава",
+      "western dvina",
+      "daugava",
+      "west dvina",
+      "zapadnaya dvina",
+      "zapadnaia dvina"
+     ],
+     "s": 0.002,
+     "en": "Western Dvina"
+    },
+    {
+     "c": "Десна",
+     "a": [
+      "desna"
+     ],
+     "s": 0.002,
+     "en": "Desna"
+    },
+    {
+     "c": "Хопёр",
+     "a": [
+      "khopyor",
+      "khoper",
+      "hopyor",
+      "hoper"
+     ],
+     "s": 0.002,
+     "en": "Khopyor"
+    },
+    {
+     "c": "Сура",
+     "a": [
+      "sura"
+     ],
+     "s": 0.002,
+     "en": "Sura"
+    },
+    {
+     "c": "Самара",
+     "a": [
+      "samara"
+     ],
+     "s": 0.002,
+     "en": "Samara"
+    },
+    {
+     "c": "Уфа",
+     "a": [
+      "ufa"
+     ],
+     "s": 0.002,
+     "en": "Ufa"
+    },
+    {
+     "c": "Зея",
+     "a": [
+      "zeya",
+      "zeia"
+     ],
+     "s": 0.002,
+     "en": "Zeya"
+    },
+    {
+     "c": "Уссури",
+     "a": [
+      "ussuri"
+     ],
+     "s": 0.002,
+     "en": "Ussuri"
+    },
+    {
+     "c": "Камчатка",
+     "a": [
+      "kamchatka"
+     ],
+     "s": 0.002,
+     "en": "Kamchatka"
+    },
+    {
+     "c": "Исеть",
+     "a": [
+      "iset"
+     ],
+     "s": 0.002,
+     "en": "Iset"
+    },
+    {
+     "c": "Нижняя Тунгуска",
+     "a": [
+      "lower tunguska",
+      "nizhnyaya tunguska",
+      "nizhniaia tunguska"
+     ],
+     "s": 0.002,
+     "en": "Lower Tunguska"
+    },
+    {
+     "c": "Подкаменная Тунгуска",
+     "a": [
+      "stony tunguska",
+      "podkamennaya tunguska",
+      "podkamennaia tunguska"
+     ],
+     "s": 0.002,
+     "en": "Stony Tunguska"
+    },
+    {
+     "c": "Неглинная",
+     "a": [
+      "неглинка",
+      "neglinnaya",
+      "neglinka",
+      "neglinnaia"
+     ],
+     "s": 0.0015,
+     "en": "Neglinnaya"
+    },
+    {
+     "c": "Ветлуга",
+     "a": [
+      "vetluga"
+     ],
+     "s": 0.0015,
+     "en": "Vetluga"
+    },
+    {
+     "c": "Мезень",
+     "a": [
+      "mezen"
+     ],
+     "s": 0.0015,
+     "en": "Mezen"
+    },
+    {
+     "c": "Нарва",
+     "a": [
+      "narva"
+     ],
+     "s": 0.001,
+     "en": "Narva"
+    },
+    {
+     "c": "Сейм",
+     "a": [
+      "seym",
+      "seim"
+     ],
+     "s": 0.001,
+     "en": "Seym"
+    },
+    {
+     "c": "Медведица",
+     "a": [
+      "medveditsa"
+     ],
+     "s": 0.001,
+     "en": "Medveditsa"
+    },
+    {
+     "c": "Унжа",
+     "a": [
+      "unzha"
+     ],
+     "s": 0.001,
+     "en": "Unzha"
+    },
+    {
+     "c": "Истра",
+     "a": [
+      "istra"
+     ],
+     "s": 0.001,
+     "en": "Istra"
+    },
+    {
+     "c": "Угра",
+     "a": [
+      "ugra"
+     ],
+     "s": 0.001,
+     "en": "Ugra"
+    },
+    {
+     "c": "Шексна",
+     "a": [
+      "sheksna"
+     ],
+     "s": 0.001,
+     "en": "Sheksna"
+    },
+    {
+     "c": "Чулым",
+     "a": [
+      "chulym"
+     ],
+     "s": 0.001,
+     "en": "Chulym"
+    },
+    {
+     "c": "Тура",
+     "a": [
+      "tura"
+     ],
+     "s": 0.001,
+     "en": "Tura"
+    },
+    {
+     "c": "Хатанга",
+     "a": [
+      "khatanga",
+      "hatanga"
+     ],
+     "s": 0.001,
+     "en": "Khatanga"
+    },
+    {
+     "c": "Баргузин",
+     "a": [
+      "barguzin"
+     ],
+     "s": 0.001,
+     "en": "Barguzin"
+    },
+    {
+     "c": "Шилка",
+     "a": [
+      "shilka"
+     ],
+     "s": 0.001,
+     "en": "Shilka"
+    },
+    {
+     "c": "Аргунь",
+     "a": [
+      "argun"
+     ],
+     "s": 0.001,
+     "en": "Argun"
+    },
+    {
+     "c": "Бурея",
+     "a": [
+      "bureya",
+      "bureia"
+     ],
+     "s": 0.001,
+     "en": "Bureya"
+    },
+    {
+     "c": "Анадырь",
+     "a": [
+      "anadyr"
+     ],
+     "s": 0.001,
+     "en": "Anadyr"
+    },
+    {
+     "c": "Охота",
+     "a": [
+      "okhota",
+      "ohota"
+     ],
+     "s": 0.001,
+     "en": "Okhota"
+    },
+    {
+     "c": "Миасс",
+     "a": [
+      "miass"
+     ],
+     "s": 0.001,
+     "en": "Miass"
+    },
+    {
+     "c": "Сухона",
+     "a": [
+      "sukhona",
+      "suhona"
+     ],
+     "s": 0.0008,
+     "en": "Sukhona"
+    },
+    {
+     "c": "Мста",
+     "a": [
+      "msta"
+     ],
+     "s": 0.0008,
+     "en": "Msta"
+    },
+    {
+     "c": "Молога",
+     "a": [
+      "mologa"
+     ],
+     "s": 0.0008,
+     "en": "Mologa"
+    },
+    {
+     "c": "Цна",
+     "a": [
+      "tsna"
+     ],
+     "s": 0.0008,
+     "en": "Tsna"
+    },
+    {
+     "c": "Таз",
+     "a": [
+      "taz"
+     ],
+     "s": 0.0008,
+     "en": "Taz"
+    },
+    {
+     "c": "Надым",
+     "a": [
+      "nadym"
+     ],
+     "s": 0.0008,
+     "en": "Nadym"
+    },
+    {
+     "c": "Оленёк",
+     "a": [
+      "olenyok",
+      "olenek"
+     ],
+     "s": 0.0008,
+     "en": "Olenyok"
+    },
+    {
+     "c": "Пинега",
+     "a": [
+      "pinega"
+     ],
+     "s": 0.0007,
+     "en": "Pinega"
+    },
+    {
+     "c": "Сунжа",
+     "a": [
+      "sunzha"
+     ],
+     "s": 0.0007,
+     "en": "Sunzha"
+    },
+    {
+     "c": "Иж",
+     "a": [
+      "izh"
+     ],
+     "s": 0.0007,
+     "en": "Izh"
+    },
+    {
+     "c": "Ловать",
+     "a": [
+      "lovat"
+     ],
+     "s": 0.0006,
+     "en": "Lovat"
+    },
+    {
+     "c": "Протва",
+     "a": [
+      "protva"
+     ],
+     "s": 0.0005,
+     "en": "Protva"
+    },
+    {
+     "c": "Тавда",
+     "a": [
+      "tavda"
+     ],
+     "s": 0.0005,
+     "en": "Tavda"
+    },
+    {
+     "c": "Пур",
+     "a": [
+      "pur"
+     ],
+     "s": 0.0005,
+     "en": "Pur"
+    },
+    {
+     "c": "Анабар",
+     "a": [
+      "anabar"
+     ],
+     "s": 0.0005,
+     "en": "Anabar"
+    },
+    {
+     "c": "Вага",
+     "a": [
+      "vaga"
+     ],
+     "s": 0.0005,
+     "en": "Vaga"
+    },
+    {
+     "c": "Сал",
+     "a": [
+      "sal"
+     ],
+     "s": 0.0005,
+     "en": "Sal"
+    },
+    {
+     "c": "Миус",
+     "a": [
+      "mius"
+     ],
+     "s": 0.0005,
+     "en": "Mius"
+    },
+    {
+     "c": "Сетунь",
+     "a": [
+      "setun"
+     ],
+     "s": 0.0005,
+     "en": "Setun"
+    }
+   ],
+   "reject": [
+    "амазонка",
+    "нил",
+    "дунай",
+    "миссисипи",
+    "темза",
+    "байкал",
+    "ладога",
+    "amazon",
+    "nile",
+    "danube",
+    "mississippi",
+    "thames",
+    "baikal",
+    "lake baikal",
+    "ladoga",
+    "lake ladoga"
+   ],
+   "golden": {
+    "c": "Неглинная",
+    "why": "река в центре Москвы, которую ещё в 1819-1823 годах убрали в подземную трубу"
+   },
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a river in Russia",
+    "golden": "a river in central Moscow that was put into an underground pipe back in 1819-1823"
+   }
+  }
+ ],
+ "common": [
+  {
+   "id": "d1c1",
+   "text": "Назовите то, что делают, когда не могут уснуть",
+   "note": "",
+   "strip": [],
+   "answers": [
+    {
+     "c": "Считают овец",
+     "a": [
+      "считать овец",
+      "считаю овец",
+      "овцы",
+      "овец",
+      "считают баранов",
+      "баранов",
+      "count sheep",
+      "counting sheep",
+      "sheep",
+      "count sheeps",
+      "schitayut ovets",
+      "schitaiut ovets"
+     ],
+     "s": 0.3,
+     "en": "Count sheep"
+    },
+    {
+     "c": "Сидят в телефоне",
+     "a": [
+      "смотрят в телефон",
+      "телефон",
+      "листают ленту",
+      "соцсети",
+      "сижу в телефоне",
+      "scroll on their phone",
+      "scrolling on phone",
+      "use phone",
+      "look at phone",
+      "phone",
+      "scroll social media",
+      "social media",
+      "sidyat v telefone",
+      "sidiat v telefone"
+     ],
+     "s": 0.12,
+     "en": "Scroll on their phone"
+    },
+    {
+     "c": "Читают",
+     "a": [
+      "читать",
+      "читаю",
+      "читают книгу",
+      "книга",
+      "книгу",
+      "read",
+      "reading",
+      "read a book",
+      "book",
+      "chitayut",
+      "chitaiut"
+     ],
+     "s": 0.08,
+     "en": "Read"
+    },
+    {
+     "c": "Пьют тёплое молоко",
+     "a": [
+      "молоко",
+      "тёплое молоко",
+      "пью молоко",
+      "drink warm milk",
+      "warm milk",
+      "milk",
+      "drinking warm milk",
+      "pyut tyoploye moloko",
+      "piut teploe moloko"
+     ],
+     "s": 0.07,
+     "en": "Drink warm milk"
+    },
+    {
+     "c": "Ворочаются",
+     "a": [
+      "ворочаться",
+      "ворочаюсь",
+      "toss and turn",
+      "tossing and turning",
+      "roll around",
+      "turn over",
+      "vorochayutsya",
+      "vorochaiutsia"
+     ],
+     "s": 0.05,
+     "en": "Toss and turn"
+    },
+    {
+     "c": "Пьют снотворное",
+     "a": [
+      "снотворное",
+      "таблетки",
+      "мелатонин",
+      "валерьянка",
+      "пьют валерьянку",
+      "принимают снотворное",
+      "take sleeping pills",
+      "sleeping pills",
+      "melatonin",
+      "take melatonin",
+      "sleeping tablets",
+      "valerian",
+      "pyut snotvornoye",
+      "piut snotvornoe"
+     ],
+     "s": 0.05,
+     "en": "Take sleeping pills"
+    },
+    {
+     "c": "Смотрят сериал",
+     "a": [
+      "смотрят телевизор",
+      "телевизор",
+      "сериал",
+      "фильм",
+      "смотрят фильм",
+      "тв",
+      "watch tv",
+      "watch a series",
+      "tv",
+      "television",
+      "watch a show",
+      "netflix",
+      "watch a movie",
+      "smotryat serial",
+      "smotriat serial"
+     ],
+     "s": 0.04,
+     "en": "Watch TV"
+    },
+    {
+     "c": "Слушают музыку",
+     "a": [
+      "музыка",
+      "музыку",
+      "слушать музыку",
+      "белый шум",
+      "подкаст",
+      "listen to music",
+      "music",
+      "white noise",
+      "podcast",
+      "listen to a podcast",
+      "slushayut muzyku",
+      "slushaiut muzyku"
+     ],
+     "s": 0.04,
+     "en": "Listen to music"
+    },
+    {
+     "c": "Едят",
+     "a": [
+      "идут на кухню",
+      "кушают",
+      "перекус",
+      "холодильник",
+      "идут к холодильнику",
+      "eat",
+      "have a snack",
+      "snack",
+      "go to the fridge",
+      "raid the fridge",
+      "yedyat",
+      "ediat"
+     ],
+     "s": 0.03,
+     "en": "Eat"
+    },
+    {
+     "c": "Пьют чай",
+     "a": [
+      "чай",
+      "ромашковый чай",
+      "травяной чай",
+      "drink tea",
+      "tea",
+      "chamomile tea",
+      "herbal tea",
+      "pyut chay",
+      "piut chay"
+     ],
+     "s": 0.02,
+     "en": "Drink tea"
+    },
+    {
+     "c": "Медитируют",
+     "a": [
+      "медитация",
+      "медитировать",
+      "meditate",
+      "meditation",
+      "meditating",
+      "meditiruyut",
+      "meditiruiut"
+     ],
+     "s": 0.02,
+     "en": "Meditate"
+    },
+    {
+     "c": "Думают",
+     "a": [
+      "думать",
+      "размышляют",
+      "мысли",
+      "think",
+      "overthink",
+      "overthinking",
+      "thinking",
+      "ruminate",
+      "dumayut",
+      "dumaiut"
+     ],
+     "s": 0.02,
+     "en": "Think"
+    },
+    {
+     "c": "Дышат",
+     "a": [
+      "дыхательная гимнастика",
+      "дыхательные упражнения",
+      "считают вдохи",
+      "breathing exercises",
+      "breathe",
+      "deep breathing",
+      "breathing",
+      "breathwork",
+      "dyshat"
+     ],
+     "s": 0.01,
+     "en": "Breathing exercises"
+    },
+    {
+     "c": "Проветривают комнату",
+     "a": [
+      "проветривают",
+      "открывают окно",
+      "окно",
+      "проветрить",
+      "air out the room",
+      "open a window",
+      "open the window",
+      "ventilate",
+      "ventilate the room",
+      "fresh air",
+      "provetrivayut komnatu",
+      "provetrivaiut komnatu"
+     ],
+     "s": 0.01,
+     "en": "Air out the room"
+    },
+    {
+     "c": "Принимают ванну",
+     "a": [
+      "ванна",
+      "душ",
+      "принимают душ",
+      "тёплая ванна",
+      "take a bath",
+      "bath",
+      "shower",
+      "take a shower",
+      "warm bath",
+      "hot bath",
+      "prinimayut vannu",
+      "prinimaiut vannu"
+     ],
+     "s": 0.01,
+     "en": "Take a bath"
+    },
+    {
+     "c": "Лежат с закрытыми глазами",
+     "a": [
+      "закрывают глаза",
+      "лежат",
+      "lie with eyes closed",
+      "close eyes",
+      "close their eyes",
+      "lie there",
+      "lie in bed",
+      "eyes closed",
+      "lezhat s zakrytymi glazami",
+      "lie with ees closed"
+     ],
+     "s": 0.01,
+     "en": "Lie with eyes closed"
+    },
+    {
+     "c": "Переворачивают подушку",
+     "a": [
+      "подушка",
+      "поправляют подушку",
+      "flip the pillow",
+      "flip pillow",
+      "turn the pillow",
+      "fluff the pillow",
+      "adjust pillow",
+      "pillow",
+      "perevorachivayut podushku",
+      "perevorachivaiut podushku"
+     ],
+     "s": 0.008,
+     "en": "Flip the pillow"
+    },
+    {
+     "c": "Мечтают",
+     "a": [
+      "фантазируют",
+      "daydream",
+      "dream",
+      "fantasize",
+      "fantasise",
+      "daydreaming",
+      "mechtayut",
+      "mechtaiut"
+     ],
+     "s": 0.006,
+     "en": "Daydream"
+    },
+    {
+     "c": "Встают",
+     "a": [
+      "ходят по комнате",
+      "ходят",
+      "гуляют",
+      "прогулка",
+      "get up",
+      "walk around",
+      "pace",
+      "go for a walk",
+      "walk",
+      "get out of bed",
+      "stand up",
+      "vstayut",
+      "vstaiut"
+     ],
+     "s": 0.006,
+     "en": "Get up"
+    },
+    {
+     "c": "Работают",
+     "a": [
+      "работа",
+      "work",
+      "working",
+      "rabotayut",
+      "rabotaiut"
+     ],
+     "s": 0.005,
+     "en": "Work"
+    },
+    {
+     "c": "Курят",
+     "a": [
+      "сигарета",
+      "smoke",
+      "smoking",
+      "cigarette",
+      "smoke a cigarette",
+      "kuryat",
+      "kuriat"
+     ],
+     "s": 0.004,
+     "en": "Smoke"
+    },
+    {
+     "c": "Пьют алкоголь",
+     "a": [
+      "выпивают",
+      "пьют вино",
+      "вино",
+      "коньяк",
+      "drink alcohol",
+      "alcohol",
+      "drink wine",
+      "wine",
+      "have a drink",
+      "drink",
+      "whiskey",
+      "brandy",
+      "pyut alkogol",
+      "piut alkogol"
+     ],
+     "s": 0.004,
+     "en": "Drink alcohol"
+    },
+    {
+     "c": "Занимаются спортом",
+     "a": [
+      "зарядка",
+      "отжимаются",
+      "приседают",
+      "exercise",
+      "work out",
+      "workout",
+      "do exercise",
+      "push-ups",
+      "pushups",
+      "yoga",
+      "zanimayutsya sportom",
+      "zanimaiutsia sportom"
+     ],
+     "s": 0.003,
+     "en": "Exercise"
+    }
+   ],
+   "reject": [
+    "спят",
+    "спать"
+   ],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name something people do when they can't fall asleep"
+   }
+  },
+  {
+   "id": "d1c2",
+   "text": "Назовите причину, по которой опаздывают на работу",
+   "note": "",
+   "strip": [
+    "причина",
+    "reason",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Проспал",
+     "a": [
+      "проспала",
+      "проспали",
+      "проспать",
+      "сон",
+      "overslept",
+      "oversleep",
+      "slept in",
+      "sleep in",
+      "overslept again",
+      "sleeping in",
+      "prospal"
+     ],
+     "s": 0.3,
+     "en": "Overslept"
+    },
+    {
+     "c": "Пробки",
+     "a": [
+      "пробка",
+      "затор",
+      "стоял в пробке",
+      "traffic",
+      "traffic jam",
+      "traffic jams",
+      "stuck in traffic",
+      "congestion",
+      "heavy traffic",
+      "probki"
+     ],
+     "s": 0.2,
+     "en": "Traffic"
+    },
+    {
+     "c": "Будильник не зазвонил",
+     "a": [
+      "будильник",
+      "не услышал будильник",
+      "не прозвенел будильник",
+      "alarm didn't ring",
+      "alarm did not go off",
+      "alarm didn't go off",
+      "alarm failure",
+      "alarm clock",
+      "didn't hear the alarm",
+      "no alarm",
+      "alarm",
+      "budilnik ne zazvonil"
+     ],
+     "s": 0.08,
+     "en": "Alarm didn't ring"
+    },
+    {
+     "c": "Транспорт задержался",
+     "a": [
+      "автобус",
+      "автобус опоздал",
+      "долго не было автобуса",
+      "транспорт",
+      "delayed bus",
+      "bus delayed",
+      "bus was late",
+      "late bus",
+      "bus",
+      "public transport",
+      "transport delays",
+      "transport zaderzhalsya",
+      "transport zaderzhalsia",
+      "delaed bus"
+     ],
+     "s": 0.06,
+     "en": "Delayed bus"
+    },
+    {
+     "c": "Метро встало",
+     "a": [
+      "метро",
+      "сбой в метро",
+      "поезд в метро",
+      "subway breakdown",
+      "subway delay",
+      "metro down",
+      "metro delays",
+      "subway",
+      "metro",
+      "tube delays",
+      "tube",
+      "underground",
+      "metro vstalo"
+     ],
+     "s": 0.02,
+     "en": "Subway breakdown"
+    },
+    {
+     "c": "Электричка",
+     "a": [
+      "электричка опоздала",
+      "электричку отменили",
+      "поезд",
+      "commuter train",
+      "train delay",
+      "delayed train",
+      "train cancelled",
+      "train canceled",
+      "train",
+      "train late",
+      "elektrichka"
+     ],
+     "s": 0.01,
+     "en": "Commuter train"
+    },
+    {
+     "c": "Погода",
+     "a": [
+      "снег",
+      "снегопад",
+      "гололёд",
+      "дождь",
+      "метель",
+      "weather",
+      "snow",
+      "rain",
+      "ice",
+      "bad weather",
+      "storm",
+      "snowfall",
+      "pogoda"
+     ],
+     "s": 0.03,
+     "en": "Weather"
+    },
+    {
+     "c": "Долго собирался",
+     "a": [
+      "собирался",
+      "сборы",
+      "долго собиралась",
+      "красилась",
+      "took too long to get ready",
+      "getting ready",
+      "took long to get ready",
+      "slow morning",
+      "getting dressed",
+      "makeup",
+      "dolgo sobiralsya",
+      "dolgo sobiralsia"
+     ],
+     "s": 0.03,
+     "en": "Took too long to get ready"
+    },
+    {
+     "c": "Сломалась машина",
+     "a": [
+      "машина не завелась",
+      "поломка",
+      "колесо спустило",
+      "car broke down",
+      "car trouble",
+      "car breakdown",
+      "car wouldn't start",
+      "car didn't start",
+      "flat tire",
+      "flat tyre",
+      "breakdown",
+      "slomalas mashina"
+     ],
+     "s": 0.02,
+     "en": "Car broke down"
+    },
+    {
+     "c": "Авария",
+     "a": [
+      "дтп",
+      "accident",
+      "car accident",
+      "crash",
+      "car crash",
+      "road accident",
+      "avariya",
+      "avariia"
+     ],
+     "s": 0.02,
+     "en": "Accident"
+    },
+    {
+     "c": "Дети",
+     "a": [
+      "отводил ребёнка в садик",
+      "ребёнок",
+      "садик",
+      "школа",
+      "kids",
+      "children",
+      "school run",
+      "dropping off kids",
+      "child",
+      "kid",
+      "daycare",
+      "nursery",
+      "deti"
+     ],
+     "s": 0.02,
+     "en": "Kids"
+    },
+    {
+     "c": "Забыл что-то дома",
+     "a": [
+      "забыл телефон",
+      "вернулся домой",
+      "забыл ключи",
+      "forgot something at home",
+      "forgot keys",
+      "forgot phone",
+      "went back home",
+      "forgot wallet",
+      "forgot my phone",
+      "zabyl chto-to doma"
+     ],
+     "s": 0.015,
+     "en": "Forgot something at home"
+    },
+    {
+     "c": "Поздно лёг",
+     "a": [
+      "не выспался",
+      "бессонница",
+      "went to bed late",
+      "stayed up late",
+      "late night",
+      "up late",
+      "didn't sleep well",
+      "insomnia",
+      "bad sleep",
+      "pozdno lyog",
+      "pozdno leg"
+     ],
+     "s": 0.015,
+     "en": "Went to bed late"
+    },
+    {
+     "c": "Лень",
+     "a": [
+      "не хотел идти",
+      "не хотелось",
+      "laziness",
+      "lazy",
+      "didn't want to go",
+      "didn't feel like it",
+      "lazy morning",
+      "len"
+     ],
+     "s": 0.015,
+     "en": "Laziness"
+    },
+    {
+     "c": "Заболел",
+     "a": [
+      "плохо себя чувствовал",
+      "болезнь",
+      "врач",
+      "got sick",
+      "sick",
+      "ill",
+      "illness",
+      "felt unwell",
+      "doctor",
+      "doctor's appointment",
+      "feeling sick",
+      "zabolel"
+     ],
+     "s": 0.01,
+     "en": "Got sick"
+    },
+    {
+     "c": "Потерял ключи",
+     "a": [
+      "ключи",
+      "lost keys",
+      "lost my keys",
+      "lost the keys",
+      "keys",
+      "can't find keys",
+      "poteryal klyuchi",
+      "poterial kliuchi"
+     ],
+     "s": 0.01,
+     "en": "Lost keys"
+    },
+    {
+     "c": "Семейные обстоятельства",
+     "a": [
+      "семья",
+      "дела",
+      "family reasons",
+      "family",
+      "family emergency",
+      "family issues",
+      "personal reasons",
+      "semeynyye obstoyatelstva",
+      "semeynye obstoiatelstva"
+     ],
+     "s": 0.01,
+     "en": "Family reasons"
+    },
+    {
+     "c": "Выгуливал собаку",
+     "a": [
+      "собака",
+      "кот",
+      "кошка",
+      "питомец",
+      "walking the dog",
+      "dog",
+      "walked the dog",
+      "dog walk",
+      "pet",
+      "cat",
+      "pet issues",
+      "vygulival sobaku"
+     ],
+     "s": 0.006,
+     "en": "Walking the dog"
+    },
+    {
+     "c": "Искал вещи",
+     "a": [
+      "не мог найти",
+      "потерял вещь",
+      "одежда",
+      "looking for things",
+      "couldn't find things",
+      "lost something",
+      "can't find clothes",
+      "searching for stuff",
+      "couldn't find clothes",
+      "iskal veshchi",
+      "iskal veschi"
+     ],
+     "s": 0.005,
+     "en": "Looking for things"
+    },
+    {
+     "c": "Такси",
+     "a": [
+      "такси опоздало",
+      "не мог вызвать такси",
+      "taxi",
+      "cab",
+      "taxi was late",
+      "taxi delayed",
+      "uber",
+      "ride share",
+      "taksi"
+     ],
+     "s": 0.005,
+     "en": "Taxi"
+    },
+    {
+     "c": "Ремонт дороги",
+     "a": [
+      "ремонт",
+      "перекрыли дорогу",
+      "road works",
+      "roadworks",
+      "road construction",
+      "road closure",
+      "road closed",
+      "construction",
+      "detour",
+      "remont dorogi"
+     ],
+     "s": 0.004,
+     "en": "Road works"
+    },
+    {
+     "c": "Телефон сел",
+     "a": [
+      "телефон разрядился",
+      "phone died",
+      "dead phone",
+      "phone battery died",
+      "phone dead",
+      "phone out of battery",
+      "phone battery",
+      "telefon sel"
+     ],
+     "s": 0.003,
+     "en": "Phone died"
+    },
+    {
+     "c": "Кофе",
+     "a": [
+      "очередь за кофе",
+      "завтрак",
+      "coffee",
+      "coffee line",
+      "coffee queue",
+      "stopped for coffee",
+      "breakfast",
+      "coffee run",
+      "kofe"
+     ],
+     "s": 0.003,
+     "en": "Coffee"
+    },
+    {
+     "c": "Развели мосты",
+     "a": [
+      "мосты",
+      "bridges raised",
+      "bridges up",
+      "drawbridges",
+      "drawbridge",
+      "bridges opened",
+      "bridges",
+      "razveli mosty",
+      "razveli mostiy",
+      "razveli mostyy"
+     ],
+     "s": 0.003,
+     "en": "Bridges raised"
+    },
+    {
+     "c": "Очередь",
+     "a": [
+      "queue",
+      "line",
+      "long queue",
+      "waiting in line",
+      "waiting in queue",
+      "ochered"
+     ],
+     "s": 0.003,
+     "en": "Queue"
+    }
+   ],
+   "reject": [],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a reason people are late for work"
+   }
+  },
+  {
+   "id": "d1c3",
+   "text": "Назовите то, что есть почти в каждой ванной",
+   "note": "",
+   "strip": [],
+   "answers": [
+    {
+     "c": "Зубная щётка",
+     "a": [
+      "щётка",
+      "щетки",
+      "toothbrush",
+      "tooth brush",
+      "toothbrushes",
+      "zubnaya shchyotka",
+      "zubnaia schetka"
+     ],
+     "s": 0.218,
+     "en": "Toothbrush"
+    },
+    {
+     "c": "Мыло",
+     "a": [
+      "жидкое мыло",
+      "soap",
+      "hand soap",
+      "liquid soap",
+      "bar of soap",
+      "mylo"
+     ],
+     "s": 0.131,
+     "en": "Soap"
+    },
+    {
+     "c": "Полотенце",
+     "a": [
+      "полотенца",
+      "towel",
+      "towels",
+      "bath towel",
+      "polotentse"
+     ],
+     "s": 0.0873,
+     "en": "Towel"
+    },
+    {
+     "c": "Зеркало",
+     "a": [
+      "mirror",
+      "zerkalo"
+     ],
+     "s": 0.0873,
+     "en": "Mirror"
+    },
+    {
+     "c": "Шампунь",
+     "a": [
+      "shampoo",
+      "shampun"
+     ],
+     "s": 0.0611,
+     "en": "Shampoo"
+    },
+    {
+     "c": "Зубная паста",
+     "a": [
+      "паста",
+      "toothpaste",
+      "tooth paste",
+      "zubnaya pasta",
+      "zubnaia pasta"
+     ],
+     "s": 0.0611,
+     "en": "Toothpaste"
+    },
+    {
+     "c": "Ванна",
+     "a": [
+      "bathtub",
+      "bath",
+      "tub",
+      "bath tub",
+      "vanna"
+     ],
+     "s": 0.0349,
+     "en": "Bathtub"
+    },
+    {
+     "c": "Душ",
+     "a": [
+      "лейка",
+      "shower",
+      "shower head",
+      "showerhead",
+      "dush"
+     ],
+     "s": 0.0262,
+     "en": "Shower"
+    },
+    {
+     "c": "Мочалка",
+     "a": [
+      "loofah",
+      "sponge",
+      "washcloth",
+      "bath sponge",
+      "scrubber",
+      "loofa",
+      "mochalka"
+     ],
+     "s": 0.0262,
+     "en": "Loofah"
+    },
+    {
+     "c": "Раковина",
+     "a": [
+      "умывальник",
+      "sink",
+      "washbasin",
+      "wash basin",
+      "basin",
+      "rakovina"
+     ],
+     "s": 0.0262,
+     "en": "Sink"
+    },
+    {
+     "c": "Гель для душа",
+     "a": [
+      "гель",
+      "shower gel",
+      "body wash",
+      "bodywash",
+      "gel dlya dusha",
+      "gel dlia dusha"
+     ],
+     "s": 0.0175,
+     "en": "Shower gel"
+    },
+    {
+     "c": "Кран",
+     "a": [
+      "смеситель",
+      "faucet",
+      "tap",
+      "taps",
+      "mixer tap",
+      "faucets",
+      "kran"
+     ],
+     "s": 0.0175,
+     "en": "Faucet"
+    },
+    {
+     "c": "Унитаз",
+     "a": [
+      "туалет",
+      "toilet",
+      "loo",
+      "toilet bowl",
+      "wc",
+      "unitaz"
+     ],
+     "s": 0.0175,
+     "en": "Toilet"
+    },
+    {
+     "c": "Стиральная машина",
+     "a": [
+      "стиралка",
+      "стиральная машинка",
+      "washing machine",
+      "washer",
+      "washing machines",
+      "stiralnaya mashina",
+      "stiralnaia mashina"
+     ],
+     "s": 0.0175,
+     "en": "Washing machine"
+    },
+    {
+     "c": "Туалетная бумага",
+     "a": [
+      "бумага",
+      "toilet paper",
+      "toilet roll",
+      "loo roll",
+      "tp",
+      "tualetnaya bumaga",
+      "tualetnaia bumaga"
+     ],
+     "s": 0.00873,
+     "en": "Toilet paper"
+    },
+    {
+     "c": "Коврик",
+     "a": [
+      "bath mat",
+      "mat",
+      "rug",
+      "bathmat",
+      "bath rug",
+      "kovrik"
+     ],
+     "s": 0.00873,
+     "en": "Bath mat"
+    },
+    {
+     "c": "Корзина для белья",
+     "a": [
+      "корзина",
+      "грязное белье",
+      "laundry basket",
+      "laundry hamper",
+      "hamper",
+      "dirty laundry",
+      "laundry bin",
+      "korzina dlya belya",
+      "korzina dlia belia"
+     ],
+     "s": 0.00873,
+     "en": "Laundry basket"
+    },
+    {
+     "c": "Расчёска",
+     "a": [
+      "hairbrush",
+      "comb",
+      "brush",
+      "hair brush",
+      "raschyoska",
+      "rascheska"
+     ],
+     "s": 0.00873,
+     "en": "Hairbrush"
+    },
+    {
+     "c": "Бритва",
+     "a": [
+      "станок",
+      "razor",
+      "shaver",
+      "shaving razor",
+      "britva"
+     ],
+     "s": 0.00873,
+     "en": "Razor"
+    },
+    {
+     "c": "Фен",
+     "a": [
+      "hair dryer",
+      "hairdryer",
+      "blow dryer",
+      "hair drier",
+      "fen",
+      "hair drer"
+     ],
+     "s": 0.00699,
+     "en": "Hair dryer"
+    },
+    {
+     "c": "Крем",
+     "a": [
+      "cream",
+      "lotion",
+      "moisturizer",
+      "moisturiser",
+      "body lotion",
+      "face cream",
+      "krem"
+     ],
+     "s": 0.00699,
+     "en": "Cream"
+    },
+    {
+     "c": "Шторка",
+     "a": [
+      "занавеска",
+      "shower curtain",
+      "curtain",
+      "shtorka"
+     ],
+     "s": 0.00699,
+     "en": "Shower curtain"
+    },
+    {
+     "c": "Плитка",
+     "a": [
+      "кафель",
+      "tiles",
+      "tile",
+      "bathroom tiles",
+      "plitka"
+     ],
+     "s": 0.00437,
+     "en": "Tiles"
+    },
+    {
+     "c": "Полка",
+     "a": [
+      "полочка",
+      "шкафчик",
+      "shelf",
+      "shelves",
+      "cabinet",
+      "bathroom cabinet",
+      "shelving",
+      "polka"
+     ],
+     "s": 0.00437,
+     "en": "Shelf"
+    },
+    {
+     "c": "Халат",
+     "a": [
+      "bathrobe",
+      "robe",
+      "dressing gown",
+      "khalat",
+      "halat"
+     ],
+     "s": 0.00349,
+     "en": "Bathrobe"
+    },
+    {
+     "c": "Крючок",
+     "a": [
+      "вешалка",
+      "hook",
+      "towel hook",
+      "hooks",
+      "hanger",
+      "towel rail",
+      "towel rack",
+      "kryuchok",
+      "kriuchok"
+     ],
+     "s": 0.00349,
+     "en": "Hook"
+    },
+    {
+     "c": "Порошок",
+     "a": [
+      "стиральный порошок",
+      "washing powder",
+      "detergent",
+      "laundry detergent",
+      "laundry powder",
+      "washing detergent",
+      "poroshok"
+     ],
+     "s": 0.00349,
+     "en": "Washing powder"
+    },
+    {
+     "c": "Мыльница",
+     "a": [
+      "soap dish",
+      "soap holder",
+      "soap tray",
+      "mylnitsa"
+     ],
+     "s": 0.00349,
+     "en": "Soap dish"
+    },
+    {
+     "c": "Ватные палочки",
+     "a": [
+      "cotton buds",
+      "q-tips",
+      "qtips",
+      "cotton swabs",
+      "cotton swab",
+      "vatnyye palochki",
+      "vatnye palochki"
+     ],
+     "s": 0.00349,
+     "en": "Cotton buds"
+    },
+    {
+     "c": "Освежитель",
+     "a": [
+      "air freshener",
+      "freshener",
+      "room freshener",
+      "air freshner",
+      "osvezhitel"
+     ],
+     "s": 0.00262,
+     "en": "Air freshener"
+    },
+    {
+     "c": "Ёршик",
+     "a": [
+      "toilet brush",
+      "bowl brush",
+      "toilet scrubber",
+      "yorshik",
+      "ershik"
+     ],
+     "s": 0.00262,
+     "en": "Toilet brush"
+    },
+    {
+     "c": "Свет",
+     "a": [
+      "лампа",
+      "лампочка",
+      "light",
+      "lamp",
+      "bulb",
+      "light bulb",
+      "lighting",
+      "svet"
+     ],
+     "s": 0.00262,
+     "en": "Light"
+    },
+    {
+     "c": "Тапочки",
+     "a": [
+      "тапки",
+      "slippers",
+      "slipper",
+      "flip flops",
+      "tapochki"
+     ],
+     "s": 0.00175,
+     "en": "Slippers"
+    }
+   ],
+   "reject": [],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name something found in almost every bathroom"
+   }
+  },
+  {
+   "id": "d1c4",
+   "text": "Назовите начинку для блинов",
+   "note": "",
+   "strip": [
+    "начинка",
+    "filling",
+    "the",
+    "with",
+    "pancakes with"
+   ],
+   "answers": [
+    {
+     "c": "Творог",
+     "a": [
+      "творожная",
+      "с творогом",
+      "cottage cheese",
+      "curd",
+      "curd cheese",
+      "quark",
+      "farmer's cheese",
+      "ricotta",
+      "with cottage cheese",
+      "tvorog"
+     ],
+     "s": 0.173,
+     "en": "Cottage cheese"
+    },
+    {
+     "c": "Мясо",
+     "a": [
+      "фарш",
+      "с мясом",
+      "мясная",
+      "meat",
+      "minced meat",
+      "ground meat",
+      "mince",
+      "ground beef",
+      "beef",
+      "meat filling",
+      "myaso",
+      "miaso"
+     ],
+     "s": 0.13,
+     "en": "Meat"
+    },
+    {
+     "c": "Сгущёнка",
+     "a": [
+      "сгущённое молоко",
+      "condensed milk",
+      "sweetened condensed milk",
+      "condensed",
+      "sgushchyonka",
+      "sguschenka"
+     ],
+     "s": 0.0867,
+     "en": "Condensed milk"
+    },
+    {
+     "c": "Варенье",
+     "a": [
+      "джем",
+      "повидло",
+      "jam",
+      "jelly",
+      "preserves",
+      "fruit jam",
+      "marmalade",
+      "jam or jelly",
+      "varenye",
+      "varene"
+     ],
+     "s": 0.0867,
+     "en": "Jam"
+    },
+    {
+     "c": "Икра",
+     "a": [
+      "красная икра",
+      "черная икра",
+      "caviar",
+      "red caviar",
+      "black caviar",
+      "roe",
+      "fish roe",
+      "ikra"
+     ],
+     "s": 0.052,
+     "en": "Caviar"
+    },
+    {
+     "c": "Мёд",
+     "a": [
+      "honey",
+      "myod",
+      "med"
+     ],
+     "s": 0.0433,
+     "en": "Honey"
+    },
+    {
+     "c": "Сметана",
+     "a": [
+      "sour cream",
+      "smetana",
+      "soured cream",
+      "creme fraiche"
+     ],
+     "s": 0.0347,
+     "en": "Sour cream"
+    },
+    {
+     "c": "Красная рыба",
+     "a": [
+      "рыба",
+      "сёмга",
+      "лосось",
+      "форель",
+      "salmon",
+      "red fish",
+      "smoked salmon",
+      "trout",
+      "lox",
+      "krasnaya ryba",
+      "krasnaia ryba"
+     ],
+     "s": 0.0347,
+     "en": "Salmon"
+    },
+    {
+     "c": "Сыр",
+     "a": [
+      "cheese",
+      "syr"
+     ],
+     "s": 0.0347,
+     "en": "Cheese"
+    },
+    {
+     "c": "Ветчина",
+     "a": [
+      "ветчина с сыром",
+      "ham",
+      "ham and cheese",
+      "vetchina"
+     ],
+     "s": 0.0347,
+     "en": "Ham"
+    },
+    {
+     "c": "Курица",
+     "a": [
+      "куриная",
+      "chicken",
+      "chicken filling",
+      "kuritsa"
+     ],
+     "s": 0.026,
+     "en": "Chicken"
+    },
+    {
+     "c": "Грибы",
+     "a": [
+      "mushrooms",
+      "mushroom",
+      "griby",
+      "gribiy",
+      "gribyy"
+     ],
+     "s": 0.026,
+     "en": "Mushrooms"
+    },
+    {
+     "c": "Шоколад",
+     "a": [
+      "нутелла",
+      "шоколадная паста",
+      "chocolate",
+      "nutella",
+      "chocolate spread",
+      "chocolate sauce",
+      "hazelnut spread",
+      "shokolad"
+     ],
+     "s": 0.026,
+     "en": "Chocolate"
+    },
+    {
+     "c": "Сливочное масло",
+     "a": [
+      "масло",
+      "butter",
+      "slivochnoye maslo",
+      "slivochnoe maslo"
+     ],
+     "s": 0.026,
+     "en": "Butter"
+    },
+    {
+     "c": "Печень",
+     "a": [
+      "печёнка",
+      "liver",
+      "chicken liver",
+      "liver filling",
+      "pechen"
+     ],
+     "s": 0.0173,
+     "en": "Liver"
+    },
+    {
+     "c": "Яблоки",
+     "a": [
+      "яблоко",
+      "apples",
+      "apple",
+      "apple filling",
+      "stewed apples",
+      "apple and cinnamon",
+      "yabloki",
+      "iabloki"
+     ],
+     "s": 0.0173,
+     "en": "Apples"
+    },
+    {
+     "c": "Капуста",
+     "a": [
+      "cabbage",
+      "sauerkraut",
+      "kapusta"
+     ],
+     "s": 0.013,
+     "en": "Cabbage"
+    },
+    {
+     "c": "Банан",
+     "a": [
+      "бананы",
+      "banana",
+      "bananas",
+      "banan"
+     ],
+     "s": 0.013,
+     "en": "Banana"
+    },
+    {
+     "c": "Ягоды",
+     "a": [
+      "berries",
+      "berry",
+      "fruit",
+      "fruits",
+      "blueberries",
+      "raspberries",
+      "yagody",
+      "iagody",
+      "yagodiy",
+      "yagodyy"
+     ],
+     "s": 0.013,
+     "en": "Berries"
+    },
+    {
+     "c": "Клубника",
+     "a": [
+      "strawberry",
+      "strawberries",
+      "klubnika"
+     ],
+     "s": 0.00867,
+     "en": "Strawberry"
+    },
+    {
+     "c": "Яйцо с луком",
+     "a": [
+      "яйцо",
+      "яйца",
+      "egg and onion",
+      "egg and green onion",
+      "eggs and onion",
+      "egg",
+      "eggs",
+      "egg and scallion",
+      "yaytso s lukom",
+      "iaytso s lukom"
+     ],
+     "s": 0.00867,
+     "en": "Egg and onion"
+    },
+    {
+     "c": "Картошка",
+     "a": [
+      "картофель",
+      "пюре",
+      "potato",
+      "potatoes",
+      "mashed potato",
+      "mashed potatoes",
+      "kartoshka"
+     ],
+     "s": 0.00867,
+     "en": "Potato"
+    },
+    {
+     "c": "Сахар",
+     "a": [
+      "sugar",
+      "sugar and lemon",
+      "lemon and sugar",
+      "sakhar",
+      "sahar"
+     ],
+     "s": 0.00867,
+     "en": "Sugar"
+    },
+    {
+     "c": "Рис с яйцом",
+     "a": [
+      "рис",
+      "rice and egg",
+      "rice",
+      "egg and rice",
+      "rice with egg",
+      "ris s yaytsom",
+      "ris s iaytsom"
+     ],
+     "s": 0.00433,
+     "en": "Rice and egg"
+    },
+    {
+     "c": "Крабовые палочки",
+     "a": [
+      "crab sticks",
+      "imitation crab",
+      "surimi",
+      "crab",
+      "crab meat",
+      "crabsticks",
+      "krabovyye palochki",
+      "krabovye palochki"
+     ],
+     "s": 0.0026,
+     "en": "Crab sticks"
+    }
+   ],
+   "reject": [],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a pancake filling"
+   }
+  },
+  {
+   "id": "d1c5",
+   "text": "Назовите что-то зелёное",
+   "note": "",
+   "strip": [],
+   "answers": [
+    {
+     "c": "Трава",
+     "a": [
+      "травка",
+      "газон",
+      "grass",
+      "lawn",
+      "turf",
+      "trava"
+     ],
+     "s": 0.25,
+     "en": "Grass"
+    },
+    {
+     "c": "Огурец",
+     "a": [
+      "огурцы",
+      "cucumber",
+      "cucumbers",
+      "pickle",
+      "gherkin",
+      "ogurets"
+     ],
+     "s": 0.1,
+     "en": "Cucumber"
+    },
+    {
+     "c": "Ёлка",
+     "a": [
+      "ель",
+      "christmas tree",
+      "fir tree",
+      "fir",
+      "spruce",
+      "pine",
+      "pine tree",
+      "evergreen",
+      "xmas tree",
+      "tree",
+      "yolka",
+      "elka"
+     ],
+     "s": 0.08,
+     "en": "Christmas tree"
+    },
+    {
+     "c": "Листья",
+     "a": [
+      "лист",
+      "листик",
+      "листва",
+      "leaves",
+      "leaf",
+      "foliage",
+      "listya",
+      "listia"
+     ],
+     "s": 0.07,
+     "en": "Leaves"
+    },
+    {
+     "c": "Лягушка",
+     "a": [
+      "жаба",
+      "frog",
+      "toad",
+      "tree frog",
+      "lyagushka",
+      "liagushka"
+     ],
+     "s": 0.06,
+     "en": "Frog"
+    },
+    {
+     "c": "Яблоко",
+     "a": [
+      "apple",
+      "green apple",
+      "yabloko",
+      "iabloko"
+     ],
+     "s": 0.04,
+     "en": "Apple"
+    },
+    {
+     "c": "Крокодил",
+     "a": [
+      "крокодил гена",
+      "crocodile",
+      "crocodile gena",
+      "alligator",
+      "croc",
+      "krokodil"
+     ],
+     "s": 0.03,
+     "en": "Crocodile"
+    },
+    {
+     "c": "Светофор",
+     "a": [
+      "зелёный свет",
+      "traffic light",
+      "green light",
+      "go signal",
+      "stoplight",
+      "traffic lights",
+      "svetofor"
+     ],
+     "s": 0.02,
+     "en": "Traffic light"
+    },
+    {
+     "c": "Доллар",
+     "a": [
+      "деньги",
+      "доллары",
+      "dollar",
+      "money",
+      "dollars",
+      "dollar bill",
+      "us dollar",
+      "cash"
+     ],
+     "s": 0.02,
+     "en": "Dollar"
+    },
+    {
+     "c": "Горошек",
+     "a": [
+      "горох",
+      "peas",
+      "green peas",
+      "pea",
+      "green pea",
+      "goroshek"
+     ],
+     "s": 0.02,
+     "en": "Peas"
+    },
+    {
+     "c": "Зелень",
+     "a": [
+      "укроп",
+      "петрушка",
+      "herbs",
+      "greens",
+      "dill",
+      "parsley",
+      "fresh herbs",
+      "coriander",
+      "cilantro",
+      "zelen"
+     ],
+     "s": 0.015,
+     "en": "Herbs"
+    },
+    {
+     "c": "Лук",
+     "a": [
+      "зелёный лук",
+      "green onion",
+      "scallion",
+      "spring onion",
+      "scallions",
+      "chives",
+      "luk"
+     ],
+     "s": 0.01,
+     "en": "Green onion"
+    },
+    {
+     "c": "Киви",
+     "a": [
+      "kiwi",
+      "kiwi fruit",
+      "kiwifruit",
+      "kivi"
+     ],
+     "s": 0.01,
+     "en": "Kiwi"
+    },
+    {
+     "c": "Авокадо",
+     "a": [
+      "avocado",
+      "avokado"
+     ],
+     "s": 0.01,
+     "en": "Avocado"
+    },
+    {
+     "c": "Кузнечик",
+     "a": [
+      "grasshopper",
+      "cricket",
+      "kuznechik"
+     ],
+     "s": 0.01,
+     "en": "Grasshopper"
+    },
+    {
+     "c": "Салат",
+     "a": [
+      "lettuce",
+      "salad",
+      "salad leaves",
+      "salat"
+     ],
+     "s": 0.01,
+     "en": "Lettuce"
+    },
+    {
+     "c": "Лес",
+     "a": [
+      "forest",
+      "woods",
+      "woodland",
+      "jungle",
+      "les"
+     ],
+     "s": 0.01,
+     "en": "Forest"
+    },
+    {
+     "c": "Изумруд",
+     "a": [
+      "emerald",
+      "izumrud"
+     ],
+     "s": 0.008,
+     "en": "Emerald"
+    },
+    {
+     "c": "Кабачок",
+     "a": [
+      "zucchini",
+      "courgette",
+      "marrow",
+      "kabachok"
+     ],
+     "s": 0.008,
+     "en": "Zucchini"
+    },
+    {
+     "c": "Кактус",
+     "a": [
+      "cactus",
+      "cacti",
+      "kaktus"
+     ],
+     "s": 0.008,
+     "en": "Cactus"
+    },
+    {
+     "c": "Зелёнка",
+     "a": [
+      "brilliant green",
+      "zelenka",
+      "antiseptic",
+      "antiseptic green",
+      "zelyonka"
+     ],
+     "s": 0.008,
+     "en": "Brilliant green"
+    },
+    {
+     "c": "Брокколи",
+     "a": [
+      "broccoli",
+      "brokkoli"
+     ],
+     "s": 0.006,
+     "en": "Broccoli"
+    },
+    {
+     "c": "Мох",
+     "a": [
+      "moss",
+      "mokh",
+      "moh"
+     ],
+     "s": 0.006,
+     "en": "Moss"
+    },
+    {
+     "c": "Шрек",
+     "a": [
+      "shrek"
+     ],
+     "s": 0.006,
+     "en": "Shrek"
+    },
+    {
+     "c": "Халк",
+     "a": [
+      "hulk",
+      "the hulk",
+      "incredible hulk",
+      "khalk",
+      "halk"
+     ],
+     "s": 0.006,
+     "en": "Hulk"
+    },
+    {
+     "c": "Перец",
+     "a": [
+      "green pepper",
+      "pepper",
+      "bell pepper",
+      "capsicum",
+      "green bell pepper",
+      "perets"
+     ],
+     "s": 0.006,
+     "en": "Green pepper"
+    },
+    {
+     "c": "Виноград",
+     "a": [
+      "grapes",
+      "grape",
+      "green grapes",
+      "vinograd"
+     ],
+     "s": 0.005,
+     "en": "Grapes"
+    },
+    {
+     "c": "Гусеница",
+     "a": [
+      "caterpillar",
+      "gusenitsa"
+     ],
+     "s": 0.005,
+     "en": "Caterpillar"
+    },
+    {
+     "c": "Ящерица",
+     "a": [
+      "lizard",
+      "gecko",
+      "iguana",
+      "yashcheritsa",
+      "iascheritsa"
+     ],
+     "s": 0.005,
+     "en": "Lizard"
+    },
+    {
+     "c": "Зелёный чай",
+     "a": [
+      "green tea",
+      "matcha",
+      "zelyony chay",
+      "zeleny chay",
+      "zelyoniy chay",
+      "zelyonyy chay"
+     ],
+     "s": 0.005,
+     "en": "Green tea"
+    },
+    {
+     "c": "Малахит",
+     "a": [
+      "malachite",
+      "malakhit",
+      "malahit"
+     ],
+     "s": 0.004,
+     "en": "Malachite"
+    },
+    {
+     "c": "Оливки",
+     "a": [
+      "olives",
+      "olive",
+      "olivki"
+     ],
+     "s": 0.004,
+     "en": "Olives"
+    },
+    {
+     "c": "Попугай",
+     "a": [
+      "parrot",
+      "budgie",
+      "budgerigar",
+      "parakeet",
+      "popugay"
+     ],
+     "s": 0.003,
+     "en": "Parrot"
+    },
+    {
+     "c": "Змея",
+     "a": [
+      "snake",
+      "green snake",
+      "serpent",
+      "zmeya",
+      "zmeia"
+     ],
+     "s": 0.003,
+     "en": "Snake"
+    },
+    {
+     "c": "Бутылка",
+     "a": [
+      "bottle",
+      "glass bottle",
+      "green bottle",
+      "wine bottle",
+      "butylka"
+     ],
+     "s": 0.003,
+     "en": "Bottle"
+    },
+    {
+     "c": "Шпинат",
+     "a": [
+      "spinach",
+      "shpinat"
+     ],
+     "s": 0.003,
+     "en": "Spinach"
+    }
+   ],
+   "reject": [],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name something green"
+   }
+  },
+  {
+   "id": "d1c6",
+   "text": "Назовите животное, которое ассоциируется с зимой",
+   "note": "",
+   "strip": [
+    "животное",
+    "animal",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Белый медведь",
+     "a": [
+      "полярный медведь",
+      "умка",
+      "polar bear",
+      "white bear",
+      "polar bears",
+      "umka",
+      "bely medved",
+      "beliy medved",
+      "belyy medved"
+     ],
+     "s": 0.25,
+     "en": "Polar bear"
+    },
+    {
+     "c": "Пингвин",
+     "a": [
+      "пингвины",
+      "penguin",
+      "penguins",
+      "pingvin"
+     ],
+     "s": 0.12,
+     "en": "Penguin"
+    },
+    {
+     "c": "Заяц",
+     "a": [
+      "заяц беляк",
+      "беляк",
+      "зайчик",
+      "hare",
+      "rabbit",
+      "snow hare",
+      "snowshoe hare",
+      "arctic hare",
+      "white hare",
+      "bunny",
+      "zayats",
+      "zaiats"
+     ],
+     "s": 0.08,
+     "en": "Hare"
+    },
+    {
+     "c": "Северный олень",
+     "a": [
+      "олень",
+      "олени",
+      "reindeer",
+      "caribou",
+      "deer",
+      "rudolph",
+      "reindeers",
+      "rein deer",
+      "severny olen",
+      "severniy olen",
+      "severnyy olen"
+     ],
+     "s": 0.08,
+     "en": "Reindeer"
+    },
+    {
+     "c": "Снегирь",
+     "a": [
+      "снегири",
+      "bullfinch",
+      "bullfinches",
+      "bull finch",
+      "snegir"
+     ],
+     "s": 0.07,
+     "en": "Bullfinch"
+    },
+    {
+     "c": "Медведь",
+     "a": [
+      "бурый медведь",
+      "brown bear",
+      "bear",
+      "grizzly",
+      "bears",
+      "hibernating bear",
+      "medved"
+     ],
+     "s": 0.04,
+     "en": "Brown bear"
+    },
+    {
+     "c": "Волк",
+     "a": [
+      "wolf",
+      "wolves",
+      "grey wolf",
+      "gray wolf",
+      "volk"
+     ],
+     "s": 0.03,
+     "en": "Wolf"
+    },
+    {
+     "c": "Песец",
+     "a": [
+      "arctic fox",
+      "polar fox",
+      "white fox",
+      "pesets"
+     ],
+     "s": 0.03,
+     "en": "Arctic fox"
+    },
+    {
+     "c": "Лиса",
+     "a": [
+      "лисица",
+      "fox",
+      "red fox",
+      "foxes",
+      "lisa"
+     ],
+     "s": 0.02,
+     "en": "Fox"
+    },
+    {
+     "c": "Белка",
+     "a": [
+      "squirrel",
+      "belka"
+     ],
+     "s": 0.02,
+     "en": "Squirrel"
+    },
+    {
+     "c": "Морж",
+     "a": [
+      "walrus",
+      "morzh"
+     ],
+     "s": 0.02,
+     "en": "Walrus"
+    },
+    {
+     "c": "Синица",
+     "a": [
+      "синичка",
+      "tit",
+      "great tit",
+      "titmouse",
+      "chickadee",
+      "blue tit",
+      "sinitsa"
+     ],
+     "s": 0.015,
+     "en": "Tit"
+    },
+    {
+     "c": "Полярная сова",
+     "a": [
+      "сова",
+      "snowy owl",
+      "arctic owl",
+      "polar owl",
+      "owl",
+      "white owl",
+      "polyarnaya sova",
+      "poliarnaia sova"
+     ],
+     "s": 0.015,
+     "en": "Snowy owl"
+    },
+    {
+     "c": "Тюлень",
+     "a": [
+      "seal",
+      "seals",
+      "tyulen",
+      "tiulen"
+     ],
+     "s": 0.01,
+     "en": "Seal"
+    },
+    {
+     "c": "Снежный барс",
+     "a": [
+      "ирбис",
+      "барс",
+      "snow leopard",
+      "irbis",
+      "leopard",
+      "snow panther",
+      "snezhny bars",
+      "snezhniy bars",
+      "snezhnyy bars"
+     ],
+     "s": 0.01,
+     "en": "Snow leopard"
+    },
+    {
+     "c": "Хаски",
+     "a": [
+      "ездовая собака",
+      "собака",
+      "husky",
+      "sled dog",
+      "sled dogs",
+      "siberian husky",
+      "dog",
+      "huskies",
+      "malamute",
+      "khaski",
+      "haski"
+     ],
+     "s": 0.01,
+     "en": "Husky"
+    },
+    {
+     "c": "Лось",
+     "a": [
+      "moose",
+      "elk",
+      "los"
+     ],
+     "s": 0.005,
+     "en": "Moose"
+    },
+    {
+     "c": "Лошадь",
+     "a": [
+      "тройка",
+      "horse",
+      "troika",
+      "horses",
+      "loshad"
+     ],
+     "s": 0.004,
+     "en": "Horse"
+    },
+    {
+     "c": "Амурский тигр",
+     "a": [
+      "тигр",
+      "siberian tiger",
+      "amur tiger",
+      "tiger",
+      "siberian tigers",
+      "amursky tigr",
+      "amurskiy tigr",
+      "amurskyy tigr"
+     ],
+     "s": 0.004,
+     "en": "Siberian tiger"
+    },
+    {
+     "c": "Рысь",
+     "a": [
+      "lynx",
+      "bobcat",
+      "rys"
+     ],
+     "s": 0.004,
+     "en": "Lynx"
+    },
+    {
+     "c": "Горностай",
+     "a": [
+      "ermine",
+      "stoat",
+      "weasel",
+      "gornostay"
+     ],
+     "s": 0.003,
+     "en": "Ermine"
+    },
+    {
+     "c": "Ёж",
+     "a": [
+      "hedgehog",
+      "hedgehogs",
+      "yozh",
+      "ezh"
+     ],
+     "s": 0.003,
+     "en": "Hedgehog"
+    },
+    {
+     "c": "Мамонт",
+     "a": [
+      "mammoth",
+      "woolly mammoth",
+      "wooly mammoth",
+      "mamont"
+     ],
+     "s": 0.003,
+     "en": "Mammoth"
+    },
+    {
+     "c": "Ворона",
+     "a": [
+      "crow",
+      "raven",
+      "hooded crow",
+      "crows",
+      "vorona"
+     ],
+     "s": 0.003,
+     "en": "Crow"
+    },
+    {
+     "c": "Соболь",
+     "a": [
+      "sable",
+      "marten",
+      "sobol"
+     ],
+     "s": 0.003,
+     "en": "Sable"
+    },
+    {
+     "c": "Овцебык",
+     "a": [
+      "musk ox",
+      "muskox",
+      "ovtsebyk"
+     ],
+     "s": 0.002,
+     "en": "Musk ox"
+    },
+    {
+     "c": "Як",
+     "a": [
+      "yak",
+      "iak"
+     ],
+     "s": 0.001,
+     "en": "Yak"
+    },
+    {
+     "c": "Лемминг",
+     "a": [
+      "lemming"
+     ],
+     "s": 0.001,
+     "en": "Lemming"
+    }
+   ],
+   "reject": [
+    "снеговик",
+    "дед мороз",
+    "snowman",
+    "santa claus",
+    "santa",
+    "father frost",
+    "ded moroz"
+   ],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name an animal associated with winter"
+   }
+  },
+  {
+   "id": "d1c7",
+   "text": "Назовите страну, в которую мечтают поехать",
+   "note": "",
+   "strip": [
+    "страна",
+    "country",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Япония",
+     "a": [
+      "japan",
+      "yaponiya",
+      "iaponiia"
+     ],
+     "s": 0.171,
+     "en": "Japan"
+    },
+    {
+     "c": "Италия",
+     "a": [
+      "italy",
+      "italiya",
+      "italiia"
+     ],
+     "s": 0.103,
+     "en": "Italy"
+    },
+    {
+     "c": "Франция",
+     "a": [
+      "париж",
+      "france",
+      "paris",
+      "frantsiya",
+      "frantsiia"
+     ],
+     "s": 0.0856,
+     "en": "France"
+    },
+    {
+     "c": "США",
+     "a": [
+      "америка",
+      "соединенные штаты",
+      "штаты",
+      "usa",
+      "united states",
+      "us",
+      "america",
+      "united states of america",
+      "the us",
+      "the states",
+      "new york",
+      "ssha"
+     ],
+     "s": 0.0684,
+     "en": "USA"
+    },
+    {
+     "c": "Таиланд",
+     "a": [
+      "тайланд",
+      "thailand",
+      "tailand"
+     ],
+     "s": 0.0428,
+     "en": "Thailand"
+    },
+    {
+     "c": "Мальдивы",
+     "a": [
+      "maldives",
+      "the maldives",
+      "maldivy",
+      "maldiviy",
+      "maldivyy"
+     ],
+     "s": 0.0342,
+     "en": "Maldives"
+    },
+    {
+     "c": "Испания",
+     "a": [
+      "spain",
+      "ispaniya",
+      "ispaniia"
+     ],
+     "s": 0.0342,
+     "en": "Spain"
+    },
+    {
+     "c": "Китай",
+     "a": [
+      "china",
+      "kitay"
+     ],
+     "s": 0.0257,
+     "en": "China"
+    },
+    {
+     "c": "Греция",
+     "a": [
+      "greece",
+      "gretsiya",
+      "gretsiia"
+     ],
+     "s": 0.0257,
+     "en": "Greece"
+    },
+    {
+     "c": "Великобритания",
+     "a": [
+      "англия",
+      "лондон",
+      "британия",
+      "united kingdom",
+      "uk",
+      "britain",
+      "great britain",
+      "england",
+      "london",
+      "gb",
+      "velikobritaniya",
+      "velikobritaniia"
+     ],
+     "s": 0.0257,
+     "en": "United Kingdom"
+    },
+    {
+     "c": "Турция",
+     "a": [
+      "turkey",
+      "turkiye",
+      "türkiye",
+      "turtsiya",
+      "turtsiia"
+     ],
+     "s": 0.0257,
+     "en": "Turkey"
+    },
+    {
+     "c": "ОАЭ",
+     "a": [
+      "эмираты",
+      "дубай",
+      "uae",
+      "united arab emirates",
+      "emirates",
+      "dubai",
+      "the uae",
+      "oae"
+     ],
+     "s": 0.0257,
+     "en": "UAE"
+    },
+    {
+     "c": "Индонезия",
+     "a": [
+      "бали",
+      "indonesia",
+      "bali",
+      "indoneziya",
+      "indoneziia"
+     ],
+     "s": 0.0257,
+     "en": "Indonesia"
+    },
+    {
+     "c": "Египет",
+     "a": [
+      "egypt",
+      "yegipet",
+      "egipet"
+     ],
+     "s": 0.0171,
+     "en": "Egypt"
+    },
+    {
+     "c": "Индия",
+     "a": [
+      "india",
+      "indiya",
+      "indiia"
+     ],
+     "s": 0.0171,
+     "en": "India"
+    },
+    {
+     "c": "Австралия",
+     "a": [
+      "australia",
+      "avstraliya",
+      "avstraliia"
+     ],
+     "s": 0.0171,
+     "en": "Australia"
+    },
+    {
+     "c": "Южная Корея",
+     "a": [
+      "корея",
+      "south korea",
+      "korea",
+      "republic of korea",
+      "yuzhnaya koreya",
+      "iuzhnaia koreia"
+     ],
+     "s": 0.0171,
+     "en": "South Korea"
+    },
+    {
+     "c": "Канада",
+     "a": [
+      "canada",
+      "kanada"
+     ],
+     "s": 0.0128,
+     "en": "Canada"
+    },
+    {
+     "c": "Германия",
+     "a": [
+      "germany",
+      "germaniya",
+      "germaniia"
+     ],
+     "s": 0.0128,
+     "en": "Germany"
+    },
+    {
+     "c": "Швейцария",
+     "a": [
+      "switzerland",
+      "shveytsariya",
+      "shveytsariia"
+     ],
+     "s": 0.0128,
+     "en": "Switzerland"
+    },
+    {
+     "c": "Грузия",
+     "a": [
+      "georgia",
+      "georgia country",
+      "gruziya",
+      "gruziia"
+     ],
+     "s": 0.0128,
+     "en": "Georgia"
+    },
+    {
+     "c": "Норвегия",
+     "a": [
+      "norway",
+      "norvegiya",
+      "norvegiia"
+     ],
+     "s": 0.00856,
+     "en": "Norway"
+    },
+    {
+     "c": "Исландия",
+     "a": [
+      "iceland",
+      "islandiya",
+      "islandiia"
+     ],
+     "s": 0.00856,
+     "en": "Iceland"
+    },
+    {
+     "c": "Куба",
+     "a": [
+      "cuba",
+      "kuba"
+     ],
+     "s": 0.00856,
+     "en": "Cuba"
+    },
+    {
+     "c": "Бразилия",
+     "a": [
+      "brazil",
+      "braziliya",
+      "braziliia"
+     ],
+     "s": 0.00856,
+     "en": "Brazil"
+    },
+    {
+     "c": "Вьетнам",
+     "a": [
+      "vietnam",
+      "viet nam",
+      "vyetnam",
+      "vetnam"
+     ],
+     "s": 0.00856,
+     "en": "Vietnam"
+    },
+    {
+     "c": "Мексика",
+     "a": [
+      "mexico",
+      "meksika"
+     ],
+     "s": 0.00684,
+     "en": "Mexico"
+    },
+    {
+     "c": "Новая Зеландия",
+     "a": [
+      "new zealand",
+      "novaya zelandiya",
+      "novaia zelandiia"
+     ],
+     "s": 0.00684,
+     "en": "New Zealand"
+    },
+    {
+     "c": "Португалия",
+     "a": [
+      "portugal",
+      "portugaliya",
+      "portugaliia"
+     ],
+     "s": 0.00684,
+     "en": "Portugal"
+    },
+    {
+     "c": "Чехия",
+     "a": [
+      "czechia",
+      "czech republic",
+      "czech",
+      "chekhiya",
+      "chehiia"
+     ],
+     "s": 0.00684,
+     "en": "Czechia"
+    },
+    {
+     "c": "Черногория",
+     "a": [
+      "montenegro",
+      "chernogoriya",
+      "chernogoriia"
+     ],
+     "s": 0.00513,
+     "en": "Montenegro"
+    },
+    {
+     "c": "Нидерланды",
+     "a": [
+      "голландия",
+      "netherlands",
+      "holland",
+      "the netherlands",
+      "niderlandy",
+      "niderlandiy",
+      "niderlandyy"
+     ],
+     "s": 0.00513,
+     "en": "Netherlands"
+    },
+    {
+     "c": "Шри-Ланка",
+     "a": [
+      "sri lanka",
+      "shri-lanka"
+     ],
+     "s": 0.00513,
+     "en": "Sri Lanka"
+    },
+    {
+     "c": "Кипр",
+     "a": [
+      "cyprus",
+      "kipr"
+     ],
+     "s": 0.00513,
+     "en": "Cyprus"
+    },
+    {
+     "c": "Сейшелы",
+     "a": [
+      "seychelles",
+      "the seychelles",
+      "seyshely",
+      "seysheliy",
+      "seyshelyy"
+     ],
+     "s": 0.00428,
+     "en": "Seychelles"
+    },
+    {
+     "c": "Финляндия",
+     "a": [
+      "finland",
+      "finlyandiya",
+      "finliandiia"
+     ],
+     "s": 0.00428,
+     "en": "Finland"
+    },
+    {
+     "c": "Перу",
+     "a": [
+      "peru"
+     ],
+     "s": 0.00342,
+     "en": "Peru"
+    },
+    {
+     "c": "Аргентина",
+     "a": [
+      "argentina"
+     ],
+     "s": 0.00342,
+     "en": "Argentina"
+    },
+    {
+     "c": "Израиль",
+     "a": [
+      "israel",
+      "izrail"
+     ],
+     "s": 0.00342,
+     "en": "Israel"
+    },
+    {
+     "c": "Марокко",
+     "a": [
+      "morocco",
+      "marokko"
+     ],
+     "s": 0.00342,
+     "en": "Morocco"
+    },
+    {
+     "c": "Непал",
+     "a": [
+      "nepal"
+     ],
+     "s": 0.00171,
+     "en": "Nepal"
+    },
+    {
+     "c": "Монголия",
+     "a": [
+      "mongolia",
+      "mongoliya",
+      "mongoliia"
+     ],
+     "s": 0.00171,
+     "en": "Mongolia"
+    },
+    {
+     "c": "Бутан",
+     "a": [
+      "bhutan",
+      "butan"
+     ],
+     "s": 0.000856,
+     "en": "Bhutan"
+    }
+   ],
+   "reject": [],
+   "golden": null,
+   "judgeHint": "",
+   "rejectWhy": {},
+   "en": {
+    "text": "Name a country people dream of visiting"
+   }
+  }
+ ]
+}
