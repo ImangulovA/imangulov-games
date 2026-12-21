@@ -162,7 +162,7 @@ export async function askJudge(
 }
 
 /** Outcome of one attempt, as the answer log stores it. */
-export type Verdict = "accepted" | "wrong" | "reject" | "length" | "timeout";
+export type Verdict = "accepted" | "wrong" | "reject" | "length" | "timeout" | "suggested";
 
 /** One line of the answer log (BUILD_SPEC § 4, `POST /answer`). */
 export interface AttemptLog {

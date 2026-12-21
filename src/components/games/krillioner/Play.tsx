@@ -47,6 +47,7 @@ const SECOND = 1000;
 const RU_WORDS = {
   answer: "Ваш ответ",
   bank: "Банк дня",
+  change: "Изменить ответ",
   commonest: "Самые частые ответы",
   continue: "Дальше",
   fallback: "Судья не успел. Ответ засчитан условно: 100 ₽, проверим позже",
@@ -62,10 +63,11 @@ const RU_WORDS = {
   typed: "Вы ввели",
   judge: "Судья",
   wrong: "Не засчитано",
-  counter: (index: number, total: number): string =>
-    `Задание ${String(index)} из ${String(total)}`,
+  counter: (index: number, total: number): string => `Задание ${String(index)} из ${String(total)}`,
   golden: (answer: string): string => `А миллион давал ответ ${answer}`,
   quoted: (answer: string): string => `«${answer}»`,
+  rewrite: (answer: string): string => `Судья засчитает ответ как «${answer}». Отправить?`,
+  send: (answer: string): string => `Да, «${answer}»`,
   share: (share: string): string => `Так ответили ${share} игроков`,
   step: (step: number): string => `Ступень ${String(step)} из ${String(TOP_STEP)}`,
 };
@@ -73,6 +75,7 @@ type Words = typeof RU_WORDS;
 const EN_WORDS: Words = {
   answer: "Your answer",
   bank: "Today's bank",
+  change: "Change answer",
   commonest: "Most common answers",
   continue: "Next",
   fallback: "The judge ran out of time. Counted for now as £100; we will check it later",
@@ -91,6 +94,8 @@ const EN_WORDS: Words = {
   counter: (index: number, total: number): string => `Prompt ${String(index)} of ${String(total)}`,
   golden: (answer: string): string => `The £1,000,000 answer: ${answer}`,
   quoted: (answer: string): string => `“${answer}”`,
+  rewrite: (answer: string): string => `The judge will count this as “${answer}”. Send it?`,
+  send: (answer: string): string => `Yes, “${answer}”`,
   share: (share: string): string => `${share} of players gave this answer`,
   step: (step: number): string => `Step ${String(step)} of ${String(TOP_STEP)}`,
 };
@@ -153,8 +158,7 @@ function revealMs(state: Readonly<ModeState>): number {
     return REVEAL_MS;
   }
   const distance =
-    routeOf(state.answers.slice(0, state.qi + 1)) -
-    routeOf(state.answers.slice(0, state.qi));
+    routeOf(state.answers.slice(0, state.qi + 1)) - routeOf(state.answers.slice(0, state.qi));
   return Math.max(REVEAL_MS, rideMs(done.step, distance) + READ_MS);
 }
 
@@ -208,9 +212,11 @@ function Reveal(props: {
         </p>
       )}
       {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
-      {done.note === undefined ? null : <p className="pb-body pb-muted">
+      {done.note === undefined ? null : (
+        <p className="pb-body pb-muted">
           {words.judge}: {done.note}
-        </p>}
+        </p>
+      )}
       <p
         className={cx(
           "kr-krill-reveal__money",
@@ -262,6 +268,8 @@ export function Play(props: PlayProps): ReactElement {
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
   const [error, setError] = useState<{ text: string; why: string; key: number } | null>(null);
+  // Amal 2026-12-21: when the judge maps a typed answer onto a list answer, the player sees it and decides.
+  const [offer, setOffer] = useState<{ raw: string; done: DoneAnswer; label: string } | null>(null);
   const now = useNow(!revealed && !busy);
   const left = timeLeft(state, now);
   const field = useRef<HTMLInputElement>(null);
@@ -293,6 +301,7 @@ export function Play(props: PlayProps): ReactElement {
   const close = (from: Readonly<ModeState>, done: Readonly<DoneAnswer>): void => {
     setText("");
     setError(null);
+    setOffer(null);
     onChange(closePrompt(from, done));
   };
 
@@ -350,15 +359,35 @@ export function Play(props: PlayProps): ReactElement {
       fail(words.wrong, verdict.reason ?? "");
       return;
     }
-    const done = scoreAccepted({
-      listIndex: listIndexOf(prompt, verdict.canonical),
-      mode,
-      prompt,
-      raw,
-      verdict,
-    });
+    const listIndex = listIndexOf(prompt, verdict.canonical);
+    const done = scoreAccepted({ listIndex, mode, prompt, raw, verdict });
+    if (
+      listIndex !== -1 &&
+      normalise(raw, prompt.strip) !== normalise(verdict.canonical, prompt.strip)
+    ) {
+      // The clock runs while the player decides; the typed text stays in the field.
+      onChange(resumed);
+      log(raw, "suggested", done);
+      const label = canonicalLabel(prompt, done.canonical, lang);
+      setOffer({ done, label, raw });
+      onAnnounce(words.rewrite(label));
+      return;
+    }
     log(raw, "accepted", done);
     close(resumed, done);
+  };
+
+  const accept = (): void => {
+    if (offer === null || isRevealed(latest.current)) {
+      return;
+    }
+    log(offer.raw, "accepted", offer.done);
+    close(latest.current, offer.done);
+  };
+
+  const decline = (): void => {
+    setOffer(null);
+    field.current?.focus();
   };
 
   const submit = (event: SubmitEvent<HTMLFormElement>): void => {
@@ -367,6 +396,11 @@ export function Play(props: PlayProps): ReactElement {
     if (raw === "" || busy || prompt === undefined || revealed) {
       return;
     }
+    if (offer !== null && offer.raw === raw) {
+      // Enter again does not send the judge's form: only the button does.
+      return;
+    }
+    setOffer(null);
     const match = matchAnswer(prompt, raw, lang);
     if (match.kind === "length") {
       log(raw, "length", null);
@@ -441,6 +475,7 @@ export function Play(props: PlayProps): ReactElement {
                 aria-describedby="krillioner-status"
                 onChange={(event) => {
                   setText(event.target.value);
+                  setOffer(null);
                 }}
               />
               <Button type="submit" variant="primary" disabled={busy}>
@@ -454,7 +489,18 @@ export function Play(props: PlayProps): ReactElement {
             {!busy && error !== null && error.why !== "" ? (
               <span className="pb-muted">{` (${error.why})`}</span>
             ) : null}
+            {!busy && offer !== null ? <span>{words.rewrite(offer.label)}</span> : null}
           </p>
+          {!busy && offer !== null ? (
+            <div className="kr-row kr-krill-offer">
+              <Button type="button" variant="primary" onClick={accept}>
+                {words.send(offer.label)}
+              </Button>
+              <Button type="button" variant="secondary" onClick={decline}>
+                {words.change}
+              </Button>
+            </div>
+          ) : null}
           <p className="pb-body kr-krill-bank kr-krill-bank--play">
             {words.bank}: {formatRub(bank, NBSP, lang)}
           </p>
