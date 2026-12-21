@@ -26,10 +26,10 @@ export interface ArchiveWords {
 }
 
 export interface ArchiveProps {
-  /** The game. */
-  game: HubGame;
-  /** Its address here. */
-  route: GameRoute;
+  /** The game: its id for the saved progress and its day 0. */
+  game: Pick<HubGame, "anchor" | "id">;
+  /** Its address here; the purgatory's «Кто хочет стать криллионером?» is not a hub game. */
+  route: GameRoute | "/purgatory/krillioner";
   /** Day on screen. */
   day: number;
   /** Today's day index. */

@@ -5,6 +5,8 @@
 
 import { z } from "zod";
 
+import { dateSince } from "@/lib/game/calendar";
+import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
 import type { DayResult } from "@/lib/results/client";
 
@@ -23,6 +25,8 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
 export const KRILLIONER_DAY = 1;
 /** Calendar date of the shown day, `YYYY-MM-DD`. */
 export const KRILLIONER_DATE: string = "2026-12-21";
+/** Day 0 of the game: 20 December 2026 (months count from 0); the archive calendar starts here. */
+export const KRILLIONER_ANCHOR: Anchor = { day: 20, month: 11, year: 2026 };
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
 const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 /** Path of the game on the site. */
@@ -192,23 +196,57 @@ export function newModeState(): ModeState {
 }
 
 /**
- * localStorage key of a mode's state.
+ * Two digits of a month or a day of the month.
  *
- * @param mode - The mode.
- * @returns Key such as `krillioner_2026-12-20_rare`: by date, so a new day never reads an old day's record.
+ * @param value - The number.
+ * @returns `01`..`31`.
  */
-export function stateKey(mode: Mode): string {
-  return `${KRILLIONER_ID}_${KRILLIONER_DATE}_${mode}`;
+function pad(value: number): string {
+  return String(value).padStart(2, "0");
 }
 
 /**
- * Older localStorage key of a mode's state for the shown day, or null when it has none.
+ * Calendar date of a day, counted from {@link KRILLIONER_ANCHOR}.
+ *
+ * @param day - Day index.
+ * @returns `YYYY-MM-DD`, such as `2026-12-20` for day 0.
+ */
+export function dateKeyOf(day: number): string {
+  const date = dateSince(KRILLIONER_ANCHOR, day);
+  return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/**
+ * The day to show for a requested day: the newest day when none is asked for, else the asked day kept between day 0
+ * and the newest day.
+ *
+ * @param requested - Day from the address, or undefined.
+ * @returns Day index.
+ */
+export function shownDay(requested?: number): number {
+  return Math.max(0, Math.min(requested ?? KRILLIONER_DAY, KRILLIONER_DAY));
+}
+
+/**
+ * localStorage key of a mode's state on one day.
  *
  * @param mode - The mode.
+ * @param day - Day index.
+ * @returns Key such as `krillioner_2026-12-20_rare`: by date, so a new day never reads an old day's record.
+ */
+export function stateKey(mode: Mode, day: number): string {
+  return `${KRILLIONER_ID}_${dateKeyOf(day)}_${mode}`;
+}
+
+/**
+ * Older localStorage key of a mode's state on one day, or null when it has none.
+ *
+ * @param mode - The mode.
+ * @param day - Day index.
  * @returns `krillioner_day1_rare` for day 0, else null.
  */
-export function legacyStateKey(mode: Mode): string | null {
-  return KRILLIONER_DATE === "2026-12-20" ? `${LEGACY_DAY0_PREFIX}${mode}` : null;
+export function legacyStateKey(mode: Mode, day: number): string | null {
+  return day === 0 ? `${LEGACY_DAY0_PREFIX}${mode}` : null;
 }
 
 /**
@@ -623,11 +661,18 @@ export function scoreAccepted(input: {
     source = "fuzzy";
   }
   if (listed !== undefined) {
-    const step = mode === "rare" ? rareStep(listed.s) : commonStep(listed.s, prompt.answers.map((answer) => answer.s));
+    const step =
+      mode === "rare"
+        ? rareStep(listed.s)
+        : commonStep(
+            listed.s,
+            prompt.answers.map((answer) => answer.s),
+          );
     return close(step, listed.s, listed.c, source);
   }
   const canonical = verdict === undefined || verdict.canonical === "" ? raw : verdict.canonical;
-  const note = verdict?.reason === undefined || verdict.reason === "" ? {} : { note: verdict.reason };
+  const note =
+    verdict?.reason === undefined || verdict.reason === "" ? {} : { note: verdict.reason };
   if (mode === "common") {
     return { ...close(1, verdict?.share ?? null, canonical, source), ...note };
   }
@@ -855,17 +900,19 @@ export interface ModeResult {
  * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
  * @param results - Finished modes, rare first.
  * @param lang - Language of the interface.
+ * @param day - Day index; the newest day when left out.
  * @returns The text.
  */
 export function shareText(
   link: string,
   results: ReadonlyArray<ModeResult>,
   lang: Lang = "ru",
+  day: number = KRILLIONER_DAY,
 ): string {
   return results
     .map(
       (result) =>
-        `${link} #${String(KRILLIONER_DAY)} ${MODE_NAMES[lang][result.mode]} -- ${formatRub(result.bank, " ", lang)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
+        `${link} #${String(day)} ${MODE_NAMES[lang][result.mode]} -- ${formatRub(result.bank, " ", lang)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
     )
     .join("\n\n");
 }
@@ -1024,11 +1071,13 @@ export const KRILLIONER_TABLES: Readonly<Record<Mode, string>> = {
  *
  * @param mode - The mode.
  * @param answers - Answers of the mode.
+ * @param archive - Whether the day was played from the archive, after its own date.
  * @returns The result to send.
  */
 export function tableResultOf(
   mode: Mode,
   answers: ReadonlyArray<Pick<DoneAnswer, "rub">>,
+  archive = false,
 ): DayResult {
-  return { archive: false, cols: null, ms: 0, outcome: "solved", score: bankOf(mode, answers) };
+  return { archive, cols: null, ms: 0, outcome: "solved", score: bankOf(mode, answers) };
 }

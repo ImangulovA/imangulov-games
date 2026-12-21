@@ -70,6 +70,7 @@ import { Route as UPidRouteImport } from './routes/u.$pid'
 import { Route as UFriendsRouteImport } from './routes/u.friends'
 import { Route as USettingsRouteImport } from './routes/u.settings'
 import { Route as UStatsRouteImport } from './routes/u.stats'
+import { Route as PurgatoryKrillionerArchiveRouteImport } from './routes/purgatory_.krillioner_.archive'
 import { Route as PurgatoryKrillionerResultsRouteImport } from './routes/purgatory_.krillioner_.results'
 
 const IndexRoute = IndexRouteImport.update({
@@ -380,6 +381,12 @@ const UStatsRoute = UStatsRouteImport.update({
   path: '/u/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PurgatoryKrillionerArchiveRoute =
+  PurgatoryKrillionerArchiveRouteImport.update({
+    id: '/purgatory_/krillioner_/archive',
+    path: '/purgatory/krillioner/archive',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PurgatoryKrillionerResultsRoute =
   PurgatoryKrillionerResultsRouteImport.update({
     id: '/purgatory_/krillioner_/results',
@@ -449,6 +456,7 @@ export interface FileRoutesByFullPath {
   '/u/settings': typeof USettingsRoute
   '/u/stats': typeof UStatsRoute
   '/kotoryb/': typeof KotorybIndexRoute
+  '/purgatory/krillioner/archive': typeof PurgatoryKrillionerArchiveRoute
   '/purgatory/krillioner/results': typeof PurgatoryKrillionerResultsRoute
 }
 export interface FileRoutesByTo {
@@ -513,6 +521,7 @@ export interface FileRoutesByTo {
   '/u/settings': typeof USettingsRoute
   '/u/stats': typeof UStatsRoute
   '/kotoryb': typeof KotorybIndexRoute
+  '/purgatory/krillioner/archive': typeof PurgatoryKrillionerArchiveRoute
   '/purgatory/krillioner/results': typeof PurgatoryKrillionerResultsRoute
 }
 export interface FileRoutesById {
@@ -578,6 +587,7 @@ export interface FileRoutesById {
   '/u/settings': typeof USettingsRoute
   '/u/stats': typeof UStatsRoute
   '/kotoryb/': typeof KotorybIndexRoute
+  '/purgatory_/krillioner_/archive': typeof PurgatoryKrillionerArchiveRoute
   '/purgatory_/krillioner_/results': typeof PurgatoryKrillionerResultsRoute
 }
 export interface FileRouteTypes {
@@ -644,6 +654,7 @@ export interface FileRouteTypes {
     | '/u/settings'
     | '/u/stats'
     | '/kotoryb/'
+    | '/purgatory/krillioner/archive'
     | '/purgatory/krillioner/results'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -708,6 +719,7 @@ export interface FileRouteTypes {
     | '/u/settings'
     | '/u/stats'
     | '/kotoryb'
+    | '/purgatory/krillioner/archive'
     | '/purgatory/krillioner/results'
   id:
     | '__root__'
@@ -772,6 +784,7 @@ export interface FileRouteTypes {
     | '/u/settings'
     | '/u/stats'
     | '/kotoryb/'
+    | '/purgatory_/krillioner_/archive'
     | '/purgatory_/krillioner_/results'
   fileRoutesById: FileRoutesById
 }
@@ -837,6 +850,7 @@ export interface RootRouteChildren {
   USettingsRoute: typeof USettingsRoute
   UStatsRoute: typeof UStatsRoute
   KotorybIndexRoute: typeof KotorybIndexRoute
+  PurgatoryKrillionerArchiveRoute: typeof PurgatoryKrillionerArchiveRoute
   PurgatoryKrillionerResultsRoute: typeof PurgatoryKrillionerResultsRoute
 }
 
@@ -1269,6 +1283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/purgatory_/krillioner_/archive': {
+      id: '/purgatory_/krillioner_/archive'
+      path: '/purgatory/krillioner/archive'
+      fullPath: '/purgatory/krillioner/archive'
+      preLoaderRoute: typeof PurgatoryKrillionerArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/purgatory_/krillioner_/results': {
       id: '/purgatory_/krillioner_/results'
       path: '/purgatory/krillioner/results'
@@ -1341,6 +1362,7 @@ const rootRouteChildren: RootRouteChildren = {
   USettingsRoute: USettingsRoute,
   UStatsRoute: UStatsRoute,
   KotorybIndexRoute: KotorybIndexRoute,
+  PurgatoryKrillionerArchiveRoute: PurgatoryKrillionerArchiveRoute,
   PurgatoryKrillionerResultsRoute: PurgatoryKrillionerResultsRoute,
 }
 export const routeTree = rootRouteImport

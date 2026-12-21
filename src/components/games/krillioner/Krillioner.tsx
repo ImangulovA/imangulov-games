@@ -7,7 +7,7 @@ import { Loader } from "@/components/games/Loader";
 import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutorial";
 import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
-import { IconBack, IconRules } from "@/design-system/reading-room/Icons";
+import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { useLang } from "@/hooks/use-lang";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
@@ -25,6 +25,7 @@ import {
   PROMPT_SECONDS,
   resumeClock,
   routeOf,
+  shownDay,
   startMode,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState, Pose } from "@/lib/games/krillioner";
@@ -56,6 +57,7 @@ interface SceneAt {
 }
 
 const RU_WORDS = {
+  archive: "Архив",
   about: {
     common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ бесплатен; чем ответ реже, тем больше потеря.`,
     rare: `Чем реже ответ, тем больше денег: от ${formatRub(100, NBSP)} до ${formatRub(1_000_000, NBSP)} за задание.`,
@@ -81,6 +83,7 @@ const RU_WORDS = {
 };
 type Words = typeof RU_WORDS;
 const EN_WORDS: Words = {
+  archive: "Archive",
   about: {
     common: `The bank starts at ${formatRub(COMMON_START, NBSP, "en")}. The most common answer costs nothing; the rarer the answer, the more you lose.`,
     rare: `The rarer the answer, the more money: from ${formatRub(100, NBSP, "en")} to ${formatRub(1_000_000, NBSP, "en")} per prompt.`,
@@ -246,14 +249,23 @@ function Start(props: {
   );
 }
 
+/** Props of {@link Krillioner}. */
+export interface KrillionerProps {
+  /** Day asked for in the address (`?day=N`, from the archive); the newest day when left out. */
+  requestedDay?: number | undefined;
+}
+
 /**
- * «Кто хочет стать криллионером?» in the purgatory: day 1 in two modes, a judge for answers outside the list, the
- * share text and picture at the end.
+ * «Кто хочет стать криллионером?» in the purgatory: one day in two modes, a judge for answers outside the list, the
+ * share text and picture at the end. Days before the newest open from the archive and count as archive plays.
  *
+ * @param props - The day asked for.
  * @returns The game page.
  */
-export function Krillioner(): ReactElement {
-  const query = useQuery(gameDayQuery(KRILLIONER_ID, KRILLIONER_DAY, krillionerDaySchema));
+export function Krillioner(props: KrillionerProps): ReactElement {
+  const dayIndex = shownDay(props.requestedDay);
+  const archive = dayIndex < KRILLIONER_DAY;
+  const query = useQuery(gameDayQuery(KRILLIONER_ID, dayIndex, krillionerDaySchema));
   const { lang } = useLang();
   const words = wordsOf(lang);
   const day = query.data;
@@ -267,11 +279,11 @@ export function Krillioner(): ReactElement {
   useEffect(() => {
     const now = Date.now();
     const load = (mode: Mode): ModeState | null => {
-      const saved = loadModeState(mode);
+      const saved = loadModeState(mode, dayIndex);
       return saved === null ? null : resumeClock(saved, now);
     };
     setStates({ common: load("common"), rare: load("rare") });
-  }, []);
+  }, [dayIndex]);
 
   useEffect(() => {
     if (day !== undefined && states !== null && view === null) {
@@ -314,7 +326,7 @@ export function Krillioner(): ReactElement {
   }, [step]);
 
   const change = (mode: Mode, next: ModeState): void => {
-    saveModeState(mode, next);
+    saveModeState(mode, dayIndex, next);
     const before = states?.[mode]?.answers ?? [];
     const done = next.answers.at(-1);
     if (done !== undefined && next.answers.length === before.length + 1) {
@@ -327,7 +339,10 @@ export function Krillioner(): ReactElement {
     }
     setStates((previous) => (previous === null ? previous : { ...previous, [mode]: next }));
     if (day !== undefined && isFinished(next, day[mode])) {
-      markSolved(mode);
+      // The purgatory hub marks today's play only.
+      if (!archive) {
+        markSolved(mode);
+      }
       show("finish");
     }
   };
@@ -343,7 +358,10 @@ export function Krillioner(): ReactElement {
   const modeState = view === "rare" || view === "common" ? (states?.[view] ?? null) : null;
   const played = day === undefined || states === null ? [] : playedOf(day, states);
   const scene = sceneOf(view ?? "start", states, played);
-  let subtitle = `${words.day} ${String(KRILLIONER_DAY)}`;
+  let subtitle = `${words.day} ${String(dayIndex)}`;
+  if (archive) {
+    subtitle = `${subtitle} · ${words.archive}`;
+  }
   if (view === "rare" || view === "common") {
     subtitle = `${subtitle} · ${MODE_NAMES[lang][view]}`;
   } else if (view === "finish") {
@@ -396,6 +414,8 @@ export function Krillioner(): ReactElement {
       body = (
         <Finish
           day={day}
+          dayIndex={dayIndex}
+          archive={archive}
           states={states}
           played={played}
           onPlay={play}
@@ -446,6 +466,15 @@ export function Krillioner(): ReactElement {
               >
                 <IconRules />
               </Button>
+            ) : null}
+            {view === "start" || view === "finish" ? (
+              <Link
+                className="pb-btn pb-btn--icon kr-navlink"
+                to="/purgatory/krillioner/archive"
+                aria-label={words.archive}
+              >
+                <IconCalendar />
+              </Link>
             ) : null}
             <LangSwitch />
           </div>

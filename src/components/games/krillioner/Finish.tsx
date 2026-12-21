@@ -11,9 +11,8 @@ import { useDayPlace } from "@/hooks/use-results";
 import {
   bankOf,
   canonicalLabel,
+  dateKeyOf,
   formatRub,
-  KRILLIONER_DATE,
-  KRILLIONER_DAY,
   KRILLIONER_PATH,
   KRILLIONER_TABLES,
   MODE_NAMES,
@@ -92,16 +91,17 @@ function stageColors(element: Element): Array<string> {
 }
 
 /**
- * Date of the shown day as the picture names it: «20 декабря», `20 December`.
+ * Date of a day as the picture names it: «20 декабря», `20 December`.
  *
  * @param lang - Language of the picture.
+ * @param dayIndex - Day index.
  * @returns Text.
  */
-function dayDate(lang: Lang): string {
+function dayDate(lang: Lang, dayIndex: number): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru", {
     day: "numeric",
     month: "long",
-  }).format(new Date(`${KRILLIONER_DATE}T12:00:00`));
+  }).format(new Date(`${dateKeyOf(dayIndex)}T12:00:00`));
 }
 
 /**
@@ -112,21 +112,33 @@ function dayDate(lang: Lang): string {
  * @param props.mode - The mode.
  * @param props.state - What the player did.
  * @param props.lang - Language of the interface.
+ * @param props.dayIndex - Day index.
+ * @param props.archive - Whether the day is played from the archive.
  * @returns The line.
  */
-function TablePlace(props: { mode: Mode; state: Readonly<ModeState>; lang: Lang }): ReactElement {
-  const { mode, state, lang } = props;
+function TablePlace(props: {
+  mode: Mode;
+  state: Readonly<ModeState>;
+  lang: Lang;
+  dayIndex: number;
+  archive: boolean;
+}): ReactElement {
+  const { mode, state, lang, dayIndex, archive } = props;
   const place = useDayPlace(
     KRILLIONER_TABLES[mode],
-    KRILLIONER_DAY,
-    tableResultOf(mode, state.answers),
+    dayIndex,
+    tableResultOf(mode, state.answers, archive),
   );
   const text = place === null ? null : placeLine(place, lang === "en", ordinal);
   return (
     <p className="kr-streak">
       {text}
       {text === null ? null : " · "}
-      <Link className="kr-link" to="/purgatory/krillioner/results" search={{ mode }}>
+      <Link
+        className="kr-link"
+        to="/purgatory/krillioner/results"
+        search={{ day: archive ? dayIndex : undefined, mode }}
+      >
         {wordsOf(lang).table}
       </Link>
     </p>
@@ -141,6 +153,8 @@ function TablePlace(props: { mode: Mode; state: Readonly<ModeState>; lang: Lang 
  * @param props.day - The day.
  * @param props.state - What the player did.
  * @param props.lang - Language of the interface.
+ * @param props.dayIndex - Day index.
+ * @param props.archive - Whether the day is played from the archive.
  * @returns The block.
  */
 function ModeTable(props: {
@@ -148,8 +162,10 @@ function ModeTable(props: {
   day: Readonly<KrillionerDay>;
   state: Readonly<ModeState>;
   lang: Lang;
+  dayIndex: number;
+  archive: boolean;
 }): ReactElement {
-  const { mode, day, state, lang } = props;
+  const { mode, day, state, lang, dayIndex, archive } = props;
   const words = wordsOf(lang);
   const name = MODE_NAMES[lang][mode];
   const bank = bankOf(mode, state.answers);
@@ -164,7 +180,7 @@ function ModeTable(props: {
           <Flap text={formatRub(bank, NBSP, lang)} />
         </p>
         <p className="pb-body kr-krill-title">{titleOf(mode, bank, lang)}</p>
-        <TablePlace mode={mode} state={state} lang={lang} />
+        <TablePlace mode={mode} state={state} lang={lang} dayIndex={dayIndex} archive={archive} />
       </div>
       <div className="kr-tablewrap" tabIndex={0} aria-label={`${words.answers}: ${name}`}>
         <table className="kr-table kr-table--fit kr-krill-table">
@@ -218,6 +234,10 @@ function ModeTable(props: {
 
 export interface FinishProps {
   day: Readonly<KrillionerDay>;
+  /** Day index. */
+  dayIndex: number;
+  /** Whether the day is played from the archive, after its own date. */
+  archive: boolean;
   /** States of both modes; null for a mode not started. */
   states: Readonly<Record<Mode, ModeState | null>>;
   /** Finished modes, rare first. */
@@ -236,7 +256,7 @@ export interface FinishProps {
  * @returns The finish screen.
  */
 export function Finish(props: FinishProps): ReactElement {
-  const { day, states, played, onPlay, onAnnounce } = props;
+  const { day, dayIndex, archive, states, played, onPlay, onAnnounce } = props;
   const { lang } = useLang();
   const words = wordsOf(lang);
   const holder = useRef<HTMLDivElement>(null);
@@ -258,7 +278,15 @@ export function Finish(props: FinishProps): ReactElement {
       {results.map((result) => {
         const state = states[result.mode];
         return state === null ? null : (
-          <ModeTable key={result.mode} mode={result.mode} day={day} state={state} lang={lang} />
+          <ModeTable
+            key={result.mode}
+            mode={result.mode}
+            day={day}
+            state={state}
+            lang={lang}
+            dayIndex={dayIndex}
+            archive={archive}
+          />
         );
       })}
       {left.map((mode) => (
@@ -284,6 +312,7 @@ export function Finish(props: FinishProps): ReactElement {
               steps: result.answers.map((answer) => answer.step),
             })),
             lang,
+            dayIndex,
           )
         }
         label={words.copy}
@@ -318,7 +347,7 @@ export function Finish(props: FinishProps): ReactElement {
           krillionerCard({
             answers: withAnswers,
             colors,
-            date: dayDate(lang),
+            date: dayDate(lang, dayIndex),
             day,
             lang,
             played: results,

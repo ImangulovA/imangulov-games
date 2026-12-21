@@ -30,16 +30,17 @@ const verdictSchema = z.object({
 const solvedSchema = z.record(z.string(), z.unknown());
 
 /**
- * Reads the saved state of a mode; a missing or broken record reads as null.
+ * Reads the saved state of a mode on one day; a missing or broken record reads as null.
  *
  * @param mode - The mode.
+ * @param day - Day index.
  * @returns The state or null.
  */
-export function loadModeState(mode: Mode): ModeState | null {
+export function loadModeState(mode: Mode, day: number): ModeState | null {
   try {
-    const legacy = legacyStateKey(mode);
+    const legacy = legacyStateKey(mode, day);
     const saved =
-      window.localStorage.getItem(stateKey(mode)) ??
+      window.localStorage.getItem(stateKey(mode, day)) ??
       (legacy === null ? null : window.localStorage.getItem(legacy));
     if (saved === null) {
       return null;
@@ -52,14 +53,15 @@ export function loadModeState(mode: Mode): ModeState | null {
 }
 
 /**
- * Saves the state of a mode; a full or blocked storage is skipped.
+ * Saves the state of a mode on one day; a full or blocked storage is skipped.
  *
  * @param mode - The mode.
+ * @param day - Day index.
  * @param state - The state.
  */
-export function saveModeState(mode: Mode, state: Readonly<ModeState>): void {
+export function saveModeState(mode: Mode, day: number, state: Readonly<ModeState>): void {
   try {
-    window.localStorage.setItem(stateKey(mode), JSON.stringify(state));
+    window.localStorage.setItem(stateKey(mode, day), JSON.stringify(state));
   } catch {
     /* Storage is full or blocked: the game goes on without saving. */
   }

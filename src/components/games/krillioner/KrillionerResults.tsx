@@ -15,7 +15,7 @@ import { gameDayQuery } from "@/lib/games/day-data";
 import {
   formatRub,
   isFinished,
-  KRILLIONER_DATE,
+  dateKeyOf,
   KRILLIONER_DAY,
   KRILLIONER_ID,
   KRILLIONER_NAMES,
@@ -34,7 +34,6 @@ import { GAME_COLOR } from "./colors";
 import { loadModeState } from "./net";
 
 const NBSP = "\u00A0";
-const DAY_MS = 86_400_000;
 
 const MODE_GROUP: Readonly<Record<Lang, string>> = { en: "Mode", ru: "Режим" };
 const SCORE_LABEL: Readonly<Record<Lang, string>> = { en: "Money", ru: "Сумма" };
@@ -61,15 +60,13 @@ function tableGame(mode: Mode, lang: Lang): ResultsGame {
 }
 
 /**
- * Calendar date of a day: day {@link KRILLIONER_DAY} is {@link KRILLIONER_DATE}, one day apart each.
+ * Calendar date of a day (`dateKeyOf`).
  *
  * @param day - Day index.
  * @returns Noon of that day.
  */
 function dateOfDay(day: number): Date {
-  return new Date(
-    new Date(`${KRILLIONER_DATE}T12:00:00`).getTime() - (KRILLIONER_DAY - day) * DAY_MS,
-  );
+  return new Date(`${dateKeyOf(day)}T12:00:00`);
 }
 
 /** Props of {@link KrillionerResults}. */
@@ -98,7 +95,7 @@ export function KrillionerResults(props: KrillionerResultsProps): ReactElement {
   // Read after mounting: the saved state lives in this browser only.
   const [saved, setSaved] = useState<{ state: ModeState | null } | null>(null);
   useEffect(() => {
-    setSaved({ state: loadModeState(mode) });
+    setSaved({ state: loadModeState(mode, KRILLIONER_DAY) });
   }, [mode]);
   const state = saved?.state ?? null;
   const [filter, setFilter] = useState<ResultsFilter>("all");
