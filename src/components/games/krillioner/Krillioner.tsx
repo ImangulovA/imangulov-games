@@ -70,6 +70,9 @@ const RU_WORDS = {
   play: "Играть",
   results: "Итоги",
   retry: "Загрузить ещё раз",
+  /** First on the start screen in both languages (Amal, 2026-12-21). */
+  robots:
+    "Пока в игре не так много настоящих людей, поэтому распределение догадок оценивают судьи-роботы. Надеемся, скоро это изменится!",
   rules: [
     "Ответов можно вводить сколько угодно: засчитывается первый принятый.",
     "Ответ не из списка проверит судья.",
@@ -96,6 +99,8 @@ const EN_WORDS: Words = {
   play: "Play",
   results: "Results",
   retry: "Load again",
+  robots:
+    "There are not many real players yet, so robot judges estimate how the guesses spread. We hope that changes soon!",
   rules: [
     "Type as many answers as you like: the first accepted one counts.",
     "A judge checks answers off our list.",
@@ -211,6 +216,7 @@ function Start(props: {
   const words = wordsOf(lang);
   return (
     <div className="kr-stack">
+      <p className="pb-body kr-krill-warning">{words.robots}</p>
       {words.warning === "" ? null : <p className="pb-body kr-krill-warning">{words.warning}</p>}
       <ul className="pb-body kr-krill-rules">
         <li>{words.prompts(day.rare.length, PROMPT_SECONDS)}</li>

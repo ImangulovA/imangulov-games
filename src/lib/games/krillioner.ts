@@ -84,9 +84,14 @@ const ENDINGS: ReadonlyArray<string> = [
   "ы",
 ].toSorted((left, right) => right.length - left.length);
 const STEM_MIN = 5;
-const BARS = "▁▂▃▄▅▆▇█";
-const BAR_LEVELS = 8;
-const MISS_BAR = "·";
+/** Squares of the share text, top of the ladder first (Amal, 2026-12-21): `[lowest step, square]`. */
+const SQUARES: ReadonlyArray<readonly [number, string]> = [
+  [14, "🟩"],
+  [10, "🟨"],
+  [6, "🟧"],
+  [1, "🟥"],
+];
+const MISS_SQUARE = "⬜";
 const PERCENT = 100;
 const FUZZY_SHORT = 4;
 const FUZZY_MEDIUM = 8;
@@ -814,16 +819,15 @@ export function titleOf(mode: Mode, bank: number, lang: Lang = "ru"): string {
 }
 
 /**
- * Bar of one prompt in the share text: step 0 = `·`, steps 1..15 -> `▁..█` by `ceil(step x 8 / 15)`.
+ * Square of one prompt in the share text, counted from the top of the ladder (Amal, 2026-12-21): the top two steps
+ * (14-15) green, places 3-6 from the top (steps 10-13) yellow, places 7-10 (steps 6-9) orange, places 11-15
+ * (steps 1-5) red, no step (timeout or refused answer) grey.
  *
  * @param step - Step 0..15.
- * @returns One character.
+ * @returns One square.
  */
 export function stepBar(step: number): string {
-  if (step <= 0) {
-    return MISS_BAR;
-  }
-  return BARS[Math.ceil((step * BAR_LEVELS) / TOP_STEP) - 1] ?? MISS_BAR;
+  return SQUARES.find(([lowest]) => step >= lowest)?.[1] ?? MISS_SQUARE;
 }
 
 /**
@@ -895,7 +899,7 @@ export interface ModeResult {
 
 /**
  * The text to copy (PURGATORY_PLAN § 2.1): per finished mode a line with the link, day, mode and result, then a
- * line of bars; both modes in one message when both are played.
+ * line of squares; both modes in one message when both are played.
  *
  * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
  * @param results - Finished modes, rare first.

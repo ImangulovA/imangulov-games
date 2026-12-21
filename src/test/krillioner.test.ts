@@ -134,11 +134,9 @@ describe("krillioner titles", () => {
 });
 
 describe("krillioner share text", () => {
-  it("draws the bars of DESIGN § 2", () => {
-    expect([6, 8, 10, 4, 7, 9, 11].map((step) => stepBar(step)).join("")).toBe("▄▅▆▃▄▅▆");
-    expect(stepBar(0)).toBe("·");
-    expect(stepBar(1)).toBe("▁");
-    expect(stepBar(15)).toBe("█");
+  it("draws squares from the top of the ladder", () => {
+    expect([15, 14, 13, 10, 9, 6, 5, 1].map((step) => stepBar(step)).join("")).toBe("🟩🟩🟨🟨🟧🟧🟥🟥");
+    expect(stepBar(0)).toBe("⬜");
   });
 
   it("puts both modes in one message", () => {
@@ -147,8 +145,8 @@ describe("krillioner share text", () => {
       { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
     ]);
     expect(text).toBe(
-      "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n▄▅▆▃▄▅▆\n\n" +
-        "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n██▇▆▄█·",
+      "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n🟧🟧🟨🟥🟧🟧🟨\n\n" +
+        "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n🟩🟩🟨🟨🟧🟩⬜",
     );
   });
 
@@ -450,7 +448,7 @@ describe("krillioner in English", () => {
         [{ bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] }],
         "en",
       ),
-    ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n▄▅▆▃▄▅▆");
+    ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n🟧🟧🟨🟥🟧🟧🟨");
   });
 
   it("accepts English answers with the same shares in both languages", () => {

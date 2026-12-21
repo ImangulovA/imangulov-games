@@ -4233,7 +4233,7 @@ a.kr-devlog__tag:hover {
 @container (min-width: 700px) {
   .kr-krill-card:has(.kr-krill-play) {
     align-self: flex-start;
-    max-width: 560px;
+    max-width: 440px;
   }
   .kr-krill-play .kr-krill-clock {
     font-size: var(--pb-fs-question-web);
@@ -4241,6 +4241,53 @@ a.kr-devlog__tag:hover {
   }
   .kr-krill-play .kr-krill-prompt {
     font-size: var(--pb-fs-question);
+  }
+}
+/* Wide screens, a smaller card still (Amal, 2026-12-21: the backdrop should show more): narrower, tighter padding
+   and smaller type on the start, prompt and reveal cards; the field and buttons keep 40px for the pointer. */
+@container (min-width: 700px) {
+  .kr-krill-card {
+    align-self: flex-start;
+    max-width: 440px;
+    gap: var(--pb-space-2);
+    padding: var(--pb-space-3);
+    border-radius: var(--pb-r-md);
+    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+  }
+  .kr-krill-card .pb-body,
+  .kr-krill-card .pb-status,
+  .kr-krill-card .pb-label,
+  .kr-krill-status {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .kr-krill-play,
+  .kr-krill-reveal {
+    gap: var(--pb-space-2);
+  }
+  .kr-krill-play .kr-krill-clock {
+    font-size: 24px;
+  }
+  .kr-krill-play .kr-krill-prompt,
+  .kr-krill-reveal .kr-krill-reveal__answer {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .kr-krill-reveal .kr-krill-reveal__money {
+    font-size: 26px;
+  }
+  .kr-krill-play .kr-input {
+    min-height: 40px;
+    font-size: 16px;
+  }
+  .kr-krill-card .pb-btn--primary {
+    height: 40px;
+    padding: 0 var(--pb-space-4);
+    font-size: 15px;
+    box-shadow: none;
+  }
+  .kr-krill-mode {
+    padding: var(--pb-space-2) var(--pb-space-3);
   }
   .kr-krill-play .kr-field > label {
     position: absolute;
