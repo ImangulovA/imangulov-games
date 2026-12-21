@@ -3784,9 +3784,9 @@ a.kr-devlog__tag:hover {
   translate: -50% 0;
   transition: bottom var(--kr-ms) cubic-bezier(0.6, 0, 0.2, 1);
 }
-/* At the start the chair stands in the drawn contestant's chair, further back on the set: castors 123 units up. */
+/* At the start the chair stands in the drawn contestant's chair, further back on the set: castors 90 units up. */
 .kr-krill-stage[data-desk="true"] .kr-krill-chair {
-  bottom: calc(100cqh * 123 / 560);
+  bottom: calc(100cqh * 90 / 560);
 }
 .kr-krill-chair__jet {
   transform: translateX(0);

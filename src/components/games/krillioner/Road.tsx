@@ -20,7 +20,7 @@ const TILE_WIDTH = 2096;
 const OVERLAP = 160;
 const PANEL = 2240;
 /** The empty contestant's chair facing the host, where the shrimp starts (Amal, 2026-12-20). */
-const START = 1256;
+const START = 1193;
 const FINISH_IN_PANEL = 1850;
 
 const TILES: ReadonlyArray<string> = [
