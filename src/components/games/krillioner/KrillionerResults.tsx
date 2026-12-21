@@ -192,7 +192,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
       ) : (
         <Link
           className="pb-btn pb-btn--icon"
-          to="/purgatory/krillioner/results"
+          to="/krillioner/results"
           search={{ day: to === today ? undefined : to, mode }}
           aria-label={label}
         >
@@ -211,7 +211,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
               onClick={() => {
                 void navigate({
                   search: { day: day === today ? undefined : day, mode: each },
-                  to: "/purgatory/krillioner/results",
+                  to: "/krillioner/results",
                 });
               }}
             >
@@ -230,7 +230,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
           <div className="kr-card">
             <p className="pb-body">{words.locked}</p>
             <div className="kr-row">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/purgatory/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
                 {words.play}
               </Link>
             </div>
@@ -269,7 +269,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
               <h1 className="pb-title">{words?.title}</h1>
             </div>
             <div className="kr-page__tools">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/purgatory/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
                 {words?.today}
               </Link>
               <LangSwitch />

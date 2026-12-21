@@ -6,6 +6,7 @@ import battleships from "@/design-system/reading-room/assets/battleships.webp";
 import kakuro from "@/assets/mascots/kakuro-good.webp";
 import kotoryb from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import krugozor from "@/design-system/reading-room/assets/krugozor.webp";
+import krillioner from "@/assets/krillioner/shrimp-joy.webp";
 import kudaLetim from "@/design-system/reading-room/assets/kuda-letim.webp";
 import trainTracks from "@/design-system/reading-room/assets/train-tracks.webp";
 // Stand-in until Troix gets its own card illustration: the mascot's good pose (art: Tatiana Pridchenko).
@@ -15,6 +16,7 @@ import nurikabe from "@/assets/mascots/nurikabe-good.webp";
 // Stand-in until the card has its own clay illustration: the calm pose of the prototype's mascot.
 import starBattle from "@/assets/mascots/star-battle-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
+import { KRILLIONER_ANCHOR, KRILLIONER_NAMES, KRILLIONER_PATH } from "@/lib/games/krillioner";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
 
@@ -35,7 +37,30 @@ export type GameRoute =
   | "/kakuro"
   | "/ru-anagram-daily"
   | "/anagram-daily"
-  | "/akari";
+  | "/akari"
+  | typeof KRILLIONER_PATH;
+
+/** Kind of game, shown on its card and used by the hub filter and the «Мои игры» checklist. */
+export type GameTag = "logic" | "word" | "trivia";
+
+/** Kinds in the order of the filter. */
+export const GAME_TAGS: ReadonlyArray<GameTag> = ["logic", "word", "trivia"];
+
+/** Words of each kind: one game on its card, the group in the filter, the checklist button. */
+export const TAG_WORDS: Readonly<
+  Record<Lang, Readonly<Record<GameTag, { card: string; group: string; add: string }>>>
+> = {
+  en: {
+    logic: { add: "Add logic games", card: "logic", group: "Logic" },
+    trivia: { add: "Add trivia games", card: "trivia", group: "Trivia" },
+    word: { add: "Add word games", card: "word", group: "Word" },
+  },
+  ru: {
+    logic: { add: "Добавить логические", card: "логическая", group: "Логические" },
+    trivia: { add: "Добавить тривию", card: "тривия", group: "Тривия" },
+    word: { add: "Добавить словесные", card: "словесная", group: "Словесные" },
+  },
+};
 
 /** One game of the hub. */
 export interface HubGame {
@@ -61,6 +86,8 @@ export interface HubGame {
   local: boolean;
   /** Address of the game's prototype here, or null when it only exists on the live site. */
   route: GameRoute | null;
+  /** Kinds of the game; a game can be of several. */
+  tags: ReadonlyArray<GameTag>;
   /** Name and line of the English interface, for the games in `EN_GAMES` (`src/lib/lang.ts`). */
   en?: { name: string; tagline: string };
 }
@@ -74,13 +101,36 @@ const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 /** Games of the hub, in the order of the original site. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
   {
+    anchor: KRILLIONER_ANCHOR,
+    archive: "archive",
+    // The blue of the studio, as on the game's own pages (`src/components/games/krillioner/colors.ts`).
+    color: "var(--pb-game-kuda-letim)",
+    id: "krillioner",
+    tags: ["trivia"],
+    // The shrimp contestant of the game's studio (art: Tatiana Pridchenko).
+    illustration: krillioner,
+    isNew: true,
+    local: false,
+    en: {
+      name: KRILLIONER_NAMES.en,
+      tagline:
+        "A timed poll: one mode pays for the rarest answer, the other for the most common one.",
+    },
+    name: KRILLIONER_NAMES.ru,
+    path: `${KRILLIONER_PATH}/`,
+    route: KRILLIONER_PATH,
+    tagline:
+      "Опрос на время: в одном режиме платят за самый редкий ответ, в другом за самый частый.",
+  },
+  {
     anchor: AKARI_ANCHOR,
     archive: "archive",
     color: "var(--pb-game-akari)",
     id: "akari",
+    tags: ["logic"],
     // Stand-in until the game has its own clay illustration.
     illustration: akariGood,
-    isNew: true,
+    isNew: false,
     local: false,
     en: {
       name: "Akari",
@@ -96,8 +146,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-krugozor)",
     id: "krugozor",
+    tags: ["trivia"],
     illustration: krugozor,
-    isNew: true,
+    isNew: false,
     local: false,
     name: "Кругозор",
     path: "/krugozor/",
@@ -109,8 +160,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-kuda-letim)",
     id: "kuda-letim",
+    tags: ["word", "trivia"],
     illustration: kudaLetim,
-    isNew: true,
+    isNew: false,
     local: false,
     name: "Куда летим?",
     path: "/destination_unknown/",
@@ -122,8 +174,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-akrosstih)",
     id: "akrosstih",
+    tags: ["word", "trivia"],
     illustration: akrosstih,
-    isNew: true,
+    isNew: false,
     local: false,
     name: "Акросстих",
     path: "/acrosstikh/",
@@ -136,8 +189,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-troix)",
     id: "troix",
+    tags: ["logic"],
     illustration: troix,
-    isNew: true,
+    isNew: false,
     local: false,
     en: {
       name: "Troix",
@@ -153,8 +207,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-nurikabe)",
     id: "nurikabe",
+    tags: ["logic"],
     illustration: nurikabe,
-    isNew: true,
+    isNew: false,
     local: false,
     en: {
       name: "Nurikabe",
@@ -171,8 +226,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-star-battle)",
     id: "star-battle",
+    tags: ["logic"],
     illustration: starBattle,
-    isNew: true,
+    isNew: false,
     local: false,
     en: {
       name: "Star Battle",
@@ -188,8 +244,9 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-kakuro)",
     id: "kakuro",
+    tags: ["logic"],
     illustration: kakuro,
-    isNew: true,
+    isNew: false,
     local: false,
     en: {
       name: "Kakuro",
@@ -205,6 +262,7 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-train-tracks)",
     id: "train-tracks",
+    tags: ["logic"],
     illustration: trainTracks,
     isNew: false,
     local: false,
@@ -222,6 +280,7 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-battleships)",
     id: "battleships",
+    tags: ["logic"],
     illustration: battleships,
     isNew: false,
     local: false,
@@ -239,6 +298,7 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "archive",
     color: "var(--pb-game-kotoryb)",
     id: "kotoryb",
+    tags: ["trivia"],
     illustration: kotoryb,
     isNew: false,
     local: true,
@@ -252,6 +312,7 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "#archive",
     color: "var(--pb-game-anagramma)",
     id: "anagramma",
+    tags: ["word"],
     illustration: anagramma,
     isNew: false,
     local: false,
@@ -265,6 +326,7 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     archive: "#archive",
     color: "var(--pb-game-anagramma)",
     id: "anagram-daily",
+    tags: ["word"],
     illustration: anagramma,
     isNew: false,
     local: false,
@@ -302,4 +364,47 @@ export function hubGame(id: string): HubGame {
     throw new Error(`Unknown game: ${id}`);
   }
   return game;
+}
+
+/**
+ * The kinds the given games have, in the filter's order; a kind no game has is left out.
+ *
+ * @param games - Games on the page.
+ * @returns Their kinds.
+ */
+export function tagsOf(games: ReadonlyArray<Pick<HubGame, "tags">>): Array<GameTag> {
+  return GAME_TAGS.filter((tag) => games.some((game) => game.tags.includes(tag)));
+}
+
+/**
+ * The games of one kind, or all of them when no kind is picked.
+ *
+ * @param games - Games on the page.
+ * @param tag - Picked kind, or null for all.
+ * @returns The games of that kind, in the same order.
+ */
+export function gamesOfTag<T extends Pick<HubGame, "tags">>(
+  games: ReadonlyArray<T>,
+  tag: GameTag | null,
+): Array<T> {
+  return tag === null ? [...games] : games.filter((game) => game.tags.includes(tag));
+}
+
+/**
+ * Ticks every game of one kind on top of the ticked ones.
+ *
+ * @param ticked - Ids ticked now.
+ * @param games - Games of the checklist.
+ * @param tag - Kind to add.
+ * @returns Ticked ids, the kind's games added at the end.
+ */
+export function withTag(
+  ticked: ReadonlyArray<string>,
+  games: ReadonlyArray<Pick<HubGame, "id" | "tags">>,
+  tag: GameTag,
+): Array<string> {
+  const added = games.flatMap((game) =>
+    game.tags.includes(tag) && !ticked.includes(game.id) ? [game.id] : [],
+  );
+  return [...ticked, ...added];
 }

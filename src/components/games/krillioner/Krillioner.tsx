@@ -62,7 +62,7 @@ const RU_WORDS = {
     common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ бесплатен; чем ответ реже, тем больше потеря.`,
     rare: `Чем реже ответ, тем больше денег: от ${formatRub(100, NBSP)} до ${formatRub(1_000_000, NBSP)} за задание.`,
   },
-  back: "Чистилище",
+  back: "Все игры",
   day: "День",
   failed: "Задания не загрузились.",
   howTo: "Как играть",
@@ -91,7 +91,7 @@ const EN_WORDS: Words = {
     common: `The bank starts at ${formatRub(COMMON_START, NBSP, "en")}. The most common answer costs nothing; the rarer the answer, the more you lose.`,
     rare: `The rarer the answer, the more money: from ${formatRub(100, NBSP, "en")} to ${formatRub(1_000_000, NBSP, "en")} per prompt.`,
   },
-  back: "Purgatory",
+  back: "All games",
   day: "Day",
   failed: "The prompts did not load.",
   howTo: "How to play",
@@ -262,7 +262,7 @@ export interface KrillionerProps {
 }
 
 /**
- * «Кто хочет стать криллионером?» in the purgatory: one day in two modes, a judge for answers outside the list, the
+ * «Кто хочет стать криллионером?»: one day in two modes, a judge for answers outside the list, the
  * share text and picture at the end. Days before the newest open from the archive and count as archive plays.
  *
  * @param props - The day asked for.
@@ -345,7 +345,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     }
     setStates((previous) => (previous === null ? previous : { ...previous, [mode]: next }));
     if (day !== undefined && isFinished(next, day[mode])) {
-      // The purgatory hub marks today's play only.
+      // The solved marks count today's play only.
       if (!archive) {
         markSolved(mode);
       }
@@ -452,7 +452,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
           {words.skip}
         </a>
         <header className="kr-krill-top">
-          <Link className="pb-btn pb-btn--ghost kr-krill-back" to="/purgatory">
+          <Link className="pb-btn pb-btn--ghost kr-krill-back" to="/">
             <IconBack />
             {words.back}
           </Link>
@@ -476,7 +476,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
             {view === "start" || view === "finish" ? (
               <Link
                 className="pb-btn pb-btn--icon kr-navlink"
-                to="/purgatory/krillioner/archive"
+                to="/krillioner/archive"
                 aria-label={words.archive}
               >
                 <IconCalendar />

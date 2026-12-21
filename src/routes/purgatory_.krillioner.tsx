@@ -1,42 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import type { ReactElement } from "react";
-
-import { Krillioner } from "@/components/games/krillioner/Krillioner";
-import { daySearchSchema } from "@/lib/game/calendar";
-import { pageText } from "@/lib/lang";
-
-const RU_TEXT = {
-  description:
-    "Назовите ответ, который дают редко: чем меньше игроков так ответили, тем больше денег.",
-  title: "Кто хочет стать криллионером? · Чистилище",
-};
-const EN_TEXT = {
-  description:
-    "Give an answer few people give: the fewer players say the same, the more money it pays.",
-  title: "Who Wants to Be a Krillioner? · Purgatory",
-};
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 /**
- * The game on the day of the address: `?day=N` opens a day from the archive, no day opens the newest.
- *
- * @returns The game page.
+ * Old address of the game from the time the game lived in the purgatory: sends to the new address, keeping the search.
  */
-function GameRoute(): ReactElement {
-  const { day } = Route.useSearch();
-  return <Krillioner key={day ?? "today"} requestedDay={day} />;
-}
-
 export const Route = createFileRoute("/purgatory_/krillioner")({
-  component: GameRoute,
-  head: ({ match }) => {
-    const text = pageText(match.context.storedLang, RU_TEXT, EN_TEXT);
-    return {
-      meta: [
-        { title: text.title },
-        { content: text.description, name: "description" },
-        { content: "noindex", name: "robots" },
-      ],
-    };
+  beforeLoad: ({ search }) => {
+    // eslint-disable-next-line @typescript-eslint/only-throw-error -- TanStack redirects are thrown.
+    throw redirect({ replace: true, search, to: "/krillioner" });
   },
-  validateSearch: daySearchSchema,
 });

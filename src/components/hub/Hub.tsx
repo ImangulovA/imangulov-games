@@ -19,7 +19,9 @@ import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
 import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
-import { HUB_GAMES, LIVE_SITE, localGame } from "@/lib/hub/games";
+import { withKrillionerDays } from "@/components/games/krillioner/hub-days";
+import { gamesOfTag, HUB_GAMES, LIVE_SITE, localGame, TAG_WORDS, tagsOf } from "@/lib/hub/games";
+import type { GameTag } from "@/lib/hub/games";
 import { completedToday, hubShareText } from "@/lib/hub/share";
 import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
@@ -49,7 +51,9 @@ const WORDS = {
   en: {
     analyticsOff: "Usage statistics are off, turn on",
     analyticsOn: "Do not collect usage statistics",
+    allKinds: "All",
     copied: "Results copied.",
+    kinds: "Which games to show",
     fullDate: new Intl.DateTimeFormat("en-GB", DATE_PARTS),
     lead: "New puzzles every day. Play without signing up, or create an account to keep your stats and progress on all your devices.",
     loading: "Loading…",
@@ -64,7 +68,9 @@ const WORDS = {
   ru: {
     analyticsOff: "Статистика выключена, включить",
     analyticsOn: "Не собирать статистику",
+    allKinds: "Все",
     copied: "Результаты скопированы.",
+    kinds: "Какие игры показать",
     fullDate: new Intl.DateTimeFormat("ru-RU", DATE_PARTS),
     lead: "",
     loading: "Загрузка…",
@@ -121,7 +127,7 @@ export function Hub(): ReactElement {
 
   useEffect(() => {
     const refresh = (): void => {
-      setProgress(loadProgress());
+      setProgress(withKrillionerDays(loadProgress(), lang));
     };
     refresh();
     window.addEventListener("focus", refresh);
@@ -132,7 +138,7 @@ export function Hub(): ReactElement {
       window.removeEventListener("storage", refresh);
       window.removeEventListener(SYNCED_EVENT, refresh);
     };
-  }, []);
+  }, [lang]);
   const today = now === null ? null : currentDay(now);
 
   // «Мои игры»: only for players who have played some games often enough, and only when that is not every game.
@@ -155,8 +161,15 @@ export function Hub(): ReactElement {
     (auto.length > 0 || prefs.added.some((id) => games.some((game) => game.id === id))) &&
     mine.length > 0;
   const short = canShort && prefs.on;
-  const shownGames = short ? games.filter((game) => mine.includes(game.id)) : games;
-  const otherGames = short ? games.filter((game) => !mine.includes(game.id)) : [];
+  // The kind filter shows every game of the kind, whether or not it is in «Мои игры».
+  const [pickedTag, setPickedTag] = useState<GameTag | null>(null);
+  const kinds = tagsOf(games);
+  const tag = pickedTag !== null && kinds.includes(pickedTag) ? pickedTag : null;
+  const listed = short && tag === null;
+  const shownGames = listed
+    ? games.filter((game) => mine.includes(game.id))
+    : gamesOfTag(games, tag);
+  const otherGames = listed ? games.filter((game) => !mine.includes(game.id)) : [];
   const shortWords = SHORTLIST_WORDS[lang];
 
   const completed =
@@ -166,7 +179,9 @@ export function Hub(): ReactElement {
     if (player === null || now === null) {
       return;
     }
-    const text = hubShareText(completedToday(player, loadProgress(), now, lang));
+    const text = hubShareText(
+      completedToday(player, withKrillionerDays(loadProgress(), lang), now, lang),
+    );
     if (text === "") {
       return;
     }
@@ -249,6 +264,24 @@ export function Hub(): ReactElement {
           ) : null}
           {ready && today !== null ? (
             <>
+              {kinds.length > 1 ? (
+                <div className="pb-chip-group" role="group" aria-label={words.kinds}>
+                  {[null, ...kinds].map((kind) => (
+                    <button
+                      key={kind ?? "all"}
+                      type="button"
+                      className="pb-chip kr-chip-filter"
+                      aria-pressed={tag === kind}
+                      onClick={() => {
+                        setPickedTag(kind);
+                        setMoreOpen(false);
+                      }}
+                    >
+                      {kind === null ? words.allKinds : TAG_WORDS[lang][kind].group}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <ul className="kr-hub__grid">
                 {shownGames.map((game) => (
                   <GameCard
@@ -262,7 +295,7 @@ export function Hub(): ReactElement {
                   />
                 ))}
               </ul>
-              {short ? (
+              {listed ? (
                 <>
                   {moreOpen && otherGames.length > 0 ? (
                     <section id="hub-more" className="kr-stack" aria-labelledby="hub-more-title">

@@ -36,13 +36,9 @@ describe("purgatory", () => {
     }
   });
 
-  it("opens games with a route in the app and keeps them off the main hub", () => {
-    const routed = PURGATORY_GAMES.filter((each) => each.route !== undefined);
-    expect(routed.map((game) => purgatoryPath(game))).toEqual(["/purgatory/krillioner"]);
-    for (const game of routed) {
-      expect(existsSync(path.join(PUBLIC, `${purgatoryPath(game)}.html`))).toBe(false);
-      expect(HUB_GAMES.some((hub) => hub.id === game.id)).toBe(false);
-    }
+  it("moved «Кто хочет стать криллионером?» to the main hub", () => {
+    expect(PURGATORY_GAMES.some((each) => each.id === "krillioner")).toBe(false);
+    expect(HUB_GAMES.find((hub) => hub.id === "krillioner")?.route).toBe("/krillioner");
     expect(solvedCount('{"rare":1,"common":1}')).toBe(2);
   });
 });

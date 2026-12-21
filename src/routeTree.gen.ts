@@ -18,6 +18,7 @@ import { Route as Destination_unknownRouteImport } from './routes/destination_un
 import { Route as DevlogRouteImport } from './routes/devlog'
 import { Route as InspirationsRouteImport } from './routes/inspirations'
 import { Route as KakuroRouteImport } from './routes/kakuro'
+import { Route as KrillionerRouteImport } from './routes/krillioner'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as NurikabeRouteImport } from './routes/nurikabe'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
@@ -47,6 +48,8 @@ import { Route as KotorybIndexRouteImport } from './routes/kotoryb/index'
 import { Route as KotorybArchiveRouteImport } from './routes/kotoryb/archive'
 import { Route as KotorybResultsRouteImport } from './routes/kotoryb/results'
 import { Route as KotorybStatsRouteImport } from './routes/kotoryb/stats'
+import { Route as KrillionerArchiveRouteImport } from './routes/krillioner_.archive'
+import { Route as KrillionerResultsRouteImport } from './routes/krillioner_.results'
 import { Route as KrugozorArchiveRouteImport } from './routes/krugozor_.archive'
 import { Route as KrugozorResultsRouteImport } from './routes/krugozor_.results'
 import { Route as KrugozorStatsRouteImport } from './routes/krugozor_.stats'
@@ -116,6 +119,11 @@ const InspirationsRoute = InspirationsRouteImport.update({
 const KakuroRoute = KakuroRouteImport.update({
   id: '/kakuro',
   path: '/kakuro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KrillionerRoute = KrillionerRouteImport.update({
+  id: '/krillioner',
+  path: '/krillioner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KrugozorRoute = KrugozorRouteImport.update({
@@ -266,6 +274,16 @@ const KotorybStatsRoute = KotorybStatsRouteImport.update({
   path: '/kotoryb/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KrillionerArchiveRoute = KrillionerArchiveRouteImport.update({
+  id: '/krillioner_/archive',
+  path: '/krillioner/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KrillionerResultsRoute = KrillionerResultsRouteImport.update({
+  id: '/krillioner_/results',
+  path: '/krillioner/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KrugozorArchiveRoute = KrugozorArchiveRouteImport.update({
   id: '/krugozor_/archive',
   path: '/krugozor/archive',
@@ -404,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/kakuro': typeof KakuroRoute
+  '/krillioner': typeof KrillionerRoute
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
@@ -432,6 +451,8 @@ export interface FileRoutesByFullPath {
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krillioner/archive': typeof KrillionerArchiveRoute
+  '/krillioner/results': typeof KrillionerResultsRoute
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
@@ -469,6 +490,7 @@ export interface FileRoutesByTo {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/kakuro': typeof KakuroRoute
+  '/krillioner': typeof KrillionerRoute
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
@@ -497,6 +519,8 @@ export interface FileRoutesByTo {
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krillioner/archive': typeof KrillionerArchiveRoute
+  '/krillioner/results': typeof KrillionerResultsRoute
   '/krugozor/archive': typeof KrugozorArchiveRoute
   '/krugozor/results': typeof KrugozorResultsRoute
   '/krugozor/stats': typeof KrugozorStatsRoute
@@ -535,6 +559,7 @@ export interface FileRoutesById {
   '/devlog': typeof DevlogRoute
   '/inspirations': typeof InspirationsRoute
   '/kakuro': typeof KakuroRoute
+  '/krillioner': typeof KrillionerRoute
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
@@ -563,6 +588,8 @@ export interface FileRoutesById {
   '/kotoryb/archive': typeof KotorybArchiveRoute
   '/kotoryb/results': typeof KotorybResultsRoute
   '/kotoryb/stats': typeof KotorybStatsRoute
+  '/krillioner_/archive': typeof KrillionerArchiveRoute
+  '/krillioner_/results': typeof KrillionerResultsRoute
   '/krugozor_/archive': typeof KrugozorArchiveRoute
   '/krugozor_/results': typeof KrugozorResultsRoute
   '/krugozor_/stats': typeof KrugozorStatsRoute
@@ -602,6 +629,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/kakuro'
+    | '/krillioner'
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
@@ -630,6 +658,8 @@ export interface FileRouteTypes {
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krillioner/archive'
+    | '/krillioner/results'
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
@@ -667,6 +697,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/kakuro'
+    | '/krillioner'
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
@@ -695,6 +726,8 @@ export interface FileRouteTypes {
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krillioner/archive'
+    | '/krillioner/results'
     | '/krugozor/archive'
     | '/krugozor/results'
     | '/krugozor/stats'
@@ -732,6 +765,7 @@ export interface FileRouteTypes {
     | '/devlog'
     | '/inspirations'
     | '/kakuro'
+    | '/krillioner'
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
@@ -760,6 +794,8 @@ export interface FileRouteTypes {
     | '/kotoryb/archive'
     | '/kotoryb/results'
     | '/kotoryb/stats'
+    | '/krillioner_/archive'
+    | '/krillioner_/results'
     | '/krugozor_/archive'
     | '/krugozor_/results'
     | '/krugozor_/stats'
@@ -798,6 +834,7 @@ export interface RootRouteChildren {
   DevlogRoute: typeof DevlogRoute
   InspirationsRoute: typeof InspirationsRoute
   KakuroRoute: typeof KakuroRoute
+  KrillionerRoute: typeof KrillionerRoute
   KrugozorRoute: typeof KrugozorRoute
   NurikabeRoute: typeof NurikabeRoute
   PurgatoryRoute: typeof PurgatoryRoute
@@ -826,6 +863,8 @@ export interface RootRouteChildren {
   KotorybArchiveRoute: typeof KotorybArchiveRoute
   KotorybResultsRoute: typeof KotorybResultsRoute
   KotorybStatsRoute: typeof KotorybStatsRoute
+  KrillionerArchiveRoute: typeof KrillionerArchiveRoute
+  KrillionerResultsRoute: typeof KrillionerResultsRoute
   KrugozorArchiveRoute: typeof KrugozorArchiveRoute
   KrugozorResultsRoute: typeof KrugozorResultsRoute
   KrugozorStatsRoute: typeof KrugozorStatsRoute
@@ -917,6 +956,13 @@ declare module '@tanstack/react-router' {
       path: '/kakuro'
       fullPath: '/kakuro'
       preLoaderRoute: typeof KakuroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/krillioner': {
+      id: '/krillioner'
+      path: '/krillioner'
+      fullPath: '/krillioner'
+      preLoaderRoute: typeof KrillionerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/krugozor': {
@@ -1122,6 +1168,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KotorybStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/krillioner_/archive': {
+      id: '/krillioner_/archive'
+      path: '/krillioner/archive'
+      fullPath: '/krillioner/archive'
+      preLoaderRoute: typeof KrillionerArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/krillioner_/results': {
+      id: '/krillioner_/results'
+      path: '/krillioner/results'
+      fullPath: '/krillioner/results'
+      preLoaderRoute: typeof KrillionerResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/krugozor_/archive': {
       id: '/krugozor_/archive'
       path: '/krugozor/archive'
@@ -1310,6 +1370,7 @@ const rootRouteChildren: RootRouteChildren = {
   DevlogRoute: DevlogRoute,
   InspirationsRoute: InspirationsRoute,
   KakuroRoute: KakuroRoute,
+  KrillionerRoute: KrillionerRoute,
   KrugozorRoute: KrugozorRoute,
   NurikabeRoute: NurikabeRoute,
   PurgatoryRoute: PurgatoryRoute,
@@ -1338,6 +1399,8 @@ const rootRouteChildren: RootRouteChildren = {
   KotorybArchiveRoute: KotorybArchiveRoute,
   KotorybResultsRoute: KotorybResultsRoute,
   KotorybStatsRoute: KotorybStatsRoute,
+  KrillionerArchiveRoute: KrillionerArchiveRoute,
+  KrillionerResultsRoute: KrillionerResultsRoute,
   KrugozorArchiveRoute: KrugozorArchiveRoute,
   KrugozorResultsRoute: KrugozorResultsRoute,
   KrugozorStatsRoute: KrugozorStatsRoute,

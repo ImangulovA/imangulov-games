@@ -142,8 +142,7 @@ function PurgatoryPage(): ReactElement {
         </header>
         <main id="main" className="kr-hub__main" tabIndex={-1}>
           <p className="pb-body kr-lead">
-            Логические головоломки с обучением и по 30 задач в каждой, и опрос «Кто хочет стать
-            криллионером?». Прогресс хранится только в этом браузере.
+            Логические головоломки с обучением и по 30 задач в каждой. Прогресс хранится только в этом браузере.
           </p>
           <ul className="kr-hub__grid">
             {PURGATORY_GAMES.map((game) => (

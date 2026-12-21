@@ -135,7 +135,7 @@ function ArchiveOn(props: { today: number }): ReactElement {
               <h1 className="pb-title">{words.title}</h1>
             </div>
             <div className="kr-page__tools">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/purgatory/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
                 {words.today}
               </Link>
               <LangSwitch />
@@ -146,7 +146,7 @@ function ArchiveOn(props: { today: number }): ReactElement {
           ) : (
             <Archive
               game={{ anchor: KRILLIONER_ANCHOR, id: KRILLIONER_ID }}
-              route="/purgatory/krillioner"
+              route="/krillioner"
               day={today}
               today={today}
               last={today}

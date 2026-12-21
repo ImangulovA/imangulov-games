@@ -136,7 +136,7 @@ function TablePlace(props: {
       {text === null ? null : " · "}
       <Link
         className="kr-link"
-        to="/purgatory/krillioner/results"
+        to="/krillioner/results"
         search={{ day: archive ? dayIndex : undefined, mode }}
       >
         {wordsOf(lang).table}

@@ -10,6 +10,7 @@ import type { Lang } from "@/lib/lang";
 import { HUB_GAMES, LIVE_SITE, localGame } from "./games";
 
 const GAME_EMOJI = new Map([
+  ["krillioner", "💰"],
   ["krugozor", "🔮"],
   ["kuda-letim", "✈️"],
   ["akrosstih", "✍️"],

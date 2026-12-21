@@ -24,7 +24,7 @@ describe("hub «Мои игры»", () => {
   });
 
   it("includes the games marked new by default, and the checklist can untick them", () => {
-    expect(NEW_GAMES.length).toBeGreaterThan(1);
+    expect(NEW_GAMES.length).toBeGreaterThan(0);
     expect(shortlistOf(HUB_GAMES, AUTO, emptyShortlistPrefs())).toEqual([
       ...NEW_GAMES,
       "battleships",

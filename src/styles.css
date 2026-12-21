@@ -990,6 +990,10 @@ a.pb-btn:focus-visible {
   align-items: start;
   gap: var(--pb-space-3);
 }
+.kr-gamecard__tags {
+  margin: var(--pb-space-1) 0 0;
+  color: var(--pb-muted);
+}
 .kr-gamecard__new {
   margin-left: var(--pb-space-2);
   background: var(--pb-paper);
@@ -3483,6 +3487,9 @@ a.kr-devlog__tag:hover {
   margin: 0;
   padding: 0;
   border: 0;
+}
+.kr-checks__kinds {
+  margin-bottom: var(--pb-space-2);
 }
 .kr-check {
   display: flex;

@@ -29,7 +29,7 @@ export const KRILLIONER_ANCHOR: Anchor = { day: 20, month: 11, year: 2026 };
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
 const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 /** Path of the game on the site. */
-export const KRILLIONER_PATH = "/purgatory/krillioner";
+export const KRILLIONER_PATH = "/krillioner";
 /** Seconds per prompt. */
 export const PROMPT_SECONDS = 30;
 /** Longest pause of the prompt timer while the judge works, ms (DESIGN § 5.5: 1 + 4 + 4 s). */
@@ -912,7 +912,7 @@ export interface ModeResult {
  * The text to copy (PURGATORY_PLAN § 2.1): per finished mode a line with the link, day, mode and result, then a
  * line of squares; both modes in one message when both are played.
  *
- * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
+ * @param link - Address of the game, such as `https://imangulov.uk/krillioner`.
  * @param results - Finished modes, rare first.
  * @param lang - Language of the interface.
  * @param day - Day index.

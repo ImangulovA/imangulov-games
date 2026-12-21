@@ -143,7 +143,7 @@ describe("krillioner share text", () => {
 
   it("puts both modes in one message", () => {
     const text = shareText(
-      "https://imangulov.uk/purgatory/krillioner",
+      "https://imangulov.uk/krillioner",
       [
         { bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] },
         { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
@@ -152,8 +152,8 @@ describe("krillioner share text", () => {
       1,
     );
     expect(text).toBe(
-      "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n🟧🟧🟨🟥🟧🟧🟨\n\n" +
-        "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n🟩🟩🟨🟨🟧🟩⬜",
+      "https://imangulov.uk/krillioner #1 Самый редкий -- 126 500 ₽\n🟧🟧🟨🟥🟧🟧🟨\n\n" +
+        "https://imangulov.uk/krillioner #1 Самый частый -- 5 990 700 ₽\n🟩🟩🟨🟨🟧🟩⬜",
     );
   });
 
@@ -366,7 +366,7 @@ describe("krillioner picture", () => {
     expect(card.frame.tone).toBe("ok");
     expect(card.frame.note).toBe("Золотых ответов: 1 из 7");
     expect(card.frame.subtitle).toBe("День 1, 21 декабря");
-    expect(card.frame.link).toBe("imangulov.uk/purgatory/krillioner");
+    expect(card.frame.link).toBe("imangulov.uk/krillioner");
     expect(card.hero).toMatchObject({ kind: "krillioner", top: 15 });
   });
 
@@ -460,12 +460,12 @@ describe("krillioner in English", () => {
     expect(titleOf("common", 0, "en")).toBe("The chair stalled");
     expect(
       shareText(
-        "https://imangulov.uk/purgatory/krillioner",
+        "https://imangulov.uk/krillioner",
         [{ bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] }],
         "en",
         1,
       ),
-    ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n🟧🟧🟨🟥🟧🟧🟨");
+    ).toBe("https://imangulov.uk/krillioner #1 Rarest -- £126,500\n🟧🟧🟨🟥🟧🟧🟨");
   });
 
   it("accepts English answers with the same shares in both languages", () => {

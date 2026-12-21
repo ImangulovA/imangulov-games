@@ -28,6 +28,13 @@ export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-21",
     games: [],
+    id: "hub-krillioner-and-kinds",
+    text: "«Кто хочет стать криллионером?» теперь на главной, рядом с остальными играми. У каждой игры появились подписи: логическая, словесная, тривия. Кнопки над играми оставляют на главной только игры одного вида, а в списке «Мои игры» можно разом добавить все игры вида.",
+    en: "“Who Wants to Be a Krillioner?” is now on the home page with the other games. Every game is now marked as logic, word or trivia. The buttons above the games show only one kind, and in “My games” you can add all games of a kind at once.",
+  },
+  {
+    date: "2026-12-21",
+    games: [],
     id: "help-button-opens-lesson",
     text: "Кнопка «?» в шапке каждой игры теперь сразу открывает «Как играть»: короткое обучение на примерах. Правила текстом открываются из обучения, кнопкой «Правила текстом».",
     en: "The “?” button at the top of every game now opens “How to play” straight away: a short tutorial with examples. The written rules open from the tutorial, with the “Rules as text” button.",

@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/design-system/reading-room/Button";
+import { TAG_WORDS, tagsOf, withTag } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 import { SHORTLIST_MIN_DAYS } from "@/lib/hub/shortlist";
 import type { Lang } from "@/lib/lang";
@@ -65,7 +66,8 @@ export function ShortlistToggle(props: {
 }
 
 /**
- * The ticks of «Мои игры», shared by the hub dialog and the settings page.
+ * The ticks of «Мои игры», shared by the hub dialog and the settings page, with a button per kind of game that ticks
+ * all its games («Добавить логические»).
  *
  * @param props - Games and the ticked ids.
  * @param props.lang - Language.
@@ -85,6 +87,20 @@ export function ShortlistChecks(props: {
   return (
     <fieldset className="kr-field kr-checks">
       <legend className="sr-only">{words.editTitle}</legend>
+      <div className="kr-row kr-checks__kinds">
+        {tagsOf(games).map((tag) => (
+          <Button
+            key={tag}
+            variant="secondary"
+            disabled={games.every((game) => !game.tags.includes(tag) || ticked.includes(game.id))}
+            onClick={() => {
+              onChange(withTag(ticked, games, tag));
+            }}
+          >
+            {TAG_WORDS[lang][tag].add}
+          </Button>
+        ))}
+      </div>
       {games.map((game) => (
         <label key={game.id} className="kr-check">
           <input

@@ -22,6 +22,7 @@ import {
 } from "@/lib/account/settings";
 import type { MeFull } from "@/lib/account/settings";
 import { shortDate } from "@/lib/account/words";
+import { withKrillionerDays } from "@/components/games/krillioner/hub-days";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
 import { HUB_GAMES, localGame } from "@/lib/hub/games";
 import {
@@ -419,7 +420,8 @@ function GamesPart(): ReactElement {
   const [ticked, setTicked] = useState<Array<string> | null>(null);
   const [saved, setSaved] = useState(false);
   useEffect(() => {
-    setProgress(loadProgress());
+    // Days only count here, so the language of the money in the summaries does not matter.
+    setProgress(withKrillionerDays(loadProgress(), "ru"));
     setPrefs(loadShortlistPrefs());
   }, []);
   const auto =
@@ -481,8 +483,11 @@ function SignInPart(props: PartProps): ReactElement {
         {me.identities.map((identity) => (
           <li key={`${identity.provider}-${identity.email ?? ""}`} className="kr-people__row">
             <span className="pb-body">
-              {Object.entries(words.providers).find(([key]) => key === identity.provider)?.[1] ?? identity.provider}
-              {identity.email === null ? null : <span className="pb-muted">{` · ${identity.email}`}</span>}
+              {Object.entries(words.providers).find(([key]) => key === identity.provider)?.[1] ??
+                identity.provider}
+              {identity.email === null ? null : (
+                <span className="pb-muted">{` · ${identity.email}`}</span>
+              )}
             </span>
             <Button
               variant="ghost"

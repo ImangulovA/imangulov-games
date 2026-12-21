@@ -10,7 +10,7 @@ import { formatPoints, isFinished, isStarted, pointsOf, recordOf } from "@/lib/g
 import type { Player, Stats } from "@/lib/game/player";
 import { entryOf, streakOf } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
-import { LIVE_SITE } from "@/lib/hub/games";
+import { LIVE_SITE, TAG_WORDS } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
 
@@ -70,7 +70,7 @@ const WORDS = {
     newGame: "New",
     newTab: " (opens in a new tab)",
     play: "Play",
-    played: (detail: string) => `Played · ${detail}`,
+    played: (detail: string) => (detail === "" ? "Played" : `Played · ${detail}`),
     resume: "Continue",
     started: "Started",
     states: { done: "played", progress: "started", todo: "not played" },
@@ -87,13 +87,14 @@ const WORDS = {
     newGame: "Новая",
     newTab: " (в новой вкладке)",
     play: "Играть",
-    played: (detail: string) => `Сыграно · ${detail}`,
+    played: (detail: string) => (detail === "" ? "Сыграно" : `Сыграно · ${detail}`),
     resume: "Продолжить",
     started: "Начато",
     states: { done: "сыграно", progress: "начато", todo: "не сыграно" },
     streak: (streak: number, played: number) => (
       <>
-        Серия: <strong>{streak}</strong> {daysWord(streak)} · сыграно дней: <strong>{played}</strong>
+        Серия: <strong>{streak}</strong> {daysWord(streak)} · сыграно дней:{" "}
+        <strong>{played}</strong>
       </>
     ),
     todo: "Сегодня ещё не сыграно",
@@ -170,6 +171,9 @@ export function GameCard(props: GameCardProps): ReactElement {
             {game.isNew ? <span className="kr-badge kr-gamecard__new">{words.newGame}</span> : null}
           </h2>
           <p className="pb-body">{game.tagline}</p>
+          <p className="pb-caption kr-gamecard__tags">
+            {game.tags.map((tag) => TAG_WORDS[lang][tag].card).join(" · ")}
+          </p>
         </div>
         <img
           className="pb-illustration pb-illustration--sm pb-illustration--none"

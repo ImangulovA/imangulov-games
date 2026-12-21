@@ -1,11 +1,12 @@
 /**
  * Games of the test hub /purgatory: logic-puzzle prototypes served as static pages from `public/purgatory/`
- * (copied by `bun run sync:purgatory`), and games built into the site whose route is not on the main hub yet.
+ * (copied by `bun run sync:purgatory`), and games built into the site whose route is not on the main hub yet (none
+ * now: «Кто хочет стать криллионером?» moved to the hub on 2026-12-21).
  */
 
 import { z } from "zod";
 
-import { KRILLIONER_NAME, KRILLIONER_PATH } from "@/lib/games/krillioner";
+import type { KRILLIONER_PATH } from "@/lib/games/krillioner";
 
 /** What a prototype keeps in localStorage: solved puzzle ids as keys. */
 const SOLVED = z.record(z.string(), z.unknown());
@@ -94,17 +95,6 @@ export const PURGATORY_GAMES: ReadonlyArray<PurgatoryGame> = [
     solvedKey: "troix-solved",
     tagline: "X, O и I поровну в каждой строке и столбце, без трёх одинаковых подряд.",
     total: 30,
-  },
-  {
-    about: "Два режима, в каждом 7 заданий по 30 секунд. Тестовый день 1.",
-    color: "var(--pb-game-kuda-letim)",
-    id: "krillioner",
-    name: KRILLIONER_NAME,
-    route: KRILLIONER_PATH,
-    solvedKey: "krillioner-solved",
-    tagline:
-      "Опрос на время: в одном режиме платят за самый редкий ответ, в другом за самый частый.",
-    total: 2,
   },
 ];
 
