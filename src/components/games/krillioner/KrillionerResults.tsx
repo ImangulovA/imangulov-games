@@ -16,7 +16,6 @@ import {
   formatRub,
   isFinished,
   dateKeyOf,
-  KRILLIONER_DAY,
   KRILLIONER_ID,
   KRILLIONER_NAMES,
   KRILLIONER_TABLES,
@@ -31,6 +30,7 @@ import type { ResultsFilter } from "@/lib/results/client";
 import type { ResultsGame } from "@/lib/results/games";
 
 import { GAME_COLOR } from "./colors";
+import { useKrillionerToday } from "./use-today";
 import { loadModeState } from "./net";
 
 const NBSP = "\u00A0";
@@ -85,21 +85,36 @@ export interface KrillionerResultsProps {
  * @returns The page.
  */
 export function KrillionerResults(props: KrillionerResultsProps): ReactElement {
-  const { requestedDay, mode } = props;
+  const today = useKrillionerToday();
+  const { lang } = useLang();
+  return today === null ? (
+    <Loader label={resultsWordsOf(lang)?.loading ?? ""} />
+  ) : (
+    <ResultsOn mode={props.mode} requestedDay={props.requestedDay} today={today} />
+  );
+}
+
+/**
+ * The tables up to today.
+ *
+ * @param props - Day, mode and today's day.
+ * @returns The page.
+ */
+function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElement {
+  const { requestedDay, mode, today } = props;
   const { lang } = useLang();
   const words = resultsWordsOf(lang);
   const spec = tableGame(mode, lang);
   const account = useAccount();
   const navigate = useNavigate();
-  const query = useQuery(gameDayQuery(KRILLIONER_ID, KRILLIONER_DAY, krillionerDaySchema));
+  const query = useQuery(gameDayQuery(KRILLIONER_ID, today, krillionerDaySchema));
   // Read after mounting: the saved state lives in this browser only.
   const [saved, setSaved] = useState<{ state: ModeState | null } | null>(null);
   useEffect(() => {
-    setSaved({ state: loadModeState(mode, KRILLIONER_DAY) });
-  }, [mode]);
+    setSaved({ state: loadModeState(mode, today) });
+  }, [mode, today]);
   const state = saved?.state ?? null;
   const [filter, setFilter] = useState<ResultsFilter>("all");
-  const today = KRILLIONER_DAY;
   const day = Math.max(0, Math.min(requestedDay ?? today, today));
   const prompts = query.data?.[mode];
   const loaded = saved !== null && prompts !== undefined;

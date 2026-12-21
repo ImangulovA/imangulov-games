@@ -2,7 +2,6 @@ import {
   bankOf,
   canonicalLabel,
   formatRub,
-  KRILLIONER_DAY,
   KRILLIONER_NAMES,
   KRILLIONER_PATH,
   MODE_NAMES,
@@ -24,14 +23,14 @@ const GOOD_BANK = 1_000_000;
 const RU_CARD = {
   golden: (count: number, total: number): string =>
     `Золотых ответов: ${String(count)} из ${String(total)}`,
-  subtitle: (date: string): string => `День ${String(KRILLIONER_DAY)}, ${date}`,
+  subtitle: (date: string, index: number): string => `День ${String(index)}, ${date}`,
   timeout: "Время вышло",
 };
 type CardWords = typeof RU_CARD;
 const EN_CARD: CardWords = {
   golden: (count: number, total: number): string =>
     `Golden answers: ${String(count)} of ${String(total)}`,
-  subtitle: (date: string): string => `Day ${String(KRILLIONER_DAY)}, ${date}`,
+  subtitle: (date: string, index: number): string => `Day ${String(index)}, ${date}`,
   timeout: "Time's up",
 };
 
@@ -79,6 +78,7 @@ function rowOf(
  * @param input.played - Finished modes, rare first.
  * @param input.colors - CSS colour of each prompt's stage, by prompt index.
  * @param input.date - Date of the day, such as «21 декабря».
+ * @param input.dayIndex - Day index, for the subtitle and the file name.
  * @param input.answers - Whether the picture shows the answers.
  * @param input.day - The day, to show list answers in the picture's language.
  * @param input.lang - Language of the picture; Russian by default.
@@ -88,11 +88,12 @@ export function krillionerCard(input: {
   played: ReadonlyArray<KrillionerPlayed>;
   colors: ReadonlyArray<string>;
   date: string;
+  dayIndex: number;
   answers?: boolean;
   day?: Readonly<KrillionerDay>;
   lang?: Lang;
 }): ShareCard {
-  const { played, colors, date, day } = input;
+  const { played, colors, date, day, dayIndex } = input;
   const lang = input.lang ?? "ru";
   const words = lang === "en" ? EN_CARD : RU_CARD;
   const withAnswers = input.answers === true;
@@ -101,7 +102,7 @@ export function krillionerCard(input: {
   const bank = bankOf(mode, main?.answers ?? []);
   const golden = main?.answers.filter((answer) => answer.golden).length ?? 0;
   return {
-    fileName: `krillioner-${String(KRILLIONER_DAY)}${withAnswers ? "-answers" : ""}.png`,
+    fileName: `krillioner-${String(dayIndex)}${withAnswers ? "-answers" : ""}.png`,
     frame: {
       caption: titleOf(mode, bank, lang),
       headline: formatRub(bank, NBSP, lang),
@@ -109,7 +110,7 @@ export function krillionerCard(input: {
       leading: false,
       link: shareLink(KRILLIONER_PATH),
       note: golden > 0 ? words.golden(golden, main?.answers.length ?? 0) : "",
-      subtitle: words.subtitle(date),
+      subtitle: words.subtitle(date, dayIndex),
       title: KRILLIONER_NAMES[lang],
       tone: bank >= GOOD_BANK ? "ok" : "text",
     },

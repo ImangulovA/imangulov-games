@@ -349,6 +349,7 @@ export function Finish(props: FinishProps): ReactElement {
             colors,
             date: dayDate(lang, dayIndex),
             day,
+            dayIndex,
             lang,
             played: results,
           })

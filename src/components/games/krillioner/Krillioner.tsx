@@ -15,7 +15,6 @@ import {
   formatRub,
   isFinished,
   isRevealed,
-  KRILLIONER_DAY,
   KRILLIONER_ID,
   KRILLIONER_NAMES,
   krillionerDaySchema,
@@ -38,6 +37,7 @@ import { loadIntroSeen, loadModeState, markIntroSeen, markSolved, saveModeState 
 import { Play } from "./Play";
 import { Stage } from "./Stage";
 import type { Beat } from "./Stage";
+import { useKrillionerToday } from "./use-today";
 
 const NBSP = "\u00A0";
 /** From this stretch on (the street outside the TV centre, 1 000 000 ₽) the shrimp ends the day happy. */
@@ -268,9 +268,9 @@ export interface KrillionerProps {
  * @param props - The day asked for.
  * @returns The game page.
  */
-export function Krillioner(props: KrillionerProps): ReactElement {
-  const dayIndex = shownDay(props.requestedDay);
-  const archive = dayIndex < KRILLIONER_DAY;
+function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement {
+  const dayIndex = shownDay(props.requestedDay, props.today);
+  const archive = dayIndex < props.today;
   const query = useQuery(gameDayQuery(KRILLIONER_ID, dayIndex, krillionerDaySchema));
   const { lang } = useLang();
   const words = wordsOf(lang);
@@ -495,5 +495,21 @@ export function Krillioner(props: KrillionerProps): ReactElement {
         {view === "intro" ? tutorial.status : announcement}
       </p>
     </div>
+  );
+}
+
+/**
+ * «Кто хочет стать криллионером?» on today's day by the player's clock (Amal 2026-12-21: days switch by date).
+ *
+ * @param props - The day asked for.
+ * @returns The game page.
+ */
+export function Krillioner(props: KrillionerProps): ReactElement {
+  const today = useKrillionerToday();
+  const { lang } = useLang();
+  return today === null ? (
+    <Loader label={wordsOf(lang).loading} />
+  ) : (
+    <KrillionerOn requestedDay={props.requestedDay} today={today} />
   );
 }

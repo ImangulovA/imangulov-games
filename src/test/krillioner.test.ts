@@ -135,15 +135,22 @@ describe("krillioner titles", () => {
 
 describe("krillioner share text", () => {
   it("draws squares from the top of the ladder", () => {
-    expect([15, 14, 13, 10, 9, 6, 5, 1].map((step) => stepBar(step)).join("")).toBe("🟩🟩🟨🟨🟧🟧🟥🟥");
+    expect([15, 14, 13, 10, 9, 6, 5, 1].map((step) => stepBar(step)).join("")).toBe(
+      "🟩🟩🟨🟨🟧🟧🟥🟥",
+    );
     expect(stepBar(0)).toBe("⬜");
   });
 
   it("puts both modes in one message", () => {
-    const text = shareText("https://imangulov.uk/purgatory/krillioner", [
-      { bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] },
-      { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
-    ]);
+    const text = shareText(
+      "https://imangulov.uk/purgatory/krillioner",
+      [
+        { bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] },
+        { bank: 5_990_700, mode: "common", steps: [15, 14, 13, 10, 7, 15, 0] },
+      ],
+      "ru",
+      1,
+    );
     expect(text).toBe(
       "https://imangulov.uk/purgatory/krillioner #1 Самый редкий -- 126 500 ₽\n🟧🟧🟨🟥🟧🟧🟨\n\n" +
         "https://imangulov.uk/purgatory/krillioner #1 Самый частый -- 5 990 700 ₽\n🟩🟩🟨🟨🟧🟩⬜",
@@ -245,7 +252,9 @@ describe("krillioner scoring", () => {
       },
     );
     const rarest = { canonical: "Достоевский", share: 0.0005, source: "llm", valid: true } as const;
-    expect(scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict: rarest })).toMatchObject({
+    expect(
+      scoreAccepted({ listIndex: -1, mode: "rare", prompt, raw: "x", verdict: rarest }),
+    ).toMatchObject({
       rub: 1_000_000,
       step: 15,
     });
@@ -347,6 +356,7 @@ describe("krillioner picture", () => {
 
   it("shows the sum, title, golden count and one column per prompt", () => {
     const card = krillionerCard({
+      dayIndex: 1,
       colors: ["red"],
       date: "21 декабря",
       played: [{ answers: rare, mode: "rare" }],
@@ -365,6 +375,7 @@ describe("krillioner picture", () => {
       Object.assign({}, answer, { share: index === 0 ? 0.003 : null }),
     );
     const card = krillionerCard({
+      dayIndex: 1,
       answers: true,
       colors: ["red"],
       date: "21 декабря",
@@ -397,11 +408,16 @@ describe("krillioner picture", () => {
     expect(rareGroup?.rows[0]).toMatchObject({ answer: "Ответ 0", color: "red", share: "0,3%" });
     expect(rareGroup?.rows[1]?.share).toBe("");
     expect(rareGroup?.rows[6]?.golden).toBe(true);
-    expect(commonGroup?.rows[0]).toMatchObject({ answer: "Время вышло", share: "", sum: "0\u00A0₽" });
+    expect(commonGroup?.rows[0]).toMatchObject({
+      answer: "Время вышло",
+      share: "",
+      sum: "0\u00A0₽",
+    });
   });
 
   it("names no answer", () => {
     const card = krillionerCard({
+      dayIndex: 1,
       colors: [],
       date: "21 декабря",
       played: [{ answers: rare, mode: "rare" }],
@@ -447,6 +463,7 @@ describe("krillioner in English", () => {
         "https://imangulov.uk/purgatory/krillioner",
         [{ bank: 126_500, mode: "rare", steps: [6, 8, 10, 4, 7, 9, 11] }],
         "en",
+        1,
       ),
     ).toBe("https://imangulov.uk/purgatory/krillioner #1 Rarest -- £126,500\n🟧🟧🟨🟥🟧🟧🟨");
   });
@@ -486,6 +503,7 @@ describe("krillioner in English", () => {
 
   it("draws the picture in English", () => {
     const card = krillionerCard({
+      dayIndex: 1,
       answers: true,
       colors: [],
       date: "21 December",

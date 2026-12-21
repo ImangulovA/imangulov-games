@@ -5,7 +5,7 @@
 
 import { z } from "zod";
 
-import { dateSince } from "@/lib/game/calendar";
+import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import type { Lang } from "@/lib/lang";
 import type { DayResult } from "@/lib/results/client";
@@ -20,11 +20,10 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
   ru: KRILLIONER_NAME,
 };
 /**
- * The day the game shows. Amal 2026-12-21: the first purgatory set is day 0 (2026-12-20), the next is day 1 (2026-12-21).
+ * Newest day with a built day file (`public/games/krillioner/dayN.json`). Amal 2026-12-21: the game switches days by
+ * itself at the player's local midnight, like the other daily games, and stops at this day until more are built.
  */
-export const KRILLIONER_DAY = 1;
-/** Calendar date of the shown day, `YYYY-MM-DD`. */
-export const KRILLIONER_DATE: string = "2026-12-21";
+export const KRILLIONER_LAST_DAY = 2;
 /** Day 0 of the game: 20 December 2026 (months count from 0); the archive calendar starts here. */
 export const KRILLIONER_ANCHOR: Anchor = { day: 20, month: 11, year: 2026 };
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
@@ -226,10 +225,22 @@ export function dateKeyOf(day: number): string {
  * and the newest day.
  *
  * @param requested - Day from the address, or undefined.
+ * @param today - Today's day.
  * @returns Day index.
  */
-export function shownDay(requested?: number): number {
-  return Math.max(0, Math.min(requested ?? KRILLIONER_DAY, KRILLIONER_DAY));
+export function shownDay(requested: number | undefined, today: number): number {
+  return Math.max(0, Math.min(requested ?? today, today));
+}
+
+/**
+ * Today's day of the game on the player's clock: days since {@link KRILLIONER_ANCHOR}, kept between day 0 and the
+ * newest built day.
+ *
+ * @param now - Time in ms.
+ * @returns Day index.
+ */
+export function krillionerToday(now: number): number {
+  return Math.max(0, Math.min(dayIndexSince(KRILLIONER_ANCHOR, now), KRILLIONER_LAST_DAY));
 }
 
 /**
@@ -904,14 +915,14 @@ export interface ModeResult {
  * @param link - Address of the game, such as `https://imangulov.uk/purgatory/krillioner`.
  * @param results - Finished modes, rare first.
  * @param lang - Language of the interface.
- * @param day - Day index; the newest day when left out.
+ * @param day - Day index.
  * @returns The text.
  */
 export function shareText(
   link: string,
   results: ReadonlyArray<ModeResult>,
   lang: Lang = "ru",
-  day: number = KRILLIONER_DAY,
+  day: number,
 ): string {
   return results
     .map(

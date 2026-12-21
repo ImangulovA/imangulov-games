@@ -12,7 +12,6 @@ import { gameDayQuery } from "@/lib/games/day-data";
 import {
   isFinished,
   KRILLIONER_ANCHOR,
-  KRILLIONER_DAY,
   KRILLIONER_ID,
   KRILLIONER_NAMES,
   krillionerDaySchema,
@@ -23,6 +22,7 @@ import { emptyProgress } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
 
 import { GAME_COLOR } from "./colors";
+import { useKrillionerToday } from "./use-today";
 import { loadModeState } from "./net";
 
 const WORDS = {
@@ -94,19 +94,33 @@ export function archiveProgress(
  * @returns The page.
  */
 export function KrillionerArchive(): ReactElement {
+  const today = useKrillionerToday();
+  const { lang } = useLang();
+  return today === null ? <Loader label={WORDS[lang].loading} /> : <ArchiveOn today={today} />;
+}
+
+/**
+ * The archive page up to today.
+ *
+ * @param props - Today's day.
+ * @param props.today - Today's day index.
+ * @returns The page.
+ */
+function ArchiveOn(props: { today: number }): ReactElement {
+  const { today } = props;
   const { lang } = useLang();
   const words = WORDS[lang];
   const [saved, setSaved] = useState<Saved | null>(null);
   useEffect(() => {
     setSaved(
-      Array.from({ length: KRILLIONER_DAY + 1 }, (_, day) => ({
+      Array.from({ length: today + 1 }, (_, day) => ({
         common: loadModeState("common", day),
         rare: loadModeState("rare", day),
       })),
     );
-  }, []);
+  }, [today]);
   const days = useQueries({
-    queries: Array.from({ length: KRILLIONER_DAY + 1 }, (_, day) =>
+    queries: Array.from({ length: today + 1 }, (_, day) =>
       gameDayQuery(KRILLIONER_ID, day, krillionerDaySchema),
     ),
   });
@@ -133,9 +147,9 @@ export function KrillionerArchive(): ReactElement {
             <Archive
               game={{ anchor: KRILLIONER_ANCHOR, id: KRILLIONER_ID }}
               route="/purgatory/krillioner"
-              day={KRILLIONER_DAY}
-              today={KRILLIONER_DAY}
-              last={KRILLIONER_DAY}
+              day={today}
+              today={today}
+              last={today}
               progress={archiveProgress(
                 saved,
                 days.map((query) => query.data),
