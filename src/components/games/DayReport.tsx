@@ -26,7 +26,7 @@ const SUFFIXES = new Map([
  * @param place - Place.
  * @returns Text such as `2nd`.
  */
-function ordinal(place: number): string {
+export function ordinal(place: number): string {
   const suffix = ORDINAL_TEENS.has(place % HUNDRED) ? "th" : (SUFFIXES.get(place % TEN) ?? "th");
   return `${String(place)}${suffix}`;
 }

@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  KRILLIONER_TABLES,
+  tableResultOf,
   COMMON_START,
   LADDER,
   bankOf,
@@ -515,5 +517,23 @@ describe("krillioner in English", () => {
       throw new Error("wrong hero");
     }
     expect(card.hero.groups[0]?.rows[0]).toMatchObject({ answer: "Switzerland", share: "20%" });
+  });
+});
+
+describe("tables of the day", () => {
+  it("sends the money of the day untimed, one table per mode", () => {
+    const answers = [{ rub: 1_000_000 }, { rub: 500_000 }, { rub: 0 }];
+    expect(tableResultOf("rare", answers)).toEqual({
+      archive: false,
+      cols: null,
+      ms: 0,
+      outcome: "solved",
+      score: 1_500_000,
+    });
+    // Common mode: 7 000 000 minus the losses, never below 0.
+    expect(tableResultOf("common", answers).score).toBe(5_500_000);
+    const misses = Array.from({ length: 8 }, () => ({ rub: 1_000_000 }));
+    expect(tableResultOf("common", misses).score).toBe(0);
+    expect(KRILLIONER_TABLES).toEqual({ common: "krillioner-common", rare: "krillioner-rare" });
   });
 });

@@ -25,7 +25,8 @@ import { Loader } from "./Loader";
 /** Address of a game's table of the day, as on the live site. */
 export type ResultsRoute = `${Exclude<GameRoute, "/kotoryb">}/results`;
 
-interface Words {
+/** Captions of a table of the day. */
+export interface ResultsWords {
   title: string;
   previous: string;
   next: string;
@@ -55,7 +56,7 @@ interface Words {
 }
 
 /** Captions of the originals' `routes/results/+page.svelte` (`T`), Russian and English. */
-const WORDS: ReadonlyMap<ResultsGame["lang"], Words> = new Map([
+const WORDS: ReadonlyMap<ResultsGame["lang"], ResultsWords> = new Map([
   [
     "ru",
     {
@@ -130,9 +131,19 @@ const WORDS: ReadonlyMap<ResultsGame["lang"], Words> = new Map([
   ],
 ]);
 
+/**
+ * Captions of a table of the day in one language.
+ *
+ * @param lang - Language of the table.
+ * @returns The captions.
+ */
+export function resultsWordsOf(lang: ResultsGame["lang"]): ResultsWords | undefined {
+  return WORDS.get(lang);
+}
+
 interface TableProps {
   spec: ResultsGame;
-  words: Words;
+  words: ResultsWords;
   day: number;
   rows: ReadonlyArray<ResultRow>;
   mine: ResultRow | null;
@@ -145,7 +156,7 @@ function rowKey(row: Readonly<ResultRow>, index: number): string {
 function Row(props: {
   row: ResultRow;
   spec: ResultsGame;
-  words: Words;
+  words: ResultsWords;
   cols: ReadonlyArray<string>;
 }): ReactElement {
   const { row, spec, words, cols } = props;
@@ -182,7 +193,7 @@ function Row(props: {
           {colText(spec, key, row.cols?.[key])}
         </td>
       ))}
-      <td className="kr-table__num">{formatPlayTime(row.ms)}</td>
+      {spec.untimed === true ? null : <td className="kr-table__num">{formatPlayTime(row.ms)}</td>}
     </tr>
   );
 }
@@ -194,7 +205,13 @@ function colText(spec: Readonly<ResultsGame>, key: string, value: string | undef
   return spec.formatCol === undefined ? value : spec.formatCol(key, value);
 }
 
-function Table(props: TableProps): ReactElement {
+/**
+ * Rows of a table of the day, with the player's own row pinned below when it is not on the page.
+ *
+ * @param props - The game, captions, day, rows and the player's row.
+ * @returns The table.
+ */
+export function ResultsDayTable(props: TableProps): ReactElement {
   const { spec, words, day, rows, mine } = props;
   const pinned = mine !== null && !rows.some((row) => row.me) ? mine : null;
   const cols = tableColsOf(spec, pinned === null ? rows : [...rows, pinned]);
@@ -218,9 +235,11 @@ function Table(props: TableProps): ReactElement {
                 {key}
               </th>
             ))}
-            <th scope="col" className="kr-table__num">
-              {words.time}
-            </th>
+            {spec.untimed === true ? null : (
+              <th scope="col" className="kr-table__num">
+                {words.time}
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -344,7 +363,13 @@ export function GameResults(props: GameResultsProps): ReactElement {
           {rows.length === 0 ? (
             <p className="pb-body">{words.empty}</p>
           ) : (
-            <Table spec={spec} words={words} day={day} rows={rows} mine={first?.me ?? null} />
+            <ResultsDayTable
+              spec={spec}
+              words={words}
+              day={day}
+              rows={rows}
+              mine={first?.me ?? null}
+            />
           )}
           {table.more === null ? null : (
             <div className="kr-row">

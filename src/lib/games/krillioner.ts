@@ -6,6 +6,7 @@
 import { z } from "zod";
 
 import type { Lang } from "@/lib/lang";
+import type { DayResult } from "@/lib/results/client";
 
 /** Game id: namespaces localStorage keys and the judge's rows; never changes. */
 export const KRILLIONER_ID = "krillioner";
@@ -1006,4 +1007,28 @@ export function resumeClock(state: Readonly<ModeState>, now: number): ModeState 
   }
   const paused = Math.min(Math.max(0, now - state.pausedAt), JUDGE_MAX_MS);
   return { ...state, deadlineAt: state.deadlineAt + paused, pausedAt: null };
+}
+
+/**
+ * Game keys of the tables of the day in games-accounts `RANK`: one table per mode, Russian and English players
+ * together (owner decisions 2026-12-21).
+ */
+export const KRILLIONER_TABLES: Readonly<Record<Mode, string>> = {
+  common: "krillioner-common",
+  rare: "krillioner-rare",
+};
+
+/**
+ * A finished mode as the table of the day takes it: money of the day, higher first; the game has no overall timer,
+ * so time is 0 and equal sums share a place (games-accounts `RANK` `time: false`).
+ *
+ * @param mode - The mode.
+ * @param answers - Answers of the mode.
+ * @returns The result to send.
+ */
+export function tableResultOf(
+  mode: Mode,
+  answers: ReadonlyArray<Pick<DoneAnswer, "rub">>,
+): DayResult {
+  return { archive: false, cols: null, ms: 0, outcome: "solved", score: bankOf(mode, answers) };
 }

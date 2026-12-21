@@ -1,26 +1,33 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
+import { ordinal } from "@/components/games/DayReport";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { useLang } from "@/hooks/use-lang";
+import { useDayPlace } from "@/hooks/use-results";
 import {
   bankOf,
   canonicalLabel,
   formatRub,
   KRILLIONER_DATE,
+  KRILLIONER_DAY,
   KRILLIONER_PATH,
+  KRILLIONER_TABLES,
   MODE_NAMES,
   promptWords,
   shareText,
   shortShare,
   signedRub,
+  tableResultOf,
   titleOf,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
 import { LIVE_SITE } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
+import { placeLine } from "@/lib/results/lead";
 import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
@@ -37,6 +44,7 @@ const RU_WORDS = {
   golden: "золотой",
   manual: "Скопируйте результат",
   picture: "Картинка для шеринга",
+  table: "Таблица дня",
   share: "Доля",
   sum: "Сумма",
   timeout: "Время вышло",
@@ -53,6 +61,7 @@ const EN_WORDS: Words = {
   golden: "golden",
   manual: "Copy the result",
   picture: "Picture to share",
+  table: "Daily leaderboard",
   share: "Share",
   sum: "Sum",
   timeout: "Time's up",
@@ -96,6 +105,35 @@ function dayDate(lang: Lang): string {
 }
 
 /**
+ * The player's place in the mode's table of the day, with a link to the table. Sends the finished mode once
+ * (`useDayPlace`); the line shows only the link until the table answers.
+ *
+ * @param props - The mode and what the player did.
+ * @param props.mode - The mode.
+ * @param props.state - What the player did.
+ * @param props.lang - Language of the interface.
+ * @returns The line.
+ */
+function TablePlace(props: { mode: Mode; state: Readonly<ModeState>; lang: Lang }): ReactElement {
+  const { mode, state, lang } = props;
+  const place = useDayPlace(
+    KRILLIONER_TABLES[mode],
+    KRILLIONER_DAY,
+    tableResultOf(mode, state.answers),
+  );
+  const text = place === null ? null : placeLine(place, lang === "en", ordinal);
+  return (
+    <p className="kr-streak">
+      {text}
+      {text === null ? null : " · "}
+      <Link className="kr-link" to="/purgatory/krillioner/results" search={{ mode }}>
+        {wordsOf(lang).table}
+      </Link>
+    </p>
+  );
+}
+
+/**
  * The table of one finished mode: its sum, title of the day and one row per prompt.
  *
  * @param props - The mode and its prompts.
@@ -126,6 +164,7 @@ function ModeTable(props: {
           <Flap text={formatRub(bank, NBSP, lang)} />
         </p>
         <p className="pb-body kr-krill-title">{titleOf(mode, bank, lang)}</p>
+        <TablePlace mode={mode} state={state} lang={lang} />
       </div>
       <div className="kr-tablewrap" tabIndex={0} aria-label={`${words.answers}: ${name}`}>
         <table className="kr-table kr-table--fit kr-krill-table">

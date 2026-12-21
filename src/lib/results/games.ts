@@ -31,6 +31,8 @@ export interface ResultsGame {
   outcomeOf: (result: Readonly<Blob>) => DayResult["outcome"];
   /** The game's own stats Worker and its game key, or null when the original has none (`STATS_API` ''). */
   stats: { api: string; game: string } | null;
+  /** Whether the game has no timer, so the table shows no time column (games-accounts `RANK` `time: false`). */
+  untimed?: boolean;
 }
 
 const blobSchema = z.looseObject({
