@@ -34,7 +34,9 @@ afterEach(() => {
 
 describe("sendFeedback", () => {
   it("posts to /api/feedback with the CSRF header and returns the issue number", async () => {
-    const fetchMock = vi.fn(() => Promise.resolve(reply(200, { number: 7, ok: true })));
+    const fetchMock = vi.fn<typeof fetch>(() =>
+      Promise.resolve(reply(200, { number: 7, ok: true })),
+    );
     vi.stubGlobal("fetch", fetchMock);
     await expect(sendFeedback(INPUT)).resolves.toEqual({ number: 7, ok: true });
     const [url, init] = fetchMock.mock.calls[0] ?? [];

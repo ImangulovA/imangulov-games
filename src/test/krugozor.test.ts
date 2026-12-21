@@ -159,10 +159,16 @@ describe("Кругозор", () => {
 
 describe("openFirst", () => {
   it("keeps the original order while nothing is answered", () => {
+    if (fresh === undefined) {
+      throw new Error("fixture");
+    }
     expect(openFirst(3, { ...fresh, ok: {} })).toEqual([0, 1, 2]);
   });
 
   it("moves answered items, right or wrong, to the end in their own order", () => {
+    if (fresh === undefined) {
+      throw new Error("fixture");
+    }
     const state = { ...fresh, ok: { "0": true, "2": false } };
     expect(openFirst(4, state)).toEqual([1, 3, 0, 2]);
   });
@@ -212,7 +218,11 @@ describe("cards and pairs that need no choice", () => {
 
 describe("dayWon", () => {
   it("takes the day from six orbs on, even with a quiz not over", () => {
-    const day: KrugozorDay = { puzzles: [DAY.puzzles[1], DAY.puzzles[1], DAY.puzzles[1]].flatMap((quiz) => (quiz === undefined ? [] : [quiz])) };
+    const day: KrugozorDay = {
+      puzzles: [DAY.puzzles[1], DAY.puzzles[1], DAY.puzzles[1]].flatMap((quiz) =>
+        quiz === undefined ? [] : [quiz],
+      ),
+    };
     const start = newKrugozorState(day);
     const ten = Object.fromEntries(Array.from({ length: 10 }, (_, index) => [String(index), true]));
     const five = Object.fromEntries(Array.from({ length: 5 }, (_, index) => [String(index), true]));

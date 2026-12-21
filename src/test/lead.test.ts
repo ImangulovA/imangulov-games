@@ -31,16 +31,15 @@ describe("lead in the table of the day", () => {
       elapsedMs: 151_000,
       leading: true,
       link: "https://imangulov.uk/battleships",
-      score: "50/50",
       size: "8×8",
       tier: "🟠",
     };
-    expect(boardShareText(base)).toBe(
+    expect(boardShareText({ ...base, score: "50/50" })).toBe(
       "https://imangulov.uk/battleships #158\n🚢✅ 🟠 8×8 · 2:31 · 50/50 🏆",
     );
-    expect(
-      boardShareText({ ...base, badge: "🚂✅", elapsedMs: 0, leading: false, score: undefined }),
-    ).toBe("https://imangulov.uk/battleships #158\n🚂✅ 🟠 8×8");
+    expect(boardShareText({ ...base, badge: "🚂✅", elapsedMs: 0, leading: false })).toBe(
+      "https://imangulov.uk/battleships #158\n🚂✅ 🟠 8×8",
+    );
   });
 
   it("adds the cup to the anagram and Которыб texts only when leading", () => {
