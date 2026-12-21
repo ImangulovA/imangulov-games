@@ -21,7 +21,7 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
  */
 export const KRILLIONER_DAY = 1;
 /** Calendar date of the shown day, `YYYY-MM-DD`. */
-export const KRILLIONER_DATE = "2026-12-21";
+export const KRILLIONER_DATE: string = "2026-12-21";
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
 const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 /** Path of the game on the site. */
