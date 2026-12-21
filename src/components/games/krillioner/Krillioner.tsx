@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { Loader } from "@/components/games/Loader";
+import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutorial";
 import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
-import { IconBack } from "@/design-system/reading-room/Icons";
+import { IconBack, IconRules } from "@/design-system/reading-room/Icons";
 import { useLang } from "@/hooks/use-lang";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
@@ -27,10 +28,12 @@ import {
   startMode,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState, Pose } from "@/lib/games/krillioner";
+import { lessonOf } from "@/lib/games/lessons";
 import type { Lang } from "@/lib/lang";
+import { shouldShowGameIntro } from "@/lib/onboarding";
 
 import { Finish } from "./Finish";
-import { loadModeState, markSolved, saveModeState } from "./net";
+import { loadIntroSeen, loadModeState, markIntroSeen, markSolved, saveModeState } from "./net";
 import { Play } from "./Play";
 import { Stage } from "./Stage";
 import type { Beat } from "./Stage";
@@ -38,8 +41,8 @@ import type { Beat } from "./Stage";
 const NBSP = "\u00A0";
 /** From this stretch on (the street outside the TV centre, 1 000 000 ₽) the shrimp ends the day happy. */
 const FAR = 5;
-/** Which screen is up. */
-type View = "start" | "finish" | Mode;
+/** Which screen is up; "intro" is the «Как играть» lesson. */
+type View = "intro" | "start" | "finish" | Mode;
 
 type States = Record<Mode, ModeState | null>;
 
@@ -60,6 +63,7 @@ const RU_WORDS = {
   back: "Чистилище",
   day: "День",
   failed: "Задания не загрузились.",
+  howTo: "Как играть",
   loading: "Загружаем задания",
   play: "Играть",
   results: "Итоги",
@@ -83,6 +87,7 @@ const EN_WORDS: Words = {
   back: "Purgatory",
   day: "Day",
   failed: "The prompts did not load.",
+  howTo: "How to play",
   loading: "Loading the prompts",
   play: "Play",
   results: "Results",
@@ -122,7 +127,7 @@ function sceneOf(
   states: Readonly<States> | null,
   played: ReadonlyArray<Mode>,
 ): SceneAt {
-  if (view === "start" || states === null) {
+  if (view === "start" || view === "intro" || states === null) {
     return { ladder: null, rest: "think", route: 0 };
   }
   if (view === "finish") {
@@ -180,7 +185,7 @@ function firstView(day: Readonly<KrillionerDay>, states: Readonly<States>): View
 }
 
 /**
- * The start screen: three rules and the two modes.
+ * The start screen: the rules and the two modes.
  *
  * @param props - The day's states and what to do on a choice.
  * @param props.day - The day.
@@ -255,6 +260,7 @@ export function Krillioner(): ReactElement {
   const [announcement, setAnnouncement] = useState("");
   const [beat, setBeat] = useState<Beat | null>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const lastStep = useRef<string | null>(null);
 
   useEffect(() => {
     const now = Date.now();
@@ -267,7 +273,14 @@ export function Krillioner(): ReactElement {
 
   useEffect(() => {
     if (day !== undefined && states !== null && view === null) {
-      setView(firstView(day, states));
+      // The lesson opens by itself once, and never for a player who has started a mode.
+      const started = MODES.filter((mode) => states[mode] !== null).length;
+      if (shouldShowGameIntro(loadIntroSeen(), started)) {
+        markIntroSeen();
+        setView("intro");
+      } else {
+        setView(firstView(day, states));
+      }
     }
   }, [day, states, view]);
 
@@ -276,6 +289,27 @@ export function Krillioner(): ReactElement {
     window.scrollTo({ top: 0 });
     panel.current?.focus({ preventScroll: true });
   };
+
+  const tutorial = useTutorial({
+    active: view === "intro",
+    lesson: lessonOf(KRILLIONER_ID, lang),
+    onDone: () => {
+      if (day !== undefined && states !== null) {
+        show(firstView(day, states));
+      }
+    },
+    words: lang === "en" ? EN_TUTORIAL : RU_TUTORIAL,
+  });
+
+  // Each new step of the lesson takes the focus, as a new screen does.
+  const step = view === "intro" ? tutorial.phase : null;
+  useEffect(() => {
+    const previous = lastStep.current;
+    lastStep.current = step;
+    if (previous !== null && step !== null && previous !== step) {
+      panel.current?.focus({ preventScroll: true });
+    }
+  }, [step]);
 
   const change = (mode: Mode, next: ModeState): void => {
     saveModeState(mode, next);
@@ -312,6 +346,8 @@ export function Krillioner(): ReactElement {
     subtitle = `${subtitle} · ${MODE_NAMES[lang][view]}`;
   } else if (view === "finish") {
     subtitle = `${subtitle} · ${words.results}`;
+  } else if (view === "intro") {
+    subtitle = `${subtitle} · ${words.howTo}`;
   }
 
   let body: ReactNode = <Loader label={words.loading} />;
@@ -335,7 +371,14 @@ export function Krillioner(): ReactElement {
       </div>
     );
   } else if (day !== undefined && states !== null && view !== null) {
-    if (view === "start") {
+    if (view === "intro") {
+      body = (
+        <div className="kr-krill-lesson">
+          {tutorial.body}
+          {tutorial.footer}
+        </div>
+      );
+    } else if (view === "start") {
       body = (
         <Start
           day={day}
@@ -390,6 +433,18 @@ export function Krillioner(): ReactElement {
             <p className="pb-caption">{subtitle}</p>
           </div>
           <div className="kr-krill-lang">
+            {/* Not during a mode: its clock keeps running and the lesson would eat the prompt's 30 seconds. */}
+            {view === "start" || view === "finish" ? (
+              <Button
+                variant="icon"
+                aria-label={words.howTo}
+                onClick={() => {
+                  show("intro");
+                }}
+              >
+                <IconRules />
+              </Button>
+            ) : null}
             <LangSwitch />
           </div>
         </header>
@@ -400,7 +455,7 @@ export function Krillioner(): ReactElement {
         </main>
       </div>
       <p className="sr-only" role="status" aria-live="polite">
-        {announcement}
+        {view === "intro" ? tutorial.status : announcement}
       </p>
     </div>
   );

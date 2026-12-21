@@ -79,6 +79,31 @@ export function markSolved(mode: Mode): void {
   }
 }
 
+/** Set once the «Как играть» lesson opened by itself; not `_dayN`, so it never reads as a played day. */
+const INTRO_KEY = `${KRILLIONER_ID}_intro_seen`;
+
+/**
+ * Whether the lesson already opened by itself in this browser; a blocked storage reads as not seen.
+ *
+ * @returns True once seen.
+ */
+export function loadIntroSeen(): boolean {
+  try {
+    return window.localStorage.getItem(INTRO_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Marks the lesson as seen; a full or blocked storage is skipped. */
+export function markIntroSeen(): void {
+  try {
+    window.localStorage.setItem(INTRO_KEY, "1");
+  } catch {
+    /* Storage is full or blocked: the lesson may open again next time. */
+  }
+}
+
 /**
  * The random id of this browser, made on first use.
  *

@@ -4022,7 +4022,10 @@ a.kr-devlog__tag:hover {
   flex: none;
 }
 .kr-krill-lang {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: var(--pb-space-1);
   margin-left: auto;
 }
 .kr-krill-head {
@@ -4080,10 +4083,18 @@ a.kr-devlog__tag:hover {
     max-width: 520px;
   }
 }
-.kr-krill-play {
+.kr-krill-play,
+.kr-krill-lesson {
   display: flex;
   flex-direction: column;
   gap: var(--pb-space-3);
+}
+.kr-krill-lesson > * {
+  margin: 0;
+}
+/* The card is paper, as the chips are: a border keeps the lesson's options visible. */
+.kr-krill-lesson .kr-option {
+  border: 1.5px solid var(--pb-text);
 }
 .kr-krill-bar {
   display: flex;
@@ -4351,6 +4362,31 @@ a.kr-devlog__tag:hover {
   .kr-krill-play--revealed .kr-krill-bar,
   .kr-krill-reveal__step {
     display: none;
+  }
+  /* The lesson: the same small type as the play card, so a step and its buttons fit a 360 x 640 screen. */
+  .kr-krill-card:has(.kr-krill-lesson) {
+    padding: var(--pb-space-3);
+    border-radius: var(--pb-r-md);
+    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+  }
+  .kr-krill-lesson {
+    gap: var(--pb-space-2);
+  }
+  .kr-krill-lesson .pb-body,
+  .kr-krill-lesson .pb-status {
+    font-size: var(--pb-fs-label);
+    line-height: 1.3;
+  }
+  .kr-krill-lesson .pb-question {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .kr-krill-lesson .kr-tut__options .kr-option {
+    min-height: 44px;
+    padding: var(--pb-space-2) var(--pb-space-3);
+  }
+  .kr-krill-lesson .kr-actions .pb-btn {
+    height: 44px;
   }
   /* The reveal leaves room on the right for the ladder, which runs up in the top half too. */
   .kr-krill-card:has(.kr-krill-play--revealed) {

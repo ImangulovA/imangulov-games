@@ -488,6 +488,65 @@ const STAR_BATTLE: Lesson = {
   ],
 };
 
+/** No-break space inside sums, as the game writes them (`formatRub`). */
+const NB = "\u00A0";
+
+/*
+ * «Кто хочет стать криллионером?» (purgatory): examples from day 1 (`public/games/krillioner/day1.json`, prompts d1r4
+ * and d1c5), priced by `rareStep` / `commonStep` in `src/lib/games/krillioner.ts`.
+ */
+const KRILLIONER: Lesson = {
+  steps: [
+    {
+      bad: "Гитару называют чаще, поэтому она дешевле.",
+      good: `Варган: 125${NB}000${NB}₽, гитара: 300${NB}₽. Редкость считается по ответам других игроков.`,
+      prompt: "«Назовите музыкальный инструмент». Какой ответ дороже?",
+      say: "Самый редкий: чем реже верный ответ, тем выше ступень и больше денег.",
+      task: { correct: 1, kind: "choice", options: ["Гитара", "Варган"] },
+    },
+    {
+      bad: "Ключи называют чаще телефона.",
+      good: `Ключи: самый частый ответ, 0${NB}₽. Телефон: второй, минус 500${NB}000${NB}₽.`,
+      prompt: "«Назовите вещь, которую чаще всего теряют». Какой ответ ничего не стоит?",
+      say: `Самый частый: наоборот. В банке 7${NB}000${NB}000${NB}₽, бесплатен только самый частый ответ.`,
+      task: { correct: 0, kind: "choice", options: ["Ключи", "Телефон"] },
+    },
+    {
+      bad: "Ответ не из списка сначала проверяет судья.",
+      good: `Верный новый ответ засчитан. В «Самом редком» он стоит от 250${NB}000${NB}₽.`,
+      prompt: "Верного ответа нет в нашем списке. Что с ним будет?",
+      say: "30 секунд на задание, попыток сколько угодно.",
+      task: { correct: 0, kind: "choice", options: ["Его проверит судья", "Не засчитан"] },
+    },
+  ],
+};
+
+const KRILLIONER_EN: Lesson = {
+  steps: [
+    {
+      bad: "Guitar is named more often, so it pays less.",
+      good: "Jew's harp: £125,000; guitar: £300. Rarity is measured by other players' answers.",
+      prompt: "“Name a musical instrument”. Which answer pays more?",
+      say: "Rarest: the rarer a valid answer, the higher the step and the money.",
+      task: { correct: 1, kind: "choice", options: ["Guitar", "Jew's harp"] },
+    },
+    {
+      bad: "Keys are named more often than a phone.",
+      good: "Keys: the top answer, £0. Phone: second, minus £500,000.",
+      prompt: "“Name something people lose most often”. Which answer costs nothing?",
+      say: "Most common: the opposite. The bank starts at £7,000,000; only the top answer costs nothing.",
+      task: { correct: 0, kind: "choice", options: ["Keys", "Phone"] },
+    },
+    {
+      bad: "An answer off the list goes to the judge first.",
+      good: "A valid new answer counts. In Rarest it is worth £250,000 or more.",
+      prompt: "A valid answer is not on our list. What happens to it?",
+      say: "30 seconds per prompt, as many tries as you like.",
+      task: { correct: 0, kind: "choice", options: ["A judge checks it", "It does not count"] },
+    },
+  ],
+};
+
 const LESSONS = new Map<string, Lesson>(
   Object.entries({
     akari: AKARI,
@@ -497,6 +556,7 @@ const LESSONS = new Map<string, Lesson>(
     battleships: BATTLESHIPS,
     kakuro: KAKURO_LESSON,
     kotoryb: KOTORYB,
+    krillioner: KRILLIONER,
     krugozor: KRUGOZOR,
     "kuda-letim": KUDA_LETIM,
     nurikabe: NURIKABE,
@@ -831,12 +891,13 @@ const EN_LESSONS = new Map<string, Lesson>(
     nurikabe: NURIKABE_EN,
     "star-battle": STAR_BATTLE_EN,
     kakuro: KAKURO_LESSON_EN,
+    krillioner: KRILLIONER_EN,
     "train-tracks": TRAIN_TRACKS_EN,
     troix: TROIX_EN,
   }),
 );
 
-/** Ids of the games that have an interactive lesson. */
+/** Ids of the games that have an interactive lesson: every hub game and the purgatory games built into the site. */
 export const LESSON_GAMES: ReadonlyArray<string> = [...LESSONS.keys()];
 
 /**

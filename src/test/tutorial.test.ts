@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
+import { PURGATORY_GAMES } from "@/lib/hub/purgatory";
 import { EN_GAMES } from "@/lib/lang";
 import { followsRules } from "@/lib/games/nurikabe";
 import { checkStars } from "@/lib/games/star-battle";
@@ -50,7 +51,23 @@ function solution(task: Task): TaskInput {
 
 describe("интерактивное «Как играть»", () => {
   it("есть у каждой игры", () => {
-    expect([...LESSON_GAMES].toSorted()).toEqual(HUB_GAMES.map((game) => game.id).toSorted());
+    const built = PURGATORY_GAMES.filter((game) => game.route !== undefined);
+    expect([...LESSON_GAMES].toSorted()).toEqual(
+      [...HUB_GAMES, ...built].map((game) => game.id).toSorted(),
+    );
+  });
+
+  it("у криллионера английский урок повторяет русский шаг в шаг", () => {
+    const ru = lessonOf("krillioner")?.steps ?? [];
+    const en = lessonOf("krillioner", "en")?.steps ?? [];
+    expect(ru.length).toBe(3);
+    const keysOf = (steps: typeof ru): Array<string> =>
+      steps.map((step) =>
+        step.task.kind === "choice"
+          ? `${String(step.task.correct)}/${String(step.task.options.length)}`
+          : step.task.kind,
+      );
+    expect(keysOf(en)).toEqual(keysOf(ru));
   });
 
   it("каждый шаг можно пройти, и он не засчитывает пустой ответ", () => {
