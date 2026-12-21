@@ -23,6 +23,7 @@ const verdictSchema = z.object({
   share: z.number().min(0).max(1),
   reason: z.string().max(200).optional(),
   source: z.enum(["cache", "llm", "fallback"]),
+  known: z.boolean().optional(),
   valid: z.boolean(),
 });
 

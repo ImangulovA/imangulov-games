@@ -47,7 +47,6 @@ const SECOND = 1000;
 const RU_WORDS = {
   answer: "Ваш ответ",
   bank: "Банк дня",
-  change: "Изменить ответ",
   commonest: "Самые частые ответы",
   continue: "Дальше",
   fallback: "Судья не успел. Ответ засчитан условно: 100 ₽, проверим позже",
@@ -66,8 +65,8 @@ const RU_WORDS = {
   counter: (index: number, total: number): string => `Задание ${String(index)} из ${String(total)}`,
   golden: (answer: string): string => `А миллион давал ответ ${answer}`,
   quoted: (answer: string): string => `«${answer}»`,
-  rewrite: (answer: string): string => `Судья засчитает ответ как «${answer}». Отправить?`,
-  send: (answer: string): string => `Да, «${answer}»`,
+  rewrite: (answer: string): string =>
+    `Судья поправил ответ на «${answer}». Нажмите OK или исправьте.`,
   share: (share: string): string => `Так ответили ${share} игроков`,
   step: (step: number): string => `Ступень ${String(step)} из ${String(TOP_STEP)}`,
 };
@@ -75,7 +74,6 @@ type Words = typeof RU_WORDS;
 const EN_WORDS: Words = {
   answer: "Your answer",
   bank: "Today's bank",
-  change: "Change answer",
   commonest: "Most common answers",
   continue: "Next",
   fallback: "The judge ran out of time. Counted for now as £100; we will check it later",
@@ -94,8 +92,8 @@ const EN_WORDS: Words = {
   counter: (index: number, total: number): string => `Prompt ${String(index)} of ${String(total)}`,
   golden: (answer: string): string => `The £1,000,000 answer: ${answer}`,
   quoted: (answer: string): string => `“${answer}”`,
-  rewrite: (answer: string): string => `The judge will count this as “${answer}”. Send it?`,
-  send: (answer: string): string => `Yes, “${answer}”`,
+  rewrite: (answer: string): string =>
+    `The judge changed your answer to “${answer}”. Press OK or edit it.`,
   share: (share: string): string => `${share} of players gave this answer`,
   step: (step: number): string => `Step ${String(step)} of ${String(TOP_STEP)}`,
 };
@@ -268,7 +266,8 @@ export function Play(props: PlayProps): ReactElement {
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
   const [error, setError] = useState<{ text: string; why: string; key: number } | null>(null);
-  // Amal 2026-12-21: when the judge maps a typed answer onto a list answer, the player sees it and decides.
+  // Amal 2026-12-21: when the judge maps a typed answer onto a list answer, the field shows the judge's answer;
+  // OK sends it, editing drops it. A spelling the judge already knows goes through at once.
   const [offer, setOffer] = useState<{ raw: string; done: DoneAnswer; label: string } | null>(null);
   const now = useNow(!revealed && !busy);
   const left = timeLeft(state, now);
@@ -338,6 +337,13 @@ export function Play(props: PlayProps): ReactElement {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed, state.qi]);
 
+  useEffect(() => {
+    // The field was disabled while the judge ran: give it back with the judge's answer in it.
+    if (offer !== null) {
+      field.current?.focus();
+    }
+  }, [offer]);
+
   const fail = (message: string, why = ""): void => {
     setError({ key: Date.now(), text: message, why });
     onAnnounce(why === "" ? message : `${message}: ${why}`);
@@ -363,12 +369,14 @@ export function Play(props: PlayProps): ReactElement {
     const done = scoreAccepted({ listIndex, mode, prompt, raw, verdict });
     if (
       listIndex !== -1 &&
+      verdict.known !== true &&
       normalise(raw, prompt.strip) !== normalise(verdict.canonical, prompt.strip)
     ) {
-      // The clock runs while the player decides; the typed text stays in the field.
+      // The clock runs while the player decides.
       onChange(resumed);
       log(raw, "suggested", done);
       const label = canonicalLabel(prompt, done.canonical, lang);
+      setText(label);
       setOffer({ done, label, raw });
       onAnnounce(words.rewrite(label));
       return;
@@ -377,27 +385,16 @@ export function Play(props: PlayProps): ReactElement {
     close(resumed, done);
   };
 
-  const accept = (): void => {
-    if (offer === null || isRevealed(latest.current)) {
-      return;
-    }
-    log(offer.raw, "accepted", offer.done);
-    close(latest.current, offer.done);
-  };
-
-  const decline = (): void => {
-    setOffer(null);
-    field.current?.focus();
-  };
-
   const submit = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     const raw = text.trim();
     if (raw === "" || busy || prompt === undefined || revealed) {
       return;
     }
-    if (offer !== null && offer.raw === raw) {
-      // Enter again does not send the judge's form: only the button does.
+    if (offer !== null && offer.label === raw) {
+      // OK on the judge's answer sends it; the log keeps what the player typed.
+      log(offer.raw, "accepted", offer.done);
+      close(state, offer.done);
       return;
     }
     setOffer(null);
@@ -491,16 +488,6 @@ export function Play(props: PlayProps): ReactElement {
             ) : null}
             {!busy && offer !== null ? <span>{words.rewrite(offer.label)}</span> : null}
           </p>
-          {!busy && offer !== null ? (
-            <div className="kr-row kr-krill-offer">
-              <Button type="button" variant="primary" onClick={accept}>
-                {words.send(offer.label)}
-              </Button>
-              <Button type="button" variant="secondary" onClick={decline}>
-                {words.change}
-              </Button>
-            </div>
-          ) : null}
           <p className="pb-body kr-krill-bank kr-krill-bank--play">
             {words.bank}: {formatRub(bank, NBSP, lang)}
           </p>

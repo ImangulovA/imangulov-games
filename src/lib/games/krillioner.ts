@@ -569,6 +569,8 @@ export interface JudgeVerdict {
   canonical: string;
   share: number;
   source: "cache" | "llm" | "fallback";
+  /** A spelling the judge already knows (its dictionary, or another player confirmed it): accepted without asking. */
+  known?: boolean | undefined;
   /** The judge's short explanation for the player; absent on a judge failure. */
   reason?: string | undefined;
 }
