@@ -57,7 +57,7 @@ interface SceneAt {
 
 const RU_WORDS = {
   about: {
-    common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ ничего не стоит; чем ответ реже, тем больше потеря.`,
+    common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ бесплатен; чем ответ реже, тем больше потеря.`,
     rare: `Чем реже ответ, тем больше денег: от ${formatRub(100, NBSP)} до ${formatRub(1_000_000, NBSP)} за задание.`,
   },
   back: "Чистилище",
@@ -70,6 +70,7 @@ const RU_WORDS = {
   retry: "Загрузить ещё раз",
   rules: [
     "Ответов можно вводить сколько угодно: засчитывается первый принятый.",
+    "Ответ не из списка проверит судья.",
     "Каждый режим играется один раз; результат хранится в этом браузере.",
   ],
   skip: "К игре",
@@ -94,6 +95,7 @@ const EN_WORDS: Words = {
   retry: "Load again",
   rules: [
     "Type as many answers as you like: the first accepted one counts.",
+    "A judge checks answers off our list.",
     "Each mode is played once; the result is kept in this browser.",
   ],
   skip: "Skip to the game",
