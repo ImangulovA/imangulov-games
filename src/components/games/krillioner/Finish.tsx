@@ -25,6 +25,7 @@ import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
 import { GAME_COLOR, STAGE_TOKENS } from "./colors";
+import { Flap } from "./Flap";
 
 const NBSP = "\u00A0";
 
@@ -121,7 +122,9 @@ function ModeTable(props: {
         <h2 id={`krillioner-${mode}`} className="pb-label">
           {name}
         </h2>
-        <p className="kr-krill-total">{formatRub(bank, NBSP, lang)}</p>
+        <p className="kr-krill-total">
+          <Flap text={formatRub(bank, NBSP, lang)} />
+        </p>
         <p className="pb-body kr-krill-title">{titleOf(mode, bank, lang)}</p>
       </div>
       <div className="kr-tablewrap" tabIndex={0} aria-label={`${words.answers}: ${name}`}>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactElement, SubmitEvent } from "react";
+import type { ReactElement, ReactNode, SubmitEvent } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { cx } from "@/design-system/reading-room/cx";
@@ -34,6 +34,7 @@ import {
 import type { DoneAnswer, Mode, ModeState, Prompt } from "@/lib/games/krillioner";
 import type { Lang } from "@/lib/lang";
 
+import { Flap } from "./Flap";
 import { askJudge, logAttempt } from "./net";
 import type { Verdict } from "./net";
 
@@ -180,7 +181,9 @@ function holdMs(state: Readonly<ModeState>): number {
  * @param props.prompt - The prompt.
  * @param props.done - How it was closed.
  * @param props.bank - Bank of the day after it.
+ * @param props.before - Bank of the day before it.
  * @param props.lang - Language of the interface.
+ * @param props.children - The button to go on, at the end of the reveal.
  * @returns The reveal lines.
  */
 function Reveal(props: {
@@ -188,9 +191,11 @@ function Reveal(props: {
   prompt: Readonly<Prompt>;
   done: Readonly<DoneAnswer>;
   bank: number;
+  before: number;
   lang: Lang;
+  children: ReactNode;
 }): ReactElement {
-  const { mode, prompt, done, bank, lang } = props;
+  const { mode, prompt, done, bank, before, lang, children } = props;
   const words = wordsOf(lang);
   const listed = listIndexOf(prompt, done.canonical) !== -1;
   const sign: "+" | "-" = mode === "rare" ? "+" : "-";
@@ -210,45 +215,57 @@ function Reveal(props: {
     normalise(done.raw, prompt.strip) === normalise(label, prompt.strip)
       ? ""
       : done.raw.trim();
+  // Three groups: what was said, the money, and the rest with the button. Phones stack them; wide screens lay them
+  // out in two rows, so the card stays in the top third and the chair in sight (Amal, 2026-12-21).
   return (
     <div className="kr-krill-reveal">
-      <p className="pb-caption kr-krill-reveal__step">{words.step(done.step)}</p>
-      <p className="kr-krill-reveal__answer">
-        {done.source === "timeout" ? words.timeout : words.quoted(label)}
-      </p>
-      {typed === "" ? null : (
-        <p className="pb-body pb-muted">
-          {words.typed}: {typed}
+      <div className="kr-krill-reveal__said">
+        <p className="pb-caption kr-krill-reveal__step">{words.step(done.step)}</p>
+        <p className="kr-krill-reveal__answer">
+          {done.source === "timeout" ? words.timeout : words.quoted(label)}
         </p>
-      )}
-      {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
-      {done.note === undefined ? null : (
-        <p className="pb-body pb-muted">
-          {words.judge}: {done.note}
-        </p>
-      )}
-      <p
-        className={cx(
-          "kr-krill-reveal__money",
-          mode === "rare" ? "kr-krill-plus" : "kr-krill-minus",
+        {typed === "" ? null : (
+          <p className="pb-body pb-muted">
+            {words.typed}: {typed}
+          </p>
         )}
-      >
-        {signedRub(sign, done.rub, lang)}
-      </p>
-      {mode === "rare" && done.source === "timeout" ? (
-        <p className="pb-body">
-          {words.missed}: {rarestAnswers(prompt, lang).join(", ")}
+        {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
+        {done.note === undefined ? null : (
+          <p className="pb-body pb-muted">
+            {words.judge}: {done.note}
+          </p>
+        )}
+      </div>
+      <div className="kr-krill-reveal__sum">
+        <p
+          className={cx(
+            "kr-krill-reveal__money",
+            mode === "rare" ? "kr-krill-plus" : "kr-krill-minus",
+          )}
+        >
+          <Flap text={signedRub(sign, done.rub, lang)} />
         </p>
-      ) : null}
-      <p className="pb-body">
-        {words.commonest}: {commonestAnswers(prompt, lang).join(", ")}
-      </p>
-      {mode === "rare" && golden !== null && !done.golden ? (
-        <p className="pb-body">{words.golden(golden)}</p>
-      ) : null}
-      <p className="pb-body kr-krill-bank">
-        {words.bank}: {formatRub(bank, NBSP, lang)}
-      </p>
+        <p className="pb-body kr-krill-bank">
+          {words.bank}:{" "}
+          <Flap text={formatRub(bank, NBSP, lang)} from={formatRub(before, NBSP, lang)} />
+        </p>
+      </div>
+      <div className="kr-krill-reveal__more">
+        <div className="kr-krill-reveal__lines">
+          {mode === "rare" && done.source === "timeout" ? (
+            <p className="pb-body">
+              {words.missed}: {rarestAnswers(prompt, lang).join(", ")}
+            </p>
+          ) : null}
+          <p className="pb-body">
+            {words.commonest}: {commonestAnswers(prompt, lang).join(", ")}
+          </p>
+          {mode === "rare" && golden !== null && !done.golden ? (
+            <p className="pb-body">{words.golden(golden)}</p>
+          ) : null}
+        </div>
+        {children}
+      </div>
     </div>
   );
 }
@@ -524,14 +541,20 @@ export function Play(props: PlayProps): ReactElement {
           </p>
         </>
       ) : shown ? (
-        <>
-          <Reveal mode={mode} prompt={prompt} done={done} bank={bank} lang={lang} />
-          <div className="kr-row">
-            <button ref={next} type="button" className="pb-btn pb-btn--primary" onClick={advance}>
-              {last ? words.finish : words.continue}
-            </button>
-          </div>
-        </>
+        <Reveal
+            mode={mode}
+            prompt={prompt}
+            done={done}
+            bank={bank}
+            before={bankOf(mode, state.answers.slice(0, state.qi))}
+            lang={lang}
+          >
+            <div className="kr-row">
+              <button ref={next} type="button" className="pb-btn pb-btn--primary" onClick={advance}>
+                {last ? words.finish : words.continue}
+              </button>
+            </div>
+        </Reveal>
       ) : null}
     </section>
   );

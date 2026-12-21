@@ -4173,6 +4173,128 @@ a.kr-devlog__tag:hover {
 .kr-krill-plus {
   color: var(--pb-ok);
 }
+/* The reveal's three groups: what was said, the money, the rest with the button. */
+.kr-krill-reveal__said,
+.kr-krill-reveal__sum,
+.kr-krill-reveal__more,
+.kr-krill-reveal__lines {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+/* Wide screens: the reveal is two rows (said | money, then the rest | button), so the card ends in the top third
+   and leaves the chair in sight. */
+@container (min-width: 700px) {
+  .kr-krill-play--revealed {
+    gap: var(--pb-space-2);
+  }
+  .kr-krill-play.kr-krill-play--revealed .kr-krill-prompt {
+    font-size: var(--pb-fs-button);
+    line-height: 1.3;
+  }
+  .kr-krill-reveal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--pb-space-4);
+    row-gap: var(--pb-space-3);
+  }
+  .kr-krill-reveal__said {
+    gap: var(--pb-space-1);
+  }
+  .kr-krill-reveal__sum {
+    align-items: flex-end;
+    gap: var(--pb-space-1);
+    text-align: right;
+  }
+  .kr-krill-reveal__more {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--pb-space-4);
+  }
+  .kr-krill-reveal__lines {
+    gap: var(--pb-space-1);
+  }
+  .kr-krill-reveal__more .kr-row {
+    flex: none;
+  }
+  .kr-krill-reveal .kr-krill-reveal__answer {
+    font-size: var(--pb-fs-question);
+    line-height: 1.15;
+  }
+  .kr-krill-reveal .kr-krill-reveal__money {
+    font-size: var(--pb-fs-title);
+    line-height: 1;
+  }
+}
+/* Wide screens, the prompt too: a smaller clock and prompt, the field's label for screen readers only, the card on
+   the left, so the chair at the host's desk stays in sight under it. */
+@container (min-width: 700px) {
+  .kr-krill-card:has(.kr-krill-play) {
+    align-self: flex-start;
+    max-width: 560px;
+  }
+  .kr-krill-play .kr-krill-clock {
+    font-size: var(--pb-fs-question-web);
+    line-height: 1;
+  }
+  .kr-krill-play .kr-krill-prompt {
+    font-size: var(--pb-fs-question);
+  }
+  .kr-krill-play .kr-field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A sum on a split-flap board (Amal, 2026-12-21): each digit flips over on a tile with a seam across it. */
+.kr-flap {
+  white-space: nowrap;
+}
+.kr-flap__read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kr-flap__cell {
+  display: inline-block;
+  min-width: 0.62em;
+  padding: 0 0.04em;
+  margin: 0 0.02em;
+  border-radius: 0.08em;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      color-mix(in oklab, currentColor 35%, transparent) calc(50% - 0.5px),
+      color-mix(in oklab, currentColor 35%, transparent) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    color-mix(in oklab, currentColor 10%, transparent);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 50% 50%;
+  animation: kr-flap 55ms linear;
+}
+@keyframes kr-flap {
+  from {
+    transform: perspective(200px) rotateX(-80deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-flap__cell {
+    animation: none;
+  }
+}
+
 .kr-krill-minus {
   color: var(--pb-bad);
 }
