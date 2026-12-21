@@ -220,7 +220,8 @@ const TROIX: Lesson = {
     {
       bad: "Пока не то, листайте дальше.",
       good: "Слева от клетки стоят два X подряд, значит третий X ставить нельзя. Справа стоят два O подряд, значит и O ставить нельзя. Остаётся I. Правило пары: после двух одинаковых символов подряд с обеих сторон от пары стоит другой символ.",
-      prompt: "В строке из 9 клеток нужно найти клетку, куда подходит только один символ. Кликайте по подсвеченной клетке, пока в ней не появится нужный символ.",
+      prompt:
+        "В строке из 9 клеток нужно найти клетку, куда подходит только один символ. Кликайте по подсвеченной клетке, пока в ней не появится нужный символ.",
       say: "Пара",
       task: { answer: "I", board: ["XX.OO...."], kind: "symbol", target: [0, 2] },
     },
@@ -229,7 +230,22 @@ const TROIX: Lesson = {
       good: "В строке 3 слева и справа от клетки стоят I: если поставить I в середину, получатся три I подряд. В столбце 2 над клеткой стоят две O подряд, третья O невозможна. Остаётся X. Правило сэндвича: между двумя одинаковыми символами, стоящими через клетку, такой же символ стоять не может.",
       prompt: "Найдите подсвеченную клетку в строке 3 и поставьте в неё нужный символ.",
       say: "Через одну клетку",
-      task: { answer: "X", board: [".O.......", ".O.......", "I.I......", ".........", ".........", ".........", ".........", ".........", "........."], kind: "symbol", target: [2, 1] },
+      task: {
+        answer: "X",
+        board: [
+          ".O.......",
+          ".O.......",
+          "I.I......",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+        ],
+        kind: "symbol",
+        target: [2, 1],
+      },
     },
     {
       bad: "Пока не то, листайте дальше.",
@@ -241,16 +257,23 @@ const TROIX: Lesson = {
     {
       bad: "Пока не то, листайте дальше.",
       good: "I уже три (позиции 4, 6, 8), O стоят на позициях 7 и 9, значит осталась одна O. Свободны клетки 1, 2, 3 и 5, в них нужно разместить X, X, X и O. Клетки 1, 2, 3 подряд не могут быть тремя X, значит среди них есть O. Эта единственная O занята, поэтому в клетке 5 стоит X. Перебор строки: выпишите, как можно заполнить оставшиеся клетки одной строки по всем правилам, и оставьте только то, что встречается в каждом варианте.",
-      prompt: "Простые правила здесь молчат. Подсвеченная клетка всё равно определяется. Попробуйте понять какая, прежде чем читать объяснение.",
+      prompt:
+        "Простые правила здесь молчат. Подсвеченная клетка всё равно определяется. Попробуйте понять какая, прежде чем читать объяснение.",
       say: "Перебор строки",
       task: { answer: "X", board: ["...I.IOIO"], kind: "symbol", target: [0, 4] },
     },
     {
       bad: "Пока не то, листайте дальше.",
       good: "Допустим в клетке стоит X. Тогда в столбце 3 два X (строки 3 и 5), а два I уже есть (строки 4 и 6), значит клетки в строках 1 и 2 этого столбца это O. Теперь в строках 1 и 2 по две O, больше O в этих строках нет. Строка 5 тоже закрыта по O. В столбце 2 тогда O можно поставить только в строку 4, а нужно две. Противоречие, значит X в клетке быть не может. Остаётся O. Предположение на один шаг: допустите значение, проведите простые правила, и если получилось противоречие, значение исключено. Глубже одного допущения не нужно.",
-      prompt: "Эта клетка решается только догадкой с проверкой. Предположите X в подсвеченной клетке (кликните один раз), посмотрите, к чему это ведёт, затем поставьте то, что остаётся.",
+      prompt:
+        "Эта клетка решается только догадкой с проверкой. Предположите X в подсвеченной клетке (кликните один раз), посмотрите, к чему это ведёт, затем поставьте то, что остаётся.",
       say: "Предположение",
-      task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+      task: {
+        answer: "O",
+        board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."],
+        kind: "symbol",
+        target: [2, 2],
+      },
     },
   ],
 };
@@ -265,11 +288,24 @@ const AKARI: Lesson = {
       say: "Число в чёрной клетке показывает, сколько лампочек стоит в соседних клетках: сверху, снизу, слева и справа. Диагонали не считаются. Рядом с нулём лампочек нет, поэтому его соседей игра сразу закрыла точками.",
       task: {
         grid: ["0..", "...", "..2"],
-        hint: { bulb: "Нажмите на клетку в рамке: здесь будет лампочка.", dot: "Нажмите на клетку в рамке: здесь будет точка." },
+        hint: {
+          bulb: "Нажмите на клетку в рамке: здесь будет лампочка.",
+          dot: "Нажмите на клетку в рамке: здесь будет точка.",
+        },
         kind: "akari",
         moves: [
-          { col: 2, mark: "bulb", row: 1, why: "У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих." },
-          { col: 1, mark: "bulb", row: 2, why: "Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены." },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 1,
+            why: "У двойки в углу только две соседние белые клетки, а нужно две лампочки. Значит лампочка в обеих.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 2,
+            why: "Вторая соседняя клетка двойки: тоже лампочка. Все клетки освещены.",
+          },
         ],
       },
     },
@@ -280,12 +316,25 @@ const AKARI: Lesson = {
       say: "Каждая белая клетка должна быть освещена. Иногда осветить клетку может лишь один вариант. Тогда лампочка стоит именно там.",
       task: {
         grid: ["2..", "...", "..."],
-        hint: { bulb: "Нажмите на клетку в рамке: здесь будет лампочка.", dot: "Нажмите на клетку в рамке: здесь будет точка." },
+        hint: {
+          bulb: "Нажмите на клетку в рамке: здесь будет лампочка.",
+          dot: "Нажмите на клетку в рамке: здесь будет точка.",
+        },
         kind: "akari",
         moves: [
-          { col: 1, mark: "bulb", row: 0, why: "Угловая двойка: обе соседние клетки получают лампочки." },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 0,
+            why: "Угловая двойка: обе соседние клетки получают лампочки.",
+          },
           { col: 0, mark: "bulb", row: 1, why: "Вторая соседняя клетка двойки: лампочка." },
-          { col: 2, mark: "bulb", row: 2, why: "Правый нижний угол пока тёмный. Его строку и колонку уже закрывают соседние клетки, все они освещены и лампочек там быть не может. Осветить угол может только он сам: ставим лампочку." },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 2,
+            why: "Правый нижний угол пока тёмный. Его строку и колонку уже закрывают соседние клетки, все они освещены и лампочек там быть не может. Осветить угол может только он сам: ставим лампочку.",
+          },
         ],
       },
     },
@@ -296,18 +345,36 @@ const AKARI: Lesson = {
       say: "Тройке нужны три лампочки из четырёх соседей. Лампочка в клетке по диагонали от тройки осветила бы сразу двух её соседей (они в одной строке или колонке с этой клеткой), и до трёх не добрать. Поэтому диагонали тройки всегда пустые.",
       task: {
         grid: ["....", ".3..", "....", "1..."],
-        hint: { bulb: "Нажмите на клетку в рамке: здесь будет лампочка.", dot: "Нажмите на клетку в рамке: здесь будет точка." },
+        hint: {
+          bulb: "Нажмите на клетку в рамке: здесь будет лампочка.",
+          dot: "Нажмите на клетку в рамке: здесь будет точка.",
+        },
         kind: "akari",
         moves: [
           { col: 0, mark: "dot", row: 0, why: "Диагональ тройки: точка." },
           { col: 2, mark: "dot", row: 0, why: "Диагональ тройки: точка." },
           { col: 0, mark: "dot", row: 2, why: "Диагональ тройки: точка." },
           { col: 2, mark: "dot", row: 2, why: "Диагональ тройки: точка." },
-          { col: 1, mark: "bulb", row: 3, why: "У единицы внизу слева два соседа. Верхний уже с точкой, значит лампочка справа от неё." },
-          { col: 1, mark: "bulb", row: 0, why: "Клетку под тройкой освещает нижняя лампочка, поэтому там нет места ещё одной. Остальные три соседа тройки получают лампочки. Первая: сверху." },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 3,
+            why: "У единицы внизу слева два соседа. Верхний уже с точкой, значит лампочка справа от неё.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 0,
+            why: "Клетку под тройкой освещает нижняя лампочка, поэтому там нет места ещё одной. Остальные три соседа тройки получают лампочки. Первая: сверху.",
+          },
           { col: 0, mark: "bulb", row: 1, why: "Вторая лампочка тройки: слева." },
           { col: 2, mark: "bulb", row: 1, why: "Третья лампочка тройки: справа." },
-          { col: 3, mark: "bulb", row: 2, why: "Остался один тёмный участок: клетка в правой колонке. Осветить её может только она сама." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 2,
+            why: "Остался один тёмный участок: клетка в правой колонке. Осветить её может только она сама.",
+          },
         ],
       },
     },
@@ -318,13 +385,36 @@ const AKARI: Lesson = {
       say: "Двойка в центре и единица по диагонали от неё делят две соседние клетки. В этих двух клетках может быть не больше одной лампочки (единица разрешает одну). Значит остальные лампочки двойки стоят вне этой пары.",
       task: {
         grid: ["....", ".1..", "..2.", "..1."],
-        hint: { bulb: "Нажмите на клетку в рамке: здесь будет лампочка.", dot: "Нажмите на клетку в рамке: здесь будет точка." },
+        hint: {
+          bulb: "Нажмите на клетку в рамке: здесь будет лампочка.",
+          dot: "Нажмите на клетку в рамке: здесь будет точка.",
+        },
         kind: "akari",
         moves: [
-          { col: 3, mark: "bulb", row: 2, why: "У двойки три свободных соседа. Два из них общие с единицей, и там не больше одной лампочки. Значит третий сосед двойки (справа) получает лампочку." },
-          { col: 1, mark: "bulb", row: 3, why: "У нижней единицы осталось два соседа. Правый освещён лампочкой сверху, там лампочки быть не может. Значит лампочка слева." },
-          { col: 2, mark: "bulb", row: 1, why: "Нижняя лампочка освещает клетку слева от двойки. У двойки остаётся один вариант для второй лампочки: сверху." },
-          { col: 0, mark: "bulb", row: 0, why: "Верхний левый угол ещё тёмный, и осветить его может только он сам." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 2,
+            why: "У двойки три свободных соседа. Два из них общие с единицей, и там не больше одной лампочки. Значит третий сосед двойки (справа) получает лампочку.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 3,
+            why: "У нижней единицы осталось два соседа. Правый освещён лампочкой сверху, там лампочки быть не может. Значит лампочка слева.",
+          },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 1,
+            why: "Нижняя лампочка освещает клетку слева от двойки. У двойки остаётся один вариант для второй лампочки: сверху.",
+          },
+          {
+            col: 0,
+            mark: "bulb",
+            row: 0,
+            why: "Верхний левый угол ещё тёмный, и осветить его может только он сам.",
+          },
         ],
       },
     },
@@ -335,14 +425,42 @@ const AKARI: Lesson = {
       say: "Когда прямых ходов нет, возьмите свободную клетку и представьте в ней лампочку. Если из неё сразу следует противоречие (какая-то клетка остаётся без света или число перебирается), здесь точка.",
       task: {
         grid: ["....", "...0", "..1.", "...."],
-        hint: { bulb: "Нажмите на клетку в рамке: здесь будет лампочка.", dot: "Нажмите на клетку в рамке: здесь будет точка." },
+        hint: {
+          bulb: "Нажмите на клетку в рамке: здесь будет лампочка.",
+          dot: "Нажмите на клетку в рамке: здесь будет точка.",
+        },
         kind: "akari",
         moves: [
-          { col: 3, mark: "bulb", row: 3, why: "Клетку под нулём может осветить только нижний угол: слева чёрная единица. Ставим лампочку." },
-          { col: 1, mark: "bulb", row: 2, why: "Нижняя лампочка освещает клетку под единицей, значит единица берёт клетку слева." },
-          { col: 0, mark: "dot", row: 0, why: "Пробуем лампочку в верхнем левом углу: она осветит верхнюю строку и левую колонку, и клетку слева от нуля не осветит никто. Противоречие, значит здесь точка." },
-          { col: 2, mark: "bulb", row: 0, why: "Теперь клетку слева от нуля можно осветить только сверху: лампочка." },
-          { col: 0, mark: "bulb", row: 1, why: "Последняя тёмная клетка: левая колонка. Лампочка." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 3,
+            why: "Клетку под нулём может осветить только нижний угол: слева чёрная единица. Ставим лампочку.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 2,
+            why: "Нижняя лампочка освещает клетку под единицей, значит единица берёт клетку слева.",
+          },
+          {
+            col: 0,
+            mark: "dot",
+            row: 0,
+            why: "Пробуем лампочку в верхнем левом углу: она осветит верхнюю строку и левую колонку, и клетку слева от нуля не осветит никто. Противоречие, значит здесь точка.",
+          },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 0,
+            why: "Теперь клетку слева от нуля можно осветить только сверху: лампочка.",
+          },
+          {
+            col: 0,
+            mark: "bulb",
+            row: 1,
+            why: "Последняя тёмная клетка: левая колонка. Лампочка.",
+          },
         ],
       },
     },
@@ -371,7 +489,12 @@ const NURIKABE: Lesson = {
       good: "Белая клетка достраивает остров 2.",
       prompt: "Отметьте белую клетку точкой: два нажатия, правая кнопка мыши или долгое нажатие",
       say: "Чёрные клетки не занимают квадрат 2x2 целиком: если в квадрате три чёрные клетки, четвёртая белая. Белую клетку отмечают точкой.",
-      task: { dots: [1], grid: ["2.#", "###", "1#1"], kind: "islands", solution: ["2.#", "###", "1#1"] },
+      task: {
+        dots: [1],
+        grid: ["2.#", "###", "1#1"],
+        kind: "islands",
+        solution: ["2.#", "###", "1#1"],
+      },
     },
     {
       bad: "Левая чёрная группа отрезана от стены, рядом с ней одна свободная клетка. У тройки свободна только клетка справа.",
@@ -390,20 +513,27 @@ const NURIKABE: Lesson = {
       good: "Остров 3: тройка и две клетки над ней. Поле решено.",
       prompt: "Отметьте точками остров 3 и закрасьте остальные клетки",
       say: "Когда простые приёмы не помогают, предположите цвет клетки и пройдите цепочку выводов. Если вышло противоречие, у клетки другой цвет.",
-      task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+      task: {
+        dots: [0, 1],
+        grid: ["..#", "3.#", ".#1"],
+        kind: "islands",
+        solution: ["..#", "3##", "##1"],
+      },
     },
   ],
 };
 
 // «Звёздная битва»: the prototype's onboarding (logic-puzzles/star-battle/onboarding.json), boards with 1 star per line.
-const STARS_NOTE = "Нажатие по кругу: пусто, звезда, точка. Правая кнопка мыши или долгое нажатие: точка. В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.";
+const STARS_NOTE =
+  "Нажатие по кругу: пусто, звезда, точка. Правая кнопка мыши или долгое нажатие: точка. В обучении поля маленькие, по 1 звезде. В головоломках по 2 звезды в каждой строке, столбце и области; приёмы те же.";
 
 const STAR_BATTLE: Lesson = {
   steps: [
     {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "Звёзды не касаются друг друга, даже по диагонали, поэтому все 8 соседей звезды пустые. Точка значит: здесь звезды нет.",
-      prompt: "Зелёная область состоит из одной клетки (строка 4, столбец 2). Звезда в ней обязана стоять: нажимайте на клетку, пока не появится звезда. Затем поставьте точку на клетку прямо над звездой (строка 3, столбец 2).",
+      prompt:
+        "Зелёная область состоит из одной клетки (строка 4, столбец 2). Звезда в ней обязана стоять: нажимайте на клетку, пока не появится звезда. Затем поставьте точку на клетку прямо над звездой (строка 3, столбец 2).",
       say: "Звезда и её соседи",
       task: {
         kind: "stars",
@@ -420,7 +550,8 @@ const STAR_BATTLE: Lesson = {
     {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "В каждой строке, столбце и области ровно одна звезда. Когда она найдена, остальные клетки этого ряда пусты. Обратное тоже верно: если свободных клеток столько, сколько ещё нужно звёзд, во все них ставьте звёзды.",
-      prompt: "Звезда в строке 4 и в столбце 2 уже есть. Поставьте точки на оставшиеся свободные клетки строки 4 (столбец 4) и столбца 2 (строки 1 и 2).",
+      prompt:
+        "Звезда в строке 4 и в столбце 2 уже есть. Поставьте точки на оставшиеся свободные клетки строки 4 (столбец 4) и столбца 2 (строки 1 и 2).",
       say: "Готовая строка и готовый столбец",
       task: {
         kind: "stars",
@@ -438,7 +569,8 @@ const STAR_BATTLE: Lesson = {
     {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "Какую бы клетку жёлтой области ни выбрала звезда, клетка строки 3, столбца 2 окажется её соседом. Значит, она пуста в любом случае. Тот же приём работает для частей области, влезающих в квадрат 2x2: звезда в таком квадрате одна, и остальные клетки квадрата, не принадлежащие области, пусты.",
-      prompt: "Жёлтая область занимает левый столбец со строки 2 по строку 4 и клетку правее нижней (строка 4, столбец 2). Звезда будет в одной из этих четырёх клеток. Поставьте точку на клетку строки 3, столбца 2: она соседняя со всеми четырьмя.",
+      prompt:
+        "Жёлтая область занимает левый столбец со строки 2 по строку 4 и клетку правее нижней (строка 4, столбец 2). Звезда будет в одной из этих четырёх клеток. Поставьте точку на клетку строки 3, столбца 2: она соседняя со всеми четырьмя.",
       say: "Общий сосед",
       task: {
         kind: "stars",
@@ -446,15 +578,14 @@ const STAR_BATTLE: Lesson = {
         pre: ["____", "____", "____", "____"],
         regions: ["AAAB", "CABB", "CADB", "CCDB"],
         stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 2 },
-        ],
+        targets: [{ col: 1, mark: "dot", row: 2 }],
       },
     },
     {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "Звезда столбца 1 обязательно стоит в розовой области, а у области звезда одна. Значит, остальные клетки розовой области (вне столбца 1) пусты.",
-      prompt: "Весь столбец 1 лежит в розовой области. Поставьте точку на клетку розовой области вне этого столбца: строка 1, столбец 2.",
+      prompt:
+        "Весь столбец 1 лежит в розовой области. Поставьте точку на клетку розовой области вне этого столбца: строка 1, столбец 2.",
       say: "Ряд целиком внутри области",
       task: {
         kind: "stars",
@@ -462,15 +593,14 @@ const STAR_BATTLE: Lesson = {
         pre: ["____", "____", "____", "____"],
         regions: ["AABC", "ABBC", "ABDC", "ADDD"],
         stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 0 },
-        ],
+        targets: [{ col: 1, mark: "dot", row: 0 }],
       },
     },
     {
       bad: "Подсвеченные клетки ещё ждут своих отметок.",
       good: "Два столбца дают две звезды, и обе лежат в голубой и сиреневой областях. Но у этих двух областей ровно две звезды на двоих, значит, все они в столбцах 4 и 5. Остальные клетки этих областей пусты. Такой приём называется сговором контейнеров; он работает и для строк.",
-      prompt: "Столбцы 4 и 5 целиком лежат в двух областях: голубой и сиреневой. Поставьте точки на клетки сиреневой области вне этих столбцов: строка 4 столбец 3, строка 5 столбцы 2 и 3.",
+      prompt:
+        "Столбцы 4 и 5 целиком лежат в двух областях: голубой и сиреневой. Поставьте точки на клетки сиреневой области вне этих столбцов: строка 4 столбец 3, строка 5 столбцы 2 и 3.",
       say: "Сговор областей",
       task: {
         kind: "stars",
@@ -518,6 +648,21 @@ const KRILLIONER: Lesson = {
       say: "30 секунд на задание, попыток сколько угодно.",
       task: { correct: 0, kind: "choice", options: ["Его проверит судья", "Не засчитан"] },
     },
+    {
+      // Amal 2026-12-21: a description instead of a name does not count; Onoda held out ~29 years (en.wikipedia).
+      bad: "Описание не засчитывается, даже если оно верное: нужно имя.",
+      good: "Хироо Онода: имя, засчитано. Описание того же человека судья не примет.",
+      prompt: "«Назовите исторического персонажа». Какой ответ засчитают?",
+      say: "Нужно имя или название. Описание вместо имени не засчитывается.",
+      task: {
+        correct: 0,
+        kind: "choice",
+        options: [
+          "Хироо Онода",
+          "Японский солдат, который партизанил в лесу почти 30 лет, не зная, что война закончилась",
+        ],
+      },
+    },
   ],
 };
 
@@ -543,6 +688,20 @@ const KRILLIONER_EN: Lesson = {
       prompt: "A valid answer is not on our list. What happens to it?",
       say: "30 seconds per prompt, as many tries as you like.",
       task: { correct: 0, kind: "choice", options: ["A judge checks it", "It does not count"] },
+    },
+    {
+      bad: "A description does not count, even a correct one: name them.",
+      good: "Hiroo Onoda: a name, accepted. The judge will not take a description of the same man.",
+      prompt: "“Name a historical figure”. Which answer counts?",
+      say: "Give a name. A description instead of a name does not count.",
+      task: {
+        correct: 0,
+        kind: "choice",
+        options: [
+          "Hiroo Onoda",
+          "The Japanese soldier who fought on in the jungle for almost 30 years, not knowing the war was over",
+        ],
+      },
     },
   ],
 };
@@ -587,7 +746,11 @@ const TRAIN_TRACKS_EN: Lesson = {
       good: "One line from entrance to exit, with no forks or crossings.",
       prompt: "Can the line fork?",
       say: "There is one line.",
-      task: { correct: 1, kind: "choice", options: ["Yes, as much as it likes", "No, it is one line"] },
+      task: {
+        correct: 1,
+        kind: "choice",
+        options: ["Yes, as much as it likes", "No, it is one line"],
+      },
     },
   ],
 };
@@ -606,7 +769,11 @@ const BATTLESHIPS_EN: Lesson = {
       good: "Every ship is surrounded by water, diagonally too.",
       prompt: "Can ships touch each other?",
       say: "Ships stand apart.",
-      task: { correct: 0, kind: "choice", options: ["No, not even at the corners", "Yes, side by side"] },
+      task: {
+        correct: 0,
+        kind: "choice",
+        options: ["No, not even at the corners", "Yes, side by side"],
+      },
     },
   ],
 };
@@ -616,7 +783,8 @@ const TROIX_EN: Lesson = {
     {
       bad: "Not that one yet, keep cycling.",
       good: "Two X in a row stand to the left of the cell, so a third X is not allowed. Two O in a row stand to the right, so O is not allowed either. I is left. The pair rule: next to two identical symbols in a row, on both sides of the pair, stands a different symbol.",
-      prompt: "In a row of 9 cells, find the cell where only one symbol fits. Click the highlighted cell until the right symbol appears.",
+      prompt:
+        "In a row of 9 cells, find the cell where only one symbol fits. Click the highlighted cell until the right symbol appears.",
       say: "A pair",
       task: { answer: "I", board: ["XX.OO...."], kind: "symbol", target: [0, 2] },
     },
@@ -625,7 +793,22 @@ const TROIX_EN: Lesson = {
       good: "In row 3 there is an I on each side of the cell: an I in the middle would make three I in a row. In column 2 two O stand above the cell, so a third O is impossible. X is left. The sandwich rule: between two identical symbols with one cell between them, the same symbol cannot stand.",
       prompt: "Find the highlighted cell in row 3 and put the right symbol in it.",
       say: "One cell apart",
-      task: { answer: "X", board: [".O.......", ".O.......", "I.I......", ".........", ".........", ".........", ".........", ".........", "........."], kind: "symbol", target: [2, 1] },
+      task: {
+        answer: "X",
+        board: [
+          ".O.......",
+          ".O.......",
+          "I.I......",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+          ".........",
+        ],
+        kind: "symbol",
+        target: [2, 1],
+      },
     },
     {
       bad: "Not that one yet, keep cycling.",
@@ -637,16 +820,23 @@ const TROIX_EN: Lesson = {
     {
       bad: "Not that one yet, keep cycling.",
       good: "There are already three I (positions 4, 6, 8), and the O stand at positions 7 and 9, so one O is left. Cells 1, 2, 3 and 5 are free, and they must hold X, X, X and O. Cells 1, 2, 3 cannot be three X in a row, so one of them is O. That single O is used up, so cell 5 is X. Trying the row: write out how the remaining cells of one row can be filled under all the rules, and keep only what appears in every variant.",
-      prompt: "The simple rules say nothing here. The highlighted cell is still determined. Try to work out which symbol before you read the explanation.",
+      prompt:
+        "The simple rules say nothing here. The highlighted cell is still determined. Try to work out which symbol before you read the explanation.",
       say: "Trying the row",
       task: { answer: "X", board: ["...I.IOIO"], kind: "symbol", target: [0, 4] },
     },
     {
       bad: "Not that one yet, keep cycling.",
       good: "Suppose the cell holds X. Then column 3 has two X (rows 3 and 5), and two I are already there (rows 4 and 6), so the cells in rows 1 and 2 of this column are O. Now rows 1 and 2 have two O each, and no more O fit in these rows. Row 5 is also closed for O. In column 2, O can then only go in row 4, but two are needed. A contradiction, so X cannot be in the cell. O is left. A one-step assumption: assume a value, apply the simple rules, and if you get a contradiction, the value is ruled out. Do not go deeper than one assumption.",
-      prompt: "This cell can only be solved by guessing and checking. Assume X in the highlighted cell (click once), see where it leads, then put what is left.",
+      prompt:
+        "This cell can only be solved by guessing and checking. Assume X in the highlighted cell (click once), see where it leads, then put what is left.",
       say: "An assumption",
-      task: { answer: "O", board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."], kind: "symbol", target: [2, 2] },
+      task: {
+        answer: "O",
+        board: ["...O..", ".....O", ".X....", "..I...", "O.XIO.", ".II..."],
+        kind: "symbol",
+        target: [2, 2],
+      },
     },
   ],
 };
@@ -661,11 +851,24 @@ const AKARI_EN: Lesson = {
       say: "The number in a black cell shows how many bulbs stand in the cells next to it: above, below, left and right. Diagonals do not count. A zero has no bulbs next to it, so the game has already marked its neighbors with dots.",
       task: {
         grid: ["0..", "...", "..2"],
-        hint: { bulb: "Click the framed cell: a bulb goes here.", dot: "Click the framed cell: a dot goes here." },
+        hint: {
+          bulb: "Click the framed cell: a bulb goes here.",
+          dot: "Click the framed cell: a dot goes here.",
+        },
         kind: "akari",
         moves: [
-          { col: 2, mark: "bulb", row: 1, why: "A corner 2 has only two white neighbors, and it needs two bulbs. So both get a bulb." },
-          { col: 1, mark: "bulb", row: 2, why: "The second neighbor of the 2: a bulb too. Every cell is lit." },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 1,
+            why: "A corner 2 has only two white neighbors, and it needs two bulbs. So both get a bulb.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 2,
+            why: "The second neighbor of the 2: a bulb too. Every cell is lit.",
+          },
         ],
       },
     },
@@ -676,12 +879,20 @@ const AKARI_EN: Lesson = {
       say: "Every white cell must be lit. Sometimes only one option can light a cell. Then the bulb goes exactly there.",
       task: {
         grid: ["2..", "...", "..."],
-        hint: { bulb: "Click the framed cell: a bulb goes here.", dot: "Click the framed cell: a dot goes here." },
+        hint: {
+          bulb: "Click the framed cell: a bulb goes here.",
+          dot: "Click the framed cell: a dot goes here.",
+        },
         kind: "akari",
         moves: [
           { col: 1, mark: "bulb", row: 0, why: "Corner 2: both neighbors get bulbs." },
           { col: 0, mark: "bulb", row: 1, why: "The second neighbor of the 2: a bulb." },
-          { col: 2, mark: "bulb", row: 2, why: "The bottom right corner is still dark. Its row and column are already covered by cells that are lit and cannot hold a bulb. Only the corner itself can light it: place a bulb." },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 2,
+            why: "The bottom right corner is still dark. Its row and column are already covered by cells that are lit and cannot hold a bulb. Only the corner itself can light it: place a bulb.",
+          },
         ],
       },
     },
@@ -692,18 +903,36 @@ const AKARI_EN: Lesson = {
       say: "A 3 needs three bulbs out of four neighbors. A bulb on a diagonal of the 3 would light two of its neighbors at once (they share a row or column with that cell), and you could not reach three. So the diagonals of a 3 are always empty.",
       task: {
         grid: ["....", ".3..", "....", "1..."],
-        hint: { bulb: "Click the framed cell: a bulb goes here.", dot: "Click the framed cell: a dot goes here." },
+        hint: {
+          bulb: "Click the framed cell: a bulb goes here.",
+          dot: "Click the framed cell: a dot goes here.",
+        },
         kind: "akari",
         moves: [
           { col: 0, mark: "dot", row: 0, why: "Diagonal of the 3: a dot." },
           { col: 2, mark: "dot", row: 0, why: "Diagonal of the 3: a dot." },
           { col: 0, mark: "dot", row: 2, why: "Diagonal of the 3: a dot." },
           { col: 2, mark: "dot", row: 2, why: "Diagonal of the 3: a dot." },
-          { col: 1, mark: "bulb", row: 3, why: "The 1 at the bottom left has two neighbors. The upper one already has a dot, so the bulb goes in the cell to its right." },
-          { col: 1, mark: "bulb", row: 0, why: "The bottom bulb lights the cell under the 3, so there is no room for another bulb there. The other three neighbors of the 3 get bulbs. First: above." },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 3,
+            why: "The 1 at the bottom left has two neighbors. The upper one already has a dot, so the bulb goes in the cell to its right.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 0,
+            why: "The bottom bulb lights the cell under the 3, so there is no room for another bulb there. The other three neighbors of the 3 get bulbs. First: above.",
+          },
           { col: 0, mark: "bulb", row: 1, why: "Second bulb of the 3: left." },
           { col: 2, mark: "bulb", row: 1, why: "Third bulb of the 3: right." },
-          { col: 3, mark: "bulb", row: 2, why: "One dark area is left: a cell in the right column. Only that cell itself can light it." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 2,
+            why: "One dark area is left: a cell in the right column. Only that cell itself can light it.",
+          },
         ],
       },
     },
@@ -714,13 +943,36 @@ const AKARI_EN: Lesson = {
       say: "The 2 in the middle and the 1 diagonal to it share two neighboring cells. Those two cells can hold at most one bulb (the 1 allows one). So the other bulbs of the 2 go outside this pair.",
       task: {
         grid: ["....", ".1..", "..2.", "..1."],
-        hint: { bulb: "Click the framed cell: a bulb goes here.", dot: "Click the framed cell: a dot goes here." },
+        hint: {
+          bulb: "Click the framed cell: a bulb goes here.",
+          dot: "Click the framed cell: a dot goes here.",
+        },
         kind: "akari",
         moves: [
-          { col: 3, mark: "bulb", row: 2, why: "The 2 has three free neighbors. Two of them are shared with the 1, and they hold at most one bulb. So the third neighbor of the 2 (on the right) gets a bulb." },
-          { col: 1, mark: "bulb", row: 3, why: "The bottom 1 has two neighbors left. The right one is lit by the bulb above, so it cannot hold a bulb. The bulb goes on the left." },
-          { col: 2, mark: "bulb", row: 1, why: "The bottom bulb lights the cell to the left of the 2. The 2 has one option left for its second bulb: above." },
-          { col: 0, mark: "bulb", row: 0, why: "The top left corner is still dark, and only that cell itself can light it." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 2,
+            why: "The 2 has three free neighbors. Two of them are shared with the 1, and they hold at most one bulb. So the third neighbor of the 2 (on the right) gets a bulb.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 3,
+            why: "The bottom 1 has two neighbors left. The right one is lit by the bulb above, so it cannot hold a bulb. The bulb goes on the left.",
+          },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 1,
+            why: "The bottom bulb lights the cell to the left of the 2. The 2 has one option left for its second bulb: above.",
+          },
+          {
+            col: 0,
+            mark: "bulb",
+            row: 0,
+            why: "The top left corner is still dark, and only that cell itself can light it.",
+          },
         ],
       },
     },
@@ -731,13 +983,36 @@ const AKARI_EN: Lesson = {
       say: "When there are no direct moves, take an empty cell and imagine a bulb in it. If that leads straight to a contradiction (some cell stays dark or a number is exceeded), this cell gets a dot.",
       task: {
         grid: ["....", "...0", "..1.", "...."],
-        hint: { bulb: "Click the framed cell: a bulb goes here.", dot: "Click the framed cell: a dot goes here." },
+        hint: {
+          bulb: "Click the framed cell: a bulb goes here.",
+          dot: "Click the framed cell: a dot goes here.",
+        },
         kind: "akari",
         moves: [
-          { col: 3, mark: "bulb", row: 3, why: "Only the bottom corner can light the cell under the 0: the 1 on the left is a black cell. Place a bulb." },
-          { col: 1, mark: "bulb", row: 2, why: "The bottom bulb lights the cell under the 1, so the 1 takes the cell on its left." },
-          { col: 0, mark: "dot", row: 0, why: "Try a bulb in the top left corner: it lights the top row and the left column, and nobody lights the cell to the left of the 0. Contradiction, so this cell gets a dot." },
-          { col: 2, mark: "bulb", row: 0, why: "Now the cell to the left of the 0 can only be lit from above: a bulb." },
+          {
+            col: 3,
+            mark: "bulb",
+            row: 3,
+            why: "Only the bottom corner can light the cell under the 0: the 1 on the left is a black cell. Place a bulb.",
+          },
+          {
+            col: 1,
+            mark: "bulb",
+            row: 2,
+            why: "The bottom bulb lights the cell under the 1, so the 1 takes the cell on its left.",
+          },
+          {
+            col: 0,
+            mark: "dot",
+            row: 0,
+            why: "Try a bulb in the top left corner: it lights the top row and the left column, and nobody lights the cell to the left of the 0. Contradiction, so this cell gets a dot.",
+          },
+          {
+            col: 2,
+            mark: "bulb",
+            row: 0,
+            why: "Now the cell to the left of the 0 can only be lit from above: a bulb.",
+          },
           { col: 0, mark: "bulb", row: 1, why: "The last dark cell: the left column. A bulb." },
         ],
       },
@@ -766,7 +1041,12 @@ const NURIKABE_EN: Lesson = {
       good: "The white cell completes island 2.",
       prompt: "Mark the white cell with a dot: two taps, right click or a long press",
       say: "Black cells never fill a whole 2x2 square: if a square has three black cells, the fourth is white. A white cell is marked with a dot.",
-      task: { dots: [1], grid: ["2.#", "###", "1#1"], kind: "islands", solution: ["2.#", "###", "1#1"] },
+      task: {
+        dots: [1],
+        grid: ["2.#", "###", "1#1"],
+        kind: "islands",
+        solution: ["2.#", "###", "1#1"],
+      },
     },
     {
       bad: "The left black group is cut off from the wall and has one free cell next to it. The 3 has only the cell on its right free.",
@@ -785,19 +1065,26 @@ const NURIKABE_EN: Lesson = {
       good: "Island 3: the 3 and the two cells above it. The board is solved.",
       prompt: "Dot island 3 and paint the other cells",
       say: "When the simple tricks do not help, assume a color for a cell and follow the conclusions. If they reach a contradiction, the cell has the other color.",
-      task: { dots: [0, 1], grid: ["..#", "3.#", ".#1"], kind: "islands", solution: ["..#", "3##", "##1"] },
+      task: {
+        dots: [0, 1],
+        grid: ["..#", "3.#", ".#1"],
+        kind: "islands",
+        solution: ["..#", "3##", "##1"],
+      },
     },
   ],
 };
 
-const STARS_NOTE_EN = "Each click cycles through: empty, star, dot. Right mouse button or long press: dot. In the tutorial the boards are small, with 1 star each. In the puzzles there are 2 stars in every row, column and region; the tricks are the same.";
+const STARS_NOTE_EN =
+  "Each click cycles through: empty, star, dot. Right mouse button or long press: dot. In the tutorial the boards are small, with 1 star each. In the puzzles there are 2 stars in every row, column and region; the tricks are the same.";
 
 const STAR_BATTLE_EN: Lesson = {
   steps: [
     {
       bad: "The highlighted cells still need their marks.",
       good: "Stars do not touch each other, even diagonally, so all 8 neighbors of a star are empty. A dot means: no star here.",
-      prompt: "The green region is a single cell (row 4, column 2). A star must stand in it: click the cell until a star appears. Then put a dot on the cell right above the star (row 3, column 2).",
+      prompt:
+        "The green region is a single cell (row 4, column 2). A star must stand in it: click the cell until a star appears. Then put a dot on the cell right above the star (row 3, column 2).",
       say: "A star and its neighbors",
       task: {
         kind: "stars",
@@ -814,7 +1101,8 @@ const STAR_BATTLE_EN: Lesson = {
     {
       bad: "The highlighted cells still need their marks.",
       good: "Each row, column and region has exactly one star. When it is found, the other cells of that line are empty. The reverse also holds: if the number of free cells equals the number of stars still needed, put stars in all of them.",
-      prompt: "The star in row 4 and in column 2 is already there. Put dots on the remaining free cells of row 4 (column 4) and of column 2 (rows 1 and 2).",
+      prompt:
+        "The star in row 4 and in column 2 is already there. Put dots on the remaining free cells of row 4 (column 4) and of column 2 (rows 1 and 2).",
       say: "A finished row and a finished column",
       task: {
         kind: "stars",
@@ -832,7 +1120,8 @@ const STAR_BATTLE_EN: Lesson = {
     {
       bad: "The highlighted cells still need their marks.",
       good: "Whichever cell of the yellow region the star picks, the cell in row 3, column 2 is its neighbor. So it is empty in any case. The same trick works for parts of a region that fit in a 2x2 square: such a square holds one star, and the cells of the square that do not belong to the region are empty.",
-      prompt: "The yellow region fills the left column from row 2 to row 4, plus the cell to the right of the bottom one (row 4, column 2). The star will be in one of these four cells. Put a dot on the cell in row 3, column 2: it touches all four.",
+      prompt:
+        "The yellow region fills the left column from row 2 to row 4, plus the cell to the right of the bottom one (row 4, column 2). The star will be in one of these four cells. Put a dot on the cell in row 3, column 2: it touches all four.",
       say: "A shared neighbor",
       task: {
         kind: "stars",
@@ -840,15 +1129,14 @@ const STAR_BATTLE_EN: Lesson = {
         pre: ["____", "____", "____", "____"],
         regions: ["AAAB", "CABB", "CADB", "CCDB"],
         stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 2 },
-        ],
+        targets: [{ col: 1, mark: "dot", row: 2 }],
       },
     },
     {
       bad: "The highlighted cells still need their marks.",
       good: "The star of column 1 must stand in the pink region, and a region has one star. So the other cells of the pink region (outside column 1) are empty.",
-      prompt: "The whole of column 1 lies in the pink region. Put a dot on the cell of the pink region outside this column: row 1, column 2.",
+      prompt:
+        "The whole of column 1 lies in the pink region. Put a dot on the cell of the pink region outside this column: row 1, column 2.",
       say: "A line entirely inside a region",
       task: {
         kind: "stars",
@@ -856,15 +1144,14 @@ const STAR_BATTLE_EN: Lesson = {
         pre: ["____", "____", "____", "____"],
         regions: ["AABC", "ABBC", "ABDC", "ADDD"],
         stars: 1,
-        targets: [
-          { col: 1, mark: "dot", row: 0 },
-        ],
+        targets: [{ col: 1, mark: "dot", row: 0 }],
       },
     },
     {
       bad: "The highlighted cells still need their marks.",
       good: "Two columns hold two stars, and both lie in the light blue and lilac regions. But these two regions have exactly two stars between them, so all of them are in columns 4 and 5. The other cells of these regions are empty. This trick works for rows too.",
-      prompt: "Columns 4 and 5 lie entirely inside two regions: light blue and lilac. Put dots on the cells of the lilac region outside these columns: row 4 column 3, row 5 columns 2 and 3.",
+      prompt:
+        "Columns 4 and 5 lie entirely inside two regions: light blue and lilac. Put dots on the cells of the lilac region outside these columns: row 4 column 3, row 5 columns 2 and 3.",
       say: "Regions teaming up",
       task: {
         kind: "stars",

@@ -60,7 +60,7 @@ describe("интерактивное «Как играть»", () => {
   it("у криллионера английский урок повторяет русский шаг в шаг", () => {
     const ru = lessonOf("krillioner")?.steps ?? [];
     const en = lessonOf("krillioner", "en")?.steps ?? [];
-    expect(ru.length).toBe(3);
+    expect(ru.length).toBe(4);
     const keysOf = (steps: typeof ru): Array<string> =>
       steps.map((step) =>
         step.task.kind === "choice"
