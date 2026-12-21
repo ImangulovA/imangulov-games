@@ -9,6 +9,7 @@ import {
   bankOf,
   canonicalLabel,
   formatRub,
+  KRILLIONER_DATE,
   KRILLIONER_PATH,
   MODE_NAMES,
   promptWords,
@@ -81,16 +82,16 @@ function stageColors(element: Element): Array<string> {
 }
 
 /**
- * Today's date as the picture names it: «21 декабря», `21 December`.
+ * Date of the shown day as the picture names it: «20 декабря», `20 December`.
  *
  * @param lang - Language of the picture.
  * @returns Text.
  */
-function today(lang: Lang): string {
+function dayDate(lang: Lang): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru", {
     day: "numeric",
     month: "long",
-  }).format(new Date());
+  }).format(new Date(`${KRILLIONER_DATE}T12:00:00`));
 }
 
 /**
@@ -275,7 +276,7 @@ export function Finish(props: FinishProps): ReactElement {
           krillionerCard({
             answers: withAnswers,
             colors,
-            date: today(lang),
+            date: dayDate(lang),
             day,
             lang,
             played: results,

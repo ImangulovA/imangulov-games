@@ -5,6 +5,7 @@ import {
   KRILLIONER_ID,
   modeStateSchema,
   MODES,
+  legacyStateKey,
   stateKey,
 } from "@/lib/games/krillioner";
 import type { JudgeVerdict, Mode, ModeState, Source } from "@/lib/games/krillioner";
@@ -35,7 +36,10 @@ const solvedSchema = z.record(z.string(), z.unknown());
  */
 export function loadModeState(mode: Mode): ModeState | null {
   try {
-    const saved = window.localStorage.getItem(stateKey(mode));
+    const legacy = legacyStateKey(mode);
+    const saved =
+      window.localStorage.getItem(stateKey(mode)) ??
+      (legacy === null ? null : window.localStorage.getItem(legacy));
     if (saved === null) {
       return null;
     }

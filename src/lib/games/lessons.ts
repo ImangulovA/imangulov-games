@@ -492,8 +492,8 @@ const STAR_BATTLE: Lesson = {
 const NB = "\u00A0";
 
 /*
- * «Кто хочет стать криллионером?» (purgatory): examples from day 1 (`public/games/krillioner/day1.json`, prompts d1r4
- * and d1c5), priced by `rareStep` / `commonStep` in `src/lib/games/krillioner.ts`.
+ * «Кто хочет стать криллионером?» (purgatory): examples from day 0 (`public/games/krillioner/day0.json`, prompts d0r4
+ * and d0c5), priced by `rareStep` / `commonStep` in `src/lib/games/krillioner.ts`.
  */
 const KRILLIONER: Lesson = {
   steps: [

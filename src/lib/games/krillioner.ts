@@ -16,8 +16,14 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
   en: "Who Wants to Be a Krillioner?",
   ru: KRILLIONER_NAME,
 };
-/** The only day of the purgatory test; there is no calendar anchor yet. */
-export const KRILLIONER_DAY = 1;
+/**
+ * The day the game shows. Amal 2026-12-21: the first purgatory set is day 0, dated 2026-12-20; today's set will be day 1.
+ */
+export const KRILLIONER_DAY = 0;
+/** Calendar date of the shown day, `YYYY-MM-DD`. */
+export const KRILLIONER_DATE = "2026-12-20";
+/** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
+const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 /** Path of the game on the site. */
 export const KRILLIONER_PATH = "/purgatory/krillioner";
 /** Seconds per prompt. */
@@ -188,10 +194,20 @@ export function newModeState(): ModeState {
  * localStorage key of a mode's state.
  *
  * @param mode - The mode.
- * @returns Key such as `krillioner_day1_rare`.
+ * @returns Key such as `krillioner_2026-12-20_rare`: by date, so a new day never reads an old day's record.
  */
 export function stateKey(mode: Mode): string {
-  return `${KRILLIONER_ID}_day${String(KRILLIONER_DAY)}_${mode}`;
+  return `${KRILLIONER_ID}_${KRILLIONER_DATE}_${mode}`;
+}
+
+/**
+ * Older localStorage key of a mode's state for the shown day, or null when it has none.
+ *
+ * @param mode - The mode.
+ * @returns `krillioner_day1_rare` for day 0, else null.
+ */
+export function legacyStateKey(mode: Mode): string | null {
+  return KRILLIONER_DATE === "2026-12-20" ? `${LEGACY_DAY0_PREFIX}${mode}` : null;
 }
 
 /**
