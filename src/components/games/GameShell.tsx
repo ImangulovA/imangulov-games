@@ -51,7 +51,7 @@ export interface ShellWords {
   lang: string;
   /** Back link. */
   back: string;
-  /** Rules button and dialog title. */
+  /** Name of the «?» button, which opens the lesson, and title of the written rules. */
   rules: string;
   /** One line under the dialog title. */
   rulesNote: string;
@@ -73,8 +73,6 @@ export interface ShellWords {
   record: (days: number) => string;
   /** Note under the streak when the day was finished from the archive. */
   notCounted: string;
-  /** Button in the rules that starts the lesson again. */
-  replay: string;
   /** Label of the button that hides a news note. */
   dismiss: string;
   /** Words of the interactive lesson. */
@@ -93,7 +91,6 @@ export const RU_WORDS: ShellWords = {
   streak: (days) => `Серия: ${String(days)} ${daysWord(days)}`,
   record: (days) => ` · рекорд ${String(days)}`,
   notCounted: "Этот день пройден из архива и в серию не идёт.",
-  replay: "Пройти обучение ещё раз",
   dismiss: "Скрыть",
   tutorial: RU_TUTORIAL,
   rules: "Как играть",
@@ -113,7 +110,6 @@ export const EN_WORDS: ShellWords = {
   streak: (days) => `Streak: ${String(days)}`,
   record: (days) => ` · best ${String(days)}`,
   notCounted: "This day was finished from the archive and does not count for the streak.",
-  replay: "Take the tutorial again",
   dismiss: "Hide",
   tutorial: EN_TUTORIAL,
   rules: "How to play",
@@ -203,10 +199,14 @@ export function GameShell(props: GameShellProps): ReactElement {
     setReplay(false);
     setFirstVisit(false);
   };
+  const lesson = lessonOf(game.id, words.lang);
   const tutorial = useTutorial({
     active: intro,
-    lesson: lessonOf(game.id, words.lang),
+    lesson,
     onDone: closeIntro,
+    onRules: () => {
+      setRulesOpen(true);
+    },
     words: words.tutorial,
   });
   const lessonShown = intro && tutorial.body !== null;
@@ -314,6 +314,19 @@ export function GameShell(props: GameShellProps): ReactElement {
                 {words.back}
               </Link>
               <div className="pb-header__actions">
+                <Button
+                  variant="icon"
+                  aria-label={words.rules}
+                  onClick={() => {
+                    if (lesson === null) {
+                      setRulesOpen(true);
+                    } else {
+                      setReplay(true);
+                    }
+                  }}
+                >
+                  <IconRules />
+                </Button>
                 {archiveRoute === null ? null : (
                   <Link
                     className="pb-btn pb-btn--icon kr-navlink"
@@ -323,15 +336,6 @@ export function GameShell(props: GameShellProps): ReactElement {
                     <IconCalendar />
                   </Link>
                 )}
-                <Button
-                  variant="icon"
-                  aria-label={words.rules}
-                  onClick={() => {
-                    setRulesOpen(true);
-                  }}
-                >
-                  <IconRules />
-                </Button>
                 <FeedbackButton words={words.lang === "en" ? EN_FEEDBACK : RU_FEEDBACK} />
                 <LangSwitch />
               </div>
@@ -388,17 +392,6 @@ export function GameShell(props: GameShellProps): ReactElement {
             <DialogDescription className="pb-body pb-muted">{words.rulesNote}</DialogDescription>
           </DialogHeader>
           {rules}
-          {lessonOf(game.id, words.lang) === null ? null : (
-            <Button
-              variant="secondary"
-              onClick={() => {
-                setRulesOpen(false);
-                setReplay(true);
-              }}
-            >
-              {words.replay}
-            </Button>
-          )}
         </DialogContent>
       </Dialog>
     </div>

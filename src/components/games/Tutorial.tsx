@@ -67,6 +67,8 @@ export interface TutorialWords {
   play: string;
   /** Button that skips the lesson. */
   skip: string;
+  /** Button that opens the written rules of the game. */
+  rules: string;
   /** Short verdict under a right answer. */
   right: string;
   /** Short verdict under a wrong answer. */
@@ -106,6 +108,7 @@ export const RU_TUTORIAL: TutorialWords = {
   right: "Верно",
   shown: "Верный ответ:",
   skip: "Пропустить обучение",
+  rules: "Правила текстом",
   starMarks: { dot: "точка", empty: "пусто", star: "звезда" },
   stepOf: "Шаг {n} из {total}",
   title: "Как играть",
@@ -128,6 +131,7 @@ export const EN_TUTORIAL: TutorialWords = {
   right: "Right",
   shown: "The answer:",
   skip: "Skip the tutorial",
+  rules: "Rules as text",
   starMarks: { dot: "dot", empty: "empty", star: "star" },
   stepOf: "Step {n} of {total}",
   title: "How to play",
@@ -536,6 +540,8 @@ export interface TutorialArgs {
   active: boolean;
   /** Called when the lesson is finished or skipped. */
   onDone: () => void;
+  /** Opens the written rules; without it the lesson has no rules button. */
+  onRules?: () => void;
 }
 
 export interface TutorialView {
@@ -556,7 +562,7 @@ export interface TutorialView {
  * @returns The current step, its actions and its announcement.
  */
 export function useTutorial(args: TutorialArgs): TutorialView {
-  const { lesson, words, active, onDone } = args;
+  const { lesson, words, active, onDone, onRules } = args;
   const steps = lesson?.steps ?? [];
   const [play, setPlay] = useState<Play>(() => fresh(0, steps[0]));
   const step = steps[play.index];
@@ -884,13 +890,24 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     );
   }
 
+  const skip =
+    play.solved && last ? null : (
+      <Button variant="ghost" onClick={finish}>
+        {words.skip}
+      </Button>
+    );
   const footer = (
     <div className="kr-actions">
       {action}
-      {play.solved && last ? null : (
-        <Button variant="ghost" onClick={finish}>
-          {words.skip}
-        </Button>
+      {onRules === undefined ? (
+        skip
+      ) : (
+        <div className="kr-pair">
+          {skip ?? <span />}
+          <Button variant="ghost" onClick={onRules}>
+            {words.rules}
+          </Button>
+        </div>
       )}
     </div>
   );

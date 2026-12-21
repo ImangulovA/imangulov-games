@@ -150,12 +150,13 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   const open = record === null ? -1 : record.results.indexOf(null);
   let phase = "loading";
   if (onboarding !== null) {
-    if (revealed !== null) {
-      phase = `reveal-${String(revealed)}`;
-    } else if (introLatch ?? shouldShowRules(onboarding)) {
+    // The lesson, opened by the «?» button, covers an open reveal; the reveal is back once the lesson ends.
+    if (introLatch ?? shouldShowRules(onboarding)) {
       phase = "intro";
-    } else {
+    } else if (revealed === null) {
       phase = open === -1 ? "end" : `puzzle-${String(open)}`;
+    } else {
+      phase = `reveal-${String(revealed)}`;
     }
   }
 
@@ -175,6 +176,9 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
     lesson: lessonOf("kotoryb"),
     onDone: () => {
       setIntroLatch(false);
+    },
+    onRules: () => {
+      setRulesOpen(true);
     },
     words: RU_TUTORIAL,
   });
@@ -237,7 +241,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
     setCelebrate(open === -1 && record !== null && pointsOf(record.results) >= GREAT_SCORE);
   };
   const nextRef = useRef<(() => void) | null>(null);
-  nextRef.current = revealed === null ? null : next;
+  nextRef.current = revealed === null || phase === "intro" ? null : next;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
@@ -374,8 +378,8 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
           <KotorybHeader
             open={accountOpen}
             onOpenChange={setAccountOpen}
-            onRules={() => {
-              setRulesOpen(true);
+            onLesson={() => {
+              setIntroLatch(true);
             }}
           />
         }

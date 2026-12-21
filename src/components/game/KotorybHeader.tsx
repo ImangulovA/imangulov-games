@@ -17,18 +17,18 @@ import { RU_FEEDBACK } from "./feedback-words";
 import type { AccountControlProps } from "./AccountControl";
 
 export interface KotorybHeaderProps extends AccountControlProps {
-  /** Opens the rules; only the game itself has this button. */
-  onRules?: () => void;
+  /** Opens the «Как играть» lesson; only the game itself has this button. */
+  onLesson?: () => void;
 }
 
 /**
- * Header of every Которыб page: back to all games, then rules, table of the day, statistics, archive, feedback and account.
+ * Header of every Которыб page: back to all games, then the lesson, table of the day, statistics, archive, feedback and account.
  *
  * @param props - Account state and the optional rules handler.
  * @returns The header.
  */
 export function KotorybHeader(props: KotorybHeaderProps): ReactElement {
-  const { onRules, ...account } = props;
+  const { onLesson, ...account } = props;
   return (
     <header className="pb-header">
       <div className="pb-header__inner">
@@ -37,8 +37,8 @@ export function KotorybHeader(props: KotorybHeaderProps): ReactElement {
           Все игры
         </Link>
         <nav className="pb-header__actions" aria-label="Которыб">
-          {onRules === undefined ? null : (
-            <Button variant="icon" aria-label="Правила" onClick={onRules}>
+          {onLesson === undefined ? null : (
+            <Button variant="icon" aria-label="Как играть" onClick={onLesson}>
               <IconRules />
             </Button>
           )}

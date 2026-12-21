@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-21",
+    games: [],
+    id: "help-button-opens-lesson",
+    text: "Кнопка «?» в шапке каждой игры теперь сразу открывает «Как играть»: короткое обучение на примерах. Правила текстом открываются из обучения, кнопкой «Правила текстом».",
+    en: "The “?” button at the top of every game now opens “How to play” straight away: a short tutorial with examples. The written rules open from the tutorial, with the “Rules as text” button.",
+  },
+  {
     date: "2026-12-20",
     games: ["akari", "nurikabe", "kakuro", "star-battle", "troix"],
     id: "logic-puzzles-tables",
