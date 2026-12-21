@@ -23,7 +23,7 @@ export const KRILLIONER_NAMES: Readonly<Record<Lang, string>> = {
  * Newest day with a built day file (`public/games/krillioner/dayN.json`). Amal 2026-12-21: the game switches days by
  * itself at the player's local midnight, like the other daily games, and stops at this day until more are built.
  */
-export const KRILLIONER_LAST_DAY = 2;
+export const KRILLIONER_LAST_DAY = 12;
 /** Day 0 of the game: 20 December 2026 (months count from 0); the archive calendar starts here. */
 export const KRILLIONER_ANCHOR: Anchor = { day: 20, month: 11, year: 2026 };
 /** Key prefix the first set was saved under while it was called day 1 (2026-12-20); read once as day 0. */
