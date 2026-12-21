@@ -13,6 +13,7 @@ import {
   formatShare,
   goldenLabel,
   isRevealed,
+  ladderRunMs,
   listIndexOf,
   matchAnswer,
   MAX_LENGTH,
@@ -157,7 +158,18 @@ function revealMs(state: Readonly<ModeState>): number {
   }
   const distance =
     routeOf(state.answers.slice(0, state.qi + 1)) - routeOf(state.answers.slice(0, state.qi));
-  return Math.max(REVEAL_MS, rideMs(done.step, distance) + READ_MS);
+  return Math.max(ladderRunMs(done.step) + REVEAL_MS, rideMs(done.step, distance) + READ_MS);
+}
+
+/**
+ * How long the reveal waits for the ladder: the player first watches the highlight run up, then reads the result
+ * (Amal, 2026-12-21).
+ *
+ * @param state - The mode's state, with the reveal up.
+ * @returns Milliseconds.
+ */
+function holdMs(state: Readonly<ModeState>): number {
+  return ladderRunMs(state.answers[state.qi]?.step ?? 0);
 }
 
 /**
@@ -263,6 +275,8 @@ export function Play(props: PlayProps): ReactElement {
   const words = wordsOf(lang);
   const prompt = prompts[state.qi];
   const revealed = isRevealed(state);
+  // A reveal already up when the screen opens (a reload) shows at once; a fresh one waits for the ladder.
+  const [shown, setShown] = useState(revealed);
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
   const [error, setError] = useState<{ text: string; why: string; key: number } | null>(null);
@@ -319,23 +333,40 @@ export function Play(props: PlayProps): ReactElement {
   };
 
   useEffect(() => {
-    let timer: number | null = null;
+    const timers: Array<number> = [];
     if (revealed) {
-      next.current?.focus();
+      if (shown) {
+        next.current?.focus();
+      } else {
+        timers.push(
+          window.setTimeout(() => {
+            setShown(true);
+          }, holdMs(latest.current)),
+        );
+      }
       if (!last) {
-        timer = window.setTimeout(advance, revealMs(latest.current));
+        timers.push(window.setTimeout(advance, revealMs(latest.current)));
       }
     } else {
+      setShown(false);
       field.current?.focus();
     }
     return (): void => {
-      if (timer !== null) {
+      for (const timer of timers) {
         window.clearTimeout(timer);
       }
     };
     // Runs when a reveal comes up or goes away.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed, state.qi]);
+
+  useEffect(() => {
+    if (shown && revealed) {
+      next.current?.focus();
+    }
+    // Focus moves to «Дальше» once the result is up.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
 
   useEffect(() => {
     // The field was disabled while the judge ran: give it back with the judge's answer in it.
@@ -492,7 +523,7 @@ export function Play(props: PlayProps): ReactElement {
             {words.bank}: {formatRub(bank, NBSP, lang)}
           </p>
         </>
-      ) : (
+      ) : shown ? (
         <>
           <Reveal mode={mode} prompt={prompt} done={done} bank={bank} lang={lang} />
           <div className="kr-row">
@@ -501,7 +532,7 @@ export function Play(props: PlayProps): ReactElement {
             </button>
           </div>
         </>
-      )}
+      ) : null}
     </section>
   );
 }
