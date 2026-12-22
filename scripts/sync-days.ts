@@ -155,6 +155,21 @@ function readBytes(file: string): Buffer | null {
   }
 }
 
+/**
+ * Newest built day of «Кто хочет стать криллионером?», read from the source rather than imported, so this script
+ * needs none of the site's modules.
+ *
+ * @returns The value of `KRILLIONER_LAST_DAY`.
+ */
+function krillionerLastDay(): number {
+  const source = readFileSync(path.join(ROOT, "src/lib/games/krillioner.ts"), "utf8");
+  const match = /export const KRILLIONER_LAST_DAY = (\d+);/u.exec(source);
+  if (match?.[1] === undefined) {
+    throw new Error("KRILLIONER_LAST_DAY not found in src/lib/games/krillioner.ts");
+  }
+  return Number(match[1]);
+}
+
 function readText(file: string): string | null {
   try {
     return readFileSync(file, "utf8");
@@ -222,6 +237,8 @@ async function main(): Promise<void> {
     ranges[game.id] = { first: Math.min(...indexes), last: Math.max(...indexes) };
   }
   ranges["kuda-letim"] = { first: 0, last: KUDA_LETIM_DAYS - 1 };
+  // Built in this repo, not synced: its days run to KRILLIONER_LAST_DAY (`src/lib/games/krillioner.ts`).
+  ranges["krillioner"] = { first: 0, last: krillionerLastDay() };
   changes += imageChanges + (await checkKudaLetim());
   const text = `${JSON.stringify(ranges, null, 2)}\n`;
   if (readText(RANGES_FILE) !== text) {

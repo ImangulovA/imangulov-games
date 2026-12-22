@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { dayRangeOf, lastOpenDay, neighbourDays, openDay } from "@/lib/games/day-ranges";
+import { KRILLIONER_ID, KRILLIONER_LAST_DAY } from "@/lib/games/krillioner";
 
 const RANGE = { first: -3, last: 20 };
 
@@ -36,5 +37,9 @@ describe("open days, as the originals' platform/unlock.js resolveDay", () => {
     expect(neighbourDays(RANGE, 20, 25, true)).toEqual({ after: 21, before: 19 });
     expect(neighbourDays(RANGE, 0, 10, false)).toEqual({ after: 1, before: null });
     expect(neighbourDays({ first: 3, last: 20 }, 3, 10, false)).toEqual({ after: 4, before: null });
+  });
+
+  it("keeps the krillioner's days in step with its newest built day (rerun `bun run sync:days` after a new day)", () => {
+    expect(dayRangeOf(KRILLIONER_ID)).toEqual({ first: 0, last: KRILLIONER_LAST_DAY });
   });
 });

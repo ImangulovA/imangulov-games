@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
+import { DayNav } from "@/components/games/DayNav";
 import { ordinal } from "@/components/games/DayReport";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
@@ -13,6 +14,7 @@ import {
   canonicalLabel,
   dateKeyOf,
   formatRub,
+  KRILLIONER_ID,
   KRILLIONER_PATH,
   KRILLIONER_TABLES,
   MODE_NAMES,
@@ -24,7 +26,7 @@ import {
   titleOf,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
-import { LIVE_SITE } from "@/lib/hub/games";
+import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
 import { leadCup, placeLine, standingOf } from "@/lib/results/lead";
 import { krillionerCard } from "@/lib/share-image/krillioner";
@@ -371,6 +373,9 @@ export function Finish(props: FinishProps): ReactElement {
         lang={lang}
         onAnnounce={onAnnounce}
       />
+      {/* As in the other games: the day before and after, the archive and the hub. The game opens no day after
+          today, not even for the owner (`shownDay`), so the day after never runs ahead. */}
+      <DayNav game={localGame(hubGame(KRILLIONER_ID), lang)} day={dayIndex} lang={lang} ownerAhead={false} />
     </div>
   );
 }
