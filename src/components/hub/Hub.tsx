@@ -35,6 +35,7 @@ import {
   saveShortlistPrefs,
   shortlistOf,
   withPicked,
+  withToggled,
 } from "@/lib/hub/shortlist";
 import type { ShortlistPrefs } from "@/lib/hub/shortlist";
 
@@ -172,6 +173,13 @@ export function Hub(): ReactElement {
     : gamesOfTag(games, tag);
   const otherGames = listed ? games.filter((game) => !mine.includes(game.id)) : [];
   const shortWords = SHORTLIST_WORDS[lang];
+  // The heart on each card edits «Мои игры»; it works for signed-in players, the rest get the invitation to sign up.
+  const toggleMine = (id: string): (() => void) | undefined =>
+    account.user === null
+      ? undefined
+      : (): void => {
+          updatePrefs(withToggled(prefs, games, auto, id));
+        };
 
   const completed =
     player === null || now === null ? [] : completedToday(player, progress, now, lang);
@@ -302,6 +310,8 @@ export function Hub(): ReactElement {
                     progress={progress}
                     stats={computeStats(player, today)}
                     now={now}
+                    mine={mine.includes(game.id)}
+                    onToggleMine={toggleMine(game.id)}
                   />
                 ))}
               </ul>
@@ -324,6 +334,8 @@ export function Hub(): ReactElement {
                             progress={progress}
                             stats={computeStats(player, today)}
                             now={now}
+                            mine={mine.includes(game.id)}
+                            onToggleMine={toggleMine(game.id)}
                           />
                         ))}
                       </ul>

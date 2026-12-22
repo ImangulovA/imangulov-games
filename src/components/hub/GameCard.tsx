@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import type { MouseEvent, ReactElement } from "react";
 
 import { daysWord } from "@/components/game/SignInPrompt";
@@ -68,7 +69,11 @@ function keepOwnTarget(event: MouseEvent<HTMLDivElement>): void {
 const WORDS = {
   en: {
     archive: "Archive",
+    askAccount: "To mark games as favourites, create an account! It’s free and quick!",
+    heartAdd: (name: string) => `Add ${name} to My games`,
+    heartRemove: (name: string) => `Remove ${name} from My games`,
     newGame: "New",
+    pick: "Author’s pick",
     newTab: " (opens in a new tab)",
     play: "Play",
     played: (detail: string) => (detail === "" ? "Played" : `Played · ${detail}`),
@@ -85,7 +90,11 @@ const WORDS = {
   },
   ru: {
     archive: "Архив",
+    askAccount: "Чтобы отмечать игры как любимые, создайте аккаунт! Это бесплатно и быстро!",
+    heartAdd: (name: string) => `Добавить «${name}» в «Мои игры»`,
+    heartRemove: (name: string) => `Убрать «${name}» из «Моих игр»`,
     newGame: "Новая",
+    pick: "Автор рекомендует",
     newTab: " (в новой вкладке)",
     play: "Играть",
     played: (detail: string) => (detail === "" ? "Сыграно" : `Сыграно · ${detail}`),
@@ -120,6 +129,10 @@ export interface GameCardProps {
   position?: number;
   /** Which list the card is in (`all`, `mine`, `more`, or a game kind), for analytics. */
   view?: string;
+  /** Whether the game is in «Мои игры»: the heart is filled. */
+  mine?: boolean;
+  /** Puts the game into «Мои игры» or takes it out; left out for a player without an account. */
+  onToggleMine?: (() => void) | undefined;
 }
 
 /**
@@ -151,6 +164,25 @@ export function GameCard(props: GameCardProps): ReactElement {
   const titleId = `game-${game.id}`;
   const navigate = useNavigate();
   const route = game.route;
+  const mine = props.mine === true;
+  const [askAccount, setAskAccount] = useState(false);
+  // Right after a heart is filled the pointer is still on it: no broken heart until the pointer leaves.
+  const [justLiked, setJustLiked] = useState(false);
+
+  /**
+   * The heart: with an account it puts the game into «Мои игры» or takes it out, without one it asks to sign up.
+   *
+   * @param event - The click, kept from opening the game.
+   */
+  function pressHeart(event: MouseEvent<HTMLButtonElement>): void {
+    event.stopPropagation();
+    if (props.onToggleMine === undefined) {
+      setAskAccount(!askAccount);
+      return;
+    }
+    setJustLiked(!mine);
+    props.onToggleMine();
+  }
 
   /**
    * Sends `game_card_clicked`: which game, where its card stood and which part was clicked.
@@ -188,10 +220,53 @@ export function GameCard(props: GameCardProps): ReactElement {
     >
       <div className="kr-gamecard__head">
         <div className="kr-answer">
-          <h2 id={titleId} className="kr-card__title">
-            {game.name}
-            {game.isNew ? <span className="kr-badge kr-gamecard__new">{words.newGame}</span> : null}
-          </h2>
+          <div className="kr-gamecard__title">
+            <h2 id={titleId} className="kr-card__title">
+              {game.name}
+              {/* The space lets a long badge move under the name instead of running under the heart. */}
+              {game.isNew ? (
+                <>
+                  {" "}
+                  <span className="kr-badge kr-gamecard__new">{words.newGame}</span>
+                </>
+              ) : null}
+              {game.isPick === true ? (
+                <>
+                  {" "}
+                  <span className="kr-badge kr-gamecard__new">{words.pick}</span>
+                </>
+              ) : null}
+            </h2>
+            <button
+              type="button"
+              className={cx("kr-heart", mine && "kr-heart--on", justLiked && "kr-heart--fresh")}
+              aria-pressed={mine}
+              aria-label={mine ? words.heartRemove(game.name) : words.heartAdd(game.name)}
+              aria-expanded={props.onToggleMine === undefined ? askAccount : undefined}
+              onClick={pressHeart}
+              onMouseLeave={() => {
+                setJustLiked(false);
+              }}
+            >
+              {mine ? (
+                <>
+                  <span className="kr-heart__full" aria-hidden="true">
+                    ❤️
+                  </span>
+                  <span className="kr-heart__broken" aria-hidden="true">
+                    💔
+                  </span>
+                </>
+              ) : (
+                <span aria-hidden="true">🤍</span>
+              )}
+            </button>
+          </div>
+          {askAccount ? (
+            <p className="pb-body kr-gamecard__ask" role="status">
+              {words.askAccount}
+            </p>
+          ) : null}
           <p className="pb-body">{game.tagline}</p>
           <p className="pb-caption kr-gamecard__tags">
             {game.tags.map((tag) => TAG_WORDS[lang][tag].card).join(" · ")}

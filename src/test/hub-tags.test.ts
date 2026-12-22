@@ -82,6 +82,14 @@ describe("kinds of games on the hub", () => {
   it("marks only «Кто хочет стать криллионером?» as new", () => {
     expect(HUB_GAMES.filter((game) => game.isNew).map((game) => game.id)).toEqual(["krillioner"]);
   });
+
+  it("puts the new game first, then the author's picks Кругозор and Акросстих", () => {
+    expect(HUB_GAMES.slice(0, 3).map((game) => game.id)).toEqual(["krillioner", "krugozor", "akrosstih"]);
+    expect(HUB_GAMES.filter((game) => game.isPick === true).map((game) => game.id)).toEqual([
+      "krugozor",
+      "akrosstih",
+    ]);
+  });
 });
 
 describe("«Кто хочет стать криллионером?» days on the hub", () => {

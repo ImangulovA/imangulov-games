@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-22",
+    games: [],
+    id: "hub-hearts",
+    text: "На карточке каждой игры появилось сердечко: нажмите, чтобы добавить игру в «Мои игры» или убрать её оттуда. Сердечки работают для тех, у кого есть аккаунт.",
+    en: "Every game card now has a heart: tap it to add the game to “My games” or take it out. Hearts work for players with an account.",
+  },
+  {
     date: "2026-12-21",
     games: [],
     id: "hub-krillioner-and-kinds",

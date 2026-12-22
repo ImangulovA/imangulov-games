@@ -7,6 +7,7 @@ import {
   SHORTLIST_MIN_DAYS,
   shortlistOf,
   withPicked,
+  withToggled,
 } from "@/lib/hub/shortlist";
 
 const PLAYED = new Map([
@@ -59,5 +60,18 @@ describe("hub «Мои игры»", () => {
       on: true,
       removed: ["anagramma"],
     });
+  });
+
+  it("the heart puts one game in and takes it out, the rest of the list unchanged", () => {
+    const base = shortlistOf(HUB_GAMES, AUTO, emptyShortlistPrefs());
+    const liked = withToggled(emptyShortlistPrefs(), HUB_GAMES, AUTO, "kotoryb");
+    expect(liked).toEqual({ added: ["kotoryb"], on: false, removed: [] });
+    expect(shortlistOf(HUB_GAMES, AUTO, liked)).toEqual(
+      HUB_GAMES.flatMap((game) => ([...base, "kotoryb"].includes(game.id) ? [game.id] : [])),
+    );
+    expect(withToggled(liked, HUB_GAMES, AUTO, "kotoryb")).toEqual(emptyShortlistPrefs());
+    const unliked = withToggled({ ...liked, on: true }, HUB_GAMES, AUTO, "battleships");
+    expect(unliked).toEqual({ added: ["kotoryb"], on: true, removed: ["battleships"] });
+    expect(withToggled(unliked, HUB_GAMES, AUTO, "battleships")).toEqual({ ...liked, on: true });
   });
 });

@@ -1000,6 +1000,55 @@ a.pb-btn:focus-visible {
   letter-spacing: 0;
   vertical-align: middle;
 }
+.kr-gamecard__title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pb-space-2);
+}
+.kr-gamecard__title > .kr-card__title {
+  flex: 1;
+  min-width: 0;
+}
+.kr-heart {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pb-r-pill);
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.kr-heart:focus-visible {
+  outline: 2px solid var(--pb-text);
+  outline-offset: 1px;
+}
+.kr-heart:not(.kr-heart--on) {
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 45%));
+}
+.kr-heart__broken {
+  display: none;
+}
+@media (hover: hover) {
+  .kr-heart--on:not(.kr-heart--fresh):hover .kr-heart__full {
+    display: none;
+  }
+  .kr-heart--on:not(.kr-heart--fresh):hover .kr-heart__broken {
+    display: inline;
+  }
+}
+.kr-gamecard__ask {
+  margin: var(--pb-space-2) 0 0;
+  padding: var(--pb-space-2) var(--pb-space-3);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+  font-weight: 700;
+}
 .kr-strip {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

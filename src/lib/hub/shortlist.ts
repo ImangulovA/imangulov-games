@@ -139,3 +139,23 @@ export function withPicked(
     removed: [...prefs.removed.filter((id) => !shown.has(id)), ...removed],
   };
 }
+
+/**
+ * The heart on a game card: puts one game into «Мои игры» or takes it out, keeping the rest of the list as it is.
+ *
+ * @param prefs - Current settings.
+ * @param games - Games of the hub page (the other language's games keep their changes).
+ * @param auto - Ids of the games played enough.
+ * @param id - The game whose heart was pressed.
+ * @returns The new settings.
+ */
+export function withToggled(
+  prefs: Readonly<ShortlistPrefs>,
+  games: ReadonlyArray<HubGame>,
+  auto: ReadonlyArray<string>,
+  id: string,
+): ShortlistPrefs {
+  const mine = shortlistOf(games, auto, prefs);
+  const picked = mine.includes(id) ? mine.filter((each) => each !== id) : [...mine, id];
+  return withPicked(prefs, games, auto, picked);
+}

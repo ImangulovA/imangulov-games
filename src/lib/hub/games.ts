@@ -82,6 +82,8 @@ export interface HubGame {
   anchor: Anchor;
   /** Whether the game is marked as new. */
   isNew: boolean;
+  /** Whether the card carries the «Автор рекомендует» badge; such games stand first, after the new ones. */
+  isPick?: boolean;
   /** Whether the game is rebuilt inside this visualisation. */
   local: boolean;
   /** Address of the game's prototype here, or null when it only exists on the live site. */
@@ -98,7 +100,7 @@ export const AKARI_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 /** Day 0 of Nurikabe: day 1 of its schedule is 20 December 2026 (month is 0-based). */
 const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 
-/** Games of the hub, in the order of the original site. */
+/** Games of the hub, in the order of the page: the new game, the author's picks, then the rest. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
   {
     anchor: KRILLIONER_ANCHOR,
@@ -123,6 +125,36 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
       "Опрос на время: в одном режиме платят за самый редкий ответ, в другом за самый частый.",
   },
   {
+    anchor: { day: 4, month: 11, year: 2026 },
+    archive: "archive",
+    color: "var(--pb-game-krugozor)",
+    id: "krugozor",
+    tags: ["trivia"],
+    illustration: krugozor,
+    isNew: false,
+    isPick: true,
+    local: false,
+    name: "Кругозор",
+    path: "/krugozor/",
+    route: "/krugozor",
+    tagline: "Четыре короткие викторины в день: соберите 6 шаров из 12.",
+  },
+  {
+    anchor: { day: 5, month: 11, year: 2026 },
+    archive: "archive",
+    color: "var(--pb-game-akrosstih)",
+    id: "akrosstih",
+    tags: ["word", "trivia"],
+    illustration: akrosstih,
+    isNew: false,
+    isPick: true,
+    local: false,
+    name: "Акросстих",
+    path: "/acrosstikh/",
+    route: "/acrosstikh",
+    tagline: "Разгадайте подсказки: первые буквы ответов сложатся в скрытый факт.",
+  },
+  {
     anchor: AKARI_ANCHOR,
     archive: "archive",
     color: "var(--pb-game-akari)",
@@ -142,20 +174,6 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     tagline: "Осветите все белые клетки, не освещая лампочку другой лампочкой, и сведите числа.",
   },
   {
-    anchor: { day: 4, month: 11, year: 2026 },
-    archive: "archive",
-    color: "var(--pb-game-krugozor)",
-    id: "krugozor",
-    tags: ["trivia"],
-    illustration: krugozor,
-    isNew: false,
-    local: false,
-    name: "Кругозор",
-    path: "/krugozor/",
-    route: "/krugozor",
-    tagline: "Четыре короткие викторины в день: соберите 6 шаров из 12.",
-  },
-  {
     anchor: { day: 5, month: 11, year: 2026 },
     archive: "archive",
     color: "var(--pb-game-kuda-letim)",
@@ -168,20 +186,6 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     path: "/destination_unknown/",
     route: "/destination_unknown",
     tagline: "Найдите загаданный город, перелетая между городами и читая подсказки.",
-  },
-  {
-    anchor: { day: 5, month: 11, year: 2026 },
-    archive: "archive",
-    color: "var(--pb-game-akrosstih)",
-    id: "akrosstih",
-    tags: ["word", "trivia"],
-    illustration: akrosstih,
-    isNew: false,
-    local: false,
-    name: "Акросстих",
-    path: "/acrosstikh/",
-    route: "/acrosstikh",
-    tagline: "Разгадайте подсказки: первые буквы ответов сложатся в скрытый факт.",
   },
   {
     // Day 1 is 20 December 2026 (months count from 0).
