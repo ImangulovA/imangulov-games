@@ -10,8 +10,10 @@ import { Button } from "@/design-system/reading-room/Button";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
+import { track } from "@/lib/analytics";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
+  bankOf,
   COMMON_START,
   formatRub,
   isFinished,
@@ -20,6 +22,7 @@ import {
   KRILLIONER_NAMES,
   krillionerDaySchema,
   MODE_NAMES,
+  modeEvents,
   MODES,
   poseAfter,
   PROMPT_SECONDS,
@@ -370,6 +373,13 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
 
   const change = (mode: Mode, next: ModeState): void => {
     saveModeState(mode, dayIndex, next);
+    if (day !== undefined) {
+      // Same events as the other games, so the reports count this game too; the mode tells the two apart.
+      const base = { day: dayIndex, game: KRILLIONER_ID, is_today: !archive, mode };
+      for (const event of modeEvents(states?.[mode] ?? null, next, day[mode])) {
+        track(event, event === "day_finished" ? { ...base, ms: null, score: bankOf(mode, next.answers) } : base);
+      }
+    }
     const before = states?.[mode]?.answers ?? [];
     const done = next.answers.at(-1);
     if (done !== undefined && next.answers.length === before.length + 1) {

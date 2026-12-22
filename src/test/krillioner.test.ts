@@ -23,6 +23,7 @@ import {
   krillionerDaySchema,
   levenshtein,
   matchAnswer,
+  modeEvents,
   newModeState,
   normalise,
   rareMoney,
@@ -551,5 +552,20 @@ describe("tables of the day", () => {
     const misses = Array.from({ length: 8 }, () => ({ rub: 1_000_000 }));
     expect(tableResultOf("common", misses).score).toBe(0);
     expect(KRILLIONER_TABLES).toEqual({ common: "krillioner-common", rare: "krillioner-rare" });
+  });
+});
+
+describe("modeEvents", () => {
+  const prompts = [prompt, prompt];
+  const fresh = { ...newModeState(), deadlineAt: 30_000 };
+  it("sends day_started once, when the mode starts", () => {
+    expect(modeEvents(null, fresh, prompts)).toEqual(["day_started"]);
+    expect(modeEvents(fresh, { ...fresh, qi: 1 }, prompts)).toEqual([]);
+  });
+  it("sends day_finished once, when the last prompt closes", () => {
+    const last = { ...fresh, qi: 1 };
+    const done = { ...fresh, qi: 2 };
+    expect(modeEvents(last, done, prompts)).toEqual(["day_finished"]);
+    expect(modeEvents(done, { ...done }, prompts)).toEqual([]);
   });
 });

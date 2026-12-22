@@ -287,6 +287,33 @@ export function isRevealed(state: Readonly<ModeState>): boolean {
   return state.answers.length > state.qi;
 }
 
+/** Product events of a mode, named as the other games send them (`useDayAnalytics`). */
+export type ModeEvent = "day_started" | "day_finished";
+
+/**
+ * Product events a change of a mode's state makes: `day_started` when the mode starts, `day_finished` when its last
+ * prompt closes. A state that came from storage or a sync is never a change, so it sends nothing.
+ *
+ * @param before - The mode's state before the change, null when not started.
+ * @param next - The state after the change.
+ * @param prompts - Prompts of the mode.
+ * @returns The events, in order.
+ */
+export function modeEvents(
+  before: Readonly<ModeState> | null,
+  next: Readonly<ModeState>,
+  prompts: ReadonlyArray<Prompt>,
+): Array<ModeEvent> {
+  const events: Array<ModeEvent> = [];
+  if (before === null) {
+    events.push("day_started");
+  }
+  if (isFinished(next, prompts) && (before === null || !isFinished(before, prompts))) {
+    events.push("day_finished");
+  }
+  return events;
+}
+
 /**
  * Starts the first prompt of a mode.
  *
