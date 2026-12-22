@@ -252,9 +252,12 @@ describe("krillioner money", () => {
 });
 
 describe("krillioner scoring", () => {
-  it("scores list answers by share and marks the golden one", () => {
+  it("scores list answers by share and gives the golden one the million", () => {
     const done = scoreAccepted({ listIndex: 2, mode: "rare", prompt, raw: "гоголь" });
-    expect(done).toMatchObject({ canonical: "Гоголь", golden: true, rub: 8000, step: 8 });
+    expect(done).toMatchObject({ canonical: "Гоголь", golden: true, rub: 1_000_000, step: 15 });
+    const plain = scoreAccepted({ listIndex: 1, mode: "rare", prompt, raw: "x" });
+    expect(plain.golden).toBe(false);
+    expect(plain.step).toBeLessThan(15);
     const common = scoreAccepted({ listIndex: 0, mode: "common", prompt, raw: "пушкин" });
     expect(common).toMatchObject({ rub: 0, step: 15 });
   });

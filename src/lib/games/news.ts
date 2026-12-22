@@ -26,6 +26,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-23",
+    games: ["krillioner"],
+    id: "krillioner-golden-million-thanks",
+    text: "Спасибо Дарьяне Д. сотоварищи, что мы успели поправить некоторые глупые ошибки в сегодняшнем криллионере! Теперь золотой ответ всегда приносит миллион.",
+    en: "Thanks to Daryana D. and friends: thanks to them we fixed some silly mistakes in today's Krillioner in time! The golden answer now always wins the million.",
+  },
+  {
     date: "2026-12-22",
     games: ["star-battle", "akari"],
     id: "long-press-peek",
@@ -274,7 +281,8 @@ const inScope = (item: Readonly<NewsItem>, scope: NewsScope): boolean =>
   scope === null ? item.games.length === 0 : item.games.includes(scope);
 
 // One item about two games is seen separately in each; a bare id is the first note's key (kept for its readers).
-const seenKey = (item: Readonly<NewsItem>, scope: NewsScope): string => `${scope ?? "site"}:${item.id}`;
+const seenKey = (item: Readonly<NewsItem>, scope: NewsScope): string =>
+  `${scope ?? "site"}:${item.id}`;
 
 /**
  * The items of the changelog in a language: all of them in Russian, only those with English text in English.

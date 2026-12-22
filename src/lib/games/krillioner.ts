@@ -661,7 +661,7 @@ export interface JudgeVerdict {
 }
 
 /**
- * Scores an accepted answer: a list answer by its share, a judge's new answer by the capped share (rare) or as
+ * Scores an accepted answer: the golden answer of the rare mode as step 15, a list answer by its share, a judge's new answer by the capped share (rare) or as
  * step 1 (common), a judge failure as step 1 in both modes (BUILD_SPEC § 2).
  *
  * @param input - What was accepted.
@@ -690,15 +690,19 @@ export function scoreAccepted(input: {
     share: number | null,
     canonical: string,
     source: Source,
-  ): DoneAnswer => ({
-    canonical,
-    golden: golden(canonical),
-    raw,
-    rub: mode === "rare" ? rareMoney(step) : commonLoss(step),
-    share,
-    source,
-    step,
-  });
+  ): DoneAnswer => {
+    // The golden answer always wins the million in the rare mode, whatever its share (Amal 2026-12-23).
+    const top = mode === "rare" && golden(canonical) ? TOP_STEP : step;
+    return {
+      canonical,
+      golden: golden(canonical),
+      raw,
+      rub: mode === "rare" ? rareMoney(top) : commonLoss(top),
+      share,
+      source,
+      step: top,
+    };
+  };
   if (verdict?.source === "fallback") {
     return close(1, null, raw.trim(), "fallback");
   }
