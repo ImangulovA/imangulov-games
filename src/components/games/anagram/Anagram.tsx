@@ -218,8 +218,15 @@ function EndPanel(props: {
         </p>
       </div>
       <ShareButton
-        text={({ leading }) =>
-          anagramShareText(`${LIVE_SITE}${game.path}`, dayIndex, state.score, marks, leading)
+        text={({ leading, topTenth }) =>
+          anagramShareText(
+            `${LIVE_SITE}${game.path}`,
+            dayIndex,
+            state.score,
+            marks,
+            leading,
+            topTenth,
+          )
         }
         label={words.share}
         copied={words.copied}

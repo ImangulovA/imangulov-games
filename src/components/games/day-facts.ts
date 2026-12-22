@@ -6,9 +6,11 @@ export interface DayFacts {
   elapsedMs: number;
   /** Whether the player tops the table of the day so far. */
   leading: boolean;
+  /** Whether the player is in the top 10% of the table of the day (the share text gets a crown). */
+  topTenth: boolean;
 }
 
-const NO_FACTS: DayFacts = { elapsedMs: 0, leading: false };
+const NO_FACTS: DayFacts = { elapsedMs: 0, leading: false, topTenth: false };
 
 /** Set by GameShell around the game. */
 export const DayFactsContext = createContext<DayFacts>(NO_FACTS);

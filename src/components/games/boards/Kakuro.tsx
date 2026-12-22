@@ -231,12 +231,13 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
               words={words}
             />
             <ShareButton
-              text={({ elapsedMs, leading }) =>
+              text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
                   badge: "🔢✅",
                   day: dayIndex,
                   elapsedMs,
                   leading,
+                  topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
                   size,
                   tier: tierEmoji("kakuro", day.difficulty),

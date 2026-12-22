@@ -108,6 +108,8 @@ export interface BoardShare {
   score?: string;
   /** Whether the player tops the table of the day so far. */
   leading: boolean;
+  /** Whether the player is in the top 10% of the table of the day (a crown when not leading). */
+  topTenth?: boolean;
 }
 
 /**
@@ -125,5 +127,5 @@ export function boardShareText(share: Readonly<BoardShare>): string {
   if (share.score !== undefined) {
     parts.push(share.score);
   }
-  return `${share.link} #${String(share.day)}\n${parts.join(" · ")}${leadCup(share.leading)}`;
+  return `${share.link} #${String(share.day)}\n${parts.join(" · ")}${leadCup(share.leading, share.topTenth)}`;
 }

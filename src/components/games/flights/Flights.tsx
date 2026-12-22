@@ -359,8 +359,8 @@ function Result(props: {
         <AnswerImage title={game.mystery.name} />
       </div>
       <ShareButton
-        text={({ leading }) =>
-          `${address} #${String(day)} -- ${verdict}, ${km} км${hints}${leadCup(leading)}\n${flightSquares(dists, game.won)}`
+        text={({ leading, topTenth }) =>
+          `${address} #${String(day)} -- ${verdict}, ${km} км${hints}${leadCup(leading, topTenth)}\n${flightSquares(dists, game.won)}`
         }
         label="Поделиться"
         copied="Скопировано!"

@@ -229,8 +229,8 @@ function ListView(props: {
       )}
       <ShareButton
         key={row}
-        text={({ leading }) =>
-          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов${leadCup(leading && !won)}\n${row}`
+        text={({ leading, topTenth }) =>
+          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${won ? "🏆 " : ""}${String(total)}/12 орбов${leadCup(leading && !won, topTenth)}\n${row}`
         }
         label="Поделиться"
         copied="Скопировано!"

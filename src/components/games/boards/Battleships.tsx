@@ -413,12 +413,13 @@ export function Battleships(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={({ elapsedMs, leading }) =>
+              text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
                   badge: "🚢✅",
                   day: dayIndex,
                   elapsedMs,
                   leading,
+                  topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
                   score: `${String(FULL_SCORE)}/${String(FULL_SCORE)}`,
                   size,

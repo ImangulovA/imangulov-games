@@ -52,9 +52,12 @@ export function winnerLine(results: ReadonlyArray<Result | null>): string {
  * @param dayIndex - Day index.
  * @param record - The finished day.
  * @param leading - Whether the player tops the table of the day so far.
+ * @param topTenth - Whether the player is in the top 10% of the table of the day.
  * @returns Text to copy.
  */
-export function shareText(dayIndex: number, record: Readonly<DayRecord>, leading = false): string {
+export function shareText(dayIndex: number, record: Readonly<DayRecord>, leading = false,
+  topTenth = false,
+): string {
   const cells = catchCells(record.results);
   const rows: Array<string> = [];
   for (let start = 0; start < cells.length; start += ROW) {
@@ -64,7 +67,7 @@ export function shareText(dayIndex: number, record: Readonly<DayRecord>, leading
   const score = `${formatPoints(points)}/${String(record.results.length)}`;
   const joy = points > JOY_ABOVE ? ` ${JOY}` : "";
   return [
-    `${GAME_LINK} · день ${String(dayIndex)} · ${score}${joy}${leadCup(leading)}`,
+    `${GAME_LINK} · день ${String(dayIndex)} · ${score}${joy}${leadCup(leading, topTenth)}`,
     ...rows,
   ].join("\n");
 }

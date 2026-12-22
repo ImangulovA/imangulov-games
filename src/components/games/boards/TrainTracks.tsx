@@ -376,12 +376,13 @@ export function TrainTracks(props: { requestedDay?: number }): ReactElement {
         {state.done ? (
           <>
             <ShareButton
-              text={({ elapsedMs, leading }) =>
+              text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
                   badge: "🚂✅",
                   day: dayIndex,
                   elapsedMs,
                   leading,
+                  topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
                   size,
                   tier: tierEmoji("train-tracks", day.tier),

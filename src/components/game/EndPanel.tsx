@@ -21,7 +21,7 @@ import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
 import { kotorybCard } from "@/lib/share-image/kotoryb";
 import { withOutlines } from "@/lib/share-image/outline-load";
 import { hubGame } from "@/lib/hub/games";
-import { isLeading } from "@/lib/results/lead";
+import { isLeading, isTopTenth, placeLine } from "@/lib/results/lead";
 
 import { resultLabel } from "./Progress";
 import { SignInPrompt } from "./SignInPrompt";
@@ -77,7 +77,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const points = pointsOf(record.results);
   const total = record.results.length;
   const place = useDayPlace(KOTORYB_LEGACY_ID, dayIndex, kotorybDayResult(record));
-  const text = shareText(dayIndex, record, isLeading(place));
+  const text = shareText(dayIndex, record, isLeading(place), isTopTenth(place));
   const agg = useDayAggregates(dayIndex, record.results);
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
   const elapsedMs = record.elapsedMs ?? 0;
@@ -112,11 +112,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
         ) : null}
         {place === null ? null : (
           <p className="pb-body">
-            {place.place === null
-              ? `Игроков: ${String(place.players)}.`
-              : place.place === 1
-                ? "Пока вы лидируете."
-                : `Вы на ${String(place.place)}-м месте из ${String(place.players)}.`}{" "}
+            {placeLine(place, false, String)}.{" "}
             <Link
               className="kr-link"
               to="/kotoryb/results"
@@ -163,7 +159,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
       ) : null}
       <ShareImage
         card={(facts) => kotorybCard({ dayIndex, leading: facts.leading, record })}
-        facts={{ elapsedMs, leading }}
+        facts={{ elapsedMs, leading, topTenth: isTopTenth(place) }}
         gameColor={hubGame("kotoryb").color}
         enrich={(card) => withOutlines(card, titles)}
         onAnnounce={onAnnounce}

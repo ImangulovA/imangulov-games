@@ -495,8 +495,8 @@ function Result(props: {
       </div>
       <ClueOrderLine day={day} dayIndex={dayIndex} />
       <ShareButton
-        text={({ leading }) =>
-          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${summary}${leadCup(leading)}\n${squares}`
+        text={({ leading, topTenth }) =>
+          `${LIVE_SITE}${GAME.path} #${String(dayIndex)} -- ${summary}${leadCup(leading, topTenth)}\n${squares}`
         }
         label="Поделиться"
         copied="Скопировано!"

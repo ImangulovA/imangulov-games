@@ -39,7 +39,7 @@ import { LEGACY_ADAPTERS } from "@/lib/legacy/index";
 import { readLegacyDay } from "@/lib/legacy/storage";
 import { END_SCREEN_STREAK, legacyStreak } from "@/lib/legacy/streak";
 import { dayResultOf, RESULTS_GAMES } from "@/lib/results/games";
-import { isLeading } from "@/lib/results/lead";
+import { isLeading, isTopTenth } from "@/lib/results/lead";
 
 import { DayFactsContext } from "./day-facts";
 import { DayReport } from "./DayReport";
@@ -235,6 +235,7 @@ export function GameShell(props: GameShellProps): ReactElement {
   const dayFacts = {
     elapsedMs: dayEntry?.elapsedMs ?? 0,
     leading: dayDone && isLeading(place),
+    topTenth: dayDone && isTopTenth(place),
   };
   useDayAnalytics(
     game.id,
