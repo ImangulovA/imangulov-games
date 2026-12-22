@@ -25,6 +25,8 @@ const ZOOM = [3.2, 2, 1.35];
 const PIXELS = [10, 20, 40];
 const OPEN = 3;
 const PERCENT = 100;
+/** How long after a right answer the page still follows the phone keyboard closing. */
+const KEYBOARD_CLOSE_MS = 1000;
 
 export interface BodyProps<Kind extends Quiz["engine"]> {
   /** The quiz. */
@@ -390,6 +392,41 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
   const { quiz, state, onChange } = props;
   const [repeated, setRepeated] = useState<number | null>(null);
   const playable = isPlayable(state);
+  const list = useRef<HTMLOListElement>(null);
+  // Place in the list of the card just answered right: the next open question moves into it.
+  const answeredSlot = useRef<number | null>(null);
+
+  // A right answer sends its card to the bottom. On a phone the keyboard had scrolled the page down to the field, so
+  // the next question would start above the screen: bring its top back under the quiz header, again once the
+  // keyboard has closed.
+  useEffect(() => {
+    const slot = answeredSlot.current;
+    answeredSlot.current = null;
+    if (slot === null) {
+      return;
+    }
+    const next = openFirst(quiz.items.length, state)[slot];
+    if (next === undefined || state.ok[String(next)] !== undefined) {
+      return;
+    }
+    const align = (): void => {
+      const card = list.current?.children.item(slot);
+      if (card === null || card === undefined) {
+        return;
+      }
+      const line = document.querySelector(".kr-quizhead")?.getBoundingClientRect().bottom ?? 0;
+      const top = card.getBoundingClientRect().top;
+      if (top < line - 1) {
+        window.scrollTo({ top: window.scrollY + top - line });
+      }
+    };
+    align();
+    const viewport = window.visualViewport;
+    viewport?.addEventListener("resize", align);
+    window.setTimeout(() => {
+      viewport?.removeEventListener("resize", align);
+    }, KEYBOARD_CLOSE_MS);
+  }, [quiz, state]);
 
   const submit = (event: SubmitEvent<HTMLFormElement>, index: number, item: QuizItem): void => {
     event.preventDefault();
@@ -399,11 +436,14 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
     if (checked.verdict === "right" || checked.verdict === "wrong") {
       event.currentTarget.reset();
     }
+    if (checked.verdict === "right") {
+      answeredSlot.current = openFirst(quiz.items.length, state).indexOf(index);
+    }
     onChange(checked.state, VERDICTS[checked.verdict]);
   };
 
   return (
-    <ol className="kr-stack">
+    <ol className="kr-stack" ref={list}>
       {openFirst(quiz.items.length, state).map((index) => {
         const item = quiz.items[index];
         if (item === undefined) {
