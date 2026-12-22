@@ -1,11 +1,14 @@
-import { useRef } from "react";
-import type { KeyboardEvent, ReactElement } from "react";
+import { useEffect, useRef } from "react";
+import type { KeyboardEvent, PointerEvent, ReactElement } from "react";
 
+import { PressPeek, usePeek } from "@/components/games/boards/PressPeek";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { akariView, clueAt, isWhite } from "@/lib/games/akari";
 import type { AkariGrid, ClueStatus } from "@/lib/games/akari";
 import { cellKey } from "@/lib/games/train-tracks";
+
+const LONG_PRESS_MS = 450;
 
 /** Words the field reads out for screen readers. */
 export interface AkariFieldWords {
@@ -59,6 +62,40 @@ export function AkariField(props: {
 }): ReactElement {
   const { grid, bulbs, dots, words, quiet = false, disabled = false, onTap, onDot } = props;
   const box = useRef<HTMLDivElement>(null);
+  // A long press on a touch screen puts a dot, as in Star Battle: Safari on iPhone sends no context menu for it.
+  const touch = useRef(false);
+  const fired = useRef<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { peek, show } = usePeek();
+  const stopTimer = (): void => {
+    if (timer.current !== null) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+  };
+  useEffect(() => stopTimer, []);
+  const down = (event: PointerEvent<HTMLButtonElement>, id: string): void => {
+    touch.current = event.pointerType !== "mouse";
+    fired.current = null;
+    stopTimer();
+    if (!touch.current || disabled) {
+      return;
+    }
+    const { clientX, clientY } = event;
+    const dotted = !dots.includes(id);
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      fired.current = id;
+      onDot(id);
+      show(
+        clientX,
+        clientY,
+        <svg viewBox="0 0 100 100" focusable="false">
+          {dotted ? <circle className="kr-akari__dot" cx="50" cy="50" r="8" /> : null}
+        </svg>,
+      );
+    }, LONG_PRESS_MS);
+  };
   const rows = grid.length;
   const cols = grid[0]?.length ?? 0;
   const view = akariView(grid, bulbs, dots);
@@ -152,14 +189,24 @@ export function AkariField(props: {
               data-col={col}
               aria-label={words.cell(row + 1, col + 1, content)}
               aria-disabled={disabled}
+              onPointerDown={(event) => {
+                down(event, id);
+              }}
+              onPointerUp={stopTimer}
+              onPointerLeave={stopTimer}
+              onPointerCancel={stopTimer}
               onClick={() => {
+                if (fired.current === id) {
+                  fired.current = null;
+                  return;
+                }
                 if (!disabled) {
                   onTap(id);
                 }
               }}
               onContextMenu={(event) => {
                 event.preventDefault();
-                if (!disabled) {
+                if (!disabled && !touch.current) {
                   onDot(id);
                 }
               }}
@@ -177,6 +224,7 @@ export function AkariField(props: {
           );
         })}
       </div>
+      <PressPeek peek={peek} />
     </div>
   );
 }

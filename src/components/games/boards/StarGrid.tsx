@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent, MouseEvent, PointerEvent, ReactElement } from "react";
 
+import { PressPeek, usePeek } from "@/components/games/boards/PressPeek";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { markAt, regionGrid } from "@/lib/games/star-battle";
@@ -115,6 +116,7 @@ export function StarGrid(props: {
   const press = useRef<Press | null>(null);
   const touch = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { peek, show } = usePeek();
   const size = regions.length;
   const region = regionGrid(regions);
 
@@ -142,11 +144,21 @@ export function StarGrid(props: {
     }
     const active: Press = { cell, fired: false };
     press.current = active;
+    const { clientX, clientY } = event;
     timer.current = setTimeout(() => {
       timer.current = null;
       if (press.current === active) {
         active.fired = true;
+        const [row, col] = parse(cell);
+        const dotted = markAt(marks, row, col) !== "dot";
         input(cell, "dot");
+        show(
+          clientX,
+          clientY,
+          <svg viewBox="0 0 24 24" focusable="false">
+            {dotted ? <circle className="kr-star__dot" cx="12" cy="12" r="2.6" /> : null}
+          </svg>,
+        );
       }
     }, LONG_PRESS_MS);
   };
@@ -246,6 +258,7 @@ export function StarGrid(props: {
           );
         })}
       </div>
+      <PressPeek peek={peek} />
     </div>
   );
 }

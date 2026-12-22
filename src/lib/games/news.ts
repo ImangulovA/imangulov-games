@@ -27,6 +27,13 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-22",
+    games: ["star-battle", "akari"],
+    id: "long-press-peek",
+    text: "Долгое нажатие на телефоне теперь видно: над пальцем на секунду появляется клетка с тем, что поставилось.",
+    en: "A long press on a phone now shows what it did: the cell pops up above your finger for a second.",
+  },
+  {
+    date: "2026-12-22",
     games: [],
     id: "hub-logic-lessons-feedback",
     text: "Спасибо Моте Гомону за обстоятельный фидбек на новые логические паззлы! Постарался сделать их интерфейс и обучение лучше! Оставляйте фидбек мне в ЛС или нажимая на кнопку жука на верху страницы!",
