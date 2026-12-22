@@ -8,6 +8,7 @@ import { DayNav } from "@/components/games/DayNav";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
+import { trackHelp } from "@/lib/analytics";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
@@ -342,6 +343,9 @@ export function Krugozor(props: { requestedDay?: number }): ReactElement {
               return each === undefined ? sum : sum + orbsOf(puzzle, each);
             }, 0);
             setAnnouncement(message);
+            if (next.gaveUp && !quizState.gaveUp) {
+              trackHelp("answer_revealed", GAME.id, store.day, "quiz", { quiz: open });
+            }
             const right = (each: typeof next): number =>
               Object.values(each.ok).filter(Boolean).length;
             const dayDone = (list: ReadonlyArray<typeof next>): boolean =>

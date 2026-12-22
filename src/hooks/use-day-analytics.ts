@@ -12,14 +12,20 @@ export interface DayOutcome {
   ms: number | null;
   /** Score by the game's rule, or null. */
   score: number | null;
+  /** Solved, or given up / lost (answers shown); null or absent when the game has no such end. */
+  outcome?: "solved" | "gave_up" | null;
+  /** Hints taken on the day, when the game counts them. */
+  hints?: number | null;
 }
 
 /**
- * Time and score of a day from the original's `<legacyId>_day<N>` record, as the stats Workers get them.
+ * Time, score, outcome and hints of a day from the original's `<legacyId>_day<N>` record, as the stats Workers get
+ * them. The outcome is the plain one (answers shown or lost = `gave_up`), even where the results table counts every
+ * finish as solved.
  *
  * @param spec - The game's results spec, if it has one.
  * @param day - Day index.
- * @returns Time and score, null where unknown.
+ * @returns Time, score, outcome and hints, null where unknown.
  */
 export function dayOutcomeOf(
   spec: Readonly<ResultsGame> | undefined,
@@ -30,7 +36,16 @@ export function dayOutcomeOf(
   }
   const record = readLegacyDay(spec.legacyId, day);
   const blob = blobOf(record?.result ?? null);
-  return { ms: record?.elapsedMs ?? null, score: blob === null ? null : spec.scoreOf(blob) };
+  if (blob === null) {
+    return { hints: null, ms: record?.elapsedMs ?? null, outcome: null, score: null };
+  }
+  const reveals = blob.reveals === undefined ? null : blob.reveals.letters + blob.reveals.words;
+  return {
+    hints: blob.hints ?? blob.hintsUsed?.length ?? reveals,
+    ms: record?.elapsedMs ?? null,
+    outcome: blob.gaveUp === true || blob.won === false ? "gave_up" : "solved",
+    score: spec.scoreOf(blob),
+  };
 }
 
 /** Window event fired when a day is finished on this page (not when a finished day is opened again). */
@@ -82,9 +97,15 @@ export function useDayAnalytics(
       send("day_started", base);
     }
     if (finished && !before.finished) {
-      const { ms, score } = read.current();
+      const done = read.current();
       rememberFinishedDay(game, day);
-      send("day_finished", { ...base, ms, score });
+      send("day_finished", {
+        ...base,
+        hints: done.hints ?? null,
+        ms: done.ms,
+        outcome: done.outcome ?? null,
+        score: done.score,
+      });
       window.dispatchEvent(new CustomEvent(DAY_FINISHED_EVENT, { detail: { day, game } }));
     }
   }, [game, day, isToday, started, finished, send]);

@@ -14,6 +14,7 @@ import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
+import { trackHelp } from "@/lib/analytics";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import {
@@ -430,6 +431,7 @@ export function Anagram(props: {
                 variant="ghost"
                 disabled={state.clueRevealed}
                 onClick={() => {
+                  trackHelp("hint_used", game.id, store.day, "clue");
                   commit(revealClue(state));
                 }}
               >
@@ -438,6 +440,7 @@ export function Anagram(props: {
               <Button
                 variant="ghost"
                 onClick={() => {
+                  trackHelp("hint_used", game.id, store.day, "letter");
                   commit(revealFinalLetter(state, day));
                 }}
               >
@@ -448,6 +451,7 @@ export function Anagram(props: {
                 onClick={() => {
                   if (confirming) {
                     setConfirming(false);
+                    trackHelp("answer_revealed", game.id, store.day, "all");
                     commit(giveUp(state));
                   } else {
                     setConfirming(true);

@@ -6,6 +6,7 @@ import { DayNav } from "@/components/games/DayNav";
 import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
+import { trackHelp } from "@/lib/analytics";
 import { useClueOrder } from "@/lib/results/clue-order";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
@@ -598,6 +599,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
     const next =
       word && clue !== null ? revealClue(puzzle, state, clue) : revealLetter(puzzle, state, cell);
     setMessage(word ? `Слово открыто: +${String(cost)} мин` : "Буква открыта: +1 мин");
+    trackHelp("hint_used", GAME.id, store.day, word ? "word" : "letter", { letters: cost });
     commit(puzzle, next);
   };
 
@@ -678,6 +680,7 @@ export function Acrostic(props: { requestedDay?: number }): ReactElement {
                   setPick(null);
                   setMessage("Ответы открыты");
                   const given = giveUp(day, state);
+                  trackHelp("answer_revealed", GAME.id, store.day, "all");
                   store.save(given, "ответы открыты", akrosstihLegacyResult(given, day));
                 } else {
                   setConfirming(true);

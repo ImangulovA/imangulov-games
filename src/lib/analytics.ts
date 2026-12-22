@@ -194,6 +194,26 @@ async function send(event: string, properties: Properties): Promise<void> {
 }
 
 /**
+ * Sends one help event of a day: `hint_used` when the player takes a hint, `answer_revealed` when they open the
+ * answers (give up).
+ *
+ * @param event - Which help.
+ * @param game - Hub game id.
+ * @param day - Day index, or null when unknown.
+ * @param kind - What was opened, in the game's own terms (letter, word, clue, quiz).
+ * @param extra - More properties, such as the quiz number.
+ */
+export function trackHelp(
+  event: "hint_used" | "answer_revealed",
+  game: string,
+  day: number | null,
+  kind: string,
+  extra: Properties = {},
+): void {
+  track(event, { ...extra, day, game, kind });
+}
+
+/**
  * Ties the visit to the signed-in account, or forgets it after sign-out.
  *
  * @param user - The signed-in player, or null.

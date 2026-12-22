@@ -10,7 +10,7 @@ import { ShareImage } from "@/components/games/ShareImage";
 import { leadCup } from "@/lib/results/lead";
 import { Button } from "@/design-system/reading-room/Button";
 import { Confetti } from "@/design-system/reading-room/Confetti";
-import { track } from "@/lib/analytics";
+import { track, trackHelp } from "@/lib/analytics";
 import { cx } from "@/design-system/reading-room/cx";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
@@ -527,6 +527,7 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
                 variant="secondary"
                 disabled={hint === null}
                 onClick={() => {
+                  trackHelp("hint_used", GAME.id, store.day, "hint", { number: game.hints + 1 });
                   push(game, { hint: true }, false);
                 }}
               >
@@ -542,6 +543,7 @@ export function Flights(props: { requestedDay?: number }): ReactElement {
                     setPending(null);
                     setMessage(`Ответ: ${game.mystery.name}`);
                     const given: FlightsState = { events: state.events, gaveUp: true };
+                    trackHelp("answer_revealed", GAME.id, store.day, "all");
                     store.save(given, "не найден", kudaLetimLegacyResult(given, game));
                   } else {
                     setConfirming(true);
