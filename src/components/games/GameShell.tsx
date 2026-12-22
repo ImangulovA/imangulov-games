@@ -23,6 +23,7 @@ import { Button } from "@/design-system/reading-room/Button";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { dayOutcomeOf, useDayAnalytics } from "@/hooks/use-day-analytics";
+import { track } from "@/lib/analytics";
 import { useDayStatsEvents } from "@/hooks/use-day-stats-events";
 import { useDayPlace } from "@/hooks/use-results";
 import { useTakenDays } from "@/hooks/use-taken-days";
@@ -178,9 +179,22 @@ export function GameShell(props: GameShellProps): ReactElement {
     firstVisit ??
     (progress !== null && shouldShowGameIntro(rulesSeen, playedDaysOf(progress, game.id)));
   const intro = ready && (firstIntro || replay);
+  const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
+  const dayEntry = progress === null || day === null ? null : entryOf(progress, game.id, day);
+  const dayDone = dayEntry?.finished === true;
+  const dayStarted = dayEntry !== null;
   useEffect(() => {
     if (ready && firstVisit === null) {
       setFirstVisit(firstIntro);
+      // Once per page: the game screen reached; `first_visit` = the lesson opens by itself.
+      track("game_opened", {
+        day,
+        finished: dayDone,
+        first_visit: firstIntro,
+        game: game.id,
+        is_today: day !== null && day === today,
+        started: dayStarted,
+      });
       if (firstIntro) {
         onDismissRules();
       }
@@ -194,7 +208,18 @@ export function GameShell(props: GameShellProps): ReactElement {
         }
       }
     }
-  }, [ready, firstVisit, firstIntro, onDismissRules, game.id, words.lang]);
+  }, [
+    ready,
+    firstVisit,
+    firstIntro,
+    onDismissRules,
+    game.id,
+    words.lang,
+    day,
+    today,
+    dayDone,
+    dayStarted,
+  ]);
   const closeIntro = (): void => {
     setReplay(false);
     setFirstVisit(false);
@@ -205,6 +230,7 @@ export function GameShell(props: GameShellProps): ReactElement {
     lesson,
     onDone: closeIntro,
     onRules: () => {
+      track("rules_opened", { game: game.id, kind: "text", from: "lesson" });
       setRulesOpen(true);
     },
     words: words.tutorial,
@@ -215,11 +241,8 @@ export function GameShell(props: GameShellProps): ReactElement {
     shown = lessonShown ? tutorial.phase : "intro";
   }
   const playing = ready && !intro;
-  const today = ready ? dayIndexSince(game.anchor, Date.now()) : null;
   const archiveRoute: ArchiveRoute | null =
     game.route === null || game.route === "/kotoryb" ? null : `${game.route}/archive`;
-  const dayEntry = progress === null || day === null ? null : entryOf(progress, game.id, day);
-  const dayDone = dayEntry?.finished === true;
   const resultsSpec = RESULTS_GAMES.get(game.id);
   const resultsRoute: ResultsRoute | null =
     game.route === null || game.route === "/kotoryb" ? null : `${game.route}/results`;
@@ -319,6 +342,11 @@ export function GameShell(props: GameShellProps): ReactElement {
                   variant="icon"
                   aria-label={words.rules}
                   onClick={() => {
+                    track("rules_opened", {
+                      from: "header",
+                      game: game.id,
+                      kind: lesson === null ? "text" : "lesson",
+                    });
                     if (lesson === null) {
                       setRulesOpen(true);
                     } else {

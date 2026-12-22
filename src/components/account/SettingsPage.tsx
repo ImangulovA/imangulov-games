@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 
 import { Loader } from "@/components/games/Loader";
 import { SHORTLIST_WORDS, ShortlistChecks } from "@/components/hub/Shortlist";
+import { track } from "@/lib/analytics";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
@@ -449,6 +450,12 @@ function GamesPart(): ReactElement {
               disabled={shown.length === 0}
               onClick={() => {
                 const next = { ...withPicked(prefs, games, auto, shown), on: true };
+                track("my_games_saved", {
+                  count: shown.length,
+                  from: "settings",
+                  games: [...shown].toSorted().join(","),
+                  total: games.length,
+                });
                 saveShortlistPrefs(next);
                 setPrefs(next);
                 setTicked(null);

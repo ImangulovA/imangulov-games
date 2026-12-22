@@ -11,6 +11,7 @@ import hook from "@/design-system/reading-room/assets/kotoryb-hook.webp";
 import { GameScreen } from "@/design-system/reading-room/GameScreen";
 import { useAccount } from "@/hooks/use-account";
 import { useDayAnalytics } from "@/hooks/use-day-analytics";
+import { track } from "@/lib/analytics";
 import { usePlayer } from "@/hooks/use-player";
 import { decodeReveal, isAccepted } from "@/lib/game/answer";
 import { lenientMatch } from "@/lib/games/lenient";
@@ -161,15 +162,36 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
   }
 
   const onboardingReady = onboarding !== null;
+  const dayStarted = isStarted(record);
+  const dayFinished = isFinished(record);
   const firstIntro = onboarding !== null && shouldShowRules(onboarding);
   useEffect(() => {
     if (onboardingReady && introLatch === null) {
       setIntroLatch(firstIntro);
+      // Once per page, as GameShell sends it for the other games.
+      track("game_opened", {
+        day: dayIndex,
+        finished: dayFinished,
+        first_visit: firstIntro,
+        game: "kotoryb",
+        is_today: dayIndex !== null && dayIndex === today,
+        started: dayStarted,
+      });
       if (firstIntro && player !== null) {
         setPlayer({ ...player, rulesSeen: true });
       }
     }
-  }, [onboardingReady, introLatch, firstIntro, player, setPlayer]);
+  }, [
+    onboardingReady,
+    introLatch,
+    firstIntro,
+    player,
+    setPlayer,
+    dayIndex,
+    today,
+    dayFinished,
+    dayStarted,
+  ]);
 
   const tutorial = useTutorial({
     active: phase === "intro",
@@ -178,6 +200,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
       setIntroLatch(false);
     },
     onRules: () => {
+      track("rules_opened", { from: "lesson", game: "kotoryb", kind: "text" });
       setRulesOpen(true);
     },
     words: RU_TUTORIAL,
@@ -379,6 +402,7 @@ export function Game(props: { requestedDay: number | undefined }): ReactElement 
             open={accountOpen}
             onOpenChange={setAccountOpen}
             onLesson={() => {
+              track("rules_opened", { from: "header", game: "kotoryb", kind: "lesson" });
               setIntroLatch(true);
             }}
           />

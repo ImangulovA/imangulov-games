@@ -5,6 +5,7 @@ import { daysWord } from "@/components/game/SignInPrompt";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { useTakenDays } from "@/hooks/use-taken-days";
+import { track } from "@/lib/analytics";
 import { dateSince, dayIndexSince } from "@/lib/game/calendar";
 import { formatPoints, isFinished, isStarted, pointsOf, recordOf } from "@/lib/game/player";
 import type { Player, Stats } from "@/lib/game/player";
@@ -115,6 +116,10 @@ export interface GameCardProps {
   now: number;
   /** Language of the card; Russian when left out. */
   lang?: Lang;
+  /** Place of the card in its list, from 1, for analytics. */
+  position?: number;
+  /** Which list the card is in (`all`, `mine`, `more`, or a game kind), for analytics. */
+  view?: string;
 }
 
 /**
@@ -148,9 +153,26 @@ export function GameCard(props: GameCardProps): ReactElement {
   const route = game.route;
 
   /**
+   * Sends `game_card_clicked`: which game, where its card stood and which part was clicked.
+   *
+   * @param part - The card itself, its Play button or its Archive link.
+   */
+  function noteClick(part: "card" | "play" | "archive"): void {
+    track("game_card_clicked", {
+      game: game.id,
+      is_new: game.isNew,
+      part,
+      position: props.position ?? null,
+      state,
+      view: props.view ?? null,
+    });
+  }
+
+  /**
    * A click anywhere on the card opens the game, as the Play button does.
    */
   function openGame(): void {
+    noteClick("card");
     if (route === null) {
       window.open(`${LIVE_SITE}${game.path}`, "_blank", "noopener,noreferrer");
       return;
@@ -214,6 +236,9 @@ export function GameCard(props: GameCardProps): ReactElement {
               target="_blank"
               rel="noopener noreferrer"
               aria-describedby={titleId}
+              onClick={() => {
+                noteClick("play");
+              }}
             >
               {playLabel}
               <span className="sr-only">{words.newTab}</span>
@@ -224,6 +249,9 @@ export function GameCard(props: GameCardProps): ReactElement {
               target="_blank"
               rel="noopener noreferrer"
               aria-describedby={titleId}
+              onClick={() => {
+                noteClick("archive");
+              }}
             >
               {words.archive}
               <span className="sr-only">{words.newTab}</span>
@@ -235,6 +263,9 @@ export function GameCard(props: GameCardProps): ReactElement {
               className="pb-btn pb-btn--secondary kr-solid kr-bubbles"
               to={game.route}
               aria-describedby={titleId}
+              onClick={() => {
+                noteClick("play");
+              }}
             >
               {playLabel}
             </Link>
@@ -243,6 +274,9 @@ export function GameCard(props: GameCardProps): ReactElement {
                 className="pb-btn pb-btn--ghost"
                 to="/kotoryb/archive"
                 aria-describedby={titleId}
+                onClick={() => {
+                  noteClick("archive");
+                }}
               >
                 {words.archive}
               </Link>

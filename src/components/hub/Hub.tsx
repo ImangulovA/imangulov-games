@@ -217,6 +217,10 @@ export function Hub(): ReactElement {
                 lang={lang}
                 on={prefs.on}
                 onToggle={() => {
+                  track("game_filter_changed", {
+                    filter: prefs.on ? "all" : "mine",
+                    via: "toggle",
+                  });
                   updatePrefs({ ...prefs, on: !prefs.on });
                   setMoreOpen(false);
                 }}
@@ -276,6 +280,7 @@ export function Hub(): ReactElement {
                       className="pb-chip kr-chip-filter"
                       aria-pressed={tag === kind}
                       onClick={() => {
+                        track("game_filter_changed", { filter: kind ?? "all", via: "kind" });
                         setPickedTag(kind);
                         setMoreOpen(false);
                       }}
@@ -286,9 +291,11 @@ export function Hub(): ReactElement {
                 </div>
               ) : null}
               <ul className="kr-hub__grid">
-                {shownGames.map((game) => (
+                {shownGames.map((game, index) => (
                   <GameCard
                     key={game.id}
+                    position={index + 1}
+                    view={tag ?? (listed ? "mine" : "all")}
                     game={localGame(game, lang)}
                     lang={lang}
                     player={player}
@@ -306,9 +313,11 @@ export function Hub(): ReactElement {
                         {shortWords.others}
                       </h2>
                       <ul className="kr-hub__grid">
-                        {otherGames.map((game) => (
+                        {otherGames.map((game, index) => (
                           <GameCard
                             key={game.id}
+                            position={shownGames.length + index + 1}
+                            view="more"
                             game={localGame(game, lang)}
                             lang={lang}
                             player={player}
@@ -328,6 +337,9 @@ export function Hub(): ReactElement {
                         aria-expanded={moreOpen}
                         aria-controls="hub-more"
                         onClick={() => {
+                          if (!moreOpen) {
+                            track("more_games_opened", { hidden: otherGames.length });
+                          }
                           setMoreOpen(!moreOpen);
                         }}
                       >
@@ -337,6 +349,7 @@ export function Hub(): ReactElement {
                     <Button
                       variant="ghost"
                       onClick={() => {
+                        track("my_games_opened", { from: "hub", picked: mine.length });
                         setEditOpen(true);
                       }}
                     >
@@ -354,6 +367,12 @@ export function Hub(): ReactElement {
                   setEditOpen(false);
                 }}
                 onSave={(picked) => {
+                  track("my_games_saved", {
+                    count: picked.length,
+                    from: "hub",
+                    games: [...picked].toSorted().join(","),
+                    total: games.length,
+                  });
                   updatePrefs({ ...withPicked(prefs, games, auto, picked), on: true });
                   setEditOpen(false);
                 }}
