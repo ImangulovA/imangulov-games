@@ -222,15 +222,17 @@ export function dateKeyOf(day: number): string {
 }
 
 /**
- * The day to show for a requested day: the newest day when none is asked for, else the asked day kept between day 0
- * and the newest day.
+ * The day to show for a requested day: today when none is asked for, else the asked day kept between day 0 and the
+ * last day that opens: today for players, the newest built day for the site owner (Amal 2026-12-22: days ahead open
+ * only for him, as in the other games).
  *
  * @param requested - Day from the address, or undefined.
  * @param today - Today's day.
+ * @param last - Last day that opens; today when left out.
  * @returns Day index.
  */
-export function shownDay(requested: number | undefined, today: number): number {
-  return Math.max(0, Math.min(requested ?? today, today));
+export function shownDay(requested: number | undefined, today: number, last = today): number {
+  return Math.max(0, Math.min(requested ?? today, last));
 }
 
 /**

@@ -47,6 +47,12 @@ describe("krillioner days and the archive", () => {
     expect(shownDay(7, 2)).toBe(2);
   });
 
+  it("opens days after today only up to the last day given (the site owner's)", () => {
+    expect(shownDay(5, 2, 12)).toBe(5);
+    expect(shownDay(20, 2, 12)).toBe(12);
+    expect(shownDay(undefined, 2, 12)).toBe(2);
+  });
+
   it("saves each day under its own date; only day 0 reads the old key", () => {
     expect(stateKey("rare", 0)).toBe("krillioner_2026-12-20_rare");
     expect(stateKey("common", 1)).toBe("krillioner_2026-12-21_common");

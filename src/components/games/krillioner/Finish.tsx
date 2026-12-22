@@ -157,6 +157,7 @@ function TablePlace(props: {
  * @param props.lang - Language of the interface.
  * @param props.dayIndex - Day index.
  * @param props.archive - Whether the day is played from the archive.
+ * @param props.ahead - Whether the site owner plays the day before its date: no table then.
  * @returns The block.
  */
 function ModeTable(props: {
@@ -166,8 +167,9 @@ function ModeTable(props: {
   lang: Lang;
   dayIndex: number;
   archive: boolean;
+  ahead: boolean;
 }): ReactElement {
-  const { mode, day, state, lang, dayIndex, archive } = props;
+  const { mode, day, state, lang, dayIndex, archive, ahead } = props;
   const words = wordsOf(lang);
   const name = MODE_NAMES[lang][mode];
   const bank = bankOf(mode, state.answers);
@@ -182,7 +184,9 @@ function ModeTable(props: {
           <Flap text={formatRub(bank, NBSP, lang)} />
         </p>
         <p className="pb-body kr-krill-title">{titleOf(mode, bank, lang)}</p>
-        <TablePlace mode={mode} state={state} lang={lang} dayIndex={dayIndex} archive={archive} />
+        {ahead ? null : (
+          <TablePlace mode={mode} state={state} lang={lang} dayIndex={dayIndex} archive={archive} />
+        )}
       </div>
       <div className="kr-tablewrap" tabIndex={0} aria-label={`${words.answers}: ${name}`}>
         <table className="kr-table kr-table--fit kr-krill-table">
@@ -240,6 +244,8 @@ export interface FinishProps {
   dayIndex: number;
   /** Whether the day is played from the archive, after its own date. */
   archive: boolean;
+  /** Whether the site owner plays the day before its date: nothing goes to the day's table. */
+  ahead: boolean;
   /** States of both modes; null for a mode not started. */
   states: Readonly<Record<Mode, ModeState | null>>;
   /** Finished modes, rare first. */
@@ -258,7 +264,7 @@ export interface FinishProps {
  * @returns The finish screen.
  */
 export function Finish(props: FinishProps): ReactElement {
-  const { day, dayIndex, archive, states, played, onPlay, onAnnounce } = props;
+  const { day, dayIndex, archive, ahead, states, played, onPlay, onAnnounce } = props;
   const { lang } = useLang();
   const words = wordsOf(lang);
   const holder = useRef<HTMLDivElement>(null);
@@ -276,7 +282,7 @@ export function Finish(props: FinishProps): ReactElement {
   const left = (["rare", "common"] as const).filter((mode) => !played.includes(mode));
   // Same queries as each mode's TablePlace, so both read one request per mode.
   const resultOf = (mode: Mode): ReturnType<typeof tableResultOf> | null => {
-    const state = played.includes(mode) ? states[mode] : null;
+    const state = played.includes(mode) && !ahead ? states[mode] : null;
     return state === null ? null : tableResultOf(mode, state.answers, archive);
   };
   const standings = {
@@ -298,6 +304,7 @@ export function Finish(props: FinishProps): ReactElement {
             lang={lang}
             dayIndex={dayIndex}
             archive={archive}
+            ahead={ahead}
           />
         );
       })}
@@ -373,9 +380,8 @@ export function Finish(props: FinishProps): ReactElement {
         lang={lang}
         onAnnounce={onAnnounce}
       />
-      {/* As in the other games: the day before and after, the archive and the hub. The game opens no day after
-          today, not even for the owner (`shownDay`), so the day after never runs ahead. */}
-      <DayNav game={localGame(hubGame(KRILLIONER_ID), lang)} day={dayIndex} lang={lang} ownerAhead={false} />
+      {/* As in the other games: the day before and after (days ahead for the site owner only), the archive, the hub. */}
+      <DayNav game={localGame(hubGame(KRILLIONER_ID), lang)} day={dayIndex} lang={lang} />
     </div>
   );
 }

@@ -19,6 +19,7 @@ import {
   isFinished,
   isRevealed,
   KRILLIONER_ID,
+  KRILLIONER_LAST_DAY,
   KRILLIONER_NAMES,
   krillionerDaySchema,
   MODE_NAMES,
@@ -68,6 +69,7 @@ interface SceneAt {
 }
 
 const RU_WORDS = {
+  ahead: "превью",
   archive: "Архив",
   about: {
     common: `В банке ${formatRub(COMMON_START, NBSP)}. Самый частый ответ бесплатен; чем ответ реже, тем больше потеря.`,
@@ -97,6 +99,7 @@ const RU_WORDS = {
 };
 type Words = typeof RU_WORDS;
 const EN_WORDS: Words = {
+  ahead: "preview",
   archive: "Archive",
   about: {
     common: `The bank starts at ${formatRub(COMMON_START, NBSP, "en")}. The most common answer costs nothing; the rarer the answer, the more you lose.`,
@@ -293,8 +296,11 @@ export interface KrillionerProps {
  * @returns The game page.
  */
 function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement {
-  const dayIndex = shownDay(props.requestedDay, props.today);
+  // Days after today open only for the site owner, up to the newest built day (as `openDay` in the other games).
+  const owner = useAccount().user?.admin === true;
+  const dayIndex = shownDay(props.requestedDay, props.today, owner ? KRILLIONER_LAST_DAY : props.today);
   const archive = dayIndex < props.today;
+  const ahead = dayIndex > props.today;
   const query = useQuery(gameDayQuery(KRILLIONER_ID, dayIndex, krillionerDaySchema));
   const { lang } = useLang();
   const words = wordsOf(lang);
@@ -306,8 +312,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
   const panel = useRef<HTMLDivElement>(null);
   const lastStep = useRef<string | null>(null);
 
-  // The first page that asks starts the sign-in check and the sync, so a day played on another device comes in.
-  useAccount();
+  // The sign-in check above also starts the sync, so a day played on another device comes in.
   const [revision, setRevision] = useState(0);
   const fromSync = useRef(false);
   useKrillionerSynced(
@@ -375,7 +380,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     saveModeState(mode, dayIndex, next);
     if (day !== undefined) {
       // Same events as the other games, so the reports count this game too; the mode tells the two apart.
-      const base = { day: dayIndex, game: KRILLIONER_ID, is_today: !archive, mode };
+      const base = { day: dayIndex, game: KRILLIONER_ID, is_today: dayIndex === props.today, mode };
       for (const event of modeEvents(states?.[mode] ?? null, next, day[mode])) {
         track(event, event === "day_finished" ? { ...base, ms: null, score: bankOf(mode, next.answers) } : base);
       }
@@ -393,7 +398,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     setStates((previous) => (previous === null ? previous : { ...previous, [mode]: next }));
     if (day !== undefined && isFinished(next, day[mode])) {
       // The solved marks count today's play only.
-      if (!archive) {
+      if (dayIndex === props.today) {
         markSolved(mode);
       }
       show("finish");
@@ -414,6 +419,8 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
   let subtitle = `${words.day} ${String(dayIndex)}`;
   if (archive) {
     subtitle = `${subtitle} · ${words.archive}`;
+  } else if (ahead) {
+    subtitle = `${subtitle} · ${words.ahead}`;
   }
   if (view === "rare" || view === "common") {
     subtitle = `${subtitle} · ${MODE_NAMES[lang][view]}`;
@@ -469,6 +476,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
           day={day}
           dayIndex={dayIndex}
           archive={archive}
+          ahead={ahead}
           states={states}
           played={played}
           onPlay={play}
