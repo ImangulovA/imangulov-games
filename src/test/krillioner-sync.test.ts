@@ -95,4 +95,19 @@ describe("krillioner account records", () => {
     expect(applyServerRecord(accountGameOf("rare"), server)).toBe(2);
     expect(loadModeState("rare", 2)?.qi).toBe(7);
   });
+
+  it("keeps a finished day over a game started by accident on another device", () => {
+    window.localStorage.setItem(stateKey("rare", 2), JSON.stringify(finishedState()));
+    migrateToAccountRecords();
+    const started = { ...newModeState(), qi: 1 };
+    const server = {
+      blob: JSON.stringify({ ...started, finished: false, finishedAt: null, updatedAt: 9e12 }),
+      day: 2,
+      finished: false,
+      finishedAt: null,
+      updatedAt: 9e12,
+    };
+    expect(applyServerRecord(accountGameOf("rare"), server)).toBeNull();
+    expect(loadModeState("rare", 2)?.qi).toBe(7);
+  });
 });

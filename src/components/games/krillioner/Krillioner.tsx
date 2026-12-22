@@ -203,6 +203,19 @@ function firstView(day: Readonly<KrillionerDay>, states: Readonly<States>): View
 }
 
 /**
+ * Screen after a sync brought this day from another device: never a running mode, so this device's clock and the
+ * reveal's auto-advance do not move a game the player is playing elsewhere; a tap on the start screen resumes it here.
+ *
+ * @param day - The day.
+ * @param states - States of both modes.
+ * @returns The start or the finish screen.
+ */
+function restingView(day: Readonly<KrillionerDay>, states: Readonly<States>): View {
+  const view = firstView(day, states);
+  return view === "start" || view === "finish" ? view : "start";
+}
+
+/**
  * The start screen: the rules and the two modes.
  *
  * @param props - The day's states and what to do on a choice.
@@ -293,6 +306,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
   // The first page that asks starts the sign-in check and the sync, so a day played on another device comes in.
   useAccount();
   const [revision, setRevision] = useState(0);
+  const fromSync = useRef(false);
   useKrillionerSynced(
     dayIndex,
     useCallback(() => {
@@ -308,7 +322,8 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     };
     setStates({ common: load("common"), rare: load("rare") });
     if (revision > 0) {
-      // A newer record of this day came from the account: open the screen it calls for.
+      // A newer record of this day came from the account: show it on a resting screen.
+      fromSync.current = true;
       setView(null);
     }
   }, [dayIndex, revision]);
@@ -321,7 +336,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
         markIntroSeen();
         setView("intro");
       } else {
-        setView(firstView(day, states));
+        setView(fromSync.current ? restingView(day, states) : firstView(day, states));
       }
     }
   }, [day, states, view]);
