@@ -34,7 +34,7 @@ export const KRILLIONER_PATH = "/krillioner";
 export const PROMPT_SECONDS = 30;
 /** Longest wait for the judge and pause of the prompt timer meanwhile, ms (Amal 2026-12-22: 15 s, the judge's
  * flash model plus a stronger model on refusals; the Worker answers within 14 s). */
-export const JUDGE_MAX_MS = 15000;
+export const JUDGE_MAX_MS = 15_000;
 /** Highest step. */
 export const TOP_STEP = 15;
 /** Money of the rare mode by step 0..15, in roubles (DESIGN § 3.2). */
