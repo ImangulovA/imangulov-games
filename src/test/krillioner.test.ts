@@ -322,13 +322,13 @@ describe("krillioner ride", () => {
 });
 
 describe("krillioner clock", () => {
-  it("stands still while the judge works, at most 9 s", () => {
+  it("stands still while the judge works, at most 15 s", () => {
     const running = { ...newModeState(), deadlineAt: 30_000 };
     expect(timeLeft(running, 10_000)).toBe(20_000);
     const paused = { ...running, pausedAt: 10_000 };
     expect(timeLeft(paused, 15_000)).toBe(20_000);
     expect(resumeClock(paused, 14_000).deadlineAt).toBe(34_000);
-    expect(resumeClock(paused, 40_000).deadlineAt).toBe(39_000);
+    expect(resumeClock(paused, 40_000).deadlineAt).toBe(45_000);
   });
 });
 

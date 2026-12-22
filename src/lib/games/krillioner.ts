@@ -32,8 +32,9 @@ const LEGACY_DAY0_PREFIX = "krillioner_day1_";
 export const KRILLIONER_PATH = "/krillioner";
 /** Seconds per prompt. */
 export const PROMPT_SECONDS = 30;
-/** Longest pause of the prompt timer while the judge works, ms (DESIGN § 5.5: 1 + 4 + 4 s). */
-export const JUDGE_MAX_MS = 9000;
+/** Longest wait for the judge and pause of the prompt timer meanwhile, ms (Amal 2026-12-22: 15 s, the judge's
+ * flash model plus a stronger model on refusals; the Worker answers within 14 s). */
+export const JUDGE_MAX_MS = 15000;
 /** Highest step. */
 export const TOP_STEP = 15;
 /** Money of the rare mode by step 0..15, in roubles (DESIGN § 3.2). */
@@ -1057,7 +1058,7 @@ export function timeLeft(state: Readonly<ModeState>, now: number): number {
 }
 
 /**
- * Restarts the clock after the judge: the deadline moves by the time the judge took, at most 9 s.
+ * Restarts the clock after the judge: the deadline moves by the time the judge took, at most JUDGE_MAX_MS (15 s).
  *
  * @param state - The mode's state.
  * @param now - Current time, ms.
