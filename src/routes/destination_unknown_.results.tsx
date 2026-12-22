@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { GameResults } from "@/components/games/GameResults";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Таблица дня — Куда летим?";
 const DESCRIPTION = "Результаты игроков за день: места, очки и время.";
@@ -26,8 +27,7 @@ export const Route = createFileRoute("/destination_unknown_/results")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("destination_unknown"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

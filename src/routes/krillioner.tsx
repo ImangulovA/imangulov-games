@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { Krillioner } from "@/components/games/krillioner/Krillioner";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const RU_TEXT = {
   description:
@@ -31,7 +32,11 @@ export const Route = createFileRoute("/krillioner")({
   head: ({ match }) => {
     const text = pageText(match.context.storedLang, RU_TEXT, EN_TEXT);
     return {
-      meta: [{ title: text.title }, { content: text.description, name: "description" }],
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        ...previewMeta("krillioner"),
+      ],
     };
   },
   validateSearch: daySearchSchema,

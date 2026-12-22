@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Hub } from "@/components/hub/Hub";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Игры дня — ежедневные головоломки";
 const DESCRIPTION =
@@ -24,8 +25,7 @@ export const Route = createFileRoute("/")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("hub"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

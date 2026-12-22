@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { GameResults } from "@/components/games/GameResults";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Daily leaderboard — Anagram Daily";
 const DESCRIPTION = "Players' results in Anagram Daily for the day: places, points and time.";
@@ -26,8 +27,7 @@ export const Route = createFileRoute("/anagram-daily_/results")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("anagram-daily"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

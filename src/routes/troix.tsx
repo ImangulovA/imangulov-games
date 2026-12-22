@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { Troix } from "@/components/games/boards/Troix";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Troix — логическая головоломка с тремя символами";
 const DESCRIPTION =
@@ -31,8 +32,7 @@ export const Route = createFileRoute("/troix")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("troix"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

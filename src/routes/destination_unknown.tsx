@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { Flights } from "@/components/games/flights/Flights";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Куда летим? — найдите загаданный город";
 const DESCRIPTION =
@@ -19,8 +20,7 @@ export const Route = createFileRoute("/destination_unknown")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("destination_unknown"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

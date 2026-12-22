@@ -5,6 +5,7 @@ import { Anagram } from "@/components/games/anagram/Anagram";
 import { ANAGRAM_EN } from "@/components/games/anagram/words";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { hubGame } from "@/lib/hub/games";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Anagram Daily — two clues, two words, one anagram";
 const DESCRIPTION =
@@ -28,8 +29,7 @@ export const Route = createFileRoute("/anagram-daily")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("anagram-daily"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

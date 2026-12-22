@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
 import { GameStatsPage } from "@/components/games/GameStatsPage";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Статистика — Куда летим?";
 const DESCRIPTION = "Ваша статистика: серия, время и счёт по дням.";
@@ -16,8 +17,7 @@ export const Route = createFileRoute("/destination_unknown_/stats")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("destination_unknown"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

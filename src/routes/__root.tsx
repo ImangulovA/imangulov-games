@@ -23,6 +23,7 @@ import { LanguagePrompt } from "../components/lang/Lang";
 import { LangContext, useLang } from "../hooks/use-lang";
 import { hasEnglishPage, langCookie, LANG_COOKIE, langFromCookies, parseLang } from "../lib/lang";
 import type { Lang } from "../lib/lang";
+import { PREVIEWS, previewMeta } from "../lib/previews";
 
 /** The stored language: from the request's cookie on the server, from `document.cookie` in the browser. */
 const storedLang = createIsomorphicFn()
@@ -96,23 +97,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: () => ({ storedLang: storedLang() }),
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
+    // Fallback for pages without their own tags: the hub's, never a single game's.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Которыб" },
-      {
-        name: "description",
-        content: "Ежедневная игра: угадайте статью Википедии по её категориям.",
-      },
+      { title: "Игры дня" },
+      { name: "description", content: PREVIEWS.hub.description },
       { name: "author", content: "Амаль Имангулов и Татьяна Придченко" },
-      { property: "og:title", content: "Которыб" },
-      {
-        property: "og:description",
-        content: "Ежедневная игра: угадайте статью Википедии по её категориям.",
-      },
+      ...previewMeta("hub"),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

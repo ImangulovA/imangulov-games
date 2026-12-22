@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { ResultsPage } from "@/components/game/ResultsPage";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Таблица дня — Которыб";
 const DESCRIPTION = "Результаты игроков Которыба за день: места, баллы и улов по статьям.";
@@ -18,8 +19,7 @@ export const Route = createFileRoute("/kotoryb/results")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("kotoryb"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

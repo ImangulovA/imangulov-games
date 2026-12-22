@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { GameStatsPage } from "@/components/games/GameStatsPage";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Статистика — Troix";
 const DESCRIPTION = "Ваша статистика: серия, время и счёт по дням.";
@@ -27,8 +28,7 @@ export const Route = createFileRoute("/troix_/stats")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("troix"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

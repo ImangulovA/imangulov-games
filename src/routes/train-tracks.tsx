@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { TrainTracks } from "@/components/games/boards/TrainTracks";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Train Tracks — проложите железную дорогу от входа до выхода";
 const DESCRIPTION =
@@ -31,8 +32,7 @@ export const Route = createFileRoute("/train-tracks")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("train-tracks"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

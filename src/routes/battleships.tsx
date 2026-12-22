@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { Battleships } from "@/components/games/boards/Battleships";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Battleships — найдите спрятанный флот";
 const DESCRIPTION =
@@ -30,8 +31,7 @@ export const Route = createFileRoute("/battleships")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("battleships"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { Game } from "@/components/game/Game";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Которыб — угадайте статью Википедии по категориям";
 const DESCRIPTION =
@@ -19,8 +20,7 @@ export const Route = createFileRoute("/kotoryb/")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("kotoryb"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

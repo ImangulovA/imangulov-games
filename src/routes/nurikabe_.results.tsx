@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { GameResults } from "@/components/games/GameResults";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Таблица дня · Нурикаби";
 const DESCRIPTION = "Результаты игроков за день: места и время.";
@@ -37,8 +38,7 @@ export const Route = createFileRoute("/nurikabe_/results")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("nurikabe"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

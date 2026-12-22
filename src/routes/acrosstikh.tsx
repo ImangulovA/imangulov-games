@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { Acrostic } from "@/components/games/acrostic/Acrostic";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Акросстих — скрытый факт из ответов на подсказки";
 const DESCRIPTION =
@@ -19,8 +20,7 @@ export const Route = createFileRoute("/acrosstikh")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("acrosstikh"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { Krugozor } from "@/components/games/krugozor/Krugozor";
 import { daySearchSchema } from "@/lib/game/calendar";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Кругозор — четыре короткие викторины в день";
 const DESCRIPTION =
@@ -19,8 +20,7 @@ export const Route = createFileRoute("/krugozor")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("krugozor"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

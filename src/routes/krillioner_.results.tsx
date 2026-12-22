@@ -6,6 +6,7 @@ import { KrillionerResults } from "@/components/games/krillioner/KrillionerResul
 import { daySearchSchema } from "@/lib/game/calendar";
 import type { Mode } from "@/lib/games/krillioner";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const RU_TEXT = {
   description: "Результаты игроков за день: места и суммы в обоих режимах.",
@@ -52,7 +53,11 @@ export const Route = createFileRoute("/krillioner_/results")({
   head: ({ match }) => {
     const text = pageText(match.context.storedLang, RU_TEXT, EN_TEXT);
     return {
-      meta: [{ title: text.title }, { content: text.description, name: "description" }],
+      meta: [
+        { title: text.title },
+        { content: text.description, name: "description" },
+        ...previewMeta("krillioner"),
+      ],
     };
   },
   validateSearch: searchSchema,

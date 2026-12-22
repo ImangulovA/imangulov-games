@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ArchivePage } from "@/components/game/ArchivePage";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Архив — Которыб";
 const DESCRIPTION = "Все дни Которыба в календаре: выберите день и сыграйте его.";
@@ -11,8 +12,7 @@ export const Route = createFileRoute("/kotoryb/archive")({
     meta: [
       { title: TITLE },
       { content: DESCRIPTION, name: "description" },
-      { content: TITLE, property: "og:title" },
-      { content: DESCRIPTION, property: "og:description" },
+      ...previewMeta("kotoryb"),
       { content: "website", property: "og:type" },
       { content: "summary", name: "twitter:card" },
     ],

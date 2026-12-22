@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { StarBattle } from "@/components/games/boards/StarBattle";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Звёздная битва · звёзды в каждой строке, столбце и области";
 const DESCRIPTION =
@@ -31,8 +32,7 @@ export const Route = createFileRoute("/star-battle")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("star-battle"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

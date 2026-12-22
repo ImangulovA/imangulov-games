@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { GameArchivePage } from "@/components/games/GameArchivePage";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Архив — Рельсы-рельсы";
 const DESCRIPTION = "Все дни игры по календарю.";
@@ -27,8 +28,7 @@ export const Route = createFileRoute("/train-tracks_/archive")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("train-tracks"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

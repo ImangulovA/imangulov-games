@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { Nurikabe } from "@/components/games/boards/Nurikabe";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Нурикаби · закрасьте стену вокруг островов";
 const DESCRIPTION =
@@ -31,8 +32,7 @@ export const Route = createFileRoute("/nurikabe")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("nurikabe"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],

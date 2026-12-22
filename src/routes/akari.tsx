@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { Akari } from "@/components/games/boards/Akari";
 import { daySearchSchema } from "@/lib/game/calendar";
 import { pageText } from "@/lib/lang";
+import { previewMeta } from "@/lib/previews";
 
 const TITLE = "Akari: осветите всё поле лампочками";
 const DESCRIPTION =
@@ -31,8 +32,7 @@ export const Route = createFileRoute("/akari")({
       meta: [
         { title: text.title },
         { content: text.description, name: "description" },
-        { content: text.title, property: "og:title" },
-        { content: text.description, property: "og:description" },
+        ...previewMeta("akari"),
         { content: "website", property: "og:type" },
         { content: "summary", name: "twitter:card" },
       ],
