@@ -4328,6 +4328,20 @@
      "en": "Red Bull"
     },
     {
+     "c": "Велосипед",
+     "a": [
+      "крылья велосипеда",
+      "крылья на велосипеде",
+      "велосипедные крылья",
+      "bicycle",
+      "bike",
+      "bicycle mudguards",
+      "velosiped"
+     ],
+     "s": 0.002,
+     "en": "Bicycle"
+    },
+    {
      "c": "Херувим",
      "a": [
       "серафим",
@@ -4496,7 +4510,7 @@
     "c": "Ника Самофракийская",
     "why": "крылатую статую богини победы нашли в 1863 году, с 1884 года она стоит в Лувре"
    },
-   "judgeHint": "Засчитывать всё, у чего есть крылья в прямом или переносном смысле, кроме птиц: насекомые, летучие мыши, самолёты, мельницы, ангелы, драконы, крылья носа, крыло здания или машины, крылатые статуи. Птиц (ворона, пингвин, курица) не засчитывать.",
+   "judgeHint": "Засчитывать всё, у чего есть крылья в прямом или переносном смысле, кроме птиц: насекомые, летучие мыши, самолёты, мельницы, ангелы, драконы, крылья носа, крыло здания или машины, крылья (щитки) велосипеда или мотоцикла, крылатые статуи. Птиц (ворона, пингвин, курица) не засчитывать.",
    "rejectWhy": {
     "птица": "это птица",
     "птицы": "это птица",
@@ -4516,7 +4530,7 @@
    },
    "en": {
     "text": "Name something with wings that is not a bird",
-    "hint": "Count anything with wings, literal or figurative, except birds: insects, bats, planes, windmills, angels, dragons, the wings of the nose, a wing of a building or a car, winged statues. Birds (crow, penguin, chicken) do not count.",
+    "hint": "Count anything with wings, literal or figurative, except birds: insects, bats, planes, windmills, angels, dragons, the wings of the nose, a wing of a building or a car, the mudguards of a bicycle or motorbike, winged statues. Birds (crow, penguin, chicken) do not count.",
     "golden": "the winged statue of the goddess of victory was found in 1863 and has stood in the Louvre since 1884",
     "rejectWhy": {
      "bird": "it is a bird",
