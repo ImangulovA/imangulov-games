@@ -60,7 +60,9 @@ describe("Akari days", () => {
 describe("Akari lesson", () => {
   it("ends every step on a board solved by the rules", () => {
     for (const lang of ["ru", "en"] as const) {
-      for (const step of lessonOf("akari", lang)?.steps ?? []) {
+      const [goal, ...steps] = lessonOf("akari", lang)?.steps ?? [];
+      expect(goal?.task.kind).toBe("goal");
+      for (const step of steps) {
         const { task } = step;
         expect(task.kind).toBe("akari");
         if (task.kind === "akari") {

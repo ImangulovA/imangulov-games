@@ -6,8 +6,9 @@ import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { LetterTile } from "@/design-system/reading-room/LetterTile";
 import { mascotHush, mascotPose } from "@/lib/games/mascot-store";
-import { AkariLesson } from "@/components/games/boards/AkariField";
+import { AkariField } from "@/components/games/boards/AkariField";
 import { IslandMark } from "@/components/games/boards/IslandMark";
+import { KakuroGrid } from "@/components/games/boards/KakuroGrid";
 import { KakuroLesson } from "@/components/games/boards/KakuroLesson";
 import { RailPiece } from "@/components/games/boards/Rail";
 import { TroixGlyph } from "@/components/games/boards/TroixGlyph";
@@ -16,10 +17,13 @@ import type { Lang } from "@/lib/lang";
 import { useIslandPress } from "@/hooks/use-island-press";
 import type { RailSide } from "@/components/games/boards/Rail";
 import { StarGrid } from "@/components/games/boards/StarGrid";
+import { cycleAkari, EMPTY_AKARI, solutionBulbs, toggleAkariDot } from "@/lib/games/akari";
+import type { AkariState } from "@/lib/games/akari";
 import { checkStars, cycledMark, dottedMark, markAt, withMark } from "@/lib/games/star-battle";
 import type { StarMark } from "@/lib/games/star-battle";
 import { cellKey } from "@/lib/games/train-tracks";
 import {
+  akariAnswer,
   answerText,
   cellClues,
   checkTask,
@@ -33,15 +37,18 @@ import {
   railDragAdds,
   railSides,
   starsAnswer,
+  symbolOpen,
 } from "@/lib/tutorial";
 import type {
+  AkariTask,
   CellsTask,
+  GoalExample,
+  GoalTask,
   IslandCell,
   IslandsTask,
   Lesson,
   StarsTask,
   Step,
-  SymbolTask,
   TaskInput,
   TilesTask,
 } from "@/lib/tutorial";
@@ -91,6 +98,14 @@ export interface TutorialWords {
   marks: Readonly<Record<IslandCell, string>>;
   /** Names of the marks of a Star Battle board. */
   starMarks: Readonly<Record<StarMark, string>>;
+  /** Said when a symbol is checked in a cell where more than one symbol fits. */
+  otherCell: string;
+  /** Name of the list of rules of the first step. */
+  rulesList: string;
+  /** Line under an Akari board before the check. */
+  akariTry: string;
+  /** Title of the worked solution of an Akari board. */
+  worked: string;
 }
 
 /** Russian words of the lesson. */
@@ -110,6 +125,11 @@ export const RU_TUTORIAL: TutorialWords = {
   skip: "Пропустить обучение",
   rules: "Правила текстом",
   starMarks: { dot: "точка", empty: "пусто", star: "звезда" },
+  otherCell: "В эту клетку подходит больше одного символа. Ищите другую клетку.",
+  rulesList: "Правила",
+  akariTry:
+    "Нажатие: лампочка, точка, пусто. Правая кнопка или долгое нажатие: точка. Решите поле и нажмите «Проверить».",
+  worked: "Разбор по ходам",
   stepOf: "Шаг {n} из {total}",
   title: "Как играть",
   wrong: "Неверно",
@@ -133,6 +153,11 @@ export const EN_TUTORIAL: TutorialWords = {
   skip: "Skip the tutorial",
   rules: "Rules as text",
   starMarks: { dot: "dot", empty: "empty", star: "star" },
+  otherCell: "More than one symbol fits this cell. Look for another cell.",
+  rulesList: "Rules",
+  akariTry:
+    "Tap: bulb, dot, empty. Right click or a long press: dot. Solve the board and press Check.",
+  worked: "Move by move",
   stepOf: "Step {n} of {total}",
   title: "How to play",
   wrong: "Wrong",
@@ -164,8 +189,12 @@ interface Play {
   verdict: string;
   /** Wrong tries so far. */
   misses: number;
-  /** Symbol in the highlighted cell of a symbol grid, `.` for none. */
+  /** Symbol the player put in a symbol grid, `.` for none. */
   value: string;
+  /** Cell of a symbol grid that holds the player's symbol, or null. */
+  at: readonly [number, number] | null;
+  /** Bulbs and dots of an Akari board. */
+  akari: AkariState;
 }
 
 function fresh(index: number, step: Step | undefined): Play {
@@ -180,9 +209,11 @@ function fresh(index: number, step: Step | undefined): Play {
     on: step?.task.kind === "cells" ? step.task.fixed : [],
     order: [],
     picked: null,
-    solved: false,
+    solved: step?.task.kind === "goal",
     text: "",
     value: ".",
+    at: null,
+    akari: EMPTY_AKARI,
   };
 }
 
@@ -325,42 +356,78 @@ function Board(props: {
   );
 }
 
+/**
+ * A small Troix grid. Open cells are buttons that cycle the player's symbol; the target is outlined only when the task
+ * says which cell to fill. Nothing is judged here: the lesson checks the symbol on «Проверить».
+ *
+ * @param props - The grid and the player's symbol.
+ * @param props.board - Rows, `.` for an empty cell.
+ * @param props.open - Cells the player can fill.
+ * @param props.outline - Cell to outline, or null.
+ * @param props.at - Cell that holds the player's symbol, or null.
+ * @param props.value - The player's symbol.
+ * @param props.locked - Whether the step is over.
+ * @param props.words - Words of the lesson.
+ * @param props.onTap - Called with the tapped cell and whether to cycle backwards.
+ * @returns The grid.
+ */
+/**
+ * Tells whether a cell is at the given place.
+ *
+ * @param cell - The cell, or null.
+ * @param row - Row of the place.
+ * @param col - Column of the place.
+ * @returns Whether they match.
+ */
+function same(cell: readonly [number, number] | null, row: number, col: number): boolean {
+  return cell !== null && cell[0] === row && cell[1] === col;
+}
+
+/** Does nothing: the boards of the first step are only to look at. */
+function ignore(): void {
+  // The example is only to look at.
+}
+
 function SymbolGrid(props: {
-  task: SymbolTask;
+  board: ReadonlyArray<string>;
+  open: ReadonlyArray<readonly [number, number]>;
+  outline: readonly [number, number] | null;
+  at: readonly [number, number] | null;
   value: string;
   locked: boolean;
   words: TutorialWords;
-  onCycle: (backwards: boolean) => void;
+  onTap: (cell: readonly [number, number], backwards: boolean) => void;
 }): ReactElement {
-  const { task, value, locked, words, onCycle } = props;
-  const [targetRow, targetCol] = task.target;
-  const cols = task.board[0]?.length ?? 0;
-  const back = (event: MouseEvent<HTMLButtonElement>): void => {
-    event.preventDefault();
-    if (!locked) {
-      onCycle(true);
-    }
-  };
+  const { board, open, outline, at, value, locked, words, onTap } = props;
+  const cols = board[0]?.length ?? 0;
   return (
     <div className="kr-tut__symbols" style={cssVars({ "--kr-tut-cols": cols })}>
-      {task.board.map((line, row) =>
+      {board.map((line, row) =>
         line.split("").map((given, col) => {
-          const target = row === targetRow && col === targetCol;
-          const mark = target ? value : given;
+          const mark = same(at, row, col) ? value : given;
           const label = words.cell.replace("{row}", String(row + 1)).replace("{col}", String(col + 1));
           const content = mark === "." ? words.empty : mark;
-          return target ? (
+          const cell = [row, col] as const;
+          return open.some((each) => same(each, row, col)) ? (
             <button
               // Cells never reorder.
               key={`${String(row)}-${String(col)}`}
               type="button"
-              className="kr-tut__symbol kr-tut__symbol--target"
+              className={cx(
+                "kr-tut__symbol kr-tut__symbol--open",
+                same(outline, row, col) && "kr-tut__symbol--target",
+              )}
               aria-label={`${label}: ${content}`}
               disabled={locked}
               onClick={() => {
-                onCycle(false);
+                onTap(cell, false);
               }}
-              onContextMenu={back}
+              onContextMenu={(event: MouseEvent<HTMLButtonElement>) => {
+                event.preventDefault();
+                if (!locked) {
+                  onTap(cell, true);
+                }
+              }}
             >
               <TroixGlyph mark={mark} />
             </button>
@@ -440,13 +507,15 @@ function Islands(props: {
 }
 
 /**
- * A Star Battle board of the lesson: the game's board and input; the asked cells stay highlighted until marked, as
- * in the prototype's onboarding.
+ * A Star Battle board of the lesson: the game's board and input. The cells the step is about stay highlighted
+ * whatever they hold, and broken rules show only after a wrong check, so a mark on its way through the cycle (a star
+ * before the dot) is never judged.
  *
  * @param props - The step and its marks.
  * @param props.task - The step.
  * @param props.marks - Current marks.
  * @param props.locked - Whether the step is over.
+ * @param props.judged - Whether to show the cells that break a rule.
  * @param props.words - Words of the lesson.
  * @param props.onMarks - Called with the new marks.
  * @returns The board.
@@ -455,22 +524,19 @@ function StarsBoard(props: {
   task: StarsTask;
   marks: ReadonlyArray<string>;
   locked: boolean;
+  judged: boolean;
   words: TutorialWords;
   onMarks: (marks: ReadonlyArray<string>) => void;
 }): ReactElement {
-  const { task, marks, locked, words, onMarks } = props;
+  const { task, marks, locked, judged, words, onMarks } = props;
   const targets = new Set(
-    locked
-      ? []
-      : task.targets
-          .filter((target) => markAt(marks, target.row, target.col) !== target.mark)
-          .map((target) => cellKey(target.row, target.col)),
+    locked ? [] : task.targets.map((target) => cellKey(target.row, target.col)),
   );
   return (
     <StarGrid
       regions={task.regions}
       marks={marks}
-      bad={checkStars(task, marks).bad}
+      bad={judged ? checkStars(task, marks).bad : new Set<string>()}
       targets={targets}
       locked={locked}
       label={words.title}
@@ -482,6 +548,131 @@ function StarsBoard(props: {
         onMarks(withMark(marks, [row, col], kind === "cycle" ? cycledMark(mark) : dottedMark(mark)));
       }}
     />
+  );
+}
+
+/**
+ * The solved board of a lesson's first step, drawn by the game's own board, locked.
+ *
+ * @param props - The board and the words of the lesson.
+ * @param props.example - The solved board.
+ * @param props.words - Words of the lesson.
+ * @returns The board.
+ */
+function GoalBoard(props: { example: GoalExample; words: TutorialWords }): ReactElement {
+  const { example, words } = props;
+  let board: ReactElement;
+  switch (example.kind) {
+    case "symbol": {
+      board = (
+        <SymbolGrid
+          board={example.board}
+          open={[]}
+          outline={null}
+          at={null}
+          value="."
+          locked
+          words={words}
+          onTap={ignore}
+        />
+      );
+      break;
+    }
+    case "islands": {
+      const task: IslandsTask = { grid: example.grid, kind: "islands", solution: example.solution };
+      board = <Islands task={task} marks={islandAnswer(task)} locked words={words} onTap={ignore} />;
+      break;
+    }
+    case "stars": {
+      board = (
+        <StarGrid
+          regions={example.regions}
+          marks={example.marks}
+          bad={new Set<string>()}
+          locked
+          label={words.title}
+          cellLabel={(row, col, mark) =>
+            `${words.cell.replace("{row}", String(row)).replace("{col}", String(col))}: ${words.starMarks[mark]}`
+          }
+          onInput={ignore}
+        />
+      );
+      break;
+    }
+    case "akari": {
+      board = (
+        <AkariField
+          grid={example.solution.map((row) => row.replaceAll("L", "."))}
+          bulbs={solutionBulbs(example.solution)}
+          dots={[]}
+          words={akariWords(words.lang)}
+          disabled
+          onTap={ignore}
+          onDot={ignore}
+        />
+      );
+      break;
+    }
+    case "kakuro": {
+      board = (
+        <KakuroGrid
+          cells={example.cells}
+          vals={example.vals}
+          marks={example.cells.map((row) => row.map(() => ""))}
+          selected={null}
+          bad={new Set<string>()}
+          locked
+          words={kakuroWords(words.lang)}
+        />
+      );
+      break;
+    }
+  }
+  return board;
+}
+
+/**
+ * The first step of a logic-puzzle lesson: the rules, then a solved board.
+ *
+ * @param props - The step and the words of the lesson.
+ * @param props.task - The step.
+ * @param props.words - Words of the lesson.
+ * @returns The rules and the board.
+ */
+function Goal(props: { task: GoalTask; words: TutorialWords }): ReactElement {
+  const { task, words } = props;
+  return (
+    <div className="kr-stack">
+      <ul className="kr-tut__rules pb-body" aria-label={words.rulesList}>
+        {task.rules.map((rule) => (
+          <li key={rule}>{rule}</li>
+        ))}
+      </ul>
+      <GoalBoard example={task.example} words={words} />
+      <p className="pb-body pb-muted">{task.caption}</p>
+    </div>
+  );
+}
+
+/**
+ * The worked solution of an Akari step, folded, for after the check.
+ *
+ * @param props - The step and the words of the lesson.
+ * @param props.task - The step.
+ * @param props.words - Words of the lesson.
+ * @returns The moves with their reasons.
+ */
+function AkariWorked(props: { task: AkariTask; words: TutorialWords }): ReactElement {
+  const { task, words } = props;
+  return (
+    <details className="kr-tut__worked pb-body">
+      <summary>{words.worked}</summary>
+      <ol>
+        {task.moves.map((move) => (
+          <li key={`${String(move.row)}-${String(move.col)}`}>{move.why}</li>
+        ))}
+      </ol>
+    </details>
   );
 }
 
@@ -585,7 +776,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
   const { task } = step;
   const last = play.index === steps.length - 1;
 
-  const settle = (input: TaskInput, next: Partial<Play>): void => {
+  const settle = (input: TaskInput, next: Partial<Play>, bad = step.bad): void => {
     if (checkTask(task, input)) {
       let note = step.good;
       if (task.kind === "choice" && input.kind === "choice") {
@@ -599,11 +790,15 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     if (misses >= MISSES_BEFORE_ANSWER) {
       const answer = answerText(task);
       const note = answer === "" ? step.good : `${words.shown} ${answer}. ${step.good}`;
+      const [row, col] = task.kind === "symbol" ? task.target : [0, 0];
       setPlay({
         ...play,
         ...next,
         misses,
         note,
+        at: task.kind === "symbol" ? [row, col] : play.at,
+        value: task.kind === "symbol" ? task.answer : play.value,
+        akari: task.kind === "akari" ? { ...akariAnswer(task), done: true } : play.akari,
         stars: task.kind === "stars" ? starsAnswer(task) : play.stars,
         ok: false,
         on: task.kind === "cells" ? task.target : play.on,
@@ -613,7 +808,7 @@ export function useTutorial(args: TutorialArgs): TutorialView {
       });
       return;
     }
-    setPlay({ ...play, ...next, misses, note: step.bad, ok: false, verdict: words.wrong });
+    setPlay({ ...play, ...next, misses, note: bad, ok: false, verdict: words.wrong });
     mascotPose("bad");
   };
 
@@ -627,6 +822,12 @@ export function useTutorial(args: TutorialArgs): TutorialView {
       settle({ kind: "islands", marks: play.marks }, {});
     } else if (task.kind === "stars") {
       settle({ kind: "stars", marks: play.stars }, {});
+    } else if (task.kind === "akari") {
+      settle({ bulbs: play.akari.bulbs, kind: "akari" }, {});
+    } else if (task.kind === "symbol" && play.at !== null) {
+      const [row, col] = task.target;
+      const elsewhere = play.at[0] !== row || play.at[1] !== col;
+      settle({ at: play.at, kind: "symbol", value: play.value }, {}, elsewhere ? words.otherCell : step.bad);
     }
   };
 
@@ -707,25 +908,23 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     }
     case "symbol": {
       control = (
-        <SymbolGrid
-          task={task}
-          value={play.value}
-          locked={play.solved}
-          words={words}
-          onCycle={(backwards) => {
-            const at = SYMBOLS.indexOf(play.value);
-            const value = SYMBOLS[(at + (backwards ? SYMBOLS.length - 1 : 1)) % SYMBOLS.length] ?? ".";
-            if (checkTask(task, { kind: "symbol", value })) {
-              settle({ kind: "symbol", value }, { value });
-              return;
-            }
-            // As in the sandbox: a wrong symbol is a step of the cycle, not a miss; the player keeps cycling.
-            setPlay({ ...play, note: value === "." ? "" : step.bad, ok: null, value, verdict: "" });
-            if (value !== ".") {
-              mascotPose("bad");
-            }
-          }}
-        />
+        <form id={FORM_ID} onSubmit={submit}>
+          <SymbolGrid
+            board={task.board}
+            open={symbolOpen(task)}
+            outline={task.find === true || play.solved ? null : task.target}
+            at={play.at}
+            value={play.value}
+            locked={play.solved}
+            words={words}
+            onTap={(cell, backwards) => {
+              // Any symbol may stand on the way to the one the player wants: nothing is judged before «Проверить».
+              const from = SYMBOLS.indexOf(same(play.at, cell[0], cell[1]) ? play.value : ".");
+              const value = SYMBOLS[(from + (backwards ? SYMBOLS.length - 1 : 1)) % SYMBOLS.length] ?? ".";
+              setPlay({ ...play, at: value === "." ? null : cell, ok: null, value, verdict: "" });
+            }}
+          />
+        </form>
       );
       break;
     }
@@ -753,12 +952,9 @@ export function useTutorial(args: TutorialArgs): TutorialView {
             marks={play.stars}
             locked={play.solved}
             words={words}
+            judged={play.ok === false}
             onMarks={(marks) => {
-              if (checkTask(task, { kind: "stars", marks })) {
-                settle({ kind: "stars", marks }, { stars: marks });
-              } else {
-                setPlay({ ...play, stars: marks });
-              }
+              setPlay({ ...play, ok: null, stars: marks, verdict: "" });
             }}
           />
           <p className="pb-caption pb-muted">{task.note}</p>
@@ -805,17 +1001,32 @@ export function useTutorial(args: TutorialArgs): TutorialView {
     }
     case "akari": {
       control = (
-        <AkariLesson
-          key={play.index}
-          task={task}
-          words={akariWords(words.lang)}
-          bad={step.bad}
-          locked={play.solved}
-          onDone={() => {
-            settle({ kind: "akari", moves: task.moves.length }, {});
-          }}
-        />
+        <form id={FORM_ID} className="kr-stack" onSubmit={submit}>
+          <AkariField
+            grid={task.grid}
+            bulbs={play.akari.bulbs}
+            dots={play.akari.dots}
+            words={akariWords(words.lang)}
+            quiet={play.ok !== false}
+            disabled={play.solved}
+            onTap={(id) => {
+              setPlay({ ...play, akari: cycleAkari(play.akari, task.grid, id), ok: null, verdict: "" });
+            }}
+            onDot={(id) => {
+              setPlay({ ...play, akari: toggleAkariDot(play.akari, task.grid, id), ok: null, verdict: "" });
+            }}
+          />
+          {play.solved ? (
+            <AkariWorked task={task} words={words} />
+          ) : (
+            <p className="pb-body pb-muted">{words.akariTry}</p>
+          )}
+        </form>
       );
+      break;
+    }
+    case "goal": {
+      control = <Goal task={task} words={words} />;
       break;
     }
   }
@@ -882,7 +1093,14 @@ export function useTutorial(args: TutorialArgs): TutorialView {
         {last ? words.play : words.next}
       </Button>
     );
-  } else if (task.kind === "type" || task.kind === "cells" || task.kind === "islands" || task.kind === "stars") {
+  } else if (
+    task.kind === "type" ||
+    task.kind === "cells" ||
+    task.kind === "islands" ||
+    task.kind === "stars" ||
+    task.kind === "akari" ||
+    task.kind === "symbol"
+  ) {
     action = (
       <Button key="check" type="submit" form={FORM_ID} fullWidth>
         {words.check}

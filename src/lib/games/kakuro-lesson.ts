@@ -62,6 +62,41 @@ function target(each: z.infer<typeof targetSchema>, en: boolean): KakuroTarget {
   return made;
 }
 
+/**
+ * The first step: the rules and a solved 2 by 2 board (tester feedback, 2026-12-22: start from the goal).
+ *
+ * @param en - Whether the step is in English.
+ * @returns The step.
+ */
+function goal(en: boolean): Step {
+  return {
+    bad: "",
+    good: "",
+    prompt: en ? "Goal: fill the white cells with digits" : "Цель: заполнить белые клетки цифрами",
+    say: "",
+    task: {
+      caption: en
+        ? "A solved board: 1 + 2 = 3 and 3 + 4 = 7 across, 1 + 3 = 4 and 2 + 4 = 6 down."
+        : "Решённое поле: 1 + 2 = 3 и 3 + 4 = 7 по строкам, 1 + 3 = 4 и 2 + 4 = 6 по столбцам.",
+      example: {
+        cells: [
+          [null, { down: 4, right: null }, { down: 6, right: null }],
+          [{ down: null, right: 3 }, 0, 0],
+          [{ down: null, right: 7 }, 0, 0],
+        ],
+        kind: "kakuro",
+        vals: [
+          [0, 0, 0],
+          [0, 1, 2],
+          [0, 3, 4],
+        ],
+      },
+      kind: "goal",
+      rules: en ? LESSON.rules_en : LESSON.rules,
+    },
+  };
+}
+
 function lessonIn(en: boolean): Lesson {
   const steps = LESSON.steps.map((step): Step => {
     const targets = step.targets.map((each) => target(each, en));
@@ -73,7 +108,7 @@ function lessonIn(en: boolean): Lesson {
       task: { cells: step.cells, givens: step.givens, kind: "kakuro", marks: step.marks, targets },
     };
   });
-  return { steps };
+  return { steps: [goal(en), ...steps] };
 }
 
 /** The Kakuro lesson in Russian. */

@@ -1,13 +1,11 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import type { KeyboardEvent, ReactElement } from "react";
 
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { akariView, clueAt, isWhite } from "@/lib/games/akari";
 import type { AkariGrid, ClueStatus } from "@/lib/games/akari";
-import { mascotPose } from "@/lib/games/mascot-store";
 import { cellKey } from "@/lib/games/train-tracks";
-import type { AkariTask } from "@/lib/tutorial";
 
 /** Words the field reads out for screen readers. */
 export interface AkariFieldWords {
@@ -53,13 +51,13 @@ export function AkariField(props: {
   bulbs: ReadonlyArray<string>;
   dots: ReadonlyArray<string>;
   words: AkariFieldWords;
-  /** Cell framed by the lesson. */
-  framed?: string | null;
+  /** Hides broken rules (bulbs that light each other, numbers with too many bulbs): the lesson shows them only after a check. */
+  quiet?: boolean;
   disabled?: boolean;
   onTap: (key: string) => void;
   onDot: (key: string) => void;
 }): ReactElement {
-  const { grid, bulbs, dots, words, framed = null, disabled = false, onTap, onDot } = props;
+  const { grid, bulbs, dots, words, quiet = false, disabled = false, onTap, onDot } = props;
   const box = useRef<HTMLDivElement>(null);
   const rows = grid.length;
   const cols = grid[0]?.length ?? 0;
@@ -109,7 +107,8 @@ export function AkariField(props: {
           const id = cellKey(row, col);
           if (!isWhite(grid, row, col)) {
             const clue = clueAt(grid, row, col);
-            const status = view.clues.get(id)?.status ?? null;
+            const shown = view.clues.get(id)?.status ?? null;
+            const status = quiet && shown === "bad" ? "open" : shown;
             return (
               <span
                 key={id}
@@ -129,7 +128,7 @@ export function AkariField(props: {
           }
           const bulb = bulbs.includes(id);
           const dot = !bulb && (dots.includes(id) || view.auto.has(id));
-          const conflict = view.conflict.has(id);
+          const conflict = !quiet && view.conflict.has(id);
           const lit = view.lit.has(id);
           let content = words.white.empty;
           if (bulb) {
@@ -148,7 +147,6 @@ export function AkariField(props: {
                 "kr-cell kr-akari__cell",
                 lit && "kr-akari__cell--lit",
                 conflict && "kr-akari__cell--conflict",
-                framed === id && "kr-akari__cell--framed",
               )}
               data-row={row}
               data-col={col}
@@ -179,69 +177,6 @@ export function AkariField(props: {
           );
         })}
       </div>
-    </div>
-  );
-}
-
-/**
- * A guided Akari board of the lesson, as the sandbox tutorial: the next cell is framed, a tap on it makes the move
- * and shows why; a tap elsewhere only changes the mascot's pose and says which cell is needed.
- *
- * @param props - The task, the words of the field and what to do when every move is made.
- * @returns The board and the line under it.
- */
-export function AkariLesson(props: {
-  task: AkariTask;
-  words: AkariFieldWords;
-  /** Said when a tap misses the framed cell. */
-  bad: string;
-  locked: boolean;
-  onDone: () => void;
-}): ReactElement {
-  const { task, words, bad, locked, onDone } = props;
-  const [made, setMade] = useState(0);
-  const [line, setLine] = useState("");
-  const done = task.moves.slice(0, made);
-  const bulbs = done.flatMap((move) => (move.mark === "bulb" ? [cellKey(move.row, move.col)] : []));
-  const dots = done.flatMap((move) => (move.mark === "dot" ? [cellKey(move.row, move.col)] : []));
-  const next = locked ? undefined : task.moves[made];
-  const framed = next === undefined ? null : cellKey(next.row, next.col);
-
-  const tap = (id: string): void => {
-    if (next === undefined) {
-      return;
-    }
-    if (id !== framed) {
-      setLine(bad);
-      mascotPose("bad");
-      return;
-    }
-    const count = made + 1;
-    setMade(count);
-    setLine(next.why);
-    mascotPose("good");
-    if (count >= task.moves.length) {
-      onDone();
-    }
-  };
-
-  return (
-    <div className="kr-stack">
-      <AkariField
-        grid={task.grid}
-        bulbs={bulbs}
-        dots={dots}
-        words={words}
-        framed={framed}
-        disabled={locked}
-        onTap={tap}
-        onDot={tap}
-      />
-      {locked ? null : (
-        <p className="pb-body" aria-live="polite">
-          {line === "" && next !== undefined ? task.hint[next.mark] : line}
-        </p>
-      )}
     </div>
   );
 }

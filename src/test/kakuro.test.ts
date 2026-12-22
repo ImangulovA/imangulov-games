@@ -142,7 +142,8 @@ describe("kakuro rules", () => {
 
 describe("kakuro lesson", () => {
   it("has kakuro boards in both languages", () => {
-    expect(kakuroTasks()).toHaveLength(KAKURO_LESSON.steps.length * 2);
+    // Every step but the first (the goal: rules and a solved board) is a board to fill.
+    expect(kakuroTasks()).toHaveLength((KAKURO_LESSON.steps.length - 1) * 2);
   });
 
   it("ignores a wrong digit and fills each step to a solved board", () => {

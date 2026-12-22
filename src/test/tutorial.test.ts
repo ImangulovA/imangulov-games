@@ -4,10 +4,12 @@ import { LESSON_GAMES, lessonOf } from "@/lib/games/lessons";
 import { HUB_GAMES } from "@/lib/hub/games";
 import { PURGATORY_GAMES } from "@/lib/hub/purgatory";
 import { EN_GAMES } from "@/lib/lang";
+import { isAkariSolved, solutionBulbs } from "@/lib/games/akari";
 import { followsRules } from "@/lib/games/nurikabe";
 import { checkStars } from "@/lib/games/star-battle";
 import { cellKey } from "@/lib/games/train-tracks";
 import {
+  akariAnswer,
   answerText,
   cellClues,
   checkTask,
@@ -18,6 +20,7 @@ import {
   railDrag,
   railDragAdds,
   starsAnswer,
+  symbolOpen,
 } from "@/lib/tutorial";
 import type { Task, TaskInput } from "@/lib/tutorial";
 
@@ -32,10 +35,13 @@ function solution(task: Task): TaskInput {
     return { kind: "cells", on: task.target };
   }
   if (task.kind === "symbol") {
-    return { kind: "symbol", value: task.answer };
+    return { at: task.target, kind: "symbol", value: task.answer };
   }
   if (task.kind === "akari") {
-    return { kind: "akari", moves: task.moves.length };
+    return { bulbs: akariAnswer(task).bulbs, kind: "akari" };
+  }
+  if (task.kind === "goal") {
+    return { kind: "goal" };
   }
   if (task.kind === "islands") {
     return { kind: "islands", marks: islandAnswer(task) };
@@ -46,7 +52,10 @@ function solution(task: Task): TaskInput {
   if (task.kind === "kakuro") {
     return { entered: task.targets.map((target) => target.d), kind: "kakuro" };
   }
-  return { kind: "tiles", word: task.answer };
+  if (task.kind === "tiles") {
+    return { kind: "tiles", word: task.answer };
+  }
+  return { kind: "goal" };
 }
 
 describe("интерактивное «Как играть»", () => {
@@ -94,27 +103,81 @@ describe("интерактивное «Как играть»", () => {
     }
   });
 
-  it("в уроке Troix засчитывает только нужный символ в пустой подсвеченной клетке", () => {
+  it("в уроке Troix засчитывает только нужный символ в нужной клетке", () => {
     for (const lang of ["ru", "en"]) {
-      for (const step of lessonOf("troix", lang)?.steps ?? []) {
+      const [first, ...steps] = lessonOf("troix", lang)?.steps ?? [];
+      expect(first?.task.kind).toBe("goal");
+      for (const step of steps) {
         const { task } = step;
         if (task.kind !== "symbol") {
-          throw new Error("troix lessons use symbol tasks");
+          throw new Error("troix lessons use symbol tasks after the goal");
         }
         const [row, col] = task.target;
+        const at = task.target;
         expect(task.board[row]?.[col]).toBe(".");
         expect(["X", "O", "I"]).toContain(task.answer);
         for (const value of ["X", "O", "I", "."].filter((each) => each !== task.answer)) {
-          expect(checkTask(task, { kind: "symbol", value })).toBe(false);
+          expect(checkTask(task, { at, kind: "symbol", value })).toBe(false);
         }
+        // The right symbol in another open cell of the row is still wrong.
+        for (const cell of symbolOpen(task).filter(([r, c]) => r !== row || c !== col)) {
+          expect(checkTask(task, { at: cell, kind: "symbol", value: task.answer })).toBe(false);
+        }
+        expect(symbolOpen(task)).toContainEqual(task.target);
         expect(answerText(task)).toBe(task.answer);
+      }
+      // The player looks for the cell in the first four steps; the fifth (the assumption) keeps it highlighted.
+      expect(steps.map((step) => step.task.kind === "symbol" && step.task.find === true)).toEqual([
+        true,
+        true,
+        true,
+        true,
+        false,
+      ]);
+    }
+  });
+
+  it("логические уроки начинаются с цели, правил и решённого поля", () => {
+    for (const game of ["troix", "nurikabe", "star-battle", "akari", "kakuro"]) {
+      for (const lang of ["ru", "en"]) {
+        const task = lessonOf(game, lang)?.steps[0]?.task;
+        if (task?.kind !== "goal") {
+          throw new Error(`${game} ${lang}: the lesson starts with the goal`);
+        }
+        expect(task.rules.length).toBeGreaterThanOrEqual(4);
+        const { example } = task;
+        if (example.kind === "islands") {
+          const cols = example.solution[0]?.length ?? 0;
+          const walls = islandChars(example.solution).flatMap((char, cell) =>
+            char === "#" ? [cellKey(Math.floor(cell / cols), cell % cols)] : [],
+          );
+          const rows = example.solution.length;
+          expect(followsRules({ cols, grid: example.solution, rows }, walls)).toBe(true);
+          expect(example.solution.map((row) => row.replaceAll("#", "."))).toEqual(example.grid);
+        }
+        if (example.kind === "stars") {
+          expect(checkStars({ regions: example.regions, stars: 1 }, example.marks).bad.size).toBe(0);
+          expect(example.marks.join("").split("*").length - 1).toBe(example.regions.length);
+        }
+        if (example.kind === "akari") {
+          const grid = example.solution.map((row) => row.replaceAll("L", "."));
+          expect(isAkariSolved(grid, solutionBulbs(example.solution))).toBe(true);
+        }
+        if (example.kind === "symbol") {
+          const { board } = example;
+          const lines = [...board, ...board.map((_, col) => board.map((row) => row.charAt(col)).join(""))];
+          expect(lines.filter((line) => /XXX|OOO|III|\./u.test(line))).toEqual([]);
+          // Every symbol stands a third of each line.
+          const counts = lines.flatMap((line) => ["X", "O", "I"].map((symbol) => line.split(symbol).length - 1));
+          expect(new Set(counts)).toEqual(new Set([board.length / 3]));
+        }
       }
     }
   });
 
   it("звёздная битва: шаг засчитан, когда стоят все нужные отметки, и только тогда", () => {
     for (const lang of ["ru", "en"]) {
-      for (const step of lessonOf("star-battle", lang)?.steps ?? []) {
+      for (const step of lessonOf("star-battle", lang)?.steps.slice(1) ?? []) {
         const { task } = step;
         if (task.kind !== "stars") {
           throw new Error("every Star Battle step is a board");

@@ -1,4 +1,6 @@
+import { isAkariSolved } from "@/lib/games/akari";
 import { markAt, withMark } from "@/lib/games/star-battle";
+import { cellKey } from "@/lib/games/train-tracks";
 
 /** A task where the player picks one option; `correct` is null when every option teaches something. */
 export interface ChoiceTask {
@@ -120,8 +122,8 @@ export interface TilesTask {
 }
 
 /**
- * A task on a small symbol grid (Troix): the player cycles the highlighted cell through the symbols until the right
- * one shows; the other cells are given.
+ * A task on a small symbol grid (Troix): the player puts a symbol in one empty cell and checks it. With `find`, every
+ * empty cell of the target's row can take the symbol and none is highlighted: finding the cell is part of the task.
  */
 export interface SymbolTask {
   kind: "symbol";
@@ -131,26 +133,54 @@ export interface SymbolTask {
   target: readonly [number, number];
   /** The symbol that belongs there. */
   answer: string;
+  /** Whether the player looks for the cell among the empty cells of its row. */
+  find?: true;
 }
 
-/** One move of a guided Akari board: the framed cell and what it gets. */
+/** One move of the worked solution of an Akari board: the cell and what it gets. */
 export interface AkariMove {
   row: number;
   col: number;
   mark: "bulb" | "dot";
-  /** Why the move is right, shown once it is made. */
+  /** Why the move is right, shown in the worked solution after the check. */
   why: string;
 }
 
-/** A guided Akari board, as the sandbox tutorial: the player taps the framed cells in order. */
+/**
+ * A small Akari board: the player solves it with the game's own input and checks it; `moves` is the worked solution,
+ * shown after the check and used when the lesson gives the answer away.
+ */
 export interface AkariTask {
   kind: "akari";
   /** The field, in the day files' notation (`.` white, `#` black, `0`-`4` numbers). */
   grid: ReadonlyArray<string>;
-  /** Moves in order. */
+  /** The worked solution, move by move. */
   moves: ReadonlyArray<AkariMove>;
-  /** Line under the board before each move, by what the framed cell gets. */
-  hint: Readonly<Record<AkariMove["mark"], string>>;
+}
+
+/** A solved board of the game, shown by the first step of a logic-puzzle lesson. */
+export type GoalExample =
+  | { kind: "symbol"; board: ReadonlyArray<string> }
+  | { kind: "islands"; grid: ReadonlyArray<string>; solution: ReadonlyArray<string> }
+  | { kind: "stars"; regions: ReadonlyArray<string>; marks: ReadonlyArray<string> }
+  /** `solution` rows in the day files' notation, `L` for a bulb. */
+  | { kind: "akari"; solution: ReadonlyArray<string> }
+  | {
+      kind: "kakuro";
+      cells: ReadonlyArray<ReadonlyArray<null | 0 | { down: number | null; right: number | null }>>;
+      /** Digits row by row, 0 where there is none. */
+      vals: ReadonlyArray<ReadonlyArray<number>>;
+    };
+
+/** The first step of a logic-puzzle lesson: the rules with the words they use, and a solved board. Nothing to do. */
+export interface GoalTask {
+  kind: "goal";
+  /** The rules, one per line; every term is explained where it first appears. */
+  rules: ReadonlyArray<string>;
+  /** A solved board. */
+  example: GoalExample;
+  /** Line under the board. */
+  caption: string;
 }
 
 /** A small Nurikabe board: the player paints the wall and dots the cells kept white. */
@@ -315,7 +345,8 @@ export type Task =
   | AkariTask
   | IslandsTask
   | StarsTask
-  | KakuroTask;
+  | KakuroTask
+  | GoalTask;
 
 /** What the player did in a task. */
 export type TaskInput =
@@ -323,11 +354,12 @@ export type TaskInput =
   | { kind: "type"; text: string }
   | { kind: "cells"; on: ReadonlyArray<number> }
   | { kind: "tiles"; word: string }
-  | { kind: "symbol"; value: string }
-  | { kind: "akari"; moves: number }
+  | { kind: "symbol"; value: string; at: readonly [number, number] }
+  | { kind: "akari"; bulbs: ReadonlyArray<string> }
   | { kind: "islands"; marks: ReadonlyArray<IslandCell> }
   | { kind: "stars"; marks: ReadonlyArray<string> }
-  | { kind: "kakuro"; entered: ReadonlyArray<number> };
+  | { kind: "kakuro"; entered: ReadonlyArray<number> }
+  | { kind: "goal" };
 
 /** One step of a lesson. */
 export interface Step {
@@ -393,10 +425,14 @@ export function checkTask(task: Readonly<Task>, input: Readonly<TaskInput>): boo
     return plain(task.answer) === plain(input.word);
   }
   if (task.kind === "symbol" && input.kind === "symbol") {
-    return input.value === task.answer;
+    const [row, col] = task.target;
+    return input.at[0] === row && input.at[1] === col && input.value === task.answer;
   }
   if (task.kind === "akari" && input.kind === "akari") {
-    return input.moves >= task.moves.length;
+    return isAkariSolved(task.grid, input.bulbs);
+  }
+  if (task.kind === "goal") {
+    return input.kind === "goal";
   }
   if (task.kind === "islands" && input.kind === "islands") {
     const solution = islandChars(task.solution);
@@ -457,4 +493,37 @@ export function cellClues(task: Readonly<CellsTask>): CellClues {
     (_, row) => task.target.filter((cell) => Math.floor(cell / task.cols) === row).length,
   );
   return { cols, rows };
+}
+
+/**
+ * The cells of a symbol task the player can fill: the target alone, or with `find` every empty cell of its row.
+ *
+ * @param task - The task.
+ * @returns Row and column of each open cell.
+ */
+export function symbolOpen(task: Readonly<SymbolTask>): Array<readonly [number, number]> {
+  const [row, col] = task.target;
+  if (task.find !== true) {
+    return [[row, col]];
+  }
+  const line = task.board[row] ?? "";
+  return Array.from(line).flatMap((char, each) => (char === "." ? [[row, each] as const] : []));
+}
+
+/** Bulbs and dots of an Akari board, as cell keys `row,col`. */
+export interface AkariMarks {
+  bulbs: Array<string>;
+  dots: Array<string>;
+}
+
+/**
+ * The bulbs and dots of an Akari task's worked solution, as cell keys `row,col`.
+ *
+ * @param task - The task.
+ * @returns Bulbs and dots.
+ */
+export function akariAnswer(task: Readonly<AkariTask>): AkariMarks {
+  const keys = (mark: AkariMove["mark"]): Array<string> =>
+    task.moves.flatMap((move) => (move.mark === mark ? [cellKey(move.row, move.col)] : []));
+  return { bulbs: keys("bulb"), dots: keys("dot") };
 }

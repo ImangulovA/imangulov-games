@@ -1735,13 +1735,6 @@ a.pb-btn:focus-visible {
 .kr-akari__dot {
   fill: var(--pb-muted);
 }
-/* The lesson frames the cell of the next move. */
-.kr-akari__cell--framed {
-  position: relative;
-  z-index: 1;
-  outline: 4px solid var(--pb-accent);
-  outline-offset: -4px;
-}
 /* Какуро: clue cells carry the sums, white cells take a digit or pencil marks; sizes follow the grid's width. */
 .kr-board.kr-kakuro {
   grid-template-columns: minmax(0, 1fr);
@@ -3228,7 +3221,7 @@ a.kr-devlog__tag:hover {
   flex-wrap: wrap;
   gap: var(--pb-space-2);
 }
-/* Troix in the lesson: a small symbol grid; only the highlighted cell takes taps. */
+/* Troix in the lesson: a small symbol grid; open cells take taps, the outlined one is the cell the step names. */
 .kr-tut__symbols {
   display: grid;
   grid-template-columns: repeat(var(--kr-tut-cols), minmax(0, 1fr));
@@ -3248,21 +3241,37 @@ a.kr-devlog__tag:hover {
 .kr-tut__symbol--given {
   background: color-mix(in oklab, var(--pb-text) 7%, var(--pb-paper));
 }
-.kr-tut__symbol--target {
-  border: 3px solid var(--pb-accent);
-  background: var(--pb-game-troix);
+.kr-tut__symbol--open {
   cursor: pointer;
   transition: transform 0.12s var(--pb-ease);
 }
-.kr-tut__symbol--target:active {
+.kr-tut__symbol--target {
+  border: 3px solid var(--pb-accent);
+  background: var(--pb-game-troix);
+}
+.kr-tut__symbol--open:active {
   transform: scale(0.94);
 }
-.kr-tut__symbol--target:disabled {
+.kr-tut__symbol--open:disabled {
   cursor: default;
 }
-.kr-tut__symbol--target:focus-visible {
+.kr-tut__symbol--open:focus-visible {
   outline: 2px solid var(--pb-text);
   outline-offset: 3px;
+}
+/* The first step of a logic-puzzle lesson: rules as a list above a solved board. */
+.kr-tut__rules {
+  display: grid;
+  gap: var(--pb-space-2);
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+/* The worked solution of an Akari step, folded under the board. */
+.kr-tut__worked ol {
+  display: grid;
+  gap: var(--pb-space-1);
+  margin: var(--pb-space-2) 0 0;
+  padding-inline-start: 1.4em;
 }
 /* Troix symbols: X in the accent, O in ink, I in green, drawn as strokes like the sandbox. */
 .kr-troix {
@@ -3313,7 +3322,7 @@ a.kr-devlog__tag:hover {
   }
   .kr-tut__bar span,
   .kr-tut__cell,
-  .kr-tut__symbol--target {
+  .kr-tut__symbol--open {
     transition: none;
   }
 }
