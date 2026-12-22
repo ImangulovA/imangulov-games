@@ -28,6 +28,13 @@ export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-22",
     games: [],
+    id: "hub-logic-lessons-feedback",
+    text: "Спасибо Моте Гомону за обстоятельный фидбек на новые логические паззлы! Постарался сделать их интерфейс и обучение лучше! Оставляйте фидбек мне в ЛС или нажимая на кнопку жука на верху страницы!",
+    en: "Thanks to Motya Gomon for detailed feedback on the new logic puzzles! I tried to make their interface and tutorials better. Send me feedback in DMs or with the bug button at the top of the page!",
+  },
+  {
+    date: "2026-12-22",
+    games: [],
     id: "hub-hearts",
     text: "На карточке каждой игры появилось сердечко: нажмите, чтобы добавить игру в «Мои игры» или убрать её оттуда. Сердечки работают для тех, у кого есть аккаунт.",
     en: "Every game card now has a heart: tap it to add the game to “My games” or take it out. Hearts work for players with an account.",
