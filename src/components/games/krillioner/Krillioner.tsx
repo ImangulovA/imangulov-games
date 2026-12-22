@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { Loader } from "@/components/games/Loader";
@@ -8,6 +8,7 @@ import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutori
 import { LangSwitch } from "@/components/lang/Lang";
 import { Button } from "@/design-system/reading-room/Button";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
+import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
@@ -33,7 +34,14 @@ import type { Lang } from "@/lib/lang";
 import { shouldShowGameIntro } from "@/lib/onboarding";
 
 import { Finish } from "./Finish";
-import { loadIntroSeen, loadModeState, markIntroSeen, markSolved, saveModeState } from "./net";
+import {
+  loadIntroSeen,
+  loadModeState,
+  markIntroSeen,
+  markSolved,
+  saveModeState,
+  useKrillionerSynced,
+} from "./net";
 import { Play } from "./Play";
 import { Stage } from "./Stage";
 import type { Beat } from "./Stage";
@@ -282,6 +290,16 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
   const panel = useRef<HTMLDivElement>(null);
   const lastStep = useRef<string | null>(null);
 
+  // The first page that asks starts the sign-in check and the sync, so a day played on another device comes in.
+  useAccount();
+  const [revision, setRevision] = useState(0);
+  useKrillionerSynced(
+    dayIndex,
+    useCallback(() => {
+      setRevision((each) => each + 1);
+    }, []),
+  );
+
   useEffect(() => {
     const now = Date.now();
     const load = (mode: Mode): ModeState | null => {
@@ -289,7 +307,11 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
       return saved === null ? null : resumeClock(saved, now);
     };
     setStates({ common: load("common"), rare: load("rare") });
-  }, [dayIndex]);
+    if (revision > 0) {
+      // A newer record of this day came from the account: open the screen it calls for.
+      setView(null);
+    }
+  }, [dayIndex, revision]);
 
   useEffect(() => {
     if (day !== undefined && states !== null && view === null) {

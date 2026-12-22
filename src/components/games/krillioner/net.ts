@@ -1,8 +1,12 @@
 import { z } from "zod";
 
+import { useEffect } from "react";
+
+import { queuePush, SYNCED_EVENT } from "@/lib/account/sync";
 import {
   JUDGE_MAX_MS,
   KRILLIONER_ID,
+  KRILLIONER_LAST_DAY,
   modeStateSchema,
   MODES,
   legacyStateKey,
@@ -29,8 +33,81 @@ const verdictSchema = z.object({
 
 const solvedSchema = z.record(z.string(), z.unknown());
 
+/** Prompts in each mode of every day file; a mode is finished once `qi` reaches it. */
+const PROMPTS_PER_MODE = 7;
+
 /**
- * Reads the saved state of a mode on one day; a missing or broken record reads as null.
+ * Account game id of a mode. Each mode syncs with the account like a daily game: records `krillioner-<mode>_day<N>`
+ * go through `POST /api/sync` (`src/lib/account/sync.ts`), so a day played on one device opens finished on another.
+ *
+ * @param mode - The mode.
+ * @returns `krillioner-rare` or `krillioner-common`.
+ */
+export function accountGameOf(mode: Mode): string {
+  return `${KRILLIONER_ID}-${mode}`;
+}
+
+/** Account game ids of both modes, for the first sync of a page. */
+export const KRILLIONER_ACCOUNT_GAMES: ReadonlyArray<string> = MODES.map((mode) =>
+  accountGameOf(mode),
+);
+
+/**
+ * localStorage key of a mode's day in the account format.
+ *
+ * @param mode - The mode.
+ * @param day - Day index.
+ * @returns Key such as `krillioner-rare_day3`.
+ */
+export function syncKey(mode: Mode, day: number): string {
+  return `${accountGameOf(mode)}_day${String(day)}`;
+}
+
+const syncMetaSchema = z.object({
+  finished: z.boolean(),
+  finishedAt: z.number().nullable(),
+  updatedAt: z.number(),
+});
+
+/**
+ * The state with the meta the account merge reads (accounts spec 6.1): finished, when, last change.
+ *
+ * @param state - The state.
+ * @param now - Time of the change, ms.
+ * @param finishedAt - When the mode was first finished, if it was before.
+ * @returns JSON of the record.
+ */
+function syncBlob(state: Readonly<ModeState>, now: number, finishedAt: number | null): string {
+  const finished = state.qi >= PROMPTS_PER_MODE;
+  return JSON.stringify({
+    ...state,
+    finished,
+    finishedAt: finished ? (finishedAt ?? now) : null,
+    updatedAt: now,
+  });
+}
+
+function readSaved(key: string): ModeState | null {
+  const saved = window.localStorage.getItem(key);
+  if (saved === null) {
+    return null;
+  }
+  const parsed = modeStateSchema.safeParse(JSON.parse(saved));
+  return parsed.success ? parsed.data : null;
+}
+
+function savedFinishedAt(key: string): number | null {
+  try {
+    const parsed = syncMetaSchema.safeParse(JSON.parse(window.localStorage.getItem(key) ?? "null"));
+    return parsed.success && parsed.data.finished ? parsed.data.finishedAt : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Reads the saved state of a mode on one day: the account record first, then the older by-date keys of this browser;
+ * a missing or broken record reads as null.
  *
  * @param mode - The mode.
  * @param day - Day index.
@@ -39,21 +116,19 @@ const solvedSchema = z.record(z.string(), z.unknown());
 export function loadModeState(mode: Mode, day: number): ModeState | null {
   try {
     const legacy = legacyStateKey(mode, day);
-    const saved =
-      window.localStorage.getItem(stateKey(mode, day)) ??
-      (legacy === null ? null : window.localStorage.getItem(legacy));
-    if (saved === null) {
-      return null;
-    }
-    const parsed = modeStateSchema.safeParse(JSON.parse(saved));
-    return parsed.success ? parsed.data : null;
+    return (
+      readSaved(syncKey(mode, day)) ??
+      readSaved(stateKey(mode, day)) ??
+      (legacy === null ? null : readSaved(legacy))
+    );
   } catch {
     return null;
   }
 }
 
 /**
- * Saves the state of a mode on one day; a full or blocked storage is skipped.
+ * Saves the state of a mode on one day and queues it for the account (sent at once when the mode was just finished);
+ * a full or blocked storage is skipped.
  *
  * @param mode - The mode.
  * @param day - Day index.
@@ -61,9 +136,65 @@ export function loadModeState(mode: Mode, day: number): ModeState | null {
  */
 export function saveModeState(mode: Mode, day: number, state: Readonly<ModeState>): void {
   try {
+    const key = syncKey(mode, day);
+    const before = savedFinishedAt(key);
+    window.localStorage.setItem(key, syncBlob(state, Date.now(), before));
     window.localStorage.setItem(stateKey(mode, day), JSON.stringify(state));
+    queuePush(accountGameOf(mode), day, before === null && state.qi >= PROMPTS_PER_MODE);
   } catch {
     /* Storage is full or blocked: the game goes on without saving. */
+  }
+}
+
+const syncedSchema = z.object({ changed: z.array(z.number()), game: z.string() });
+
+/**
+ * Calls back when a sync brought a newer record of this day from the account (the day was played on another device).
+ *
+ * @param day - Day index shown.
+ * @param onChanged - Reads the saved states again.
+ */
+export function useKrillionerSynced(day: number, onChanged: () => void): void {
+  useEffect(() => {
+    const listener = (event: Event): void => {
+      const parsed = syncedSchema.safeParse("detail" in event ? event.detail : null);
+      if (
+        parsed.success &&
+        KRILLIONER_ACCOUNT_GAMES.includes(parsed.data.game) &&
+        parsed.data.changed.includes(day)
+      ) {
+        onChanged();
+      }
+    };
+    window.addEventListener(SYNCED_EVENT, listener);
+    return (): void => {
+      window.removeEventListener(SYNCED_EVENT, listener);
+    };
+  }, [day, onChanged]);
+}
+
+/**
+ * Copies days saved before the account sync (by-date keys only) into account records once, so the first sync sends
+ * them. The time of a finished day is the deadline of its last prompt, the closest this browser knows.
+ */
+export function migrateToAccountRecords(): void {
+  try {
+    for (let day = 0; day <= KRILLIONER_LAST_DAY; day += 1) {
+      for (const mode of MODES) {
+        const key = syncKey(mode, day);
+        const legacy = legacyStateKey(mode, day);
+        const old =
+          window.localStorage.getItem(key) === null
+            ? (readSaved(stateKey(mode, day)) ?? (legacy === null ? null : readSaved(legacy)))
+            : null;
+        if (old !== null) {
+          const at = old.deadlineAt ?? Date.now();
+          window.localStorage.setItem(key, syncBlob(old, at, at));
+        }
+      }
+    }
+  } catch {
+    /* Storage is full or blocked: this browser's days stay local. */
   }
 }
 

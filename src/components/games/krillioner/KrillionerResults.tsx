@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ReactElement } from "react";
 
 import { ResultsDayTable, resultsWordsOf } from "@/components/games/GameResults";
@@ -31,7 +31,7 @@ import type { ResultsGame } from "@/lib/results/games";
 
 import { GAME_COLOR } from "./colors";
 import { useKrillionerToday } from "./use-today";
-import { loadModeState } from "./net";
+import { loadModeState, useKrillionerSynced } from "./net";
 
 const NBSP = "\u00A0";
 
@@ -108,11 +108,18 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
   const account = useAccount();
   const navigate = useNavigate();
   const query = useQuery(gameDayQuery(KRILLIONER_ID, today, krillionerDaySchema));
-  // Read after mounting: the saved state lives in this browser only.
+  // Read after mounting, and again when the account sync brings this day from another device.
   const [saved, setSaved] = useState<{ state: ModeState | null } | null>(null);
+  const [revision, setRevision] = useState(0);
+  useKrillionerSynced(
+    today,
+    useCallback(() => {
+      setRevision((each) => each + 1);
+    }, []),
+  );
   useEffect(() => {
     setSaved({ state: loadModeState(mode, today) });
-  }, [mode, today]);
+  }, [mode, today, revision]);
   const state = saved?.state ?? null;
   const [filter, setFilter] = useState<ResultsFilter>("all");
   const day = Math.max(0, Math.min(requestedDay ?? today, today));
