@@ -2,6 +2,7 @@ import type { PostHog } from "posthog-js";
 import { z } from "zod";
 
 import { langFromCookies } from "./lang";
+import { shareIdOf } from "./share-link";
 
 /**
  * Product analytics in PostHog (EU Cloud, project 387482). The token is the public write-only project key.
@@ -25,6 +26,9 @@ export const ANALYTICS_OFF_KEY = "ig-analytics-off";
 
 /** Properties of one event. */
 export type Properties = Readonly<Record<string, string | number | boolean | null>>;
+
+/** Query string the visit started with, read when the page loads, before any navigation inside the app. */
+const ARRIVAL_SEARCH = typeof location === "undefined" ? "" : location.search;
 
 let client: Promise<PostHog | null> | null = null;
 let identified: string | null = null;
@@ -72,9 +76,24 @@ async function load(): Promise<PostHog | null> {
       ui_host: UI_HOST,
       session_recording: { maskAllInputs: true },
     });
+    noteShareArrival(posthog);
     return posthog;
   } catch {
     return null;
+  }
+}
+
+/**
+ * A visit that came by a shared result link (`?s=<id>`): sends `share_link_opened` and keeps the id on every
+ * event of this session as `share_id_in`, so later plays tie back to the share.
+ *
+ * @param posthog - The started client.
+ */
+function noteShareArrival(posthog: PostHog): void {
+  const shareId = shareIdOf(ARRIVAL_SEARCH);
+  if (shareId !== null) {
+    posthog.register_for_session({ share_id_in: shareId });
+    posthog.capture("share_link_opened", { share_id: shareId });
   }
 }
 

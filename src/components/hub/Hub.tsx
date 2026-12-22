@@ -14,6 +14,7 @@ import { useLang } from "@/hooks/use-lang";
 import { SYNCED_EVENT } from "@/lib/account/sync";
 import { usePlayer } from "@/hooks/use-player";
 import { analyticsOff, setAnalyticsOff, track } from "@/lib/analytics";
+import { newShareId, tagShareLinks } from "@/lib/share-link";
 import { currentDay } from "@/lib/game/calendar";
 import { computeStats } from "@/lib/game/player";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
@@ -179,13 +180,15 @@ export function Hub(): ReactElement {
     if (player === null || now === null) {
       return;
     }
-    const text = hubShareText(
-      completedToday(player, withKrillionerDays(loadProgress(), lang), now, lang),
+    const shareId = newShareId();
+    const text = tagShareLinks(
+      hubShareText(completedToday(player, withKrillionerDays(loadProgress(), lang), now, lang)),
+      shareId,
     );
     if (text === "") {
       return;
     }
-    track("result_shared", { kind: "hub" });
+    track("result_shared", { kind: "hub", share_id: shareId });
     try {
       await navigator.clipboard.writeText(text);
       setMessage(words.copied);

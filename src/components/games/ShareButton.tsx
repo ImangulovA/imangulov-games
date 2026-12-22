@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { track } from "@/lib/analytics";
+import { newShareId, tagShareLinks } from "@/lib/share-link";
 
 import { useDayFacts } from "./day-facts";
 import type { DayFacts } from "./day-facts";
@@ -29,12 +30,13 @@ export interface ShareButtonProps {
 export function ShareButton(props: ShareButtonProps): ReactElement {
   const { label, copied, manual, onAnnounce } = props;
   const facts = useDayFacts();
-  const text = props.text(facts);
+  const [shareId] = useState(newShareId);
+  const text = tagShareLinks(props.text(facts), shareId);
   const [done, setDone] = useState(false);
   const [fallback, setFallback] = useState(false);
 
   const share = async (): Promise<void> => {
-    track("result_shared", { kind: "text" });
+    track("result_shared", { kind: "text", share_id: shareId });
     try {
       await navigator.clipboard.writeText(text);
       setDone(true);

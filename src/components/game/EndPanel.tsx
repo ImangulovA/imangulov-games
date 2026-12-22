@@ -11,6 +11,7 @@ import { Reaction } from "@/design-system/reading-room/Reaction";
 import { decodeReveal, wikiUrl } from "@/lib/game/answer";
 import { useDayAggregates, useDayPlace } from "@/hooks/use-results";
 import { track } from "@/lib/analytics";
+import { newShareId, tagShareLinks } from "@/lib/share-link";
 import type { Day } from "@/lib/game/day";
 import { articleShares, kotorybDayResult } from "@/lib/game/others";
 import { formatPoints, GREAT_SCORE, pointsOf } from "@/lib/game/player";
@@ -77,7 +78,11 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const points = pointsOf(record.results);
   const total = record.results.length;
   const place = useDayPlace(KOTORYB_LEGACY_ID, dayIndex, kotorybDayResult(record));
-  const text = shareText(dayIndex, record, isLeading(place), isTopTenth(place));
+  const [shareId] = useState(newShareId);
+  const text = tagShareLinks(
+    shareText(dayIndex, record, isLeading(place), isTopTenth(place)),
+    shareId,
+  );
   const agg = useDayAggregates(dayIndex, record.results);
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
   const elapsedMs = record.elapsedMs ?? 0;
@@ -85,7 +90,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const titles = day.puzzles.map((puzzle) => decodeReveal(puzzle.reveal));
 
   const share = async (): Promise<void> => {
-    track("result_shared", { kind: "text" });
+    track("result_shared", { kind: "text", share_id: shareId });
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
