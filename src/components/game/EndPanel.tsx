@@ -22,7 +22,7 @@ import { KOTORYB_LEGACY_ID } from "@/lib/legacy/kotoryb";
 import { kotorybCard } from "@/lib/share-image/kotoryb";
 import { withOutlines } from "@/lib/share-image/outline-load";
 import { hubGame } from "@/lib/hub/games";
-import { isLeading, isTopTenth, placeLine } from "@/lib/results/lead";
+import { isLeading, isTopTenth, placeLine, standingOf } from "@/lib/results/lead";
 
 import { resultLabel } from "./Progress";
 import { SignInPrompt } from "./SignInPrompt";
@@ -86,7 +86,6 @@ export function EndPanel(props: EndPanelProps): ReactElement {
   const agg = useDayAggregates(dayIndex, record.results);
   const shares = articleShares(agg, dayIndex, day.puzzles.length);
   const elapsedMs = record.elapsedMs ?? 0;
-  const leading = isLeading(place);
   const titles = day.puzzles.map((puzzle) => decodeReveal(puzzle.reveal));
 
   const share = async (): Promise<void> => {
@@ -164,7 +163,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
       ) : null}
       <ShareImage
         card={(facts) => kotorybCard({ dayIndex, leading: facts.leading, record })}
-        facts={{ elapsedMs, leading, topTenth: isTopTenth(place) }}
+        facts={{ elapsedMs, ...standingOf(place) }}
         gameColor={hubGame("kotoryb").color}
         enrich={(card) => withOutlines(card, titles)}
         onAnnounce={onAnnounce}

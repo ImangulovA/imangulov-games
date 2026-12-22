@@ -934,6 +934,8 @@ export interface ModeResult {
   mode: Mode;
   steps: ReadonlyArray<number>;
   bank: number;
+  /** Mark of the mode's table of the day after the sum, such as ` 🏆` (see `leadCup`); none when missing. */
+  cup?: string;
 }
 
 /**
@@ -955,7 +957,7 @@ export function shareText(
   return results
     .map(
       (result) =>
-        `${link} #${String(day)} ${MODE_NAMES[lang][result.mode]} -- ${formatRub(result.bank, " ", lang)}\n${result.steps.map((step) => stepBar(step)).join("")}`,
+        `${link} #${String(day)} ${MODE_NAMES[lang][result.mode]} -- ${formatRub(result.bank, " ", lang)}${result.cup ?? ""}\n${result.steps.map((step) => stepBar(step)).join("")}`,
     )
     .join("\n\n");
 }

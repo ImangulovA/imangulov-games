@@ -82,6 +82,7 @@ function rowOf(
  * @param input.answers - Whether the picture shows the answers.
  * @param input.day - The day, to show list answers in the picture's language.
  * @param input.lang - Language of the picture; Russian by default.
+ * @param input.leading - Whether the player tops the table of the first played mode (the headline's mode).
  * @returns The picture's data.
  */
 export function krillionerCard(input: {
@@ -92,6 +93,7 @@ export function krillionerCard(input: {
   answers?: boolean;
   day?: Readonly<KrillionerDay>;
   lang?: Lang;
+  leading?: boolean;
 }): ShareCard {
   const { played, colors, date, day, dayIndex } = input;
   const lang = input.lang ?? "ru";
@@ -107,7 +109,7 @@ export function krillionerCard(input: {
       caption: titleOf(mode, bank, lang),
       headline: formatRub(bank, NBSP, lang),
       leaderLabel: leaderLabel(lang),
-      leading: false,
+      leading: input.leading === true,
       link: shareLink(KRILLIONER_PATH),
       note: golden > 0 ? words.golden(golden, main?.answers.length ?? 0) : "",
       subtitle: words.subtitle(date, dayIndex),

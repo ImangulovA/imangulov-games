@@ -3,7 +3,17 @@ import { describe, expect, it } from "vitest";
 import { anagramShareText } from "@/lib/games/anagram";
 import { boardShareText } from "@/lib/games/share-rows";
 import { shareText } from "@/lib/game/share";
-import { isLeading, isTopTenth, leadCup, placeLine, topPercent } from "@/lib/results/lead";
+import {
+  isLeading,
+  isTopTenth,
+  leadCup,
+  pictureRank,
+  placeLine,
+  standingOf,
+  topPercent,
+} from "@/lib/results/lead";
+import { withRank } from "@/lib/share-image/common";
+import type { ShareCard } from "@/lib/share-image/types";
 
 const ordinal = (place: number): string => `${String(place)}th`;
 
@@ -79,5 +89,57 @@ describe("lead in the table of the day", () => {
     expect(shareText(7, { ...record, results: [...record.results] }, true).split("\n")[0]).toBe(
       "https://imangulov.uk/ru-catfishing · день 7 · 1/2 🏆",
     );
+  });
+});
+
+const rankOf = (place: number, players: number): ReturnType<typeof pictureRank> =>
+  pictureRank(standingOf({ place, players }));
+
+describe("top N% on share pictures", () => {
+  it("leaves the leader to the cup and marks nothing unknown", () => {
+    expect(rankOf(1, 50)).toBeNull();
+    expect(pictureRank(standingOf(null))).toBeNull();
+    expect(pictureRank(standingOf({ place: null, players: 50 }))).toBeNull();
+  });
+
+  it("crowns the top 10%, the same players whose text gets 👑", () => {
+    // 10/100 = 10% -> crown; 11/100 = 11% -> words only.
+    expect(rankOf(10, 100)).toEqual({ crown: true, percent: 10 });
+    expect(rankOf(2, 30)).toEqual({ crown: true, percent: 7 });
+    expect(rankOf(11, 100)).toEqual({ crown: false, percent: 11 });
+  });
+
+  it("shows the words below 25% and nothing from 25% down", () => {
+    // 24/100 = 24% -> «топ-24%»; 25/100 = 25% -> none; 3/10 = 30% -> none.
+    expect(rankOf(24, 100)).toEqual({ crown: false, percent: 24 });
+    expect(rankOf(25, 100)).toBeNull();
+    expect(rankOf(3, 10)).toBeNull();
+  });
+
+  it("writes the mark into the picture's frame in its language", () => {
+    const card: ShareCard = {
+      fileName: "x.png",
+      frame: {
+        caption: "",
+        headline: "8/12",
+        leaderLabel: "Лидер дня",
+        leading: false,
+        link: "imangulov.uk/krugozor",
+        note: "",
+        subtitle: "",
+        title: "Кругозор",
+        tone: "text",
+      },
+      hero: { kind: "krugozor", maxHearts: 3, rows: [] },
+    };
+    expect(withRank(card, standingOf({ place: 3, players: 40 }), "ru").frame.rank).toEqual({
+      crown: true,
+      label: "топ-8%",
+    });
+    expect(withRank(card, standingOf({ place: 8, players: 40 }), "en").frame.rank).toEqual({
+      crown: false,
+      label: "top 20%",
+    });
+    expect(withRank(card, standingOf({ place: 20, players: 40 }), "ru")).toBe(card);
   });
 });

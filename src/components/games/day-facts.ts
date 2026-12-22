@@ -8,9 +8,11 @@ export interface DayFacts {
   leading: boolean;
   /** Whether the player is in the top 10% of the table of the day (the share text gets a crown). */
   topTenth: boolean;
+  /** The player's place as a whole percent of the table of the day, or null when unknown (the picture's «top N%»). */
+  topPercent: number | null;
 }
 
-const NO_FACTS: DayFacts = { elapsedMs: 0, leading: false, topTenth: false };
+const NO_FACTS: DayFacts = { elapsedMs: 0, leading: false, topPercent: null, topTenth: false };
 
 /** Set by GameShell around the game. */
 export const DayFactsContext = createContext<DayFacts>(NO_FACTS);

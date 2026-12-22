@@ -2,6 +2,10 @@ import { dateSince } from "@/lib/game/calendar";
 import type { Anchor } from "@/lib/game/calendar";
 import { formatPlayTime } from "@/lib/game/timer";
 import { LIVE_SITE } from "@/lib/hub/games";
+import { pictureRank } from "@/lib/results/lead";
+import type { Standing } from "@/lib/results/lead";
+
+import type { ShareCard } from "./types";
 
 /** Language of a picture: Russian everywhere but the English anagram. */
 export type ShareLang = "ru" | "en";
@@ -61,6 +65,17 @@ export function leaderLabel(lang: ShareLang): string {
 }
 
 /**
+ * Words of the «top N%» mark of a picture.
+ *
+ * @param percent - The place as a whole percent of the table.
+ * @param lang - Language of the picture.
+ * @returns Text such as «топ-7%».
+ */
+export function rankLabel(percent: number, lang: ShareLang): string {
+  return lang === "en" ? `top ${String(percent)}%` : `топ-${String(percent)}%`;
+}
+
+/**
  * Joins the non-empty facts of a note.
  *
  * @param parts - Facts, some empty.
@@ -68,4 +83,24 @@ export function leaderLabel(lang: ShareLang): string {
  */
 export function joinNote(parts: ReadonlyArray<string>): string {
   return parts.filter((part) => part !== "").join(NOTE_GLUE);
+}
+
+/**
+ * Adds the «top N%» mark of the player's standing to a picture (crown for the top 10%, words alone below 25%,
+ * nothing for the leader, whose cup the card already carries).
+ *
+ * @param card - The picture.
+ * @param standing - The player's standing in the table of the day.
+ * @param lang - Language of the picture.
+ * @returns The picture with the mark, or the same picture.
+ */
+export function withRank(card: ShareCard, standing: Readonly<Standing>, lang: ShareLang): ShareCard {
+  const rank = pictureRank(standing);
+  if (rank === null) {
+    return card;
+  }
+  return {
+    ...card,
+    frame: { ...card.frame, rank: { crown: rank.crown, label: rankLabel(rank.percent, lang) } },
+  };
 }

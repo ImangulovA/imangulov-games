@@ -158,6 +158,22 @@ describe("krillioner share text", () => {
     );
   });
 
+  it("puts each mode's table mark after its sum", () => {
+    const text = shareText(
+      "https://imangulov.uk/krillioner",
+      [
+        { bank: 126_500, cup: " 🏆", mode: "rare", steps: [6] },
+        { bank: 5_990_700, cup: " 👑", mode: "common", steps: [15] },
+      ],
+      "ru",
+      1,
+    );
+    expect(text).toBe(
+      "https://imangulov.uk/krillioner #1 Самый редкий -- 126 500 ₽ 🏆\n🟧\n\n" +
+        "https://imangulov.uk/krillioner #1 Самый частый -- 5 990 700 ₽ 👑\n🟩",
+    );
+  });
+
   it("formats money and shares", () => {
     expect(formatRub(1_000_000)).toBe("1 000 000 ₽");
     expect(formatRub(100)).toBe("100 ₽");

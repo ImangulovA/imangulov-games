@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 
 import { Button } from "@/design-system/reading-room/Button";
 import { flagVariant, track } from "@/lib/analytics";
+import { withRank } from "@/lib/share-image/common";
 import type { ShareLang } from "@/lib/share-image/common";
 import { paletteOf, renderShareImage } from "@/lib/share-image/render";
 import type { ShareCard } from "@/lib/share-image/types";
@@ -97,7 +98,8 @@ export function ShareImage(props: ShareImageProps): ReactElement {
   const { gameColor, enrich, onAnnounce } = props;
   const words = WORDS[props.lang ?? "ru"];
   const shellFacts = useDayFacts();
-  const card = props.card(props.facts ?? shellFacts);
+  const facts = props.facts ?? shellFacts;
+  const card = withRank(props.card(facts), facts, props.lang ?? "ru");
   const key = JSON.stringify(card);
   const holder = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLSpanElement>(null);

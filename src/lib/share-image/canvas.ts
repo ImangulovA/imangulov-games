@@ -108,6 +108,51 @@ export function drawCup(
   context.restore();
 }
 
+/**
+ * Draws a crown as shapes, the mark of the top 10% (same box as {@link drawCup}).
+ *
+ * @param context - Canvas.
+ * @param cx - Centre x.
+ * @param top - Top y.
+ * @param size - Height, px.
+ * @param color - Fill.
+ */
+export function drawCrown(
+  context: CanvasRenderingContext2D,
+  cx: number,
+  top: number,
+  size: number,
+  color: string,
+): void {
+  const unit = size / 10;
+  const base = top + 8.2 * unit;
+  context.save();
+  context.fillStyle = color;
+  context.beginPath();
+  context.moveTo(cx - 4.4 * unit, base);
+  context.lineTo(cx - 4.8 * unit, top + 2.6 * unit);
+  context.lineTo(cx - 2.2 * unit, top + 5.2 * unit);
+  context.lineTo(cx, top + 1.4 * unit);
+  context.lineTo(cx + 2.2 * unit, top + 5.2 * unit);
+  context.lineTo(cx + 4.8 * unit, top + 2.6 * unit);
+  context.lineTo(cx + 4.4 * unit, base);
+  context.closePath();
+  context.fill();
+  for (const [x, y] of [
+    [cx - 4.8 * unit, top + 2.6 * unit],
+    [cx, top + 1.4 * unit],
+    [cx + 4.8 * unit, top + 2.6 * unit],
+  ] as const) {
+    context.beginPath();
+    context.arc(x, y, 0.9 * unit, 0, 2 * Math.PI);
+    context.fill();
+  }
+  context.beginPath();
+  context.roundRect(cx - 4.4 * unit, base + 0.4 * unit, 8.8 * unit, 1.4 * unit, unit * 0.4);
+  context.fill();
+  context.restore();
+}
+
 function toneColor(frame: Readonly<ShareFrame>, palette: Readonly<SharePalette>): string {
   if (frame.tone === "ok") {
     return palette.ok;
@@ -149,7 +194,8 @@ export function drawFrame(
   context.strokeStyle = palette.text;
   context.stroke();
 
-  const cupRoom = frame.leading ? 200 : 0;
+  const rank = frame.leading ? undefined : frame.rank;
+  const cupRoom = frame.leading || rank !== undefined ? 200 : 0;
   context.textBaseline = "alphabetic";
   context.textAlign = "left";
   context.fillStyle = palette.text;
@@ -178,6 +224,18 @@ export function drawFrame(
     context.fillStyle = palette.accent;
     fitFont(context, frame.leaderLabel, { family, max: 28, min: 18, weight: 800, width: 190 });
     context.fillText(frame.leaderLabel, cx, 236);
+  } else if (rank !== undefined) {
+    const cx = WIDTH - PAD - 80;
+    context.textAlign = "center";
+    context.fillStyle = palette.accent;
+    if (rank.crown) {
+      drawCrown(context, cx, 92, 110, palette.accent);
+      fitFont(context, rank.label, { family, max: 36, min: 18, weight: 800, width: 190 });
+      context.fillText(rank.label, cx, 236);
+    } else {
+      fitFont(context, rank.label, { family, max: 56, min: 24, weight: 900, width: 190 });
+      context.fillText(rank.label, cx, 190);
+    }
   }
 
   context.textAlign = "center";

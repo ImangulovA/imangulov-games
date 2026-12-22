@@ -26,7 +26,7 @@ import {
 import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
 import { LIVE_SITE } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
-import { placeLine } from "@/lib/results/lead";
+import { leadCup, placeLine, standingOf } from "@/lib/results/lead";
 import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
@@ -272,6 +272,16 @@ export function Finish(props: FinishProps): ReactElement {
     return state === null ? [] : [{ answers: state.answers, mode }];
   });
   const left = (["rare", "common"] as const).filter((mode) => !played.includes(mode));
+  // Same queries as each mode's TablePlace, so both read one request per mode.
+  const resultOf = (mode: Mode): ReturnType<typeof tableResultOf> | null => {
+    const state = played.includes(mode) ? states[mode] : null;
+    return state === null ? null : tableResultOf(mode, state.answers, archive);
+  };
+  const standings = {
+    common: standingOf(useDayPlace(KRILLIONER_TABLES.common, dayIndex, resultOf("common"))),
+    rare: standingOf(useDayPlace(KRILLIONER_TABLES.rare, dayIndex, resultOf("rare"))),
+  };
+  const main = standings[results[0]?.mode ?? "rare"];
   const link = `${LIVE_SITE}${KRILLIONER_PATH}`;
   return (
     <div className="kr-stack" ref={holder}>
@@ -308,6 +318,7 @@ export function Finish(props: FinishProps): ReactElement {
             link,
             results.map((result) => ({
               bank: bankOf(result.mode, result.answers),
+              cup: leadCup(standings[result.mode].leading, standings[result.mode].topTenth),
               mode: result.mode,
               steps: result.answers.map((answer) => answer.step),
             })),
@@ -343,7 +354,7 @@ export function Finish(props: FinishProps): ReactElement {
         </Button>
       </div>
       <ShareImage
-        card={() =>
+        card={({ leading }) =>
           krillionerCard({
             answers: withAnswers,
             colors,
@@ -351,9 +362,11 @@ export function Finish(props: FinishProps): ReactElement {
             day,
             dayIndex,
             lang,
+            leading,
             played: results,
           })
         }
+        facts={{ elapsedMs: 0, ...main }}
         gameColor={GAME_COLOR}
         lang={lang}
         onAnnounce={onAnnounce}
