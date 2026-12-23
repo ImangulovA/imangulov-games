@@ -11,7 +11,7 @@ import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
 import { gameDayQuery } from "@/lib/games/day-data";
-import { mascotPose } from "@/lib/games/mascot-store";
+import { mascotReact } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import {
   checkStars,
@@ -72,8 +72,8 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solved);
-      // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
-      mascotPose("good");
+      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+      mascotReact("star-battle", "win");
     }
   };
 

@@ -25,7 +25,7 @@ import {
   toggleMark,
 } from "@/lib/games/kakuro";
 import type { KakuroDay, KakuroState } from "@/lib/games/kakuro";
-import { mascotPose } from "@/lib/games/mascot-store";
+import { mascotReact } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { kakuroCard } from "@/lib/share-image/boards";
@@ -187,8 +187,8 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solvedSay);
-      // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
-      mascotPose("good");
+      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+      mascotReact("kakuro", "win");
     }
   };
 

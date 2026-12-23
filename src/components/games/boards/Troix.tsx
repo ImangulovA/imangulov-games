@@ -9,7 +9,7 @@ import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
-import { mascotPose } from "@/lib/games/mascot-store";
+import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
@@ -325,10 +325,10 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
     setHistory((past) => [...past, current].slice(-MAX_HISTORY));
     latest.current = next;
     store.save(next, next.done ? "✓" : undefined, next.done ? troixLegacyResult(next, day) : undefined);
-    // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
+    // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
     if (next.done) {
       setAnnouncement(words.solved);
-      mascotPose("good");
+      mascotReact(GAME.id, "win");
     }
   };
 
