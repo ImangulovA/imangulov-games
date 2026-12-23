@@ -7,17 +7,15 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
-import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
-import { mascotReact } from "@/lib/games/mascot-store";
+import { mascotPose } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import {
   cellOf,
   cycleTroixCell,
-  doneLines,
   isGiven,
   newTroixState,
   setTroixCell,
@@ -327,14 +325,10 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
     setHistory((past) => [...past, current].slice(-MAX_HISTORY));
     latest.current = next;
     store.save(next, next.done ? "✓" : undefined, next.done ? troixLegacyResult(next, day) : undefined);
-    // The sandbox mascot: glad when a row or column is finished, upset when a new conflict appears.
+    // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
     if (next.done) {
       setAnnouncement(words.solved);
-      mascotReact(GAME.id, "win");
-    } else if (troixConflicts(next.grid).size > troixConflicts(current.grid).size) {
-      mascotReact(GAME.id, "bad");
-    } else if (doneLines(next.grid) > doneLines(current.grid)) {
-      mascotReact(GAME.id, "good");
+      mascotPose("good");
     }
   };
 
@@ -433,7 +427,6 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
       }
       phase={state?.done === true ? "end" : "play"}
       announcement={announcement}
-      overlay={state?.done === true ? <Confetti /> : null}
     >
       {body}
     </GameShell>

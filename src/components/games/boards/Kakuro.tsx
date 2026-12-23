@@ -7,7 +7,6 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
-import { Confetti } from "@/design-system/reading-room/Confetti";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
@@ -21,13 +20,12 @@ import {
   kakuroConflicts,
   kakuroDaySchema,
   kakuroStateSchema,
-  kakuroStatus,
   newKakuroState,
   nextWhite,
   toggleMark,
 } from "@/lib/games/kakuro";
 import type { KakuroDay, KakuroState } from "@/lib/games/kakuro";
-import { mascotReact } from "@/lib/games/mascot-store";
+import { mascotPose } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { kakuroCard } from "@/lib/share-image/boards";
@@ -189,15 +187,8 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solvedSay);
-      mascotReact("kakuro", "win");
-      return;
-    }
-    const before = kakuroStatus(day.cells, current.vals);
-    const after = kakuroStatus(day.cells, next.vals);
-    if (after.bad > before.bad) {
-      mascotReact("kakuro", "bad");
-    } else if (after.good > before.good) {
-      mascotReact("kakuro", "good");
+      // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
+      mascotPose("good");
     }
   };
 
@@ -315,7 +306,6 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
       }
       phase={state?.done === true ? "end" : "play"}
       announcement={announcement}
-      overlay={state?.done === true ? <Confetti /> : null}
     >
       {body}
     </GameShell>

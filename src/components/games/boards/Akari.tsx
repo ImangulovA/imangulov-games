@@ -7,9 +7,8 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
-import { Confetti } from "@/design-system/reading-room/Confetti";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
-import { mascotReact } from "@/lib/games/mascot-store";
+import { mascotPose } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { akariDaySchema, akariStateSchema, cycleAkari, EMPTY_AKARI, toggleAkariDot } from "@/lib/games/akari";
 import type { AkariState } from "@/lib/games/akari";
@@ -61,7 +60,7 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solved);
-      mascotReact("akari", "win");
+      mascotPose("good");
     }
   };
 
@@ -170,7 +169,6 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
       }
       phase={state.done ? "end" : "play"}
       announcement={announcement}
-      overlay={state.done ? <Confetti /> : null}
     >
       {body}
     </GameShell>

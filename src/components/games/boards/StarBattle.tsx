@@ -7,12 +7,11 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
-import { Confetti } from "@/design-system/reading-room/Confetti";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
 import { gameDayQuery } from "@/lib/games/day-data";
-import { mascotReact } from "@/lib/games/mascot-store";
+import { mascotPose } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import {
   checkStars,
@@ -73,10 +72,8 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solved);
-      mascotReact("star-battle", "win");
-    } else if (checkStars(day, next.marks).bad.size > checkStars(day, current.marks).bad.size) {
-      // The prototype's mascot frowns when the number of conflicts grows.
-      mascotReact("star-battle", "bad");
+      // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
+      mascotPose("good");
     }
   };
 
@@ -196,7 +193,6 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
       }
       phase={state.done ? "end" : "play"}
       announcement={announcement}
-      overlay={state.done ? <Confetti /> : null}
     >
       {body}
     </GameShell>

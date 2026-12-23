@@ -7,7 +7,6 @@ import { GameShell } from "@/components/games/GameShell";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
-import { Confetti } from "@/design-system/reading-room/Confetti";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { useGameDay } from "@/hooks/use-game-day";
@@ -15,7 +14,7 @@ import { useIslandPress } from "@/hooks/use-island-press";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
 import { gameDayQuery } from "@/lib/games/day-data";
-import { mascotReact } from "@/lib/games/mascot-store";
+import { mascotPose } from "@/lib/games/mascot-store";
 import {
   clueAt,
   cycleMark,
@@ -229,10 +228,8 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
       setAnnouncement(words.solved);
-      mascotReact("nurikabe", "win");
-    } else if (nurikabeView(day, next).islands > nurikabeView(day, current).islands) {
-      // The sandbox's mascot cheers when an island is finished.
-      mascotReact("nurikabe", "good");
+      // A logic puzzle says nothing about single moves: the mascot reacts only to the solved board.
+      mascotPose("good");
     }
   };
 
@@ -335,7 +332,6 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
       }
       phase={state.done ? "end" : "play"}
       announcement={announcement}
-      overlay={state.done ? <Confetti /> : null}
     >
       {body}
     </GameShell>
