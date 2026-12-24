@@ -57,7 +57,9 @@ const WORDS = {
     copied: "Results copied.",
     kinds: "Which games to show",
     fullDate: new Intl.DateTimeFormat("en-GB", DATE_PARTS),
-    lead: "New puzzles every day. Play without signing up, or create an account to keep your stats and progress on all your devices.",
+    lead: "New puzzles every day.",
+    leadGuest:
+      "Play without signing up, or create an account to keep your stats and progress on all your devices.",
     loading: "Loading…",
     madeBy: "Made by",
     manual: "Copy the results by hand",
@@ -75,6 +77,7 @@ const WORDS = {
     kinds: "Какие игры показать",
     fullDate: new Intl.DateTimeFormat("ru-RU", DATE_PARTS),
     lead: "",
+    leadGuest: "",
     loading: "Загрузка…",
     madeBy: "Сделал",
     manual: "Скопируйте результаты вручную",
@@ -104,6 +107,8 @@ export function Hub(): ReactElement {
   const english = lang === "en";
   const games = english ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
   const account = useAccount();
+  // The sign-up invitation is for guests only: hidden until `/api/me` answers, so a signed-in player never sees it flash.
+  const guest = account.available === true && account.user === null;
   const [accountOpen, setAccountOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [fallback, setFallback] = useState<string | null>(null);
@@ -250,13 +255,21 @@ export function Hub(): ReactElement {
             />
           )}
           {english ? (
-            <p className="pb-body kr-lead">{words.lead}</p>
+            <p className="pb-body kr-lead">
+              {words.lead}
+              {guest ? ` ${words.leadGuest}` : null}
+            </p>
           ) : (
             <p className="pb-body kr-lead">
-              Новые головоломки каждый день!{"\u00A0"}
-              <br />
-              Играйте без регистрации или создайте аккаунт, чтобы отслеживать статистику и сохранять
-              прогресс на всех устройствах.
+              Новые головоломки каждый день!
+              {guest ? (
+                <>
+                  {"\u00A0"}
+                  <br />
+                  Играйте без регистрации или создайте аккаунт, чтобы отслеживать статистику и
+                  сохранять прогресс на всех устройствах.
+                </>
+              ) : null}
             </p>
           )}
           {ready &&
