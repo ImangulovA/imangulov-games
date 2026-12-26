@@ -18,6 +18,7 @@ import starBattle from "@/assets/mascots/star-battle-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
 import { KRILLIONER_ANCHOR, KRILLIONER_NAMES, KRILLIONER_PATH } from "@/lib/games/krillioner";
 import type { Anchor } from "@/lib/game/calendar";
+import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 
 /** Address of the live site with the games that are not rebuilt in this visualisation. */
@@ -92,6 +93,11 @@ export interface HubGame {
   tags: ReadonlyArray<GameTag>;
   /** Name and line of the English interface, for the games in `EN_GAMES` (`src/lib/lang.ts`). */
   en?: { name: string; tagline: string };
+  /**
+   * Whether the author no longer looks after the game: it leaves the hub list for the games archive (`/retired`), its
+   * days stay playable.
+   */
+  retired?: boolean;
 }
 
 /** Day 0 of Akari: day 1 is 20 December 2026 (months count from 0). */
@@ -308,6 +314,8 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     local: true,
     name: "Которыб",
     path: "/ru-catfishing/",
+    // Retired 2026-12-26: the days the generator already built still open one a day, unchecked by the author.
+    retired: true,
     route: "/kotoryb",
     tagline: "Угадайте статью Википедии по её категориям.",
   },
@@ -344,6 +352,21 @@ export const HUB_GAMES: ReadonlyArray<HubGame> = [
     tagline: "Та же анаграмма дня, но на английском.",
   },
 ];
+
+/**
+ * The games of the hub list in a language: the English site keeps its English games, retired games are left out.
+ *
+ * @param lang - Language of the site.
+ * @returns The games, in hub order.
+ */
+export function hubGamesIn(lang: Lang): ReadonlyArray<HubGame> {
+  return HUB_GAMES.filter(
+    (game) => game.retired !== true && (lang !== "en" || EN_GAMES.has(game.id)),
+  );
+}
+
+/** Games the author no longer looks after, listed on the games archive page (`/retired`). */
+export const RETIRED_GAMES: ReadonlyArray<HubGame> = HUB_GAMES.filter((game) => game.retired === true);
 
 /**
  * A game with the name and line of the given language.

@@ -73,6 +73,16 @@ describe("game news notes", () => {
     expect(unseenNewsOf(null, "en")?.en).toBeDefined();
   });
 
+  it("shows an item marked onHub on the hub, not inside its games, and on the Russian hub only without English", () => {
+    const item = NEWS.find((each) => each.id === "kotoryb-retired");
+    expect(item?.onHub).toBe(true);
+    expect(unseenNewsOf("kotoryb")?.id).not.toBe("kotoryb-retired");
+    expect(unseenNewsOf(null)?.id).toBe("kotoryb-retired");
+    expect(unseenNewsOf(null, "en")?.id).not.toBe("kotoryb-retired");
+    markNewsSeen(null);
+    expect(unseenNewsOf(null)).toBeNull();
+  });
+
   it("lists items newest first", () => {
     const dates = NEWS.map((item) => item.date);
     expect(dates).toEqual(dates.toSorted().toReversed());

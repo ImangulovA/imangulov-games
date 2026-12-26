@@ -28,8 +28,8 @@ export function oldDesignHref(pathname: string, search: string): string {
   if (first === undefined) {
     return `${OLD_DESIGN_PREFIX}/`;
   }
-  if (first === "devlog") {
-    // The old design has no changelog: its home page is the nearest.
+  if (first === "devlog" || first === "retired") {
+    // The old design has no changelog and no games archive: its home page is the nearest.
     return `${OLD_DESIGN_PREFIX}/`;
   }
   if (first === "inspirations") {

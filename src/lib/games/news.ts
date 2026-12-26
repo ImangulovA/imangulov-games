@@ -17,6 +17,11 @@ export interface NewsItem {
    * interface (`EN_GAMES` in `src/lib/lang.ts`). Items without it are left out of the English changelog and notes.
    */
   en?: string;
+  /**
+   * Whether an item about games shows once on the hub instead of inside them: for a change that moves a game off the
+   * hub, where its players would otherwise miss it. Without `en` it shows on the Russian hub only.
+   */
+  onHub?: boolean;
 }
 
 import type { Lang } from "@/lib/lang";
@@ -25,6 +30,13 @@ import type { Lang } from "@/lib/lang";
 export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
+  {
+    date: "2026-12-26",
+    games: ["kotoryb"],
+    id: "kotoryb-retired",
+    onHub: true,
+    text: "Я решил перестать поддерживать Которыб: у меня нет ресурсов вести эту игру на должном уровне, а её текущее состояние меня не устраивает. Игра переехала с главной в архив (ссылка внизу страницы). Там остаются все прошлые выпуски и те, что алгоритм уже подготовил, по одному в день до 28 марта 2027 года, но их я больше не проверяю.",
+  },
   {
     date: "2026-12-23",
     games: ["krillioner"],
@@ -278,7 +290,9 @@ function readSeen(): ReadonlyArray<string> {
 export type NewsScope = string | null;
 
 const inScope = (item: Readonly<NewsItem>, scope: NewsScope): boolean =>
-  scope === null ? item.games.length === 0 : item.games.includes(scope);
+  scope === null
+    ? item.games.length === 0 || item.onHub === true
+    : item.onHub !== true && item.games.includes(scope);
 
 // One item about two games is seen separately in each; a bare id is the first note's key (kept for its readers).
 const seenKey = (item: Readonly<NewsItem>, scope: NewsScope): string =>

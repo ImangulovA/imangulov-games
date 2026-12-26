@@ -25,7 +25,7 @@ import type { MeFull } from "@/lib/account/settings";
 import { shortDate } from "@/lib/account/words";
 import { withKrillionerDays } from "@/components/games/krillioner/hub-days";
 import { emptyProgress, loadProgress } from "@/lib/games/progress";
-import { HUB_GAMES, localGame } from "@/lib/hub/games";
+import { hubGamesIn, localGame } from "@/lib/hub/games";
 import {
   loadShortlistPrefs,
   playedDaysOfGame,
@@ -35,7 +35,6 @@ import {
   withPicked,
 } from "@/lib/hub/shortlist";
 import type { ShortlistPrefs } from "@/lib/hub/shortlist";
-import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 
 import { AccountPage, SignedOutNote } from "./AccountPage";
@@ -415,7 +414,7 @@ function GamesPart(): ReactElement {
   const words = WORDS[lang];
   const shortWords = SHORTLIST_WORDS[lang];
   const { player } = usePlayer();
-  const games = lang === "en" ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
+  const games = hubGamesIn(lang);
   const [progress, setProgress] = useState(emptyProgress);
   const [prefs, setPrefs] = useState<ShortlistPrefs | null>(null);
   const [ticked, setTicked] = useState<Array<string> | null>(null);

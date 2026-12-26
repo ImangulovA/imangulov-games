@@ -21,10 +21,9 @@ import { emptyProgress, loadProgress } from "@/lib/games/progress";
 import { markNewsSeen, unseenNewsOf } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
 import { withKrillionerDays } from "@/components/games/krillioner/hub-days";
-import { gamesOfTag, HUB_GAMES, LIVE_SITE, localGame, TAG_WORDS, tagsOf } from "@/lib/hub/games";
+import { gamesOfTag, hubGamesIn, LIVE_SITE, localGame, TAG_WORDS, tagsOf } from "@/lib/hub/games";
 import type { GameTag } from "@/lib/hub/games";
 import { completedToday, hubShareText } from "@/lib/hub/share";
-import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
 import { shouldShowSignInPrompt } from "@/lib/onboarding";
 import {
@@ -105,7 +104,7 @@ export function Hub(): ReactElement {
   const { lang } = useLang();
   const words = WORDS[lang];
   const english = lang === "en";
-  const games = english ? HUB_GAMES.filter((game) => EN_GAMES.has(game.id)) : HUB_GAMES;
+  const games = hubGamesIn(lang);
   const account = useAccount();
   // The sign-up invitation is for guests only: hidden until `/api/me` answers, so a signed-in player never sees it flash.
   const guest = account.available === true && account.user === null;
@@ -441,6 +440,13 @@ export function Hub(): ReactElement {
             <p className="pb-body">
               <Link className="kr-link" to="/inspirations">
                 Игры других авторов, которые меня вдохновляют
+              </Link>
+            </p>
+          )}
+          {english ? null : (
+            <p className="pb-body">
+              <Link className="kr-link" to="/retired">
+                Архив игр, которые я больше не поддерживаю
               </Link>
             </p>
           )}

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { hubEntryOf, PROMPTS_PER_MODE } from "@/components/games/krillioner/hub-days";
 import { newModeState } from "@/lib/games/krillioner";
 import type { ModeState } from "@/lib/games/krillioner";
-import { GAME_TAGS, gamesOfTag, HUB_GAMES, TAG_WORDS, tagsOf, withTag } from "@/lib/hub/games";
+import { GAME_TAGS, gamesOfTag, HUB_GAMES, hubGamesIn, RETIRED_GAMES, TAG_WORDS, tagsOf, withTag } from "@/lib/hub/games";
 import type { GameTag } from "@/lib/hub/games";
 import { EN_GAMES } from "@/lib/lang";
 
@@ -112,5 +112,14 @@ describe("«Кто хочет стать криллионером?» days on the
     expect(entry?.finished).toBe(true);
     // Rare: 100+200+300+500+1000+2000+4000 = 8 100; common: 7 000 000 - 1 000 000 = 6 000 000.
     expect(entry?.summary.replaceAll(/\s/gu, " ")).toBe("8 100 ₽ / 6 000 000 ₽");
+  });
+
+  it("keeps retired games off the hub list and on the games archive page", () => {
+    expect(RETIRED_GAMES.map((game) => game.id)).toEqual(["kotoryb"]);
+    for (const lang of ["ru", "en"] as const) {
+      expect(hubGamesIn(lang).some((game) => game.retired === true)).toBe(false);
+    }
+    expect(hubGamesIn("en").every((game) => EN_GAMES.has(game.id))).toBe(true);
+    expect(hubGamesIn("ru").length + RETIRED_GAMES.length).toBe(HUB_GAMES.length);
   });
 });

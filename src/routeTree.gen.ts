@@ -22,6 +22,7 @@ import { Route as KrillionerRouteImport } from './routes/krillioner'
 import { Route as KrugozorRouteImport } from './routes/krugozor'
 import { Route as NurikabeRouteImport } from './routes/nurikabe'
 import { Route as PurgatoryRouteImport } from './routes/purgatory'
+import { Route as RetiredRouteImport } from './routes/retired'
 import { Route as RuAnagramDailyRouteImport } from './routes/ru-anagram-daily'
 import { Route as StarBattleRouteImport } from './routes/star-battle'
 import { Route as TrainTracksRouteImport } from './routes/train-tracks'
@@ -139,6 +140,11 @@ const NurikabeRoute = NurikabeRouteImport.update({
 const PurgatoryRoute = PurgatoryRouteImport.update({
   id: '/purgatory',
   path: '/purgatory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetiredRoute = RetiredRouteImport.update({
+  id: '/retired',
+  path: '/retired',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuAnagramDailyRoute = RuAnagramDailyRouteImport.update({
@@ -426,6 +432,7 @@ export interface FileRoutesByFullPath {
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
+  '/retired': typeof RetiredRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -494,6 +501,7 @@ export interface FileRoutesByTo {
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
+  '/retired': typeof RetiredRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -563,6 +571,7 @@ export interface FileRoutesById {
   '/krugozor': typeof KrugozorRoute
   '/nurikabe': typeof NurikabeRoute
   '/purgatory': typeof PurgatoryRoute
+  '/retired': typeof RetiredRoute
   '/ru-anagram-daily': typeof RuAnagramDailyRoute
   '/star-battle': typeof StarBattleRoute
   '/train-tracks': typeof TrainTracksRoute
@@ -633,6 +642,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
+    | '/retired'
     | '/ru-anagram-daily'
     | '/star-battle'
     | '/train-tracks'
@@ -701,6 +711,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
+    | '/retired'
     | '/ru-anagram-daily'
     | '/star-battle'
     | '/train-tracks'
@@ -769,6 +780,7 @@ export interface FileRouteTypes {
     | '/krugozor'
     | '/nurikabe'
     | '/purgatory'
+    | '/retired'
     | '/ru-anagram-daily'
     | '/star-battle'
     | '/train-tracks'
@@ -838,6 +850,7 @@ export interface RootRouteChildren {
   KrugozorRoute: typeof KrugozorRoute
   NurikabeRoute: typeof NurikabeRoute
   PurgatoryRoute: typeof PurgatoryRoute
+  RetiredRoute: typeof RetiredRoute
   RuAnagramDailyRoute: typeof RuAnagramDailyRoute
   StarBattleRoute: typeof StarBattleRoute
   TrainTracksRoute: typeof TrainTracksRoute
@@ -984,6 +997,13 @@ declare module '@tanstack/react-router' {
       path: '/purgatory'
       fullPath: '/purgatory'
       preLoaderRoute: typeof PurgatoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retired': {
+      id: '/retired'
+      path: '/retired'
+      fullPath: '/retired'
+      preLoaderRoute: typeof RetiredRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru-anagram-daily': {
@@ -1374,6 +1394,7 @@ const rootRouteChildren: RootRouteChildren = {
   KrugozorRoute: KrugozorRoute,
   NurikabeRoute: NurikabeRoute,
   PurgatoryRoute: PurgatoryRoute,
+  RetiredRoute: RetiredRoute,
   RuAnagramDailyRoute: RuAnagramDailyRoute,
   StarBattleRoute: StarBattleRoute,
   TrainTracksRoute: TrainTracksRoute,
