@@ -32,18 +32,22 @@ import { troixLegacyResult } from "@/lib/legacy/troix";
 import { troixCard } from "@/lib/share-image/boards";
 
 import { TroixGlyph } from "./TroixGlyph";
+import { hoverAt, openPick, PICK_MARKS, TroixPicker } from "./TroixPicker";
+import type { Pick } from "./TroixPicker";
 import { troixWords } from "./words";
 import type { TroixWords } from "./words";
 
 const GAME = hubGame("troix");
 const MAX_HISTORY = 200;
-const LONG_PRESS_MS = 450;
+/** How long a finger rests on a cell before X, O and I show above it. */
+const LONG_PRESS_MS = 350;
+const BUZZ_MS = 15;
 const HINT_MS = 2500;
 
 interface Press {
   row: number;
   col: number;
-  /** Whether a long press already cycled the cell backwards. */
+  /** Whether the press became a long one (the picker opened, or a given cell was nudged): letting go does not cycle. */
   used: boolean;
 }
 
@@ -121,6 +125,9 @@ function Board(props: {
   const grid = useRef<HTMLDivElement>(null);
   const press = useRef<Press | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [pick, setPick] = useState<Pick | null>(null);
+  // Pointer handlers read the open picker between renders, so it lives in a ref as well as in state.
+  const pickRef = useRef<Pick | null>(null);
   const bad = troixConflicts(state.grid);
   const size = day.grid.length;
   const cols = day.grid[0]?.length ?? 0;
@@ -144,6 +151,11 @@ function Board(props: {
     }
   };
 
+  const putPick = (next: Pick | null): void => {
+    pickRef.current = next;
+    setPick(next);
+  };
+
   const cycle = (row: number, col: number, backwards: boolean): void => {
     if (!state.done && !givenTap(row, col)) {
       onChange((current) => cycleTroixCell(current, day, [row, col], backwards));
@@ -164,19 +176,38 @@ function Board(props: {
     if (event.button !== 0) {
       return;
     }
+    // Keeps the moves coming to the grid when a mouse slides up onto the picker, outside the grid.
+    event.currentTarget.setPointerCapture(event.pointerId);
     const active: Press = { col, row, used: false };
     press.current = active;
     stopTimer();
     timer.current = setTimeout(() => {
       timer.current = null;
-      if (press.current === active) {
-        active.used = true;
-        cycle(row, col, true);
+      if (press.current !== active) {
+        return;
+      }
+      active.used = true;
+      const element = cellElement(row, col);
+      if (givenTap(row, col) || element === null) {
+        return;
+      }
+      putPick(openPick(row, col, element.getBoundingClientRect(), cellOf(state.grid, row, col)));
+      // Android buzzes; Safari on iPhone has no vibration, the picker alone shows the press took.
+      if ("vibrate" in navigator) {
+        navigator.vibrate(BUZZ_MS);
       }
     }, LONG_PRESS_MS);
   };
 
   const move = (event: PointerEvent<HTMLDivElement>): void => {
+    const open = pickRef.current;
+    if (open !== null) {
+      const hover = hoverAt(open, event.clientX, event.clientY);
+      if (hover !== open.hover) {
+        putPick({ ...open, hover });
+      }
+      return;
+    }
     const active = press.current;
     const cell = cellAt(event.clientX, event.clientY);
     if (active !== null && (cell === null || cell[0] !== active.row || cell[1] !== active.col)) {
@@ -185,8 +216,20 @@ function Board(props: {
     }
   };
 
-  const up = (): void => {
+  const up = (event: PointerEvent<HTMLDivElement>): void => {
     stopTimer();
+    const open = pickRef.current;
+    if (open !== null) {
+      press.current = null;
+      putPick(null);
+      // Where the finger leaves counts, in case no move came after the last slide; on the cell itself nothing changes.
+      const hover = hoverAt(open, event.clientX, event.clientY);
+      const mark = hover === null ? undefined : PICK_MARKS[hover];
+      if (mark !== undefined && !state.done) {
+        onChange((current) => setTroixCell(current, day, [open.row, open.col, mark]));
+      }
+      return;
+    }
     const active = press.current;
     press.current = null;
     if (active !== null && !active.used) {
@@ -230,6 +273,7 @@ function Board(props: {
         onPointerCancel={() => {
           stopTimer();
           press.current = null;
+          putPick(null);
         }}
         onContextMenu={(event) => {
           event.preventDefault();
@@ -261,6 +305,7 @@ function Board(props: {
           );
         })}
       </div>
+      <TroixPicker pick={pick} />
     </div>
   );
 }

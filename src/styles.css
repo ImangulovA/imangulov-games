@@ -1621,6 +1621,51 @@ a.pb-btn:focus-visible {
     opacity: 0;
   }
 }
+/* Troix: X, O and I right above a held cell (TroixPicker.tsx); the finger slides to one and lets go. */
+.kr-pick {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 2px solid var(--pb-text);
+  border-radius: 14px;
+  background: var(--pb-surface);
+  box-shadow: 0 4px 12px var(--pb-ink-28);
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.kr-pick__opt {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  transition:
+    transform 80ms ease-out,
+    background-color 80ms ease-out;
+}
+.kr-pick__opt svg.kr-troix {
+  width: 70%;
+  height: 70%;
+}
+.kr-pick__opt--current {
+  box-shadow: inset 0 0 0 1.5px var(--pb-ink-28);
+}
+.kr-pick__opt--hover {
+  background: color-mix(in oklab, var(--pb-text) 12%, var(--pb-surface));
+  box-shadow: inset 0 0 0 2px var(--pb-text);
+  transform: translateY(-6px) scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-pick__opt {
+    transition: none;
+  }
+  .kr-pick__opt--hover {
+    transform: none;
+  }
+}
 .kr-star {
   --kr-star-n: 0 0 transparent;
   --kr-star-s: 0 0 transparent;
