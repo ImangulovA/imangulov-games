@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, ReactElement, ReactNode } from "react";
+import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
 import { GameShell } from "@/components/games/GameShell";
@@ -10,7 +10,6 @@ import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
 import { useGameDay } from "@/hooks/use-game-day";
-import { useIslandPress } from "@/hooks/use-island-press";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
 import { gameDayQuery } from "@/lib/games/day-data";
@@ -23,8 +22,9 @@ import {
   nurikabeDaySchema,
   nurikabeStateSchema,
   nurikabeView,
+  setMark,
 } from "@/lib/games/nurikabe";
-import type { NurikabeDay, NurikabeState } from "@/lib/games/nurikabe";
+import type { NurikabeDay, NurikabeMark, NurikabeState } from "@/lib/games/nurikabe";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
@@ -37,6 +37,10 @@ import type { NurikabeWords } from "./words";
 const GAME = hubGame("nurikabe");
 const MAX_HISTORY = 200;
 const HINT_MS = 2500;
+/** How long a press must last to put a dot instead of cycling the mark. */
+const LONG_PRESS_MS = 450;
+/** Step in pixels between points checked along a move, well under a cell, so a fast swipe skips no cell. */
+const SAMPLE_PX = 6;
 
 /**
  * Shakes a given cell a little so a tap on it gets an answer; still for reduced motion.
@@ -77,39 +81,156 @@ function countClues(day: Readonly<NurikabeDay>): number {
   return day.grid.join("").replaceAll(/[^1-9]/gu, "").length;
 }
 
+interface Stroke {
+  /** The cell the press started on. */
+  start: string;
+  /** The last cell the pointer was over. */
+  last: string;
+  /** Where the pointer was at the last event, to fill the cells a fast move jumps over. */
+  x: number;
+  y: number;
+  /** Whether the pointer has left the first cell, so the press paints instead of tapping. */
+  moved: boolean;
+  /** What the drag paints: a wall, or empty when it started on a wall; null until it leaves the first cell. */
+  target: NurikabeMark | null;
+  /** Whether the stroke has changed the board yet, so undo gets one step per stroke. */
+  changed: boolean;
+}
+
+function cellAt(x: number, y: number): string | null {
+  const element = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-row]") ?? null;
+  if (element === null) {
+    return null;
+  }
+  return cellKey(Number(element.dataset["row"]), Number(element.dataset["col"]));
+}
+
 function Board(props: {
   words: NurikabeWords;
   day: NurikabeDay;
   state: NurikabeState;
-  onChange: (change: (current: NurikabeState) => NurikabeState) => void;
+  onChange: (change: (current: NurikabeState) => NurikabeState, snapshot: boolean) => boolean;
   onGivenTap: () => void;
 }): ReactElement {
   const { words, day, state, onChange, onGivenTap } = props;
   const grid = useRef<HTMLDivElement>(null);
+  const stroke = useRef<Stroke | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const view = nurikabeView(day, state);
 
-  const given = (element: HTMLElement, key: string): boolean => {
+  const elementOf = (key: string): HTMLElement | null => {
+    const [row, col] = key.split(",");
+    return (
+      grid.current?.querySelector<HTMLElement>(`[data-row="${row ?? ""}"][data-col="${col ?? ""}"]`) ??
+      null
+    );
+  };
+
+  const given = (key: string): boolean => {
     const [row, col] = key.split(",").map(Number);
     if (row === undefined || col === undefined || clueAt(day, row, col) === null) {
       return false;
     }
-    nudge(element);
+    nudge(elementOf(key));
     onGivenTap();
     return true;
   };
 
-  const pressOf = useIslandPress((key, dotOnly, element) => {
-    if (!given(element, key)) {
-      onChange((current) => cycleMark(current, day, key, dotOnly));
+  const stopTimer = (): void => {
+    if (timer.current !== null) {
+      clearTimeout(timer.current);
+      timer.current = null;
     }
-  }, state.done);
+  };
+
+  useEffect(() => stopTimer, []);
+
+  // A drag paints every cell it crosses with one mark; cells with numbers are skipped by setMark.
+  const paint = (active: Stroke, key: string, target: NurikabeMark): void => {
+    const changed = onChange((current) => {
+      if (target === "empty" && markOf(current, key) !== "black") {
+        return current;
+      }
+      return setMark(current, day, key, target);
+    }, !active.changed);
+    active.changed ||= changed;
+  };
+
+  const down = (event: PointerEvent<HTMLDivElement>): void => {
+    const key = cellAt(event.clientX, event.clientY);
+    if (key === null || state.done || (event.button !== 0 && event.button !== 2)) {
+      return;
+    }
+    stopTimer();
+    if (event.button === 2) {
+      stroke.current = null;
+      if (!given(key)) {
+        onChange((current) => cycleMark(current, day, key, true), true);
+      }
+      return;
+    }
+    const active: Stroke = {
+      changed: false,
+      last: key,
+      moved: false,
+      start: key,
+      target: null,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    stroke.current = active;
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      if (stroke.current === active && !active.moved) {
+        stroke.current = null;
+        if (!given(key)) {
+          onChange((current) => cycleMark(current, day, key, true), true);
+        }
+      }
+    }, LONG_PRESS_MS);
+  };
+
+  const move = (event: PointerEvent<HTMLDivElement>): void => {
+    const active = stroke.current;
+    if (active === null) {
+      return;
+    }
+    const { clientX: x, clientY: y } = event;
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - active.x, y - active.y) / SAMPLE_PX));
+    for (let index = 1; index <= steps; index += 1) {
+      const key = cellAt(active.x + ((x - active.x) * index) / steps, active.y + ((y - active.y) * index) / steps);
+      if (key === null || key === active.last) {
+        continue;
+      }
+      stopTimer();
+      active.moved = true;
+      if (active.target === null) {
+        active.target = markOf(state, active.start) === "black" ? "empty" : "black";
+        paint(active, active.start, active.target);
+      }
+      paint(active, key, active.target);
+      active.last = key;
+    }
+    active.x = x;
+    active.y = y;
+  };
+
+  const up = (): void => {
+    stopTimer();
+    const active = stroke.current;
+    stroke.current = null;
+    if (active === null || active.moved || given(active.start)) {
+      return;
+    }
+    onChange((current) => cycleMark(current, day, active.start, false), true);
+  };
 
   const keyDown = (event: KeyboardEvent<HTMLButtonElement>, row: number, col: number): void => {
     const key = cellKey(row, col);
     if (event.key === "Enter" || event.key === " " || event.key === ".") {
       event.preventDefault();
-      if (!state.done && !given(event.currentTarget, key)) {
-        onChange((current) => cycleMark(current, day, key, event.key === "."));
+      if (!state.done && !given(key)) {
+        onChange((current) => cycleMark(current, day, key, event.key === "."), true);
       }
       return;
     }
@@ -131,6 +252,13 @@ function Board(props: {
       style={cssVars({ "--kr-cols": String(day.cols) })}
       role="group"
       aria-label={words.field(day.rows, day.cols)}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={() => {
+        stopTimer();
+        stroke.current = null;
+      }}
       onContextMenu={(event) => {
         event.preventDefault();
       }}
@@ -157,7 +285,6 @@ function Board(props: {
             data-col={col}
             aria-label={words.cell(row + 1, col + 1, `${content}${conflict ? words.conflictSuffix : ""}`)}
             aria-disabled={clue !== null || state.done}
-            {...pressOf(id)}
             onKeyDown={(event) => {
               keyDown(event, row, col);
             }}
@@ -217,13 +344,16 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
     }, HINT_MS);
   };
 
-  const change = (update: (current: NurikabeState) => NurikabeState): void => {
+  // snapshot: false continues the step of the stroke that is being drawn, so undo takes a whole stroke back.
+  const change = (update: (current: NurikabeState) => NurikabeState, snapshot = true): boolean => {
     const current = latest.current;
     const next = update(current);
     if (next === current || day === undefined) {
-      return;
+      return false;
     }
-    setHistory((past) => [...past, current].slice(-MAX_HISTORY));
+    if (snapshot) {
+      setHistory((past) => [...past, current].slice(-MAX_HISTORY));
+    }
     latest.current = next;
     store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
     if (next.done) {
@@ -231,6 +361,7 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
       // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
       mascotReact("nurikabe", "win");
     }
+    return true;
   };
 
   let body: ReactNode = (

@@ -320,7 +320,7 @@ const RU_NURIKABE: NurikabeWords = {
   clue: (n) => `число ${String(n)}`,
   conflictSuffix: ", нарушает правила",
   givenHint: "Клетка с числом всегда белая, её не изменить.",
-  intro: "Нажатие: стена, точка, пусто. Долгое нажатие или правая кнопка ставит точку.",
+  intro: "Нажатие: стена, точка, пусто. Проведите пальцем по клеткам, чтобы нарисовать стену. Долгое нажатие или правая кнопка ставит точку.",
   islands: (done, total) => `Готово островов: ${String(done)} из ${String(total)}`,
   kinds: { black: "стена", dot: "точка, белая клетка", empty: "пусто" },
   rules: [
@@ -330,6 +330,7 @@ const RU_NURIKABE: NurikabeWords = {
     "Чёрных квадратов 2x2 быть не должно.",
     "Острова могут касаться друг друга только углами.",
     "Нажатие на клетку делает её чёрной, второе ставит точку (белая клетка), третье очищает. Правая кнопка мыши или долгое нажатие ставит точку сразу.",
+    "Проведите пальцем или мышью по клеткам, и за ним протянется стена. Если начать со стены, протяжка её стирает.",
     "Клетки, которые нарушают правила, обведены красным.",
     "С клавиатуры: стрелки переходят по клеткам, пробел или Enter меняют отметку, клавиша «.» ставит точку.",
   ],
@@ -341,7 +342,7 @@ const EN_NURIKABE: NurikabeWords = {
   clue: (n) => `number ${String(n)}`,
   conflictSuffix: ", breaks a rule",
   givenHint: "A cell with a number is always white; it can't be changed.",
-  intro: "Tap: wall, dot, empty. A long press or right click puts a dot.",
+  intro: "Tap: wall, dot, empty. Drag across cells to draw a wall. A long press or right click puts a dot.",
   islands: (done, total) => `Islands done: ${String(done)} of ${String(total)}`,
   kinds: { black: "wall", dot: "dot, white cell", empty: "empty" },
   rules: [
@@ -351,6 +352,7 @@ const EN_NURIKABE: NurikabeWords = {
     "There must be no black 2x2 squares.",
     "Islands may touch each other only at corners.",
     "Tap a cell to make it black, tap again to make it a dot (white), tap again to clear it. Right click or a long press puts a dot right away.",
+    "Drag a finger or the mouse across cells to draw a wall behind it. Starting on a wall erases instead.",
     "Cells that break a rule are framed in red.",
     "With a keyboard: arrows move between cells, Space or Enter change the mark, the . key puts a dot.",
   ],
