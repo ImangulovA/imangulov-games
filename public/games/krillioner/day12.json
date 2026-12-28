@@ -693,10 +693,10 @@
     "водка": "это крепкий напиток, а не коктейль",
     "виски": "это крепкий напиток, а не коктейль",
     "ром": "это крепкий напиток, а не коктейль",
-    "джин": "это крепкий напиток; джин-тоник засчитывается",
-    "текила": "это крепкий напиток; текила санрайз засчитывается",
+    "джин": "это крепкий напиток, а не коктейль",
+    "текила": "это крепкий напиток, а не коктейль",
     "абсент": "это крепкий напиток, а не коктейль",
-    "пиво": "это напиток, а не смесь; ёрш засчитывается",
+    "пиво": "это напиток, а не смесь",
     "смузи": "это пюре из фруктов, а не коктейль"
    },
    "en": {
@@ -710,10 +710,10 @@
      "vodka": "it is a spirit, not a cocktail",
      "whiskey": "it is a spirit, not a cocktail",
      "rum": "it is a spirit, not a cocktail",
-     "gin": "it is a spirit; gin and tonic counts",
-     "tequila": "it is a spirit; tequila sunrise counts",
+     "gin": "it is a spirit, not a cocktail",
+     "tequila": "it is a spirit, not a cocktail",
      "absinthe": "it is a spirit, not a cocktail",
-     "beer": "it is a drink, not a mix; yorsh counts",
+     "beer": "it is a drink, not a mix",
      "smoothie": "it is blended fruit, not a cocktail"
     }
    }
@@ -1314,8 +1314,8 @@
     "австралия": "это материк",
     "кавказ": "это горы и перешеек между морями, а не полуостров",
     "карельский перешеек": "это перешеек",
-    "италия": "это страна; полуостров называется Апеннинским",
-    "испания": "это страна; полуостров называется Пиренейским"
+    "италия": "это страна, а не полуостров",
+    "испания": "это страна, а не полуостров"
    },
    "en": {
     "text": "Name a peninsula",
@@ -1329,8 +1329,8 @@
      "australia": "it is a continent",
      "caucasus": "it is a mountain range and an isthmus, not a peninsula",
      "karelian isthmus": "it is an isthmus",
-     "italy": "it is a country; the peninsula is the Apennine Peninsula",
-     "spain": "it is a country; the peninsula is the Iberian Peninsula"
+     "italy": "it is a country, not a peninsula",
+     "spain": "it is a country, not a peninsula"
     }
    }
   },
