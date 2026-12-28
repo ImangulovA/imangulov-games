@@ -10,20 +10,27 @@ import { Button } from "@/design-system/reading-room/Button";
 import { useLang } from "@/hooks/use-lang";
 import { useDayPlace } from "@/hooks/use-results";
 import {
+  answerLabel,
   bankOf,
   canonicalLabel,
+  commonLoss,
   dateKeyOf,
   formatRub,
   KRILLIONER_ID,
   KRILLIONER_PATH,
   KRILLIONER_TABLES,
+  KIND_SCALE_DAY,
+  listIndexOf,
   MODE_NAMES,
+  paidTiers,
   promptWords,
+  rareMoney,
   shareText,
   shortShare,
   signedRub,
   tableResultOf,
   titleOf,
+  TOP_STEP,
 } from "@/lib/games/krillioner";
 import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
@@ -51,7 +58,17 @@ const RU_WORDS = {
   timeout: "Время вышло",
   withAnswers: "С ответами",
   withoutAnswers: "Без ответов",
+  newShare: "новый",
+  paid: "Сколько давали ответы из нашего списка",
+  feedback: "Не согласны с судьёй или нашли ошибку? Напишите в Telegram:",
+  or: "или",
   play: (mode: string): string => `Сыграть «${mode}»`,
+  more: (count: number): string => `и ещё ${String(count)}`,
+  otherKind: (million: string, half: string): string =>
+    `Любой другой верный ответ: ${million}, или ${half}, если судья сочтёт его общеизвестным`,
+  otherOld: (low: string, million: string): string =>
+    `Любой другой верный ответ: от ${low} до ${million}`,
+  otherCommon: (loss: string): string => `Ответ не из списка: ${loss}`,
 };
 type Words = typeof RU_WORDS;
 const EN_WORDS: Words = {
@@ -68,8 +85,21 @@ const EN_WORDS: Words = {
   timeout: "Time's up",
   withAnswers: "With answers",
   withoutAnswers: "Without answers",
+  newShare: "new",
+  paid: "What the answers on our list paid",
+  feedback: "Disagree with the judge or found a mistake? Write to us on Telegram:",
+  or: "or",
   play: (mode: string): string => `Play “${mode}”`,
+  more: (count: number): string => `and ${String(count)} more`,
+  otherKind: (million: string, half: string): string =>
+    `Any other valid answer: ${million}, or ${half} if the judge finds it widely known`,
+  otherOld: (low: string, million: string): string =>
+    `Any other valid answer: from ${low} to ${million}`,
+  otherCommon: (loss: string): string => `An answer off the list: ${loss}`,
 };
+
+/** Where players write about the judge (Amal 2026-12-28). */
+const FEEDBACK_LINKS: ReadonlyArray<string> = ["abimangulov", "ai_mangulov"];
 
 /**
  * Words of the finish screen in one language.
@@ -202,6 +232,13 @@ function ModeTable(props: {
               const timeout = answer.source === "timeout";
               const prompt = day[mode][index];
               let share = answer.share === null ? "?" : shortShare(answer.share, lang);
+              if (
+                prompt !== undefined &&
+                answer.source !== "fallback" &&
+                listIndexOf(prompt, answer.canonical) === -1
+              ) {
+                share = words.newShare;
+              }
               if (timeout) {
                 share = "";
               }
@@ -234,7 +271,92 @@ function ModeTable(props: {
           </tbody>
         </table>
       </div>
+      <Paid mode={mode} day={day} count={state.answers.length} lang={lang} dayIndex={dayIndex} />
     </section>
+  );
+}
+
+/**
+ * What the list answers of each played prompt paid, PAID_TOP per sum (JUDGE_FIX_PLAN § 4.2, Amal 2026-12-28). Shown
+ * only for a finished mode, so it spoils nothing; the other mode has other prompts.
+ *
+ * @param props - The mode and the day.
+ * @param props.mode - The mode.
+ * @param props.day - The day.
+ * @param props.count - Prompts played.
+ * @param props.lang - Language of the interface.
+ * @param props.dayIndex - Day index: picks the rule for answers off the list.
+ * @returns The folded block.
+ */
+function Paid(props: {
+  mode: Mode;
+  day: Readonly<KrillionerDay>;
+  count: number;
+  lang: Lang;
+  dayIndex: number;
+}): ReactElement {
+  const { mode, day, count, lang, dayIndex } = props;
+  const words = wordsOf(lang);
+  const sign: "+" | "-" = mode === "rare" ? "+" : "-";
+  const rub = (sum: number): string => formatRub(sum, NBSP, lang);
+  let other = words.otherCommon(signedRub("-", commonLoss(1), lang));
+  if (mode === "rare") {
+    other =
+      dayIndex >= KIND_SCALE_DAY
+        ? words.otherKind(rub(rareMoney(TOP_STEP)), rub(rareMoney(TOP_STEP - 1)))
+        : words.otherOld(rub(rareMoney(TOP_STEP - 2)), rub(rareMoney(TOP_STEP)));
+  }
+  return (
+    <details className="kr-krill-paid">
+      <summary className="pb-body">{words.paid}</summary>
+      {day[mode].slice(0, count).map((prompt) => (
+        <div key={prompt.id} className="kr-krill-paid__prompt">
+          <p className="pb-body">
+            <strong>{promptWords(prompt, lang).text}</strong>
+          </p>
+          <ul className="kr-krill-paid__list">
+            {paidTiers(prompt, mode).map((tier) => (
+              <li key={tier.step} className="pb-body">
+                <span className="kr-krill-paid__sum">{signedRub(sign, tier.rub, lang)}</span>{" "}
+                {tier.answers
+                  .map((answer) =>
+                    mode === "rare" && prompt.golden !== null && answer.c === prompt.golden.c
+                      ? `${answerLabel(answer, lang)} (${words.golden})`
+                      : answerLabel(answer, lang),
+                  )
+                  .join(", ")}
+                {tier.more > 0 ? <span className="pb-muted">, {words.more(tier.more)}</span> : null}
+              </li>
+            ))}
+            <li className="pb-body pb-muted">{other}</li>
+          </ul>
+        </div>
+      ))}
+    </details>
+  );
+}
+
+/**
+ * Where to write about the judge.
+ *
+ * @param props - Language.
+ * @param props.lang - Language of the interface.
+ * @returns The line.
+ */
+function Feedback(props: { lang: Lang }): ReactElement {
+  const words = wordsOf(props.lang);
+  return (
+    <p className="pb-body">
+      {words.feedback}{" "}
+      {FEEDBACK_LINKS.map((name, index) => (
+        <span key={name}>
+          {index > 0 ? ` ${words.or} ` : ""}
+          <a href={`https://t.me/${name}`} target="_blank" rel="noopener noreferrer">
+            @{name}
+          </a>
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -308,6 +430,7 @@ export function Finish(props: FinishProps): ReactElement {
           />
         );
       })}
+      <Feedback lang={lang} />
       {left.map((mode) => (
         <div key={mode} className="kr-row">
           <Button

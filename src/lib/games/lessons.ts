@@ -365,7 +365,8 @@ const AKARI_GOAL_EN: Step = {
   prompt: "Goal: light up every white cell with bulbs",
   say: "",
   task: {
-    caption: "This is a solved board: every white cell is lit, each 1 has 1 bulb next to it, the 2 has 2.",
+    caption:
+      "This is a solved board: every white cell is lit, each 1 has 1 bulb next to it, the 2 has 2.",
     example: { kind: "akari", solution: AKARI_SOLUTION },
     kind: "goal",
     rules: [
@@ -418,7 +419,8 @@ const TROIX: Lesson = {
     {
       bad: "Посчитайте символы: в строке из 6 клеток по 2 каждого.",
       good: "В строке на каждый символ приходится по 2 клетки. X уже два, I уже два, значит последняя клетка это O. Правило счёта: если символ уже набрал свою норму в строке или столбце, в остальных клетках его быть не может. Когда в клетке остаётся один вариант, ставим его.",
-      prompt: "В строке из 6 клеток осталась одна пустая. Поставьте в неё нужный символ и нажмите «Проверить».",
+      prompt:
+        "В строке из 6 клеток осталась одна пустая. Поставьте в неё нужный символ и нажмите «Проверить».",
       say: "Счёт",
       task: { answer: "O", board: ["XIXIO."], find: true, kind: "symbol", target: [0, 5] },
     },
@@ -795,7 +797,7 @@ const KRILLIONER: Lesson = {
     },
     {
       bad: "Ответ не из списка сначала проверяет судья.",
-      good: `Верный новый ответ засчитан. В «Самом редком» он стоит от 250${NB}000${NB}₽.`,
+      good: `Верный новый ответ засчитан. В «Самом редком» он приносит миллион, а если судья сочтёт его общеизвестным, 500${NB}000${NB}₽.`,
       prompt: "Верного ответа нет в нашем списке. Что с ним будет?",
       say: "30 секунд на задание, попыток сколько угодно.",
       task: { correct: 0, kind: "choice", options: ["Его проверит судья", "Не засчитан"] },
@@ -836,7 +838,7 @@ const KRILLIONER_EN: Lesson = {
     },
     {
       bad: "An answer off the list goes to the judge first.",
-      good: "A valid new answer counts. In Rarest it is worth £250,000 or more.",
+      good: "A valid new answer counts. In Rarest it wins the million, or £500,000 if the judge finds it widely known.",
       prompt: "A valid answer is not on our list. What happens to it?",
       say: "30 seconds per prompt, as many tries as you like.",
       task: { correct: 0, kind: "choice", options: ["A judge checks it", "It does not count"] },

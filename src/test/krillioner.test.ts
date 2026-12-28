@@ -28,6 +28,8 @@ import {
   normalise,
   rareMoney,
   rareStep,
+  promptDay,
+  paidTiers,
   resumeClock,
   scoreAccepted,
   shareText,
@@ -40,7 +42,7 @@ import {
   titleOf,
   tolerance,
 } from "@/lib/games/krillioner";
-import type { Prompt } from "@/lib/games/krillioner";
+import type { JudgeVerdict, Prompt } from "@/lib/games/krillioner";
 import { krillionerCard } from "@/lib/share-image/krillioner";
 
 const prompt: Prompt = {
@@ -284,6 +286,38 @@ describe("krillioner scoring", () => {
       rub: 999_900,
       step: 1,
     });
+  });
+
+  it("pays new answers 1 000 000 from day 9 on, 500 000 when the judge finds them widely known", () => {
+    const day9 = { ...prompt, id: "d9r3" };
+    const plain = { canonical: "Достоевский", share: 0.0005, source: "llm", valid: true } as const;
+    const famous = { ...plain, share: 0.002 } as const;
+    const oldRarity2 = { ...plain, share: 0.0013 } as const;
+    const score = (p: Prompt, verdict: JudgeVerdict) =>
+      scoreAccepted({ listIndex: -1, mode: "rare", prompt: p, raw: "x", verdict });
+    expect(score(day9, plain)).toMatchObject({ rub: 1_000_000, step: 15 });
+    expect(score(day9, oldRarity2)).toMatchObject({ rub: 1_000_000, step: 15 });
+    expect(score(day9, famous)).toMatchObject({ rub: 500_000, step: 14 });
+    expect(score({ ...prompt, id: "d8r3" }, oldRarity2)).toMatchObject({ rub: 500_000, step: 14 });
+    expect(promptDay("d12c4")).toBe(12);
+    expect(promptDay("t1")).toBeNull();
+  });
+
+  it("groups list answers by what they paid, golden first, three per sum", () => {
+    const tiers = paidTiers(prompt, "rare");
+    expect(tiers[0]).toMatchObject({ rub: 1_000_000, step: 15 });
+    expect(tiers[0]?.answers[0]?.c).toBe("Гоголь");
+    expect(tiers.map((tier) => tier.step)).toEqual(
+      [...tiers.map((tier) => tier.step)].sort((a, b) => b - a),
+    );
+    const many = {
+      ...prompt,
+      answers: ["а", "б", "в", "г", "д"].map((c, i) => ({ a: [], c, s: 0.3 - i * 0.01 })),
+    };
+    const [top] = paidTiers({ ...many, golden: null }, "rare");
+    expect(top?.answers.map((answer) => answer.c)).toEqual(["а", "б", "в"]);
+    expect(top?.more).toBe(2);
+    expect(paidTiers(prompt, "common")[0]).toMatchObject({ rub: 0, step: 15 });
   });
 
   it("gives step 1 when the judge fails", () => {

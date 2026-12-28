@@ -13,12 +13,14 @@ import {
   formatShare,
   goldenLabel,
   isRevealed,
+  KIND_SCALE_DAY,
   ladderRunMs,
   listIndexOf,
   matchAnswer,
   MAX_LENGTH,
   nextPrompt,
   normalise,
+  promptDay,
   PROMPT_SECONDS,
   promptWords,
   rarestAnswers,
@@ -57,6 +59,11 @@ const RU_WORDS = {
   long: "Слишком длинный ответ",
   missed: "Можно было",
   newAnswer: "Этого ответа нет в нашем списке",
+  newKind:
+    "Этого ответа нет в нашем списке, судья его засчитал. Новые верные ответы приносят миллион",
+  newFamous: "Этого ответа нет в нашем списке, но судья счёл его общеизвестным: полмиллиона",
+  goldenWin: "Это золотой ответ задания: он всегда приносит миллион",
+  millionRule: "Миллион дают ответы, которые называют реже 0,1% игроков, и золотой ответ",
   short: "Слишком короткий ответ",
   submit: "OK",
   timeLeft: "Осталось времени",
@@ -84,6 +91,11 @@ const EN_WORDS: Words = {
   long: "Answer too long",
   missed: "Could have said",
   newAnswer: "This answer is not on our list",
+  newKind:
+    "This answer is not on our list; the judge accepted it. New valid answers win the million",
+  newFamous: "This answer is not on our list, but the judge found it widely known: half a million",
+  goldenWin: "This is the golden answer: it always wins the million",
+  millionRule: "The million goes to answers under 0.1% of players give, and to the golden one",
   short: "Answer too short",
   submit: "OK",
   timeLeft: "Time left",
@@ -201,13 +213,22 @@ function Reveal(props: {
   const sign: "+" | "-" = mode === "rare" ? "+" : "-";
   const golden = goldenLabel(prompt, lang);
   const label = canonicalLabel(prompt, done.canonical, lang);
+  // Why this sum (JUDGE_FIX_PLAN § 4.1, Amal 2026-12-28): the rare mode says where the million is.
+  const kind = (promptDay(prompt.id) ?? 0) >= KIND_SCALE_DAY;
   let shareLine = "";
+  let ruleLine = "";
   if (done.source === "fallback") {
     shareLine = words.fallback;
+  } else if (mode === "rare" && done.golden) {
+    shareLine = words.goldenWin;
   } else if (done.share !== null && listed) {
     shareLine = words.share(formatShare(done.share, lang));
+    ruleLine = mode === "rare" && done.step < TOP_STEP ? words.millionRule : "";
   } else if (done.source !== "timeout") {
     shareLine = words.newAnswer;
+    if (mode === "rare" && kind) {
+      shareLine = done.step === TOP_STEP ? words.newKind : words.newFamous;
+    }
   }
   // The row shows the list (or judge) form; what was typed stays visible when it differs (BUILD_SPEC § 3).
   const typed =
@@ -230,6 +251,7 @@ function Reveal(props: {
           </p>
         )}
         {shareLine === "" ? null : <p className="pb-body">{shareLine}</p>}
+        {ruleLine === "" ? null : <p className="pb-body pb-muted">{ruleLine}</p>}
         {done.note === undefined ? null : (
           <p className="pb-body pb-muted">
             {words.judge}: {done.note}
@@ -542,18 +564,18 @@ export function Play(props: PlayProps): ReactElement {
         </>
       ) : shown ? (
         <Reveal
-            mode={mode}
-            prompt={prompt}
-            done={done}
-            bank={bank}
-            before={bankOf(mode, state.answers.slice(0, state.qi))}
-            lang={lang}
-          >
-            <div className="kr-row">
-              <button ref={next} type="button" className="pb-btn pb-btn--primary" onClick={advance}>
-                {last ? words.finish : words.continue}
-              </button>
-            </div>
+          mode={mode}
+          prompt={prompt}
+          done={done}
+          bank={bank}
+          before={bankOf(mode, state.answers.slice(0, state.qi))}
+          lang={lang}
+        >
+          <div className="kr-row">
+            <button ref={next} type="button" className="pb-btn pb-btn--primary" onClick={advance}>
+              {last ? words.finish : words.continue}
+            </button>
+          </div>
         </Reveal>
       ) : null}
     </section>

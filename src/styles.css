@@ -4520,6 +4520,23 @@ a.kr-devlog__tag:hover {
 .kr-krill-note {
   margin: 0;
 }
+.kr-krill-paid summary {
+  cursor: pointer;
+}
+.kr-krill-paid__prompt {
+  margin-top: var(--pb-space-3);
+}
+.kr-krill-paid__prompt p {
+  margin: 0;
+}
+.kr-krill-paid__list {
+  margin: var(--pb-space-1) 0 0;
+  padding-left: var(--pb-space-4);
+}
+.kr-krill-paid__sum {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .kr-krill-warning {
   margin: 0;
   padding: var(--pb-space-2) var(--pb-space-3);

@@ -51,6 +51,40 @@ export const MISS_LOSS = 1_000_000;
  * the judge rates such an answer's rarity 1..3, which the Worker turns into steps 13..15 (250 000 / 500 000 / 1 000 000).
  */
 export const NEW_ANSWER_CAP = 0.002;
+/**
+ * First day of the kind scale (Amal 2026-12-28: «делай для нового дня (29 декабря)»; JUDGE_FIX_PLAN.md § 2.A). From this day
+ * a valid answer outside the list wins the million unless the judge flags it as widely known; then 500 000. Days before
+ * keep the old steps 13..15, so archive results stay comparable.
+ */
+export const KIND_SCALE_DAY = 9;
+/** The Worker sends share 0.002 for an answer the judge finds widely known (or rarity 1 in old cache rows), less otherwise. */
+const FAMOUS_SHARE = 0.0015;
+
+/**
+ * Day of a prompt from its id (`d9r3` is day 9), or null for ids of another shape.
+ *
+ * @param id - Prompt id.
+ * @returns Day number or null.
+ */
+export function promptDay(id: string): number | null {
+  const match = /^d(\d+)[rc]\d+$/.exec(id);
+  return match === null ? null : Number(match[1]);
+}
+
+/**
+ * Step of a valid answer outside the list in the rare mode.
+ *
+ * @param promptId - Prompt id; picks the kind scale from KIND_SCALE_DAY on.
+ * @param share - Share the judge sent, already capped at NEW_ANSWER_CAP.
+ * @returns Step: 14 or 15 on the kind scale, 13..15 before it.
+ */
+export function newAnswerStep(promptId: string, share: number): number {
+  const day = promptDay(promptId);
+  if (day !== null && day >= KIND_SCALE_DAY) {
+    return share > FAMOUS_SHARE ? TOP_STEP - 1 : TOP_STEP;
+  }
+  return rareStep(share);
+}
 /** Shortest and longest answer after normalisation (DESIGN § 5.1 step 1). */
 export const MIN_LENGTH = 2;
 export const MAX_LENGTH = 60;
@@ -605,6 +639,54 @@ export function commonStep(share: number, shares: ReadonlyArray<number>): number
   return Math.max(1, TOP_STEP - above);
 }
 
+/** How many answers each sum shows after the game (Amal 2026-12-28: «топ-3 по каждой из позиций»). */
+export const PAID_TOP = 3;
+
+/** One sum of the list after the game: the list answers that win (or lose) it, the golden and the commonest first. */
+export interface PaidTier {
+  step: number;
+  rub: number;
+  answers: ReadonlyArray<ListAnswer>;
+  /** How many more list answers pay the same. */
+  more: number;
+}
+
+/**
+ * What each list answer of a prompt paid, grouped by sum, the best sum first (JUDGE_FIX_PLAN § 4.2; Amal 2026-12-28).
+ *
+ * @param prompt - The prompt.
+ * @param mode - The mode: rare sums are wins, common ones losses.
+ * @param limit - Answers shown per sum.
+ * @returns Tiers from step 15 down.
+ */
+export function paidTiers(prompt: Readonly<Prompt>, mode: Mode, limit = PAID_TOP): Array<PaidTier> {
+  const shares = prompt.answers.map((answer) => answer.s);
+  const goldenKey = prompt.golden === null ? "" : normalise(prompt.golden.c);
+  const isGolden = (answer: Readonly<ListAnswer>): boolean =>
+    mode === "rare" && goldenKey !== "" && normalise(answer.c) === goldenKey;
+  const byStep = new Map<number, Array<ListAnswer>>();
+  for (const answer of prompt.answers) {
+    let step = mode === "rare" ? rareStep(answer.s) : commonStep(answer.s, shares);
+    if (isGolden(answer)) {
+      step = TOP_STEP;
+    }
+    byStep.set(step, [...(byStep.get(step) ?? []), answer]);
+  }
+  return [...byStep.entries()]
+    .sort((left, right) => right[0] - left[0])
+    .map(([step, answers]) => {
+      const sorted = [...answers].sort(
+        (left, right) => Number(isGolden(right)) - Number(isGolden(left)) || right.s - left.s,
+      );
+      return {
+        answers: sorted.slice(0, limit),
+        more: Math.max(0, sorted.length - limit),
+        rub: mode === "rare" ? rareMoney(step) : commonLoss(step),
+        step,
+      };
+    });
+}
+
 /**
  * Roubles a step wins in the rare mode.
  *
@@ -727,7 +809,7 @@ export function scoreAccepted(input: {
     return { ...close(1, verdict?.share ?? null, canonical, source), ...note };
   }
   const share = Math.min(verdict?.share ?? NEW_ANSWER_CAP, NEW_ANSWER_CAP);
-  return { ...close(rareStep(share), share, canonical, source), ...note };
+  return { ...close(newAnswerStep(prompt.id, share), share, canonical, source), ...note };
 }
 
 /**
