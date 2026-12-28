@@ -31,6 +31,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-29",
+    games: ["krillioner"],
+    id: "krillioner-kind-judge",
+    text: "Спасибо всем, кто писал про судью криллионера! С 29 декабря новый верный ответ, которого нет в нашем списке, приносит миллион; полмиллиона, только если судья сочтёт его общеизвестным. Судья больше не подсказывает правильные ответы в пояснениях, на карточке видно, откуда сумма, а после игры можно посмотреть, сколько давал каждый ответ из списка. Прошлые результаты не пересчитываем: простите тех, кому раньше недодали за редкий ответ.",
+    en: "Thanks to everyone who wrote about the Krillioner judge! From 29 December a new valid answer that is not on our list wins the million; half a million only if the judge finds it widely known. The judge no longer hints at right answers in its explanations, the card shows where the sum comes from, and after the game you can see what each answer on our list paid. Past results stay as they were: sorry to those who got less than they deserved for a rare answer.",
+  },
+  {
     date: "2026-12-28",
     games: ["akari", "kakuro", "nurikabe", "star-battle", "troix"],
     id: "board-hints",
