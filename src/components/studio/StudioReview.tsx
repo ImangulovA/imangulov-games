@@ -9,11 +9,13 @@ import {
   MARK_LABEL,
   MARKS,
   MAX_COMMENT,
+  STUDIO_GAMES,
   countMarks,
   fetchMarks,
   fetchPack,
   fetchPacks,
   markKey,
+  pickDay,
   saveMark,
   splitAnswer,
 } from "@/lib/studio/review";
@@ -142,7 +144,11 @@ function ReviewRow(props: {
   const value = store.marks.get(key) ?? EMPTY;
   const { main, variants } = splitAnswer(props.answer);
   const marked = value.mark !== "" && value.mark !== "ok";
-  const className = ["st-row", props.reserve === true && "st-row--reserve", marked && "st-row--marked"]
+  const className = [
+    "st-row",
+    props.reserve === true && "st-row--reserve",
+    marked && "st-row--marked",
+  ]
     .filter((each) => each !== false)
     .join(" ");
   return (
@@ -186,8 +192,10 @@ function ReviewRow(props: {
 
 function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle }): ReactElement {
   const { store, day, puzzle } = props;
-  const facts = [puzzle.engine, puzzle.section, `сложность ${String(puzzle.difficulty)}`, puzzle.mode]
-    .filter((each) => each !== undefined)
+  const difficulty =
+    puzzle.difficulty === "" ? undefined : `сложность ${String(puzzle.difficulty)}`;
+  const facts = [puzzle.engine, puzzle.section, difficulty, puzzle.mode]
+    .filter((each) => each !== undefined && each !== "")
     .join(" · ");
   const row = (item: string): RowKey => ({ day, item, puzzle: puzzle.id });
   return (
@@ -239,6 +247,7 @@ function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle })
                 task={each.task}
                 answer={each.answer}
                 image={each.image}
+                note={each.note}
               />
             ))}
             {puzzle.reserve.map((each) => (
@@ -260,11 +269,66 @@ function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle })
   );
 }
 
-function PackView(props: { pack: ReviewPack; store: Store }): ReactElement {
-  const { pack, store } = props;
+function GameLink(props: { game: string; day: number }): ReactElement | null {
+  const route = STUDIO_GAMES.find((each) => each.id === props.game)?.route;
+  if (route === undefined) {
+    return null;
+  }
+  return (
+    <Link className="st-note" to={route} search={{ day: props.day }}>
+      в игре
+    </Link>
+  );
+}
+
+function DayTabs(props: {
+  pack: ReviewPack;
+  shown: number | undefined;
+  onPick: (day: number) => void;
+}): ReactElement | null {
+  const { pack, shown, onPick } = props;
+  const tabs = pack.days.map((each) => ({
+    day: each.day,
+    label: `${String(each.day)} · ${each.date.slice(0, 5)}`,
+  }));
+  if (pack.candidates.length > 0 || pack.supply.length > 0) {
+    tabs.push({ day: CANDIDATE_DAY, label: "кандидаты и запас" });
+  }
+  if (tabs.length < 2) {
+    return null;
+  }
+  return (
+    <nav className="st-tabs" aria-label="Дни пакета">
+      {tabs.map((each) => (
+        <button
+          key={each.day}
+          type="button"
+          className="st-tab"
+          aria-current={each.day === shown ? "page" : undefined}
+          onClick={() => {
+            onPick(each.day);
+          }}
+        >
+          {each.label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function PackView(props: {
+  game: string;
+  pack: ReviewPack;
+  store: Store;
+  day: number | undefined;
+  onPickDay: (day: number) => void;
+}): ReactElement {
+  const { game, pack, store, onPickDay } = props;
   const { flagged, touched } = countMarks(store.marks);
   const saving = [...store.saves.values()].filter((each) => each === "saving").length;
   const failed = [...store.saves.values()].filter((each) => each === "error").length;
+  const shown = pickDay(pack, props.day);
+  const day = pack.days.find((each) => each.day === shown);
   return (
     <>
       <p className="st-status" aria-live="polite">
@@ -273,23 +337,21 @@ function PackView(props: { pack: ReviewPack; store: Store }): ReactElement {
         {failed > 0 ? ` Не сохранилось: ${String(failed)}, проверьте сеть и повторите.` : ""}
       </p>
       <p className="st-note">
-        Оценки: {MARKS.map((each) => `${each} ${MARK_LABEL[each]}`).join("; ")}. Повторное нажатие снимает оценку;
-        комментарий сохраняется сам.
+        Оценки: {MARKS.map((each) => `${each} ${MARK_LABEL[each]}`).join("; ")}. Повторное нажатие
+        снимает оценку; комментарий сохраняется сам.
       </p>
-      {pack.days.map((day) => (
+      <DayTabs pack={pack} shown={shown} onPick={onPickDay} />
+      {day === undefined ? null : (
         <section key={day.day} className="st-day">
           <h2 className="st-day__title">
-            День {day.day}, {day.date}{" "}
-            <Link className="st-note" to="/krugozor" search={{ day: day.day }}>
-              в игре
-            </Link>
+            День {day.day}, {day.date} <GameLink game={game} day={day.day} />
           </h2>
           {day.puzzles.map((puzzle) => (
             <PuzzleBlock key={puzzle.id} store={store} day={day.day} puzzle={puzzle} />
           ))}
         </section>
-      ))}
-      {pack.candidates.length > 0 ? (
+      )}
+      {shown === CANDIDATE_DAY && pack.candidates.length > 0 ? (
         <section className="st-day">
           <h2 className="st-day__title">Кандидаты (не в расписании)</h2>
           {pack.candidates.map((puzzle) => (
@@ -297,7 +359,7 @@ function PackView(props: { pack: ReviewPack; store: Store }): ReactElement {
           ))}
         </section>
       ) : null}
-      {pack.supply.length > 0 ? (
+      {shown === CANDIDATE_DAY && pack.supply.length > 0 ? (
         <section className="st-day">
           <h2 className="st-day__title">Запас</h2>
           {pack.supply.map((each) => (
@@ -321,15 +383,17 @@ type Loaded =
  * Owner's review table of one game's content pack: a mark and a comment per row, saved to the
  * accounts API as they are made.
  *
- * @param props - Game id and, optionally, the pack to open (else the newest).
+ * @param props - Game id and, optionally, the pack to open (else the newest) and its day (else the first).
  * @returns The page.
  */
 export function StudioReview(props: {
   game: string;
   packId: string | undefined;
+  day: number | undefined;
   onPickPack: (id: string) => void;
+  onPickDay: (pack: string, day: number) => void;
 }): ReactElement {
-  const { game, packId, onPickPack } = props;
+  const { game, packId, day, onPickPack, onPickDay } = props;
   const account = useAccount();
   const admin = account.user?.admin === true;
   const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
@@ -404,7 +468,11 @@ export function StudioReview(props: {
   } else if (loaded.kind === "error") {
     body = <p className="pb-body">{ERROR_TEXT[loaded.error]}</p>;
   } else if (loaded.kind === "empty") {
-    body = <p className="pb-body">Пакетов на ревью пока нет: соберите их скриптом review_pack.py --upload.</p>;
+    body = (
+      <p className="pb-body">
+        Пакетов на ревью пока нет: соберите их скриптом review_pack.py --upload.
+      </p>
+    );
   } else if (loaded.kind === "ok") {
     body = (
       <>
@@ -427,7 +495,15 @@ export function StudioReview(props: {
         ) : (
           <p className="st-note">Пакет {loaded.pack.id}</p>
         )}
-        <PackView pack={loaded.pack} store={{ marks, save, saves }} />
+        <PackView
+          game={game}
+          pack={loaded.pack}
+          store={{ marks, save, saves }}
+          day={day}
+          onPickDay={(next) => {
+            onPickDay(loaded.pack.id, next);
+          }}
+        />
       </>
     );
   }
@@ -439,7 +515,22 @@ export function StudioReview(props: {
           <Link className="kr-link" to="/">
             ← Все игры
           </Link>
-          <h1 className="pb-title">Ревью: {game}</h1>
+          <h1 className="pb-title">
+            Ревью: {STUDIO_GAMES.find((each) => each.id === game)?.name ?? game}
+          </h1>
+          <nav className="st-tabs" aria-label="Игры">
+            {STUDIO_GAMES.map((each) => (
+              <Link
+                key={each.id}
+                className="st-tab"
+                to="/studio/$game"
+                params={{ game: each.id }}
+                aria-current={each.id === game ? "page" : undefined}
+              >
+                {each.name}
+              </Link>
+            ))}
+          </nav>
         </header>
         <main id="main" className="st-main" tabIndex={-1}>
           {body}

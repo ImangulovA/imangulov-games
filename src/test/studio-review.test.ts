@@ -2,12 +2,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import {
+  CANDIDATE_DAY,
   asMark,
   countMarks,
   fetchMarks,
   fetchPack,
   fetchPacks,
   markKey,
+  pickDay,
   saveMark,
   splitAnswer,
 } from "@/lib/studio/review";
@@ -16,7 +18,10 @@ const jsonSchema = z.json();
 type ApiBody = z.infer<typeof jsonSchema>;
 
 function reply(status: number, body: ApiBody): Response {
-  return new Response(JSON.stringify(body), { headers: { "content-type": "application/json" }, status });
+  return new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json" },
+    status,
+  });
 }
 
 const PACK = {
@@ -52,10 +57,29 @@ afterEach(() => {
 
 describe("studio review data", () => {
   it("splits answers and recognises marks", () => {
-    expect(splitAnswer("такса|таксик| такс")).toEqual({ main: "такса", variants: ["таксик", "такс"] });
+    expect(splitAnswer("такса|таксик| такс")).toEqual({
+      main: "такса",
+      variants: ["таксик", "такс"],
+    });
     expect(splitAnswer("")).toEqual({ main: "", variants: [] });
     expect(asMark("в")).toBe("в");
     expect(asMark("bogus")).toBe("");
+  });
+
+  it("picks the day to show: asked for, candidates, else the first", () => {
+    const days = [
+      { date: "01.01.2027", day: 27, puzzles: [] },
+      { date: "02.01.2027", day: 28, puzzles: [] },
+    ];
+    const plain = { candidates: [], days, supply: [] };
+    expect(pickDay(plain)).toBe(27);
+    expect(pickDay(plain, 28)).toBe(28);
+    expect(pickDay(plain, 99)).toBe(27);
+    expect(pickDay(plain, CANDIDATE_DAY)).toBe(27);
+    const withSupply = { candidates: [], days, supply: ["Запас: 3 дня"] };
+    expect(pickDay(withSupply, CANDIDATE_DAY)).toBe(CANDIDATE_DAY);
+    expect(pickDay({ candidates: [], days: [], supply: [] }, 5)).toBeUndefined();
+    expect(pickDay({ candidates: [], days: [], supply: ["x"] })).toBe(CANDIDATE_DAY);
   });
 
   it("counts touched rows and rows that ask for a change", () => {
@@ -78,7 +102,11 @@ describe("studio review data", () => {
         return Promise.resolve(reply(200, { pack: PACK }));
       }
       return Promise.resolve(
-        reply(200, { marks: [{ comment: "c", day: 24, item: "r1", mark: "в", puzzle: "hits-2000s", updatedAt: 1 }] }),
+        reply(200, {
+          marks: [
+            { comment: "c", day: 24, item: "r1", mark: "в", puzzle: "hits-2000s", updatedAt: 1 },
+          ],
+        }),
       );
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -104,11 +132,13 @@ describe("studio review data", () => {
   });
 
   it("saves a mark with the CSRF header and reports failure", async () => {
-    const fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(reply(200, { ok: true, updatedAt: 1 })));
-    vi.stubGlobal("fetch", fetchMock);
-    await expect(saveMark("p", -1, "hits-2000s", "0", { comment: "весь пазл скучный", mark: "x" })).resolves.toBe(
-      true,
+    const fetchMock = vi.fn<typeof fetch>(() =>
+      Promise.resolve(reply(200, { ok: true, updatedAt: 1 })),
     );
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(
+      saveMark("p", -1, "hits-2000s", "0", { comment: "весь пазл скучный", mark: "x" }),
+    ).resolves.toBe(true);
     const [url, init] = fetchMock.mock.calls[0] ?? [];
     expect(url).toBe("/api/review");
     expect(init).toMatchObject({ headers: { "X-Acct": "1" }, method: "POST" });

@@ -23,6 +23,13 @@ export const MARK_LABEL: Readonly<Record<(typeof MARKS)[number], string>> = {
   в: "взять в основу",
 };
 
+/** Games with review packs, in the switcher's order; `route` is the game page that takes `?day=N`. */
+export const STUDIO_GAMES = [
+  { id: "krugozor", name: "Кругозор", route: "/krugozor" },
+  { id: "acrosstikh", name: "Акросстих", route: "/acrosstikh" },
+  { id: "krillioner", name: "Криллионер", route: "/krillioner" },
+] as const;
+
 /** Same cap as the server's MAX_COMMENT. */
 export const MAX_COMMENT = 2000;
 
@@ -33,6 +40,7 @@ const rowSchema = z.object({
   answer: z.string(),
   image: z.string().optional(),
   no: z.string(),
+  note: z.string().optional(),
   task: z.string(),
 });
 
@@ -70,6 +78,28 @@ export const packSchema = z.object({
 });
 
 export type ReviewPack = z.infer<typeof packSchema>;
+
+/**
+ * Which part of a pack to show: the day asked for if the pack has it, the candidates for
+ * CANDIDATE_DAY if there are any (or a supply list), else the first day.
+ *
+ * @param pack - The pack.
+ * @param day - Day from the address, if any.
+ * @returns A day number of the pack, CANDIDATE_DAY, or undefined for a pack with nothing in it.
+ */
+export function pickDay(
+  pack: Pick<ReviewPack, "candidates" | "days" | "supply">,
+  day?: number,
+): number | undefined {
+  const extra = pack.candidates.length > 0 || pack.supply.length > 0;
+  if (day === CANDIDATE_DAY && extra) {
+    return CANDIDATE_DAY;
+  }
+  if (day !== undefined && pack.days.some((each) => each.day === day)) {
+    return day;
+  }
+  return pack.days[0]?.day ?? (extra ? CANDIDATE_DAY : undefined);
+}
 export type ReviewPuzzle = z.infer<typeof puzzleSchema>;
 
 const markSchema = z.object({
@@ -212,7 +242,10 @@ export async function fetchMarks(pack: string): Promise<Read<Map<string, ReviewM
   }
   const out = new Map<string, ReviewMark>();
   for (const each of parsed.data.marks) {
-    out.set(markKey(each.day, each.puzzle, each.item), { comment: each.comment, mark: asMark(each.mark) });
+    out.set(markKey(each.day, each.puzzle, each.item), {
+      comment: each.comment,
+      mark: asMark(each.mark),
+    });
   }
   return { kind: "ok", value: out };
 }
