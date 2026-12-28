@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
@@ -10,6 +10,8 @@ import { Button } from "@/design-system/reading-room/Button";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
+import { helpOf, helpPenaltyMs, NO_HINTS_EMOJI, tookHints } from "@/lib/games/board-help";
+import { kakuroHints } from "@/lib/games/board-hints";
 import { gameDayQuery } from "@/lib/games/day-data";
 import {
   enterDigit,
@@ -30,12 +32,13 @@ import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { kakuroCard } from "@/lib/share-image/boards";
 
+import { HintBar, HintPick, useHintedBoard } from "./BoardHelp";
+import type { HintedBoard } from "./BoardHelp";
 import { DigitPad, KakuroGrid, keyIsElsewhere } from "./KakuroGrid";
 import { kakuroWords } from "./words";
 import type { KakuroWords } from "./words";
 
 const GAME = hubGame("kakuro");
-const MAX_HISTORY = 200;
 
 const ARROWS = new Map<string, readonly [number, number]>([
   ["ArrowDown", [1, 0]],
@@ -51,6 +54,8 @@ interface PlayProps {
   state: KakuroState;
   words: KakuroWords;
   onChange: (update: (current: KakuroState) => KakuroState) => void;
+  /** The board's hints: picking a cell to open and the cells to mark. */
+  board: HintedBoard<KakuroState>;
 }
 
 /**
@@ -60,7 +65,7 @@ interface PlayProps {
  * @returns The board.
  */
 function Play(props: PlayProps): ReactElement {
-  const { day, state, words, onChange } = props;
+  const { day, state, words, onChange, board } = props;
   const [selected, setSelected] = useState<readonly [number, number] | null>(() =>
     firstWhite(day.cells),
   );
@@ -115,18 +120,21 @@ function Play(props: PlayProps): ReactElement {
 
   return (
     <>
-      <KakuroGrid
-        cells={day.cells}
-        vals={state.vals}
-        marks={state.marks}
-        selected={selected}
-        bad={bad}
-        locked={false}
-        words={words}
-        onSelect={(row, col) => {
-          setSelected([row, col]);
-        }}
-      />
+      <HintPick board={board}>
+        <KakuroGrid
+          cells={day.cells}
+          vals={state.vals}
+          marks={state.marks}
+          selected={selected}
+          bad={bad}
+          locked={false}
+          words={words}
+          onSelect={(row, col) => {
+            setSelected([row, col]);
+          }}
+          hints={board.cells}
+        />
+      </HintPick>
       <DigitPad
         words={words}
         pencil={pencil}
@@ -157,40 +165,34 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("kakuro", store.day ?? 0, kakuroDaySchema),
     enabled: store.day !== null,
   });
-  const [history, setHistory] = useState<Array<KakuroState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const day = query.data;
   let state: KakuroState | null = null;
   if (day !== undefined) {
     state = store.state !== null && fitsDay(store.state, day) ? store.state : newKakuroState(day);
   }
-  const latest = useRef(state);
-
-  useEffect(() => {
-    latest.current = state;
+  const rules = useMemo(() => (day === undefined ? null : kakuroHints(day)), [day]);
+  const board = useHintedBoard<KakuroState>({
+    commit: (next) => {
+      if (day === undefined) {
+        return;
+      }
+      store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day, helpOf(next)) : undefined);
+      if (next.done) {
+        setAnnouncement(words.solvedSay);
+        // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+        mascotReact("kakuro", "win");
+      }
+    },
+    dayIndex: store.day,
+    lang,
+    rules,
+    settle: (moved) =>
+      day === undefined ? moved : { ...moved, done: isKakuroSolved(day.cells, moved.vals) },
+    state,
   });
-
-  const change = (update: (current: KakuroState) => KakuroState, snapshot: boolean): void => {
-    const current = latest.current;
-    if (current === null || day === undefined || current.done) {
-      return;
-    }
-    const moved = update(current);
-    if (moved === current) {
-      return;
-    }
-    const next = { ...moved, done: isKakuroSolved(day.cells, moved.vals) };
-    if (snapshot) {
-      setHistory((past) => [...past, current].slice(-MAX_HISTORY));
-    }
-    latest.current = next;
-    store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
-    if (next.done) {
-      setAnnouncement(words.solvedSay);
-      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
-      mascotReact("kakuro", "win");
-    }
-  };
+  const { change } = board;
+  const help = state === null ? helpOf({ done: false }) : helpOf(state);
 
   let body: ReactNode = (
     <p className="pb-body" role="status">
@@ -224,9 +226,9 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
             <ShareButton
               text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
-                  badge: "🔢✅",
+                  badge: tookHints(help) ? "🔢✅" : `🔢✅${NO_HINTS_EMOJI}`,
                   day: dayIndex,
-                  elapsedMs,
+                  elapsedMs: elapsedMs + helpPenaltyMs(help),
                   leading,
                   topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
@@ -241,7 +243,7 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
             />
             <ShareImage
               card={({ elapsedMs, leading }) =>
-                kakuroCard({ day, dayIndex, elapsedMs, lang, leading })
+                kakuroCard({ day, dayIndex, elapsedMs: elapsedMs + helpPenaltyMs(help), lang, leading })
               }
               gameColor={GAME.color}
               lang={lang}
@@ -259,20 +261,10 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
               onChange={(update) => {
                 change(update, true);
               }}
+              board={board}
             />
             <div className="kr-row" role="group" aria-label={words.tools}>
-              <Button
-                variant="ghost"
-                disabled={history.length === 0}
-                onClick={() => {
-                  const previous = history.at(-1);
-                  if (previous !== undefined) {
-                    setHistory(history.slice(0, -1));
-                    latest.current = previous;
-                    store.save(previous);
-                  }
-                }}
-              >
+              <Button variant="ghost" disabled={!board.canUndo} onClick={board.undo}>
                 {words.undo}
               </Button>
               <Button
@@ -284,6 +276,7 @@ export function Kakuro(props: { requestedDay?: number }): ReactElement {
                 {words.reset}
               </Button>
             </div>
+            <HintBar board={board} />
           </>
         )}
       </>

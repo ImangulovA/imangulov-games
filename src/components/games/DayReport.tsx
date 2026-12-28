@@ -5,7 +5,7 @@ import { useAccount } from "@/hooks/use-account";
 import { useDayPlace } from "@/hooks/use-results";
 import { formatPlayTime } from "@/lib/game/timer";
 import { readLegacyDay } from "@/lib/legacy/storage";
-import { dayResultOf } from "@/lib/results/games";
+import { dayPenaltyMs, dayResultOf } from "@/lib/results/games";
 import { placeLine } from "@/lib/results/lead";
 import type { ResultsGame } from "@/lib/results/games";
 
@@ -57,17 +57,23 @@ export function DayReport(props: DayReportProps): ReactElement {
   const { spec, day, elapsedMs, route, isToday } = props;
   const english = (props.lang ?? spec.lang) === "en";
   const owner = useAccount().user?.admin === true;
-  const place = useDayPlace(
-    spec.legacyId,
-    day,
-    dayResultOf(spec, readLegacyDay(spec.legacyId, day)),
-  );
+  const record = readLegacyDay(spec.legacyId, day);
+  const place = useDayPlace(spec.legacyId, day, dayResultOf(spec, record));
+  const penaltyMs = dayPenaltyMs(spec, record);
   const placeText = place === null ? null : placeLine(place, english, ordinal);
   return (
     <>
       {elapsedMs > 0 ? (
         <p className="kr-streak">
           {english ? "Time" : "Время"}: <strong>{formatPlayTime(elapsedMs)}</strong>
+          {penaltyMs > 0 ? (
+            <>
+              {" · "}
+              {english ? "hints" : "подсказки"}: +{formatPlayTime(penaltyMs)}
+              {" · "}
+              {english ? "Total" : "Итог"}: <strong>{formatPlayTime(elapsedMs + penaltyMs)}</strong>
+            </>
+          ) : null}
         </p>
       ) : null}
       {placeText !== null || (owner && route !== null) ? (

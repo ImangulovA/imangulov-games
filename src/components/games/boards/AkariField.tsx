@@ -8,6 +8,9 @@ import { akariView, clueAt, isWhite } from "@/lib/games/akari";
 import type { AkariGrid, ClueStatus } from "@/lib/games/akari";
 import { cellKey } from "@/lib/games/train-tracks";
 
+import { hintClass, hintLabel } from "./BoardHelp";
+import type { CellHints } from "./BoardHelp";
+
 const LONG_PRESS_MS = 450;
 
 /** Words the field reads out for screen readers. */
@@ -59,8 +62,10 @@ export function AkariField(props: {
   disabled?: boolean;
   onTap: (key: string) => void;
   onDot: (key: string) => void;
+  /** Cells a check found wrong and cells opened by a hint. */
+  hints?: CellHints;
 }): ReactElement {
-  const { grid, bulbs, dots, words, quiet = false, disabled = false, onTap, onDot } = props;
+  const { grid, bulbs, dots, words, quiet = false, disabled = false, onTap, onDot, hints } = props;
   const box = useRef<HTMLDivElement>(null);
   // A long press on a touch screen puts a dot, as in Star Battle: Safari on iPhone sends no context menu for it.
   const touch = useRef(false);
@@ -184,10 +189,11 @@ export function AkariField(props: {
                 "kr-cell kr-akari__cell",
                 lit && "kr-akari__cell--lit",
                 conflict && "kr-akari__cell--conflict",
+                hintClass(hints, id),
               )}
               data-row={row}
               data-col={col}
-              aria-label={words.cell(row + 1, col + 1, content)}
+              aria-label={words.cell(row + 1, col + 1, `${content}${hintLabel(hints, id)}`)}
               aria-disabled={disabled}
               onPointerDown={(event) => {
                 down(event, id);

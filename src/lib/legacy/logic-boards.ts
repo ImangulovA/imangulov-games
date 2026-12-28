@@ -1,5 +1,7 @@
 import type { z } from "zod";
 
+import { helpResult, NO_HELP } from "@/lib/games/board-help";
+import type { BoardHelp } from "@/lib/games/board-help";
 import { akariStateSchema } from "@/lib/games/akari";
 import { kakuroStateSchema } from "@/lib/games/kakuro";
 import { nurikabeStateSchema } from "@/lib/games/nurikabe";
@@ -49,16 +51,23 @@ interface BoardDay {
 }
 
 /**
- * Builds the result blob of a solved day (without `ms`): `{ won, tier, size }`, as troix. These games have no
- * giving up, so a finished day is always won; the table ranks them by time only.
+ * Builds the result blob of a solved day (without `ms`): `{ won, tier, size }`, as troix, plus `checks` and `opens`
+ * when hints were taken (`src/lib/games/board-help.ts`). These games have no giving up, so a finished day is always
+ * won; the table ranks them by time plus the hints' cost.
  *
  * @param day - The day played.
+ * @param help - The hints taken; none when left out.
  * @returns The result blob.
  */
-export function boardLegacyResult(day: Readonly<BoardDay>): LegacyJson {
+export function boardLegacyResult(day: Readonly<BoardDay>, help?: Readonly<BoardHelp>): LegacyJson {
   const rows = day.rows ?? day.size ?? 0;
   const cols = day.cols ?? day.size ?? 0;
-  return { size: `${String(rows)}×${String(cols)}`, tier: day.difficulty, won: true };
+  return {
+    size: `${String(rows)}×${String(cols)}`,
+    tier: day.difficulty,
+    won: true,
+    ...helpResult(help ?? NO_HELP),
+  };
 }
 
 export const akariLegacy = boardLegacy("akari", akariStateSchema);

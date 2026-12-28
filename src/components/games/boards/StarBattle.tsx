@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
@@ -10,6 +10,8 @@ import { Button } from "@/design-system/reading-room/Button";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
+import { helpOf, helpPenaltyMs, NO_HINTS_EMOJI, tookHints } from "@/lib/games/board-help";
+import { starHints } from "@/lib/games/board-hints";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { boardShareText, tierEmoji } from "@/lib/games/share-rows";
@@ -27,13 +29,13 @@ import type { StarDay, StarState } from "@/lib/games/star-battle";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { starsCard } from "@/lib/share-image/boards";
 
+import { HintBar, HintPick, useHintedBoard } from "./BoardHelp";
 import { StarGrid } from "./StarGrid";
 import type { StarInput } from "./StarGrid";
 import { starWords } from "./words";
 
 const GAME = hubGame("star-battle");
 const EMPTY: StarState = { done: false, marks: [] };
-const MAX_HISTORY = 200;
 
 /**
  * Star Battle of the day: two stars in every row, column and region, none touching.
@@ -50,32 +52,30 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("star-battle", store.day ?? 0, starDaySchema),
     enabled: store.day !== null,
   });
-  const [history, setHistory] = useState<Array<StarState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const day = query.data;
   const saved = store.state ?? EMPTY;
   const state = day !== undefined && saved.marks.length !== day.size ? newStarState(day) : saved;
-  const latest = useRef(state);
-
-  useEffect(() => {
-    latest.current = state;
+  const rules = useMemo(() => (day === undefined ? null : starHints(day)), [day]);
+  const board = useHintedBoard<StarState>({
+    commit: (next) => {
+      if (day === undefined) {
+        return;
+      }
+      store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day, helpOf(next)) : undefined);
+      if (next.done) {
+        setAnnouncement(words.solved);
+        // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+        mascotReact("star-battle", "win");
+      }
+    },
+    dayIndex: store.day,
+    lang,
+    rules,
+    state: day === undefined ? null : state,
   });
-
-  const change = (update: (current: StarState) => StarState): void => {
-    const current = latest.current;
-    const next = update(current);
-    if (next === current || day === undefined) {
-      return;
-    }
-    setHistory((past) => [...past, current].slice(-MAX_HISTORY));
-    latest.current = next;
-    store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
-    if (next.done) {
-      setAnnouncement(words.solved);
-      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
-      mascotReact("star-battle", "win");
-    }
-  };
+  const { change } = board;
+  const help = helpOf(state);
 
   const input = (puzzle: StarDay, row: number, col: number, kind: StarInput): void => {
     change((current) => {
@@ -103,7 +103,8 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
         ) : (
           <p className="pb-body">{words.intro}</p>
         )}
-        <StarGrid
+        <HintPick board={board}>
+          <StarGrid
           regions={day.regions}
           marks={state.marks}
           bad={check.bad}
@@ -115,15 +116,17 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
           onInput={(row, col, kind) => {
             input(day, row, col, kind);
           }}
+          hints={board.cells}
         />
+        </HintPick>
         {state.done ? (
           <>
             <ShareButton
               text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
-                  badge: "⭐✅",
+                  badge: tookHints(help) ? "⭐✅" : `⭐✅${NO_HINTS_EMOJI}`,
                   day: dayIndex,
-                  elapsedMs,
+                  elapsedMs: elapsedMs + helpPenaltyMs(help),
                   leading,
                   topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
@@ -137,7 +140,7 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => starsCard({ day, dayIndex, elapsedMs, lang, leading })}
+              card={({ elapsedMs, leading }) => starsCard({ day, dayIndex, elapsedMs: elapsedMs + helpPenaltyMs(help), lang, leading })}
               gameColor={GAME.color}
               lang={lang}
               onAnnounce={setAnnouncement}
@@ -148,18 +151,7 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
           <>
             <p className="pb-caption pb-muted">{words.hint}</p>
             <div className="kr-row" role="group" aria-label={words.tools}>
-              <Button
-                variant="ghost"
-                disabled={history.length === 0}
-                onClick={() => {
-                  const previous = history.at(-1);
-                  if (previous !== undefined) {
-                    setHistory(history.slice(0, -1));
-                    latest.current = previous;
-                    store.save(previous);
-                  }
-                }}
-              >
+              <Button variant="ghost" disabled={!board.canUndo} onClick={board.undo}>
                 {words.undo}
               </Button>
               <Button
@@ -171,6 +163,7 @@ export function StarBattle(props: { requestedDay?: number }): ReactElement {
                 {words.reset}
               </Button>
             </div>
+            <HintBar board={board} />
           </>
         )}
       </>

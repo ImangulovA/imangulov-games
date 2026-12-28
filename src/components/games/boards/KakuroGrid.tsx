@@ -7,6 +7,8 @@ import { cx } from "@/design-system/reading-room/cx";
 import { kakuroKey } from "@/lib/games/kakuro";
 import type { KakuroCells } from "@/lib/games/kakuro";
 
+import { hintClass, hintLabel } from "./BoardHelp";
+import type { CellHints } from "./BoardHelp";
 import type { KakuroWords } from "./words";
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -32,6 +34,8 @@ export interface KakuroGridProps {
   locked: boolean;
   words: KakuroWords;
   onSelect?: (row: number, col: number) => void;
+  /** Cells a check found wrong and cells opened by a hint. */
+  hints?: CellHints;
 }
 
 function cellLabel(props: KakuroGridProps, row: number, col: number): string {
@@ -47,7 +51,7 @@ function cellLabel(props: KakuroGridProps, row: number, col: number): string {
   }
   const given = props.given?.has(key) === true ? words.given : "";
   const bad = props.bad.has(key) ? words.conflict : "";
-  return `${words.cell(row + 1, col + 1, content)}${given}${bad}`;
+  return `${words.cell(row + 1, col + 1, content)}${given}${bad}${hintLabel(props.hints, key)}`;
 }
 
 /**
@@ -132,6 +136,7 @@ export function KakuroGrid(props: KakuroGridProps): ReactElement {
                   bad.has(key) && "kr-kcell--bad",
                   props.given?.has(key) === true && "kr-kcell--given",
                   props.probe?.has(key) === true && "kr-kcell--probe",
+                  hintClass(props.hints, key),
                 )}
                 aria-label={cellLabel(props, row, col)}
                 aria-pressed={isSelected}

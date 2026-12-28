@@ -198,6 +198,18 @@ function Row(props: {
   );
 }
 
+/**
+ * A caption of the score or of a column in the page's language: the game's English caption on an English page.
+ *
+ * @param spec - The game.
+ * @param words - Captions of the page.
+ * @param caption - The caption as stored (Russian for most games).
+ * @returns The caption to show.
+ */
+function captionOf(spec: Readonly<ResultsGame>, words: Readonly<ResultsWords>, caption: string): string {
+  return words.locale.startsWith("en") ? (spec.captionsEn?.[caption] ?? caption) : caption;
+}
+
 function colText(spec: Readonly<ResultsGame>, key: string, value: string | undefined): string {
   if (value === undefined) {
     return "";
@@ -227,12 +239,12 @@ export function ResultsDayTable(props: TableProps): ReactElement {
             <th scope="col">{words.player}</th>
             {spec.scoreLabel === null ? null : (
               <th scope="col" className="kr-table__num">
-                {spec.scoreLabel}
+                {captionOf(spec, words, spec.scoreLabel)}
               </th>
             )}
             {cols.map((key) => (
               <th key={key} scope="col" className="kr-table__num">
-                {key}
+                {captionOf(spec, words, key)}
               </th>
             ))}
             {spec.untimed === true ? null : (

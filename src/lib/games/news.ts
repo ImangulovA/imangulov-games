@@ -31,6 +31,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-28",
+    games: ["akari", "kakuro", "nurikabe", "star-battle", "troix"],
+    id: "board-hints",
+    text: "В логических паззлах появились подсказки. «Проверить» обводит клетки с ошибками и добавляет 1 минуту к времени, «Открыть клетку» показывает ответ в выбранной клетке и добавляет 3 минуты. Таблица дня считает итог: время плюс подсказки.",
+    en: "The logic puzzles now have hints. «Check» outlines the wrong cells and adds 1 minute to your time; «Open a cell» shows the answer in the cell you pick and adds 3 minutes. The daily leaderboard ranks by the total: time plus hints.",
+  },
+  {
     date: "2026-12-26",
     games: ["kotoryb"],
     id: "kotoryb-retired",

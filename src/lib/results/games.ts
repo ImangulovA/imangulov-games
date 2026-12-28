@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { LegacyRecord } from "@/lib/legacy/storage";
 import { formatPlayTime } from "@/lib/game/timer";
+import { penaltySeconds } from "@/lib/games/board-help";
 
 import type { DayResult, ResultRow } from "./client";
 
@@ -33,9 +34,14 @@ export interface ResultsGame {
   stats: { api: string; game: string } | null;
   /** Whether the game has no timer, so the table shows no time column (games-accounts `RANK` `time: false`). */
   untimed?: boolean;
+  /** Time the day's hints cost, added to the play time in the score; the end screen shows it. */
+  penaltyMs?: (result: Readonly<Blob>) => number;
+  /** English captions of the score and the columns, by their Russian caption, for the English pages. */
+  captionsEn?: Readonly<Record<string, string>>;
 }
 
 const blobSchema = z.looseObject({
+  checks: z.number().optional(),
   correct: z.number().optional(),
   flights: z.number().optional(),
   gaveUp: z.boolean().optional(),
@@ -44,6 +50,7 @@ const blobSchema = z.looseObject({
   hintsUsed: z.array(z.number()).optional(),
   marks: z.string().optional(),
   ms: z.number().nullable().optional(),
+  opens: z.number().optional(),
   orbs: z.number().optional(),
   order: z.array(z.number()).optional(),
   per: z.array(z.number()).optional(),
@@ -98,6 +105,38 @@ const marksCol = (caption: string) => (result: Readonly<Blob>) =>
   result.marks === undefined || result.marks === "" ? null : { [caption]: result.marks };
 const pointsOf = (result: Readonly<Blob>): number | null => result.score ?? null;
 
+/** Column of the logic boards' hints: checks + opened cells, «0» without hints. */
+export const BOARD_HINTS_COL = "Подсказки";
+
+/**
+ * A logic board (akari, kakuro, nurikabe, star-battle, troix): «Итог» is the play time plus the hints' cost
+ * (`src/lib/games/board-help.ts`: 1 min a check, 3 min an opened cell), stored negated so that higher is better, as
+ * the acrostic's; the server ranks by it (games-accounts `RANK`). Results posted before hints have no score; the server
+ * counts their time as their total.
+ *
+ * @param legacyId - The table's game key.
+ * @returns The game's results.
+ */
+const board = (legacyId: string): ResultsGame => ({
+  captionsEn: { [BOARD_HINTS_COL]: "Hints", Итог: "Total" },
+  colsOf: (result: Readonly<Blob>) => {
+    const checks = result.checks ?? 0;
+    const opens = result.opens ?? 0;
+    return { [BOARD_HINTS_COL]: checks + opens === 0 ? "0" : `${String(checks)}+${String(opens)}` };
+  },
+  formatScore: (score: number) => formatPlayTime(-score * SECOND),
+  lang: "ru",
+  legacyId,
+  outcomeOf: defaultOutcome,
+  penaltyMs: (result: Readonly<Blob>) => penaltySeconds(result.checks ?? 0, result.opens ?? 0) * SECOND,
+  scoreLabel: "Итог",
+  scoreOf: (result: Readonly<Blob>) =>
+    result.ms === undefined || result.ms === null
+      ? null
+      : -(Math.round(result.ms / SECOND) + penaltySeconds(result.checks ?? 0, result.opens ?? 0)),
+  stats: null,
+});
+
 const anagram = (legacyId: string, lang: "ru" | "en", statsGame: string): ResultsGame => ({
   colsOf: marksCol(lang === "en" ? "Hints" : "Подсказки"),
   formatScore: trimmed,
@@ -149,16 +188,7 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       },
       stats: null,
     },
-    akari: {
-      colsOf: () => null,
-      formatScore: String,
-      lang: "ru",
-      legacyId: "akari",
-      outcomeOf: defaultOutcome,
-      scoreLabel: null,
-      scoreOf: () => null,
-      stats: null,
-    },
+    akari: board("akari"),
     "anagram-daily": anagram("anagram", "en", "anagram-daily"),
     anagramma: anagram("ruanagram", "ru", "ru-anagram-daily"),
     battleships: {
@@ -200,26 +230,8 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
         result.won === true && result.flights !== undefined ? -result.flights : null,
       stats: null,
     },
-    nurikabe: {
-      colsOf: () => null,
-      formatScore: String,
-      lang: "ru",
-      legacyId: "nurikabe",
-      outcomeOf: defaultOutcome,
-      scoreLabel: null,
-      scoreOf: () => null,
-      stats: null,
-    },
-    kakuro: {
-      colsOf: () => null,
-      formatScore: String,
-      lang: "ru",
-      legacyId: "kakuro",
-      outcomeOf: defaultOutcome,
-      scoreLabel: null,
-      scoreOf: () => null,
-      stats: null,
-    },
+    nurikabe: board("nurikabe"),
+    kakuro: board("kakuro"),
     "train-tracks": {
       colsOf: () => null,
       formatScore: String,
@@ -230,27 +242,10 @@ export const RESULTS_GAMES: ReadonlyMap<string, ResultsGame> = new Map(
       scoreOf: () => null,
       stats: { api: "https://train-tracks-stats.ru-catfishing.workers.dev", game: "train-tracks" },
     },
-    troix: {
-      colsOf: () => null,
-      formatScore: String,
-      lang: "ru",
-      legacyId: "troix",
-      outcomeOf: defaultOutcome,
-      scoreLabel: null,
-      scoreOf: () => null,
-      stats: null,
-    },
-    // The logic boards (akari, kakuro, nurikabe, troix, star-battle): time only, record from `src/lib/legacy/logic-boards.ts`.
-    "star-battle": {
-      colsOf: () => null,
-      formatScore: String,
-      lang: "ru",
-      legacyId: "star-battle",
-      outcomeOf: defaultOutcome,
-      scoreLabel: null,
-      scoreOf: () => null,
-      stats: null,
-    },
+    troix: board("troix"),
+    // The logic boards (akari, kakuro, nurikabe, troix, star-battle): time plus hints, record from
+    // `src/lib/legacy/logic-boards.ts`.
+    "star-battle": board("star-battle"),
   } satisfies Record<string, ResultsGame>),
 );
 
@@ -291,6 +286,22 @@ export function dayResultOf(
     outcome: spec.outcomeOf(blob),
     score: score !== null && Number.isFinite(score) ? score : null,
   };
+}
+
+/**
+ * Time the hints of a finished day cost, as {@link ResultsGame.penaltyMs} counts it: 0 for a game without hints, a day
+ * not finished or a day played without them.
+ *
+ * @param spec - The game.
+ * @param record - The day's record.
+ * @returns The cost in ms.
+ */
+export function dayPenaltyMs(spec: Readonly<ResultsGame>, record: Readonly<LegacyRecord> | null): number {
+  if (spec.penaltyMs === undefined || record?.finished !== true) {
+    return 0;
+  }
+  const blob = blobOf(record.result);
+  return blob === null ? 0 : spec.penaltyMs(blob);
 }
 
 /**

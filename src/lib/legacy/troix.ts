@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { boardHelpSchema, helpOf, helpResult } from "@/lib/games/board-help";
+import type { BoardHelp } from "@/lib/games/board-help";
 import { troixStateSchema } from "@/lib/games/troix";
 import type { TroixDay, TroixState } from "@/lib/games/troix";
 
@@ -10,6 +12,7 @@ import type { LegacyJson } from "./storage";
 const oldStateSchema = z.looseObject({
   done: z.boolean().optional(),
   grid: z.array(z.string().regex(/^[XOI.]+$/u)).optional(),
+  help: boardHelpSchema.exactOptional(),
 });
 
 /** Result blob of a finished day: `{ won, tier, size }`, like the other logic boards. */
@@ -25,13 +28,30 @@ const oldResultSchema = z.looseObject({
  * @returns The result blob `{ won, tier, size }`.
  */
 export function troixLegacyResult(state: Readonly<TroixState>, day: Readonly<TroixDay>): LegacyJson {
-  return { size: `${String(day.size)}×${String(day.size)}`, tier: day.difficulty, won: state.done };
+  return {
+    size: `${String(day.size)}×${String(day.size)}`,
+    tier: day.difficulty,
+    won: state.done,
+    ...helpResult(helpOf(state)),
+  };
 }
 
 /**
  * troix: the sandbox kept only a solved flag (`troix-solved`), so there are no old days to take in; the adapter writes
  * the shared day record (`troix_day<N>`) that the results table and the account sync read.
  */
+/**
+ * A saved Troix board: the grid, the solved flag and the hints taken, if any.
+ *
+ * @param done - Whether the board is solved.
+ * @param grid - Rows of the grid.
+ * @param help - The hints taken, if any.
+ * @returns The saved state.
+ */
+function savedState(done: boolean, grid: Array<string>, help: BoardHelp | undefined): TroixState {
+  return help === undefined ? { done, grid } : { done, grid, help };
+}
+
 export const troixLegacy: LegacyAdapter = {
   game: "troix",
   legacyId: "troix",
@@ -44,7 +64,7 @@ export const troixLegacy: LegacyAdapter = {
     const finished = record.finished === true || (result.success && result.data.won === true);
     return {
       finished,
-      state: { done: finished || parsed.data.done === true, grid: parsed.data.grid },
+      state: savedState(finished || parsed.data.done === true, parsed.data.grid, parsed.data.help),
       summary: finished ? "✓" : "",
     };
   },
@@ -55,7 +75,7 @@ export const troixLegacy: LegacyAdapter = {
     }
     return {
       result: finished ? result : null,
-      state: { done: parsed.data.done, grid: parsed.data.grid },
+      state: savedState(parsed.data.done, parsed.data.grid, parsed.data.help),
     };
   },
 };

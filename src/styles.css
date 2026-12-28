@@ -4725,3 +4725,37 @@ a.kr-devlog__tag:hover {
     font-size: 11px;
   }
 }
+
+/* Hints of the logic boards (src/components/games/boards/BoardHelp.tsx): a check outlines the cells whose mark is
+   not the answer's with a dashed line, unlike the solid frame of a broken rule; an opened cell gets a corner dot. */
+.kr-help--wrong {
+  outline: 3px dashed var(--pb-bad);
+  outline-offset: -5px;
+}
+.kr-help--opened {
+  position: relative;
+}
+.kr-help--opened::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22%;
+  max-width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pb-accent);
+  pointer-events: none;
+}
+.kr-help-pick {
+  display: contents;
+}
+.kr-help-pick--on .kr-cell,
+.kr-help-pick--on .kr-kcell--white {
+  cursor: crosshair;
+}
+.kr-help__status {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}

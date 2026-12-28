@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { boardHelpSchema } from "@/lib/games/board-help";
 import { cellKey } from "@/lib/games/train-tracks";
 
 /**
@@ -26,6 +27,7 @@ export type StarDay = z.infer<typeof starDaySchema>;
 /** What the player marked: one string per row, `*` a star, `x` a dot, `.` nothing. */
 export const starStateSchema = z.object({
   done: z.boolean(),
+  help: boardHelpSchema.exactOptional(),
   marks: z.array(z.string()),
 });
 export type StarState = z.infer<typeof starStateSchema>;

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
@@ -12,6 +12,8 @@ import { cx } from "@/design-system/reading-room/cx";
 import { useGameDay } from "@/hooks/use-game-day";
 import { useGameLang } from "@/hooks/use-lang";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
+import { helpOf, helpPenaltyMs, NO_HINTS_EMOJI, tookHints } from "@/lib/games/board-help";
+import { nurikabeHints } from "@/lib/games/board-hints";
 import { gameDayQuery } from "@/lib/games/day-data";
 import { mascotReact } from "@/lib/games/mascot-store";
 import {
@@ -30,12 +32,13 @@ import { cellKey } from "@/lib/games/train-tracks";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { islandsCard } from "@/lib/share-image/boards";
 
+import { hintClass, hintLabel, HintBar, HintPick, useHintedBoard } from "./BoardHelp";
+import type { CellHints } from "./BoardHelp";
 import { IslandMark } from "./IslandMark";
 import { nurikabeWords } from "./words";
 import type { NurikabeWords } from "./words";
 
 const GAME = hubGame("nurikabe");
-const MAX_HISTORY = 200;
 const HINT_MS = 2500;
 /** How long a press must last to put a dot instead of cycling the mark. */
 const LONG_PRESS_MS = 450;
@@ -111,8 +114,10 @@ function Board(props: {
   state: NurikabeState;
   onChange: (change: (current: NurikabeState) => NurikabeState, snapshot: boolean) => boolean;
   onGivenTap: () => void;
+  /** Cells a check found wrong and cells opened by a hint. */
+  hints: CellHints;
 }): ReactElement {
-  const { words, day, state, onChange, onGivenTap } = props;
+  const { words, day, state, onChange, onGivenTap, hints } = props;
   const grid = useRef<HTMLDivElement>(null);
   const stroke = useRef<Stroke | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -280,10 +285,15 @@ function Board(props: {
               clue !== null && "kr-island--clue",
               clue === null && mark === "black" && "kr-island--black",
               conflict && "kr-island--conflict",
+              hintClass(hints, id),
             )}
             data-row={row}
             data-col={col}
-            aria-label={words.cell(row + 1, col + 1, `${content}${conflict ? words.conflictSuffix : ""}`)}
+            aria-label={words.cell(
+              row + 1,
+              col + 1,
+              `${content}${conflict ? words.conflictSuffix : ""}${hintLabel(hints, id)}`,
+            )}
             aria-disabled={clue !== null || state.done}
             onKeyDown={(event) => {
               keyDown(event, row, col);
@@ -312,17 +322,33 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("nurikabe", store.day ?? 0, nurikabeDaySchema),
     enabled: store.day !== null,
   });
-  const [history, setHistory] = useState<Array<NurikabeState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const [hint, setHint] = useState(false);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = query.data;
   const state = store.state ?? EMPTY_NURIKABE;
-  const latest = useRef(state);
-
-  useEffect(() => {
-    latest.current = state;
+  const rules = useMemo(() => (day === undefined ? null : nurikabeHints(day)), [day]);
+  // snapshot: false in `board.change` continues the step of the stroke that is being drawn, so undo takes a whole
+  // stroke back.
+  const board = useHintedBoard<NurikabeState>({
+    commit: (next) => {
+      if (day === undefined) {
+        return;
+      }
+      store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day, helpOf(next)) : undefined);
+      if (next.done) {
+        setAnnouncement(words.solved);
+        // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+        mascotReact("nurikabe", "win");
+      }
+    },
+    dayIndex: store.day,
+    lang,
+    rules,
+    state: day === undefined ? null : state,
   });
+  const { change } = board;
+  const help = helpOf(state);
 
   useEffect(
     () => () => {
@@ -342,26 +368,6 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
       hintTimer.current = null;
       setHint(false);
     }, HINT_MS);
-  };
-
-  // snapshot: false continues the step of the stroke that is being drawn, so undo takes a whole stroke back.
-  const change = (update: (current: NurikabeState) => NurikabeState, snapshot = true): boolean => {
-    const current = latest.current;
-    const next = update(current);
-    if (next === current || day === undefined) {
-      return false;
-    }
-    if (snapshot) {
-      setHistory((past) => [...past, current].slice(-MAX_HISTORY));
-    }
-    latest.current = next;
-    store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
-    if (next.done) {
-      setAnnouncement(words.solved);
-      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
-      mascotReact("nurikabe", "win");
-    }
-    return true;
   };
 
   let body: ReactNode = (
@@ -385,7 +391,16 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
             {hint ? words.givenHint : words.intro}
           </p>
         )}
-        <Board words={words} day={day} state={state} onChange={change} onGivenTap={showGivenHint} />
+        <HintPick board={board}>
+          <Board
+            words={words}
+            day={day}
+            state={state}
+            onChange={change}
+            onGivenTap={showGivenHint}
+            hints={board.cells}
+          />
+        </HintPick>
         {state.done ? null : (
           <p className="pb-caption pb-muted">{words.islands(islands, countClues(day))}</p>
         )}
@@ -394,9 +409,9 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
             <ShareButton
               text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
-                  badge: "🏝️✅",
+                  badge: tookHints(help) ? "🏝️✅" : `🏝️✅${NO_HINTS_EMOJI}`,
                   day: dayIndex,
-                  elapsedMs,
+                  elapsedMs: elapsedMs + helpPenaltyMs(help),
                   leading,
                   topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
@@ -410,7 +425,7 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => islandsCard({ day, dayIndex, elapsedMs, lang, leading })}
+              card={({ elapsedMs, leading }) => islandsCard({ day, dayIndex, elapsedMs: elapsedMs + helpPenaltyMs(help), lang, leading })}
               gameColor={GAME.color}
               lang={lang}
               onAnnounce={setAnnouncement}
@@ -418,19 +433,9 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
             <DayNav game={game} day={dayIndex} lang={lang} />
           </>
         ) : (
+          <>
           <div className="kr-row" role="group" aria-label={words.tools}>
-            <Button
-              variant="ghost"
-              disabled={history.length === 0}
-              onClick={() => {
-                const previous = history.at(-1);
-                if (previous !== undefined) {
-                  setHistory(history.slice(0, -1));
-                  latest.current = previous;
-                  store.save(previous);
-                }
-              }}
-            >
+            <Button variant="ghost" disabled={!board.canUndo} onClick={board.undo}>
               {words.undo}
             </Button>
             <Button
@@ -442,6 +447,8 @@ export function Nurikabe(props: { requestedDay?: number }): ReactElement {
               {words.reset}
             </Button>
           </div>
+          <HintBar board={board} />
+          </>
         )}
       </>
     );

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { boardHelpSchema } from "@/lib/games/board-help";
 import { cellKey } from "@/lib/games/train-tracks";
 
 /**
@@ -27,6 +28,7 @@ export const nurikabeStateSchema = z.object({
   black: z.array(z.string()),
   done: z.boolean(),
   dot: z.array(z.string()),
+  help: boardHelpSchema.exactOptional(),
 });
 export type NurikabeState = z.infer<typeof nurikabeStateSchema>;
 

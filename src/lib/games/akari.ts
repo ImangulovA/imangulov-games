@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { boardHelpSchema } from "@/lib/games/board-help";
 import { cellKey } from "./train-tracks";
 
 /**
@@ -22,6 +23,7 @@ export const akariStateSchema = z.object({
   bulbs: z.array(z.string()),
   done: z.boolean(),
   dots: z.array(z.string()),
+  help: boardHelpSchema.exactOptional(),
 });
 export type AkariState = z.infer<typeof akariStateSchema>;
 

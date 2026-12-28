@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
@@ -8,6 +8,8 @@ import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
 import { boardLegacyResult } from "@/lib/legacy/logic-boards";
+import { helpOf, helpPenaltyMs, NO_HINTS_EMOJI, tookHints } from "@/lib/games/board-help";
+import { akariHints } from "@/lib/games/board-hints";
 import { mascotReact } from "@/lib/games/mascot-store";
 import { useGameDay } from "@/hooks/use-game-day";
 import { akariDaySchema, akariStateSchema, cycleAkari, EMPTY_AKARI, toggleAkariDot } from "@/lib/games/akari";
@@ -19,10 +21,10 @@ import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { akariCard } from "@/lib/share-image/boards";
 
 import { AkariField } from "./AkariField";
+import { HintBar, HintPick, useHintedBoard } from "./BoardHelp";
 import { akariWords } from "./words";
 
 const GAME = hubGame("akari");
-const MAX_HISTORY = 200;
 
 /**
  * Akari of the day: light every white cell with bulbs that never light each other, matching the numbers.
@@ -39,30 +41,28 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("akari", store.day ?? 0, akariDaySchema),
     enabled: store.day !== null,
   });
-  const [history, setHistory] = useState<Array<AkariState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const day = query.data;
   const state = store.state ?? EMPTY_AKARI;
-  const latest = useRef(state);
-
-  useEffect(() => {
-    latest.current = state;
+  const rules = useMemo(() => (day === undefined ? null : akariHints(day)), [day]);
+  const board = useHintedBoard<AkariState>({
+    commit: (next) => {
+      if (day === undefined) {
+        return;
+      }
+      store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day, helpOf(next)) : undefined);
+      if (next.done) {
+        setAnnouncement(words.solved);
+        mascotReact("akari", "win");
+      }
+    },
+    dayIndex: store.day,
+    lang,
+    rules,
+    state: day === undefined ? null : state,
   });
-
-  const change = (update: (current: AkariState) => AkariState): void => {
-    const current = latest.current;
-    const next = update(current);
-    if (next === current || day === undefined || current.done) {
-      return;
-    }
-    setHistory((past) => [...past, current].slice(-MAX_HISTORY));
-    latest.current = next;
-    store.save(next, next.done ? "✓" : undefined, next.done ? boardLegacyResult(day) : undefined);
-    if (next.done) {
-      setAnnouncement(words.solved);
-      mascotReact("akari", "win");
-    }
-  };
+  const { change } = board;
+  const help = helpOf(state);
 
   let body: ReactNode = (
     <p className="pb-body" role="status">
@@ -82,7 +82,8 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
         ) : (
           <p className="pb-body">{words.intro}</p>
         )}
-        <AkariField
+        <HintPick board={board}>
+          <AkariField
           grid={day.grid}
           bulbs={state.bulbs}
           dots={state.dots}
@@ -94,15 +95,17 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
           onDot={(key) => {
             change((current) => toggleAkariDot(current, day.grid, key));
           }}
+          hints={board.cells}
         />
+        </HintPick>
         {state.done ? (
           <>
             <ShareButton
               text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
-                  badge: "💡✅",
+                  badge: tookHints(help) ? "💡✅" : `💡✅${NO_HINTS_EMOJI}`,
                   day: dayIndex,
-                  elapsedMs,
+                  elapsedMs: elapsedMs + helpPenaltyMs(help),
                   leading,
                   topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
@@ -116,7 +119,7 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => akariCard({ day, dayIndex, elapsedMs, lang, leading })}
+              card={({ elapsedMs, leading }) => akariCard({ day, dayIndex, elapsedMs: elapsedMs + helpPenaltyMs(help), lang, leading })}
               gameColor={GAME.color}
               lang={lang}
               onAnnounce={setAnnouncement}
@@ -124,19 +127,9 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
             <DayNav game={game} day={dayIndex} lang={lang} />
           </>
         ) : (
+          <>
           <div className="kr-row" role="group" aria-label={words.tools}>
-            <Button
-              variant="ghost"
-              disabled={history.length === 0}
-              onClick={() => {
-                const previous = history.at(-1);
-                if (previous !== undefined) {
-                  setHistory(history.slice(0, -1));
-                  latest.current = previous;
-                  store.save(previous);
-                }
-              }}
-            >
+            <Button variant="ghost" disabled={!board.canUndo} onClick={board.undo}>
               {words.undo}
             </Button>
             <Button
@@ -148,6 +141,8 @@ export function Akari(props: { requestedDay?: number }): ReactElement {
               {words.reset}
             </Button>
           </div>
+          <HintBar board={board} />
+          </>
         )}
       </>
     );

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { boardHelpSchema } from "@/lib/games/board-help";
+
 /** The three symbols of Troix, in the order a tap cycles through them. */
 export const TROIX_MARKS = ["X", "O", "I"] as const;
 /** One symbol of Troix. */
@@ -27,6 +29,7 @@ export type TroixDay = z.infer<typeof troixDaySchema>;
 export const troixStateSchema = z.object({
   done: z.boolean(),
   grid: z.array(anyRow),
+  help: boardHelpSchema.exactOptional(),
 });
 export type TroixState = z.infer<typeof troixStateSchema>;
 
@@ -240,5 +243,10 @@ export function troixStateFor(day: Readonly<TroixDay>, saved: Readonly<TroixStat
     saved !== null &&
     saved.grid.length === day.grid.length &&
     saved.grid.every((row, index) => row.length === (day.grid[index]?.length ?? -1));
-  return fits ? { done: saved.done, grid: [...saved.grid] } : newTroixState(day);
+  if (!fits) {
+    return newTroixState(day);
+  }
+  return saved.help === undefined
+    ? { done: saved.done, grid: [...saved.grid] }
+    : { done: saved.done, grid: [...saved.grid], help: saved.help };
 }

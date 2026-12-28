@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactElement, ReactNode } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
@@ -29,8 +29,12 @@ import type { TroixCell, TroixDay, TroixState } from "@/lib/games/troix";
 import { useGameLang } from "@/hooks/use-lang";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import { troixLegacyResult } from "@/lib/legacy/troix";
+import { helpOf, helpPenaltyMs, NO_HINTS_EMOJI, tookHints } from "@/lib/games/board-help";
+import { troixHints } from "@/lib/games/board-hints";
 import { troixCard } from "@/lib/share-image/boards";
 
+import { hintClass, hintLabel, HintBar, HintPick, useHintedBoard } from "./BoardHelp";
+import type { CellHints } from "./BoardHelp";
 import { TroixGlyph } from "./TroixGlyph";
 import { hoverAt, openPick, PICK_MARKS, TroixPicker } from "./TroixPicker";
 import type { Pick } from "./TroixPicker";
@@ -38,7 +42,6 @@ import { troixWords } from "./words";
 import type { TroixWords } from "./words";
 
 const GAME = hubGame("troix");
-const MAX_HISTORY = 200;
 /** How long a finger rests on a cell before X, O and I show above it. */
 const LONG_PRESS_MS = 350;
 const BUZZ_MS = 15;
@@ -120,8 +123,10 @@ function Board(props: {
   state: TroixState;
   onChange: (change: (current: TroixState) => TroixState) => void;
   onGivenTap: () => void;
+  /** Cells a check found wrong and cells opened by a hint. */
+  hints: CellHints;
 }): ReactElement {
-  const { words, day, state, onChange, onGivenTap } = props;
+  const { words, day, state, onChange, onGivenTap, hints } = props;
   const grid = useRef<HTMLDivElement>(null);
   const press = useRef<Press | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -291,10 +296,15 @@ function Board(props: {
             <button
               key={id}
               type="button"
-              className={cx("kr-cell kr-cell--troix", given && "kr-cell--given", wrong && "kr-cell--bad")}
+              className={cx(
+                "kr-cell kr-cell--troix",
+                given && "kr-cell--given",
+                wrong && "kr-cell--bad",
+                hintClass(hints, id),
+              )}
               data-row={row}
               data-col={col}
-              aria-label={words.cell(row + 1, col + 1, content)}
+              aria-label={words.cell(row + 1, col + 1, `${content}${hintLabel(hints, id)}`)}
               aria-disabled={given || state.done}
               onKeyDown={(event) => {
                 key(event, row, col);
@@ -326,17 +336,33 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
     ...gameDayQuery("troix", store.day ?? 0, troixDaySchema),
     enabled: store.day !== null,
   });
-  const [history, setHistory] = useState<Array<TroixState>>([]);
   const [announcement, setAnnouncement] = useState("");
   const [hint, setHint] = useState(false);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = query.data;
   const state: TroixState | null = day === undefined ? null : troixStateFor(day, store.state);
-  const latest = useRef(state);
-
-  useEffect(() => {
-    latest.current = state;
+  const rules = useMemo(() => (day === undefined ? null : troixHints(day)), [day]);
+  const board = useHintedBoard<TroixState>({
+    commit: (next) => {
+      if (day === undefined) {
+        return;
+      }
+      store.save(next, next.done ? "✓" : undefined, next.done ? troixLegacyResult(next, day) : undefined);
+      // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
+      if (next.done) {
+        setAnnouncement(words.solved);
+        mascotReact(GAME.id, "win");
+      }
+    },
+    dayIndex: store.day,
+    lang,
+    rules,
+    state,
   });
+  const change = (update: (current: TroixState) => TroixState): void => {
+    board.change(update);
+  };
+  const help = state === null ? helpOf({ done: false }) : helpOf(state);
 
   useEffect(
     () => () => {
@@ -356,25 +382,6 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
       hintTimer.current = null;
       setHint(false);
     }, HINT_MS);
-  };
-
-  const change = (update: (current: TroixState) => TroixState): void => {
-    const current = latest.current;
-    if (current === null || day === undefined) {
-      return;
-    }
-    const next = update(current);
-    if (next === current) {
-      return;
-    }
-    setHistory((past) => [...past, current].slice(-MAX_HISTORY));
-    latest.current = next;
-    store.save(next, next.done ? "✓" : undefined, next.done ? troixLegacyResult(next, day) : undefined);
-    // A logic puzzle says nothing about single moves: confetti and the glad mascot come only with the solved board.
-    if (next.done) {
-      setAnnouncement(words.solved);
-      mascotReact(GAME.id, "win");
-    }
   };
 
   let body: ReactNode = (
@@ -397,15 +404,24 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
             {hint ? words.givenHint : words.intro}
           </p>
         )}
-        <Board words={words} day={day} state={state} onChange={change} onGivenTap={showGivenHint} />
+        <HintPick board={board}>
+          <Board
+            words={words}
+            day={day}
+            state={state}
+            onChange={change}
+            onGivenTap={showGivenHint}
+            hints={board.cells}
+          />
+        </HintPick>
         {state.done ? (
           <>
             <ShareButton
               text={({ elapsedMs, leading, topTenth }) =>
                 boardShareText({
-                  badge: "❌⭕✅",
+                  badge: tookHints(help) ? "❌⭕✅" : `❌⭕✅${NO_HINTS_EMOJI}`,
                   day: dayIndex,
-                  elapsedMs,
+                  elapsedMs: elapsedMs + helpPenaltyMs(help),
                   leading,
                   topTenth,
                   link: `${LIVE_SITE}${GAME.path}`,
@@ -419,7 +435,7 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
               onAnnounce={setAnnouncement}
             />
             <ShareImage
-              card={({ elapsedMs, leading }) => troixCard({ day, dayIndex, elapsedMs, lang, leading })}
+              card={({ elapsedMs, leading }) => troixCard({ day, dayIndex, elapsedMs: elapsedMs + helpPenaltyMs(help), lang, leading })}
               gameColor={GAME.color}
               lang={lang}
               onAnnounce={setAnnouncement}
@@ -427,19 +443,9 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
             <DayNav game={game} day={dayIndex} lang={lang} />
           </>
         ) : (
+          <>
           <div className="kr-row" role="group" aria-label={words.tools}>
-            <Button
-              variant="ghost"
-              disabled={history.length === 0}
-              onClick={() => {
-                const previous = history.at(-1);
-                if (previous !== undefined) {
-                  setHistory(history.slice(0, -1));
-                  latest.current = previous;
-                  store.save(previous);
-                }
-              }}
-            >
+            <Button variant="ghost" disabled={!board.canUndo} onClick={board.undo}>
               {words.undo}
             </Button>
             <Button
@@ -451,6 +457,8 @@ export function Troix(props: { requestedDay?: number }): ReactElement {
               {words.reset}
             </Button>
           </div>
+          <HintBar board={board} />
+          </>
         )}
       </>
     );

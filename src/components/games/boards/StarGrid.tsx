@@ -8,6 +8,9 @@ import { markAt, regionGrid } from "@/lib/games/star-battle";
 import type { StarMark } from "@/lib/games/star-battle";
 import { cellKey } from "@/lib/games/train-tracks";
 
+import { hintClass, hintLabel } from "./BoardHelp";
+import type { CellHints } from "./BoardHelp";
+
 const LONG_PRESS_MS = 450;
 const REGION_COLOURS = 10;
 // The star of the prototype (`STAR_SVG` in logic-puzzles/star-battle/index.html), on a 24-unit square.
@@ -99,6 +102,7 @@ function borders(region: ReadonlyArray<ReadonlyArray<number>>, row: number, col:
  * @param props.label - Name of the board.
  * @param props.cellLabel - Name of a cell with its content, for screen readers.
  * @param props.onInput - Called with the cell and the kind of change.
+ * @param props.hints - Cells a check found wrong and cells opened by a hint.
  * @returns The board.
  */
 export function StarGrid(props: {
@@ -110,8 +114,9 @@ export function StarGrid(props: {
   label: string;
   cellLabel: (row: number, col: number, mark: StarMark, bad: boolean) => string;
   onInput: (row: number, col: number, input: StarInput) => void;
+  hints?: CellHints;
 }): ReactElement {
-  const { regions, marks, bad, targets, locked, label, cellLabel, onInput } = props;
+  const { regions, marks, bad, targets, locked, label, cellLabel, onInput, hints } = props;
   const grid = useRef<HTMLDivElement>(null);
   const press = useRef<Press | null>(null);
   const touch = useRef(false);
@@ -241,10 +246,11 @@ export function StarGrid(props: {
                 ...borders(region, row, col),
                 wrong && "kr-star--bad",
                 targets?.has(id) === true && "kr-star--target",
+                hintClass(hints, id),
               )}
               data-row={row}
               data-col={col}
-              aria-label={cellLabel(row + 1, col + 1, mark, wrong)}
+              aria-label={`${cellLabel(row + 1, col + 1, mark, wrong)}${hintLabel(hints, id)}`}
               aria-disabled={locked}
               onKeyDown={(event) => {
                 key(event, row, col);

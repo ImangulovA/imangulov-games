@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { boardHelpSchema } from "@/lib/games/board-help";
 import type { KakuroTarget, KakuroTask } from "@/lib/tutorial";
 
 const clueSchema = z.object({ down: z.number().nullable(), right: z.number().nullable() });
@@ -28,6 +29,7 @@ export type KakuroDay = z.infer<typeof kakuroDaySchema>;
 /** What the player wrote: a digit (0 for none) and pencil marks (digits in order) in every cell. */
 export const kakuroStateSchema = z.object({
   done: z.boolean(),
+  help: boardHelpSchema.exactOptional(),
   marks: z.array(z.array(z.string())),
   vals: z.array(z.array(z.number().int().min(0).max(9))),
 });
