@@ -64,6 +64,7 @@ import { Route as RuAnagramDailyStatsRouteImport } from './routes/ru-anagram-dai
 import { Route as StarBattleArchiveRouteImport } from './routes/star-battle_.archive'
 import { Route as StarBattleResultsRouteImport } from './routes/star-battle_.results'
 import { Route as StarBattleStatsRouteImport } from './routes/star-battle_.stats'
+import { Route as StudioGameRouteImport } from './routes/studio.$game'
 import { Route as TrainTracksArchiveRouteImport } from './routes/train-tracks_.archive'
 import { Route as TrainTracksResultsRouteImport } from './routes/train-tracks_.results'
 import { Route as TrainTracksStatsRouteImport } from './routes/train-tracks_.stats'
@@ -355,6 +356,11 @@ const StarBattleStatsRoute = StarBattleStatsRouteImport.update({
   path: '/star-battle/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioGameRoute = StudioGameRouteImport.update({
+  id: '/studio/$game',
+  path: '/studio/$game',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainTracksArchiveRoute = TrainTracksArchiveRouteImport.update({
   id: '/train-tracks_/archive',
   path: '/train-tracks/archive',
@@ -473,6 +479,7 @@ export interface FileRoutesByFullPath {
   '/star-battle/archive': typeof StarBattleArchiveRoute
   '/star-battle/results': typeof StarBattleResultsRoute
   '/star-battle/stats': typeof StarBattleStatsRoute
+  '/studio/$game': typeof StudioGameRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -542,6 +549,7 @@ export interface FileRoutesByTo {
   '/star-battle/archive': typeof StarBattleArchiveRoute
   '/star-battle/results': typeof StarBattleResultsRoute
   '/star-battle/stats': typeof StarBattleStatsRoute
+  '/studio/$game': typeof StudioGameRoute
   '/train-tracks/archive': typeof TrainTracksArchiveRoute
   '/train-tracks/results': typeof TrainTracksResultsRoute
   '/train-tracks/stats': typeof TrainTracksStatsRoute
@@ -612,6 +620,7 @@ export interface FileRoutesById {
   '/star-battle_/archive': typeof StarBattleArchiveRoute
   '/star-battle_/results': typeof StarBattleResultsRoute
   '/star-battle_/stats': typeof StarBattleStatsRoute
+  '/studio/$game': typeof StudioGameRoute
   '/train-tracks_/archive': typeof TrainTracksArchiveRoute
   '/train-tracks_/results': typeof TrainTracksResultsRoute
   '/train-tracks_/stats': typeof TrainTracksStatsRoute
@@ -683,6 +692,7 @@ export interface FileRouteTypes {
     | '/star-battle/archive'
     | '/star-battle/results'
     | '/star-battle/stats'
+    | '/studio/$game'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -752,6 +762,7 @@ export interface FileRouteTypes {
     | '/star-battle/archive'
     | '/star-battle/results'
     | '/star-battle/stats'
+    | '/studio/$game'
     | '/train-tracks/archive'
     | '/train-tracks/results'
     | '/train-tracks/stats'
@@ -821,6 +832,7 @@ export interface FileRouteTypes {
     | '/star-battle_/archive'
     | '/star-battle_/results'
     | '/star-battle_/stats'
+    | '/studio/$game'
     | '/train-tracks_/archive'
     | '/train-tracks_/results'
     | '/train-tracks_/stats'
@@ -891,6 +903,7 @@ export interface RootRouteChildren {
   StarBattleArchiveRoute: typeof StarBattleArchiveRoute
   StarBattleResultsRoute: typeof StarBattleResultsRoute
   StarBattleStatsRoute: typeof StarBattleStatsRoute
+  StudioGameRoute: typeof StudioGameRoute
   TrainTracksArchiveRoute: typeof TrainTracksArchiveRoute
   TrainTracksResultsRoute: typeof TrainTracksResultsRoute
   TrainTracksStatsRoute: typeof TrainTracksStatsRoute
@@ -1293,6 +1306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StarBattleStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio/$game': {
+      id: '/studio/$game'
+      path: '/studio/$game'
+      fullPath: '/studio/$game'
+      preLoaderRoute: typeof StudioGameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/train-tracks_/archive': {
       id: '/train-tracks_/archive'
       path: '/train-tracks/archive'
@@ -1435,6 +1455,7 @@ const rootRouteChildren: RootRouteChildren = {
   StarBattleArchiveRoute: StarBattleArchiveRoute,
   StarBattleResultsRoute: StarBattleResultsRoute,
   StarBattleStatsRoute: StarBattleStatsRoute,
+  StudioGameRoute: StudioGameRoute,
   TrainTracksArchiveRoute: TrainTracksArchiveRoute,
   TrainTracksResultsRoute: TrainTracksResultsRoute,
   TrainTracksStatsRoute: TrainTracksStatsRoute,

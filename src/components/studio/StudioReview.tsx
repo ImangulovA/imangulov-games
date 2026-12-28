@@ -1,0 +1,450 @@
+import { Link } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactElement } from "react";
+
+import { Loader } from "@/components/games/Loader";
+import { useAccount } from "@/hooks/use-account";
+import {
+  CANDIDATE_DAY,
+  MARK_LABEL,
+  MARKS,
+  MAX_COMMENT,
+  countMarks,
+  fetchMarks,
+  fetchPack,
+  fetchPacks,
+  markKey,
+  saveMark,
+  splitAnswer,
+} from "@/lib/studio/review";
+import type { Mark, ReadError, ReviewMark, ReviewPack, ReviewPuzzle } from "@/lib/studio/review";
+
+/** Marks offered on main rows and on the whole puzzle; reserve rows also get «в». */
+const ROW_MARKS = MARKS.filter((each) => each !== "в");
+const COMMENT_DELAY_MS = 1200;
+const EMPTY: ReviewMark = { comment: "", mark: "" };
+
+type SaveState = "saving" | "saved" | "error";
+
+interface RowKey {
+  day: number;
+  puzzle: string;
+  item: string;
+}
+
+interface Store {
+  marks: ReadonlyMap<string, ReviewMark>;
+  saves: ReadonlyMap<string, SaveState>;
+  save: (key: RowKey, value: ReviewMark) => void;
+}
+
+const ERROR_TEXT: Readonly<Record<ReadError, string>> = {
+  failed: "Не получилось загрузить. Обновите страницу.",
+  forbidden: "Эта страница только для владельца сайта.",
+  "signed-out": "Войдите в аккаунт владельца на главной странице.",
+};
+
+function MarkButtons(props: {
+  value: Mark;
+  options: ReadonlyArray<Exclude<Mark, "">>;
+  onPick: (mark: Mark) => void;
+}): ReactElement {
+  return (
+    <div className="st-marks" role="group" aria-label="Оценка">
+      {props.options.map((each) => (
+        <button
+          key={each}
+          type="button"
+          className="st-mark"
+          aria-pressed={props.value === each}
+          title={MARK_LABEL[each]}
+          onClick={() => {
+            props.onPick(props.value === each ? "" : each);
+          }}
+        >
+          {each}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function CommentBox(props: { value: string; onSave: (comment: string) => void }): ReactElement {
+  const { value, onSave } = props;
+  const [draft, setDraft] = useState(value);
+  const timer = useRef<number | null>(null);
+  const flush = useCallback(
+    (text: string): void => {
+      if (timer.current !== null) {
+        window.clearTimeout(timer.current);
+        timer.current = null;
+      }
+      if (text.trim() !== value) {
+        onSave(text);
+      }
+    },
+    [onSave, value],
+  );
+  useEffect(
+    () => (): void => {
+      if (timer.current !== null) {
+        window.clearTimeout(timer.current);
+      }
+    },
+    [],
+  );
+  return (
+    <textarea
+      className="st-comment"
+      rows={1}
+      maxLength={MAX_COMMENT}
+      value={draft}
+      placeholder="комментарий"
+      aria-label="Комментарий"
+      onChange={(event) => {
+        const text = event.target.value;
+        setDraft(text);
+        if (timer.current !== null) {
+          window.clearTimeout(timer.current);
+        }
+        timer.current = window.setTimeout(() => {
+          flush(text);
+        }, COMMENT_DELAY_MS);
+      }}
+      onBlur={() => {
+        flush(draft);
+      }}
+    />
+  );
+}
+
+function SaveMark(props: { state: SaveState | undefined }): ReactElement {
+  const text = { error: "не сохранилось", saved: "сохранено", saving: "…" };
+  return (
+    <span className={`st-save st-save--${props.state ?? "none"}`} aria-live="polite">
+      {props.state === undefined ? "" : text[props.state]}
+    </span>
+  );
+}
+
+function ReviewRow(props: {
+  store: Store;
+  rowKey: RowKey;
+  no: string;
+  task: string;
+  answer: string;
+  note?: string | undefined;
+  image?: string | undefined;
+  reserve?: boolean;
+}): ReactElement {
+  const { store, rowKey } = props;
+  const key = markKey(rowKey.day, rowKey.puzzle, rowKey.item);
+  const value = store.marks.get(key) ?? EMPTY;
+  const { main, variants } = splitAnswer(props.answer);
+  const marked = value.mark !== "" && value.mark !== "ok";
+  const className = ["st-row", props.reserve === true && "st-row--reserve", marked && "st-row--marked"]
+    .filter((each) => each !== false)
+    .join(" ");
+  return (
+    <tr className={className}>
+      <td className="st-no">{props.no}</td>
+      <td className="st-task">
+        {props.image === undefined ? null : (
+          <a href={props.image} target="_blank" rel="noreferrer">
+            <img className="st-thumb" src={props.image} alt={props.task} loading="lazy" />
+          </a>
+        )}
+        <span>{props.task}</span>
+        {props.note === undefined ? null : <span className="st-note">{props.note}</span>}
+      </td>
+      <td className="st-answer">
+        {main}
+        {variants.length > 0 ? <span className="st-note">{variants.join(", ")}</span> : null}
+      </td>
+      <td className="st-cell-mark">
+        <MarkButtons
+          value={value.mark}
+          options={props.reserve === true ? MARKS : ROW_MARKS}
+          onPick={(mark) => {
+            store.save(rowKey, { ...value, mark });
+          }}
+        />
+        <SaveMark state={store.saves.get(key)} />
+      </td>
+      <td className="st-cell-comment">
+        <CommentBox
+          key={key}
+          value={value.comment}
+          onSave={(comment) => {
+            store.save(rowKey, { ...value, comment: comment.trim() });
+          }}
+        />
+      </td>
+    </tr>
+  );
+}
+
+function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle }): ReactElement {
+  const { store, day, puzzle } = props;
+  const facts = [puzzle.engine, puzzle.section, `сложность ${String(puzzle.difficulty)}`, puzzle.mode]
+    .filter((each) => each !== undefined)
+    .join(" · ");
+  const row = (item: string): RowKey => ({ day, item, puzzle: puzzle.id });
+  return (
+    <section className="st-puzzle">
+      <header className="st-puzzle__head">
+        <h3 className="st-puzzle__title">
+          {day === CANDIDATE_DAY ? "" : `${String(puzzle.n)}. `}
+          {puzzle.title} <span className="st-note">{puzzle.id}</span>
+        </h3>
+        <p className="st-note">{facts}</p>
+        <p>{puzzle.prompt}</p>
+        {puzzle.note === undefined ? null : <p className="st-note">Пояснение: {puzzle.note}</p>}
+        {puzzle.accept === undefined ? null : <p className="st-note">Принимаем: {puzzle.accept}</p>}
+        {(puzzle.doubt ?? []).map((each) => (
+          <p key={each} className="st-doubt">
+            Сомнение: {each}
+          </p>
+        ))}
+        {puzzle.sources === undefined || puzzle.sources.length === 0 ? null : (
+          <p className="st-note">
+            Источники:{" "}
+            {puzzle.sources.map((each, index) => (
+              <a key={each} href={each} target="_blank" rel="noreferrer">
+                [{index + 1}]{" "}
+              </a>
+            ))}
+          </p>
+        )}
+      </header>
+      <div className="st-scroll">
+        <table className="st-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Задание</th>
+              <th>Ответ</th>
+              <th>Оценка</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ReviewRow store={store} rowKey={row("0")} no="—" task="весь пазл" answer="" />
+            {puzzle.rows.map((each) => (
+              <ReviewRow
+                key={each.no}
+                store={store}
+                rowKey={row(each.no)}
+                no={each.no}
+                task={each.task}
+                answer={each.answer}
+                image={each.image}
+              />
+            ))}
+            {puzzle.reserve.map((each) => (
+              <ReviewRow
+                key={each.no}
+                store={store}
+                rowKey={row(each.no)}
+                no={each.no}
+                task={each.item}
+                answer=""
+                note={each.why}
+                reserve
+              />
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function PackView(props: { pack: ReviewPack; store: Store }): ReactElement {
+  const { pack, store } = props;
+  const { flagged, touched } = countMarks(store.marks);
+  const saving = [...store.saves.values()].filter((each) => each === "saving").length;
+  const failed = [...store.saves.values()].filter((each) => each === "error").length;
+  return (
+    <>
+      <p className="st-status" aria-live="polite">
+        Отмечено строк: {touched}, из них с правкой: {flagged}.
+        {saving > 0 ? ` Сохраняю ${String(saving)}…` : ""}
+        {failed > 0 ? ` Не сохранилось: ${String(failed)}, проверьте сеть и повторите.` : ""}
+      </p>
+      <p className="st-note">
+        Оценки: {MARKS.map((each) => `${each} ${MARK_LABEL[each]}`).join("; ")}. Повторное нажатие снимает оценку;
+        комментарий сохраняется сам.
+      </p>
+      {pack.days.map((day) => (
+        <section key={day.day} className="st-day">
+          <h2 className="st-day__title">
+            День {day.day}, {day.date}{" "}
+            <Link className="st-note" to="/krugozor" search={{ day: day.day }}>
+              в игре
+            </Link>
+          </h2>
+          {day.puzzles.map((puzzle) => (
+            <PuzzleBlock key={puzzle.id} store={store} day={day.day} puzzle={puzzle} />
+          ))}
+        </section>
+      ))}
+      {pack.candidates.length > 0 ? (
+        <section className="st-day">
+          <h2 className="st-day__title">Кандидаты (не в расписании)</h2>
+          {pack.candidates.map((puzzle) => (
+            <PuzzleBlock key={puzzle.id} store={store} day={CANDIDATE_DAY} puzzle={puzzle} />
+          ))}
+        </section>
+      ) : null}
+      {pack.supply.length > 0 ? (
+        <section className="st-day">
+          <h2 className="st-day__title">Запас</h2>
+          {pack.supply.map((each) => (
+            <p key={each} className="st-supply">
+              {each}
+            </p>
+          ))}
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+type Loaded =
+  | { kind: "loading" }
+  | { kind: "error"; error: ReadError }
+  | { kind: "empty" }
+  | { kind: "ok"; ids: Array<string>; pack: ReviewPack };
+
+/**
+ * Owner's review table of one game's content pack: a mark and a comment per row, saved to the
+ * accounts API as they are made.
+ *
+ * @param props - Game id and, optionally, the pack to open (else the newest).
+ * @returns The page.
+ */
+export function StudioReview(props: {
+  game: string;
+  packId: string | undefined;
+  onPickPack: (id: string) => void;
+}): ReactElement {
+  const { game, packId, onPickPack } = props;
+  const account = useAccount();
+  const admin = account.user?.admin === true;
+  const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
+  const [marks, setMarks] = useState<ReadonlyMap<string, ReviewMark>>(new Map());
+  const [saves, setSaves] = useState<ReadonlyMap<string, SaveState>>(new Map());
+
+  useEffect(() => {
+    let live = true;
+    const stop = (): void => {
+      live = false;
+    };
+    if (!admin) {
+      return stop;
+    }
+    void (async (): Promise<void> => {
+      setLoaded({ kind: "loading" });
+      const ids = await fetchPacks(game);
+      if (ids.kind === "error") {
+        if (live) {
+          setLoaded(ids);
+        }
+        return;
+      }
+      const id = packId ?? ids.value[0];
+      if (id === undefined) {
+        if (live) {
+          setLoaded({ kind: "empty" });
+        }
+        return;
+      }
+      const [pack, stored] = await Promise.all([fetchPack(id), fetchMarks(id)]);
+      if (!live) {
+        return;
+      }
+      if (pack.kind === "error") {
+        setLoaded(pack);
+        return;
+      }
+      if (stored.kind === "error") {
+        setLoaded(stored);
+        return;
+      }
+      setMarks(stored.value);
+      setSaves(new Map());
+      setLoaded({ ids: ids.value, kind: "ok", pack: pack.value });
+    })();
+    return stop;
+  }, [admin, game, packId]);
+
+  const pack = loaded.kind === "ok" ? loaded.pack.id : null;
+  const save = useCallback(
+    (key: RowKey, value: ReviewMark): void => {
+      if (pack === null) {
+        return;
+      }
+      const id = markKey(key.day, key.puzzle, key.item);
+      setMarks((old) => new Map(old).set(id, value));
+      setSaves((old) => new Map(old).set(id, "saving"));
+      void (async (): Promise<void> => {
+        const ok = await saveMark(pack, key.day, key.puzzle, key.item, value);
+        setSaves((old) => new Map(old).set(id, ok ? "saved" : "error"));
+      })();
+    },
+    [pack],
+  );
+
+  let body: ReactElement = <Loader label="Загрузка" />;
+  if (account.available !== null && account.user === null) {
+    body = <p className="pb-body">{ERROR_TEXT["signed-out"]}</p>;
+  } else if (account.user !== null && !admin) {
+    body = <p className="pb-body">{ERROR_TEXT.forbidden}</p>;
+  } else if (loaded.kind === "error") {
+    body = <p className="pb-body">{ERROR_TEXT[loaded.error]}</p>;
+  } else if (loaded.kind === "empty") {
+    body = <p className="pb-body">Пакетов на ревью пока нет: соберите их скриптом review_pack.py --upload.</p>;
+  } else if (loaded.kind === "ok") {
+    body = (
+      <>
+        {loaded.ids.length > 1 ? (
+          <label className="st-pick">
+            Пакет:{" "}
+            <select
+              value={loaded.pack.id}
+              onChange={(event) => {
+                onPickPack(event.target.value);
+              }}
+            >
+              {loaded.ids.map((each) => (
+                <option key={each} value={each}>
+                  {each}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <p className="st-note">Пакет {loaded.pack.id}</p>
+        )}
+        <PackView pack={loaded.pack} store={{ marks, save, saves }} />
+      </>
+    );
+  }
+
+  return (
+    <div className="pb-root" lang="ru">
+      <div className="st-page">
+        <header className="st-head">
+          <Link className="kr-link" to="/">
+            ← Все игры
+          </Link>
+          <h1 className="pb-title">Ревью: {game}</h1>
+        </header>
+        <main id="main" className="st-main" tabIndex={-1}>
+          {body}
+        </main>
+      </div>
+    </div>
+  );
+}

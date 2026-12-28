@@ -4759,3 +4759,183 @@ a.kr-devlog__tag:hover {
   margin: 0;
   text-align: center;
 }
+
+/* Owner's content review table, /studio/<game> (src/components/studio/StudioReview.tsx). */
+.st-page {
+  min-height: 100dvh;
+  background: var(--pb-paper);
+  color: var(--pb-text);
+}
+.st-head,
+.st-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--pb-space-3) var(--pb-space-4);
+}
+.st-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-4);
+  padding-bottom: var(--pb-space-7);
+  font-size: var(--pb-fs-body);
+}
+.st-main:focus {
+  outline: none;
+}
+.st-note {
+  color: var(--pb-muted);
+  font-size: var(--pb-fs-label);
+}
+.st-status {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--pb-space-2) var(--pb-space-3);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-surface);
+  font-weight: 700;
+}
+.st-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-4);
+}
+.st-day__title {
+  margin: var(--pb-space-4) 0 0;
+  font-size: 24px;
+}
+.st-puzzle {
+  padding: var(--pb-space-3);
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-r-md);
+}
+.st-puzzle__head p {
+  margin: var(--pb-space-1) 0;
+}
+.st-puzzle__title {
+  margin: 0;
+  font-size: 18px;
+}
+.st-doubt {
+  color: var(--pb-bad);
+  font-size: var(--pb-fs-label);
+}
+.st-scroll {
+  overflow-x: auto;
+}
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.st-table th {
+  padding: var(--pb-space-1) var(--pb-space-2);
+  color: var(--pb-muted);
+  font-size: var(--pb-fs-label);
+  text-align: left;
+}
+.st-table td {
+  padding: var(--pb-space-2);
+  border-top: 1px solid var(--pb-border);
+  vertical-align: top;
+}
+.st-row--reserve td {
+  background: color-mix(in srgb, var(--pb-surface) 45%, transparent);
+}
+.st-row--marked td {
+  background: color-mix(in srgb, var(--pb-accent) 12%, transparent);
+}
+.st-no {
+  width: 2.5em;
+  color: var(--pb-muted);
+}
+.st-task,
+.st-answer {
+  min-width: 10em;
+}
+.st-task > span,
+.st-answer > span {
+  display: block;
+}
+.st-thumb {
+  display: block;
+  max-width: 120px;
+  max-height: 90px;
+  margin-bottom: var(--pb-space-1);
+  border-radius: var(--pb-r-tile-s);
+  object-fit: cover;
+}
+.st-cell-mark {
+  width: 1%;
+  white-space: nowrap;
+}
+.st-marks {
+  display: flex;
+  gap: 2px;
+}
+.st-mark {
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+  color: var(--pb-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.st-mark[aria-pressed="true"] {
+  border-color: var(--pb-accent);
+  background: var(--pb-accent);
+  color: var(--pb-on-accent);
+}
+.st-save {
+  display: block;
+  min-height: 1.2em;
+  color: var(--pb-muted);
+  font-size: 11px;
+}
+.st-save--error {
+  color: var(--pb-bad);
+  font-weight: 700;
+}
+.st-cell-comment {
+  min-width: 14em;
+}
+.st-comment {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: var(--pb-space-1) var(--pb-space-2);
+  border: 1px solid var(--pb-border);
+  border-radius: var(--pb-r-sm);
+  background: var(--pb-paper);
+  color: var(--pb-text);
+  font: inherit;
+  field-sizing: content;
+  resize: vertical;
+}
+.st-supply {
+  margin: 0;
+  font-size: var(--pb-fs-label);
+}
+/* Phones: each row becomes a card, the mark buttons and the comment under the text. */
+@media (width <= 720px) {
+  .st-table thead {
+    display: none;
+  }
+  .st-table tr {
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    border-top: 1px solid var(--pb-border);
+  }
+  .st-table td {
+    border-top: 0;
+  }
+  .st-table .st-answer,
+  .st-table .st-cell-mark,
+  .st-table .st-cell-comment {
+    grid-column: 2;
+    width: auto;
+  }
+}
