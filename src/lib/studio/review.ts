@@ -30,6 +30,22 @@ export const STUDIO_GAMES = [
   { id: "krillioner", name: "Криллионер", route: "/krillioner" },
 ] as const;
 
+/**
+ * Games whose page shows one line per question (mark and comment for the whole question), with
+ * no answer rows or reserve, plus the owner's own questions.
+ */
+export const QUESTION_GAMES: ReadonlySet<string> = new Set(["krillioner"]);
+
+/** Kinds of a Krillioner question. */
+export const QUESTION_KINDS = ["rare", "common"] as const;
+export type QuestionKind = (typeof QUESTION_KINDS)[number];
+
+/** Short names of the kinds, for the form and the list. */
+export const KIND_LABEL: Readonly<Record<QuestionKind, string>> = {
+  common: "самый частый",
+  rare: "самый редкий",
+};
+
 /** Same cap as the server's MAX_COMMENT. */
 export const MAX_COMMENT = 2000;
 
@@ -280,4 +296,131 @@ export async function saveMark(
   } catch {
     return false;
   }
+}
+
+/**
+ * The owner's own question ideas. They need no new table: each is a review mark of the
+ * pseudo-pack `<game>-own` (no such pack exists, the server does not ask), day CANDIDATE_DAY,
+ * puzzle `own-<id>`, item "0", the question as JSON in the comment, and mark «x» once removed.
+ * Rows are never deleted, so a removed question can be brought back.
+ */
+export interface OwnQuestion {
+  /** Puzzle id, `own-<base36 time of creation>`. */
+  id: string;
+  text: string;
+  note: string;
+  kind: QuestionKind;
+  /** Day it is meant for, or null for any day. */
+  day: number | null;
+  removed: boolean;
+}
+
+const ownBodySchema = z.object({
+  day: z.number().int().nullable(),
+  kind: z.enum(QUESTION_KINDS),
+  note: z.string(),
+  text: z.string(),
+});
+
+const OWN_ID = /^own-[a-z0-9]{1,40}$/u;
+
+const jsonSchema = z.json();
+
+function parseJson(text: string): z.infer<typeof jsonSchema> {
+  try {
+    const parsed = jsonSchema.safeParse(JSON.parse(text));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Pseudo-pack that holds a game's own questions.
+ *
+ * @param game - Game id.
+ * @returns Pack id, e.g. `krillioner-own`.
+ */
+export function ownPackId(game: string): string {
+  return `${game}-own`;
+}
+
+/**
+ * Id for a new own question.
+ *
+ * @param now - Milliseconds since the epoch.
+ * @returns `own-` and the time in base 36.
+ */
+export function newOwnId(now: number): string {
+  return `own-${now.toString(36)}`;
+}
+
+/**
+ * The comment that stores an own question.
+ *
+ * @param question - The question.
+ * @returns JSON of text, note, kind and day.
+ */
+export function encodeOwn(question: Readonly<OwnQuestion>): string {
+  const { day, kind, note, text } = question;
+  return JSON.stringify({ day, kind, note: note.trim(), text: text.trim() });
+}
+
+/**
+ * Reads an own question back from a stored mark.
+ *
+ * @param row - Stored puzzle id, mark and comment.
+ * @returns The question, or null for a row that is not one.
+ */
+export function decodeOwn(row: {
+  puzzle: string;
+  mark: string;
+  comment: string;
+}): OwnQuestion | null {
+  if (!OWN_ID.test(row.puzzle)) {
+    return null;
+  }
+  const body = parseJson(row.comment);
+  const parsed = ownBodySchema.safeParse(body);
+  if (!parsed.success || parsed.data.text === "") {
+    return null;
+  }
+  return { ...parsed.data, id: row.puzzle, removed: row.mark === "x" };
+}
+
+/**
+ * Reads a game's own questions, newest first, removed ones included.
+ *
+ * @param game - Game id.
+ * @returns The questions, or why they cannot be read.
+ */
+export async function fetchOwnQuestions(game: string): Promise<Read<Array<OwnQuestion>>> {
+  const reply = await callApi(`/review?pack=${encodeURIComponent(ownPackId(game))}`);
+  const parsed = z.object({ marks: z.array(markSchema) }).safeParse(reply.data);
+  if (!reply.ok || !parsed.success) {
+    return readError(reply.status);
+  }
+  const out = parsed.data.marks
+    .map((each) => decodeOwn(each))
+    .filter((each) => each !== null)
+    .toSorted((a, b) => b.id.localeCompare(a.id));
+  return { kind: "ok", value: out };
+}
+
+/**
+ * Saves an own question: new, edited, removed or brought back.
+ *
+ * @param game - Game id.
+ * @param question - The question.
+ * @returns Whether the server stored it; false without asking when it is too long to store.
+ */
+export function saveOwnQuestion(game: string, question: Readonly<OwnQuestion>): Promise<boolean> {
+  const comment = encodeOwn(question);
+  if (comment.length > MAX_COMMENT) {
+    return Promise.resolve(false);
+  }
+  return saveMark(ownPackId(game), CANDIDATE_DAY, question.id, "0", {
+    comment,
+    mark: question.removed ? "x" : "",
+  });
 }

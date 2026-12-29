@@ -6,20 +6,35 @@ import { Loader } from "@/components/games/Loader";
 import { useAccount } from "@/hooks/use-account";
 import {
   CANDIDATE_DAY,
+  KIND_LABEL,
   MARK_LABEL,
   MARKS,
   MAX_COMMENT,
+  QUESTION_GAMES,
+  QUESTION_KINDS,
   STUDIO_GAMES,
   countMarks,
   fetchMarks,
+  fetchOwnQuestions,
   fetchPack,
   fetchPacks,
   markKey,
+  newOwnId,
   pickDay,
   saveMark,
+  saveOwnQuestion,
   splitAnswer,
 } from "@/lib/studio/review";
-import type { Mark, ReadError, ReviewMark, ReviewPack, ReviewPuzzle } from "@/lib/studio/review";
+import type {
+  Mark,
+  OwnQuestion,
+  QuestionKind,
+  Read,
+  ReadError,
+  ReviewMark,
+  ReviewPack,
+  ReviewPuzzle,
+} from "@/lib/studio/review";
 
 /** Marks offered on main rows and on the whole puzzle; reserve rows also get «в». */
 const ROW_MARKS = MARKS.filter((each) => each !== "в");
@@ -269,6 +284,314 @@ function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle })
   );
 }
 
+/**
+ * One line per question: text and note, kind, a mark and a comment for the whole question.
+ *
+ * @param props - Marks, the day the puzzles belong to, and the puzzles (questions).
+ * @returns The table.
+ */
+function QuestionTable(props: {
+  store: Store;
+  day: number;
+  puzzles: ReadonlyArray<ReviewPuzzle>;
+}): ReactElement {
+  const { store, day, puzzles } = props;
+  return (
+    <div className="st-scroll">
+      <table className="st-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Вопрос</th>
+            <th>Тип</th>
+            <th>Оценка</th>
+            <th>Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
+          {puzzles.map((puzzle, index) => (
+            <ReviewRow
+              key={puzzle.id}
+              store={store}
+              rowKey={{ day, item: "0", puzzle: puzzle.id }}
+              no={String(index + 1)}
+              task={puzzle.title}
+              note={puzzle.prompt === "" ? undefined : puzzle.prompt}
+              answer={puzzle.section}
+            />
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Form fields of an own question; day "" = any day. */
+interface Draft {
+  day: string;
+  kind: QuestionKind;
+  note: string;
+  text: string;
+}
+const EMPTY_DRAFT: Draft = { day: "", kind: "rare", note: "", text: "" };
+const MAX_TEXT = 500;
+const MAX_NOTE = 1000;
+
+function draftOf(question: Readonly<OwnQuestion>): Draft {
+  return {
+    day: question.day === null ? "" : String(question.day),
+    kind: question.kind,
+    note: question.note,
+    text: question.text,
+  };
+}
+
+function dayOf(draft: Readonly<Draft>): number | null {
+  const day = Math.trunc(Number(draft.day));
+  return draft.day.trim() !== "" && Number.isFinite(day) && day >= 0 ? day : null;
+}
+
+function OwnLine(props: { question: Readonly<OwnQuestion>; actions: ReactElement }): ReactElement {
+  const { question } = props;
+  const day = question.day === null ? "любой день" : `день ${String(question.day)}`;
+  return (
+    <li className="st-own__item">
+      <span>{question.text}</span>
+      {question.note === "" ? null : <span className="st-note">{question.note}</span>}
+      <span className="st-note">
+        {KIND_LABEL[question.kind]} · {day}
+      </span>
+      <span className="st-own__actions">{props.actions}</span>
+    </li>
+  );
+}
+
+/**
+ * The owner's own question ideas: a form to add or edit one, the list, and removed ones.
+ *
+ * @param props - Game id.
+ * @returns The section.
+ */
+function OwnQuestions(props: { game: string }): ReactElement {
+  const { game } = props;
+  const [list, setList] = useState<Read<Array<OwnQuestion>> | null>(null);
+  const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    void (async (): Promise<void> => {
+      const read = await fetchOwnQuestions(game);
+      if (live) {
+        setList(read);
+      }
+    })();
+    return (): void => {
+      live = false;
+    };
+  }, [game]);
+
+  const store = async (question: OwnQuestion, done: string): Promise<boolean> => {
+    setStatus("Сохраняю…");
+    const ok = await saveOwnQuestion(game, question);
+    if (!ok) {
+      setStatus("Не сохранилось: проверьте сеть или сократите текст.");
+      return false;
+    }
+    setList((old) => {
+      const rest = old?.kind === "ok" ? old.value.filter((each) => each.id !== question.id) : [];
+      const value = [question, ...rest].toSorted((a, b) => b.id.localeCompare(a.id));
+      return { kind: "ok", value };
+    });
+    setStatus(done);
+    return true;
+  };
+
+  if (list === null) {
+    return <Loader label="Загрузка" />;
+  }
+  if (list.kind === "error") {
+    return <p className="pb-body">{ERROR_TEXT[list.error]}</p>;
+  }
+  const active = list.value.filter((each) => !each.removed);
+  const removed = list.value.filter((each) => each.removed);
+  const title = editing === null ? "Добавить свой вопрос" : "Изменить вопрос";
+
+  return (
+    <section className="st-day st-own" aria-labelledby="st-own-title">
+      <h2 id="st-own-title" className="st-day__title">
+        Свои вопросы ({active.length})
+      </h2>
+      <form
+        className="st-own__form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (draft.text.trim() === "") {
+            setStatus("Нужен текст вопроса.");
+            return;
+          }
+          const question: OwnQuestion = {
+            day: dayOf(draft),
+            id: editing ?? newOwnId(Date.now()),
+            kind: draft.kind,
+            note: draft.note,
+            removed: false,
+            text: draft.text,
+          };
+          void (async (): Promise<void> => {
+            if (await store(question, editing === null ? "Вопрос добавлен." : "Вопрос изменён.")) {
+              setDraft(EMPTY_DRAFT);
+              setEditing(null);
+            }
+          })();
+        }}
+      >
+        <h3 className="st-puzzle__title">{title}</h3>
+        <label className="st-own__field">
+          Вопрос
+          <textarea
+            className="st-comment"
+            rows={2}
+            required
+            maxLength={MAX_TEXT}
+            value={draft.text}
+            placeholder="Назовите…"
+            onChange={(event) => {
+              setDraft({ ...draft, text: event.target.value });
+            }}
+          />
+        </label>
+        <label className="st-own__field">
+          Пояснение (необязательно)
+          <textarea
+            className="st-comment"
+            rows={1}
+            maxLength={MAX_NOTE}
+            value={draft.note}
+            onChange={(event) => {
+              setDraft({ ...draft, note: event.target.value });
+            }}
+          />
+        </label>
+        <div className="st-own__row">
+          <label className="st-own__field">
+            Тип
+            <select
+              value={draft.kind}
+              onChange={(event) => {
+                const kind = QUESTION_KINDS.find((each) => each === event.target.value);
+                setDraft({ ...draft, kind: kind ?? "rare" });
+              }}
+            >
+              {QUESTION_KINDS.map((each) => (
+                <option key={each} value={each}>
+                  {KIND_LABEL[each]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="st-own__field">
+            День
+            <input
+              className="st-own__day"
+              type="number"
+              min={0}
+              inputMode="numeric"
+              value={draft.day}
+              placeholder="любой"
+              onChange={(event) => {
+                setDraft({ ...draft, day: event.target.value });
+              }}
+            />
+          </label>
+          <button type="submit" className="st-tab st-own__submit">
+            {editing === null ? "Добавить" : "Сохранить"}
+          </button>
+          {editing === null ? null : (
+            <button
+              type="button"
+              className="st-tab"
+              onClick={() => {
+                setEditing(null);
+                setDraft(EMPTY_DRAFT);
+                setStatus("");
+              }}
+            >
+              Отмена
+            </button>
+          )}
+        </div>
+        <p className="st-note" aria-live="polite">
+          {status}
+        </p>
+      </form>
+      {active.length === 0 ? null : (
+        <ul className="st-own__list">
+          {active.map((each) => (
+            <OwnLine
+              key={each.id}
+              question={each}
+              actions={
+                <>
+                  <button
+                    type="button"
+                    className="st-tab"
+                    onClick={() => {
+                      setEditing(each.id);
+                      setDraft(draftOf(each));
+                      setStatus("");
+                    }}
+                  >
+                    изменить
+                  </button>
+                  <button
+                    type="button"
+                    className="st-tab"
+                    onClick={() => {
+                      if (editing === each.id) {
+                        setEditing(null);
+                        setDraft(EMPTY_DRAFT);
+                      }
+                      void store({ ...each, removed: true }, "Вопрос убран в удалённые.");
+                    }}
+                  >
+                    убрать
+                  </button>
+                </>
+              }
+            />
+          ))}
+        </ul>
+      )}
+      {removed.length === 0 ? null : (
+        <details>
+          <summary className="st-note">Удалённые ({removed.length})</summary>
+          <ul className="st-own__list">
+            {removed.map((each) => (
+              <OwnLine
+                key={each.id}
+                question={each}
+                actions={
+                  <button
+                    type="button"
+                    className="st-tab"
+                    onClick={() => {
+                      void store({ ...each, removed: false }, "Вопрос возвращён.");
+                    }}
+                  >
+                    вернуть
+                  </button>
+                }
+              />
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}
+
 function GameLink(props: { game: string; day: number }): ReactElement | null {
   const route = STUDIO_GAMES.find((each) => each.id === props.game)?.route;
   if (route === undefined) {
@@ -329,16 +652,27 @@ function PackView(props: {
   const failed = [...store.saves.values()].filter((each) => each === "error").length;
   const shown = pickDay(pack, props.day);
   const day = pack.days.find((each) => each.day === shown);
+  const questions = QUESTION_GAMES.has(game);
+  const puzzles = (
+    at: number,
+    list: ReadonlyArray<ReviewPuzzle>,
+  ): ReactElement | Array<ReactElement> =>
+    questions ? (
+      <QuestionTable store={store} day={at} puzzles={list} />
+    ) : (
+      list.map((puzzle) => <PuzzleBlock key={puzzle.id} store={store} day={at} puzzle={puzzle} />)
+    );
   return (
     <>
       <p className="st-status" aria-live="polite">
-        Отмечено строк: {touched}, из них с правкой: {flagged}.
+        Отмечено {questions ? "вопросов" : "строк"}: {touched}, из них с правкой: {flagged}.
         {saving > 0 ? ` Сохраняю ${String(saving)}…` : ""}
         {failed > 0 ? ` Не сохранилось: ${String(failed)}, проверьте сеть и повторите.` : ""}
       </p>
       <p className="st-note">
-        Оценки: {MARKS.map((each) => `${each} ${MARK_LABEL[each]}`).join("; ")}. Повторное нажатие
-        снимает оценку; комментарий сохраняется сам.
+        Оценки:{" "}
+        {(questions ? ROW_MARKS : MARKS).map((each) => `${each} ${MARK_LABEL[each]}`).join("; ")}.
+        Повторное нажатие снимает оценку; комментарий сохраняется сам.
       </p>
       <DayTabs pack={pack} shown={shown} onPick={onPickDay} />
       {day === undefined ? null : (
@@ -346,17 +680,13 @@ function PackView(props: {
           <h2 className="st-day__title">
             День {day.day}, {day.date} <GameLink game={game} day={day.day} />
           </h2>
-          {day.puzzles.map((puzzle) => (
-            <PuzzleBlock key={puzzle.id} store={store} day={day.day} puzzle={puzzle} />
-          ))}
+          {puzzles(day.day, day.puzzles)}
         </section>
       )}
       {shown === CANDIDATE_DAY && pack.candidates.length > 0 ? (
         <section className="st-day">
           <h2 className="st-day__title">Кандидаты (не в расписании)</h2>
-          {pack.candidates.map((puzzle) => (
-            <PuzzleBlock key={puzzle.id} store={store} day={CANDIDATE_DAY} puzzle={puzzle} />
-          ))}
+          {puzzles(CANDIDATE_DAY, pack.candidates)}
         </section>
       ) : null}
       {shown === CANDIDATE_DAY && pack.supply.length > 0 ? (
@@ -534,6 +864,11 @@ export function StudioReview(props: {
         </header>
         <main id="main" className="st-main" tabIndex={-1}>
           {body}
+          {admin &&
+          QUESTION_GAMES.has(game) &&
+          (loaded.kind === "ok" || loaded.kind === "empty") ? (
+            <OwnQuestions key={game} game={game} />
+          ) : null}
         </main>
       </div>
     </div>
