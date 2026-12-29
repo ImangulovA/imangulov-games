@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 
 import { useLang } from "@/hooks/use-lang";
-import { newsIn, newsText } from "@/lib/games/news";
+import { newsIn, newsLink, newsText } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
 import { HUB_GAMES, localGame } from "@/lib/hub/games";
 import { pageText } from "@/lib/lang";
@@ -19,12 +19,25 @@ const EN_TEXT = {
 };
 
 const WORDS = {
-  en: { back: "← All games", madeBy: "Made by Amal Imangulov", site: "Whole site", title: "What's new" },
-  ru: { back: "← Все игры", madeBy: "Делает Амаль Имангулов", site: "Весь сайт", title: "Что нового" },
+  en: {
+    back: "← All games",
+    madeBy: "Made by Amal Imangulov",
+    site: "Whole site",
+    title: "What's new",
+  },
+  ru: {
+    back: "← Все игры",
+    madeBy: "Делает Амаль Имангулов",
+    site: "Весь сайт",
+    title: "Что нового",
+  },
 };
 
 const DAY_PARTS: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", timeZone: "UTC" };
-const dayFormat = { en: new Intl.DateTimeFormat("en-GB", DAY_PARTS), ru: new Intl.DateTimeFormat("ru", DAY_PARTS) };
+const dayFormat = {
+  en: new Intl.DateTimeFormat("en-GB", DAY_PARTS),
+  ru: new Intl.DateTimeFormat("ru", DAY_PARTS),
+};
 const yearFormat = {
   en: new Intl.DateTimeFormat("en-GB", { ...DAY_PARTS, year: "numeric" }),
   ru: new Intl.DateTimeFormat("ru", { ...DAY_PARTS, year: "numeric" }),
@@ -60,7 +73,10 @@ function byDay(items: ReadonlyArray<NewsItem>): Array<{ date: string; items: Arr
     .map(([date, list]) => ({ date, items: list }));
 }
 
-function GameTags({ games, lang }: Readonly<{ games: ReadonlyArray<string>; lang: Lang }>): ReactElement {
+function GameTags({
+  games,
+  lang,
+}: Readonly<{ games: ReadonlyArray<string>; lang: Lang }>): ReactElement {
   if (games.length === 0) {
     return <span className="kr-devlog__tag">{WORDS[lang].site}</span>;
   }
@@ -84,6 +100,17 @@ function GameTags({ games, lang }: Readonly<{ games: ReadonlyArray<string>; lang
         );
       })}
     </>
+  );
+}
+
+function NewsMore({ item, lang }: Readonly<{ item: NewsItem; lang: Lang }>): ReactElement | null {
+  const link = newsLink(item, lang);
+  return link === null ? null : (
+    <p className="pb-body">
+      <a className="kr-link" href={link.href}>
+        {link.label}
+      </a>
+    </p>
   );
 }
 
@@ -111,6 +138,7 @@ function DevlogPage(): ReactElement {
                     <GameTags games={item.games} lang={lang} />
                   </div>
                   <p className="pb-body">{newsText(item, lang)}</p>
+                  <NewsMore item={item} lang={lang} />
                 </li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { newsText } from "@/lib/games/news";
+import { newsLink, newsText } from "@/lib/games/news";
 import type { NewsItem } from "@/lib/games/news";
 import type { Lang } from "@/lib/lang";
 
@@ -23,10 +23,26 @@ export interface NewsNoteProps {
  */
 export function NewsNote(props: Readonly<NewsNoteProps>): ReactElement {
   const { item, lang, dismissLabel, onDismiss } = props;
+  const link = newsLink(item, lang);
   return (
     <div className="kr-news" role="note">
-      <p className="kr-news__text">{newsText(item, lang)}</p>
-      <button type="button" className="kr-news__close" aria-label={dismissLabel} onClick={onDismiss}>
+      <p className="kr-news__text">
+        {newsText(item, lang)}
+        {link === null ? null : (
+          <>
+            {" "}
+            <a className="kr-link" href={link.href}>
+              {link.label}
+            </a>
+          </>
+        )}
+      </p>
+      <button
+        type="button"
+        className="kr-news__close"
+        aria-label={dismissLabel}
+        onClick={onDismiss}
+      >
         ×
       </button>
     </div>

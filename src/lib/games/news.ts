@@ -22,6 +22,16 @@ export interface NewsItem {
    * hub, where its players would otherwise miss it. Without `en` it shows on the Russian hub only.
    */
   onHub?: boolean;
+  /** A page that tells more, shown after the text: in Russian, and optionally in English for the English site. */
+  link?: { ru: NewsLink; en?: NewsLink };
+}
+
+/** A link under a news item. */
+export interface NewsLink {
+  /** Full URL. */
+  href: string;
+  /** Link text. */
+  label: string;
 }
 
 import type { Lang } from "@/lib/lang";
@@ -34,6 +44,16 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     date: "2026-12-29",
     games: ["krillioner"],
     id: "krillioner-kind-judge",
+    link: {
+      en: {
+        href: "https://imangulov.uk/research/krillioner-scoring-en.html",
+        label: "How Krillioner priced rarity and what we changed, with all the maths",
+      },
+      ru: {
+        href: "https://imangulov.uk/research/krillioner-scoring.html",
+        label: "Как Криллионер считал редкость и что мы поменяли: статья со всей математикой",
+      },
+    },
     text: "Спасибо всем, кто писал про судью криллионера! С 29 декабря новый верный ответ, которого нет в нашем списке, приносит миллион; полмиллиона, только если судья сочтёт его общеизвестным. Судья больше не подсказывает правильные ответы в пояснениях, на карточке видно, откуда сумма, а после игры можно посмотреть, сколько давал каждый ответ из списка. Прошлые результаты не пересчитываем: простите тех, кому раньше недодали за редкий ответ.",
     en: "Thanks to everyone who wrote about the Krillioner judge! From 29 December a new valid answer that is not on our list wins the million; half a million only if the judge finds it widely known. The judge no longer hints at right answers in its explanations, the card shows where the sum comes from, and after the game you can see what each answer on our list paid. Past results stay as they were: sorry to those who got less than they deserved for a rare answer.",
   },
@@ -331,6 +351,20 @@ export function newsIn(lang: Lang): ReadonlyArray<NewsItem> {
  */
 export function newsText(item: Readonly<NewsItem>, lang: Lang): string {
   return lang === "en" ? (item.en ?? item.text) : item.text;
+}
+
+/**
+ * Link of an item in a language.
+ *
+ * @param item - The item.
+ * @param lang - Language of the page.
+ * @returns The English link on the English site when there is one, else the Russian link; null for an item without one.
+ */
+export function newsLink(item: Readonly<NewsItem>, lang: Lang): NewsLink | null {
+  if (item.link === undefined) {
+    return null;
+  }
+  return lang === "en" ? (item.link.en ?? item.link.ru) : item.link.ru;
 }
 
 /**

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HUB_GAMES } from "@/lib/hub/games";
-import { markNewsSeen, NEWS, newsIn, NOTES_SINCE, unseenNewsOf } from "@/lib/games/news";
+import { markNewsSeen, NEWS, newsIn, newsLink, NOTES_SINCE, unseenNewsOf } from "@/lib/games/news";
 import { EN_GAMES } from "@/lib/lang";
 
 /**
@@ -86,5 +86,16 @@ describe("game news notes", () => {
   it("lists items newest first", () => {
     const dates = NEWS.map((item) => item.date);
     expect(dates).toEqual(dates.toSorted().toReversed());
+  });
+
+  it("gives links full https URLs, in English on the English site when there is one", () => {
+    for (const item of NEWS.filter((each) => each.link !== undefined)) {
+      for (const link of [newsLink(item, "ru"), newsLink(item, "en")]) {
+        expect(link?.href).toMatch(/^https:\/\//);
+        expect(link?.label).not.toBe("");
+      }
+      expect(newsLink(item, "en")).toEqual(item.link?.en ?? item.link?.ru);
+    }
+    expect(newsLink({ date: "2026-12-29", games: [], id: "x", text: "x" }, "ru")).toBeNull();
   });
 });
