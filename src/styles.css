@@ -2549,14 +2549,14 @@ a.pb-btn:focus-visible {
 }
 .kr-acro__cell.kr-acro__cell--initial {
   border-width: 2.5px;
-  border-color: var(--pb-accent);
+  border-color: var(--pb-accent-ink);
   background: color-mix(in oklab, var(--pb-accent) 14%, var(--pb-surface));
 }
 .kr-acro__cell--initial.kr-acro__cell--open,
 .kr-acro__cell--initial.kr-acro__cell--done {
-  border-color: var(--pb-accent);
+  border-color: var(--pb-accent-ink);
   background: color-mix(in oklab, var(--pb-accent) 22%, var(--pb-paper));
-  color: var(--pb-accent);
+  color: var(--pb-accent-ink);
 }
 .kr-acro__key {
   display: flex;
@@ -2575,9 +2575,9 @@ a.pb-btn:focus-visible {
   place-items: center;
   width: 22px;
   height: 26px;
-  border: 1.5px dashed var(--pb-accent);
+  border: 1.5px dashed var(--pb-accent-ink);
   border-radius: 4px;
-  color: var(--pb-accent);
+  color: var(--pb-accent-ink);
   font-weight: 800;
   font-size: 14px;
   text-transform: uppercase;
@@ -2598,18 +2598,18 @@ a.pb-btn:focus-visible {
   outline-offset: 1px;
 }
 .kr-acro__cell.kr-acro__cell--picked {
-  outline: 3px solid var(--pb-accent);
+  outline: 3px solid var(--pb-accent-ink);
   outline-offset: 1px;
 }
 .kr-acro__clue {
   scroll-margin-block: var(--pb-space-5);
 }
 .kr-acro__clue--picked {
-  outline: 3px solid var(--pb-accent);
+  outline: 3px solid var(--pb-accent-ink);
   outline-offset: 0;
 }
 .kr-acro__clue:focus {
-  outline: 3px solid var(--pb-accent);
+  outline: 3px solid var(--pb-accent-ink);
 }
 .kr-acro__keyblock {
   display: flex;
@@ -2644,6 +2644,15 @@ a.pb-btn:focus-visible {
 }
 .kr-acro__verdict:empty {
   display: none;
+}
+/* Акросстих: dark theme. Orange letters on the orange-tinted cells and the key need a lighter orange for 4.5:1. */
+html[data-theme="dark"] {
+  --kr-acro-letter-ink: #f08a4b;
+}
+html[data-theme="dark"] .kr-acro__keycell,
+html[data-theme="dark"] .kr-acro__cell--initial.kr-acro__cell--open,
+html[data-theme="dark"] .kr-acro__cell--initial.kr-acro__cell--done {
+  color: var(--kr-acro-letter-ink);
 }
 /* Анаграммы: the letters stand in a circle; a letter placed in the answer leaves it. */
 .kr-ring {
