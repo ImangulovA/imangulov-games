@@ -112,14 +112,27 @@ function wordsOf(lang: Lang): Words {
 }
 
 /**
- * Colours of the stages of the road, read from the design tokens around an element.
+ * Colours of the stages of the road, read from the design tokens around an element. They go only into the share
+ * picture, which is always light (`paletteOf`): on the dark theme the page is switched to light for the moment of
+ * reading (synchronously, so nothing is painted in between) and switched back.
  *
  * @param element - Element inside the page.
  * @returns One CSS colour per prompt.
  */
 function stageColors(element: Element): Array<string> {
-  const style = getComputedStyle(element);
-  return STAGE_TOKENS.map((token) => style.getPropertyValue(token).trim());
+  const root = document.documentElement;
+  const theme = root.dataset.theme;
+  root.dataset.theme = "light";
+  try {
+    const style = getComputedStyle(element);
+    return STAGE_TOKENS.map((token) => style.getPropertyValue(token).trim());
+  } finally {
+    if (theme === undefined) {
+      delete root.dataset.theme;
+    } else {
+      root.dataset.theme = theme;
+    }
+  }
 }
 
 /**

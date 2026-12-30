@@ -4202,6 +4202,7 @@ html[data-theme="dark"] .kr-island__dot {
 /* «Кто хочет стать криллионером?» (purgatory): the road scene, the prompt, the reveal and the results. */
 /* The stage fills the window behind the blocks: Tanya's road, the chair in the middle, the ladder on the right. */
 .kr-krill-page {
+  --kr-krill-drop: color-mix(in oklab, var(--pb-text) 40%, transparent);
   position: relative;
   min-height: 100dvh;
   background: var(--pb-text);
@@ -4530,7 +4531,7 @@ html[data-theme="dark"] .kr-island__dot {
   border-radius: var(--pb-r-lg);
   background: var(--pb-paper);
   color: var(--pb-text);
-  box-shadow: 0 6px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+  box-shadow: 0 6px 0 var(--kr-krill-drop);
 }
 @container (min-width: 700px) {
   .kr-krill-ui[data-ladder="true"] .kr-krill-main {
@@ -4724,7 +4725,7 @@ html[data-theme="dark"] .kr-island__dot {
     gap: var(--pb-space-2);
     padding: var(--pb-space-3);
     border-radius: var(--pb-r-md);
-    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+    box-shadow: 0 3px 0 var(--kr-krill-drop);
   }
   .kr-krill-card .pb-body,
   .kr-krill-card .pb-status,
@@ -4961,7 +4962,7 @@ html[data-theme="dark"] .kr-island__dot {
     overflow-y: auto;
     padding: var(--pb-space-2) var(--pb-space-3);
     border-radius: var(--pb-r-md);
-    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+    box-shadow: 0 3px 0 var(--kr-krill-drop);
   }
   .kr-krill-play,
   .kr-krill-reveal {
@@ -5025,7 +5026,7 @@ html[data-theme="dark"] .kr-island__dot {
   .kr-krill-card:has(.kr-krill-lesson) {
     padding: var(--pb-space-3);
     border-radius: var(--pb-r-md);
-    box-shadow: 0 3px 0 color-mix(in oklab, var(--pb-text) 40%, transparent);
+    box-shadow: 0 3px 0 var(--kr-krill-drop);
   }
   .kr-krill-lesson {
     gap: var(--pb-space-2);
@@ -5068,6 +5069,26 @@ html[data-theme="dark"] .kr-island__dot {
   .kr-krill-row {
     font-size: 11px;
   }
+}
+/* «Кто хочет стать криллионером?»: dark theme. The stage belongs to Tanya's drawing of the studio, already dark: the
+   chair, its smoke and speed lines, the flash and the ladder over it keep their light colours (the light values of
+   --pb-text, --pb-paper, --pb-tint, --pb-ok), so the ladder stays a dark panel with light sums. The cards and the top
+   bar follow the dark tokens; their drop shadow turns dark, as a light one reads as a glow. */
+html[data-theme="dark"] {
+  --kr-krill-ink: #17150f;
+  --kr-krill-sheet: #fffdf7;
+  --kr-krill-mile: #f2dc8a;
+  --kr-krill-won: #1f8a46;
+}
+html[data-theme="dark"] .kr-krill-page {
+  --kr-krill-drop: rgba(0, 0, 0, 0.55);
+  background: var(--pb-bg);
+}
+html[data-theme="dark"] .kr-krill-stage {
+  --pb-text: var(--kr-krill-ink);
+  --pb-paper: var(--kr-krill-sheet);
+  --pb-tint: var(--kr-krill-mile);
+  --pb-ok: var(--kr-krill-won);
 }
 
 /* Hints of the logic boards (src/components/games/boards/BoardHelp.tsx): a check outlines the cells whose mark is
