@@ -2540,6 +2540,30 @@ a.pb-btn:focus-visible {
 .kr-reveal--whole img {
   object-fit: contain;
 }
+/* Кругозор: dark theme. */
+html[data-theme="dark"] {
+  /* The light theme's green of the first choice; the dark --pb-ok mix is too light for white text (3:1). */
+  --kr-krugozor-first: #237f45;
+}
+html[data-theme="dark"] .kr-sort {
+  --pb-choice-first: var(--kr-krugozor-first);
+}
+/* The sticky quiz head takes the colour under it, not the near-black page colour. */
+html[data-theme="dark"] .kr-quizhead {
+  background: var(--pb-game, var(--pb-bg));
+}
+@container (min-width: 1040px) {
+  html[data-theme="dark"] .kr-quizhead {
+    background: color-mix(in srgb, var(--pb-paper) 42%, var(--pb-game, var(--pb-bg)));
+  }
+}
+/* Right and wrong cards: a stronger tint, as the dark paper swallows a light one. */
+html[data-theme="dark"] .kr-sortrow--win {
+  background: color-mix(in oklab, var(--pb-ok) 30%, var(--pb-surface));
+}
+html[data-theme="dark"] .kr-sortrow--miss {
+  background: color-mix(in oklab, var(--pb-bad) 26%, var(--pb-surface));
+}
 /* Акросстих. A word never breaks across lines: cells shrink until the longest word (--kr-acro-longest) fits. */
 @property --kr-acro-base {
   syntax: "<length>";

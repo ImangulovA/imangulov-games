@@ -38,7 +38,7 @@ import { GroupsBody, ItemsBody, PairsBody } from "./QuizBodies";
 const GAME = hubGame("krugozor");
 const ORBS_PER_QUIZ = 3;
 const SHARE_ORBS = ["🟡", "🟢", "🔵", "🟣"];
-const ORB_COLORS = ["var(--pb-accent)", "var(--pb-ok)", "var(--pb-text)", "var(--pb-muted)"];
+const ORB_COLORS = ["var(--pb-accent-ink)", "var(--pb-ok)", "var(--pb-text)", "var(--pb-muted)"];
 const RULES = [
   "Каждый день 4 викторины. Решайте в любом порядке.",
   "В каждой викторине 3 орба: за 2, 5 и 10 верных ответов. В коротких викторинах пороги ниже. Орб заполняется долями с каждым верным ответом.",
