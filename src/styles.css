@@ -3874,6 +3874,47 @@ a.kr-devlog__tag:hover {
 .kr-island--black:focus-visible {
   outline-color: var(--pb-accent);
 }
+/* Nurikabe: dark theme. The board keeps the puzzle's own meaning, a black wall among white islands: the island
+   cells become dimmed paper with dark ink instead of the dark card, so the wall stays the darkest, filled colour
+   and «the other cells are white» from the rules still holds. Red marks on island cells take a deeper red. */
+html[data-theme="dark"] {
+  --kr-nurikabe-island: #b5ad96;
+  --kr-nurikabe-wall: #12110c;
+  --kr-nurikabe-ink: #17150f;
+  --kr-nurikabe-dot: #4f4a3a;
+  --kr-nurikabe-line: rgba(23, 21, 15, 0.3);
+  --kr-nurikabe-bad: #9e1f18;
+}
+html[data-theme="dark"] .kr-islands {
+  background: var(--kr-nurikabe-island);
+}
+html[data-theme="dark"] .kr-islands .kr-cell {
+  box-shadow: inset 0 0 0 0.5px var(--kr-nurikabe-line);
+}
+html[data-theme="dark"] .kr-islands .kr-cell:focus-visible {
+  outline-color: var(--kr-nurikabe-ink);
+}
+html[data-theme="dark"] .kr-island--black {
+  background: var(--kr-nurikabe-wall);
+}
+html[data-theme="dark"] .kr-islands .kr-island--black:focus-visible {
+  outline-color: var(--pb-accent);
+}
+html[data-theme="dark"] .kr-islands .kr-island--conflict {
+  box-shadow: inset 0 0 0 3px var(--kr-nurikabe-bad);
+}
+html[data-theme="dark"] .kr-islands .kr-island--black.kr-island--conflict {
+  box-shadow: inset 0 0 0 3px var(--pb-bad);
+}
+html[data-theme="dark"] .kr-islands .kr-help--wrong:not(.kr-island--black) {
+  outline-color: var(--kr-nurikabe-bad);
+}
+html[data-theme="dark"] .kr-island__clue {
+  fill: var(--kr-nurikabe-ink);
+}
+html[data-theme="dark"] .kr-island__dot {
+  fill: var(--kr-nurikabe-dot);
+}
 
 /* «Кто хочет стать криллионером?» (purgatory): the road scene, the prompt, the reveal and the results. */
 /* The stage fills the window behind the blocks: Tanya's road, the chair in the middle, the ladder on the right. */
