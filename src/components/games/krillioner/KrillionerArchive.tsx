@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { Archive } from "@/components/games/Archive";
 import { Loader } from "@/components/games/Loader";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
@@ -142,6 +143,7 @@ function ArchiveOn(props: { today: number }): ReactElement {
               <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
                 {words.today}
               </Link>
+              <ThemeSwitch />
               <LangSwitch />
             </div>
           </div>

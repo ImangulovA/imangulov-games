@@ -6,6 +6,7 @@ import type { ReactElement } from "react";
 import { ResultsDayTable, resultsWordsOf } from "@/components/games/GameResults";
 import { Loader } from "@/components/games/Loader";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { useAccount } from "@/hooks/use-account";
@@ -279,6 +280,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
               <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
                 {words?.today}
               </Link>
+              <ThemeSwitch />
               <LangSwitch />
             </div>
           </div>

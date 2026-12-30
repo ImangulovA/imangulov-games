@@ -88,7 +88,7 @@ Font: Onest 400/500/800/900 is self-hosted from @fontsource/onest, imported in s
 .pb-question { font-size: var(--pb-fs-question); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
 .pb-body { font-size: var(--pb-fs-body); font-weight: 400; line-height: 1.45; }
 .pb-caption { font-size: var(--pb-fs-label); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.pb-note { font-size: 15px; font-weight: 800; color: var(--pb-accent); }
+.pb-note { font-size: 15px; font-weight: 800; color: var(--pb-accent-ink, var(--pb-accent)); }
 .pb-muted { color: var(--pb-muted); }
 
 /* Button */

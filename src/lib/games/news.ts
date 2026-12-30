@@ -41,6 +41,13 @@ export const NOTES_SINCE = "2026-12-14";
 
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
+    date: "2026-12-30",
+    games: [],
+    id: "dark-theme",
+    text: "На сайте появилась тёмная тема. По умолчанию она включается вместе с тёмной темой устройства; кнопка рядом с переключателем языка выбирает светлую, тёмную или как на устройстве.",
+    en: "The site now has a dark theme. By default it follows your device; the button next to the language switch picks light, dark or as on your device.",
+  },
+  {
     date: "2026-12-29",
     games: ["krillioner"],
     id: "krillioner-kind-judge",

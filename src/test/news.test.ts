@@ -77,7 +77,10 @@ describe("game news notes", () => {
     const item = NEWS.find((each) => each.id === "kotoryb-retired");
     expect(item?.onHub).toBe(true);
     expect(unseenNewsOf("kotoryb")?.id).not.toBe("kotoryb-retired");
-    expect(unseenNewsOf(null)?.id).toBe("kotoryb-retired");
+    // The hub shows its newest item: kotoryb-retired until a newer site-wide item (dark-theme) came after it.
+    const onHub = unseenNewsOf(null);
+    expect(onHub?.date !== undefined && onHub.date >= (item?.date ?? "")).toBe(true);
+    expect(onHub?.games.length === 0 || onHub?.onHub === true).toBe(true);
     expect(unseenNewsOf(null, "en")?.id).not.toBe("kotoryb-retired");
     markNewsSeen(null);
     expect(unseenNewsOf(null)).toBeNull();

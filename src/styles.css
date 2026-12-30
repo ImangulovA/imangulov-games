@@ -14,7 +14,8 @@
 @import "@fontsource/onest/900.css";
 @import "./design-system/reading-room/tokens.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark theme: src/lib/theme.ts puts data-theme="dark" on <html>; that attribute is the only switch. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
  * Design system definition.
@@ -124,6 +125,8 @@
   /* Darker than The Reading Room's orange so white button text reaches 5:1 (owner's choice). */
   --pb-accent: #bf4a0c;
   --pb-accent-shadow: #8a3409;
+  /* Orange for text, not for button backgrounds: the dark theme makes it lighter. */
+  --pb-accent-ink: var(--pb-accent);
   --pb-choice-first: color-mix(in srgb, var(--pb-ok) 90%, var(--pb-text));
   --pb-choice-second: var(--pb-accent);
   /* Scale: sizes grow smoothly with the screen between a phone value and a desktop value. */
@@ -137,40 +140,40 @@
   --kr-reaction: clamp(120px, 12cqi, 150px);
 }
 
-.dark {
+/*
+ * Dark theme (src/lib/theme.ts). The design reads every colour from the --pb-* tokens, so most of it follows from
+ * this block: a warm near-black page, paper cards a step lighter, each game's pastel as a dark shade of the same hue.
+ * A part that still looks wrong gets its own rule under html[data-theme="dark"] next to its light styles.
+ * --pb-accent stays the button orange (white text keeps 5:1); orange text uses --pb-accent-ink, lighter in the dark.
+ */
+html[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --pb-bg: #181610;
+  --pb-surface: #29271b;
+  --pb-tint: #3f3b29;
+  --pb-paper: #302e26;
+  --pb-text: #f3ebd3;
+  --pb-muted: #b3aa92;
+  --pb-accent-ink: #e8641e;
+  --pb-ok: #2f9e58;
+  --pb-bad: #e5534b;
+  --pb-border: rgba(243, 235, 211, 0.18);
+  --pb-ink-35: rgba(243, 235, 211, 0.35);
+  --pb-ink-28: rgba(243, 235, 211, 0.28);
+  --pb-shadow-illustration: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+
+  --pb-game-krugozor: #241e2f;
+  --pb-game-kuda-letim: #17232c;
+  --pb-game-akrosstih: #301c0e;
+  --pb-game-anagramma: #301a21;
+  --pb-game-train-tracks: #13271a;
+  --pb-game-battleships: #0f2722;
+  --pb-game-kotoryb: #282105;
+  --pb-game-akari: #292105;
+  --pb-game-nurikabe: #25211b;
+  --pb-game-kakuro: #1f240d;
+  --pb-game-star-battle: #1d212f;
+  --pb-game-troix: #2c1c22;
 }
 
 @layer base {

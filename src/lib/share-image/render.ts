@@ -20,13 +20,30 @@ const SIDE_ROOM = 180;
 const MIN_MASCOT = 180;
 
 /**
- * Reads the picture colours and font from the design tokens of the page around an element.
+ * Reads the picture colours and font from the design tokens of the page around an element. Share pictures are always
+ * light, also on the dark theme: the page is switched to light for the moment of reading (synchronously, so nothing
+ * is painted in between) and switched back.
  *
  * @param element - Any element inside the game page.
  * @param gameColor - CSS colour value of the game, such as `var(--pb-game-krugozor)`.
  * @returns The palette.
  */
 export function paletteOf(element: Element, gameColor: string): SharePalette {
+  const root = document.documentElement;
+  const theme = root.dataset.theme;
+  root.dataset.theme = "light";
+  try {
+    return lightPaletteOf(element, gameColor);
+  } finally {
+    if (theme === undefined) {
+      delete root.dataset.theme;
+    } else {
+      root.dataset.theme = theme;
+    }
+  }
+}
+
+function lightPaletteOf(element: Element, gameColor: string): SharePalette {
   const style = getComputedStyle(element);
   const token = (name: string): string => style.getPropertyValue(name).trim();
   const game = /^var\((--[\w-]+)\)$/u.exec(gameColor)?.[1];

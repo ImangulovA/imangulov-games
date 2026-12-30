@@ -21,14 +21,31 @@ import { identifyUser } from "../lib/analytics";
 import { siteIconHref } from "../lib/site-icon";
 import { LanguagePrompt } from "../components/lang/Lang";
 import { LangContext, useLang } from "../hooks/use-lang";
+import { ThemeContext } from "../hooks/use-theme";
 import { hasEnglishPage, langCookie, LANG_COOKIE, langFromCookies, parseLang } from "../lib/lang";
 import type { Lang } from "../lib/lang";
 import { PREVIEWS, previewMeta } from "../lib/previews";
+import {
+  parseThemeMode,
+  resolveTheme,
+  THEME_COOKIE,
+  THEME_SCRIPT,
+  themeCookie,
+  themeModeFromCookies,
+} from "../lib/theme";
+import type { Theme, ThemeMode } from "../lib/theme";
 
 /** The stored language: from the request's cookie on the server, from `document.cookie` in the browser. */
 const storedLang = createIsomorphicFn()
   .server((): Lang | null => parseLang(getCookie(LANG_COOKIE)))
   .client((): Lang | null => langFromCookies(document.cookie));
+
+/** The stored theme mode, read the same way as the language. */
+const storedTheme = createIsomorphicFn()
+  .server((): ThemeMode => parseThemeMode(getCookie(THEME_COOKIE)))
+  .client((): ThemeMode => themeModeFromCookies(document.cookie));
+
+const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 function NotFoundComponent() {
   const { lang } = useLang();
@@ -95,7 +112,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  beforeLoad: () => ({ storedLang: storedLang() }),
+  beforeLoad: () => ({ storedLang: storedLang(), storedTheme: storedTheme() }),
   head: () => ({
     // Fallback for pages without their own tags: the hub's, never a single game's.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -125,10 +142,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { storedLang: stored } = Route.useRouteContext();
+  const { storedLang: stored, storedTheme: themeMode } = Route.useRouteContext();
+  // An explicit choice is rendered by the server; for «auto» the head script sets it before the first paint, which
+  // is why React must not complain that the attribute differs from the server's markup.
+  const serverTheme = themeMode === "auto" ? undefined : resolveTheme(themeMode, false, pathname);
   return (
-    <html lang={stored ?? "ru"}>
+    <html lang={stored ?? "ru"} data-theme={serverTheme} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
         <link rel="icon" href={siteIconHref(pathname)} type="image/svg+xml" />
       </head>
@@ -141,8 +162,37 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient, storedLang: stored } = Route.useRouteContext();
+  const { queryClient, storedLang: stored, storedTheme: firstMode } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [themeMode, setThemeMode] = useState<ThemeMode>(firstMode);
+  // Read during the first render in the browser, so «auto» never repaints light for a frame. Nothing in the markup
+  // depends on it, so hydration still matches the server.
+  const [systemDark, setSystemDark] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(DARK_QUERY).matches,
+  );
+  useEffect(() => {
+    const query = window.matchMedia(DARK_QUERY);
+    const onChange = (event: MediaQueryListEvent): void => {
+      setSystemDark(event.matches);
+    };
+    query.addEventListener("change", onChange);
+    return () => {
+      query.removeEventListener("change", onChange);
+    };
+  }, []);
+  const theme: Theme = resolveTheme(themeMode, systemDark, pathname);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+  const chooseTheme = useCallback((next: ThemeMode): void => {
+    document.cookie = themeCookie(next);
+    setThemeMode(next);
+  }, []);
+  const themeState = useMemo(
+    () => ({ choose: chooseTheme, mode: themeMode, theme }),
+    [chooseTheme, themeMode, theme],
+  );
   const [lang, setLang] = useState<Lang>(stored ?? "ru");
   const [chosen, setChosen] = useState(stored !== null);
   const choose = useCallback(
@@ -171,10 +221,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LangContext.Provider value={langState}>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-        <AccountPopups />
-        <LanguagePrompt />
+        <ThemeContext.Provider value={themeState}>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+          <AccountPopups />
+          <LanguagePrompt />
+        </ThemeContext.Provider>
       </LangContext.Provider>
     </QueryClientProvider>
   );

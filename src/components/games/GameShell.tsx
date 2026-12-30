@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { FeedbackButton } from "@/components/game/FeedbackButton";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { useGameLang } from "@/hooks/use-lang";
 import { EN_FEEDBACK, RU_FEEDBACK } from "@/components/game/feedback-words";
 import { Loader } from "@/components/games/Loader";
@@ -365,6 +366,7 @@ export function GameShell(props: GameShellProps): ReactElement {
                   </Link>
                 )}
                 <FeedbackButton words={words.lang === "en" ? EN_FEEDBACK : RU_FEEDBACK} />
+                <ThemeSwitch />
                 <LangSwitch />
               </div>
             </div>

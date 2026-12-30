@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactElement, ReactNode } from "react";
 
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { localGame } from "@/lib/hub/games";
 import type { HubGame } from "@/lib/hub/games";
@@ -45,6 +46,7 @@ export function GamePage(props: GamePageProps): ReactElement {
                   {back}
                 </Link>
               )}
+              <ThemeSwitch />
               <LangSwitch />
             </div>
           </div>

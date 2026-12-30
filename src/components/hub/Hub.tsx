@@ -8,6 +8,7 @@ import { SignInPrompt } from "@/components/game/SignInPrompt";
 import { Loader } from "@/components/games/Loader";
 import { NewsNote } from "@/components/games/NewsNote";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { Button } from "@/design-system/reading-room/Button";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
@@ -238,6 +239,7 @@ export function Hub(): ReactElement {
                 }}
               />
             ) : null}
+            <ThemeSwitch />
             <LangSwitch />
             <AccountControl open={accountOpen} onOpenChange={setAccountOpen} />
           </div>

@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 
 import { Avatar } from "@/components/account/Avatar";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { Button } from "@/design-system/reading-room/Button";
 import { cssVars } from "@/design-system/reading-room/css-vars";
 import { cx } from "@/design-system/reading-room/cx";
@@ -467,6 +468,7 @@ export function GameResults(props: GameResultsProps): ReactElement {
               <Link className="pb-btn pb-btn--secondary kr-solid" to={gameRoute}>
                 {words?.today}
               </Link>
+              <ThemeSwitch />
               <LangSwitch />
             </div>
           </div>

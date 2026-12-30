@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode } from "react";
 import { Loader } from "@/components/games/Loader";
 import { EN_TUTORIAL, RU_TUTORIAL, useTutorial } from "@/components/games/Tutorial";
 import { LangSwitch } from "@/components/lang/Lang";
+import { ThemeSwitch } from "@/components/lang/ThemeSwitch";
 import { Button } from "@/design-system/reading-room/Button";
 import { IconBack, IconCalendar, IconRules } from "@/design-system/reading-room/Icons";
 import { useAccount } from "@/hooks/use-account";
@@ -537,6 +538,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
                 <IconCalendar />
               </Link>
             ) : null}
+            <ThemeSwitch />
             <LangSwitch />
           </div>
         </header>
