@@ -1818,6 +1818,33 @@ a.pb-btn:focus-visible {
 .kr-akari__dot {
   fill: var(--pb-muted);
 }
+/* Akari: dark theme. Walls stay the darkest thing on the board (the --pb-text ink turns cream in dark), white cells
+   a step above the page, light a warm amber that reads brighter than an unlit cell; the bulb keeps a cream rim. */
+html[data-theme="dark"] {
+  --kr-akari-wall: #0b0a07;
+  --kr-akari-white: #3a372b;
+  --kr-akari-lit: #6a5518;
+}
+html[data-theme="dark"] .kr-akari {
+  background: var(--kr-akari-white);
+}
+html[data-theme="dark"] .kr-akari__black {
+  background: var(--kr-akari-wall);
+  color: var(--pb-text);
+}
+html[data-theme="dark"] .kr-akari__black--full {
+  color: var(--pb-ok);
+}
+html[data-theme="dark"] .kr-akari__black--bad {
+  background: var(--pb-bad);
+  color: var(--pb-on-accent);
+}
+html[data-theme="dark"] .kr-akari__cell--lit {
+  background: var(--kr-akari-lit);
+}
+html[data-theme="dark"] .kr-akari__cell--conflict {
+  background: color-mix(in oklab, var(--pb-bad) 40%, var(--kr-akari-white));
+}
 /* Какуро: clue cells carry the sums, white cells take a digit or pencil marks; sizes follow the grid's width. */
 .kr-board.kr-kakuro {
   grid-template-columns: minmax(0, 1fr);
