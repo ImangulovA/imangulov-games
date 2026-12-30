@@ -176,6 +176,75 @@ html[data-theme="dark"] {
   --pb-game-troix: #2c1c22;
 }
 
+/* Shared parts: dark theme. */
+/* The hub and the pages next to it lie on paper in light; in the dark paper is a card colour, so the page takes the
+ * darkest tone and the game pastels and cards stand above it. */
+html[data-theme="dark"] .kr-hub {
+  background: var(--pb-bg);
+}
+html[data-theme="dark"] .kr-inspiration {
+  background: var(--pb-paper);
+}
+html[data-theme="dark"] .kr-inspiration__image {
+  background: var(--pb-surface);
+}
+/* Green day marks: dark ink on the green reads better than white or paper (5:1). */
+html[data-theme="dark"] .kr-strip__cell--done,
+html[data-theme="dark"] .kr-archive__day--done {
+  color: var(--pb-bg);
+}
+/* The orange of a started day and of today's ring is text-like: the lighter orange keeps 3:1 on dark pastels. */
+html[data-theme="dark"] .kr-archive__day--started {
+  border-color: var(--pb-accent-ink);
+}
+html[data-theme="dark"] .kr-archive__day--today {
+  box-shadow: 0 0 0 2px var(--pb-accent-ink);
+}
+/* Activity map: more play is brighter in the dark, as it is darker in light. */
+html[data-theme="dark"] .kr-heat__cell[data-l="1"] {
+  background: color-mix(in oklab, var(--pb-accent) 35%, var(--pb-paper));
+}
+html[data-theme="dark"] .kr-heat__cell[data-l="2"] {
+  background: color-mix(in oklab, var(--pb-accent) 70%, var(--pb-paper));
+}
+html[data-theme="dark"] .kr-heat__cell[data-l="3"] {
+  background: var(--pb-accent);
+}
+html[data-theme="dark"] .kr-heat__cell[data-l="4"] {
+  background: color-mix(in oklab, var(--pb-accent-ink) 60%, var(--pb-text));
+}
+/* The loader hamster keeps its light fur: mixed with the light ink instead of the dark paper, with a dark eye. */
+html[data-theme="dark"] .kr-loader__scene {
+  --kr-ham-fur: color-mix(in oklab, var(--pb-accent) 55%, var(--pb-text));
+  --kr-ham-fur-light: color-mix(in oklab, var(--pb-accent) 28%, var(--pb-text));
+  --kr-ham-belly: color-mix(in oklab, var(--pb-accent) 12%, var(--pb-text));
+  --kr-ham-pink: color-mix(in oklab, var(--pb-bad) 45%, var(--pb-text));
+  --kr-ham-pink-light: color-mix(in oklab, var(--pb-bad) 25%, var(--pb-text));
+}
+html[data-theme="dark"] .kr-ham__eye {
+  background-color: var(--pb-bg);
+}
+/* Shadows of floating parts: the ink tokens are light in the dark and would glow, so they fall in black. */
+html[data-theme="dark"] {
+  --kr-shadow-dark: rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .kr-peek {
+  box-shadow: 0 4px 12px var(--kr-shadow-dark);
+}
+html[data-theme="dark"] .kr-menu {
+  box-shadow: 0 4px 0 var(--kr-shadow-dark);
+}
+/* The share picture stays light, but its own pastel margin is cut away: the light card lies on the dark page. */
+html[data-theme="dark"] .kr-postcard__image--framed {
+  clip-path: inset(2.963% 3.704% round 3.704% / 2.963%);
+}
+/* Solid buttons (the main action, the chosen tool): paper is barely lighter than the dark pastels, so they take the
+ * tint and a light edge next to their transparent neighbours. */
+html[data-theme="dark"] .kr-solid {
+  background: var(--pb-tint);
+  border-color: var(--pb-text);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

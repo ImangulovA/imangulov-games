@@ -180,7 +180,7 @@ export function ShareImage(props: ShareImageProps): ReactElement {
         <div className="kr-postcard__image kr-postcard__image--empty" aria-hidden="true" />
       ) : (
         <img
-          className="kr-postcard__image"
+          className="kr-postcard__image kr-postcard__image--framed"
           src={picture.url}
           alt={words.alt}
           width={1080}

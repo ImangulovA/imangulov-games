@@ -144,8 +144,11 @@ function RootShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { storedLang: stored, storedTheme: themeMode } = Route.useRouteContext();
   // An explicit choice is rendered by the server; for «auto» the head script sets it before the first paint, which
-  // is why React must not complain that the attribute differs from the server's markup.
-  const serverTheme = themeMode === "auto" ? undefined : resolveTheme(themeMode, false, pathname);
+  // is why React must not complain that the attribute differs from the server's markup. Kept from the first render
+  // only: after that RootComponent owns the attribute, and a later «auto» here would make React remove it.
+  const [serverTheme] = useState(() =>
+    themeMode === "auto" ? undefined : resolveTheme(themeMode, false, pathname),
+  );
   return (
     <html lang={stored ?? "ru"} data-theme={serverTheme} suppressHydrationWarning>
       <head>
