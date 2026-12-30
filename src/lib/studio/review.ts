@@ -28,13 +28,15 @@ export const STUDIO_GAMES = [
   { id: "krugozor", name: "Кругозор", route: "/krugozor" },
   { id: "acrosstikh", name: "Акросстих", route: "/acrosstikh" },
   { id: "krillioner", name: "Криллионер", route: "/krillioner" },
+  // No game page yet: the IT Edition's questions are reviewed before the game is built.
+  { id: "krillioner-it", name: "Криллионер IT", route: undefined },
 ] as const;
 
 /**
  * Games whose page shows one line per question (mark and comment for the whole question), with
  * no answer rows or reserve, plus the owner's own questions.
  */
-export const QUESTION_GAMES: ReadonlySet<string> = new Set(["krillioner"]);
+export const QUESTION_GAMES: ReadonlySet<string> = new Set(["krillioner", "krillioner-it"]);
 
 /** Kinds of a Krillioner question. */
 export const QUESTION_KINDS = ["rare", "common"] as const;
