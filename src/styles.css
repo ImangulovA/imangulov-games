@@ -3329,7 +3329,7 @@ a.kr-devlog__tag:hover {
   transition: transform 0.12s var(--pb-ease);
 }
 .kr-tut__symbol--target {
-  border: 3px solid var(--pb-accent);
+  border: 3px solid var(--pb-accent-ink);
   background: var(--pb-game-troix);
 }
 .kr-tut__symbol--open:active {
@@ -3368,7 +3368,7 @@ a.kr-devlog__tag:hover {
   pointer-events: none;
 }
 .kr-troix--x {
-  stroke: var(--pb-accent);
+  stroke: var(--pb-accent-ink);
 }
 .kr-troix--o {
   stroke: var(--pb-text);
@@ -3398,6 +3398,17 @@ a.kr-devlog__tag:hover {
 }
 .kr-cell--given.kr-cell--bad {
   background: color-mix(in oklab, var(--pb-bad) 24%, var(--pb-paper));
+}
+/* Troix: dark theme. The picker's light ink shadow would glow on the dark page, so it casts a dark one; given cells
+ * get a firmer tint, the light 7% hardly shows on dark paper. */
+html[data-theme="dark"] {
+  --kr-troix-pick-shadow: rgba(0, 0, 0, 0.55);
+}
+html[data-theme="dark"] .kr-pick {
+  box-shadow: 0 4px 12px var(--kr-troix-pick-shadow);
+}
+html[data-theme="dark"] .kr-cell--troix.kr-cell--given:not(.kr-cell--bad) {
+  background: color-mix(in oklab, var(--pb-text) 12%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .kr-mascot__bubble {
