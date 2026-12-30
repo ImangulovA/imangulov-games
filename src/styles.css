@@ -2777,6 +2777,10 @@ html[data-theme="dark"] .kr-acro__cell--initial.kr-acro__cell--done {
     animation: none;
   }
 }
+/* Анаграммы: dark theme. White letters on the lighter dark-theme green read at 3.4:1; dark ink reads at 5.3:1. */
+html[data-theme="dark"] .kr-box.pb-tile--correct:not(.kr-box--locked) {
+  color: var(--pb-bg);
+}
 /* Куда летим? */
 .kr-postcard {
   display: flex;
