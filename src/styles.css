@@ -1851,6 +1851,14 @@ html[data-theme="dark"] {
   background: var(--pb-ok);
   color: var(--pb-on-accent);
 }
+/* Battleships: dark theme. The dark --pb-ok is lighter, so white marks on a found ship's pill fell to about 3.4:1;
+   a deeper green fill brings them back above 5:1 and the --pb-ok border keeps the pill green on the dark page. */
+html[data-theme="dark"] {
+  --kr-battleships-found: #1f7a42;
+}
+html[data-theme="dark"] .kr-fleet__ship--done {
+  background: var(--kr-battleships-found);
+}
 /* Akari: no clue column; black cells carry the numbers, light is the game's pastel. */
 .kr-board--akari {
   grid-template-columns: repeat(var(--kr-cols), minmax(0, 1fr));
