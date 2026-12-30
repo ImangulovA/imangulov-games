@@ -1754,6 +1754,63 @@ a.pb-btn:focus-visible {
 .kr-star__dot {
   fill: var(--pb-text);
 }
+/* Star Battle: dark theme. The games' dark colours sit too close to each other and to the panel to tell ten regions
+   apart, so the board gets its own ten: the same hues in the same order, lighter than the panel (oklch L 0.37-0.44)
+   and far enough apart that neighbours read as different regions; light stars, dots and borders keep 6:1 or more on
+   each. A conflict cell takes more red, so it stands out from the pink and orange regions. */
+html[data-theme="dark"] {
+  --kr-star-r0: #67354a;
+  --kr-star-r1: #2c556c;
+  --kr-star-r2: #5f4e1d;
+  --kr-star-r3: #244d2e;
+  --kr-star-r4: #523c6a;
+  --kr-star-r5: #6b3d1b;
+  --kr-star-r6: #114f4f;
+  --kr-star-r7: #49443e;
+  --kr-star-r8: #4b5923;
+  --kr-star-r9: #2b3c6f;
+}
+html[data-theme="dark"] .kr-star--r0 {
+  background: var(--kr-star-r0);
+}
+html[data-theme="dark"] .kr-star--r1 {
+  background: var(--kr-star-r1);
+}
+html[data-theme="dark"] .kr-star--r2 {
+  background: var(--kr-star-r2);
+}
+html[data-theme="dark"] .kr-star--r3 {
+  background: var(--kr-star-r3);
+}
+html[data-theme="dark"] .kr-star--r4 {
+  background: var(--kr-star-r4);
+}
+html[data-theme="dark"] .kr-star--r5 {
+  background: var(--kr-star-r5);
+}
+html[data-theme="dark"] .kr-star--r6 {
+  background: var(--kr-star-r6);
+}
+html[data-theme="dark"] .kr-star--r7 {
+  background: var(--kr-star-r7);
+}
+html[data-theme="dark"] .kr-star--r8 {
+  background: var(--kr-star-r8);
+}
+html[data-theme="dark"] .kr-star--r9 {
+  background: var(--kr-star-r9);
+}
+html[data-theme="dark"] .kr-star.kr-star--bad {
+  background: color-mix(in oklab, var(--pb-bad) 60%, var(--pb-paper));
+}
+/* The dashed marks drawn over a cell (a lesson's target, a checked mistake) need 3:1 on the region colours and on
+   the red conflict cell: a lighter orange and a lighter red. */
+html[data-theme="dark"] .kr-star--target {
+  outline-color: var(--pb-accent-ink);
+}
+html[data-theme="dark"] .kr-star.kr-help--wrong {
+  outline-color: color-mix(in oklab, var(--pb-bad) 50%, var(--pb-text));
+}
 .kr-fleet {
   display: flex;
   flex-wrap: wrap;
