@@ -232,7 +232,27 @@ function token(style: CSSStyleDeclaration, name: string): string {
   return style.getPropertyValue(name).trim();
 }
 
+/*
+ * The route picture is shared and downloaded like the share pictures, so it is always light: the page is switched
+ * to light for the moment of reading (synchronously, nothing is painted in between), as `paletteOf` in
+ * `src/lib/share-image/render.ts` does.
+ */
 function paletteOf(node: Element): RoutePalette {
+  const root = document.documentElement;
+  const theme = root.dataset.theme;
+  root.dataset.theme = "light";
+  try {
+    return lightPaletteOf(node);
+  } finally {
+    if (theme === undefined) {
+      delete root.dataset.theme;
+    } else {
+      root.dataset.theme = theme;
+    }
+  }
+}
+
+function lightPaletteOf(node: Element): RoutePalette {
   const style = getComputedStyle(node);
   return {
     accent: token(style, "--pb-accent"),
