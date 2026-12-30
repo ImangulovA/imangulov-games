@@ -161,6 +161,14 @@ html[data-theme="dark"] {
   --pb-ink-35: rgba(243, 235, 211, 0.35);
   --pb-ink-28: rgba(243, 235, 211, 0.28);
   --pb-shadow-illustration: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+  --pb-shadow-tile: 0 2px 0 rgba(0, 0, 0, 0.45);
+  /* Text in the state colours: the fills stay --pb-ok / --pb-bad (white text sits on them), words take these. */
+  --pb-ok-ink: #4cbb72;
+  --pb-bad-ink: #f27c73;
+  /* Confetti pieces painted with game pastels keep the light pastels, the dark shades vanish on the page. */
+  --pb-confetti-sky: #d7e9f7;
+  --pb-confetti-pink: #f8d6e0;
+  --pb-confetti-lilac: #e6ddf7;
 
   --pb-game-krugozor: #241e2f;
   --pb-game-kuda-letim: #17232c;
@@ -177,6 +185,23 @@ html[data-theme="dark"] {
 }
 
 /* Shared parts: dark theme. */
+html[data-theme="dark"] .pb-status--ok,
+html[data-theme="dark"] .kr-clue--ok {
+  color: var(--pb-ok-ink);
+}
+html[data-theme="dark"] .pb-status--bad,
+html[data-theme="dark"] .kr-clue--over {
+  color: var(--pb-bad-ink);
+}
+html[data-theme="dark"] .pb-confetti__piece--2 {
+  background: var(--pb-confetti-sky);
+}
+html[data-theme="dark"] .pb-confetti__piece--3 {
+  background: var(--pb-confetti-pink);
+}
+html[data-theme="dark"] .pb-confetti__piece--5 {
+  background: var(--pb-confetti-lilac);
+}
 /* The hub and the pages next to it lie on paper in light; in the dark paper is a card colour, so the page takes the
  * darkest tone and the game pastels and cards stand above it. */
 html[data-theme="dark"] .kr-hub {
