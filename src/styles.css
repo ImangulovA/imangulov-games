@@ -1632,6 +1632,16 @@ a.pb-btn:focus-visible {
   stroke-width: 6;
   stroke-linecap: round;
 }
+/*
+ * Train Tracks: dark theme. The button orange reaches only 2.7:1 on dark paper, so the player's rails take a
+ * lighter orange (4.8:1) that still differs from the red of a fork; :where() keeps the given and fork colours above it.
+ */
+html[data-theme="dark"] {
+  --kr-tracks-rail: #ec7a3a;
+}
+:where(html[data-theme="dark"]) .kr-rail {
+  stroke: var(--kr-tracks-rail);
+}
 .kr-ship {
   fill: var(--pb-text);
 }
