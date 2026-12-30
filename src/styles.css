@@ -2866,6 +2866,29 @@ a.pb-btn:focus-visible {
 .kr-flight__row--been {
   color: var(--pb-muted);
 }
+/*
+ * Куда летим?: dark theme. Only the colours of the map change, never its shapes: the sea stays blue and the land
+ * sandy, lighter than the sea so the continents read; the route and the visited cities take the lighter orange,
+ * which keeps 3:1 on both (#e8641e: 4.2:1 on the sea, 3.4:1 on the land).
+ */
+html[data-theme="dark"] {
+  --kr-flights-sea: #1a2d3b;
+  --kr-flights-land: #403a2a;
+}
+html[data-theme="dark"] .kr-map__sea {
+  fill: var(--kr-flights-sea);
+}
+html[data-theme="dark"] .kr-map__land {
+  fill: var(--kr-flights-land);
+}
+html[data-theme="dark"] .kr-map__route:not(.kr-map__route--ahead, .kr-map__route--trail) {
+  stroke: var(--pb-accent-ink);
+}
+/* Pending and answer dots keep their own fill, as in light, where their rules come later. */
+html[data-theme="dark"] .kr-map__dot--been:not(.kr-map__dot--pending, .kr-map__dot--answer),
+html[data-theme="dark"] .kr-map__dot--here:not(.kr-map__dot--pending, .kr-map__dot--answer) {
+  fill: var(--pb-accent-ink);
+}
 .kr-acro__form {
   gap: var(--pb-space-3);
 }
