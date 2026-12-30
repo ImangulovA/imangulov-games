@@ -2116,6 +2116,47 @@ html[data-theme="dark"] .kr-akari__cell--conflict {
 .kr-kakuro-lesson__msg--err {
   color: var(--pb-bad);
 }
+/* Какуро: dark theme. Clue cells stay the darkest part of the board with light sums (the light rules paint them in
+   --pb-text, which turns cream in the dark); the lesson's target cell gets a warm shade that stands out from the paper;
+   wrong digits and the lesson's error line use a lighter red that keeps 3:1 on the red cell and 4.5:1 on the page. */
+html[data-theme="dark"] {
+  --kr-kakuro-clue: #12110c;
+  --kr-kakuro-target: #5a4a1c;
+  --kr-kakuro-bad: #f0736a;
+}
+html[data-theme="dark"] .kr-kcell--black {
+  background: var(--kr-kakuro-clue);
+}
+html[data-theme="dark"] .kr-kcell--clue {
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.75px),
+      var(--pb-ink-35) 50%,
+      transparent calc(50% + 0.75px)
+    ),
+    var(--kr-kakuro-clue);
+  color: var(--pb-text);
+}
+html[data-theme="dark"] .kr-kcell--target {
+  background: var(--kr-kakuro-target);
+  animation-name: kr-kcell-pulse-dark;
+}
+html[data-theme="dark"] .kr-kcell--bad,
+html[data-theme="dark"] .kr-kcell--bad:disabled,
+html[data-theme="dark"] .kr-kakuro-lesson__msg--err {
+  color: var(--kr-kakuro-bad);
+}
+@keyframes kr-kcell-pulse-dark {
+  50% {
+    background: color-mix(in oklab, var(--kr-kakuro-target) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .kr-kcell--target {
+    animation: none;
+  }
+}
 /* Кругозор. */
 .kr-card--row {
   flex-direction: row;
