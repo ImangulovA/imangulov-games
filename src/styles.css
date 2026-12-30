@@ -1281,6 +1281,7 @@ a.pb-btn:focus-visible {
 }
 .kr-box--locked {
   background: var(--pb-tint);
+  color: var(--pb-text);
 }
 /* Page loader: a hamster in a wheel (owner's choice), drawn with the design tokens. */
 .kr-loader {
@@ -1928,9 +1929,13 @@ html[data-theme="dark"] .kr-star.kr-help--wrong {
   font-weight: 800;
   letter-spacing: 2px;
 }
+/* A found ship's pill: a green deep enough for white marks (5.4:1); the dark theme sets its own shade below. */
+:root {
+  --kr-battleships-found: #1a7a3d;
+}
 .kr-fleet__ship--done {
   border-color: var(--pb-ok);
-  background: var(--pb-ok);
+  background: var(--kr-battleships-found);
   color: var(--pb-on-accent);
 }
 /* Battleships: dark theme. The dark --pb-ok is lighter, so white marks on a found ship's pill fell to about 3.4:1;
@@ -2366,7 +2371,13 @@ html[data-theme="dark"] .kr-kakuro-lesson__msg--err {
   justify-content: space-between;
   gap: var(--pb-space-3);
   padding-block: var(--pb-space-1);
-  background: var(--pb-game-bg, var(--pb-bg));
+  background: var(--pb-game, var(--pb-bg));
+}
+/* On wide screens the head sits on the panel, which is paper blended over the game colour. */
+@container (min-width: 1040px) {
+  .kr-quizhead {
+    background: color-mix(in oklab, var(--pb-paper) 42%, var(--pb-game, var(--pb-bg)));
+  }
 }
 .kr-orb {
   display: block;
@@ -2715,15 +2726,6 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] .kr-sort {
   --pb-choice-first: var(--kr-krugozor-first);
-}
-/* The sticky quiz head takes the colour under it, not the near-black page colour. */
-html[data-theme="dark"] .kr-quizhead {
-  background: var(--pb-game, var(--pb-bg));
-}
-@container (min-width: 1040px) {
-  html[data-theme="dark"] .kr-quizhead {
-    background: color-mix(in srgb, var(--pb-paper) 42%, var(--pb-game, var(--pb-bg)));
-  }
 }
 /* Right and wrong cards: a stronger tint, as the dark paper swallows a light one. */
 html[data-theme="dark"] .kr-sortrow--win {
