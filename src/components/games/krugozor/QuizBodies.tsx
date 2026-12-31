@@ -11,6 +11,7 @@ import {
   leftInGroups,
   lostAt,
   maskHint,
+  WORD_GAP,
   openFirst,
   sortCard,
   sortForced,
@@ -494,7 +495,11 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
                     className="pb-body kr-mask"
                     aria-label={`Подсказка: в ответе букв — ${String(mask.replaceAll(" ", "").length)}`}
                   >
-                    {mask}
+                    {mask.split(WORD_GAP).map((word, at) => (
+                      <span key={`${String(at)}:${word}`} className="kr-mask__word">
+                        {word}
+                      </span>
+                    ))}
                   </p>
                 )}
                 <div className="kr-answer-row">

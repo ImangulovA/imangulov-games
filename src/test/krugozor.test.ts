@@ -142,6 +142,9 @@ describe("Кругозор", () => {
     expect(submitAnswer(input, wrong.state, 0, item, "ломоносов").verdict).toBe("repeat");
     expect(maskHint("Кот", 1)).toBe("_ _ _");
     expect(maskHint("Кот", 2)).toBe("К _ _");
+    // words stay apart (player feedback 2026-12-31: the mask hid the space in «Тауэрский мост»)
+    expect(maskHint("Тауэрский мост", 1)).toBe("_ _ _ _ _ _ _ _ _   _ _ _ _");
+    expect(maskHint("Мачу-Пикчу", 2)).toBe("М _ _ _ - _ _ _ _ _");
   });
 
   it("Roman numerals, ordinals and digits are one answer, as in the original", () => {

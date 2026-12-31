@@ -426,8 +426,12 @@ export function openAnswers(state: Readonly<QuizState>): QuizState {
     : { ...state, freeEnd: true };
 }
 
+/** Separator between the words of a {@link maskHint} mask: the page shows it as a wide gap. */
+export const WORD_GAP = "   ";
+
 /**
  * Shows the shape of an answer after a miss: underscores, and the first letter after two misses.
+ * Words are joined with {@link WORD_GAP}, so an answer of several words shows where each one ends.
  *
  * @param answer - Right answer.
  * @param misses - Wrong tries on this question.
@@ -438,12 +442,17 @@ export function maskHint(answer: string, misses: number): string {
     return "";
   }
   const main = (answer.split(/—|\(/u)[0] ?? "").trim();
-  return Array.from(main, (letter, index) => {
-    if (/[\s-]/u.test(letter) || (index === 0 && misses >= 2)) {
-      return letter;
-    }
-    return "_";
-  }).join(" ");
+  return main
+    .split(/\s+/u)
+    .map((word, at) =>
+      Array.from(word, (letter, index) => {
+        if (letter === "-" || (at === 0 && index === 0 && misses >= 2)) {
+          return letter;
+        }
+        return "_";
+      }).join(" "),
+    )
+    .join(WORD_GAP);
 }
 
 /**
