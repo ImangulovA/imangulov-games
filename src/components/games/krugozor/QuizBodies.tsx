@@ -13,6 +13,7 @@ import {
   maskHint,
   WORD_GAP,
   openFirst,
+  ownAnswer,
   sortCard,
   sortForced,
   submitAnswer,
@@ -453,6 +454,7 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
         const key = String(index);
         const solved = state.ok[key] === true;
         const wrong = state.guesses[key] ?? [];
+        const own = solved ? ownAnswer(state, index, item) : null;
         const mask = quiz.engine === "reveal" ? maskHint(item.a, wrong.length) : "";
         const fieldId = `${quiz.id}-${key}`;
         return (
@@ -483,7 +485,9 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
                 {solved ? <span className="pb-status__dot" aria-hidden="true" /> : null}
                 {item.a}
               </p>
-            ) : (
+            ) : null}
+            {own === null ? null : <p className="pb-body pb-muted kr-own">Ваш ответ: {own}</p>}
+            {solved || !playable ? null : (
               <form
                 className="kr-field"
                 onSubmit={(event) => {

@@ -9,6 +9,7 @@ import {
   maskHint,
   newKrugozorState,
   openFirst,
+  ownAnswer,
   leftInGroups,
   orbParts,
   orbsOf,
@@ -145,6 +146,28 @@ describe("Кругозор", () => {
     // words stay apart (player feedback 2026-12-31: the mask hid the space in «Тауэрский мост»)
     expect(maskHint("Тауэрский мост", 1)).toBe("_ _ _ _ _ _ _ _ _   _ _ _ _");
     expect(maskHint("Мачу-Пикчу", 2)).toBe("М _ _ _ - _ _ _ _ _");
+  });
+
+  it("keeps the player's own accepted answer when it reads differently from the shown one", () => {
+    if (input === undefined || fresh === undefined || input.engine !== "input") {
+      throw new Error("fixture");
+    }
+    const [item] = input.items;
+    if (item === undefined) {
+      throw new Error("fixture");
+    }
+    const exact = submitAnswer(input, fresh, 0, item, ` ${item.a.toUpperCase()} `);
+
+    expect(exact.verdict).toBe("right");
+    expect(ownAnswer(exact.state, 0, item)).toBeNull();
+
+    const other = { ...item, a: `${item.a} (основной)`, alt: [item.a] };
+    const right = submitAnswer(input, fresh, 0, other, item.a);
+
+    expect(right.verdict).toBe("right");
+    expect(ownAnswer(right.state, 0, other)).toBe(item.a);
+    // states saved before the field existed show nothing
+    expect(ownAnswer({ ...right.state, typed: undefined }, 0, other)).toBeNull();
   });
 
   it("Roman numerals, ordinals and digits are one answer, as in the original", () => {

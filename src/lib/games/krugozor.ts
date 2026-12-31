@@ -71,6 +71,8 @@ const quizStateSchema = z.object({
   lost: z.record(z.string(), z.number()).default({}),
   ok: z.record(z.string(), z.boolean()),
   scored: z.number().nullable(),
+  /** What the player typed for a question answered right (typed quizzes); missing in states saved before 2026-12-31. */
+  typed: z.record(z.string(), z.string()).optional(),
   wrongPairs: z.array(z.string()),
 });
 export type QuizState = z.infer<typeof quizStateSchema>;
@@ -403,7 +405,11 @@ export function submitAnswer(
   }
   if ([item.a, ...(item.alt ?? [])].some((answer) => matches(typed, answer))) {
     return {
-      state: settle(quiz, { ...state, ok: { ...state.ok, [key]: true } }),
+      state: settle(quiz, {
+        ...state,
+        ok: { ...state.ok, [key]: true },
+        typed: { ...state.typed, [key]: typed },
+      }),
       verdict: "right",
     };
   }
@@ -412,6 +418,22 @@ export function submitAnswer(
     guesses: { ...state.guesses, [key]: [...tried, typed] },
   };
   return { state: settle(quiz, next), verdict: "wrong" };
+}
+
+/**
+ * The player's own accepted answer, when it reads differently from the shown one.
+ *
+ * @param state - Quiz state.
+ * @param index - Question index.
+ * @param item - The question.
+ * @returns What the player typed, or null when nothing was kept or it equals the shown answer.
+ */
+export function ownAnswer(state: Readonly<QuizState>, index: number, item: Readonly<QuizItem>): string | null {
+  const typed = state.typed?.[String(index)];
+  if (typed === undefined || norm(typed) === norm(item.a)) {
+    return null;
+  }
+  return typed;
 }
 
 /**
