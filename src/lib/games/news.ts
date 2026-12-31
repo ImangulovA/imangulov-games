@@ -50,8 +50,8 @@ export const NEWS: ReadonlyArray<NewsItem> = [
     date: "2026-12-31",
     games: [],
     id: "logic-difficulty-mix",
-    text: "С 1 января логические паззлы не бывают все сложными в один день: из пяти (Akari, Troix, Нурикаби, Звёздная битва, Какуро) каждый день один сложный, один лёгкий, остальные средние. Какуро и Звёздная битва больше не бывают сложными: их большие поля были слишком тяжёлыми.",
-    en: "From 1 January the logic puzzles are no longer all hard on the same day: of the five (Akari, Troix, Nurikabe, Star Battle, Kakuro), each day one is hard, one is easy and the rest are medium. Kakuro and Star Battle are never hard any more: their big boards were too tough.",
+    text: "С 1 января логические паззлы не бывают все сложными в один день: из пяти (Akari, Troix, Нурикаби, Звёздная битва, Какуро) каждый день один сложный, один лёгкий, остальные средние. Средние Какуро и Troix стали легче, бывшие средние теперь считаются сложными, а самые большие поля Какуро ушли совсем. Звёздная битва больше не бывает сложной.",
+    en: "From 1 January the logic puzzles are no longer all hard on the same day: of the five (Akari, Troix, Nurikabe, Star Battle, Kakuro), each day one is hard, one is easy and the rest are medium. Medium Kakuro and Troix are now lighter, the old medium boards count as hard, and the biggest Kakuro boards are gone. Star Battle is never hard any more.",
   },
   {
     date: "2026-12-31",
