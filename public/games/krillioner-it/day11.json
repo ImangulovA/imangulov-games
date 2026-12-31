@@ -1,0 +1,5813 @@
+{
+ "day": 11,
+ "rare": [
+  {
+   "id": "i11r1",
+   "text": "Назовите сочетание клавиш",
+   "note": "В любой ОС или программе, как Ctrl+C",
+   "strip": [
+    "сочетание",
+    "сочетание клавиш",
+    "горячие клавиши",
+    "хоткей",
+    "комбинация клавиш",
+    "shortcut",
+    "keyboard shortcut",
+    "hotkey",
+    "key combination",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Ctrl+C",
+     "a": [
+      "ctrl c",
+      "control c",
+      "ctrl с",
+      "ctrlс",
+      "копировать",
+      "копирование",
+      "скопировать",
+      "copy"
+     ],
+     "s": 0.189,
+     "en": "Ctrl+C"
+    },
+    {
+     "c": "Ctrl+V",
+     "a": [
+      "ctrl v",
+      "control v",
+      "ctrl м",
+      "ctrlм",
+      "вставить",
+      "вставка",
+      "paste"
+     ],
+     "s": 0.142,
+     "en": "Ctrl+V"
+    },
+    {
+     "c": "Ctrl+Z",
+     "a": [
+      "ctrl z",
+      "control z",
+      "ctrl я",
+      "ctrlя",
+      "отменить",
+      "отмена",
+      "undo"
+     ],
+     "s": 0.0851,
+     "en": "Ctrl+Z"
+    },
+    {
+     "c": "Ctrl+X",
+     "a": [
+      "ctrl x",
+      "control x",
+      "ctrl ч",
+      "ctrlч",
+      "вырезать",
+      "cut"
+     ],
+     "s": 0.0378,
+     "en": "Ctrl+X"
+    },
+    {
+     "c": "Ctrl+A",
+     "a": [
+      "ctrl a",
+      "control a",
+      "ctrl ф",
+      "ctrlф",
+      "выделить всё",
+      "select all"
+     ],
+     "s": 0.0378,
+     "en": "Ctrl+A"
+    },
+    {
+     "c": "Ctrl+S",
+     "a": [
+      "ctrl s",
+      "control s",
+      "ctrl ы",
+      "ctrlы",
+      "сохранить",
+      "save"
+     ],
+     "s": 0.0378,
+     "en": "Ctrl+S"
+    },
+    {
+     "c": "Ctrl+Alt+Delete",
+     "a": [
+      "ctrl alt delete",
+      "control alt delete",
+      "ctrl alt del",
+      "три пальца",
+      "диспетчер задач вызов",
+      "cad"
+     ],
+     "s": 0.052,
+     "en": "Ctrl+Alt+Delete"
+    },
+    {
+     "c": "Alt+F4",
+     "a": [
+      "alt f4",
+      "закрыть окно",
+      "альт ф4",
+      "close window"
+     ],
+     "s": 0.0331,
+     "en": "Alt+F4"
+    },
+    {
+     "c": "Alt+Tab",
+     "a": [
+      "alt tab",
+      "переключить окно",
+      "альт таб",
+      "switch window"
+     ],
+     "s": 0.0331,
+     "en": "Alt+Tab"
+    },
+    {
+     "c": "Ctrl+F",
+     "a": [
+      "ctrl f",
+      "control f",
+      "ctrl а",
+      "ctrlа",
+      "поиск",
+      "найти",
+      "find"
+     ],
+     "s": 0.0189,
+     "en": "Ctrl+F"
+    },
+    {
+     "c": "Ctrl+P",
+     "a": [
+      "ctrl p",
+      "control p",
+      "ctrl з",
+      "ctrlз",
+      "печать",
+      "print"
+     ],
+     "s": 0.00946,
+     "en": "Ctrl+P"
+    },
+    {
+     "c": "Ctrl+Y",
+     "a": [
+      "ctrl y",
+      "control y",
+      "ctrl н",
+      "ctrlн",
+      "повторить",
+      "redo",
+      "ctrl+iy",
+      "ctrl+yy"
+     ],
+     "s": 0.00946,
+     "en": "Ctrl+Y"
+    },
+    {
+     "c": "Ctrl+Shift+Esc",
+     "a": [
+      "ctrl shift esc",
+      "control shift esc",
+      "диспетчер задач",
+      "task manager"
+     ],
+     "s": 0.00946,
+     "en": "Ctrl+Shift+Esc"
+    },
+    {
+     "c": "Win+L",
+     "a": [
+      "win l",
+      "windows l",
+      "win д",
+      "winд",
+      "блокировка экрана",
+      "блокировка",
+      "lock screen"
+     ],
+     "s": 0.0114,
+     "en": "Win+L"
+    },
+    {
+     "c": "Win+D",
+     "a": [
+      "win d",
+      "windows d",
+      "win в",
+      "winв",
+      "свернуть всё",
+      "показать рабочий стол",
+      "show desktop"
+     ],
+     "s": 0.00946,
+     "en": "Win+D"
+    },
+    {
+     "c": "Win+E",
+     "a": [
+      "win e",
+      "windows e",
+      "проводник",
+      "explorer"
+     ],
+     "s": 0.00568,
+     "en": "Win+E"
+    },
+    {
+     "c": "Win+R",
+     "a": [
+      "win r",
+      "windows r",
+      "win к",
+      "winк",
+      "выполнить",
+      "win run",
+      "run"
+     ],
+     "s": 0.00757,
+     "en": "Win+R"
+    },
+    {
+     "c": "Win+Tab",
+     "a": [
+      "win tab",
+      "windows tab"
+     ],
+     "s": 0.00284,
+     "en": "Win+Tab"
+    },
+    {
+     "c": "Win+Shift+S",
+     "a": [
+      "win shift s",
+      "windows shift s",
+      "скриншот области",
+      "ножницы",
+      "snipping tool"
+     ],
+     "s": 0.00568,
+     "en": "Win+Shift+S"
+    },
+    {
+     "c": "Win+V",
+     "a": [
+      "win v",
+      "windows v",
+      "win м",
+      "winм",
+      "буфер обмена",
+      "clipboard history"
+     ],
+     "s": 0.00189,
+     "en": "Win+V"
+    },
+    {
+     "c": "Win+I",
+     "a": [
+      "win i",
+      "windows i",
+      "параметры windows",
+      "settings"
+     ],
+     "s": 0.00284,
+     "en": "Win+I"
+    },
+    {
+     "c": "Print Screen",
+     "a": [
+      "prtsc",
+      "принт скрин",
+      "prtscn",
+      "скриншот",
+      "prt sc",
+      "screenshot"
+     ],
+     "s": 0.00757,
+     "en": "Print Screen"
+    },
+    {
+     "c": "Ctrl+N",
+     "a": [
+      "ctrl n",
+      "control n",
+      "ctrl т",
+      "ctrlт",
+      "новое окно",
+      "новый документ",
+      "new window"
+     ],
+     "s": 0.00378,
+     "en": "Ctrl+N"
+    },
+    {
+     "c": "Ctrl+O",
+     "a": [
+      "ctrl o",
+      "control o",
+      "ctrl щ",
+      "ctrlщ",
+      "открыть",
+      "open"
+     ],
+     "s": 0.00378,
+     "en": "Ctrl+O"
+    },
+    {
+     "c": "Ctrl+W",
+     "a": [
+      "ctrl w",
+      "control w",
+      "ctrl ц",
+      "ctrlц",
+      "закрыть вкладку",
+      "close tab"
+     ],
+     "s": 0.00568,
+     "en": "Ctrl+W"
+    },
+    {
+     "c": "Ctrl+T",
+     "a": [
+      "ctrl t",
+      "control t",
+      "ctrl е",
+      "ctrlе",
+      "новая вкладка",
+      "new tab"
+     ],
+     "s": 0.00568,
+     "en": "Ctrl+T"
+    },
+    {
+     "c": "Ctrl+Shift+T",
+     "a": [
+      "ctrl shift t",
+      "control shift t",
+      "восстановить вкладку",
+      "вернуть вкладку",
+      "reopen tab"
+     ],
+     "s": 0.00568,
+     "en": "Ctrl+Shift+T"
+    },
+    {
+     "c": "Ctrl+Tab",
+     "a": [
+      "ctrl tab",
+      "control tab"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+Tab"
+    },
+    {
+     "c": "Ctrl+B",
+     "a": [
+      "ctrl b",
+      "control b",
+      "ctrl и",
+      "ctrlи",
+      "жирный",
+      "bold"
+     ],
+     "s": 0.00378,
+     "en": "Ctrl+B"
+    },
+    {
+     "c": "Ctrl+I",
+     "a": [
+      "ctrl i",
+      "control i",
+      "курсив",
+      "italic"
+     ],
+     "s": 0.00284,
+     "en": "Ctrl+I"
+    },
+    {
+     "c": "Ctrl+U",
+     "a": [
+      "ctrl u",
+      "control u",
+      "подчёркнутый",
+      "underline"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+U"
+    },
+    {
+     "c": "Ctrl+R",
+     "a": [
+      "ctrl r",
+      "control r",
+      "ctrl к",
+      "ctrlк"
+     ],
+     "s": 0.00378,
+     "en": "Ctrl+R"
+    },
+    {
+     "c": "F5",
+     "a": [
+      "обновить",
+      "обновить страницу",
+      "ф5",
+      "refresh",
+      "reload"
+     ],
+     "s": 0.00757,
+     "en": "F5"
+    },
+    {
+     "c": "F12",
+     "a": [
+      "ф12",
+      "инструменты разработчика",
+      "devtools",
+      "developer tools"
+     ],
+     "s": 0.00378,
+     "en": "F12"
+    },
+    {
+     "c": "F11",
+     "a": [
+      "ф11",
+      "полный экран",
+      "fullscreen"
+     ],
+     "s": 0.00284,
+     "en": "F11"
+    },
+    {
+     "c": "F2",
+     "a": [
+      "ф2",
+      "переименовать",
+      "rename"
+     ],
+     "s": 0.00284,
+     "en": "F2"
+    },
+    {
+     "c": "F1",
+     "a": [
+      "ф1",
+      "справка",
+      "help"
+     ],
+     "s": 0.00284,
+     "en": "F1"
+    },
+    {
+     "c": "Ctrl+Shift+N",
+     "a": [
+      "ctrl shift n",
+      "control shift n",
+      "режим инкогнито",
+      "incognito window"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+Shift+N"
+    },
+    {
+     "c": "Ctrl+Shift+I",
+     "a": [
+      "ctrl shift i",
+      "control shift i"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+Shift+I"
+    },
+    {
+     "c": "Ctrl+L",
+     "a": [
+      "ctrl l",
+      "control l",
+      "ctrl д",
+      "ctrlд",
+      "очистить терминал",
+      "адресная строка",
+      "clear terminal"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+L"
+    },
+    {
+     "c": "Ctrl+D",
+     "a": [
+      "ctrl d",
+      "control d",
+      "ctrl в",
+      "ctrlв",
+      "закладка",
+      "добавить в закладки",
+      "конец ввода",
+      "bookmark",
+      "eof"
+     ],
+     "s": 0.00568,
+     "en": "Ctrl+D"
+    },
+    {
+     "c": "Ctrl+H",
+     "a": [
+      "ctrl h",
+      "control h",
+      "история",
+      "history"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+H"
+    },
+    {
+     "c": "Ctrl+K",
+     "a": [
+      "ctrl k",
+      "control k"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+K"
+    },
+    {
+     "c": "Ctrl+E",
+     "a": [
+      "ctrl e",
+      "control e"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+E"
+    },
+    {
+     "c": "Ctrl+Shift+P",
+     "a": [
+      "ctrl shift p",
+      "control shift p",
+      "палитра команд",
+      "command palette"
+     ],
+     "s": 0.00378,
+     "en": "Ctrl+Shift+P"
+    },
+    {
+     "c": "Ctrl+Shift+V",
+     "a": [
+      "ctrl shift v",
+      "control shift v",
+      "вставить без форматирования",
+      "paste without formatting",
+      "paste plain text"
+     ],
+     "s": 0.00284,
+     "en": "Ctrl+Shift+V"
+    },
+    {
+     "c": "Ctrl+Shift+C",
+     "a": [
+      "ctrl shift c",
+      "control shift c"
+     ],
+     "s": 0.00284,
+     "en": "Ctrl+Shift+C"
+    },
+    {
+     "c": "Ctrl+Home",
+     "a": [
+      "ctrl home",
+      "control home"
+     ],
+     "s": 0.00142,
+     "en": "Ctrl+Home"
+    },
+    {
+     "c": "Ctrl+End",
+     "a": [
+      "ctrl end",
+      "control end"
+     ],
+     "s": 0.00142,
+     "en": "Ctrl+End"
+    },
+    {
+     "c": "Ctrl+Backspace",
+     "a": [
+      "ctrl backspace",
+      "control backspace"
+     ],
+     "s": 0.00142,
+     "en": "Ctrl+Backspace"
+    },
+    {
+     "c": "Ctrl+Enter",
+     "a": [
+      "ctrl enter",
+      "control enter"
+     ],
+     "s": 0.000946,
+     "en": "Ctrl+Enter"
+    },
+    {
+     "c": "Ctrl+Insert",
+     "a": [
+      "ctrl insert",
+      "control insert"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+Insert"
+    },
+    {
+     "c": "Shift+Insert",
+     "a": [
+      "shift insert"
+     ],
+     "s": 0.00189,
+     "en": "Shift+Insert"
+    },
+    {
+     "c": "Shift+Delete",
+     "a": [
+      "shift delete"
+     ],
+     "s": 0.00189,
+     "en": "Shift+Delete"
+    },
+    {
+     "c": "Alt+Enter",
+     "a": [
+      "alt enter"
+     ],
+     "s": 0.00189,
+     "en": "Alt+Enter"
+    },
+    {
+     "c": "Alt+Shift",
+     "a": [
+      "alt shift",
+      "смена раскладки",
+      "переключение раскладки",
+      "switch layout"
+     ],
+     "s": 0.00378,
+     "en": "Alt+Shift"
+    },
+    {
+     "c": "Alt+Left",
+     "a": [
+      "alt left",
+      "назад",
+      "back"
+     ],
+     "s": 0.00189,
+     "en": "Alt+Left"
+    },
+    {
+     "c": "Ctrl+Alt+T",
+     "a": [
+      "ctrl alt t",
+      "control alt t",
+      "терминал linux",
+      "открыть терминал",
+      "open terminal"
+     ],
+     "s": 0.00757,
+     "en": "Ctrl+Alt+T"
+    },
+    {
+     "c": "Ctrl+Alt+L",
+     "a": [
+      "ctrl alt l",
+      "control alt l"
+     ],
+     "s": 0.00142,
+     "en": "Ctrl+Alt+L"
+    },
+    {
+     "c": "Ctrl+Shift+Delete",
+     "a": [
+      "ctrl shift delete",
+      "control shift delete",
+      "очистить историю",
+      "clear browsing data"
+     ],
+     "s": 0.00189,
+     "en": "Ctrl+Shift+Delete"
+    },
+    {
+     "c": "Cmd+C",
+     "a": [
+      "cmd c",
+      "command c",
+      "cmd с",
+      "cmdс",
+      "копировать на маке",
+      "mac copy"
+     ],
+     "s": 0.0189,
+     "en": "Cmd+C"
+    },
+    {
+     "c": "Cmd+V",
+     "a": [
+      "cmd v",
+      "command v",
+      "cmd м",
+      "cmdм"
+     ],
+     "s": 0.00757,
+     "en": "Cmd+V"
+    },
+    {
+     "c": "Cmd+Q",
+     "a": [
+      "cmd q",
+      "command q",
+      "выйти из программы",
+      "quit app"
+     ],
+     "s": 0.00568,
+     "en": "Cmd+Q"
+    },
+    {
+     "c": "Cmd+Space",
+     "a": [
+      "cmd space",
+      "command space",
+      "spotlight",
+      "спотлайт"
+     ],
+     "s": 0.00757,
+     "en": "Cmd+Space"
+    },
+    {
+     "c": "Cmd+Tab",
+     "a": [
+      "cmd tab",
+      "command tab"
+     ],
+     "s": 0.00757,
+     "en": "Cmd+Tab"
+    },
+    {
+     "c": "Cmd+Z",
+     "a": [
+      "cmd z",
+      "command z",
+      "cmd я",
+      "cmdя"
+     ],
+     "s": 0.00378,
+     "en": "Cmd+Z"
+    },
+    {
+     "c": "Cmd+W",
+     "a": [
+      "cmd w",
+      "command w",
+      "cmd ц",
+      "cmdц"
+     ],
+     "s": 0.00284,
+     "en": "Cmd+W"
+    },
+    {
+     "c": "Cmd+S",
+     "a": [
+      "cmd s",
+      "command s",
+      "cmd ы",
+      "cmdы"
+     ],
+     "s": 0.00284,
+     "en": "Cmd+S"
+    },
+    {
+     "c": "Cmd+Shift+4",
+     "a": [
+      "cmd shift 4",
+      "command shift 4",
+      "скриншот на маке",
+      "mac screenshot"
+     ],
+     "s": 0.00378,
+     "en": "Cmd+Shift+4"
+    },
+    {
+     "c": "Cmd+Shift+3",
+     "a": [
+      "cmd shift 3",
+      "command shift 3"
+     ],
+     "s": 0.00189,
+     "en": "Cmd+Shift+3"
+    },
+    {
+     "c": "Cmd+Option+Esc",
+     "a": [
+      "cmd option esc",
+      "command option esc",
+      "принудительное завершение",
+      "force quit"
+     ],
+     "s": 0.00142,
+     "en": "Cmd+Option+Esc"
+    },
+    {
+     "c": "Win+Ctrl+Shift+B",
+     "a": [
+      "win ctrl shift b",
+      "windows ctrl shift b",
+      "перезапуск видеодрайвера",
+      "restart graphics driver"
+     ],
+     "s": 0.000757,
+     "en": "Win+Ctrl+Shift+B"
+    },
+    {
+     "c": "Alt+SysRq+REISUB",
+     "a": [
+      "alt sysrq reisub",
+      "reisub",
+      "reisub mnemonic",
+      "alt sysrq r e i s u b",
+      "magic sysrq",
+      "sysrq",
+      "райсуб",
+      "рейсуб"
+     ],
+     "s": 0.000757,
+     "en": "Alt+SysRq+REISUB"
+    }
+   ],
+   "reject": [
+    ":wq",
+    "ctrl",
+    "сочетание клавиш",
+    "горячие клавиши",
+    "konami code",
+    "keyboard shortcut",
+    "hotkey"
+   ],
+   "golden": {
+    "c": "Alt+SysRq+REISUB",
+    "why": "в Linux это способ аккуратно перезагрузить зависший компьютер: буквы R E I S U B включают по очереди режим клавиатуры, SIGTERM, SIGKILL, синхронизацию дисков, перемонтирование только для чтения и перезагрузку"
+   },
+   "judgeHint": "Засчитывать сочетания клавиш любой ОС или программы (Windows, macOS, Linux, браузер, терминал, редактор). Порядок и регистр не важны: Ctrl+C, Control+C и «ctrl c» один ответ; на русской раскладке «ctrl с» тоже. Сочетания с разными ОС-клавишами (Ctrl+C и Cmd+C) считаются разными. Одиночную клавишу с названием действия засчитывать только если это функциональная клавиша или Print Screen. Команды (:wq), коды (Konami) и одну клавишу вроде Ctrl не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    ":wq": "это команда редактора, а не сочетание клавиш",
+    "ctrl": "нужно сочетание с буквой или клавишей, одной клавиши мало",
+    "сочетание клавиш": "нужно назвать конкретное сочетание",
+    "горячие клавиши": "нужно назвать конкретное сочетание",
+    "konami code": "это комбинация для игр, а не сочетание ОС или программы"
+   },
+   "en": {
+    "text": "Name a keyboard shortcut",
+    "note": "Any OS or program, like Ctrl+C",
+    "hint": "Count keyboard shortcuts of any OS or program (Windows, macOS, Linux, browser, terminal, editor). Order and case do not matter: Ctrl+C, Control+C and \"ctrl c\" are one answer; on a Russian layout \"ctrl с\" counts too. Shortcuts with different OS keys (Ctrl+C and Cmd+C) are different. A single key counts only if it is a function key or Print Screen. Commands (:wq), codes (Konami) and a lone key like Ctrl do not count. Russian and English names count the same.",
+    "golden": "on Linux this is a way to safely reboot a frozen computer: the letters R E I S U B in turn restore the keyboard, send SIGTERM and SIGKILL, sync the disks, remount them read-only and reboot",
+    "rejectWhy": {
+     ":wq": "an editor command, not a keyboard shortcut",
+     "ctrl": "a combination is needed, one key is not enough",
+     "keyboard shortcut": "name a specific shortcut",
+     "hotkey": "name a specific shortcut",
+     "konami code": "a game cheat code, not an OS or program shortcut"
+    }
+   }
+  },
+  {
+   "id": "i11r2",
+   "text": "Назовите суперкомпьютер",
+   "note": "Конкретная машина, любой эпохи, как Deep Blue",
+   "strip": [
+    "суперкомпьютер",
+    "компьютер",
+    "машина",
+    "supercomputer",
+    "computer",
+    "machine",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Deep Blue",
+     "a": [
+      "дип блю",
+      "дипблю",
+      "глубокая синева",
+      "deep blue ibm",
+      "ibm deep blue"
+     ],
+     "s": 0.19,
+     "en": "Deep Blue"
+    },
+    {
+     "c": "Watson",
+     "a": [
+      "ватсон",
+      "ibm watson",
+      "уотсон"
+     ],
+     "s": 0.09,
+     "en": "Watson"
+    },
+    {
+     "c": "Fugaku",
+     "a": [
+      "фугаку"
+     ],
+     "s": 0.06,
+     "en": "Fugaku"
+    },
+    {
+     "c": "Frontier",
+     "a": [
+      "фронтир",
+      "olcf 4",
+      "olcf-5",
+      "oak ridge frontier"
+     ],
+     "s": 0.06,
+     "en": "Frontier"
+    },
+    {
+     "c": "Summit",
+     "a": [
+      "саммит",
+      "ibm summit"
+     ],
+     "s": 0.05,
+     "en": "Summit"
+    },
+    {
+     "c": "Cray-1",
+     "a": [
+      "крей 1",
+      "крэй 1",
+      "cray1"
+     ],
+     "s": 0.04,
+     "en": "Cray-1"
+    },
+    {
+     "c": "Sunway TaihuLight",
+     "a": [
+      "taihulight",
+      "санвей тайхулайт",
+      "тайху лайт",
+      "taihu light"
+     ],
+     "s": 0.03,
+     "en": "Sunway TaihuLight"
+    },
+    {
+     "c": "Tianhe-2",
+     "a": [
+      "тяньхэ 2",
+      "milkyway 2",
+      "milky way 2",
+      "тяньхэ"
+     ],
+     "s": 0.03,
+     "en": "Tianhe-2"
+    },
+    {
+     "c": "Blue Gene",
+     "a": [
+      "blue gene l",
+      "blue gene p",
+      "blue gene q",
+      "блю джин",
+      "блю джин эл",
+      "bluegene"
+     ],
+     "s": 0.03,
+     "en": "Blue Gene"
+    },
+    {
+     "c": "El Capitan",
+     "a": [
+      "эль капитан",
+      "эл капитан"
+     ],
+     "s": 0.025,
+     "en": "El Capitan"
+    },
+    {
+     "c": "Titan",
+     "a": [
+      "титан",
+      "cray titan"
+     ],
+     "s": 0.02,
+     "en": "Titan"
+    },
+    {
+     "c": "Earth Simulator",
+     "a": [
+      "землесим",
+      "симулятор земли",
+      "earth simulator 2"
+     ],
+     "s": 0.02,
+     "en": "Earth Simulator"
+    },
+    {
+     "c": "Lomonosov",
+     "a": [
+      "ломоносов",
+      "mgu lomonosov",
+      "мгу ломоносов",
+      "lomonosov supercomputer"
+     ],
+     "s": 0.02,
+     "en": "Lomonosov"
+    },
+    {
+     "c": "Lomonosov-2",
+     "a": [
+      "ломоносов 2"
+     ],
+     "s": 0.008,
+     "en": "Lomonosov-2"
+    },
+    {
+     "c": "Aurora",
+     "a": [
+      "аврора",
+      "aurora argonne",
+      "argonne aurora"
+     ],
+     "s": 0.015,
+     "en": "Aurora"
+    },
+    {
+     "c": "Colossus",
+     "a": [
+      "колосс",
+      "xai colossus",
+      "colossus xai"
+     ],
+     "s": 0.008,
+     "en": "Colossus"
+    },
+    {
+     "c": "Jaguar",
+     "a": [
+      "ягуар",
+      "cray jaguar"
+     ],
+     "s": 0.01,
+     "en": "Jaguar"
+    },
+    {
+     "c": "Tianhe-1A",
+     "a": [
+      "tianhe-1",
+      "тяньхэ 1а"
+     ],
+     "s": 0.01,
+     "en": "Tianhe-1A"
+    },
+    {
+     "c": "K computer",
+     "a": [
+      "к компьютер",
+      "kei",
+      "кей",
+      "k supercomputer"
+     ],
+     "s": 0.01,
+     "en": "K computer"
+    },
+    {
+     "c": "Sierra",
+     "a": [
+      "сьерра",
+      "ibm sierra"
+     ],
+     "s": 0.01,
+     "en": "Sierra"
+    },
+    {
+     "c": "LUMI",
+     "a": [
+      "луми",
+      "lumi finland"
+     ],
+     "s": 0.01,
+     "en": "LUMI"
+    },
+    {
+     "c": "ASCI Red",
+     "a": [
+      "аси ред",
+      "asci red intel"
+     ],
+     "s": 0.008,
+     "en": "ASCI Red"
+    },
+    {
+     "c": "Cray-2",
+     "a": [
+      "крей 2",
+      "крэй 2"
+     ],
+     "s": 0.008,
+     "en": "Cray-2"
+    },
+    {
+     "c": "Sequoia",
+     "a": [
+      "секвойя",
+      "ibm sequoia"
+     ],
+     "s": 0.008,
+     "en": "Sequoia"
+    },
+    {
+     "c": "CDC 6600",
+     "a": [
+      "cdc6600",
+      "сдс 6600",
+      "control data 6600"
+     ],
+     "s": 0.008,
+     "en": "CDC 6600"
+    },
+    {
+     "c": "БЭСМ-6",
+     "a": [
+      "besm-6",
+      "besm6",
+      "бэсм6"
+     ],
+     "s": 0.008,
+     "en": "BESM-6"
+    },
+    {
+     "c": "Piz Daint",
+     "a": [
+      "пиц дайнт",
+      "пиз дайнт"
+     ],
+     "s": 0.008,
+     "en": "Piz Daint"
+    },
+    {
+     "c": "Mira",
+     "a": [
+      "мира",
+      "ibm mira"
+     ],
+     "s": 0.004,
+     "en": "Mira"
+    },
+    {
+     "c": "Червоненкис",
+     "a": [
+      "chervonenkis",
+      "yandex chervonenkis",
+      "яндекс червоненкис"
+     ],
+     "s": 0.006,
+     "en": "Chervonenkis"
+    },
+    {
+     "c": "Ляпунов",
+     "a": [
+      "lyapunov",
+      "yandex lyapunov",
+      "яндекс ляпунов",
+      "liapunov"
+     ],
+     "s": 0.004,
+     "en": "Lyapunov"
+    },
+    {
+     "c": "Галушкин",
+     "a": [
+      "galushkin",
+      "yandex galushkin",
+      "яндекс галушкин"
+     ],
+     "s": 0.004,
+     "en": "Galushkin"
+    },
+    {
+     "c": "Кристофари",
+     "a": [
+      "christofari",
+      "sber christofari",
+      "сбер кристофари",
+      "kristofari"
+     ],
+     "s": 0.004,
+     "en": "Christofari"
+    },
+    {
+     "c": "Christofari Neo",
+     "a": [
+      "кристофари нео"
+     ],
+     "s": 0.0015,
+     "en": "Christofari Neo"
+    },
+    {
+     "c": "МТС GROM",
+     "a": [
+      "mts grom",
+      "гром мтс",
+      "мтс гром",
+      "grom"
+     ],
+     "s": 0.0015,
+     "en": "MTS GROM"
+    },
+    {
+     "c": "Эльбрус-2",
+     "a": [
+      "elbrus-2"
+     ],
+     "s": 0.003,
+     "en": "Elbrus-2"
+    },
+    {
+     "c": "Blue Waters",
+     "a": [
+      "блю вотерс"
+     ],
+     "s": 0.006,
+     "en": "Blue Waters"
+    },
+    {
+     "c": "Stampede",
+     "a": [
+      "стампид"
+     ],
+     "s": 0.004,
+     "en": "Stampede"
+    },
+    {
+     "c": "Pleiades",
+     "a": [
+      "плеяды",
+      "nasa pleiades"
+     ],
+     "s": 0.004,
+     "en": "Pleiades"
+    },
+    {
+     "c": "Columbia",
+     "a": [
+      "columbia nasa",
+      "nasa columbia"
+     ],
+     "s": 0.0015,
+     "en": "Columbia"
+    },
+    {
+     "c": "Leonardo",
+     "a": [
+      "леонардо",
+      "cineca leonardo"
+     ],
+     "s": 0.004,
+     "en": "Leonardo"
+    },
+    {
+     "c": "Eagle",
+     "a": [
+      "игл",
+      "microsoft eagle",
+      "azure eagle"
+     ],
+     "s": 0.003,
+     "en": "Eagle"
+    },
+    {
+     "c": "Perlmutter",
+     "a": [
+      "перлмуттер"
+     ],
+     "s": 0.003,
+     "en": "Perlmutter"
+    },
+    {
+     "c": "Selene",
+     "a": [
+      "селена",
+      "nvidia selene"
+     ],
+     "s": 0.004,
+     "en": "Selene"
+    },
+    {
+     "c": "Eos",
+     "a": [
+      "эос",
+      "nvidia eos"
+     ],
+     "s": 0.002,
+     "en": "Eos"
+    },
+    {
+     "c": "Dojo",
+     "a": [
+      "додзё",
+      "tesla dojo"
+     ],
+     "s": 0.004,
+     "en": "Dojo"
+    },
+    {
+     "c": "Research SuperCluster",
+     "a": [
+      "meta rsc",
+      "rsc",
+      "meta research supercluster"
+     ],
+     "s": 0.002,
+     "en": "Research SuperCluster"
+    },
+    {
+     "c": "Condor Galaxy",
+     "a": [
+      "кондор гэлакси",
+      "condor galaxiy",
+      "condor galaxyy"
+     ],
+     "s": 0.0008,
+     "en": "Condor Galaxy"
+    },
+    {
+     "c": "Gyoukou",
+     "a": [
+      "гёкоу",
+      "gyoukou zettascaler",
+      "zettascaler gyoukou",
+      "geukou"
+     ],
+     "s": 0.0008,
+     "en": "Gyoukou"
+    },
+    {
+     "c": "MareNostrum",
+     "a": [
+      "маре нострум",
+      "маренострум",
+      "mare nostrum"
+     ],
+     "s": 0.006,
+     "en": "MareNostrum"
+    },
+    {
+     "c": "SuperMUC",
+     "a": [
+      "супермюнхен",
+      "super muc"
+     ],
+     "s": 0.003,
+     "en": "SuperMUC"
+    },
+    {
+     "c": "JUWELS",
+     "a": [
+      "юэльс"
+     ],
+     "s": 0.002,
+     "en": "JUWELS"
+    },
+    {
+     "c": "Jean Zay",
+     "a": [
+      "жан зей"
+     ],
+     "s": 0.0015,
+     "en": "Jean Zay"
+    },
+    {
+     "c": "Hawk",
+     "a": [
+      "hlrs hawk"
+     ],
+     "s": 0.001,
+     "en": "Hawk"
+    },
+    {
+     "c": "Red Storm",
+     "a": [
+      "рэд сторм"
+     ],
+     "s": 0.0015,
+     "en": "Red Storm"
+    },
+    {
+     "c": "Sunway OceanLight",
+     "a": [
+      "oceanlight",
+      "оушенлайт"
+     ],
+     "s": 0.002,
+     "en": "Sunway OceanLight"
+    },
+    {
+     "c": "ILLIAC IV",
+     "a": [
+      "иллиак 4",
+      "иллиак iv",
+      "illiac 4"
+     ],
+     "s": 0.006,
+     "en": "ILLIAC IV"
+    },
+    {
+     "c": "Connection Machine",
+     "a": [
+      "cm-5",
+      "cm5",
+      "connection machine cm-5",
+      "thinking machines cm-5"
+     ],
+     "s": 0.004,
+     "en": "Connection Machine"
+    },
+    {
+     "c": "Intel Paragon",
+     "a": [
+      "paragon",
+      "парагон"
+     ],
+     "s": 0.002,
+     "en": "Intel Paragon"
+    },
+    {
+     "c": "ASCI White",
+     "a": [
+      "аси уайт",
+      "asci white ibm"
+     ],
+     "s": 0.004,
+     "en": "ASCI White"
+    },
+    {
+     "c": "Cray X-MP",
+     "a": [
+      "cray xmp",
+      "x-mp",
+      "крей x-mp"
+     ],
+     "s": 0.003,
+     "en": "Cray X-MP"
+    },
+    {
+     "c": "Cray Y-MP",
+     "a": [
+      "cray ymp",
+      "y-mp",
+      "cray iy-mp",
+      "cray yy-mp"
+     ],
+     "s": 0.002,
+     "en": "Cray Y-MP"
+    },
+    {
+     "c": "Anton",
+     "a": [
+      "антон",
+      "anton d e shaw",
+      "d e shaw anton"
+     ],
+     "s": 0.0015,
+     "en": "Anton"
+    },
+    {
+     "c": "Cheyenne",
+     "a": [
+      "шайенн",
+      "cheenne"
+     ],
+     "s": 0.001,
+     "en": "Cheyenne"
+    },
+    {
+     "c": "Roadrunner",
+     "a": [
+      "роадраннер",
+      "roadrunner ibm",
+      "los alamos roadrunner",
+      "дорожный бегун",
+      "чапараль"
+     ],
+     "s": 0.0024,
+     "en": "Roadrunner"
+    }
+   ],
+   "reject": [
+    "eniac",
+    "cray",
+    "ibm",
+    "суперкомпьютер",
+    "skynet",
+    "folding home",
+    "кластер",
+    "colossus 1944",
+    "supercomputer",
+    "cluster"
+   ],
+   "golden": {
+    "c": "Roadrunner",
+    "why": "машина Los Alamos и IBM первой в мире преодолела рубеж в один петафлопс: 25 мая 2008 года она показала 1,026 петафлопса в тесте LINPACK, работая на 12 960 процессорах PowerXCell 8i и 6 480 двухъядерных AMD Opteron"
+   },
+   "judgeHint": "Засчитывать конкретные суперкомпьютеры и специализированные машины любой эпохи и страны: из рейтинга TOP500 (Fugaku, Frontier, Summit), исторические (Cray-1, CDC 6600, БЭСМ-6), российские (Ломоносов, Червоненкис, Кристофари), а также Deep Blue и Watson как известные машины IBM. Название машины с производителем (IBM Summit) считается тем же ответом. Компании (Cray, IBM), проекты распределённых вычислений, ранние не-суперкомпьютеры вроде ENIAC и вымышленные машины не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "eniac": "ENIAC (1945) считается первым компьютером общего назначения, а не суперкомпьютером",
+    "cray": "Cray это компания, нужно назвать конкретную машину",
+    "ibm": "IBM это компания, нужно назвать конкретную машину",
+    "суперкомпьютер": "нужно назвать конкретную машину",
+    "skynet": "это вымышленная ИИ-система, а не реальная машина",
+    "folding home": "это проект распределённых вычислений, а не одна машина",
+    "кластер": "нужно назвать конкретную машину",
+    "colossus 1944": "ранний ламповый компьютер для расшифровки, не суперкомпьютер"
+   },
+   "en": {
+    "text": "Name a supercomputer",
+    "note": "A specific machine, any era, like Deep Blue",
+    "hint": "Count specific supercomputers and purpose-built machines of any era and country: from the TOP500 list (Fugaku, Frontier, Summit), historic ones (Cray-1, CDC 6600, BESM-6), Russian ones (Lomonosov, Chervonenkis, Christofari), plus Deep Blue and Watson as famous IBM machines. A machine name with its maker (IBM Summit) is the same answer. Companies (Cray, IBM), distributed computing projects, early non-supercomputers like ENIAC and fictional machines do not count. Russian and English names count the same.",
+    "golden": "this Los Alamos and IBM machine was the first in the world to pass one petaflop: on 25 May 2008 it reached 1.026 petaflops in LINPACK, running on 12,960 PowerXCell 8i processors and 6,480 dual-core AMD Opteron processors",
+    "rejectWhy": {
+     "eniac": "ENIAC (1945) is an early general-purpose computer, not a supercomputer",
+     "cray": "a company, name a specific machine",
+     "ibm": "a company, name a specific machine",
+     "supercomputer": "name a specific machine",
+     "skynet": "a fictional AI system, not a real machine",
+     "folding home": "a distributed computing project, not a single machine",
+     "cluster": "name a specific machine",
+     "colossus 1944": "an early codebreaking machine, not a supercomputer"
+    }
+   }
+  },
+  {
+   "id": "i11r3",
+   "text": "Назовите метрику качества моделей машинного обучения",
+   "note": "Как accuracy (доля правильных ответов)",
+   "strip": [
+    "метрика",
+    "метрика качества",
+    "оценка",
+    "metric",
+    "evaluation metric",
+    "score",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Accuracy",
+     "a": [
+      "аккуратность",
+      "точность классификации",
+      "доля правильных ответов",
+      "акураси",
+      "accuracy score",
+      "аккураси",
+      "accuraciy",
+      "accuracyy"
+     ],
+     "s": 0.232,
+     "en": "Accuracy"
+    },
+    {
+     "c": "Precision",
+     "a": [
+      "точность",
+      "прецизион",
+      "precision score",
+      "positive predictive value",
+      "ppv"
+     ],
+     "s": 0.102,
+     "en": "Precision"
+    },
+    {
+     "c": "Recall",
+     "a": [
+      "полнота",
+      "реколл",
+      "sensitivity",
+      "чувствительность",
+      "true positive rate",
+      "tpr"
+     ],
+     "s": 0.0927,
+     "en": "Recall"
+    },
+    {
+     "c": "F1 score",
+     "a": [
+      "f1",
+      "f1 мера",
+      "f мера",
+      "f-score",
+      "f measure",
+      "f1 measure"
+     ],
+     "s": 0.102,
+     "en": "F1 score"
+    },
+    {
+     "c": "ROC AUC",
+     "a": [
+      "auc",
+      "auc roc",
+      "площадь под кривой",
+      "roc auc score",
+      "rocauc"
+     ],
+     "s": 0.0742,
+     "en": "ROC AUC"
+    },
+    {
+     "c": "MSE",
+     "a": [
+      "mean squared error",
+      "среднеквадратичная ошибка",
+      "среднеквадратическая ошибка",
+      "мсе"
+     ],
+     "s": 0.0464,
+     "en": "MSE"
+    },
+    {
+     "c": "RMSE",
+     "a": [
+      "root mean squared error",
+      "корень из mse",
+      "ркмсе",
+      "корень из среднеквадратичной ошибки"
+     ],
+     "s": 0.0325,
+     "en": "RMSE"
+    },
+    {
+     "c": "MAE",
+     "a": [
+      "mean absolute error",
+      "средняя абсолютная ошибка",
+      "мае"
+     ],
+     "s": 0.0325,
+     "en": "MAE"
+    },
+    {
+     "c": "R-squared",
+     "a": [
+      "r2",
+      "r 2",
+      "коэффициент детерминации",
+      "r2 score",
+      "r квадрат",
+      "rsquared",
+      "coefficient of determination"
+     ],
+     "s": 0.0278,
+     "en": "R-squared"
+    },
+    {
+     "c": "Log loss",
+     "a": [
+      "logloss",
+      "лог лосс",
+      "кросс-энтропия",
+      "cross entropy",
+      "binary cross entropy"
+     ],
+     "s": 0.0111,
+     "en": "Log loss"
+    },
+    {
+     "c": "MAPE",
+     "a": [
+      "mean absolute percentage error",
+      "средняя абсолютная процентная ошибка",
+      "мапе"
+     ],
+     "s": 0.00927,
+     "en": "MAPE"
+    },
+    {
+     "c": "BLEU",
+     "a": [
+      "блю",
+      "bleu score"
+     ],
+     "s": 0.0111,
+     "en": "BLEU"
+    },
+    {
+     "c": "Perplexity",
+     "a": [
+      "перплексия",
+      "перплексити",
+      "ppl",
+      "perplexitiy",
+      "perplexityy"
+     ],
+     "s": 0.0111,
+     "en": "Perplexity"
+    },
+    {
+     "c": "mAP",
+     "a": [
+      "mean average precision",
+      "средняя средняя точность"
+     ],
+     "s": 0.00927,
+     "en": "mAP"
+    },
+    {
+     "c": "ROUGE",
+     "a": [
+      "руж",
+      "rouge score",
+      "rouge-l",
+      "rouge-1"
+     ],
+     "s": 0.00742,
+     "en": "ROUGE"
+    },
+    {
+     "c": "Specificity",
+     "a": [
+      "специфичность",
+      "true negative rate",
+      "tnr",
+      "specificitiy",
+      "specificityy"
+     ],
+     "s": 0.00464,
+     "en": "Specificity"
+    },
+    {
+     "c": "Balanced accuracy",
+     "a": [
+      "сбалансированная точность",
+      "balanced accuracy score",
+      "balanced accuraciy",
+      "balanced accuracyy"
+     ],
+     "s": 0.00371,
+     "en": "Balanced accuracy"
+    },
+    {
+     "c": "Cohen's kappa",
+     "a": [
+      "cohen kappa",
+      "каппа коэна",
+      "kappa",
+      "каппа"
+     ],
+     "s": 0.00371,
+     "en": "Cohen's kappa"
+    },
+    {
+     "c": "Matthews correlation coefficient",
+     "a": [
+      "mcc",
+      "коэффициент корреляции мэтьюса",
+      "коэффициент мэтьюса",
+      "matthews correlation"
+     ],
+     "s": 0.00371,
+     "en": "Matthews correlation coefficient"
+    },
+    {
+     "c": "IoU",
+     "a": [
+      "intersection over union",
+      "jaccard",
+      "jaccard index",
+      "коэффициент жаккара",
+      "индекс жаккара",
+      "miou",
+      "mean iou",
+      "иу"
+     ],
+     "s": 0.00742,
+     "en": "IoU"
+    },
+    {
+     "c": "Dice coefficient",
+     "a": [
+      "dice score",
+      "dice",
+      "коэффициент дайса",
+      "dice loss",
+      "sørensen dice",
+      "sorensen dice"
+     ],
+     "s": 0.00371,
+     "en": "Dice coefficient"
+    },
+    {
+     "c": "Gini coefficient",
+     "a": [
+      "gini",
+      "коэффициент джини",
+      "джини",
+      "gini index",
+      "normalized gini"
+     ],
+     "s": 0.00556,
+     "en": "Gini coefficient"
+    },
+    {
+     "c": "KS statistic",
+     "a": [
+      "ks",
+      "kolmogorov smirnov",
+      "колмогоров смирнов",
+      "статистика колмогорова смирнова",
+      "ks test"
+     ],
+     "s": 0.00371,
+     "en": "KS statistic"
+    },
+    {
+     "c": "Silhouette score",
+     "a": [
+      "silhouette",
+      "силуэт",
+      "коэффициент силуэта",
+      "silhouette coefficient"
+     ],
+     "s": 0.00556,
+     "en": "Silhouette score"
+    },
+    {
+     "c": "Davies-Bouldin index",
+     "a": [
+      "davies bouldin",
+      "индекс дэвиса болдина"
+     ],
+     "s": 0.000927,
+     "en": "Davies-Bouldin index"
+    },
+    {
+     "c": "Calinski-Harabasz index",
+     "a": [
+      "calinski harabasz",
+      "индекс калински харабаса"
+     ],
+     "s": 0.000927,
+     "en": "Calinski-Harabasz index"
+    },
+    {
+     "c": "Adjusted Rand index",
+     "a": [
+      "ari",
+      "adjusted rand score",
+      "скорректированный индекс рэнда"
+     ],
+     "s": 0.00185,
+     "en": "Adjusted Rand index"
+    },
+    {
+     "c": "Normalized mutual information",
+     "a": [
+      "nmi",
+      "нормализованная взаимная информация"
+     ],
+     "s": 0.00185,
+     "en": "Normalized mutual information"
+    },
+    {
+     "c": "NDCG",
+     "a": [
+      "ndcg score",
+      "dcg",
+      "normalized discounted cumulative gain",
+      "ндсг"
+     ],
+     "s": 0.00556,
+     "en": "NDCG"
+    },
+    {
+     "c": "MRR",
+     "a": [
+      "mean reciprocal rank",
+      "mrr score"
+     ],
+     "s": 0.00278,
+     "en": "MRR"
+    },
+    {
+     "c": "Precision at k",
+     "a": [
+      "precision@k",
+      "p@k",
+      "precision k"
+     ],
+     "s": 0.00278,
+     "en": "Precision at k"
+    },
+    {
+     "c": "Recall at k",
+     "a": [
+      "recall@k",
+      "r@k",
+      "recall k"
+     ],
+     "s": 0.00185,
+     "en": "Recall at k"
+    },
+    {
+     "c": "Top-k accuracy",
+     "a": [
+      "top 5 accuracy",
+      "top-1 accuracy",
+      "топ 5 точность",
+      "top-k accuraciy",
+      "top-k accuracyy"
+     ],
+     "s": 0.00556,
+     "en": "Top-k accuracy"
+    },
+    {
+     "c": "Average precision",
+     "a": [
+      "ap",
+      "average precision score",
+      "pr auc",
+      "auc pr",
+      "precision recall auc"
+     ],
+     "s": 0.00556,
+     "en": "Average precision"
+    },
+    {
+     "c": "Macro F1",
+     "a": [
+      "f1 macro",
+      "макро f1"
+     ],
+     "s": 0.00185,
+     "en": "Macro F1"
+    },
+    {
+     "c": "Micro F1",
+     "a": [
+      "f1 micro",
+      "микро f1"
+     ],
+     "s": 0.00139,
+     "en": "Micro F1"
+    },
+    {
+     "c": "F-beta score",
+     "a": [
+      "fbeta",
+      "f beta",
+      "f2 score",
+      "f2",
+      "f0.5"
+     ],
+     "s": 0.00278,
+     "en": "F-beta score"
+    },
+    {
+     "c": "Explained variance",
+     "a": [
+      "объяснённая дисперсия",
+      "explained variance score"
+     ],
+     "s": 0.00185,
+     "en": "Explained variance"
+    },
+    {
+     "c": "SMAPE",
+     "a": [
+      "symmetric mape",
+      "smape score"
+     ],
+     "s": 0.00278,
+     "en": "SMAPE"
+    },
+    {
+     "c": "MSLE",
+     "a": [
+      "mean squared logarithmic error",
+      "rmsle",
+      "root mean squared log error"
+     ],
+     "s": 0.00139,
+     "en": "MSLE"
+    },
+    {
+     "c": "Median absolute error",
+     "a": [
+      "medae",
+      "медианная абсолютная ошибка"
+     ],
+     "s": 0.00139,
+     "en": "Median absolute error"
+    },
+    {
+     "c": "Word error rate",
+     "a": [
+      "wer",
+      "частота ошибок слов",
+      "вер"
+     ],
+     "s": 0.00371,
+     "en": "Word error rate"
+    },
+    {
+     "c": "Character error rate",
+     "a": [
+      "cer"
+     ],
+     "s": 0.00185,
+     "en": "Character error rate"
+    },
+    {
+     "c": "FID",
+     "a": [
+      "fréchet inception distance",
+      "frechet inception distance",
+      "fid score"
+     ],
+     "s": 0.00371,
+     "en": "FID"
+    },
+    {
+     "c": "Inception score",
+     "a": [
+      "is score",
+      "inception score is"
+     ],
+     "s": 0.00185,
+     "en": "Inception score"
+    },
+    {
+     "c": "PSNR",
+     "a": [
+      "peak signal to noise ratio",
+      "пиковое отношение сигнал шум"
+     ],
+     "s": 0.00278,
+     "en": "PSNR"
+    },
+    {
+     "c": "SSIM",
+     "a": [
+      "structural similarity",
+      "индекс структурного сходства",
+      "ssim index"
+     ],
+     "s": 0.00278,
+     "en": "SSIM"
+    },
+    {
+     "c": "BERTScore",
+     "a": [
+      "bert score",
+      "берт скор"
+     ],
+     "s": 0.00185,
+     "en": "BERTScore"
+    },
+    {
+     "c": "METEOR",
+     "a": [
+      "метеор",
+      "meteor score"
+     ],
+     "s": 0.00278,
+     "en": "METEOR"
+    },
+    {
+     "c": "Exact match",
+     "a": [
+      "em",
+      "точное совпадение",
+      "exact match score"
+     ],
+     "s": 0.00185,
+     "en": "Exact match"
+    },
+    {
+     "c": "Hamming loss",
+     "a": [
+      "потеря хэмминга",
+      "hamming distance"
+     ],
+     "s": 0.00111,
+     "en": "Hamming loss"
+    },
+    {
+     "c": "Pearson correlation",
+     "a": [
+      "pearson",
+      "корреляция пирсона",
+      "коэффициент корреляции пирсона",
+      "pearson r"
+     ],
+     "s": 0.00371,
+     "en": "Pearson correlation"
+    },
+    {
+     "c": "Spearman correlation",
+     "a": [
+      "spearman",
+      "корреляция спирмена",
+      "коэффициент спирмена",
+      "spearman rho"
+     ],
+     "s": 0.00278,
+     "en": "Spearman correlation"
+    },
+    {
+     "c": "Concordance index",
+     "a": [
+      "c-index",
+      "cindex",
+      "индекс конкордации"
+     ],
+     "s": 0.000927,
+     "en": "Concordance index"
+    },
+    {
+     "c": "Expected calibration error",
+     "a": [
+      "ece",
+      "ожидаемая ошибка калибровки"
+     ],
+     "s": 0.00185,
+     "en": "Expected calibration error"
+    },
+    {
+     "c": "Lift",
+     "a": [
+      "лифт",
+      "lift chart",
+      "lift score"
+     ],
+     "s": 0.00185,
+     "en": "Lift"
+    },
+    {
+     "c": "Youden's index",
+     "a": [
+      "youden",
+      "youden j",
+      "индекс юдена",
+      "euden's index"
+     ],
+     "s": 0.000742,
+     "en": "Youden's index"
+    },
+    {
+     "c": "Fowlkes-Mallows index",
+     "a": [
+      "fowlkes mallows",
+      "индекс фолкса мэллоуса"
+     ],
+     "s": 0.000556,
+     "en": "Fowlkes-Mallows index"
+    },
+    {
+     "c": "Hit rate",
+     "a": [
+      "hr",
+      "hit rate at k",
+      "hitrate"
+     ],
+     "s": 0.00185,
+     "en": "Hit rate"
+    },
+    {
+     "c": "CLIP score",
+     "a": [
+      "clipscore"
+     ],
+     "s": 0.00111,
+     "en": "CLIP score"
+    },
+    {
+     "c": "Log-likelihood",
+     "a": [
+      "логарифм правдоподобия",
+      "лог правдоподобие",
+      "loglikelihood"
+     ],
+     "s": 0.00185,
+     "en": "Log-likelihood"
+    },
+    {
+     "c": "Brier score",
+     "a": [
+      "brier",
+      "брайер",
+      "оценка брайера",
+      "шкала брайера",
+      "brier score loss"
+     ],
+     "s": 0.00223,
+     "en": "Brier score"
+    }
+   ],
+   "reject": [
+    "confusion matrix",
+    "матрица ошибок",
+    "loss",
+    "функция потерь",
+    "метрика",
+    "roc curve",
+    "error matrix",
+    "loss function",
+    "cost function",
+    "metric"
+   ],
+   "golden": {
+    "c": "Brier score",
+    "why": "метрику предложил Гленн Брайер в 1950 году в статье «Verification of Forecasts Expressed in Terms of Probability»"
+   },
+   "judgeHint": "Засчитывать числовые метрики оценки моделей машинного обучения: классификации (accuracy, precision, recall, F1, ROC AUC), регрессии (MSE, MAE, R-squared), ранжирования (NDCG, MRR), кластеризации (silhouette), текста (BLEU, ROUGE, perplexity) и изображений (IoU, FID). Одна метрика под несколькими названиями (recall и sensitivity, F1 и F-мера) считается одним ответом. Функции потерь как общее понятие, матрицу ошибок и кривые (ROC curve) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "confusion matrix": "это таблица, а не числовая метрика",
+    "матрица ошибок": "это таблица, а не числовая метрика",
+    "loss": "общее слово, нужна конкретная метрика",
+    "функция потерь": "общее слово, нужна конкретная метрика",
+    "метрика": "нужно назвать конкретную метрику",
+    "roc curve": "это кривая, а не число; число называется ROC AUC"
+   },
+   "en": {
+    "text": "Name a metric for evaluating machine learning models",
+    "note": "Like accuracy",
+    "hint": "Count numeric metrics for evaluating machine learning models: classification (accuracy, precision, recall, F1, ROC AUC), regression (MSE, MAE, R-squared), ranking (NDCG, MRR), clustering (silhouette), text (BLEU, ROUGE, perplexity) and images (IoU, FID). One metric under several names (recall and sensitivity, F1 and F-measure) is one answer. Loss functions as a general idea, the confusion matrix and curves (ROC curve) do not count. Russian and English names count the same.",
+    "golden": "the metric was proposed by Glenn W. Brier in 1950 in the paper \"Verification of Forecasts Expressed in Terms of Probability\"",
+    "rejectWhy": {
+     "матрица ошибок": "a table, not a numeric metric",
+     "error matrix": "a table, not a numeric metric",
+     "loss function": "a general word, a specific metric is needed",
+     "cost function": "a general word, a specific metric is needed",
+     "metric": "name a specific metric",
+     "roc curve": "a curve, not a number; the number is ROC AUC"
+    }
+   }
+  },
+  {
+   "id": "i11r4",
+   "text": "Назовите пакет для R",
+   "note": "Всё, что есть в CRAN или Bioconductor, как ggplot2",
+   "strip": [
+    "пакет",
+    "пакет для r",
+    "библиотека",
+    "package",
+    "r package",
+    "library",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "ggplot2",
+     "a": [
+      "ggplot",
+      "гг плот",
+      "джиджиплот",
+      "ggplot 2"
+     ],
+     "s": 0.166,
+     "en": "ggplot2"
+    },
+    {
+     "c": "dplyr",
+     "a": [
+      "диплаер",
+      "дплаир",
+      "дэплайр"
+     ],
+     "s": 0.124,
+     "en": "dplyr"
+    },
+    {
+     "c": "tidyverse",
+     "a": [
+      "тайдиверс",
+      "тидиверс",
+      "tidy verse"
+     ],
+     "s": 0.0828,
+     "en": "tidyverse"
+    },
+    {
+     "c": "data.table",
+     "a": [
+      "дата тейбл",
+      "дататейбл",
+      "data table"
+     ],
+     "s": 0.0414,
+     "en": "data.table"
+    },
+    {
+     "c": "shiny",
+     "a": [
+      "шайни",
+      "шини",
+      "shiniy",
+      "shinyy"
+     ],
+     "s": 0.0331,
+     "en": "shiny"
+    },
+    {
+     "c": "tidyr",
+     "a": [
+      "тайдир",
+      "тидир"
+     ],
+     "s": 0.0248,
+     "en": "tidyr"
+    },
+    {
+     "c": "caret",
+     "a": [
+      "карет",
+      "каре"
+     ],
+     "s": 0.0207,
+     "en": "caret"
+    },
+    {
+     "c": "stringr",
+     "a": [
+      "стрингр",
+      "стрингер"
+     ],
+     "s": 0.0207,
+     "en": "stringr"
+    },
+    {
+     "c": "lubridate",
+     "a": [
+      "любридейт",
+      "лубридейт"
+     ],
+     "s": 0.0166,
+     "en": "lubridate"
+    },
+    {
+     "c": "rmarkdown",
+     "a": [
+      "r markdown",
+      "рмаркдаун",
+      "r маркдаун"
+     ],
+     "s": 0.0166,
+     "en": "rmarkdown"
+    },
+    {
+     "c": "purrr",
+     "a": [
+      "пурр",
+      "перр"
+     ],
+     "s": 0.0124,
+     "en": "purrr"
+    },
+    {
+     "c": "readr",
+     "a": [
+      "ридер",
+      "рид ар"
+     ],
+     "s": 0.0124,
+     "en": "readr"
+    },
+    {
+     "c": "tibble",
+     "a": [
+      "тиббл",
+      "тибл"
+     ],
+     "s": 0.00994,
+     "en": "tibble"
+    },
+    {
+     "c": "lme4",
+     "a": [
+      "лме4",
+      "lme 4"
+     ],
+     "s": 0.00994,
+     "en": "lme4"
+    },
+    {
+     "c": "devtools",
+     "a": [
+      "девтулс",
+      "dev tools"
+     ],
+     "s": 0.00994,
+     "en": "devtools"
+    },
+    {
+     "c": "randomForest",
+     "a": [
+      "random forest",
+      "рандом форест"
+     ],
+     "s": 0.00994,
+     "en": "randomForest"
+    },
+    {
+     "c": "plotly",
+     "a": [
+      "плотли",
+      "plotliy",
+      "plotlyy"
+     ],
+     "s": 0.00994,
+     "en": "plotly"
+    },
+    {
+     "c": "MASS",
+     "a": [
+      "масс"
+     ],
+     "s": 0.00828,
+     "en": "MASS"
+    },
+    {
+     "c": "magrittr",
+     "a": [
+      "магриттр"
+     ],
+     "s": 0.00828,
+     "en": "magrittr"
+    },
+    {
+     "c": "xgboost",
+     "a": [
+      "иксджибуст",
+      "xg boost"
+     ],
+     "s": 0.00828,
+     "en": "xgboost"
+    },
+    {
+     "c": "forcats",
+     "a": [
+      "форкатс"
+     ],
+     "s": 0.00663,
+     "en": "forcats"
+    },
+    {
+     "c": "Rcpp",
+     "a": [
+      "рцпп",
+      "r cpp",
+      "ар си плюс плюс"
+     ],
+     "s": 0.00663,
+     "en": "Rcpp"
+    },
+    {
+     "c": "plyr",
+     "a": [
+      "плайр"
+     ],
+     "s": 0.00663,
+     "en": "plyr"
+    },
+    {
+     "c": "reshape2",
+     "a": [
+      "reshape",
+      "решейп",
+      "решейп2"
+     ],
+     "s": 0.00663,
+     "en": "reshape2"
+    },
+    {
+     "c": "glmnet",
+     "a": [
+      "глмнет"
+     ],
+     "s": 0.00663,
+     "en": "glmnet"
+    },
+    {
+     "c": "e1071",
+     "a": [
+      "е1071"
+     ],
+     "s": 0.00497,
+     "en": "e1071"
+    },
+    {
+     "c": "survival",
+     "a": [
+      "сурвайвал"
+     ],
+     "s": 0.00497,
+     "en": "survival"
+    },
+    {
+     "c": "igraph",
+     "a": [
+      "игра",
+      "айграф"
+     ],
+     "s": 0.00497,
+     "en": "igraph"
+    },
+    {
+     "c": "leaflet",
+     "a": [
+      "лифлет"
+     ],
+     "s": 0.00497,
+     "en": "leaflet"
+    },
+    {
+     "c": "jsonlite",
+     "a": [
+      "json lite",
+      "джейсон лайт"
+     ],
+     "s": 0.00497,
+     "en": "jsonlite"
+    },
+    {
+     "c": "rvest",
+     "a": [
+      "рвест"
+     ],
+     "s": 0.00497,
+     "en": "rvest"
+    },
+    {
+     "c": "sf",
+     "a": [
+      "simple features",
+      "сф"
+     ],
+     "s": 0.00497,
+     "en": "sf"
+    },
+    {
+     "c": "forecast",
+     "a": [
+      "прогноз",
+      "forecast package"
+     ],
+     "s": 0.00497,
+     "en": "forecast"
+    },
+    {
+     "c": "broom",
+     "a": [
+      "брум"
+     ],
+     "s": 0.00497,
+     "en": "broom"
+    },
+    {
+     "c": "testthat",
+     "a": [
+      "тест зэт",
+      "test that"
+     ],
+     "s": 0.00497,
+     "en": "testthat"
+    },
+    {
+     "c": "tidymodels",
+     "a": [
+      "тайдимоделс",
+      "tidy models"
+     ],
+     "s": 0.00497,
+     "en": "tidymodels"
+    },
+    {
+     "c": "readxl",
+     "a": [
+      "read xl",
+      "ридэксель"
+     ],
+     "s": 0.00414,
+     "en": "readxl"
+    },
+    {
+     "c": "rpart",
+     "a": [
+      "рпарт",
+      "r part"
+     ],
+     "s": 0.00414,
+     "en": "rpart"
+    },
+    {
+     "c": "reticulate",
+     "a": [
+      "ретикулейт"
+     ],
+     "s": 0.00414,
+     "en": "reticulate"
+    },
+    {
+     "c": "foreach",
+     "a": [
+      "форич",
+      "фореч"
+     ],
+     "s": 0.00414,
+     "en": "foreach"
+    },
+    {
+     "c": "ranger",
+     "a": [
+      "рейнджер"
+     ],
+     "s": 0.00414,
+     "en": "ranger"
+    },
+    {
+     "c": "DT",
+     "a": [
+      "дт"
+     ],
+     "s": 0.00331,
+     "en": "DT"
+    },
+    {
+     "c": "httr",
+     "a": [
+      "хттр"
+     ],
+     "s": 0.00331,
+     "en": "httr"
+    },
+    {
+     "c": "zoo",
+     "a": [
+      "зу"
+     ],
+     "s": 0.00331,
+     "en": "zoo"
+    },
+    {
+     "c": "mgcv",
+     "a": [
+      "мгкв"
+     ],
+     "s": 0.00331,
+     "en": "mgcv"
+    },
+    {
+     "c": "nlme",
+     "a": [
+      "нлме"
+     ],
+     "s": 0.00331,
+     "en": "nlme"
+    },
+    {
+     "c": "car",
+     "a": [
+      "кар"
+     ],
+     "s": 0.00331,
+     "en": "car"
+    },
+    {
+     "c": "scales",
+     "a": [
+      "скейлс"
+     ],
+     "s": 0.00331,
+     "en": "scales"
+    },
+    {
+     "c": "patchwork",
+     "a": [
+      "патчворк"
+     ],
+     "s": 0.00331,
+     "en": "patchwork"
+    },
+    {
+     "c": "lattice",
+     "a": [
+      "латтис"
+     ],
+     "s": 0.00331,
+     "en": "lattice"
+    },
+    {
+     "c": "roxygen2",
+     "a": [
+      "роксиген",
+      "roxygen"
+     ],
+     "s": 0.00331,
+     "en": "roxygen2"
+    },
+    {
+     "c": "renv",
+     "a": [
+      "ренв"
+     ],
+     "s": 0.00331,
+     "en": "renv"
+    },
+    {
+     "c": "janitor",
+     "a": [
+      "джанитор"
+     ],
+     "s": 0.00331,
+     "en": "janitor"
+    },
+    {
+     "c": "glue",
+     "a": [
+      "глю"
+     ],
+     "s": 0.00331,
+     "en": "glue"
+    },
+    {
+     "c": "bookdown",
+     "a": [
+      "букдаун"
+     ],
+     "s": 0.00331,
+     "en": "bookdown"
+    },
+    {
+     "c": "openxlsx",
+     "a": [
+      "open xlsx",
+      "опенэксельэсикс"
+     ],
+     "s": 0.00331,
+     "en": "openxlsx"
+    },
+    {
+     "c": "haven",
+     "a": [
+      "хейвен"
+     ],
+     "s": 0.00331,
+     "en": "haven"
+    },
+    {
+     "c": "DBI",
+     "a": [
+      "дби"
+     ],
+     "s": 0.00331,
+     "en": "DBI"
+    },
+    {
+     "c": "mice",
+     "a": [
+      "майс"
+     ],
+     "s": 0.00331,
+     "en": "mice"
+    },
+    {
+     "c": "brms",
+     "a": [
+      "брмс"
+     ],
+     "s": 0.00331,
+     "en": "brms"
+    },
+    {
+     "c": "Seurat",
+     "a": [
+      "сёра",
+      "серат"
+     ],
+     "s": 0.00331,
+     "en": "Seurat"
+    },
+    {
+     "c": "DESeq2",
+     "a": [
+      "deseq",
+      "дисек2"
+     ],
+     "s": 0.00331,
+     "en": "DESeq2"
+    },
+    {
+     "c": "quantmod",
+     "a": [
+      "квантмод"
+     ],
+     "s": 0.00248,
+     "en": "quantmod"
+    },
+    {
+     "c": "xts",
+     "a": [
+      "иксцтс"
+     ],
+     "s": 0.00248,
+     "en": "xts"
+    },
+    {
+     "c": "raster",
+     "a": [
+      "растр"
+     ],
+     "s": 0.00248,
+     "en": "raster"
+    },
+    {
+     "c": "Hmisc",
+     "a": [
+      "хмиск"
+     ],
+     "s": 0.00248,
+     "en": "Hmisc"
+    },
+    {
+     "c": "psych",
+     "a": [
+      "сайк"
+     ],
+     "s": 0.00248,
+     "en": "psych"
+    },
+    {
+     "c": "cowplot",
+     "a": [
+      "каувплот"
+     ],
+     "s": 0.00248,
+     "en": "cowplot"
+    },
+    {
+     "c": "gridExtra",
+     "a": [
+      "grid extra",
+      "грид экстра"
+     ],
+     "s": 0.00248,
+     "en": "gridExtra"
+    },
+    {
+     "c": "RColorBrewer",
+     "a": [
+      "color brewer",
+      "колор брюэр"
+     ],
+     "s": 0.00248,
+     "en": "RColorBrewer"
+    },
+    {
+     "c": "viridis",
+     "a": [
+      "виридис"
+     ],
+     "s": 0.00248,
+     "en": "viridis"
+    },
+    {
+     "c": "Matrix",
+     "a": [
+      "матрикс"
+     ],
+     "s": 0.00248,
+     "en": "Matrix"
+    },
+    {
+     "c": "usethis",
+     "a": [
+      "юзфис",
+      "use this"
+     ],
+     "s": 0.00248,
+     "en": "usethis"
+    },
+    {
+     "c": "here",
+     "a": [
+      "хир"
+     ],
+     "s": 0.00248,
+     "en": "here"
+    },
+    {
+     "c": "limma",
+     "a": [
+      "лимма"
+     ],
+     "s": 0.00248,
+     "en": "limma"
+    },
+    {
+     "c": "boot",
+     "a": [
+      "бут"
+     ],
+     "s": 0.00248,
+     "en": "boot"
+    },
+    {
+     "c": "tm",
+     "a": [
+      "text mining",
+      "тм"
+     ],
+     "s": 0.00248,
+     "en": "tm"
+    },
+    {
+     "c": "tidytext",
+     "a": [
+      "тайдитекст"
+     ],
+     "s": 0.00248,
+     "en": "tidytext"
+    },
+    {
+     "c": "mlr3",
+     "a": [
+      "млр3"
+     ],
+     "s": 0.00248,
+     "en": "mlr3"
+    },
+    {
+     "c": "keras",
+     "a": [
+      "керас"
+     ],
+     "s": 0.00248,
+     "en": "keras"
+    },
+    {
+     "c": "torch",
+     "a": [
+      "торч"
+     ],
+     "s": 0.00248,
+     "en": "torch"
+    },
+    {
+     "c": "h2o",
+     "a": [
+      "аш ту о"
+     ],
+     "s": 0.00248,
+     "en": "h2o"
+    },
+    {
+     "c": "rstan",
+     "a": [
+      "рстан"
+     ],
+     "s": 0.00248,
+     "en": "rstan"
+    },
+    {
+     "c": "doParallel",
+     "a": [
+      "do parallel",
+      "допараллел"
+     ],
+     "s": 0.00248,
+     "en": "doParallel"
+    },
+    {
+     "c": "plumber",
+     "a": [
+      "пламбер"
+     ],
+     "s": 0.00248,
+     "en": "plumber"
+    },
+    {
+     "c": "dbplyr",
+     "a": [
+      "дбплаер"
+     ],
+     "s": 0.00248,
+     "en": "dbplyr"
+    },
+    {
+     "c": "RSQLite",
+     "a": [],
+     "s": 0.00248,
+     "en": "RSQLite"
+    },
+    {
+     "c": "BiocManager",
+     "a": [
+      "bioc manager",
+      "биокменеджер"
+     ],
+     "s": 0.00166,
+     "en": "BiocManager"
+    },
+    {
+     "c": "skimr",
+     "a": [
+      "скимр"
+     ],
+     "s": 0.00166,
+     "en": "skimr"
+    },
+    {
+     "c": "sp",
+     "a": [
+      "сп"
+     ],
+     "s": 0.00166,
+     "en": "sp"
+    },
+    {
+     "c": "terra",
+     "a": [
+      "терра"
+     ],
+     "s": 0.00166,
+     "en": "terra"
+    },
+    {
+     "c": "foreign",
+     "a": [
+      "форин"
+     ],
+     "s": 0.00166,
+     "en": "foreign"
+    },
+    {
+     "c": "tensorflow",
+     "a": [
+      "тензорфлоу"
+     ],
+     "s": 0.00166,
+     "en": "tensorflow"
+    },
+    {
+     "c": "writexl",
+     "a": [
+      "write xl"
+     ],
+     "s": 0.00166,
+     "en": "writexl"
+    },
+    {
+     "c": "flexdashboard",
+     "a": [
+      "флекс дашборд"
+     ],
+     "s": 0.00166,
+     "en": "flexdashboard"
+    },
+    {
+     "c": "blogdown",
+     "a": [
+      "блогдаун"
+     ],
+     "s": 0.00166,
+     "en": "blogdown"
+    },
+    {
+     "c": "xaringan",
+     "a": [
+      "шаринган"
+     ],
+     "s": 0.00166,
+     "en": "xaringan"
+    },
+    {
+     "c": "pkgdown",
+     "a": [
+      "pkg down"
+     ],
+     "s": 0.00166,
+     "en": "pkgdown"
+    },
+    {
+     "c": "rlang",
+     "a": [
+      "рланг"
+     ],
+     "s": 0.00166,
+     "en": "rlang"
+    },
+    {
+     "c": "future",
+     "a": [
+      "фьючер"
+     ],
+     "s": 0.00166,
+     "en": "future"
+    },
+    {
+     "c": "lightgbm",
+     "a": [
+      "light gbm",
+      "лайтгбм"
+     ],
+     "s": 0.00166,
+     "en": "lightgbm"
+    },
+    {
+     "c": "XML",
+     "a": [
+      "хмл"
+     ],
+     "s": 0.00166,
+     "en": "XML"
+    },
+    {
+     "c": "clusterProfiler",
+     "a": [
+      "cluster profiler"
+     ],
+     "s": 0.00124,
+     "en": "clusterProfiler"
+    },
+    {
+     "c": "edgeR",
+     "a": [],
+     "s": 0.00124,
+     "en": "edgeR"
+    },
+    {
+     "c": "tseries",
+     "a": [
+      "тсериес"
+     ],
+     "s": 0.00124,
+     "en": "tseries"
+    },
+    {
+     "c": "parsnip",
+     "a": [
+      "парснип"
+     ],
+     "s": 0.00124,
+     "en": "parsnip"
+    },
+    {
+     "c": "recipes",
+     "a": [
+      "рецепты",
+      "recipes package"
+     ],
+     "s": 0.00124,
+     "en": "recipes"
+    },
+    {
+     "c": "RPostgres",
+     "a": [
+      "r postgres"
+     ],
+     "s": 0.000994,
+     "en": "RPostgres"
+    },
+    {
+     "c": "Biostrings",
+     "a": [
+      "биострингс"
+     ],
+     "s": 0.000994,
+     "en": "Biostrings"
+    },
+    {
+     "c": "GenomicRanges",
+     "a": [
+      "genomic ranges"
+     ],
+     "s": 0.000994,
+     "en": "GenomicRanges"
+    },
+    {
+     "c": "text2vec",
+     "a": [
+      "text 2 vec"
+     ],
+     "s": 0.000994,
+     "en": "text2vec"
+    },
+    {
+     "c": "MCMCpack",
+     "a": [
+      "mcmc pack"
+     ],
+     "s": 0.000994,
+     "en": "MCMCpack"
+    },
+    {
+     "c": "vctrs",
+     "a": [
+      "вектрс"
+     ],
+     "s": 0.000828,
+     "en": "vctrs"
+    },
+    {
+     "c": "ComplexHeatmap",
+     "a": [
+      "complex heatmap"
+     ],
+     "s": 0.000828,
+     "en": "ComplexHeatmap"
+    },
+    {
+     "c": "yardstick",
+     "a": [
+      "ярдстик",
+      "iardstick"
+     ],
+     "s": 0.000828,
+     "en": "yardstick"
+    },
+    {
+     "c": "bench",
+     "a": [
+      "бенч"
+     ],
+     "s": 0.000828,
+     "en": "bench"
+    },
+    {
+     "c": "microbenchmark",
+     "a": [
+      "микробенчмарк"
+     ],
+     "s": 0.000828,
+     "en": "microbenchmark"
+    },
+    {
+     "c": "profvis",
+     "a": [
+      "профвис"
+     ],
+     "s": 0.000828,
+     "en": "profvis"
+    },
+    {
+     "c": "covr",
+     "a": [
+      "ковр"
+     ],
+     "s": 0.000828,
+     "en": "covr"
+    },
+    {
+     "c": "knitr",
+     "a": [
+      "нитр",
+      "книтр",
+      "книттер",
+      "knit r"
+     ],
+     "s": 0.00199,
+     "en": "knitr"
+    }
+   ],
+   "reject": [
+    "python",
+    "pandas",
+    "numpy",
+    "rstudio",
+    "base",
+    "пакет",
+    "package"
+   ],
+   "golden": {
+    "c": "knitr",
+    "why": "пакет для генерации динамических отчётов в R: его автор Yihui Xie, первый выпуск вышел 17 января 2012 года, а идея выросла из Sweave"
+   },
+   "judgeHint": "Засчитывать настоящие пакеты для R из CRAN или Bioconductor (ggplot2, dplyr, data.table, shiny, DESeq2). Пакет без пробелов и точек в названии и с ними (data.table и datatable) считается одним ответом. Библиотеки Python, среду RStudio, базовое ядро R и общие слова («пакет») не засчитывать. Выдуманные названия не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "python": "это другой язык, нужен пакет для R",
+    "pandas": "это библиотека Python, а не пакет R",
+    "numpy": "это библиотека Python, а не пакет R",
+    "rstudio": "это среда разработки, а не пакет",
+    "base": "это ядро языка, а не отдельный пакет из CRAN",
+    "пакет": "нужно назвать конкретный пакет"
+   },
+   "en": {
+    "text": "Name an R package",
+    "note": "Anything on CRAN or Bioconductor, like ggplot2",
+    "hint": "Count real R packages from CRAN or Bioconductor (ggplot2, dplyr, data.table, shiny, DESeq2). A package name with or without dots and spaces (data.table and datatable) is one answer. Python libraries, the RStudio IDE, base R and general words (package) do not count. Invented names do not count. Russian and English names count the same.",
+    "golden": "an R package for dynamic report generation: written by Yihui Xie, first released on 17 January 2012, and inspired by Sweave",
+    "rejectWhy": {
+     "python": "another language, an R package is needed",
+     "pandas": "a Python library, not an R package",
+     "numpy": "a Python library, not an R package",
+     "rstudio": "an IDE, not a package",
+     "base": "the core of the language, not a separate CRAN package",
+     "package": "name a specific package"
+    }
+   }
+  },
+  {
+   "id": "i11r5",
+   "text": "Назовите встроенную функцию Python",
+   "note": "Работает без import, как len()",
+   "strip": [
+    "функция",
+    "встроенная функция",
+    "builtin",
+    "function",
+    "built-in function",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "print",
+     "a": [
+      "принт",
+      "пинт"
+     ],
+     "s": 0.187,
+     "en": "print"
+    },
+    {
+     "c": "len",
+     "a": [
+      "лен",
+      "length"
+     ],
+     "s": 0.17,
+     "en": "len"
+    },
+    {
+     "c": "range",
+     "a": [
+      "рэндж",
+      "ренж"
+     ],
+     "s": 0.051,
+     "en": "range"
+    },
+    {
+     "c": "input",
+     "a": [
+      "инпут"
+     ],
+     "s": 0.0425,
+     "en": "input"
+    },
+    {
+     "c": "int",
+     "a": [
+      "инт"
+     ],
+     "s": 0.034,
+     "en": "int"
+    },
+    {
+     "c": "str",
+     "a": [
+      "стр"
+     ],
+     "s": 0.034,
+     "en": "str"
+    },
+    {
+     "c": "list",
+     "a": [
+      "лист"
+     ],
+     "s": 0.0255,
+     "en": "list"
+    },
+    {
+     "c": "dict",
+     "a": [
+      "дикт"
+     ],
+     "s": 0.0255,
+     "en": "dict"
+    },
+    {
+     "c": "type",
+     "a": [
+      "тайп"
+     ],
+     "s": 0.0255,
+     "en": "type"
+    },
+    {
+     "c": "open",
+     "a": [
+      "опен"
+     ],
+     "s": 0.0255,
+     "en": "open"
+    },
+    {
+     "c": "sum",
+     "a": [
+      "сам"
+     ],
+     "s": 0.017,
+     "en": "sum"
+    },
+    {
+     "c": "max",
+     "a": [
+      "макс"
+     ],
+     "s": 0.017,
+     "en": "max"
+    },
+    {
+     "c": "min",
+     "a": [
+      "мин"
+     ],
+     "s": 0.017,
+     "en": "min"
+    },
+    {
+     "c": "sorted",
+     "a": [
+      "сортед"
+     ],
+     "s": 0.017,
+     "en": "sorted"
+    },
+    {
+     "c": "enumerate",
+     "a": [
+      "энумерейт"
+     ],
+     "s": 0.017,
+     "en": "enumerate"
+    },
+    {
+     "c": "zip",
+     "a": [
+      "зип"
+     ],
+     "s": 0.017,
+     "en": "zip"
+    },
+    {
+     "c": "map",
+     "a": [
+      "мап"
+     ],
+     "s": 0.0127,
+     "en": "map"
+    },
+    {
+     "c": "filter",
+     "a": [
+      "фильтр"
+     ],
+     "s": 0.0127,
+     "en": "filter"
+    },
+    {
+     "c": "float",
+     "a": [
+      "флоат"
+     ],
+     "s": 0.0127,
+     "en": "float"
+    },
+    {
+     "c": "set",
+     "a": [
+      "сет"
+     ],
+     "s": 0.0102,
+     "en": "set"
+    },
+    {
+     "c": "isinstance",
+     "a": [
+      "исинстанс"
+     ],
+     "s": 0.0102,
+     "en": "isinstance"
+    },
+    {
+     "c": "tuple",
+     "a": [
+      "тупл"
+     ],
+     "s": 0.0085,
+     "en": "tuple"
+    },
+    {
+     "c": "bool",
+     "a": [
+      "бул"
+     ],
+     "s": 0.0085,
+     "en": "bool"
+    },
+    {
+     "c": "abs",
+     "a": [
+      "абс"
+     ],
+     "s": 0.0085,
+     "en": "abs"
+    },
+    {
+     "c": "round",
+     "a": [
+      "раунд"
+     ],
+     "s": 0.0085,
+     "en": "round"
+    },
+    {
+     "c": "eval",
+     "a": [
+      "эвал"
+     ],
+     "s": 0.0068,
+     "en": "eval"
+    },
+    {
+     "c": "any",
+     "a": [
+      "эни",
+      "aniy",
+      "anyy"
+     ],
+     "s": 0.0051,
+     "en": "any"
+    },
+    {
+     "c": "all",
+     "a": [
+      "олл"
+     ],
+     "s": 0.0051,
+     "en": "all"
+    },
+    {
+     "c": "id",
+     "a": [
+      "айди"
+     ],
+     "s": 0.0051,
+     "en": "id"
+    },
+    {
+     "c": "help",
+     "a": [
+      "хелп"
+     ],
+     "s": 0.0051,
+     "en": "help"
+    },
+    {
+     "c": "dir",
+     "a": [
+      "дир"
+     ],
+     "s": 0.00425,
+     "en": "dir"
+    },
+    {
+     "c": "exec",
+     "a": [
+      "экзек"
+     ],
+     "s": 0.00425,
+     "en": "exec"
+    },
+    {
+     "c": "chr",
+     "a": [
+      "чр"
+     ],
+     "s": 0.00425,
+     "en": "chr"
+    },
+    {
+     "c": "ord",
+     "a": [
+      "орд"
+     ],
+     "s": 0.00425,
+     "en": "ord"
+    },
+    {
+     "c": "reversed",
+     "a": [
+      "реверсед"
+     ],
+     "s": 0.00425,
+     "en": "reversed"
+    },
+    {
+     "c": "super",
+     "a": [
+      "супер"
+     ],
+     "s": 0.0034,
+     "en": "super"
+    },
+    {
+     "c": "repr",
+     "a": [
+      "репр"
+     ],
+     "s": 0.0034,
+     "en": "repr"
+    },
+    {
+     "c": "hex",
+     "a": [
+      "хекс"
+     ],
+     "s": 0.00255,
+     "en": "hex"
+    },
+    {
+     "c": "bin",
+     "a": [
+      "бин"
+     ],
+     "s": 0.00255,
+     "en": "bin"
+    },
+    {
+     "c": "format",
+     "a": [
+      "формат"
+     ],
+     "s": 0.00255,
+     "en": "format"
+    },
+    {
+     "c": "hash",
+     "a": [
+      "хеш"
+     ],
+     "s": 0.00255,
+     "en": "hash"
+    },
+    {
+     "c": "iter",
+     "a": [
+      "итер"
+     ],
+     "s": 0.00255,
+     "en": "iter"
+    },
+    {
+     "c": "next",
+     "a": [
+      "некст"
+     ],
+     "s": 0.00255,
+     "en": "next"
+    },
+    {
+     "c": "property",
+     "a": [
+      "проперти",
+      "propertiy",
+      "propertyy"
+     ],
+     "s": 0.00255,
+     "en": "property"
+    },
+    {
+     "c": "getattr",
+     "a": [
+      "гетатр"
+     ],
+     "s": 0.00255,
+     "en": "getattr"
+    },
+    {
+     "c": "divmod",
+     "a": [
+      "дивмод"
+     ],
+     "s": 0.00255,
+     "en": "divmod"
+    },
+    {
+     "c": "pow",
+     "a": [
+      "пау"
+     ],
+     "s": 0.00255,
+     "en": "pow"
+    },
+    {
+     "c": "bytes",
+     "a": [
+      "байтс"
+     ],
+     "s": 0.00255,
+     "en": "bytes"
+    },
+    {
+     "c": "frozenset",
+     "a": [
+      "фрозенсет"
+     ],
+     "s": 0.00255,
+     "en": "frozenset"
+    },
+    {
+     "c": "object",
+     "a": [
+      "обджект"
+     ],
+     "s": 0.00255,
+     "en": "object"
+    },
+    {
+     "c": "oct",
+     "a": [
+      "окт"
+     ],
+     "s": 0.0017,
+     "en": "oct"
+    },
+    {
+     "c": "staticmethod",
+     "a": [
+      "статикметод"
+     ],
+     "s": 0.0017,
+     "en": "staticmethod"
+    },
+    {
+     "c": "classmethod",
+     "a": [
+      "класметод"
+     ],
+     "s": 0.0017,
+     "en": "classmethod"
+    },
+    {
+     "c": "setattr",
+     "a": [
+      "сетатр"
+     ],
+     "s": 0.0017,
+     "en": "setattr"
+    },
+    {
+     "c": "hasattr",
+     "a": [
+      "хасатр"
+     ],
+     "s": 0.0017,
+     "en": "hasattr"
+    },
+    {
+     "c": "bytearray",
+     "a": [
+      "байтарей"
+     ],
+     "s": 0.0017,
+     "en": "bytearray"
+    },
+    {
+     "c": "complex",
+     "a": [
+      "комплекс"
+     ],
+     "s": 0.0017,
+     "en": "complex"
+    },
+    {
+     "c": "globals",
+     "a": [
+      "глобалс"
+     ],
+     "s": 0.0017,
+     "en": "globals"
+    },
+    {
+     "c": "locals",
+     "a": [
+      "локалс"
+     ],
+     "s": 0.0017,
+     "en": "locals"
+    },
+    {
+     "c": "delattr",
+     "a": [
+      "делатр"
+     ],
+     "s": 0.00102,
+     "en": "delattr"
+    },
+    {
+     "c": "slice",
+     "a": [
+      "слайс"
+     ],
+     "s": 0.00127,
+     "en": "slice"
+    },
+    {
+     "c": "vars",
+     "a": [
+      "варс"
+     ],
+     "s": 0.00127,
+     "en": "vars"
+    },
+    {
+     "c": "compile",
+     "a": [
+      "компайл"
+     ],
+     "s": 0.00102,
+     "en": "compile"
+    },
+    {
+     "c": "breakpoint",
+     "a": [
+      "брейкпоинт"
+     ],
+     "s": 0.00102,
+     "en": "breakpoint"
+    },
+    {
+     "c": "issubclass",
+     "a": [
+      "иссабкласс"
+     ],
+     "s": 0.00102,
+     "en": "issubclass"
+    },
+    {
+     "c": "ascii",
+     "a": [
+      "аски"
+     ],
+     "s": 0.00102,
+     "en": "ascii"
+    },
+    {
+     "c": "memoryview",
+     "a": [
+      "меморивью"
+     ],
+     "s": 0.00068,
+     "en": "memoryview"
+    },
+    {
+     "c": "aiter",
+     "a": [
+      "айтер"
+     ],
+     "s": 0.00051,
+     "en": "aiter"
+    },
+    {
+     "c": "anext",
+     "a": [
+      "анекст"
+     ],
+     "s": 0.00051,
+     "en": "anext"
+    },
+    {
+     "c": "callable",
+     "a": [
+      "коллебл"
+     ],
+     "s": 0.00204,
+     "en": "callable"
+    }
+   ],
+   "reject": [
+    "import",
+    "def",
+    "lambda",
+    "append",
+    "numpy",
+    "функция",
+    "function"
+   ],
+   "golden": {
+    "c": "callable",
+    "why": "функция проверяет, можно ли вызвать объект; в Python 3.0 её убрали, а в Python 3.2 вернули"
+   },
+   "judgeHint": "Засчитывать встроенные функции и типы-конструкторы Python 3, которые работают без import (print, len, range, int, str, list, dict, open, sorted, enumerate, zip). Запись со скобками и без скобок (len() и len) считается одним ответом. Ключевые слова (import, def, lambda), методы объектов (append) и функции из модулей (math.sqrt, os.path) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "import": "это оператор, а не функция",
+    "def": "это ключевое слово, а не функция",
+    "lambda": "это ключевое слово, а не встроенная функция",
+    "append": "это метод списка, а не встроенная функция",
+    "numpy": "это сторонняя библиотека, а не встроенная функция",
+    "функция": "нужно назвать конкретную функцию"
+   },
+   "en": {
+    "text": "Name a built-in Python function",
+    "note": "Works without import, like len()",
+    "hint": "Count built-in Python 3 functions and constructor types that work without import (print, len, range, int, str, list, dict, open, sorted, enumerate, zip). With or without brackets (len() and len) is one answer. Keywords (import, def, lambda), object methods (append) and module functions (math.sqrt, os.path) do not count. Russian and English names count the same.",
+    "golden": "the function checks whether an object can be called; it was removed in Python 3.0 and brought back in Python 3.2",
+    "rejectWhy": {
+     "import": "a statement, not a function",
+     "def": "a keyword, not a function",
+     "lambda": "a keyword, not a built-in function",
+     "append": "a list method, not a built-in function",
+     "numpy": "a third-party library, not a built-in",
+     "function": "name a specific function"
+    }
+   }
+  },
+  {
+   "id": "i11r6",
+   "text": "Назовите продукт или сервис Яндекса",
+   "note": "Нынешний или закрытый, как Яндекс Карты",
+   "strip": [
+    "сервис",
+    "продукт",
+    "яндекс",
+    "service",
+    "product",
+    "yandex",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Яндекс Карты",
+     "a": [
+      "яндекс.карты",
+      "карты",
+      "яндекс карта",
+      "ямапс",
+      "yandex maps",
+      "yandex.maps",
+      "ya maps",
+      "yandex maps app",
+      "yandeks karty",
+      "iandeks karty",
+      "iandex maps",
+      "yandeks kartiy",
+      "yandeks kartyy"
+     ],
+     "s": 0.183,
+     "en": "Yandex Maps"
+    },
+    {
+     "c": "Яндекс Поиск",
+     "a": [
+      "яндекс.поиск",
+      "поиск",
+      "яндекс",
+      "yandex",
+      "поисковик яндекса",
+      "поиск яндекса",
+      "ya.ru",
+      "я ру",
+      "yandex search",
+      "yandex.search",
+      "ya search",
+      "yandex search engine",
+      "yandeks poisk",
+      "iandeks poisk",
+      "iandex search"
+     ],
+     "s": 0.084,
+     "en": "Yandex Search"
+    },
+    {
+     "c": "Яндекс Музыка",
+     "a": [
+      "яндекс.музыка",
+      "музыка",
+      "ямузыка",
+      "я музыка",
+      "yandex music",
+      "yandex.music",
+      "ya music",
+      "yandeks muzyka",
+      "iandeks muzyka",
+      "iandex music"
+     ],
+     "s": 0.0611,
+     "en": "Yandex Music"
+    },
+    {
+     "c": "Яндекс Такси",
+     "a": [
+      "яндекс.такси",
+      "такси",
+      "яндекс go",
+      "яндекс го",
+      "yandex go",
+      "ямаркет такси",
+      "yandex taxi",
+      "yandex.taxi",
+      "ya taxi",
+      "yandeks taksi",
+      "iandeks taksi",
+      "iandex taxi"
+     ],
+     "s": 0.0611,
+     "en": "Yandex Taxi"
+    },
+    {
+     "c": "Алиса",
+     "a": [
+      "яндекс алиса",
+      "голосовой помощник яндекса",
+      "yandex alice",
+      "alice yandex",
+      "alice",
+      "alice assistant",
+      "alisa"
+     ],
+     "s": 0.0534,
+     "en": "Alice"
+    },
+    {
+     "c": "Яндекс Диск",
+     "a": [
+      "яндекс.диск",
+      "диск",
+      "ядиск",
+      "yandex disk",
+      "yandex.disk",
+      "ya disk",
+      "yandeks disk",
+      "iandeks disk",
+      "iandex disk"
+     ],
+     "s": 0.0382,
+     "en": "Yandex Disk"
+    },
+    {
+     "c": "Яндекс Браузер",
+     "a": [
+      "яндекс.браузер",
+      "браузер",
+      "ябраузер",
+      "я браузер",
+      "yandex browser",
+      "yandex.browser",
+      "ya browser",
+      "yabrowser",
+      "yandeks brauzer",
+      "iandeks brauzer",
+      "iandex browser"
+     ],
+     "s": 0.0382,
+     "en": "Yandex Browser"
+    },
+    {
+     "c": "Яндекс Почта",
+     "a": [
+      "яндекс.почта",
+      "почта",
+      "ямейл",
+      "yandex.mail",
+      "yandex mail",
+      "ya mail",
+      "yamail",
+      "yandeks pochta",
+      "iandeks pochta",
+      "iandex mail"
+     ],
+     "s": 0.0344,
+     "en": "Yandex Mail"
+    },
+    {
+     "c": "Яндекс Маркет",
+     "a": [
+      "яндекс.маркет",
+      "маркет",
+      "ямаркет",
+      "yandex market",
+      "yandex.market",
+      "ya market",
+      "yandeks market",
+      "iandeks market",
+      "iandex market"
+     ],
+     "s": 0.0344,
+     "en": "Yandex Market"
+    },
+    {
+     "c": "Яндекс Еда",
+     "a": [
+      "яндекс.еда",
+      "еда",
+      "yandex eda",
+      "yandex eats",
+      "yandex.eats",
+      "ya eats",
+      "yandex food",
+      "yandeks yeda",
+      "iandeks eda",
+      "iandex eats"
+     ],
+     "s": 0.0344,
+     "en": "Yandex Eats"
+    },
+    {
+     "c": "Кинопоиск",
+     "a": [
+      "яндекс кинопоиск",
+      "kinopoisk",
+      "кинопоиск hd",
+      "kinopoisk hd",
+      "yandex kinopoisk"
+     ],
+     "s": 0.0344,
+     "en": "Kinopoisk"
+    },
+    {
+     "c": "Яндекс Дзен",
+     "a": [
+      "яндекс.дзен",
+      "дзен",
+      "zen",
+      "yandex zen",
+      "yandex.zen",
+      "ya zen",
+      "yandeks dzen",
+      "iandeks dzen",
+      "iandex zen"
+     ],
+     "s": 0.0229,
+     "en": "Yandex Zen"
+    },
+    {
+     "c": "Яндекс Плюс",
+     "a": [
+      "яндекс.плюс",
+      "плюс",
+      "подписка плюс",
+      "yandex plus",
+      "yandex.plus",
+      "ya plus",
+      "plus",
+      "yandeks plyus",
+      "iandeks plius",
+      "iandex plus"
+     ],
+     "s": 0.0153,
+     "en": "Yandex Plus"
+    },
+    {
+     "c": "Яндекс Переводчик",
+     "a": [
+      "яндекс.переводчик",
+      "переводчик",
+      "перевод яндекса",
+      "yandex translator",
+      "yandex translate",
+      "yandex.translate",
+      "ya translate",
+      "yandeks perevodchik",
+      "iandeks perevodchik",
+      "iandex translate"
+     ],
+     "s": 0.0153,
+     "en": "Yandex Translate"
+    },
+    {
+     "c": "Яндекс Навигатор",
+     "a": [
+      "яндекс.навигатор",
+      "навигатор",
+      "навигатор яндекса",
+      "яндекс навигация",
+      "yandex navigator",
+      "yandex.navigator",
+      "ya navigator",
+      "yandex navi",
+      "yandex navigation",
+      "yandeks navigator",
+      "iandeks navigator",
+      "iandex navigator"
+     ],
+     "s": 0.0153,
+     "en": "Yandex Navigator"
+    },
+    {
+     "c": "Яндекс Станция",
+     "a": [
+      "яндекс.станция",
+      "станция",
+      "умная колонка яндекса",
+      "колонка с алисой",
+      "яндекс станция мини",
+      "яндекс станция лайт",
+      "yandex station",
+      "yandex.station",
+      "ya station",
+      "yandex smart speaker",
+      "yandeks stantsiya",
+      "iandeks stantsiia",
+      "iandex station"
+     ],
+     "s": 0.0153,
+     "en": "Yandex Station"
+    },
+    {
+     "c": "Яндекс Погода",
+     "a": [
+      "яндекс.погода",
+      "погода",
+      "yandex weather",
+      "yandex.weather",
+      "ya weather",
+      "yandeks pogoda",
+      "iandeks pogoda",
+      "iandex weather"
+     ],
+     "s": 0.0115,
+     "en": "Yandex Weather"
+    },
+    {
+     "c": "Яндекс Лавка",
+     "a": [
+      "яндекс.лавка",
+      "лавка",
+      "yandex lavka",
+      "yandex.lavka",
+      "ya lavka",
+      "lavka",
+      "yandeks lavka",
+      "iandeks lavka",
+      "iandex lavka"
+     ],
+     "s": 0.0115,
+     "en": "Yandex Lavka"
+    },
+    {
+     "c": "Яндекс Метрика",
+     "a": [
+      "яндекс.метрика",
+      "метрика",
+      "яндекс метрика аналитика",
+      "yandex metrica",
+      "yandex.metrica",
+      "ya metrica",
+      "yandex metrika",
+      "metrika",
+      "yandeks metrika",
+      "iandeks metrika",
+      "iandex metrica"
+     ],
+     "s": 0.0115,
+     "en": "Yandex Metrica"
+    },
+    {
+     "c": "Яндекс Директ",
+     "a": [
+      "яндекс.директ",
+      "директ",
+      "yandex direct",
+      "yandex.direct",
+      "ya direct",
+      "direct",
+      "yandeks direkt",
+      "iandeks direkt",
+      "iandex direct"
+     ],
+     "s": 0.00916,
+     "en": "Yandex Direct"
+    },
+    {
+     "c": "Яндекс Облако",
+     "a": [
+      "яндекс.облако",
+      "облако",
+      "yandex cloud",
+      "яндекс клауд",
+      "облако яндекса",
+      "yandex.cloud",
+      "ya cloud",
+      "yandeks oblako",
+      "iandeks oblako",
+      "iandex cloud"
+     ],
+     "s": 0.00916,
+     "en": "Yandex Cloud"
+    },
+    {
+     "c": "Яндекс Деньги",
+     "a": [
+      "яндекс.деньги",
+      "деньги",
+      "юmoney",
+      "юмани",
+      "yandex money",
+      "yandex.money",
+      "ya money",
+      "yoomoney",
+      "yandeks dengi",
+      "iandeks dengi",
+      "iandex money"
+     ],
+     "s": 0.00916,
+     "en": "Yandex Money"
+    },
+    {
+     "c": "Яндекс Картинки",
+     "a": [
+      "яндекс.картинки",
+      "картинки",
+      "поиск по картинкам яндекс",
+      "yandex images",
+      "yandex.images",
+      "ya images",
+      "yandex pictures",
+      "yandeks kartinki",
+      "iandeks kartinki",
+      "iandex images"
+     ],
+     "s": 0.00763,
+     "en": "Yandex Images"
+    },
+    {
+     "c": "Яндекс Новости",
+     "a": [
+      "яндекс.новости",
+      "новости",
+      "новости яндекса",
+      "yandex news",
+      "yandex.news",
+      "ya news",
+      "yandeks novosti",
+      "iandeks novosti",
+      "iandex news"
+     ],
+     "s": 0.00611,
+     "en": "Yandex News"
+    },
+    {
+     "c": "Яндекс Практикум",
+     "a": [
+      "яндекс.практикум",
+      "практикум",
+      "yandex practicum",
+      "yandex.practicum",
+      "ya practicum",
+      "practicum",
+      "yandeks praktikum",
+      "iandeks praktikum",
+      "iandex practicum"
+     ],
+     "s": 0.00611,
+     "en": "Yandex Practicum"
+    },
+    {
+     "c": "Яндекс Драйв",
+     "a": [
+      "яндекс.драйв",
+      "драйв",
+      "каршеринг яндекса",
+      "yandex drive",
+      "yandex.drive",
+      "ya drive",
+      "drive",
+      "yandeks drayv",
+      "iandeks drayv",
+      "iandex drive"
+     ],
+     "s": 0.00611,
+     "en": "Yandex Drive"
+    },
+    {
+     "c": "YandexGPT",
+     "a": [
+      "яндекс gpt",
+      "яндекс гпт",
+      "yandex gpt",
+      "yagpt",
+      "яндексgpt",
+      "iandexgpt"
+     ],
+     "s": 0.00611,
+     "en": "YandexGPT"
+    },
+    {
+     "c": "Яндекс Игры",
+     "a": [
+      "яндекс.игры",
+      "игры",
+      "yandex games",
+      "yandex.games",
+      "ya games",
+      "yandeks igry",
+      "iandeks igry",
+      "iandex games",
+      "yandeks igriy",
+      "yandeks igryy"
+     ],
+     "s": 0.00458,
+     "en": "Yandex Games"
+    },
+    {
+     "c": "Яндекс Авто.ру",
+     "a": [
+      "яндекс.авто.ру",
+      "авто.ру",
+      "авто ру",
+      "auto.ru",
+      "яндекс авто",
+      "yandex auto.ru",
+      "yandex.auto.ru",
+      "ya auto.ru",
+      "auto ru",
+      "yandex auto",
+      "yandeks avto.ru",
+      "iandeks avto.ru",
+      "iandex auto.ru"
+     ],
+     "s": 0.00382,
+     "en": "Yandex Auto.ru"
+    },
+    {
+     "c": "Яндекс Толока",
+     "a": [
+      "яндекс.толока",
+      "толока",
+      "toloka",
+      "yandex toloka",
+      "yandex.toloka",
+      "ya toloka",
+      "yandeks toloka",
+      "iandeks toloka",
+      "iandex toloka"
+     ],
+     "s": 0.00382,
+     "en": "Yandex Toloka"
+    },
+    {
+     "c": "Яндекс Услуги",
+     "a": [
+      "яндекс.услуги",
+      "услуги",
+      "yandex services",
+      "yandex.services",
+      "ya services",
+      "yandex uslugi",
+      "yandeks uslugi",
+      "iandeks uslugi",
+      "iandex services"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Services"
+    },
+    {
+     "c": "Яндекс Телемост",
+     "a": [
+      "яндекс.телемост",
+      "телемост",
+      "yandex telemost",
+      "yandex.telemost",
+      "ya telemost",
+      "telemost",
+      "yandeks telemost",
+      "iandeks telemost",
+      "iandex telemost"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Telemost"
+    },
+    {
+     "c": "Яндекс Расписания",
+     "a": [
+      "яндекс.расписания",
+      "расписания",
+      "yandex schedules",
+      "yandex.schedules",
+      "ya schedules",
+      "yandex rasp",
+      "yandeks raspisaniya",
+      "iandeks raspisaniia",
+      "iandex schedules"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Schedules"
+    },
+    {
+     "c": "Яндекс Недвижимость",
+     "a": [
+      "яндекс.недвижимость",
+      "недвижимость",
+      "недвижимость яндекса",
+      "yandex realty",
+      "yandex.realty",
+      "ya realty",
+      "yandex real estate",
+      "yandeks nedvizhimost",
+      "iandeks nedvizhimost",
+      "iandex realty"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Realty"
+    },
+    {
+     "c": "Яндекс Путешествия",
+     "a": [
+      "яндекс.путешествия",
+      "путешествия",
+      "yandex travel",
+      "yandex.travel",
+      "ya travel",
+      "yandeks puteshestviya",
+      "iandeks puteshestviia",
+      "iandex travel"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Travel"
+    },
+    {
+     "c": "Яндекс Вордстат",
+     "a": [
+      "яндекс.вордстат",
+      "вордстат",
+      "wordstat",
+      "yandex wordstat",
+      "yandex.wordstat",
+      "ya wordstat",
+      "yandeks vordstat",
+      "iandeks vordstat",
+      "iandex wordstat"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Wordstat"
+    },
+    {
+     "c": "Яндекс Видео",
+     "a": [
+      "яндекс.видео",
+      "видео",
+      "yandex video",
+      "yandex.video",
+      "ya video",
+      "yandeks video",
+      "iandeks video",
+      "iandex video"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Video"
+    },
+    {
+     "c": "Яндекс Афиша",
+     "a": [
+      "яндекс.афиша",
+      "афиша",
+      "yandex afisha",
+      "yandex.afisha",
+      "ya afisha",
+      "afisha",
+      "yandeks afisha",
+      "iandeks afisha",
+      "iandex afisha"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Afisha"
+    },
+    {
+     "c": "Яндекс Фотки",
+     "a": [
+      "яндекс.фотки",
+      "фотки",
+      "yandex fotki",
+      "yandex.fotki",
+      "ya fotki",
+      "fotki",
+      "yandeks fotki",
+      "iandeks fotki",
+      "iandex fotki"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Fotki"
+    },
+    {
+     "c": "Яндекс Радио",
+     "a": [
+      "яндекс.радио",
+      "радио",
+      "yandex radio",
+      "yandex.radio",
+      "ya radio",
+      "yandeks radio",
+      "iandeks radio",
+      "iandex radio"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Radio"
+    },
+    {
+     "c": "Яндекс Книги",
+     "a": [
+      "яндекс.книги",
+      "книги",
+      "yandex books",
+      "yandex.books",
+      "ya books",
+      "yandeks knigi",
+      "iandeks knigi",
+      "iandex books"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Books"
+    },
+    {
+     "c": "Яндекс Вебмастер",
+     "a": [
+      "яндекс.вебмастер",
+      "вебмастер",
+      "yandex webmaster",
+      "yandex.webmaster",
+      "ya webmaster",
+      "webmaster",
+      "yandeks vebmaster",
+      "iandeks vebmaster",
+      "iandex webmaster"
+     ],
+     "s": 0.00305,
+     "en": "Yandex Webmaster"
+    },
+    {
+     "c": "Яндекс 360",
+     "a": [
+      "яндекс.360",
+      "360",
+      "yandex 360",
+      "yandex.360",
+      "ya 360",
+      "yandeks 360",
+      "iandeks 360",
+      "iandex 360"
+     ],
+     "s": 0.00305,
+     "en": "Yandex 360"
+    },
+    {
+     "c": "ClickHouse",
+     "a": [
+      "кликхаус",
+      "click house",
+      "clichouse"
+     ],
+     "s": 0.00305,
+     "en": "ClickHouse"
+    },
+    {
+     "c": "Яндекс Учебник",
+     "a": [
+      "яндекс.учебник",
+      "учебник",
+      "yandex uchebnik",
+      "yandex.uchebnik",
+      "ya uchebnik",
+      "uchebnik",
+      "yandeks uchebnik",
+      "iandeks uchebnik",
+      "iandex uchebnik"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Uchebnik"
+    },
+    {
+     "c": "Яндекс Доставка",
+     "a": [
+      "яндекс.доставка",
+      "доставка",
+      "яндекс деливери",
+      "яндекс go доставка",
+      "yandex delivery",
+      "yandex.delivery",
+      "ya delivery",
+      "yandeks dostavka",
+      "iandeks dostavka",
+      "iandex delivery"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Delivery"
+    },
+    {
+     "c": "Яндекс Пробки",
+     "a": [
+      "яндекс.пробки",
+      "пробки",
+      "yandex traffic",
+      "yandex.traffic",
+      "ya traffic",
+      "yandex probki",
+      "yandeks probki",
+      "iandeks probki",
+      "iandex traffic"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Traffic"
+    },
+    {
+     "c": "Яндекс Кью",
+     "a": [
+      "яндекс.кью",
+      "кью",
+      "yandex q",
+      "yandex.q",
+      "ya q",
+      "yandeks kyu",
+      "iandeks kiu",
+      "iandex q"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Q"
+    },
+    {
+     "c": "Яндекс Эфир",
+     "a": [
+      "яндекс.эфир",
+      "эфир",
+      "yandex efir",
+      "yandex.efir",
+      "ya efir",
+      "efir",
+      "yandeks efir",
+      "iandeks efir",
+      "iandex efir"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Efir"
+    },
+    {
+     "c": "Яндекс Касса",
+     "a": [
+      "яндекс.касса",
+      "касса",
+      "yandex kassa",
+      "yandex.kassa",
+      "ya kassa",
+      "kassa",
+      "yandeks kassa",
+      "iandeks kassa",
+      "iandex kassa"
+     ],
+     "s": 0.00229,
+     "en": "Yandex Kassa"
+    },
+    {
+     "c": "Шедеврум",
+     "a": [
+      "шедеврум яндекса",
+      "нейросеть шедеврум",
+      "shedevrum",
+      "yandex shedevrum"
+     ],
+     "s": 0.00229,
+     "en": "Shedevrum"
+    },
+    {
+     "c": "Яндекс Лицей",
+     "a": [
+      "яндекс.лицей",
+      "лицей",
+      "yandex lyceum",
+      "yandex.lyceum",
+      "ya lyceum",
+      "lyceum",
+      "yandeks litsey",
+      "iandeks litsey",
+      "iandex lyceum"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Lyceum"
+    },
+    {
+     "c": "Яндекс Телефон",
+     "a": [
+      "яндекс.телефон",
+      "телефон",
+      "yandex phone",
+      "yandex.phone",
+      "ya phone",
+      "yandeks telefon",
+      "iandeks telefon",
+      "iandex phone"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Phone"
+    },
+    {
+     "c": "Яндекс Модуль",
+     "a": [
+      "яндекс.модуль",
+      "модуль",
+      "yandex module",
+      "yandex.module",
+      "ya module",
+      "yandeks modul",
+      "iandeks modul",
+      "iandex module"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Module"
+    },
+    {
+     "c": "Яндекс Дом",
+     "a": [
+      "яндекс.дом",
+      "дом",
+      "умный дом яндекса",
+      "яндекс умный дом",
+      "yandex home",
+      "yandex.home",
+      "ya home",
+      "yandex smart home",
+      "yandeks dom",
+      "iandeks dom",
+      "iandex home"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Home"
+    },
+    {
+     "c": "Яндекс Диалоги",
+     "a": [
+      "яндекс.диалоги",
+      "диалоги",
+      "yandex dialogs",
+      "yandex.dialogs",
+      "ya dialogs",
+      "yandeks dialogi",
+      "iandeks dialogi",
+      "iandex dialogs"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Dialogs"
+    },
+    {
+     "c": "Яндекс Сплит",
+     "a": [
+      "яндекс.сплит",
+      "сплит",
+      "yandex split",
+      "yandex.split",
+      "ya split",
+      "yandeks split",
+      "iandeks split",
+      "iandex split"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Split"
+    },
+    {
+     "c": "Яндекс Календарь",
+     "a": [
+      "яндекс.календарь",
+      "календарь",
+      "yandex calendar",
+      "yandex.calendar",
+      "ya calendar",
+      "yandeks kalendar",
+      "iandeks kalendar",
+      "iandex calendar"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Calendar"
+    },
+    {
+     "c": "Яндекс Трекер",
+     "a": [
+      "яндекс.трекер",
+      "трекер",
+      "yandex tracker",
+      "yandex.tracker",
+      "ya tracker",
+      "yandeks treker",
+      "iandeks treker",
+      "iandex tracker"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Tracker"
+    },
+    {
+     "c": "Нейро",
+     "a": [
+      "яндекс нейро",
+      "нейро яндекса",
+      "neuro",
+      "yandex neuro",
+      "neyro"
+     ],
+     "s": 0.00153,
+     "en": "Neuro"
+    },
+    {
+     "c": "Яндекс Народ",
+     "a": [
+      "яндекс.народ",
+      "народ",
+      "народ ру",
+      "narod.ru",
+      "yandex narod",
+      "yandex.narod",
+      "ya narod",
+      "narod",
+      "narod ru",
+      "yandeks narod",
+      "iandeks narod",
+      "iandex narod"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Narod"
+    },
+    {
+     "c": "Элементы Яндекса",
+     "a": [
+      "яндекс элементы",
+      "яндекс.элементы",
+      "элементы",
+      "yandex elements",
+      "yandex.elements",
+      "ya elements",
+      "elementy yandeksa",
+      "elementy iandeksa",
+      "iandex elements",
+      "elementiy yandeksa",
+      "elementyy yandeksa"
+     ],
+     "s": 0.00153,
+     "en": "Yandex Elements"
+    },
+    {
+     "c": "Яндекс Блоги",
+     "a": [
+      "яндекс.блоги",
+      "блоги",
+      "блоги яндекса",
+      "yandex blogs",
+      "yandex.blogs",
+      "ya blogs",
+      "yandeks blogi",
+      "iandeks blogi",
+      "iandex blogs"
+     ],
+     "s": 0.00115,
+     "en": "Yandex Blogs"
+    },
+    {
+     "c": "Яндекс Автобусы",
+     "a": [
+      "яндекс.автобусы",
+      "автобусы",
+      "yandex buses",
+      "yandex.buses",
+      "ya buses",
+      "yandeks avtobusy",
+      "iandeks avtobusy",
+      "iandex buses",
+      "yandeks avtobusiy",
+      "yandeks avtobusyy"
+     ],
+     "s": 0.00115,
+     "en": "Yandex Buses"
+    },
+    {
+     "c": "YaLM",
+     "a": [
+      "ялм",
+      "yalm 100b",
+      "ialm"
+     ],
+     "s": 0.00115,
+     "en": "YaLM"
+    },
+    {
+     "c": "Яндекс Бар",
+     "a": [
+      "яндекс.бар",
+      "бар",
+      "yandex bar",
+      "yandex.bar",
+      "ya bar",
+      "yandeks bar",
+      "iandeks bar",
+      "iandex bar"
+     ],
+     "s": 0.000916,
+     "en": "Yandex Bar"
+    },
+    {
+     "c": "YDB",
+     "a": [
+      "яндекс ydb",
+      "yandex database",
+      "ydb яндекса"
+     ],
+     "s": 0.000916,
+     "en": "YDB"
+    },
+    {
+     "c": "MatrixNet",
+     "a": [
+      "матрикснет",
+      "matrix net"
+     ],
+     "s": 0.000916,
+     "en": "MatrixNet"
+    },
+    {
+     "c": "CatBoost",
+     "a": [
+      "кэтбуст",
+      "катбуст",
+      "cat boost",
+      "catboost яндекса",
+      "кет буст"
+     ],
+     "s": 0.00153,
+     "en": "CatBoost"
+    }
+   ],
+   "reject": [
+    "google",
+    "mail.ru",
+    "вк",
+    "сервис",
+    "поисковик",
+    "vk",
+    "service",
+    "search engine"
+   ],
+   "golden": {
+    "c": "CatBoost",
+    "why": "библиотеку градиентного бустинга Яндекс выложил в открытый доступ в июле 2017 года; её используют в поиске, Дзене и прогнозе погоды"
+   },
+   "judgeHint": "Засчитывать продукты, сервисы и технологии Яндекса, нынешние и закрытые: Яндекс Карты, Такси, Музыка, Алиса, Кинопоиск, Дзен, а также открытые разработки (CatBoost, ClickHouse). Запись с точкой и без (Яндекс.Карты и Яндекс Карты) и с пропущенным словом «Яндекс» (Карты) считается одним ответом. Просто «Яндекс» засчитывается как поиск. Чужие сервисы и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google": "это не сервис Яндекса",
+    "mail.ru": "это не сервис Яндекса",
+    "вк": "это не сервис Яндекса",
+    "сервис": "нужно назвать конкретный сервис",
+    "поисковик": "нужно назвать конкретный сервис"
+   },
+   "en": {
+    "text": "Name a Yandex product or service",
+    "note": "Current or closed, like Yandex Maps",
+    "hint": "Count Yandex products, services and technologies, current and closed: Yandex Maps, Taxi, Music, Alice, Kinopoisk, Zen, plus open-source work (CatBoost, ClickHouse). With or without a dot (Yandex.Maps and Yandex Maps) and with the word Yandex dropped (Maps) is one answer. Plain Yandex counts as search. Other companies' services and general words do not count. Russian and English names count the same.",
+    "golden": "Yandex open-sourced this gradient boosting library in July 2017; it is used in search, Zen and weather forecasts",
+    "rejectWhy": {
+     "google": "not a Yandex service",
+     "mail.ru": "not a Yandex service",
+     "vk": "not a Yandex service",
+     "service": "name a specific service",
+     "search engine": "name a specific service"
+    }
+   }
+  },
+  {
+   "id": "i11r7",
+   "text": "Назовите IT-термин, который ещё и еда или напиток",
+   "note": "Как cookie или Java; названия продуктов тоже",
+   "strip": [
+    "термин",
+    "it термин",
+    "еда",
+    "напиток",
+    "term",
+    "it term",
+    "food",
+    "drink",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Cookie",
+     "a": [
+      "куки",
+      "печенье",
+      "cookies",
+      "кукис",
+      "http cookie"
+     ],
+     "s": 0.2,
+     "en": "Cookie"
+    },
+    {
+     "c": "Java",
+     "a": [
+      "джава",
+      "ява",
+      "кофе java",
+      "кофе ява"
+     ],
+     "s": 0.18,
+     "en": "Java"
+    },
+    {
+     "c": "Raspberry Pi",
+     "a": [
+      "малина",
+      "raspberry",
+      "распберри пай",
+      "распберри",
+      "малинка",
+      "raspberriy pi",
+      "raspberryy pi"
+     ],
+     "s": 0.05,
+     "en": "Raspberry Pi"
+    },
+    {
+     "c": "Apple",
+     "a": [
+      "эппл",
+      "яблоко",
+      "эпл"
+     ],
+     "s": 0.04,
+     "en": "Apple"
+    },
+    {
+     "c": "BlackBerry",
+     "a": [
+      "блэкберри",
+      "ежевика",
+      "black berry",
+      "blackberry phone",
+      "blackberriy",
+      "blackberryy"
+     ],
+     "s": 0.03,
+     "en": "BlackBerry"
+    },
+    {
+     "c": "Spam",
+     "a": [
+      "спам"
+     ],
+     "s": 0.02,
+     "en": "Spam"
+    },
+    {
+     "c": "Wine",
+     "a": [
+      "вайн",
+      "вино"
+     ],
+     "s": 0.02,
+     "en": "Wine"
+    },
+    {
+     "c": "Spaghetti code",
+     "a": [
+      "спагетти код",
+      "спагетти",
+      "spaghetti"
+     ],
+     "s": 0.015,
+     "en": "Spaghetti code"
+    },
+    {
+     "c": "Pickle",
+     "a": [
+      "пикл",
+      "пикль",
+      "маринад"
+     ],
+     "s": 0.015,
+     "en": "Pickle"
+    },
+    {
+     "c": "Homebrew",
+     "a": [
+      "хомбрю",
+      "brew",
+      "брю"
+     ],
+     "s": 0.01,
+     "en": "Homebrew"
+    },
+    {
+     "c": "Hamburger menu",
+     "a": [
+      "гамбургер меню",
+      "гамбургер",
+      "бургер меню",
+      "hamburger"
+     ],
+     "s": 0.01,
+     "en": "Hamburger menu"
+    },
+    {
+     "c": "Kebab case",
+     "a": [
+      "кебаб кейс",
+      "kebab",
+      "кебаб"
+     ],
+     "s": 0.008,
+     "en": "Kebab case"
+    },
+    {
+     "c": "Date",
+     "a": [
+      "дата",
+      "дэйт"
+     ],
+     "s": 0.01,
+     "en": "Date"
+    },
+    {
+     "c": "Port",
+     "a": [
+      "порт",
+      "портвейн"
+     ],
+     "s": 0.008,
+     "en": "Port"
+    },
+    {
+     "c": "Mocha",
+     "a": [
+      "мокка",
+      "моча",
+      "mocha js",
+      "mochajs"
+     ],
+     "s": 0.008,
+     "en": "Mocha"
+    },
+    {
+     "c": "Cocoa",
+     "a": [
+      "какао"
+     ],
+     "s": 0.006,
+     "en": "Cocoa"
+    },
+    {
+     "c": "Android Pie",
+     "a": [
+      "pie",
+      "пай",
+      "android 9"
+     ],
+     "s": 0.005,
+     "en": "Android Pie"
+    },
+    {
+     "c": "Pie chart",
+     "a": [
+      "пирог",
+      "круговая диаграмма",
+      "пай чарт",
+      "pie graph"
+     ],
+     "s": 0.008,
+     "en": "Pie chart"
+    },
+    {
+     "c": "Donut",
+     "a": [
+      "пончик",
+      "донат",
+      "donut chart",
+      "пончиковая диаграмма",
+      "android donut",
+      "doughnut"
+     ],
+     "s": 0.008,
+     "en": "Donut"
+    },
+    {
+     "c": "Breadcrumbs",
+     "a": [
+      "хлебные крошки",
+      "breadcrumb",
+      "хлебная крошка"
+     ],
+     "s": 0.01,
+     "en": "Breadcrumbs"
+    },
+    {
+     "c": "KitKat",
+     "a": [
+      "киткат",
+      "кит кат",
+      "kit kat",
+      "android kitkat"
+     ],
+     "s": 0.01,
+     "en": "KitKat"
+    },
+    {
+     "c": "Oreo",
+     "a": [
+      "орео",
+      "android oreo"
+     ],
+     "s": 0.008,
+     "en": "Oreo"
+    },
+    {
+     "c": "Cupcake",
+     "a": [
+      "капкейк",
+      "android cupcake"
+     ],
+     "s": 0.008,
+     "en": "Cupcake"
+    },
+    {
+     "c": "Eclair",
+     "a": [
+      "эклер",
+      "android eclair",
+      "éclair"
+     ],
+     "s": 0.005,
+     "en": "Eclair"
+    },
+    {
+     "c": "Froyo",
+     "a": [
+      "фройо",
+      "frozen yogurt",
+      "android froyo",
+      "froe"
+     ],
+     "s": 0.005,
+     "en": "Froyo"
+    },
+    {
+     "c": "Gingerbread",
+     "a": [
+      "пряник",
+      "имбирный пряник",
+      "android gingerbread"
+     ],
+     "s": 0.006,
+     "en": "Gingerbread"
+    },
+    {
+     "c": "Honeycomb",
+     "a": [
+      "соты",
+      "android honeycomb"
+     ],
+     "s": 0.004,
+     "en": "Honeycomb"
+    },
+    {
+     "c": "Ice Cream Sandwich",
+     "a": [
+      "айс крим сэндвич",
+      "мороженое сэндвич",
+      "android ice cream sandwich",
+      "ics"
+     ],
+     "s": 0.008,
+     "en": "Ice Cream Sandwich"
+    },
+    {
+     "c": "Jelly Bean",
+     "a": [
+      "желейный боб",
+      "джелли бин",
+      "android jelly bean",
+      "jelliy bean",
+      "jellyy bean"
+     ],
+     "s": 0.008,
+     "en": "Jelly Bean"
+    },
+    {
+     "c": "Lollipop",
+     "a": [
+      "леденец",
+      "лоллипоп",
+      "android lollipop"
+     ],
+     "s": 0.008,
+     "en": "Lollipop"
+    },
+    {
+     "c": "Marshmallow",
+     "a": [
+      "зефир",
+      "маршмеллоу",
+      "android marshmallow"
+     ],
+     "s": 0.008,
+     "en": "Marshmallow"
+    },
+    {
+     "c": "Nougat",
+     "a": [
+      "нуга",
+      "android nougat"
+     ],
+     "s": 0.005,
+     "en": "Nougat"
+    },
+    {
+     "c": "Tiramisu",
+     "a": [
+      "тирамису",
+      "android tiramisu"
+     ],
+     "s": 0.004,
+     "en": "Tiramisu"
+    },
+    {
+     "c": "Snow Cone",
+     "a": [
+      "сноу кон",
+      "android snow cone"
+     ],
+     "s": 0.0015,
+     "en": "Snow Cone"
+    },
+    {
+     "c": "Upside Down Cake",
+     "a": [
+      "upside down cake android",
+      "android upside down cake"
+     ],
+     "s": 0.0012,
+     "en": "Upside Down Cake"
+    },
+    {
+     "c": "Vanilla Ice Cream",
+     "a": [
+      "ванильное мороженое",
+      "android vanilla ice cream"
+     ],
+     "s": 0.0012,
+     "en": "Vanilla Ice Cream"
+    },
+    {
+     "c": "Red Velvet Cake",
+     "a": [
+      "красный бархат",
+      "android red velvet cake"
+     ],
+     "s": 0.0012,
+     "en": "Red Velvet Cake"
+    },
+    {
+     "c": "Mint",
+     "a": [
+      "минт",
+      "мята",
+      "linux mint",
+      "мята linux"
+     ],
+     "s": 0.008,
+     "en": "Mint"
+    },
+    {
+     "c": "Cinnamon",
+     "a": [
+      "синамон",
+      "корица"
+     ],
+     "s": 0.004,
+     "en": "Cinnamon"
+    },
+    {
+     "c": "MATE",
+     "a": [
+      "мате",
+      "mate desktop"
+     ],
+     "s": 0.003,
+     "en": "MATE"
+    },
+    {
+     "c": "Beautiful Soup",
+     "a": [
+      "суп",
+      "красивый суп",
+      "bs4",
+      "beautifulsoup",
+      "бьютифул суп"
+     ],
+     "s": 0.006,
+     "en": "Beautiful Soup"
+    },
+    {
+     "c": "Cucumber",
+     "a": [
+      "огурец",
+      "кьюкамбер",
+      "каркумбер"
+     ],
+     "s": 0.006,
+     "en": "Cucumber"
+    },
+    {
+     "c": "Honeypot",
+     "a": [
+      "ханипот",
+      "медовый горшок",
+      "приманка",
+      "honey pot"
+     ],
+     "s": 0.006,
+     "en": "Honeypot"
+    },
+    {
+     "c": "Squid",
+     "a": [
+      "сквид",
+      "кальмар",
+      "squid proxy"
+     ],
+     "s": 0.004,
+     "en": "Squid"
+    },
+    {
+     "c": "Chai",
+     "a": [
+      "чай",
+      "chai js",
+      "chaijs"
+     ],
+     "s": 0.003,
+     "en": "Chai"
+    },
+    {
+     "c": "Jasmine",
+     "a": [
+      "жасмин",
+      "jasmine js"
+     ],
+     "s": 0.004,
+     "en": "Jasmine"
+    },
+    {
+     "c": "Espresso",
+     "a": [
+      "эспрессо",
+      "android espresso"
+     ],
+     "s": 0.003,
+     "en": "Espresso"
+    },
+    {
+     "c": "Latte",
+     "a": [
+      "латте"
+     ],
+     "s": 0.0015,
+     "en": "Latte"
+    },
+    {
+     "c": "Cappuccino",
+     "a": [
+      "капучино"
+     ],
+     "s": 0.0012,
+     "en": "Cappuccino"
+    },
+    {
+     "c": "Sage",
+     "a": [
+      "шалфей",
+      "сейдж",
+      "sagemath"
+     ],
+     "s": 0.003,
+     "en": "Sage"
+    },
+    {
+     "c": "Ginger",
+     "a": [
+      "имбирь",
+      "джинджер"
+     ],
+     "s": 0.002,
+     "en": "Ginger"
+    },
+    {
+     "c": "Sprite",
+     "a": [
+      "спрайт"
+     ],
+     "s": 0.006,
+     "en": "Sprite"
+    },
+    {
+     "c": "Gin",
+     "a": [
+      "джин",
+      "gin framework"
+     ],
+     "s": 0.006,
+     "en": "Gin"
+    },
+    {
+     "c": "Rum",
+     "a": [
+      "ром",
+      "real user monitoring"
+     ],
+     "s": 0.001,
+     "en": "Rum"
+    },
+    {
+     "c": "Salt",
+     "a": [
+      "соль",
+      "saltstack",
+      "солт"
+     ],
+     "s": 0.004,
+     "en": "Salt"
+    },
+    {
+     "c": "Toast",
+     "a": [
+      "тост",
+      "toast notification"
+     ],
+     "s": 0.006,
+     "en": "Toast"
+    },
+    {
+     "c": "Chocolatey",
+     "a": [
+      "шоколадный",
+      "чоколатей",
+      "choco"
+     ],
+     "s": 0.004,
+     "en": "Chocolatey"
+    },
+    {
+     "c": "CakePHP",
+     "a": [
+      "cake php",
+      "кейкпхп",
+      "торт",
+      "cake"
+     ],
+     "s": 0.004,
+     "en": "CakePHP"
+    },
+    {
+     "c": "Banana Pi",
+     "a": [
+      "банан пай"
+     ],
+     "s": 0.004,
+     "en": "Banana Pi"
+    },
+    {
+     "c": "Orange Pi",
+     "a": [
+      "оранж пай"
+     ],
+     "s": 0.004,
+     "en": "Orange Pi"
+    },
+    {
+     "c": "Orange",
+     "a": [
+      "апельсин",
+      "оранж"
+     ],
+     "s": 0.004,
+     "en": "Orange"
+    },
+    {
+     "c": "Cherry",
+     "a": [
+      "вишня",
+      "черри",
+      "cherriy",
+      "cherryy"
+     ],
+     "s": 0.003,
+     "en": "Cherry"
+    },
+    {
+     "c": "Fig",
+     "a": [
+      "инжир",
+      "фиг"
+     ],
+     "s": 0.002,
+     "en": "Fig"
+    },
+    {
+     "c": "Raspbian",
+     "a": [
+      "распбиан",
+      "распбиан os"
+     ],
+     "s": 0.003,
+     "en": "Raspbian"
+    },
+    {
+     "c": "Tab",
+     "a": [
+      "таб",
+      "tab drink"
+     ],
+     "s": 0.0015,
+     "en": "Tab"
+    },
+    {
+     "c": "Pizza box",
+     "a": [
+      "пицца бокс",
+      "форм-фактор пицца бокс",
+      "pizza box case"
+     ],
+     "s": 0.0015,
+     "en": "Pizza box"
+    },
+    {
+     "c": "Gherkin",
+     "a": [
+      "гэркин",
+      "гуркин",
+      "огурчик",
+      "gherkin language"
+     ],
+     "s": 0.0008,
+     "en": "Gherkin"
+    }
+   ],
+   "reject": [
+    "python",
+    "rust",
+    "кофе",
+    "еда",
+    "coffee",
+    "food"
+   ],
+   "golden": {
+    "c": "Gherkin",
+    "why": "так называется язык описания тестовых сценариев, который использует Cucumber: он задуман нетехническим и понятным человеку"
+   },
+   "judgeHint": "Засчитывать IT-термины, названия языков, ОС, библиотек, продуктов и версий, которые совпадают с названием еды или напитка (cookie, Java, Pickle, Spam, Wine, Raspberry Pi, десертные названия Android). Название должно быть IT-термином, а еда или напиток обозначается тем же словом или буквально содержится в названии. Python, Rust и другие слова, которые не еда и не напиток, не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "python": "питон это змея, а не еда или напиток",
+    "rust": "ржавчина не еда и не напиток",
+    "кофе": "нужен IT-термин, который совпадает с едой или напитком",
+    "еда": "нужен конкретный IT-термин"
+   },
+   "en": {
+    "text": "Name an IT term that is also a food or drink",
+    "note": "Like cookie or Java; product names count",
+    "hint": "Count IT terms, names of languages, OSes, libraries, products and releases that match the name of a food or drink (cookie, Java, Pickle, Spam, Wine, Raspberry Pi, Android dessert names). The name must be an IT term, and the food or drink is the same word or literally part of the name. Python, Rust and other words that are not a food or drink do not count. Russian and English names count the same.",
+    "golden": "this is the language Cucumber uses to define test cases, designed to be non-technical and human readable",
+    "rejectWhy": {
+     "python": "a snake, not a food or drink",
+     "rust": "rust is not a food or a drink",
+     "coffee": "an IT term that matches a food or drink is needed",
+     "food": "a specific IT term is needed"
+    }
+   }
+  }
+ ],
+ "common": []
+}

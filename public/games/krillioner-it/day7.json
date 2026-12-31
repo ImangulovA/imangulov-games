@@ -1,0 +1,5668 @@
+{
+ "day": 7,
+ "rare": [
+  {
+   "id": "i7r1",
+   "text": "Назовите настоящего робота",
+   "note": "Робот или модель робота, которые существуют на самом деле, как Roomba; не из фантастики",
+   "strip": [
+    "робот",
+    "модель робота",
+    "robot",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Roomba",
+     "a": [
+      "румба",
+      "ирообот румба",
+      "irobot roomba",
+      "робот-пылесос roomba"
+     ],
+     "s": 0.22,
+     "en": "Roomba"
+    },
+    {
+     "c": "Spot",
+     "a": [
+      "спот",
+      "boston dynamics spot",
+      "робопёс boston dynamics",
+      "робот-собака boston dynamics",
+      "робот собака",
+      "robot dog"
+     ],
+     "s": 0.12,
+     "en": "Spot"
+    },
+    {
+     "c": "Atlas",
+     "a": [
+      "атлас",
+      "boston dynamics atlas",
+      "atlas boston dynamics",
+      "робот atlas"
+     ],
+     "s": 0.1,
+     "en": "Atlas"
+    },
+    {
+     "c": "ASIMO",
+     "a": [
+      "асимо",
+      "honda asimo",
+      "хонда асимо"
+     ],
+     "s": 0.08,
+     "en": "ASIMO"
+    },
+    {
+     "c": "Sophia",
+     "a": [
+      "софия",
+      "sophia robot",
+      "робот софия",
+      "hanson robotics sophia"
+     ],
+     "s": 0.05,
+     "en": "Sophia"
+    },
+    {
+     "c": "Optimus",
+     "a": [
+      "tesla optimus",
+      "оптимус",
+      "tesla bot",
+      "тесла бот",
+      "оптимус тесла"
+     ],
+     "s": 0.05,
+     "en": "Optimus"
+    },
+    {
+     "c": "AIBO",
+     "a": [
+      "айбо",
+      "sony aibo",
+      "робособака sony",
+      "сони айбо"
+     ],
+     "s": 0.035,
+     "en": "AIBO"
+    },
+    {
+     "c": "Curiosity",
+     "a": [
+      "кьюриосити",
+      "марсоход curiosity",
+      "любопытство",
+      "curiosity rover",
+      "mars curiosity",
+      "curiositiy",
+      "curiosityy"
+     ],
+     "s": 0.03,
+     "en": "Curiosity"
+    },
+    {
+     "c": "Pepper",
+     "a": [
+      "пеппер",
+      "softbank pepper",
+      "робот pepper"
+     ],
+     "s": 0.02,
+     "en": "Pepper"
+    },
+    {
+     "c": "Perseverance",
+     "a": [
+      "персеверанс",
+      "марсоход perseverance",
+      "perseverance rover"
+     ],
+     "s": 0.015,
+     "en": "Perseverance"
+    },
+    {
+     "c": "Unimate",
+     "a": [
+      "юнимейт",
+      "юниметт"
+     ],
+     "s": 0.012,
+     "en": "Unimate"
+    },
+    {
+     "c": "NAO",
+     "a": [
+      "нао",
+      "робот nao",
+      "softbank nao",
+      "nao robot"
+     ],
+     "s": 0.012,
+     "en": "NAO"
+    },
+    {
+     "c": "Луноход",
+     "a": [
+      "lunokhod",
+      "лунаход",
+      "луноход 1",
+      "lunokhod 1",
+      "lunohod"
+     ],
+     "s": 0.01,
+     "en": "Lunokhod"
+    },
+    {
+     "c": "Opportunity",
+     "a": [
+      "оппортьюнити",
+      "оппортьюнити марсоход",
+      "oppy",
+      "opportunity rover",
+      "opportunitiy",
+      "opportunityy"
+     ],
+     "s": 0.008,
+     "en": "Opportunity"
+    },
+    {
+     "c": "Spirit",
+     "a": [
+      "спирит",
+      "марсоход spirit",
+      "spirit rover"
+     ],
+     "s": 0.006,
+     "en": "Spirit"
+    },
+    {
+     "c": "Sojourner",
+     "a": [
+      "соджорнер",
+      "соджорнер марсоход",
+      "sojourner rover"
+     ],
+     "s": 0.006,
+     "en": "Sojourner"
+    },
+    {
+     "c": "Ingenuity",
+     "a": [
+      "индженьюити",
+      "инджунити",
+      "марсианский вертолёт",
+      "mars helicopter",
+      "ingenuitiy",
+      "ingenuityy"
+     ],
+     "s": 0.006,
+     "en": "Ingenuity"
+    },
+    {
+     "c": "Da Vinci",
+     "a": [
+      "да винчи",
+      "da vinci surgical system",
+      "хирургический робот да винчи",
+      "davinci"
+     ],
+     "s": 0.006,
+     "en": "Da Vinci"
+    },
+    {
+     "c": "Figure 01",
+     "a": [
+      "figure",
+      "фигур",
+      "figure ai",
+      "figure 02"
+     ],
+     "s": 0.005,
+     "en": "Figure 01"
+    },
+    {
+     "c": "Cozmo",
+     "a": [
+      "козмо",
+      "anki cozmo"
+     ],
+     "s": 0.004,
+     "en": "Cozmo"
+    },
+    {
+     "c": "Unitree",
+     "a": [
+      "юнитри",
+      "unitree go1",
+      "unitree go2",
+      "unitree h1",
+      "unitree g1",
+      "юнитри го"
+     ],
+     "s": 0.004,
+     "en": "Unitree"
+    },
+    {
+     "c": "FEDOR",
+     "a": [
+      "федор",
+      "skybot f-850",
+      "skybot f850",
+      "робот фёдор",
+      "федор робот"
+     ],
+     "s": 0.004,
+     "en": "FEDOR"
+    },
+    {
+     "c": "Digit",
+     "a": [
+      "дигит",
+      "agility robotics digit",
+      "digit agility"
+     ],
+     "s": 0.003,
+     "en": "Digit"
+    },
+    {
+     "c": "BigDog",
+     "a": [
+      "бигдог",
+      "биг дог",
+      "big dog"
+     ],
+     "s": 0.003,
+     "en": "BigDog"
+    },
+    {
+     "c": "Kismet",
+     "a": [
+      "кисмет"
+     ],
+     "s": 0.003,
+     "en": "Kismet"
+    },
+    {
+     "c": "Robonaut",
+     "a": [
+      "робонавт",
+      "робонавт 2",
+      "robonaut 2",
+      "r2 nasa"
+     ],
+     "s": 0.003,
+     "en": "Robonaut"
+    },
+    {
+     "c": "QRIO",
+     "a": [
+      "кью рио",
+      "кюрио",
+      "sony qrio"
+     ],
+     "s": 0.003,
+     "en": "QRIO"
+    },
+    {
+     "c": "Vector",
+     "a": [
+      "вектор",
+      "anki vector",
+      "робот vector"
+     ],
+     "s": 0.003,
+     "en": "Vector"
+    },
+    {
+     "c": "Jibo",
+     "a": [
+      "джибо"
+     ],
+     "s": 0.002,
+     "en": "Jibo"
+    },
+    {
+     "c": "Ameca",
+     "a": [
+      "амека",
+      "engineered arts ameca"
+     ],
+     "s": 0.002,
+     "en": "Ameca"
+    },
+    {
+     "c": "Paro",
+     "a": [
+      "паро",
+      "робот-тюлень",
+      "тюлень паро",
+      "paro seal",
+      "therapeutic robot seal"
+     ],
+     "s": 0.002,
+     "en": "Paro"
+    },
+    {
+     "c": "Валькирия",
+     "a": [
+      "valkyrie",
+      "nasa valkyrie",
+      "r5",
+      "валькирия nasa",
+      "робот валькирия",
+      "valkiriya",
+      "valkiriia"
+     ],
+     "s": 0.002,
+     "en": "Valkyrie"
+    },
+    {
+     "c": "Stretch",
+     "a": [
+      "boston dynamics stretch",
+      "стретч"
+     ],
+     "s": 0.002,
+     "en": "Stretch"
+    },
+    {
+     "c": "Handle",
+     "a": [
+      "boston dynamics handle",
+      "хэндл"
+     ],
+     "s": 0.002,
+     "en": "Handle"
+    },
+    {
+     "c": "Cheetah",
+     "a": [
+      "mit cheetah",
+      "читах",
+      "чита"
+     ],
+     "s": 0.002,
+     "en": "Cheetah"
+    },
+    {
+     "c": "Moxie",
+     "a": [
+      "мокси",
+      "embodied moxie"
+     ],
+     "s": 0.002,
+     "en": "Moxie"
+    },
+    {
+     "c": "Kuri",
+     "a": [
+      "кури"
+     ],
+     "s": 0.0015,
+     "en": "Kuri"
+    },
+    {
+     "c": "Elektro",
+     "a": [
+      "электро",
+      "westinghouse elektro",
+      "электро westinghouse"
+     ],
+     "s": 0.0015,
+     "en": "Elektro"
+    },
+    {
+     "c": "Zhurong",
+     "a": [
+      "чжужун",
+      "чжуронг",
+      "чжужун марсоход",
+      "zhurong rover"
+     ],
+     "s": 0.0015,
+     "en": "Zhurong"
+    },
+    {
+     "c": "Yutu",
+     "a": [
+      "юйту",
+      "нефритовый заяц",
+      "yutu 2",
+      "юйту-2",
+      "jade rabbit",
+      "iutu"
+     ],
+     "s": 0.0015,
+     "en": "Yutu"
+    },
+    {
+     "c": "Cog",
+     "a": [
+      "cog mit",
+      "ког"
+     ],
+     "s": 0.0015,
+     "en": "Cog"
+    },
+    {
+     "c": "Cassie",
+     "a": [
+      "кэсси",
+      "кассе",
+      "cassie agility"
+     ],
+     "s": 0.0015,
+     "en": "Cassie"
+    },
+    {
+     "c": "Vision 60",
+     "a": [
+      "вижн 60",
+      "ghost robotics vision 60",
+      "ghost vision 60",
+      "ghost robotics",
+      "гост роботикс"
+     ],
+     "s": 0.001,
+     "en": "Vision 60"
+    },
+    {
+     "c": "Promobot",
+     "a": [
+      "промобот"
+     ],
+     "s": 0.0015,
+     "en": "Promobot"
+    },
+    {
+     "c": "Braava",
+     "a": [
+      "брава",
+      "irobot braava"
+     ],
+     "s": 0.0015,
+     "en": "Braava"
+    },
+    {
+     "c": "Scooba",
+     "a": [
+      "скуба",
+      "irobot scooba"
+     ],
+     "s": 0.001,
+     "en": "Scooba"
+    },
+    {
+     "c": "Pleo",
+     "a": [
+      "плео"
+     ],
+     "s": 0.001,
+     "en": "Pleo"
+    },
+    {
+     "c": "Husqvarna Automower",
+     "a": [
+      "automower",
+      "газонокосилка husqvarna",
+      "робот-газонокосилка husqvarna",
+      "хускварна automower"
+     ],
+     "s": 0.001,
+     "en": "Husqvarna Automower"
+    },
+    {
+     "c": "hitchBOT",
+     "a": [
+      "хитчбот",
+      "hitch bot"
+     ],
+     "s": 0.001,
+     "en": "hitchBOT"
+    },
+    {
+     "c": "Aeolus",
+     "a": [
+      "эолус",
+      "aeolus robotics"
+     ],
+     "s": 0.0008,
+     "en": "Aeolus"
+    },
+    {
+     "c": "Pioneer",
+     "a": [
+      "пионер",
+      "pioneer 3-dx",
+      "pioneer 3dx",
+      "mobilerobots pioneer"
+     ],
+     "s": 0.0008,
+     "en": "Pioneer"
+    },
+    {
+     "c": "Элмер и Элси",
+     "a": [
+      "elmer and elsie",
+      "элмер",
+      "элси",
+      "черепахи грея уолтера",
+      "tortoise grey walter",
+      "grey walter tortoise",
+      "elmer i elsi"
+     ],
+     "s": 0.0008,
+     "en": "Elmer and Elsie"
+    },
+    {
+     "c": "Eric",
+     "a": [
+      "эрик",
+      "eric robot",
+      "робот эрик"
+     ],
+     "s": 0.0006,
+     "en": "Eric"
+    },
+    {
+     "c": "NEO",
+     "a": [
+      "1x neo",
+      "нео 1x",
+      "neo gamma",
+      "1x technologies neo"
+     ],
+     "s": 0.0006,
+     "en": "1X NEO"
+    },
+    {
+     "c": "Apollo",
+     "a": [
+      "аполло",
+      "apptronik apollo"
+     ],
+     "s": 0.0006,
+     "en": "Apollo"
+    },
+    {
+     "c": "Phoenix",
+     "a": [
+      "феникс",
+      "sanctuary phoenix",
+      "phoenix sanctuary"
+     ],
+     "s": 0.0006,
+     "en": "Phoenix"
+    },
+    {
+     "c": "Shakey",
+     "a": [
+      "шейки",
+      "шэйки",
+      "шейки робот",
+      "shakey the robot"
+     ],
+     "s": 0.001,
+     "en": "Shakey"
+    },
+    {
+     "c": "TurtleBot",
+     "a": [
+      "туртлбот",
+      "тертлбот",
+      "turtle bot"
+     ],
+     "s": 0.003,
+     "en": "TurtleBot"
+    },
+    {
+     "c": "Baxter",
+     "a": [
+      "бакстер",
+      "rethink baxter",
+      "baxter rethink robotics"
+     ],
+     "s": 0.002,
+     "en": "Baxter"
+    },
+    {
+     "c": "Sawyer",
+     "a": [
+      "сойер",
+      "rethink sawyer",
+      "sawer"
+     ],
+     "s": 0.0012,
+     "en": "Sawyer"
+    },
+    {
+     "c": "PR2",
+     "a": [
+      "пр2",
+      "willow garage pr2",
+      "pr 2"
+     ],
+     "s": 0.0012,
+     "en": "PR2"
+    },
+    {
+     "c": "iCub",
+     "a": [
+      "айкаб",
+      "ай каб"
+     ],
+     "s": 0.0015,
+     "en": "iCub"
+    },
+    {
+     "c": "Sphero",
+     "a": [
+      "сферо",
+      "sphero bolt"
+     ],
+     "s": 0.002,
+     "en": "Sphero"
+    },
+    {
+     "c": "UR5",
+     "a": [
+      "ur10",
+      "ur3",
+      "universal robots ur5",
+      "ur5e",
+      "universal robots"
+     ],
+     "s": 0.002,
+     "en": "UR5"
+    },
+    {
+     "c": "Kiva",
+     "a": [
+      "кива",
+      "amazon kiva",
+      "kiva systems"
+     ],
+     "s": 0.0015,
+     "en": "Kiva"
+    },
+    {
+     "c": "Astro",
+     "a": [
+      "астро amazon",
+      "amazon astro",
+      "астро",
+      "робот astro"
+     ],
+     "s": 0.002,
+     "en": "Astro"
+    },
+    {
+     "c": "Starship",
+     "a": [
+      "старшип",
+      "starship technologies",
+      "робот-курьер starship",
+      "starship delivery robot"
+     ],
+     "s": 0.002,
+     "en": "Starship"
+    },
+    {
+     "c": "Ozobot",
+     "a": [
+      "озобот"
+     ],
+     "s": 0.001,
+     "en": "Ozobot"
+    },
+    {
+     "c": "Walker",
+     "a": [
+      "walker ubtech",
+      "ubtech walker",
+      "уокер"
+     ],
+     "s": 0.001,
+     "en": "Walker"
+    },
+    {
+     "c": "Roboy",
+     "a": [
+      "робой"
+     ],
+     "s": 0.0005,
+     "en": "Roboy"
+    },
+    {
+     "c": "Mindstorms",
+     "a": [
+      "lego mindstorms",
+      "майндстормс",
+      "лего майндстормс",
+      "lego nxt",
+      "nxt"
+     ],
+     "s": 0.004,
+     "en": "Mindstorms"
+    },
+    {
+     "c": "Dyson 360 Eye",
+     "a": [
+      "dyson 360",
+      "дайсон 360",
+      "дайсон робот-пылесос",
+      "dyson 360 ee"
+     ],
+     "s": 0.0008,
+     "en": "Dyson 360 Eye"
+    }
+   ],
+   "reject": [
+    "r2d2",
+    "c3po",
+    "wall e",
+    "terminator",
+    "bender",
+    "robocop",
+    "t 800",
+    "hal 9000",
+    "johnny 5",
+    "baymax",
+    "tars",
+    "marvin",
+    "optimus prime",
+    "тесла",
+    "boston dynamics",
+    "honda",
+    "робот",
+    "робот пылесос",
+    "kuka",
+    "chatgpt",
+    "алиса",
+    "siri",
+    "tesla",
+    "robot",
+    "robot vacuum",
+    "alice"
+   ],
+   "golden": {
+    "c": "Shakey",
+    "why": "название придумали, потому что робот сильно трясся при движении; на проекте Shakey появился алгоритм поиска A*, которым до сих пор пользуются в поиске пути"
+   },
+   "judgeHint": "Засчитывать роботов и модели роботов, которые существуют на самом деле: бытовые, промышленные, гуманоидные, шагающие, космические (марсоходы, луноходы), учебные и игрушечные. Модели одной линейки (Roomba 980 и Roomba s9) считаются одним ответом. Вымышленные роботы из книг и фильмов, голосовые помощники, чат-боты, компании-производители и общее слово «робот» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "r2d2": "это вымышленный робот, а не настоящий",
+    "c3po": "это вымышленный робот, а не настоящий",
+    "wall e": "это вымышленный робот, а не настоящий",
+    "terminator": "это вымышленный робот, а не настоящий",
+    "bender": "это вымышленный робот, а не настоящий",
+    "robocop": "это вымышленный робот, а не настоящий",
+    "t 800": "это вымышленный робот, а не настоящий",
+    "hal 9000": "это вымышленный робот, а не настоящий",
+    "johnny 5": "это вымышленный робот, а не настоящий",
+    "baymax": "это вымышленный робот, а не настоящий",
+    "tars": "это вымышленный робот, а не настоящий",
+    "marvin": "это вымышленный робот, а не настоящий",
+    "optimus prime": "это вымышленный робот, а не настоящий",
+    "тесла": "это компания, а не робот",
+    "boston dynamics": "это компания, а не робот",
+    "honda": "это компания, а не робот",
+    "робот": "нужно назвать конкретного робота",
+    "робот пылесос": "нужно назвать конкретную модель",
+    "kuka": "это компания, а не конкретный робот",
+    "chatgpt": "это не робот",
+    "алиса": "это голосовой помощник, а не робот",
+    "siri": "это голосовой помощник, а не робот"
+   },
+   "en": {
+    "text": "Name a real robot",
+    "note": "A named robot or robot model that exists, like Roomba; not from fiction",
+    "hint": "Count robots and robot models that actually exist: household, industrial, humanoid, walking, space (Mars and Moon rovers), educational and toy ones. Models of one line (Roomba 980 and Roomba s9) are one answer. Fictional robots from books and films, voice assistants, chatbots, manufacturers and the bare word robot do not count. Russian and English names count the same.",
+    "golden": "it was named because it shook badly while moving; the Shakey project produced the A* search algorithm, still widely used in pathfinding",
+    "rejectWhy": {
+     "r2d2": "a fictional robot, not a real one",
+     "c3po": "a fictional robot, not a real one",
+     "wall e": "a fictional robot, not a real one",
+     "terminator": "a fictional robot, not a real one",
+     "bender": "a fictional robot, not a real one",
+     "robocop": "a fictional robot, not a real one",
+     "t 800": "a fictional robot, not a real one",
+     "hal 9000": "a fictional robot, not a real one",
+     "johnny 5": "a fictional robot, not a real one",
+     "baymax": "a fictional robot, not a real one",
+     "tars": "a fictional robot, not a real one",
+     "marvin": "a fictional robot, not a real one",
+     "optimus prime": "a fictional robot, not a real one",
+     "tesla": "a company, not a robot",
+     "boston dynamics": "a company, not a robot",
+     "honda": "a company, not a robot",
+     "robot": "name a specific robot",
+     "robot vacuum": "name a specific model",
+     "kuka": "a company, not a specific robot",
+     "chatgpt": "not a robot",
+     "alice": "a voice assistant, not a robot",
+     "siri": "a voice assistant, not a robot"
+    }
+   }
+  },
+  {
+   "id": "i7r2",
+   "text": "Назовите функцию потерь в машинном обучении",
+   "note": "Как кросс-энтропия или MSE",
+   "strip": [
+    "функция потерь",
+    "функция ошибки",
+    "лосс",
+    "потеря",
+    "loss function",
+    "loss",
+    "function",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Cross-entropy",
+     "a": [
+      "кросс-энтропия",
+      "перекрёстная энтропия",
+      "кроссэнтропия",
+      "log loss",
+      "логлосс",
+      "logloss",
+      "ce",
+      "bce",
+      "binary cross entropy",
+      "бинарная кросс-энтропия",
+      "categorical cross entropy",
+      "категориальная кросс-энтропия",
+      "sigmoid cross entropy",
+      "softmax cross entropy",
+      "логистическая потеря",
+      "logistic loss",
+      "cross-entropiy",
+      "cross-entropyy"
+     ],
+     "s": 0.3,
+     "en": "Cross-entropy"
+    },
+    {
+     "c": "MSE",
+     "a": [
+      "среднеквадратичная ошибка",
+      "среднеквадратическая ошибка",
+      "mean squared error",
+      "mean square error",
+      "l2 loss",
+      "l2",
+      "квадратичная потеря",
+      "квадратичная функция потерь",
+      "квадратичная ошибка",
+      "мсэ",
+      "squared error",
+      "quadratic loss"
+     ],
+     "s": 0.25,
+     "en": "MSE"
+    },
+    {
+     "c": "MAE",
+     "a": [
+      "средняя абсолютная ошибка",
+      "mean absolute error",
+      "l1 loss",
+      "l1",
+      "абсолютная ошибка",
+      "мае",
+      "absolute error"
+     ],
+     "s": 0.07,
+     "en": "MAE"
+    },
+    {
+     "c": "Hinge loss",
+     "a": [
+      "hinge",
+      "шарнирная потеря",
+      "функция потерь hinge",
+      "хинж лосс",
+      "шарнирная функция потерь",
+      "svm loss"
+     ],
+     "s": 0.04,
+     "en": "Hinge loss"
+    },
+    {
+     "c": "Huber loss",
+     "a": [
+      "huber",
+      "хьюбер",
+      "функция потерь хубера",
+      "потеря хубера",
+      "smooth l1",
+      "smooth l1 loss",
+      "функция хубера",
+      "huber loss function",
+      "pseudo huber"
+     ],
+     "s": 0.002,
+     "en": "Huber loss"
+    },
+    {
+     "c": "KL-дивергенция",
+     "a": [
+      "kl divergence",
+      "kl",
+      "дивергенция кульбака лейблера",
+      "kullback leibler",
+      "расстояние кульбака лейблера",
+      "относительная энтропия",
+      "кл дивергенция",
+      "relative entropy",
+      "kl-divergentsiya",
+      "kl-divergentsiia"
+     ],
+     "s": 0.03,
+     "en": "KL divergence"
+    },
+    {
+     "c": "Focal loss",
+     "a": [
+      "фокальная потеря",
+      "фокал лосс",
+      "фокальная функция потерь",
+      "focal"
+     ],
+     "s": 0.012,
+     "en": "Focal loss"
+    },
+    {
+     "c": "Triplet loss",
+     "a": [
+      "триплетная потеря",
+      "триплет лосс",
+      "триплетная функция потерь",
+      "triplet"
+     ],
+     "s": 0.012,
+     "en": "Triplet loss"
+    },
+    {
+     "c": "RMSE",
+     "a": [
+      "среднеквадратичное отклонение ошибки",
+      "root mean squared error",
+      "root mean square error",
+      "корень из mse",
+      "корень из среднеквадратичной ошибки"
+     ],
+     "s": 0.012,
+     "en": "RMSE"
+    },
+    {
+     "c": "Dice loss",
+     "a": [
+      "дайс лосс",
+      "потеря dice",
+      "коэффициент дайса",
+      "dice",
+      "dice coefficient loss"
+     ],
+     "s": 0.01,
+     "en": "Dice loss"
+    },
+    {
+     "c": "Contrastive loss",
+     "a": [
+      "контрастивная потеря",
+      "контрастная потеря",
+      "контрастивный лосс",
+      "contrastive"
+     ],
+     "s": 0.01,
+     "en": "Contrastive loss"
+    },
+    {
+     "c": "Negative log-likelihood",
+     "a": [
+      "nll",
+      "отрицательное логарифмическое правдоподобие",
+      "nll loss",
+      "отрицательный логарифм правдоподобия",
+      "лог правдоподобие",
+      "log likelihood"
+     ],
+     "s": 0.01,
+     "en": "Negative log-likelihood"
+    },
+    {
+     "c": "Log-cosh",
+     "a": [
+      "logcosh",
+      "лог-косинус гиперболический",
+      "log cosh loss"
+     ],
+     "s": 0.004,
+     "en": "Log-cosh"
+    },
+    {
+     "c": "InfoNCE",
+     "a": [
+      "инфонс",
+      "info nce",
+      "nt xent",
+      "ntxent",
+      "simclr loss"
+     ],
+     "s": 0.005,
+     "en": "InfoNCE"
+    },
+    {
+     "c": "Quantile loss",
+     "a": [
+      "квантильная потеря",
+      "pinball loss",
+      "пинбол лосс",
+      "квантильная функция потерь",
+      "quantile"
+     ],
+     "s": 0.004,
+     "en": "Quantile loss"
+    },
+    {
+     "c": "Wasserstein loss",
+     "a": [
+      "потеря васерстейна",
+      "wgan loss",
+      "earth mover's distance",
+      "earth mover loss",
+      "расстояние васерштейна",
+      "wasserstein"
+     ],
+     "s": 0.004,
+     "en": "Wasserstein loss"
+    },
+    {
+     "c": "IoU loss",
+     "a": [
+      "jaccard loss",
+      "потеря жаккара",
+      "iou",
+      "jaccard",
+      "потеря iou"
+     ],
+     "s": 0.004,
+     "en": "IoU loss"
+    },
+    {
+     "c": "CTC loss",
+     "a": [
+      "ctc",
+      "ctc лосс",
+      "connectionist temporal classification"
+     ],
+     "s": 0.004,
+     "en": "CTC loss"
+    },
+    {
+     "c": "MAPE",
+     "a": [
+      "средняя абсолютная процентная ошибка",
+      "mean absolute percentage error"
+     ],
+     "s": 0.004,
+     "en": "MAPE"
+    },
+    {
+     "c": "Exponential loss",
+     "a": [
+      "экспоненциальная потеря",
+      "экспоненциальная функция потерь",
+      "adaboost loss"
+     ],
+     "s": 0.003,
+     "en": "Exponential loss"
+    },
+    {
+     "c": "Squared hinge loss",
+     "a": [
+      "squared hinge",
+      "квадратичная шарнирная потеря"
+     ],
+     "s": 0.002,
+     "en": "Squared hinge loss"
+    },
+    {
+     "c": "Poisson loss",
+     "a": [
+      "пуассоновская потеря",
+      "poisson nll",
+      "poisson nll loss",
+      "потеря пуассона"
+     ],
+     "s": 0.003,
+     "en": "Poisson loss"
+    },
+    {
+     "c": "MSLE",
+     "a": [
+      "mean squared logarithmic error",
+      "mean squared log error",
+      "среднеквадратичная логарифмическая ошибка"
+     ],
+     "s": 0.003,
+     "en": "MSLE"
+    },
+    {
+     "c": "Adversarial loss",
+     "a": [
+      "gan loss",
+      "состязательная потеря",
+      "потеря генератора и дискриминатора",
+      "minimax loss",
+      "gan"
+     ],
+     "s": 0.003,
+     "en": "Adversarial loss"
+    },
+    {
+     "c": "Perceptual loss",
+     "a": [
+      "перцептивная потеря",
+      "перцептивный лосс",
+      "perceptual"
+     ],
+     "s": 0.003,
+     "en": "Perceptual loss"
+    },
+    {
+     "c": "Cosine embedding loss",
+     "a": [
+      "cosine similarity loss",
+      "косинусная потеря",
+      "косинусная близость как потеря",
+      "cosine proximity",
+      "cosine loss"
+     ],
+     "s": 0.003,
+     "en": "Cosine embedding loss"
+    },
+    {
+     "c": "ELBO",
+     "a": [
+      "evidence lower bound",
+      "нижняя граница правдоподобия",
+      "vae loss",
+      "elbo loss",
+      "вариационная нижняя оценка"
+     ],
+     "s": 0.0025,
+     "en": "ELBO"
+    },
+    {
+     "c": "Margin ranking loss",
+     "a": [
+      "ranking loss",
+      "потеря ранжирования",
+      "pairwise ranking loss",
+      "ranknet loss"
+     ],
+     "s": 0.002,
+     "en": "Margin ranking loss"
+    },
+    {
+     "c": "Tversky loss",
+     "a": [
+      "потеря тверски",
+      "tversky",
+      "tverskiy loss",
+      "tverskyy loss"
+     ],
+     "s": 0.0015,
+     "en": "Tversky loss"
+    },
+    {
+     "c": "Lovász loss",
+     "a": [
+      "lovasz loss",
+      "lovasz softmax",
+      "lovász-softmax",
+      "ловас лосс"
+     ],
+     "s": 0.0012,
+     "en": "Lovász loss"
+    },
+    {
+     "c": "GIoU loss",
+     "a": [
+      "giou",
+      "generalized iou",
+      "ciou",
+      "diou",
+      "ciou loss",
+      "diou loss"
+     ],
+     "s": 0.0015,
+     "en": "GIoU loss"
+    },
+    {
+     "c": "Zero-one loss",
+     "a": [
+      "0-1 loss",
+      "0-1 потеря",
+      "ноль-один потеря",
+      "нулевая-единичная потеря",
+      "ноль один"
+     ],
+     "s": 0.002,
+     "en": "Zero-one loss"
+    },
+    {
+     "c": "Center loss",
+     "a": [
+      "центр лосс",
+      "потеря центра"
+     ],
+     "s": 0.001,
+     "en": "Center loss"
+    },
+    {
+     "c": "ArcFace loss",
+     "a": [
+      "arcface",
+      "аркфейс",
+      "additive angular margin loss",
+      "aam softmax"
+     ],
+     "s": 0.0012,
+     "en": "ArcFace loss"
+    },
+    {
+     "c": "CosFace loss",
+     "a": [
+      "cosface",
+      "косфейс",
+      "large margin cosine loss"
+     ],
+     "s": 0.0008,
+     "en": "CosFace loss"
+    },
+    {
+     "c": "SphereFace loss",
+     "a": [
+      "sphereface",
+      "сферфейс"
+     ],
+     "s": 0.0005,
+     "en": "SphereFace loss"
+    },
+    {
+     "c": "Chamfer distance",
+     "a": [
+      "chamfer loss",
+      "расстояние шамфера",
+      "chamfer"
+     ],
+     "s": 0.0008,
+     "en": "Chamfer distance"
+    },
+    {
+     "c": "Total variation loss",
+     "a": [
+      "tv loss",
+      "потеря полной вариации",
+      "total variation"
+     ],
+     "s": 0.001,
+     "en": "Total variation loss"
+    },
+    {
+     "c": "SSIM loss",
+     "a": [
+      "ssim",
+      "потеря ssim",
+      "structural similarity loss"
+     ],
+     "s": 0.001,
+     "en": "SSIM loss"
+    },
+    {
+     "c": "Barlow Twins loss",
+     "a": [
+      "barlow twins",
+      "барлоу твинс"
+     ],
+     "s": 0.0005,
+     "en": "Barlow Twins loss"
+    },
+    {
+     "c": "VICReg loss",
+     "a": [
+      "vicreg",
+      "vic reg"
+     ],
+     "s": 0.0004,
+     "en": "VICReg loss"
+    },
+    {
+     "c": "BPR loss",
+     "a": [
+      "bpr",
+      "bayesian personalized ranking",
+      "байесовское персонализированное ранжирование"
+     ],
+     "s": 0.0008,
+     "en": "BPR loss"
+    },
+    {
+     "c": "ListNet loss",
+     "a": [
+      "listnet",
+      "list net"
+     ],
+     "s": 0.0004,
+     "en": "ListNet loss"
+    },
+    {
+     "c": "Itakura-Saito divergence",
+     "a": [
+      "itakura saito",
+      "дивергенция итакуры сайто",
+      "расстояние итакуры сайто"
+     ],
+     "s": 0.0003,
+     "en": "Itakura-Saito divergence"
+    },
+    {
+     "c": "Tweedie loss",
+     "a": [
+      "tweedie",
+      "твиди",
+      "tweedie deviance"
+     ],
+     "s": 0.0006,
+     "en": "Tweedie loss"
+    },
+    {
+     "c": "Gamma deviance",
+     "a": [
+      "gamma loss",
+      "gamma регрессия потеря",
+      "gamma"
+     ],
+     "s": 0.0004,
+     "en": "Gamma deviance"
+    },
+    {
+     "c": "Mean bias error",
+     "a": [
+      "mbe",
+      "средняя смещённая ошибка",
+      "mean bias deviation"
+     ],
+     "s": 0.0005,
+     "en": "Mean bias error"
+    },
+    {
+     "c": "Content loss",
+     "a": [
+      "style loss",
+      "потеря стиля",
+      "потеря содержания",
+      "content style loss",
+      "gram matrix loss"
+     ],
+     "s": 0.0008,
+     "en": "Content loss"
+    },
+    {
+     "c": "Noise-contrastive estimation",
+     "a": [
+      "nce",
+      "nce loss",
+      "оценка шумоконтрастная"
+     ],
+     "s": 0.0006,
+     "en": "Noise-contrastive estimation"
+    },
+    {
+     "c": "Reconstruction loss",
+     "a": [
+      "потеря реконструкции",
+      "ошибка реконструкции",
+      "reconstruction error",
+      "autoencoder loss"
+     ],
+     "s": 0.002,
+     "en": "Reconstruction loss"
+    },
+    {
+     "c": "Binary focal loss",
+     "a": [
+      "bfl",
+      "бинарная фокальная потеря",
+      "binariy focal loss",
+      "binaryy focal loss"
+     ],
+     "s": 0.0004,
+     "en": "Binary focal loss"
+    },
+    {
+     "c": "DiceBCE loss",
+     "a": [
+      "dice bce",
+      "dice bce loss",
+      "дайс бце"
+     ],
+     "s": 0.0003,
+     "en": "DiceBCE loss"
+    },
+    {
+     "c": "Smoothed hinge loss",
+     "a": [
+      "smooth hinge",
+      "гладкая шарнирная потеря"
+     ],
+     "s": 0.0003,
+     "en": "Smoothed hinge loss"
+    },
+    {
+     "c": "SMAPE",
+     "a": [
+      "symmetric mean absolute percentage error",
+      "симметричная средняя абсолютная процентная ошибка"
+     ],
+     "s": 0.0006,
+     "en": "SMAPE"
+    },
+    {
+     "c": "Cross-entropy with label smoothing",
+     "a": [
+      "label smoothing loss",
+      "сглаживание меток потеря",
+      "label smoothing cross entropy",
+      "cross-entropiy with label smoothing",
+      "cross-entropyy with label smoothing"
+     ],
+     "s": 0.0003,
+     "en": "Label smoothing loss"
+    },
+    {
+     "c": "Epsilon-insensitive loss",
+     "a": [
+      "эпсилон-нечувствительная потеря",
+      "потеря svr",
+      "svr loss",
+      "ε-insensitive loss"
+     ],
+     "s": 0.0008,
+     "en": "Epsilon-insensitive loss"
+    },
+    {
+     "c": "Multi-margin loss",
+     "a": [
+      "multimargin loss",
+      "мультимаржин лосс"
+     ],
+     "s": 0.0004,
+     "en": "Multi-margin loss"
+    },
+    {
+     "c": "Soft margin loss",
+     "a": [
+      "softmargin loss",
+      "soft margin",
+      "мягкая маржинальная потеря"
+     ],
+     "s": 0.0004,
+     "en": "Soft margin loss"
+    },
+    {
+     "c": "Hinge embedding loss",
+     "a": [
+      "hinge embedding",
+      "hingeembeddingloss"
+     ],
+     "s": 0.0003,
+     "en": "Hinge embedding loss"
+    },
+    {
+     "c": "Gaussian NLL loss",
+     "a": [
+      "gaussian nll",
+      "gaussiannllloss",
+      "гауссовская nll",
+      "гауссово правдоподобие потеря"
+     ],
+     "s": 0.0006,
+     "en": "Gaussian NLL loss"
+    },
+    {
+     "c": "Sigmoid loss for language image pre-training",
+     "a": [
+      "siglip loss",
+      "siglip",
+      "сигмоидная потеря siglip",
+      "sigmoid loss"
+     ],
+     "s": 0.0003,
+     "en": "SigLIP loss"
+    },
+    {
+     "c": "Wing loss",
+     "a": [
+      "винг лосс",
+      "wing loss landmarks",
+      "wing"
+     ],
+     "s": 0.0003,
+     "en": "Wing loss"
+    },
+    {
+     "c": "MMD loss",
+     "a": [
+      "maximum mean discrepancy",
+      "mmd",
+      "максимальное среднее расхождение"
+     ],
+     "s": 0.0006,
+     "en": "MMD loss"
+    },
+    {
+     "c": "Jensen-Shannon divergence",
+     "a": [
+      "js divergence",
+      "js дивергенция",
+      "дивергенция йенсена шеннона",
+      "дивергенция дженсена шеннона",
+      "jsd",
+      "jensen shannon"
+     ],
+     "s": 0.002,
+     "en": "Jensen-Shannon divergence"
+    },
+    {
+     "c": "CRPS",
+     "a": [
+      "continuous ranked probability score",
+      "crps loss"
+     ],
+     "s": 0.0004,
+     "en": "CRPS"
+    },
+    {
+     "c": "Brier score",
+     "a": [
+      "бриер",
+      "оценка брайера",
+      "brier loss",
+      "brier",
+      "шкала брайера"
+     ],
+     "s": 0.0015,
+     "en": "Brier score"
+    },
+    {
+     "c": "Cycle-consistency loss",
+     "a": [
+      "cycle loss",
+      "циклическая согласованность",
+      "cyclegan loss",
+      "cycle gan loss",
+      "cycle-consistenciy loss",
+      "cycle-consistencyy loss"
+     ],
+     "s": 0.0008,
+     "en": "Cycle-consistency loss"
+    },
+    {
+     "c": "Distillation loss",
+     "a": [
+      "knowledge distillation loss",
+      "дистилляционная потеря",
+      "потеря дистилляции",
+      "distillation",
+      "дистилляция знаний"
+     ],
+     "s": 0.002,
+     "en": "Distillation loss"
+    },
+    {
+     "c": "Generalized Dice loss",
+     "a": [
+      "generalised dice loss",
+      "обобщённая dice",
+      "generalized dice"
+     ],
+     "s": 0.0005,
+     "en": "Generalized Dice loss"
+    },
+    {
+     "c": "Focal Tversky loss",
+     "a": [
+      "focal tversky",
+      "фокальная потеря тверски",
+      "focal tverskiy loss",
+      "focal tverskyy loss"
+     ],
+     "s": 0.0004,
+     "en": "Focal Tversky loss"
+    },
+    {
+     "c": "Boundary loss",
+     "a": [
+      "граничная потеря",
+      "boundary loss segmentation",
+      "boundariy loss",
+      "boundaryy loss"
+     ],
+     "s": 0.0005,
+     "en": "Boundary loss"
+    },
+    {
+     "c": "MASE",
+     "a": [
+      "mean absolute scaled error",
+      "средняя абсолютная масштабированная ошибка"
+     ],
+     "s": 0.0006,
+     "en": "MASE"
+    }
+   ],
+   "reject": [
+    "adam",
+    "sgd",
+    "rmsprop",
+    "adagrad",
+    "momentum",
+    "relu",
+    "sigmoid",
+    "softmax",
+    "tanh",
+    "gelu",
+    "accuracy",
+    "f1",
+    "auc",
+    "градиентный спуск",
+    "l1 регуляризация",
+    "dropout",
+    "функция потерь",
+    "gradient descent",
+    "l1 regularization",
+    "loss function"
+   ],
+   "golden": {
+    "c": "Huber loss",
+    "why": "её предложил Питер Хьюбер в 1964 году: для малых ошибок она квадратичная, как MSE, а для больших линейная, как MAE, поэтому меньше боится выбросов"
+   },
+   "judgeHint": "Засчитывать функции потерь (ошибки) и близкие им целевые функции, применяемые в машинном обучении: для регрессии, классификации, сегментации, ранжирования, обучения представлений и порождающих моделей. Бинарная и категориальная кросс-энтропия, логистическая потеря и log loss считаются одним ответом; Smooth L1 считается тем же, что потеря Хьюбера; MSE и RMSE считаются разными. Метрики качества (accuracy, F1, AUC), оптимизаторы, функции активации и приёмы регуляризации не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "adam": "это оптимизатор, а не функция потерь",
+    "sgd": "это оптимизатор, а не функция потерь",
+    "rmsprop": "это оптимизатор, а не функция потерь",
+    "adagrad": "это оптимизатор, а не функция потерь",
+    "momentum": "это оптимизатор, а не функция потерь",
+    "relu": "это функция активации, а не функция потерь",
+    "sigmoid": "это функция активации, а не функция потерь",
+    "softmax": "это функция активации, а не функция потерь",
+    "tanh": "это функция активации, а не функция потерь",
+    "gelu": "это функция активации, а не функция потерь",
+    "accuracy": "это метрика качества, а не функция потерь",
+    "f1": "это метрика качества, а не функция потерь",
+    "auc": "это метрика качества, а не функция потерь",
+    "градиентный спуск": "это метод обучения, а не функция потерь",
+    "l1 регуляризация": "это регуляризация, а не функция потерь",
+    "dropout": "это приём регуляризации, а не функция потерь",
+    "функция потерь": "нужно назвать конкретную функцию"
+   },
+   "en": {
+    "text": "Name a loss function used in machine learning",
+    "note": "Like cross-entropy or MSE",
+    "hint": "Count loss (error) functions and close objective functions used in machine learning: for regression, classification, segmentation, ranking, representation learning and generative models. Binary and categorical cross-entropy, logistic loss and log loss are one answer; Smooth L1 counts as the Huber loss; MSE and RMSE count as different. Quality metrics (accuracy, F1, AUC), optimizers, activation functions and regularisation techniques do not count. Russian and English names count the same.",
+    "golden": "Peter Huber defined it in 1964: it is quadratic for small errors, like MSE, and linear for large ones, like MAE, so it is less afraid of outliers",
+    "rejectWhy": {
+     "adam": "an optimizer, not a loss function",
+     "sgd": "an optimizer, not a loss function",
+     "rmsprop": "an optimizer, not a loss function",
+     "adagrad": "an optimizer, not a loss function",
+     "momentum": "an optimizer, not a loss function",
+     "relu": "an activation function, not a loss function",
+     "sigmoid": "an activation function, not a loss function",
+     "softmax": "an activation function, not a loss function",
+     "tanh": "an activation function, not a loss function",
+     "gelu": "an activation function, not a loss function",
+     "accuracy": "a metric, not a loss function",
+     "f1": "a metric, not a loss function",
+     "auc": "a metric, not a loss function",
+     "gradient descent": "a training method, not a loss function",
+     "l1 regularization": "a regulariser, not a loss function",
+     "dropout": "a regularisation technique, not a loss function",
+     "loss function": "name a specific function"
+    }
+   }
+  },
+  {
+   "id": "i7r3",
+   "text": "Назовите статистическое смещение, парадокс или ошибку рассуждения",
+   "note": "Как ошибка выжившего",
+   "strip": [
+    "смещение",
+    "парадокс",
+    "ошибка",
+    "эффект",
+    "bias",
+    "paradox",
+    "fallacy",
+    "effect",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Ошибка выжившего",
+     "a": [
+      "survivorship bias",
+      "смещение выживших",
+      "survivor bias",
+      "ошибка выживания",
+      "самолёты вальда",
+      "смещение выживания",
+      "ошибка выжившего вальд",
+      "survivorship fallacy",
+      "oshibka vyzhivshego"
+     ],
+     "s": 0.195,
+     "en": "Survivorship bias"
+    },
+    {
+     "c": "Парадокс Симпсона",
+     "a": [
+      "simpson's paradox",
+      "симпсон",
+      "эффект симпсона",
+      "simpson paradox",
+      "yule simpson effect",
+      "paradoks simpsona"
+     ],
+     "s": 0.146,
+     "en": "Simpson's paradox"
+    },
+    {
+     "c": "Корреляция не означает причинность",
+     "a": [
+      "correlation is not causation",
+      "correlation vs causation",
+      "корреляция не причинность",
+      "корреляция и причинность",
+      "ложная корреляция",
+      "spurious correlation",
+      "ложная связь",
+      "correlation does not imply causation",
+      "cum hoc ergo propter hoc",
+      "korrelyatsiya ne oznachayet prichinnost",
+      "korreliatsiia ne oznachaet prichinnost"
+     ],
+     "s": 0.0779,
+     "en": "Correlation does not imply causation"
+    },
+    {
+     "c": "Систематическая ошибка отбора",
+     "a": [
+      "selection bias",
+      "смещение отбора",
+      "ошибка отбора",
+      "смещение выборки",
+      "sampling bias",
+      "ошибка выборки",
+      "смещённая выборка",
+      "sistematicheskaya oshibka otbora",
+      "sistematicheskaia oshibka otbora"
+     ],
+     "s": 0.0682,
+     "en": "Selection bias"
+    },
+    {
+     "c": "Подтверждающее смещение",
+     "a": [
+      "confirmation bias",
+      "склонность к подтверждению",
+      "предвзятость подтверждения",
+      "когнитивное искажение подтверждения",
+      "ошибка подтверждения",
+      "confirmation fallacy",
+      "podtverzhdayushcheye smeshcheniye",
+      "podtverzhdaiuschee smeschenie"
+     ],
+     "s": 0.0584,
+     "en": "Confirmation bias"
+    },
+    {
+     "c": "Ошибка игрока",
+     "a": [
+      "gambler's fallacy",
+      "ошибка азартного игрока",
+      "ошибка монте-карло",
+      "monte carlo fallacy",
+      "ошибка игрока в рулетку",
+      "oshibka igroka"
+     ],
+     "s": 0.0389,
+     "en": "Gambler's fallacy"
+    },
+    {
+     "c": "Парадокс Монти Холла",
+     "a": [
+      "monty hall",
+      "монти холл",
+      "задача монти холла",
+      "monty hall problem",
+      "три двери",
+      "monty hall paradox",
+      "paradoks monti kholla",
+      "paradoks monti holla"
+     ],
+     "s": 0.0389,
+     "en": "Monty Hall problem"
+    },
+    {
+     "c": "Ошибка базовой частоты",
+     "a": [
+      "base rate fallacy",
+      "base rate neglect",
+      "пренебрежение базовой частотой",
+      "ошибка базовой вероятности",
+      "base rate",
+      "oshibka bazovoy chastoty",
+      "oshibka bazovoy chastotiy",
+      "oshibka bazovoy chastotyy"
+     ],
+     "s": 0.0195,
+     "en": "Base rate fallacy"
+    },
+    {
+     "c": "Регрессия к среднему",
+     "a": [
+      "regression to the mean",
+      "regression toward the mean",
+      "возврат к среднему",
+      "regressiya k srednemu",
+      "regressiia k srednemu"
+     ],
+     "s": 0.0195,
+     "en": "Regression to the mean"
+    },
+    {
+     "c": "Ошибка прокурора",
+     "a": [
+      "prosecutor's fallacy",
+      "ошибка обвинителя",
+      "oshibka prokurora"
+     ],
+     "s": 0.0146,
+     "en": "Prosecutor's fallacy"
+    },
+    {
+     "c": "P-hacking",
+     "a": [
+      "п-хакинг",
+      "p-хакинг",
+      "подгонка p-значений",
+      "data dredging",
+      "data snooping",
+      "data fishing"
+     ],
+     "s": 0.0195,
+     "en": "P-hacking"
+    },
+    {
+     "c": "Ошибка техасского стрелка",
+     "a": [
+      "texas sharpshooter fallacy",
+      "техасский стрелок",
+      "ошибка техасского снайпера",
+      "texas sharpshooter",
+      "oshibka tekhasskogo strelka",
+      "oshibka tehasskogo strelka"
+     ],
+     "s": 0.0146,
+     "en": "Texas sharpshooter fallacy"
+    },
+    {
+     "c": "Парадокс Берксона",
+     "a": [
+      "berkson's paradox",
+      "берксон",
+      "ошибка берксона",
+      "berkson bias",
+      "paradoks berksona"
+     ],
+     "s": 0.00974,
+     "en": "Berkson's paradox"
+    },
+    {
+     "c": "Эффект Даннинга-Крюгера",
+     "a": [
+      "dunning kruger",
+      "dunning kruger effect",
+      "эффект данинга крюгера",
+      "данинг крюгер",
+      "даннинг крюгер",
+      "effekt danninga-kryugera",
+      "effekt danninga-kriugera"
+     ],
+     "s": 0.00974,
+     "en": "Dunning-Kruger effect"
+    },
+    {
+     "c": "Смещение публикаций",
+     "a": [
+      "publication bias",
+      "ошибка публикации",
+      "file drawer problem",
+      "проблема ящика стола",
+      "file drawer effect",
+      "smeshcheniye publikatsy",
+      "smeschenie publikatsy",
+      "smeshcheniye publikatsiy",
+      "smeshcheniye publikatsyy"
+     ],
+     "s": 0.00974,
+     "en": "Publication bias"
+    },
+    {
+     "c": "Ошибка экологического вывода",
+     "a": [
+      "ecological fallacy",
+      "экологическая ошибка",
+      "экологическая ошибка вывода",
+      "ecological inference fallacy",
+      "oshibka ekologicheskogo vyvoda"
+     ],
+     "s": 0.00779,
+     "en": "Ecological fallacy"
+    },
+    {
+     "c": "Закон Гудхарта",
+     "a": [
+      "goodhart's law",
+      "гудхарт",
+      "закон гудхарда",
+      "goodhart",
+      "zakon gudkharta",
+      "zakon gudharta"
+     ],
+     "s": 0.00974,
+     "en": "Goodhart's law"
+    },
+    {
+     "c": "Ошибка якорения",
+     "a": [
+      "anchoring",
+      "anchoring bias",
+      "эффект якоря",
+      "якорение",
+      "эффект привязки",
+      "anchoring effect",
+      "oshibka yakoreniya",
+      "oshibka iakoreniia"
+     ],
+     "s": 0.00779,
+     "en": "Anchoring bias"
+    },
+    {
+     "c": "Эффект Хоторна",
+     "a": [
+      "hawthorne effect",
+      "хоторнский эффект",
+      "эффект хоторна наблюдателя",
+      "observer effect hawthorne",
+      "effekt khotorna",
+      "effekt hotorna"
+     ],
+     "s": 0.00584,
+     "en": "Hawthorne effect"
+    },
+    {
+     "c": "Парадокс дня рождения",
+     "a": [
+      "birthday paradox",
+      "birthday problem",
+      "задача о днях рождения",
+      "парадокс дней рождения",
+      "paradoks dnya rozhdeniya",
+      "paradoks dnia rozhdeniia"
+     ],
+     "s": 0.00779,
+     "en": "Birthday paradox"
+    },
+    {
+     "c": "Ошибка смешения",
+     "a": [
+      "confounding",
+      "confounding variable",
+      "скрытая переменная",
+      "конфаундер",
+      "смешивающая переменная",
+      "confounder",
+      "смещение из-за смешения",
+      "omitted variable bias",
+      "пропущенная переменная",
+      "oshibka smesheniya",
+      "oshibka smesheniia"
+     ],
+     "s": 0.00974,
+     "en": "Confounding"
+    },
+    {
+     "c": "Ошибка первого рода",
+     "a": [
+      "type i error",
+      "type 1 error",
+      "ложное срабатывание",
+      "ложноположительный результат",
+      "false positive",
+      "ошибка 1 рода",
+      "ошибка i рода",
+      "oshibka pervogo roda"
+     ],
+     "s": 0.00779,
+     "en": "Type I error"
+    },
+    {
+     "c": "Ошибка второго рода",
+     "a": [
+      "type ii error",
+      "type 2 error",
+      "ложноотрицательный результат",
+      "false negative",
+      "пропуск цели",
+      "ошибка 2 рода",
+      "ошибка ii рода",
+      "oshibka vtorogo roda"
+     ],
+     "s": 0.00779,
+     "en": "Type II error"
+    },
+    {
+     "c": "Смещение наблюдателя",
+     "a": [
+      "observer bias",
+      "observer-expectancy effect",
+      "experimenter bias",
+      "эффект экспериментатора",
+      "ошибка наблюдателя",
+      "smeshcheniye nablyudatelya",
+      "smeschenie nabliudatelia"
+     ],
+     "s": 0.00389,
+     "en": "Observer bias"
+    },
+    {
+     "c": "Смещение добровольцев",
+     "a": [
+      "volunteer bias",
+      "self-selection bias",
+      "самоотбор",
+      "смещение самоотбора",
+      "ошибка самоотбора",
+      "response bias",
+      "smeshcheniye dobrovoltsev",
+      "smeschenie dobrovoltsev"
+     ],
+     "s": 0.00584,
+     "en": "Self-selection bias"
+    },
+    {
+     "c": "Парадокс Лорда",
+     "a": [
+      "lord's paradox",
+      "paradoks lorda"
+     ],
+     "s": 0.000974,
+     "en": "Lord's paradox"
+    },
+    {
+     "c": "Эффект Уилла Роджерса",
+     "a": [
+      "will rogers phenomenon",
+      "феномен уилла роджерса",
+      "эффект роджерса",
+      "миграция стадий",
+      "stage migration",
+      "will rogers effect",
+      "effekt uilla rodzhersa"
+     ],
+     "s": 0.000974,
+     "en": "Will Rogers phenomenon"
+    },
+    {
+     "c": "Смещение времени опережения",
+     "a": [
+      "lead time bias",
+      "смещение упреждения",
+      "ошибка упреждения",
+      "smeshcheniye vremeni operezheniya",
+      "smeschenie vremeni operezheniia"
+     ],
+     "s": 0.00195,
+     "en": "Lead time bias"
+    },
+    {
+     "c": "Смещение длительности",
+     "a": [
+      "length time bias",
+      "length bias",
+      "smeshcheniye dlitelnosti",
+      "smeschenie dlitelnosti"
+     ],
+     "s": 0.000974,
+     "en": "Length-time bias"
+    },
+    {
+     "c": "Смещение наблюдения вперёд",
+     "a": [
+      "look-ahead bias",
+      "lookahead bias",
+      "заглядывание в будущее",
+      "подглядывание в будущее",
+      "smeshcheniye nablyudeniya vperyod",
+      "smeschenie nabliudeniia vpered"
+     ],
+     "s": 0.00292,
+     "en": "Look-ahead bias"
+    },
+    {
+     "c": "Утечка данных",
+     "a": [
+      "data leakage",
+      "target leakage",
+      "leakage",
+      "утечка целевой переменной",
+      "утечка признаков",
+      "utechka dannykh",
+      "utechka dannyh"
+     ],
+     "s": 0.00974,
+     "en": "Data leakage"
+    },
+    {
+     "c": "Парадокс Линдли",
+     "a": [
+      "lindley's paradox",
+      "парадокс линдли джеффриса",
+      "jeffreys lindley paradox",
+      "paradoks lindli"
+     ],
+     "s": 0.00146,
+     "en": "Lindley's paradox"
+    },
+    {
+     "c": "Парадокс Штейна",
+     "a": [
+      "stein's paradox",
+      "парадокс стейна",
+      "james stein",
+      "james-stein estimator",
+      "paradoks shteyna"
+     ],
+     "s": 0.000779,
+     "en": "Stein's paradox"
+    },
+    {
+     "c": "Парадокс Бертрана",
+     "a": [
+      "bertrand's paradox",
+      "парадокс бертрана вероятность",
+      "paradoks bertrana"
+     ],
+     "s": 0.000974,
+     "en": "Bertrand's paradox"
+    },
+    {
+     "c": "Парадокс двух конвертов",
+     "a": [
+      "two envelopes problem",
+      "two envelope paradox",
+      "задача о двух конвертах",
+      "парадокс конвертов",
+      "paradoks dvukh konvertov",
+      "paradoks dvuh konvertov"
+     ],
+     "s": 0.00195,
+     "en": "Two envelopes problem"
+    },
+    {
+     "c": "Парадокс спящей красавицы",
+     "a": [
+      "sleeping beauty problem",
+      "sleeping beauty paradox",
+      "задача спящей красавицы",
+      "paradoks spyashchey krasavitsy",
+      "paradoks spiaschey krasavitsy",
+      "paradoks spyashchey krasavitsiy",
+      "paradoks spyashchey krasavitsyy"
+     ],
+     "s": 0.00146,
+     "en": "Sleeping Beauty problem"
+    },
+    {
+     "c": "Парадокс Санкт-Петербурга",
+     "a": [
+      "st petersburg paradox",
+      "petersburg paradox",
+      "петербургский парадокс",
+      "санкт петербургский парадокс",
+      "парадокс петербурга",
+      "saint petersburg paradox",
+      "paradoks sankt-peterburga"
+     ],
+     "s": 0.00292,
+     "en": "St. Petersburg paradox"
+    },
+    {
+     "c": "Парадокс Эллсберга",
+     "a": [
+      "ellsberg paradox",
+      "эллсберг",
+      "ellsberg",
+      "paradoks ellsberga"
+     ],
+     "s": 0.00117,
+     "en": "Ellsberg paradox"
+    },
+    {
+     "c": "Парадокс Аллэ",
+     "a": [
+      "allais paradox",
+      "парадокс алле",
+      "allais",
+      "paradoks alle"
+     ],
+     "s": 0.00117,
+     "en": "Allais paradox"
+    },
+    {
+     "c": "Закон малых чисел",
+     "a": [
+      "law of small numbers",
+      "ошибка малых выборок",
+      "small sample fallacy",
+      "ошибка малой выборки",
+      "hasty generalization",
+      "поспешное обобщение",
+      "zakon malykh chisel",
+      "zakon malyh chisel"
+     ],
+     "s": 0.00389,
+     "en": "Law of small numbers"
+    },
+    {
+     "c": "Эффект ореола",
+     "a": [
+      "halo effect",
+      "гало эффект",
+      "эффект гало",
+      "halo bias",
+      "effekt oreola"
+     ],
+     "s": 0.00389,
+     "en": "Halo effect"
+    },
+    {
+     "c": "Ошибка планирования",
+     "a": [
+      "planning fallacy",
+      "ошибка прогнозирования времени",
+      "oshibka planirovaniya",
+      "oshibka planirovaniia"
+     ],
+     "s": 0.00292,
+     "en": "Planning fallacy"
+    },
+    {
+     "c": "Ошибка невозвратных затрат",
+     "a": [
+      "sunk cost fallacy",
+      "sunk cost",
+      "ловушка невозвратных затрат",
+      "ошибка невозвратных издержек",
+      "эффект невозвратных затрат",
+      "sunk cost effect",
+      "oshibka nevozvratnykh zatrat",
+      "oshibka nevozvratnyh zatrat"
+     ],
+     "s": 0.0146,
+     "en": "Sunk cost fallacy"
+    },
+    {
+     "c": "Ошибка доступности",
+     "a": [
+      "availability heuristic",
+      "availability bias",
+      "эвристика доступности",
+      "oshibka dostupnosti"
+     ],
+     "s": 0.00487,
+     "en": "Availability heuristic"
+    },
+    {
+     "c": "Ошибка ретроспективы",
+     "a": [
+      "hindsight bias",
+      "ретроспективное искажение",
+      "ошибка постфактум",
+      "эффект знания задним числом",
+      "я так и знал",
+      "hindsight fallacy",
+      "oshibka retrospektivy",
+      "oshibka retrospektiviy",
+      "oshibka retrospektivyy"
+     ],
+     "s": 0.00487,
+     "en": "Hindsight bias"
+    },
+    {
+     "c": "Смещение недооценки риска",
+     "a": [
+      "optimism bias",
+      "оптимистичное смещение",
+      "ошибка оптимизма",
+      "излишний оптимизм",
+      "smeshcheniye nedootsenki riska",
+      "smeschenie nedootsenki riska"
+     ],
+     "s": 0.00195,
+     "en": "Optimism bias"
+    },
+    {
+     "c": "Ошибка условной вероятности",
+     "a": [
+      "conditional probability fallacy",
+      "ошибка транспонирования условия",
+      "inverse fallacy",
+      "ошибка обратной вероятности",
+      "transposed conditional",
+      "oshibka uslovnoy veroyatnosti",
+      "oshibka uslovnoy veroiatnosti"
+     ],
+     "s": 0.00195,
+     "en": "Conditional probability fallacy"
+    },
+    {
+     "c": "Ошибка конъюнкции",
+     "a": [
+      "conjunction fallacy",
+      "линда задача",
+      "linda problem",
+      "проблема линды",
+      "задача про линду",
+      "oshibka konyunktsii",
+      "oshibka koniunktsii"
+     ],
+     "s": 0.00389,
+     "en": "Conjunction fallacy"
+    },
+    {
+     "c": "Ошибка рамки",
+     "a": [
+      "framing effect",
+      "эффект фрейминга",
+      "фрейминг",
+      "framing bias",
+      "oshibka ramki"
+     ],
+     "s": 0.00292,
+     "en": "Framing effect"
+    },
+    {
+     "c": "Эффект Лейк-Вобегон",
+     "a": [
+      "lake wobegon effect",
+      "лейк вобегон",
+      "эффект озера вобегон",
+      "illusory superiority",
+      "иллюзорное превосходство",
+      "effekt leyk-vobegon"
+     ],
+     "s": 0.00292,
+     "en": "Lake Wobegon effect"
+    },
+    {
+     "c": "Парадокс воронов",
+     "a": [
+      "raven paradox",
+      "парадокс гемпеля",
+      "hempel's paradox",
+      "парадокс чёрных воронов",
+      "paradoks voronov"
+     ],
+     "s": 0.00146,
+     "en": "Raven paradox"
+    },
+    {
+     "c": "Парадокс точности",
+     "a": [
+      "accuracy paradox",
+      "парадокс accuracy",
+      "paradoks tochnosti"
+     ],
+     "s": 0.00195,
+     "en": "Accuracy paradox"
+    },
+    {
+     "c": "Парадокс дружбы",
+     "a": [
+      "friendship paradox",
+      "парадокс друзей",
+      "paradoks druzhby",
+      "paradoks druzhbiy",
+      "paradoks druzhbyy"
+     ],
+     "s": 0.00146,
+     "en": "Friendship paradox"
+    },
+    {
+     "c": "Парадокс инспекции",
+     "a": [
+      "inspection paradox",
+      "парадокс осмотра",
+      "парадокс ожидания автобуса",
+      "waiting time paradox",
+      "парадокс времени ожидания",
+      "paradoks inspektsii"
+     ],
+     "s": 0.000974,
+     "en": "Inspection paradox"
+    },
+    {
+     "c": "Смещение отсутствия ответов",
+     "a": [
+      "non-response bias",
+      "nonresponse bias",
+      "смещение неответов",
+      "ошибка неответов",
+      "смещение из-за отказов",
+      "smeshcheniye otsutstviya otvetov",
+      "smeschenie otsutstviia otvetov"
+     ],
+     "s": 0.00292,
+     "en": "Non-response bias"
+    },
+    {
+     "c": "Смещение воспоминаний",
+     "a": [
+      "recall bias",
+      "ошибка припоминания",
+      "смещение припоминания",
+      "smeshcheniye vospominany",
+      "smeschenie vospominany",
+      "smeshcheniye vospominaniy",
+      "smeshcheniye vospominanyy"
+     ],
+     "s": 0.00195,
+     "en": "Recall bias"
+    },
+    {
+     "c": "Смещение бессмертного времени",
+     "a": [
+      "immortal time bias",
+      "immortal time",
+      "smeshcheniye bessmertnogo vremeni",
+      "smeschenie bessmertnogo vremeni"
+     ],
+     "s": 0.000584,
+     "en": "Immortal time bias"
+    },
+    {
+     "c": "Смещение коллайдера",
+     "a": [
+      "collider bias",
+      "collider",
+      "коллайдер",
+      "смещение по коллайдеру",
+      "explaining away",
+      "smeshcheniye kollaydera",
+      "smeschenie kollaydera"
+     ],
+     "s": 0.00117,
+     "en": "Collider bias"
+    },
+    {
+     "c": "Выборочный отбор фактов",
+     "a": [
+      "cherry picking",
+      "черри пикинг",
+      "подгонка фактов",
+      "выбор удобных данных",
+      "выбирание удобных фактов",
+      "vyborochny otbor faktov",
+      "vyborochniy otbor faktov",
+      "vyborochnyy otbor faktov"
+     ],
+     "s": 0.0146,
+     "en": "Cherry picking"
+    },
+    {
+     "c": "Проблема множественных сравнений",
+     "a": [
+      "multiple comparisons problem",
+      "multiple comparisons",
+      "множественное сравнение",
+      "множественные сравнения",
+      "multiple testing",
+      "problema mnozhestvennykh sravneny",
+      "problema mnozhestvennyh sravneny",
+      "problema mnozhestvennykh sravneniy",
+      "problema mnozhestvennykh sravnenyy"
+     ],
+     "s": 0.00487,
+     "en": "Multiple comparisons problem"
+    },
+    {
+     "c": "Ошибка средних",
+     "a": [
+      "flaw of averages",
+      "ошибка среднего",
+      "fallacy of averages",
+      "заблуждение о среднем",
+      "oshibka srednikh",
+      "oshibka srednih"
+     ],
+     "s": 0.000974,
+     "en": "Flaw of averages"
+    },
+    {
+     "c": "Фундаментальная ошибка атрибуции",
+     "a": [
+      "fundamental attribution error",
+      "ошибка атрибуции",
+      "correspondence bias",
+      "attribution error",
+      "fundamentalnaya oshibka atributsii",
+      "fundamentalnaia oshibka atributsii"
+     ],
+     "s": 0.00292,
+     "en": "Fundamental attribution error"
+    },
+    {
+     "c": "Смещение из-за выбывания",
+     "a": [
+      "attrition bias",
+      "смещение отсева",
+      "смещение из-за потерь участников",
+      "smeshcheniye iz-za vybyvaniya",
+      "smeschenie iz-za vybyvaniia"
+     ],
+     "s": 0.00117,
+     "en": "Attrition bias"
+    },
+    {
+     "c": "Смещение обнаружения",
+     "a": [
+      "detection bias",
+      "surveillance bias",
+      "смещение наблюдения",
+      "smeshcheniye obnaruzheniya",
+      "smeschenie obnaruzheniia"
+     ],
+     "s": 0.000974,
+     "en": "Detection bias"
+    }
+   ],
+   "reject": [
+    "ноль гипотеза",
+    "null hypothesis",
+    "p value",
+    "p-значение",
+    "доверительный интервал",
+    "confidence interval",
+    "нормальное распределение",
+    "central limit theorem",
+    "закон больших чисел",
+    "law of large numbers",
+    "bayes theorem",
+    "теорема байеса",
+    "bias",
+    "смещение",
+    "парадокс",
+    "overfitting",
+    "переобучение",
+    "paradox"
+   ],
+   "golden": {
+    "c": "Эффект Уилла Роджерса",
+    "why": "перенос одного элемента из одной группы в другую поднимает среднее в обеих группах; название пошло от шутки, что когда переселенцы из Оклахомы уехали в Калифорнию, они подняли средний уровень интеллекта в обоих штатах"
+   },
+   "judgeHint": "Засчитывать названные статистические смещения, парадоксы и ошибки рассуждения, в том числе когнитивные искажения, которые касаются данных и вероятностей (ошибка выжившего, парадокс Симпсона, ошибка игрока). Одно явление под разными названиями считается одним ответом. Общие слова («смещение», «парадокс»), обычные понятия статистики (p-значение, доверительный интервал) и проблемы моделей (переобучение) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ноль гипотеза": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "null hypothesis": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "p value": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "p-значение": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "доверительный интервал": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "confidence interval": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "нормальное распределение": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "central limit theorem": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "закон больших чисел": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "law of large numbers": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "bayes theorem": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "теорема байеса": "это понятие статистики, а не смещение, парадокс или ошибка рассуждения",
+    "bias": "нужно назвать конкретное смещение",
+    "смещение": "нужно назвать конкретное смещение",
+    "парадокс": "нужно назвать конкретный парадокс",
+    "overfitting": "это проблема модели, а не статистическое смещение",
+    "переобучение": "это проблема модели, а не статистическое смещение"
+   },
+   "en": {
+    "text": "Name a statistical bias, paradox or fallacy",
+    "note": "Like survivorship bias",
+    "hint": "Count named statistical biases, paradoxes and fallacies, including cognitive biases that concern data and probability (survivorship bias, Simpson's paradox, gambler's fallacy). One phenomenon under different names is one answer. The bare words bias and paradox, ordinary statistics concepts (p-value, confidence interval) and modelling issues (overfitting) do not count. Russian and English names count the same.",
+    "golden": "moving an observation from one group to another raises the average of both groups; it is named after the joke that when the Okies left Oklahoma for California, they raised the average intelligence of both states",
+    "rejectWhy": {
+     "ноль гипотеза": "a statistical concept, not a bias, paradox or fallacy",
+     "null hypothesis": "a statistical concept, not a bias, paradox or fallacy",
+     "p value": "a statistical concept, not a bias, paradox or fallacy",
+     "p-значение": "a statistical concept, not a bias, paradox or fallacy",
+     "доверительный интервал": "a statistical concept, not a bias, paradox or fallacy",
+     "confidence interval": "a statistical concept, not a bias, paradox or fallacy",
+     "нормальное распределение": "a statistical concept, not a bias, paradox or fallacy",
+     "central limit theorem": "a statistical concept, not a bias, paradox or fallacy",
+     "закон больших чисел": "a statistical concept, not a bias, paradox or fallacy",
+     "law of large numbers": "a statistical concept, not a bias, paradox or fallacy",
+     "bayes theorem": "a statistical concept, not a bias, paradox or fallacy",
+     "теорема байеса": "a statistical concept, not a bias, paradox or fallacy",
+     "bias": "name a specific bias",
+     "paradox": "name a specific paradox",
+     "overfitting": "a modelling issue, not a statistical bias"
+    }
+   }
+  },
+  {
+   "id": "i7r4",
+   "text": "Назовите менеджер пакетов",
+   "note": "Для языка или ОС, как pip или apt",
+   "strip": [
+    "менеджер пакетов",
+    "менеджер",
+    "пакетный менеджер",
+    "package manager",
+    "manager",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "pip",
+     "a": [
+      "пип",
+      "pip3",
+      "pip install",
+      "питон пип",
+      "pypi pip"
+     ],
+     "s": 0.2,
+     "en": "pip"
+    },
+    {
+     "c": "npm",
+     "a": [
+      "нпм",
+      "node package manager",
+      "энпиэм",
+      "npm install"
+     ],
+     "s": 0.2,
+     "en": "npm"
+    },
+    {
+     "c": "apt",
+     "a": [
+      "апт",
+      "apt-get",
+      "aptitude",
+      "аптитьюд",
+      "апт гет",
+      "dpkg apt"
+     ],
+     "s": 0.12,
+     "en": "apt"
+    },
+    {
+     "c": "Homebrew",
+     "a": [
+      "brew",
+      "хомбрю",
+      "хомбрю брю",
+      "брю"
+     ],
+     "s": 0.06,
+     "en": "Homebrew"
+    },
+    {
+     "c": "yarn",
+     "a": [
+      "ярн",
+      "yarn classic",
+      "yarn berry",
+      "iarn"
+     ],
+     "s": 0.035,
+     "en": "yarn"
+    },
+    {
+     "c": "pnpm",
+     "a": [
+      "пнпм",
+      "пэнпм",
+      "p npm"
+     ],
+     "s": 0.025,
+     "en": "pnpm"
+    },
+    {
+     "c": "Maven",
+     "a": [
+      "мавен",
+      "апач мавен",
+      "apache maven",
+      "мейвен"
+     ],
+     "s": 0.02,
+     "en": "Maven"
+    },
+    {
+     "c": "Cargo",
+     "a": [
+      "карго",
+      "rust cargo"
+     ],
+     "s": 0.02,
+     "en": "Cargo"
+    },
+    {
+     "c": "conda",
+     "a": [
+      "конда",
+      "anaconda",
+      "анаконда",
+      "miniconda",
+      "миниконда"
+     ],
+     "s": 0.02,
+     "en": "conda"
+    },
+    {
+     "c": "Gradle",
+     "a": [
+      "грейдл",
+      "градл",
+      "gradle build"
+     ],
+     "s": 0.015,
+     "en": "Gradle"
+    },
+    {
+     "c": "NuGet",
+     "a": [
+      "нугет",
+      "нью гет"
+     ],
+     "s": 0.015,
+     "en": "NuGet"
+    },
+    {
+     "c": "Composer",
+     "a": [
+      "композер",
+      "php composer"
+     ],
+     "s": 0.012,
+     "en": "Composer"
+    },
+    {
+     "c": "yum",
+     "a": [
+      "ям",
+      "yellowdog updater modified",
+      "ium"
+     ],
+     "s": 0.01,
+     "en": "yum"
+    },
+    {
+     "c": "dnf",
+     "a": [
+      "днф",
+      "dandified yum"
+     ],
+     "s": 0.01,
+     "en": "dnf"
+    },
+    {
+     "c": "pacman",
+     "a": [
+      "пакман",
+      "пэкмэн",
+      "арч пакман"
+     ],
+     "s": 0.01,
+     "en": "pacman"
+    },
+    {
+     "c": "Chocolatey",
+     "a": [
+      "чоколати",
+      "шоколати",
+      "choco",
+      "чоко",
+      "шоколатей"
+     ],
+     "s": 0.01,
+     "en": "Chocolatey"
+    },
+    {
+     "c": "winget",
+     "a": [
+      "виндовс пакетный менеджер",
+      "windows package manager",
+      "винджет",
+      "винджит"
+     ],
+     "s": 0.008,
+     "en": "winget"
+    },
+    {
+     "c": "snap",
+     "a": [
+      "снап",
+      "snapcraft",
+      "snapd"
+     ],
+     "s": 0.008,
+     "en": "snap"
+    },
+    {
+     "c": "Flatpak",
+     "a": [
+      "флэтпак",
+      "флатпак"
+     ],
+     "s": 0.006,
+     "en": "Flatpak"
+    },
+    {
+     "c": "Poetry",
+     "a": [
+      "поэтри",
+      "пётри",
+      "python poetry",
+      "poetriy",
+      "poetryy"
+     ],
+     "s": 0.008,
+     "en": "Poetry"
+    },
+    {
+     "c": "uv",
+     "a": [
+      "юви",
+      "астральный uv",
+      "astral uv"
+     ],
+     "s": 0.006,
+     "en": "uv"
+    },
+    {
+     "c": "pipenv",
+     "a": [
+      "пайпенв",
+      "пипенв"
+     ],
+     "s": 0.004,
+     "en": "pipenv"
+    },
+    {
+     "c": "RubyGems",
+     "a": [
+      "gem",
+      "джем",
+      "гем",
+      "руби гемс",
+      "gem install"
+     ],
+     "s": 0.008,
+     "en": "RubyGems"
+    },
+    {
+     "c": "Bundler",
+     "a": [
+      "бандлер",
+      "ruby bundler"
+     ],
+     "s": 0.004,
+     "en": "Bundler"
+    },
+    {
+     "c": "rpm",
+     "a": [
+      "рпм",
+      "red hat package manager"
+     ],
+     "s": 0.006,
+     "en": "rpm"
+    },
+    {
+     "c": "dpkg",
+     "a": [
+      "дпкг",
+      "debian package"
+     ],
+     "s": 0.005,
+     "en": "dpkg"
+    },
+    {
+     "c": "zypper",
+     "a": [
+      "зиппер",
+      "зиппер opensuse"
+     ],
+     "s": 0.003,
+     "en": "zypper"
+    },
+    {
+     "c": "apk",
+     "a": [
+      "апк",
+      "alpine apk",
+      "apk add",
+      "alpine package keeper"
+     ],
+     "s": 0.004,
+     "en": "apk"
+    },
+    {
+     "c": "Scoop",
+     "a": [
+      "скуп",
+      "scoop installer"
+     ],
+     "s": 0.003,
+     "en": "Scoop"
+    },
+    {
+     "c": "MacPorts",
+     "a": [
+      "макпортс",
+      "mac ports",
+      "port"
+     ],
+     "s": 0.003,
+     "en": "MacPorts"
+    },
+    {
+     "c": "CocoaPods",
+     "a": [
+      "кокоа подс",
+      "какао подс",
+      "pods",
+      "pod"
+     ],
+     "s": 0.004,
+     "en": "CocoaPods"
+    },
+    {
+     "c": "Swift Package Manager",
+     "a": [
+      "spm",
+      "swift pm",
+      "свифт пакет менеджер",
+      "свифт пэкэдж менеджер"
+     ],
+     "s": 0.004,
+     "en": "Swift Package Manager"
+    },
+    {
+     "c": "Carthage",
+     "a": [
+      "картаж",
+      "картэйдж"
+     ],
+     "s": 0.002,
+     "en": "Carthage"
+    },
+    {
+     "c": "Helm",
+     "a": [
+      "хелм",
+      "helm charts",
+      "helm chart",
+      "кубернетес helm",
+      "kubernetes helm"
+     ],
+     "s": 0.004,
+     "en": "Helm"
+    },
+    {
+     "c": "vcpkg",
+     "a": [
+      "вcpkg",
+      "ви си пи кей джи",
+      "вкпкг"
+     ],
+     "s": 0.003,
+     "en": "vcpkg"
+    },
+    {
+     "c": "Conan",
+     "a": [
+      "конан",
+      "conan c++"
+     ],
+     "s": 0.003,
+     "en": "Conan"
+    },
+    {
+     "c": "Nix",
+     "a": [
+      "никс",
+      "nixpkgs",
+      "nix package manager",
+      "nix-env",
+      "nixos package manager"
+     ],
+     "s": 0.0015,
+     "en": "Nix"
+    },
+    {
+     "c": "Guix",
+     "a": [
+      "гикс",
+      "gnu guix",
+      "гуикс"
+     ],
+     "s": 0.0012,
+     "en": "Guix"
+    },
+    {
+     "c": "Portage",
+     "a": [
+      "emerge",
+      "эмердж",
+      "портаж",
+      "gentoo portage"
+     ],
+     "s": 0.002,
+     "en": "Portage"
+    },
+    {
+     "c": "pkg",
+     "a": [
+      "пкг",
+      "freebsd pkg",
+      "pkg-ng",
+      "pkgng"
+     ],
+     "s": 0.003,
+     "en": "pkg"
+    },
+    {
+     "c": "pkgsrc",
+     "a": [
+      "пкгсрц",
+      "netbsd pkgsrc"
+     ],
+     "s": 0.0006,
+     "en": "pkgsrc"
+    },
+    {
+     "c": "Bower",
+     "a": [
+      "бауэр",
+      "баоэр",
+      "бовер"
+     ],
+     "s": 0.002,
+     "en": "Bower"
+    },
+    {
+     "c": "CPAN",
+     "a": [
+      "сипан",
+      "perl cpan"
+     ],
+     "s": 0.0015,
+     "en": "CPAN"
+    },
+    {
+     "c": "LuaRocks",
+     "a": [
+      "луарокс",
+      "lua rocks"
+     ],
+     "s": 0.0015,
+     "en": "LuaRocks"
+    },
+    {
+     "c": "Cabal",
+     "a": [
+      "кабал",
+      "haskell cabal"
+     ],
+     "s": 0.0015,
+     "en": "Cabal"
+    },
+    {
+     "c": "Stack",
+     "a": [
+      "haskell stack",
+      "стек haskell"
+     ],
+     "s": 0.0006,
+     "en": "Haskell Stack"
+    },
+    {
+     "c": "opam",
+     "a": [
+      "опам",
+      "ocaml opam"
+     ],
+     "s": 0.0008,
+     "en": "opam"
+    },
+    {
+     "c": "Hex",
+     "a": [
+      "hex pm",
+      "хекс",
+      "mix hex",
+      "elixir hex"
+     ],
+     "s": 0.0008,
+     "en": "Hex"
+    },
+    {
+     "c": "Mix",
+     "a": [
+      "микс",
+      "elixir mix"
+     ],
+     "s": 0.0008,
+     "en": "Mix"
+    },
+    {
+     "c": "pub",
+     "a": [
+      "pub dev",
+      "паб",
+      "dart pub",
+      "flutter pub"
+     ],
+     "s": 0.002,
+     "en": "pub"
+    },
+    {
+     "c": "Leiningen",
+     "a": [
+      "лейнинген",
+      "lein",
+      "clojure leiningen"
+     ],
+     "s": 0.0008,
+     "en": "Leiningen"
+    },
+    {
+     "c": "mamba",
+     "a": [
+      "мамба",
+      "micromamba",
+      "мицромамба"
+     ],
+     "s": 0.0015,
+     "en": "mamba"
+    },
+    {
+     "c": "Spack",
+     "a": [
+      "спэк",
+      "спак"
+     ],
+     "s": 0.0006,
+     "en": "Spack"
+    },
+    {
+     "c": "pipx",
+     "a": [
+      "пайпикс",
+      "пипикс"
+     ],
+     "s": 0.0015,
+     "en": "pipx"
+    },
+    {
+     "c": "easy_install",
+     "a": [
+      "изи инсталл",
+      "easyinstall",
+      "setuptools easy_install"
+     ],
+     "s": 0.001,
+     "en": "easy_install"
+    },
+    {
+     "c": "Paket",
+     "a": [
+      "пакет",
+      "паккет",
+      "f# paket"
+     ],
+     "s": 0.0006,
+     "en": "Paket"
+    },
+    {
+     "c": "Nimble",
+     "a": [
+      "нимбл",
+      "nim nimble"
+     ],
+     "s": 0.0006,
+     "en": "Nimble"
+    },
+    {
+     "c": "DUB",
+     "a": [
+      "дуб",
+      "d dub",
+      "dlang dub",
+      "dub package manager"
+     ],
+     "s": 0.0005,
+     "en": "DUB"
+    },
+    {
+     "c": "Julia Pkg",
+     "a": [
+      "pkg julia",
+      "julia package manager",
+      "джулия pkg",
+      "пакетный менеджер julia"
+     ],
+     "s": 0.0008,
+     "en": "Julia Pkg"
+    },
+    {
+     "c": "Go modules",
+     "a": [
+      "go mod",
+      "гомод",
+      "go get",
+      "го модули",
+      "gomod"
+     ],
+     "s": 0.006,
+     "en": "Go modules"
+    },
+    {
+     "c": "Bun",
+     "a": [
+      "бан",
+      "bun install",
+      "bun pm"
+     ],
+     "s": 0.0015,
+     "en": "Bun"
+    },
+    {
+     "c": "Deno",
+     "a": [
+      "дено",
+      "deno install"
+     ],
+     "s": 0.0008,
+     "en": "Deno"
+    },
+    {
+     "c": "XBPS",
+     "a": [
+      "xbps install",
+      "void xbps"
+     ],
+     "s": 0.0004,
+     "en": "XBPS"
+    },
+    {
+     "c": "slackpkg",
+     "a": [
+      "слакпкг",
+      "slackware pkgtool",
+      "pkgtool"
+     ],
+     "s": 0.0004,
+     "en": "slackpkg"
+    },
+    {
+     "c": "opkg",
+     "a": [
+      "опкг",
+      "openwrt opkg"
+     ],
+     "s": 0.0004,
+     "en": "opkg"
+    },
+    {
+     "c": "Pamac",
+     "a": [
+      "памак",
+      "manjaro pamac"
+     ],
+     "s": 0.0004,
+     "en": "Pamac"
+    },
+    {
+     "c": "Ivy",
+     "a": [
+      "апач айви",
+      "apache ivy",
+      "айви",
+      "iviy",
+      "ivyy"
+     ],
+     "s": 0.0004,
+     "en": "Ivy"
+    }
+   ],
+   "reject": [
+    "pypi",
+    "npmjs",
+    "docker",
+    "git",
+    "github",
+    "webpack",
+    "nodejs",
+    "node",
+    "make",
+    "cmake",
+    "apt store",
+    "app store",
+    "google play",
+    "rustup",
+    "nvm",
+    "pyenv",
+    "менеджер пакетов",
+    "package manager"
+   ],
+   "golden": {
+    "c": "Nix",
+    "why": "его в 2003 году создал Эльсо Долстра, а его диссертация называлась «Чисто функциональная модель развёртывания ПО»; Nix называют чисто функциональным менеджером пакетов"
+   },
+   "judgeHint": "Засчитывать менеджеры пакетов и зависимостей для языков (pip, npm, Cargo), операционных систем (apt, dnf, pacman, Homebrew) и платформ (Helm); Maven и Gradle тоже, как менеджеры зависимостей Java. Вариации одного инструмента (apt и apt-get; conda и miniconda) считаются одним ответом. Репозитории (PyPI), магазины приложений, менеджеры версий (nvm, pyenv), контейнеры (Docker), системы сборки (CMake) и системы контроля версий не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "pypi": "это репозиторий пакетов, а не менеджер",
+    "npmjs": "это репозиторий пакетов, а не менеджер",
+    "docker": "это платформа контейнеров, а не менеджер пакетов",
+    "git": "это система контроля версий, а не менеджер пакетов",
+    "github": "это хостинг кода, а не менеджер пакетов",
+    "webpack": "это сборщик, а не менеджер пакетов",
+    "nodejs": "это среда выполнения, а не менеджер пакетов",
+    "node": "это среда выполнения, а не менеджер пакетов",
+    "make": "это система сборки, а не менеджер пакетов",
+    "cmake": "это система сборки, а не менеджер пакетов",
+    "apt store": "нужно назвать менеджер, а не магазин",
+    "app store": "это магазин приложений, а не менеджер пакетов",
+    "google play": "это магазин приложений, а не менеджер пакетов",
+    "rustup": "это установщик набора инструментов, а не менеджер пакетов",
+    "nvm": "это менеджер версий Node, а не менеджер пакетов",
+    "pyenv": "это менеджер версий Python, а не менеджер пакетов",
+    "менеджер пакетов": "нужно назвать конкретный менеджер"
+   },
+   "en": {
+    "text": "Name a package manager",
+    "note": "For a language or an OS, like pip or apt",
+    "hint": "Count package and dependency managers for languages (pip, npm, Cargo), operating systems (apt, dnf, pacman, Homebrew) and platforms (Helm); Maven and Gradle count too, as Java dependency managers. Variants of one tool (apt and apt-get; conda and miniconda) are one answer. Repositories (PyPI), app stores, version managers (nvm, pyenv), containers (Docker), build systems (CMake) and version control systems do not count. Russian and English names count the same.",
+    "golden": "Eelco Dolstra developed it in 2003, and his thesis was titled The Purely Functional Software Deployment Model; Nix is called a purely functional package manager",
+    "rejectWhy": {
+     "pypi": "a package repository, not a manager",
+     "npmjs": "a package repository, not a manager",
+     "docker": "a container platform, not a package manager",
+     "git": "a version control system, not a package manager",
+     "github": "a code hosting site, not a package manager",
+     "webpack": "a bundler, not a package manager",
+     "nodejs": "a runtime, not a package manager",
+     "node": "a runtime, not a package manager",
+     "make": "a build tool, not a package manager",
+     "cmake": "a build tool, not a package manager",
+     "apt store": "a store, not a manager",
+     "app store": "an app store, not a package manager",
+     "google play": "an app store, not a package manager",
+     "rustup": "a toolchain installer, not a package manager",
+     "nvm": "a Node version manager, not a package manager",
+     "pyenv": "a Python version manager, not a package manager",
+     "package manager": "name a specific manager"
+    }
+   }
+  },
+  {
+   "id": "i7r5",
+   "text": "Назовите поисковую систему",
+   "note": "Любой страны, живую или закрытую",
+   "strip": [
+    "поисковая система",
+    "поисковик",
+    "поиск",
+    "search engine",
+    "search",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Google",
+     "a": [
+      "гугл",
+      "гугль",
+      "google search",
+      "гугл поиск"
+     ],
+     "s": 0.28,
+     "en": "Google"
+    },
+    {
+     "c": "Яндекс",
+     "a": [
+      "yandex",
+      "яндекс поиск",
+      "яндекс.поиск",
+      "яндех",
+      "yandex search",
+      "yandeks",
+      "iandeks",
+      "iandex"
+     ],
+     "s": 0.15,
+     "en": "Yandex"
+    },
+    {
+     "c": "Bing",
+     "a": [
+      "бинг",
+      "microsoft bing",
+      "майкрософт бинг",
+      "msn search"
+     ],
+     "s": 0.07,
+     "en": "Bing"
+    },
+    {
+     "c": "DuckDuckGo",
+     "a": [
+      "дакдакго",
+      "дак дак го",
+      "ddg",
+      "duck duck go",
+      "утка"
+     ],
+     "s": 0.05,
+     "en": "DuckDuckGo"
+    },
+    {
+     "c": "Yahoo",
+     "a": [
+      "яху",
+      "yahoo search",
+      "iahoo"
+     ],
+     "s": 0.05,
+     "en": "Yahoo"
+    },
+    {
+     "c": "Baidu",
+     "a": [
+      "байду",
+      "baidu search"
+     ],
+     "s": 0.025,
+     "en": "Baidu"
+    },
+    {
+     "c": "Mail.ru",
+     "a": [
+      "майл ру",
+      "поиск mail.ru",
+      "mail ru",
+      "поиск майл ру",
+      "майл.ру"
+     ],
+     "s": 0.02,
+     "en": "Mail.ru"
+    },
+    {
+     "c": "Rambler",
+     "a": [
+      "рамблер",
+      "rambler.ru",
+      "рамблер поиск"
+     ],
+     "s": 0.02,
+     "en": "Rambler"
+    },
+    {
+     "c": "AltaVista",
+     "a": [
+      "альтависта",
+      "alta vista",
+      "альта виста"
+     ],
+     "s": 0.015,
+     "en": "AltaVista"
+    },
+    {
+     "c": "Ask Jeeves",
+     "a": [
+      "ask.com",
+      "джевс",
+      "jeeves",
+      "ask",
+      "аск",
+      "аск джівс",
+      "ask джинс"
+     ],
+     "s": 0.012,
+     "en": "Ask Jeeves"
+    },
+    {
+     "c": "Ecosia",
+     "a": [
+      "экозия",
+      "экосия"
+     ],
+     "s": 0.012,
+     "en": "Ecosia"
+    },
+    {
+     "c": "Brave Search",
+     "a": [
+      "brave",
+      "брейв",
+      "бравый поиск"
+     ],
+     "s": 0.008,
+     "en": "Brave Search"
+    },
+    {
+     "c": "Lycos",
+     "a": [
+      "лайкос",
+      "лукос"
+     ],
+     "s": 0.008,
+     "en": "Lycos"
+    },
+    {
+     "c": "Aport",
+     "a": [
+      "апорт",
+      "апорт.ру",
+      "aport.ru"
+     ],
+     "s": 0.008,
+     "en": "Aport"
+    },
+    {
+     "c": "Gigablast",
+     "a": [
+      "гигабласт"
+     ],
+     "s": 0.001,
+     "en": "Gigablast"
+    },
+    {
+     "c": "Naver",
+     "a": [
+      "навер"
+     ],
+     "s": 0.006,
+     "en": "Naver"
+    },
+    {
+     "c": "Seznam",
+     "a": [
+      "сезнам",
+      "seznam.cz"
+     ],
+     "s": 0.004,
+     "en": "Seznam"
+    },
+    {
+     "c": "Sogou",
+     "a": [
+      "согоу"
+     ],
+     "s": 0.004,
+     "en": "Sogou"
+    },
+    {
+     "c": "Startpage",
+     "a": [
+      "старт пейдж",
+      "стартпейдж",
+      "ixquick",
+      "иксквик"
+     ],
+     "s": 0.004,
+     "en": "Startpage"
+    },
+    {
+     "c": "Qwant",
+     "a": [
+      "квант",
+      "куонт",
+      "qwant search"
+     ],
+     "s": 0.004,
+     "en": "Qwant"
+    },
+    {
+     "c": "Kagi",
+     "a": [
+      "каги"
+     ],
+     "s": 0.002,
+     "en": "Kagi"
+    },
+    {
+     "c": "Searx",
+     "a": [
+      "searxng",
+      "сеарх",
+      "сеаркс"
+     ],
+     "s": 0.0015,
+     "en": "SearX"
+    },
+    {
+     "c": "Excite",
+     "a": [
+      "эксайт"
+     ],
+     "s": 0.004,
+     "en": "Excite"
+    },
+    {
+     "c": "Infoseek",
+     "a": [
+      "инфосик"
+     ],
+     "s": 0.003,
+     "en": "Infoseek"
+    },
+    {
+     "c": "HotBot",
+     "a": [
+      "хотбот",
+      "хот бот",
+      "hot bot"
+     ],
+     "s": 0.004,
+     "en": "HotBot"
+    },
+    {
+     "c": "WebCrawler",
+     "a": [
+      "вебкроулер",
+      "веб кроулер",
+      "web crawler",
+      "веб краулер"
+     ],
+     "s": 0.004,
+     "en": "WebCrawler"
+    },
+    {
+     "c": "Dogpile",
+     "a": [
+      "догпайл",
+      "дог пайл"
+     ],
+     "s": 0.003,
+     "en": "Dogpile"
+    },
+    {
+     "c": "Archie",
+     "a": [
+      "арчи",
+      "archie search",
+      "archie fpt"
+     ],
+     "s": 0.001,
+     "en": "Archie"
+    },
+    {
+     "c": "Veronica",
+     "a": [
+      "вероника",
+      "veronica search",
+      "veronica gopher"
+     ],
+     "s": 0.0015,
+     "en": "Veronica"
+    },
+    {
+     "c": "Jughead",
+     "a": [
+      "джагхед",
+      "джагхэд"
+     ],
+     "s": 0.0008,
+     "en": "Jughead"
+    },
+    {
+     "c": "Magellan",
+     "a": [
+      "магеллан",
+      "magellan search"
+     ],
+     "s": 0.0008,
+     "en": "Magellan"
+    },
+    {
+     "c": "Northern Light",
+     "a": [
+      "northernlight",
+      "нозерн лайт",
+      "северное сияние"
+     ],
+     "s": 0.001,
+     "en": "Northern Light"
+    },
+    {
+     "c": "Inktomi",
+     "a": [
+      "инктоми"
+     ],
+     "s": 0.0012,
+     "en": "Inktomi"
+    },
+    {
+     "c": "AlltheWeb",
+     "a": [
+      "all the web",
+      "альтвеб",
+      "all the web.com"
+     ],
+     "s": 0.001,
+     "en": "AlltheWeb"
+    },
+    {
+     "c": "Yippy",
+     "a": [
+      "иппи",
+      "yippy.com",
+      "yippiy",
+      "yippyy"
+     ],
+     "s": 0.0006,
+     "en": "Yippy"
+    },
+    {
+     "c": "Metacrawler",
+     "a": [
+      "метакроулер",
+      "meta crawler"
+     ],
+     "s": 0.0008,
+     "en": "MetaCrawler"
+    },
+    {
+     "c": "Perplexity",
+     "a": [
+      "перплексити",
+      "perplexity ai",
+      "перплексия",
+      "perplexitiy",
+      "perplexityy"
+     ],
+     "s": 0.015,
+     "en": "Perplexity"
+    },
+    {
+     "c": "Neeva",
+     "a": [
+      "нива",
+      "нева"
+     ],
+     "s": 0.0015,
+     "en": "Neeva"
+    },
+    {
+     "c": "You.com",
+     "a": [
+      "you com",
+      "ю ком",
+      "you.com search",
+      "eu.com"
+     ],
+     "s": 0.002,
+     "en": "You.com"
+    },
+    {
+     "c": "Mojeek",
+     "a": [
+      "моджик"
+     ],
+     "s": 0.001,
+     "en": "Mojeek"
+    },
+    {
+     "c": "Yacy",
+     "a": [
+      "яси",
+      "ясы",
+      "yacy.net",
+      "iacy",
+      "yaciy",
+      "yacyy"
+     ],
+     "s": 0.001,
+     "en": "YaCy"
+    },
+    {
+     "c": "Swisscows",
+     "a": [
+      "свисскаус",
+      "свиcc коус"
+     ],
+     "s": 0.0008,
+     "en": "Swisscows"
+    },
+    {
+     "c": "Google Scholar",
+     "a": [
+      "гугл академия",
+      "google академия",
+      "гугл скуляр",
+      "google academia"
+     ],
+     "s": 0.003,
+     "en": "Google Scholar"
+    },
+    {
+     "c": "Nigma",
+     "a": [
+      "нигма",
+      "нигма.рус",
+      "nigma.ru"
+     ],
+     "s": 0.002,
+     "en": "Nigma"
+    },
+    {
+     "c": "Gogo.ru",
+     "a": [
+      "гого",
+      "гого.ру",
+      "gogo"
+     ],
+     "s": 0.0015,
+     "en": "Gogo.ru"
+    },
+    {
+     "c": "Спутник",
+     "a": [
+      "sputnik",
+      "спутник поиск",
+      "поиск спутник",
+      "sputnik search"
+     ],
+     "s": 0.002,
+     "en": "Sputnik"
+    },
+    {
+     "c": "Meta.ua",
+     "a": [
+      "мета",
+      "мета юа",
+      "meta ua",
+      "meta"
+     ],
+     "s": 0.0008,
+     "en": "Meta.ua"
+    },
+    {
+     "c": "Sapo",
+     "a": [
+      "сапо",
+      "sapo.pt"
+     ],
+     "s": 0.0004,
+     "en": "SAPO"
+    },
+    {
+     "c": "Daum",
+     "a": [
+      "дам",
+      "даум"
+     ],
+     "s": 0.0006,
+     "en": "Daum"
+    },
+    {
+     "c": "Coc Coc",
+     "a": [
+      "кок кок",
+      "коккок",
+      "coccoc",
+      "c c",
+      "cốc cốc"
+     ],
+     "s": 0.0008,
+     "en": "Cốc Cốc"
+    },
+    {
+     "c": "Yahoo Japan",
+     "a": [
+      "ядзу",
+      "iahoo japan"
+     ],
+     "s": 0.0004,
+     "en": "Yahoo Japan"
+    },
+    {
+     "c": "Goo",
+     "a": [
+      "гу"
+     ],
+     "s": 0.0004,
+     "en": "Goo"
+    },
+    {
+     "c": "Walla",
+     "a": [
+      "валла"
+     ],
+     "s": 0.0003,
+     "en": "Walla"
+    },
+    {
+     "c": "Cuil",
+     "a": [
+      "куил",
+      "cuil search"
+     ],
+     "s": 0.0012,
+     "en": "Cuil"
+    },
+    {
+     "c": "Powerset",
+     "a": [
+      "пауэрсет"
+     ],
+     "s": 0.0004,
+     "en": "Powerset"
+    },
+    {
+     "c": "Blekko",
+     "a": [
+      "блекко"
+     ],
+     "s": 0.0006,
+     "en": "Blekko"
+    },
+    {
+     "c": "Lilo",
+     "a": [
+      "лило"
+     ],
+     "s": 0.0004,
+     "en": "Lilo"
+    },
+    {
+     "c": "Teoma",
+     "a": [
+      "теома"
+     ],
+     "s": 0.001,
+     "en": "Teoma"
+    },
+    {
+     "c": "GoTo.com",
+     "a": [
+      "goto",
+      "гоуту",
+      "overture",
+      "овертюр"
+     ],
+     "s": 0.0008,
+     "en": "GoTo.com"
+    },
+    {
+     "c": "LookSmart",
+     "a": [
+      "лукс март",
+      "лукссмарт"
+     ],
+     "s": 0.0008,
+     "en": "LookSmart"
+    },
+    {
+     "c": "AOL Search",
+     "a": [
+      "aol",
+      "аол",
+      "ауэл"
+     ],
+     "s": 0.003,
+     "en": "AOL Search"
+    },
+    {
+     "c": "Mamma",
+     "a": [
+      "mamma.com",
+      "мамма"
+     ],
+     "s": 0.0006,
+     "en": "Mamma"
+    },
+    {
+     "c": "Phind",
+     "a": [
+      "финд"
+     ],
+     "s": 0.0008,
+     "en": "Phind"
+    },
+    {
+     "c": "Marginalia",
+     "a": [
+      "marginalia search",
+      "маргиналия"
+     ],
+     "s": 0.0004,
+     "en": "Marginalia"
+    },
+    {
+     "c": "Wiby",
+     "a": [
+      "уиби",
+      "вайби",
+      "wibiy",
+      "wibyy"
+     ],
+     "s": 0.0003,
+     "en": "Wiby"
+    },
+    {
+     "c": "Presearch",
+     "a": [
+      "пресерч"
+     ],
+     "s": 0.0005,
+     "en": "Presearch"
+    },
+    {
+     "c": "MetaGer",
+     "a": [
+      "метагер"
+     ],
+     "s": 0.0008,
+     "en": "MetaGer"
+    },
+    {
+     "c": "Gibiru",
+     "a": [
+      "гибиру"
+     ],
+     "s": 0.0003,
+     "en": "Gibiru"
+    },
+    {
+     "c": "360 Search",
+     "a": [
+      "haosou",
+      "хаосоу",
+      "360 поиск"
+     ],
+     "s": 0.0006,
+     "en": "360 Search"
+    },
+    {
+     "c": "Shenma",
+     "a": [
+      "шэньма",
+      "шенма"
+     ],
+     "s": 0.0004,
+     "en": "Shenma"
+    },
+    {
+     "c": "Info.com",
+     "a": [
+      "инфо ком",
+      "info com"
+     ],
+     "s": 0.0004,
+     "en": "Info.com"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "gemini",
+    "wikipedia",
+    "википедия",
+    "youtube",
+    "ютуб",
+    "chrome",
+    "гугл хром",
+    "firefox",
+    "safari",
+    "opera",
+    "яндекс браузер",
+    "gmail",
+    "elasticsearch",
+    "lucene",
+    "поисковик",
+    "амазон",
+    "алиса",
+    "google chrome",
+    "yandex browser",
+    "search engine",
+    "amazon",
+    "alice"
+   ],
+   "golden": {
+    "c": "Archie",
+    "why": "в 1990 году его написал Алан Эмтейдж, студент Университета Макгилла, чтобы индексировать файлы на FTP-серверах; название получилось из слова archive без буквы v и не связано с комиксами про Арчи"
+   },
+   "judgeHint": "Засчитывать веб-поисковые системы любой страны и любой эпохи, действующие и закрытые, включая ИИ-поисковики (Perplexity) и ранние системы для FTP и Gopher (Archie, Veronica). Мета-поисковики (Dogpile) засчитываются. Браузеры, чат-боты, энциклопедии, видеосайты, магазины и движки для поиска по своим данным (Elasticsearch, Lucene) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это чат-бот, а не поисковая система",
+    "gemini": "это чат-бот, а не поисковая система",
+    "wikipedia": "это энциклопедия, а не поисковая система",
+    "википедия": "это энциклопедия, а не поисковая система",
+    "youtube": "это видеохостинг, а не поисковая система",
+    "ютуб": "это видеохостинг, а не поисковая система",
+    "chrome": "это браузер, а не поисковая система",
+    "гугл хром": "это браузер, а не поисковая система",
+    "firefox": "это браузер, а не поисковая система",
+    "safari": "это браузер, а не поисковая система",
+    "opera": "это браузер, а не поисковая система",
+    "яндекс браузер": "это браузер, а не поисковая система",
+    "gmail": "это почта, а не поисковая система",
+    "elasticsearch": "это движок для поиска внутри своих данных, а не поисковая система для сети",
+    "lucene": "это библиотека полнотекстового поиска, а не поисковая система",
+    "поисковик": "нужно назвать конкретную систему",
+    "амазон": "это магазин, а не поисковая система",
+    "алиса": "это голосовой помощник, а не поисковая система"
+   },
+   "en": {
+    "text": "Name a search engine",
+    "note": "Any country, alive or shut down",
+    "hint": "Count web search engines of any country and era, working and shut down, including AI search engines (Perplexity) and early systems for FTP and Gopher (Archie, Veronica). Meta-search engines (Dogpile) count. Browsers, chatbots, encyclopedias, video sites, shops and engines for searching your own data (Elasticsearch, Lucene) do not count. Russian and English names count the same.",
+    "golden": "Alan Emtage, a McGill University student, wrote it in 1990 to index files on FTP servers; the name comes from the word archive without the v and has nothing to do with Archie Comics",
+    "rejectWhy": {
+     "chatgpt": "a chatbot, not a search engine",
+     "gemini": "a chatbot, not a search engine",
+     "wikipedia": "an encyclopedia, not a search engine",
+     "youtube": "a video site, not a search engine",
+     "chrome": "a browser, not a search engine",
+     "google chrome": "a browser, not a search engine",
+     "firefox": "a browser, not a search engine",
+     "safari": "a browser, not a search engine",
+     "opera": "a browser, not a search engine",
+     "yandex browser": "a browser, not a search engine",
+     "gmail": "a mail service, not a search engine",
+     "elasticsearch": "an engine for searching your own data, not a web search engine",
+     "lucene": "a full-text search library, not a search engine",
+     "search engine": "name a specific engine",
+     "amazon": "a shop, not a search engine",
+     "alice": "a voice assistant, not a search engine"
+    }
+   }
+  },
+  {
+   "id": "i7r6",
+   "text": "Назовите известный номер сетевого порта",
+   "note": "Стандартный порт TCP или UDP, как 80 для HTTP",
+   "strip": [
+    "порт",
+    "номер порта",
+    "номер",
+    "port",
+    "port number",
+    "number",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "80",
+     "a": [
+      "http",
+      "80 tcp",
+      "80/tcp",
+      "порт 80",
+      "80 порт",
+      "веб порт"
+     ],
+     "s": 0.243,
+     "en": "80"
+    },
+    {
+     "c": "443",
+     "a": [
+      "https",
+      "443 tcp",
+      "443/tcp",
+      "порт 443",
+      "ssl",
+      "tls"
+     ],
+     "s": 0.174,
+     "en": "443"
+    },
+    {
+     "c": "22",
+     "a": [
+      "ssh",
+      "sftp",
+      "scp",
+      "порт 22",
+      "22 tcp",
+      "22/tcp"
+     ],
+     "s": 0.104,
+     "en": "22"
+    },
+    {
+     "c": "21",
+     "a": [
+      "ftp",
+      "ftp control",
+      "порт 21",
+      "21 tcp"
+     ],
+     "s": 0.0434,
+     "en": "21"
+    },
+    {
+     "c": "25",
+     "a": [
+      "smtp",
+      "почта",
+      "порт 25",
+      "25 tcp"
+     ],
+     "s": 0.0347,
+     "en": "25"
+    },
+    {
+     "c": "53",
+     "a": [
+      "dns",
+      "днс",
+      "порт 53",
+      "53 udp"
+     ],
+     "s": 0.0347,
+     "en": "53"
+    },
+    {
+     "c": "3306",
+     "a": [
+      "mysql",
+      "мускул",
+      "mariadb"
+     ],
+     "s": 0.0261,
+     "en": "3306"
+    },
+    {
+     "c": "5432",
+     "a": [
+      "postgres",
+      "postgresql",
+      "постгрес",
+      "постгрескуэль"
+     ],
+     "s": 0.0217,
+     "en": "5432"
+    },
+    {
+     "c": "8080",
+     "a": [
+      "http alt",
+      "http proxy",
+      "альтернативный http",
+      "tomcat"
+     ],
+     "s": 0.0261,
+     "en": "8080"
+    },
+    {
+     "c": "23",
+     "a": [
+      "telnet",
+      "телнет"
+     ],
+     "s": 0.0174,
+     "en": "23"
+    },
+    {
+     "c": "3389",
+     "a": [
+      "rdp",
+      "удалённый рабочий стол",
+      "remote desktop"
+     ],
+     "s": 0.0174,
+     "en": "3389"
+    },
+    {
+     "c": "110",
+     "a": [
+      "pop3",
+      "pop",
+      "поп3"
+     ],
+     "s": 0.013,
+     "en": "110"
+    },
+    {
+     "c": "143",
+     "a": [
+      "imap"
+     ],
+     "s": 0.0104,
+     "en": "143"
+    },
+    {
+     "c": "445",
+     "a": [
+      "smb",
+      "cifs",
+      "microsoft ds",
+      "самба"
+     ],
+     "s": 0.00868,
+     "en": "445"
+    },
+    {
+     "c": "27017",
+     "a": [
+      "mongodb",
+      "mongo",
+      "монго",
+      "монгодб"
+     ],
+     "s": 0.00868,
+     "en": "27017"
+    },
+    {
+     "c": "6379",
+     "a": [
+      "redis",
+      "редис"
+     ],
+     "s": 0.00868,
+     "en": "6379"
+    },
+    {
+     "c": "1433",
+     "a": [
+      "sql server",
+      "mssql",
+      "ms sql",
+      "microsoft sql server"
+     ],
+     "s": 0.00695,
+     "en": "1433"
+    },
+    {
+     "c": "8443",
+     "a": [
+      "https alt"
+     ],
+     "s": 0.00521,
+     "en": "8443"
+    },
+    {
+     "c": "67",
+     "a": [
+      "dhcp",
+      "дхцп",
+      "bootp",
+      "bootps"
+     ],
+     "s": 0.00695,
+     "en": "67"
+    },
+    {
+     "c": "123",
+     "a": [
+      "ntp",
+      "network time protocol"
+     ],
+     "s": 0.00695,
+     "en": "123"
+    },
+    {
+     "c": "161",
+     "a": [
+      "snmp"
+     ],
+     "s": 0.00521,
+     "en": "161"
+    },
+    {
+     "c": "389",
+     "a": [
+      "ldap",
+      "лдап"
+     ],
+     "s": 0.00521,
+     "en": "389"
+    },
+    {
+     "c": "993",
+     "a": [
+      "imaps",
+      "imap ssl",
+      "imap over ssl"
+     ],
+     "s": 0.00434,
+     "en": "993"
+    },
+    {
+     "c": "995",
+     "a": [
+      "pop3s",
+      "pop3 ssl"
+     ],
+     "s": 0.00347,
+     "en": "995"
+    },
+    {
+     "c": "465",
+     "a": [
+      "smtps",
+      "smtp ssl"
+     ],
+     "s": 0.00347,
+     "en": "465"
+    },
+    {
+     "c": "587",
+     "a": [
+      "submission",
+      "smtp submission",
+      "smtp tls"
+     ],
+     "s": 0.00347,
+     "en": "587"
+    },
+    {
+     "c": "636",
+     "a": [
+      "ldaps",
+      "ldap ssl"
+     ],
+     "s": 0.00261,
+     "en": "636"
+    },
+    {
+     "c": "1521",
+     "a": [
+      "oracle",
+      "oracle db",
+      "oracle listener"
+     ],
+     "s": 0.00434,
+     "en": "1521"
+    },
+    {
+     "c": "9200",
+     "a": [
+      "elasticsearch",
+      "эластик",
+      "elastic"
+     ],
+     "s": 0.00347,
+     "en": "9200"
+    },
+    {
+     "c": "5672",
+     "a": [
+      "amqp",
+      "rabbitmq",
+      "рэббит",
+      "кролик"
+     ],
+     "s": 0.00347,
+     "en": "5672"
+    },
+    {
+     "c": "9092",
+     "a": [
+      "kafka",
+      "кафка"
+     ],
+     "s": 0.00347,
+     "en": "9092"
+    },
+    {
+     "c": "2181",
+     "a": [
+      "zookeeper",
+      "зукипер"
+     ],
+     "s": 0.00261,
+     "en": "2181"
+    },
+    {
+     "c": "5900",
+     "a": [
+      "vnc"
+     ],
+     "s": 0.00347,
+     "en": "5900"
+    },
+    {
+     "c": "69",
+     "a": [
+      "tftp"
+     ],
+     "s": 0.00347,
+     "en": "69"
+    },
+    {
+     "c": "111",
+     "a": [
+      "rpcbind",
+      "sunrpc",
+      "portmapper",
+      "nfs portmapper"
+     ],
+     "s": 0.00174,
+     "en": "111"
+    },
+    {
+     "c": "2049",
+     "a": [
+      "nfs",
+      "нфс"
+     ],
+     "s": 0.00261,
+     "en": "2049"
+    },
+    {
+     "c": "135",
+     "a": [
+      "rpc",
+      "msrpc",
+      "dcom",
+      "ms rpc"
+     ],
+     "s": 0.00261,
+     "en": "135"
+    },
+    {
+     "c": "139",
+     "a": [
+      "netbios",
+      "netbios session",
+      "netbios ssn"
+     ],
+     "s": 0.00261,
+     "en": "139"
+    },
+    {
+     "c": "137",
+     "a": [
+      "netbios name",
+      "netbios ns"
+     ],
+     "s": 0.00104,
+     "en": "137"
+    },
+    {
+     "c": "514",
+     "a": [
+      "syslog",
+      "сислог"
+     ],
+     "s": 0.00261,
+     "en": "514"
+    },
+    {
+     "c": "88",
+     "a": [
+      "kerberos",
+      "керберос"
+     ],
+     "s": 0.00261,
+     "en": "88"
+    },
+    {
+     "c": "119",
+     "a": [
+      "nntp",
+      "usenet",
+      "юзнет"
+     ],
+     "s": 0.00174,
+     "en": "119"
+    },
+    {
+     "c": "6667",
+     "a": [
+      "irc",
+      "ирц"
+     ],
+     "s": 0.00261,
+     "en": "6667"
+    },
+    {
+     "c": "873",
+     "a": [
+      "rsync",
+      "рсинк"
+     ],
+     "s": 0.00174,
+     "en": "873"
+    },
+    {
+     "c": "3128",
+     "a": [
+      "squid",
+      "сквид",
+      "squid proxy"
+     ],
+     "s": 0.00174,
+     "en": "3128"
+    },
+    {
+     "c": "1080",
+     "a": [
+      "socks",
+      "socks5",
+      "socks proxy"
+     ],
+     "s": 0.00174,
+     "en": "1080"
+    },
+    {
+     "c": "5060",
+     "a": [
+      "sip",
+      "session initiation protocol"
+     ],
+     "s": 0.00174,
+     "en": "5060"
+    },
+    {
+     "c": "1194",
+     "a": [
+      "openvpn",
+      "опенвпн"
+     ],
+     "s": 0.00174,
+     "en": "1194"
+    },
+    {
+     "c": "51820",
+     "a": [
+      "wireguard",
+      "вайргард",
+      "вайрегард"
+     ],
+     "s": 0.00174,
+     "en": "51820"
+    },
+    {
+     "c": "500",
+     "a": [
+      "ike",
+      "isakmp",
+      "ipsec ike"
+     ],
+     "s": 0.0013,
+     "en": "500"
+    },
+    {
+     "c": "25565",
+     "a": [
+      "minecraft",
+      "майнкрафт",
+      "minecraft server"
+     ],
+     "s": 0.00261,
+     "en": "25565"
+    },
+    {
+     "c": "27015",
+     "a": [
+      "steam",
+      "source engine",
+      "srcds",
+      "counter strike"
+     ],
+     "s": 0.0013,
+     "en": "27015"
+    },
+    {
+     "c": "5222",
+     "a": [
+      "xmpp",
+      "jabber",
+      "джаббер"
+     ],
+     "s": 0.0013,
+     "en": "5222"
+    },
+    {
+     "c": "5353",
+     "a": [
+      "mdns",
+      "multicast dns",
+      "bonjour"
+     ],
+     "s": 0.00104,
+     "en": "5353"
+    },
+    {
+     "c": "11211",
+     "a": [
+      "memcached",
+      "мемкеш",
+      "memcache"
+     ],
+     "s": 0.00174,
+     "en": "11211"
+    },
+    {
+     "c": "8086",
+     "a": [
+      "influxdb",
+      "influx",
+      "инфлюкс"
+     ],
+     "s": 0.00104,
+     "en": "8086"
+    },
+    {
+     "c": "8000",
+     "a": [
+      "django",
+      "django runserver",
+      "http 8000"
+     ],
+     "s": 0.00174,
+     "en": "8000"
+    },
+    {
+     "c": "3000",
+     "a": [
+      "node",
+      "express",
+      "react",
+      "rails"
+     ],
+     "s": 0.00261,
+     "en": "3000"
+    },
+    {
+     "c": "5000",
+     "a": [
+      "flask",
+      "фласк",
+      "flask dev"
+     ],
+     "s": 0.00174,
+     "en": "5000"
+    },
+    {
+     "c": "9000",
+     "a": [
+      "php fpm",
+      "sonarqube"
+     ],
+     "s": 0.000695,
+     "en": "9000"
+    },
+    {
+     "c": "5173",
+     "a": [
+      "vite",
+      "вайт"
+     ],
+     "s": 0.000868,
+     "en": "5173"
+    },
+    {
+     "c": "7",
+     "a": [
+      "echo",
+      "эхо",
+      "echo protocol"
+     ],
+     "s": 0.00174,
+     "en": "7"
+    },
+    {
+     "c": "9",
+     "a": [
+      "discard",
+      "discard protocol",
+      "wake on lan",
+      "wol"
+     ],
+     "s": 0.0013,
+     "en": "9"
+    },
+    {
+     "c": "13",
+     "a": [
+      "daytime",
+      "daytime protocol"
+     ],
+     "s": 0.000868,
+     "en": "13"
+    },
+    {
+     "c": "17",
+     "a": [
+      "qotd",
+      "quote of the day",
+      "цитата дня"
+     ],
+     "s": 0.000695,
+     "en": "17"
+    },
+    {
+     "c": "19",
+     "a": [
+      "chargen",
+      "character generator",
+      "character generator protocol"
+     ],
+     "s": 0.000868,
+     "en": "19"
+    },
+    {
+     "c": "37",
+     "a": [
+      "time protocol",
+      "time"
+     ],
+     "s": 0.000521,
+     "en": "37"
+    },
+    {
+     "c": "43",
+     "a": [
+      "whois",
+      "ху из"
+     ],
+     "s": 0.00174,
+     "en": "43"
+    },
+    {
+     "c": "70",
+     "a": [
+      "gopher",
+      "гофер"
+     ],
+     "s": 0.000695,
+     "en": "70"
+    },
+    {
+     "c": "79",
+     "a": [
+      "finger",
+      "фингер"
+     ],
+     "s": 0.000868,
+     "en": "79"
+    },
+    {
+     "c": "666",
+     "a": [
+      "doom",
+      "дум",
+      "порт зверя",
+      "число зверя",
+      "number of the beast"
+     ],
+     "s": 0.0013,
+     "en": "666"
+    },
+    {
+     "c": "1337",
+     "a": [
+      "leet",
+      "элит",
+      "hacker port",
+      "лит",
+      "elite"
+     ],
+     "s": 0.000695,
+     "en": "1337"
+    }
+   ],
+   "reject": [
+    "порт",
+    "1",
+    "0",
+    "65535",
+    "65536",
+    "100",
+    "1000",
+    "ip",
+    "tcp",
+    "udp",
+    "port"
+   ],
+   "golden": {
+    "c": "666",
+    "why": "его использовала Doom, первая сетевая стрелялка от первого лица; а на портах 7, 17 и 19 до сих пор числятся древние протоколы Echo, «Цитата дня» и генератор символов"
+   },
+   "judgeHint": "Засчитывать номер порта, по которому работает известная служба или протокол: стандартные порты (80, 443, 22), порты баз данных (5432, 3306) и общепринятые порты по умолчанию популярных программ (3000, 5000, 5173, 25565). Название службы без цифр (HTTP, SSH) засчитывается как её порт, но только если у неё один общепринятый порт. Случайные числа, 0, номера выше 65535 и названия протоколов без порта не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "порт": "нужно назвать конкретный номер порта",
+    "1": "порт 1 не относится к известным стандартным портам",
+    "0": "порт 0 зарезервирован и не используется для служб",
+    "65535": "это просто верхняя граница номеров портов, не стандартная служба",
+    "65536": "такого порта не существует: максимум 65535",
+    "100": "это не стандартный порт известной службы",
+    "1000": "это не стандартный порт известной службы",
+    "ip": "это протокол, а не номер порта",
+    "tcp": "это протокол, а не номер порта",
+    "udp": "это протокол, а не номер порта"
+   },
+   "en": {
+    "text": "Name a well-known network port number",
+    "note": "A standard TCP or UDP port, like 80 for HTTP",
+    "hint": "Count a port number on which a well-known service or protocol runs: standard ports (80, 443, 22), database ports (5432, 3306) and widely used default ports of popular tools (3000, 5000, 5173, 25565). A service name without digits (HTTP, SSH) counts as its port, but only when it has one generally used port. Random numbers, 0, numbers above 65535 and protocol names with no port do not count. Russian and English names count the same.",
+    "golden": "Doom, the first online first-person shooter, used it; and ports 7, 17 and 19 are still listed for the ancient Echo, Quote of the Day and Character Generator protocols",
+    "rejectWhy": {
+     "port": "name a specific port number",
+     "1": "port 1 is not a well-known standard port",
+     "0": "port 0 is reserved and not used for services",
+     "65535": "just the upper limit of port numbers, not a standard service",
+     "65536": "no such port: the maximum is 65535",
+     "100": "not a standard port of a known service",
+     "1000": "not a standard port of a known service",
+     "ip": "a protocol, not a port number",
+     "tcp": "a protocol, not a port number",
+     "udp": "a protocol, not a port number"
+    }
+   }
+  },
+  {
+   "id": "i7r7",
+   "text": "Назовите пасхалку в программе, игре или на сайте",
+   "note": "Настоящая спрятанная шутка или функция, как динозаврик в Chrome",
+   "strip": [
+    "пасхалка",
+    "секрет",
+    "скрытая функция",
+    "easter egg",
+    "egg",
+    "hidden",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Динозаврик в Chrome",
+     "a": [
+      "chrome dino",
+      "dino game",
+      "chrome dinosaur",
+      "динозавр chrome",
+      "динозаврик chrome",
+      "динозаврик",
+      "динозаврик в хроме",
+      "динозавр в хроме",
+      "t-rex runner",
+      "dino chrome",
+      "chrome://dino",
+      "игра без интернета",
+      "динозаврик гугл",
+      "chrome dinosaur game",
+      "dinozavrik v chrome"
+     ],
+     "s": 0.2,
+     "en": "Chrome dinosaur game"
+    },
+    {
+     "c": "Konami Code",
+     "a": [
+      "код konami",
+      "код конами",
+      "конами код",
+      "konami",
+      "конами",
+      "up up down down",
+      "↑↑↓↓←→←→ba",
+      "up up down down left right left right b a"
+     ],
+     "s": 0.12,
+     "en": "Konami Code"
+    },
+    {
+     "c": "Do a barrel roll",
+     "a": [
+      "barrel roll",
+      "бочка",
+      "google barrel roll",
+      "сделай бочку",
+      "сделать бочку",
+      "бочка гугл",
+      "переворот гугл"
+     ],
+     "s": 0.08,
+     "en": "Do a barrel roll"
+    },
+    {
+     "c": "Flight simulator в Excel 97",
+     "a": [
+      "excel flight simulator",
+      "симулятор полёта в excel",
+      "самолёт в excel",
+      "flight simulator excel",
+      "excel 97 flight simulator",
+      "симулятор полёта excel",
+      "flight simulator in excel",
+      "flight simulator v excel 97"
+     ],
+     "s": 0.04,
+     "en": "Excel 97 flight simulator"
+    },
+    {
+     "c": "Zerg Rush",
+     "a": [
+      "zerg rush google",
+      "зерг раш",
+      "зергрыш",
+      "зерги в гугле",
+      "zerg rush гугл"
+     ],
+     "s": 0.02,
+     "en": "Zerg Rush"
+    },
+    {
+     "c": "Atari Breakout",
+     "a": [
+      "google breakout",
+      "atari breakout google",
+      "арканоид в гугл картинках",
+      "арканоид гугл",
+      "breakout",
+      "брейкаут",
+      "atari breakout (google images)"
+     ],
+     "s": 0.02,
+     "en": "Atari Breakout (Google Images)"
+    },
+    {
+     "c": "Секретная комната в Adventure",
+     "a": [
+      "adventure atari",
+      "atari adventure",
+      "warren robinett",
+      "уоррен робинетт",
+      "adventure 1979",
+      "комната робинетта",
+      "секретная комната atari",
+      "created by warren robinett",
+      "первая пасхалка",
+      "adventure secret room",
+      "secret room in adventure",
+      "robinett",
+      "secret room in atari adventure",
+      "sekretnaya komnata v adventure",
+      "sekretnaia komnata v adventure"
+     ],
+     "s": 0.002,
+     "en": "Secret room in Adventure"
+    },
+    {
+     "c": "Python import this",
+     "a": [
+      "import this",
+      "дзен питона",
+      "zen of python",
+      "the zen of python",
+      "этот дзен",
+      "питон дзен",
+      "питон import this"
+     ],
+     "s": 0.04,
+     "en": "Python import this"
+    },
+    {
+     "c": "import antigravity",
+     "a": [
+      "antigravity",
+      "антигравитация",
+      "питон антигравитация",
+      "python antigravity",
+      "антигравити",
+      "import antigravitiy",
+      "import antigravityy"
+     ],
+     "s": 0.025,
+     "en": "import antigravity"
+    },
+    {
+     "c": "apt moo",
+     "a": [
+      "apt-get moo",
+      "aptitude moo",
+      "муу",
+      "корова в apt",
+      "корова apt",
+      "super cow powers",
+      "super cow powers apt"
+     ],
+     "s": 0.015,
+     "en": "apt moo"
+    },
+    {
+     "c": "Google Recursion",
+     "a": [
+      "recursion google",
+      "рекурсия в гугле",
+      "did you mean recursion",
+      "вы имели в виду рекурсия",
+      "рекурсия гугл",
+      "гугл рекурсия",
+      "recursion"
+     ],
+     "s": 0.02,
+     "en": "Google recursion"
+    },
+    {
+     "c": "God Mode в Windows",
+     "a": [
+      "god mode",
+      "режим бога",
+      "режим бога windows",
+      "godmode",
+      "режим бога в windows",
+      "windows god mode",
+      "god mode v windows"
+     ],
+     "s": 0.015,
+     "en": "Windows God Mode"
+    },
+    {
+     "c": "Pinball в Word 97",
+     "a": [
+      "word 97 pinball",
+      "пинбол word",
+      "пинбол в ворде",
+      "пинбол word 97",
+      "word pinball",
+      "pinball in word",
+      "pinball v word 97"
+     ],
+     "s": 0.003,
+     "en": "Word 97 pinball"
+    },
+    {
+     "c": "Hall of Tortured Souls",
+     "a": [
+      "зал замученных душ",
+      "excel hall of tortured souls",
+      "hall of tortured souls excel"
+     ],
+     "s": 0.0008,
+     "en": "Hall of Tortured Souls"
+    },
+    {
+     "c": "Emacs M-x doctor",
+     "a": [
+      "m-x doctor",
+      "emacs doctor",
+      "доктор emacs",
+      "emacs eliza",
+      "эмакс доктор",
+      "doctor emacs"
+     ],
+     "s": 0.004,
+     "en": "Emacs M-x doctor"
+    },
+    {
+     "c": "Emacs Tetris",
+     "a": [
+      "m-x tetris",
+      "тетрис в emacs",
+      "emacs snake",
+      "m-x snake",
+      "змейка emacs",
+      "tetris in emacs"
+     ],
+     "s": 0.003,
+     "en": "Emacs tetris"
+    },
+    {
+     "c": "Colossal Cave xyzzy",
+     "a": [
+      "xyzzy",
+      "плугх",
+      "plugh",
+      "колоссальная пещера",
+      "colossal cave adventure xyzzy",
+      "adventure xyzzy",
+      "colossal cave xyzziy",
+      "colossal cave xyzzyy"
+     ],
+     "s": 0.004,
+     "en": "xyzzy"
+    },
+    {
+     "c": "about:mozilla",
+     "a": [
+      "книга мозиллы",
+      "book of mozilla",
+      "about mozilla",
+      "книга mozilla",
+      "about:mozilla firefox"
+     ],
+     "s": 0.004,
+     "en": "about:mozilla"
+    },
+    {
+     "c": "Surf в Microsoft Edge",
+     "a": [
+      "edge surf",
+      "edge://surf",
+      "игра surf edge",
+      "серфинг в edge",
+      "edge surf game",
+      "surf edge",
+      "surf v microsoft edge"
+     ],
+     "s": 0.004,
+     "en": "Edge Surf"
+    },
+    {
+     "c": "Dogcow",
+     "a": [
+      "догкау",
+      "clarus",
+      "кларус",
+      "clarus the dogcow",
+      "собако-корова",
+      "собакокорова"
+     ],
+     "s": 0.003,
+     "en": "Dogcow"
+    },
+    {
+     "c": "Askew",
+     "a": [
+      "google askew",
+      "гугл askew",
+      "наклон гугл",
+      "наклонить гугл",
+      "гугл наклоняется",
+      "перекосить гугл",
+      "askew (google)"
+     ],
+     "s": 0.008,
+     "en": "Askew (Google)"
+    },
+    {
+     "c": "Google Earth Flight Simulator",
+     "a": [
+      "flight simulator google earth",
+      "симулятор полёта в google earth",
+      "google earth симулятор",
+      "симулятор google earth",
+      "google earth flight sim"
+     ],
+     "s": 0.004,
+     "en": "Google Earth flight simulator"
+    },
+    {
+     "c": "Beatbox в Google Translate",
+     "a": [
+      "google translate beatbox",
+      "битбокс в переводчике",
+      "битбокс гугл переводчик",
+      "beatbox google translate",
+      "битбокс переводчик",
+      "pv zk",
+      "beatbox v google translate"
+     ],
+     "s": 0.003,
+     "en": "Google Translate beatbox"
+    },
+    {
+     "c": "Ответ на всё 42 в Google",
+     "a": [
+      "42 google",
+      "google 42",
+      "answer to life the universe and everything",
+      "гугл 42",
+      "ответ на главный вопрос",
+      "ответ на главный вопрос жизни",
+      "42",
+      "the answer to life the universe and everything",
+      "ответ 42 гугл",
+      "google 42 calculator",
+      "otvet na vsyo 42 v google",
+      "otvet na vse 42 v google"
+     ],
+     "s": 0.012,
+     "en": "Google 42 calculator"
+    },
+    {
+     "c": "Android Flappy Bird",
+     "a": [
+      "flappy bird android",
+      "android lollipop flappy",
+      "android версия пасхалка",
+      "пасхалка андроид",
+      "android egg",
+      "android версия",
+      "android easter egg",
+      "android lollipop easter egg",
+      "android version easter egg",
+      "android flappiy bird",
+      "android flappyy bird"
+     ],
+     "s": 0.01,
+     "en": "Android version Easter egg"
+    },
+    {
+     "c": "Cow Level",
+     "a": [
+      "secret cow level",
+      "коровий уровень",
+      "секретный коровий уровень",
+      "diablo cow level",
+      "diablo 2 cow level",
+      "коровий уровень diablo",
+      "cow level diablo",
+      "secret cow level (diablo ii)"
+     ],
+     "s": 0.01,
+     "en": "Secret Cow Level (Diablo II)"
+    },
+    {
+     "c": "Голова Ромеро в Doom II",
+     "a": [
+      "john romero's head",
+      "голова джона ромеро",
+      "голова ромеро",
+      "doom 2 romero",
+      "romero head doom",
+      "boss doom 2 romero",
+      "голова ромеро в doom 2",
+      "ромеро doom ii",
+      "головы ромеро",
+      "john romero's head in doom ii",
+      "john romero head",
+      "romero head doom ii",
+      "romero in doom 2",
+      "golova romero v doom ii"
+     ],
+     "s": 0.004,
+     "en": "John Romero's head in Doom II"
+    },
+    {
+     "c": "Hot Coffee",
+     "a": [
+      "горячий кофе gta",
+      "gta hot coffee",
+      "кофе gta",
+      "gta san andreas hot coffee"
+     ],
+     "s": 0.004,
+     "en": "GTA Hot Coffee"
+    },
+    {
+     "c": "Йоши на крыше замка",
+     "a": [
+      "yoshi castle roof",
+      "yoshi super mario 64",
+      "yoshi mario 64",
+      "йоши mario 64",
+      "йоши на крыше замка марио",
+      "yoshi on the castle roof",
+      "yoshi on the castle roof (super mario 64)",
+      "yoshi na kryshe zamka",
+      "eshi na kryshe zamka",
+      "eshi on the castle roof"
+     ],
+     "s": 0.003,
+     "en": "Yoshi on the castle roof (Super Mario 64)"
+    },
+    {
+     "c": "Gnome Chompski",
+     "a": [
+      "гном чомпски",
+      "гном chompski",
+      "half life 2 gnome",
+      "гном из half-life 2",
+      "гном half life 2",
+      "gnome half life 2",
+      "chompski",
+      "gnome chompski half life 2"
+     ],
+     "s": 0.002,
+     "en": "Gnome Chompski"
+    },
+    {
+     "c": "Tesla Romance Mode",
+     "a": [
+      "romance mode",
+      "режим романтики tesla",
+      "камин tesla",
+      "tesla камин",
+      "tesla fireplace",
+      "камин в tesla",
+      "tesla emissions testing mode",
+      "пердеж tesla",
+      "tesla fart",
+      "tesla easter egg"
+     ],
+     "s": 0.003,
+     "en": "Tesla Romance Mode"
+    },
+    {
+     "c": "Siri пасхалки",
+     "a": [
+      "siri easter egg",
+      "пасхалки siri",
+      "siri jokes",
+      "шутки siri",
+      "спроси siri",
+      "siri easter eggs",
+      "siri paskhalki",
+      "siri pashalki"
+     ],
+     "s": 0.003,
+     "en": "Siri Easter eggs"
+    },
+    {
+     "c": "Vim help 42",
+     "a": [
+      "help 42",
+      "vim 42",
+      "vim помощь 42",
+      "vim 42 ответ",
+      "vim ответ на всё"
+     ],
+     "s": 0.001,
+     "en": "Vim :help 42"
+    },
+    {
+     "c": "Python braces",
+     "a": [
+      "from __future__ import braces",
+      "not a chance",
+      "импорт скобок python",
+      "python фигурные скобки",
+      "питон фигурные скобки"
+     ],
+     "s": 0.003,
+     "en": "from __future__ import braces"
+    },
+    {
+     "c": "Firefox about:robots",
+     "a": [
+      "about:robots",
+      "about robots",
+      "роботы firefox",
+      "роботы в firefox",
+      "about robots firefox"
+     ],
+     "s": 0.001,
+     "en": "about:robots"
+    },
+    {
+     "c": "Emacs M-x butterfly",
+     "a": [
+      "m-x butterfly",
+      "butterfly emacs",
+      "бабочка emacs",
+      "emacs butterfly",
+      "xkcd butterfly",
+      "emacs m-x butterfliy",
+      "emacs m-x butterflyy"
+     ],
+     "s": 0.001,
+     "en": "Emacs M-x butterfly"
+    },
+    {
+     "c": "Emacs M-x zone",
+     "a": [
+      "m-x zone",
+      "zone emacs",
+      "emacs zone"
+     ],
+     "s": 0.0006,
+     "en": "Emacs M-x zone"
+    },
+    {
+     "c": "Android Neko",
+     "a": [
+      "neko android",
+      "нэко",
+      "неко android",
+      "кошки android",
+      "android кот",
+      "android nougat neko",
+      "neko atsume"
+     ],
+     "s": 0.002,
+     "en": "Android Neko"
+    },
+    {
+     "c": "Mortal Kombat Toasty",
+     "a": [
+      "toasty",
+      "тости",
+      "мортал комбат тости",
+      "dan forden toasty",
+      "dan forden",
+      "mortal kombat toastiy",
+      "mortal kombat toastyy"
+     ],
+     "s": 0.002,
+     "en": "Mortal Kombat Toasty"
+    },
+    {
+     "c": "Секретные уровни Wolfenstein в Doom II",
+     "a": [
+      "doom 2 wolfenstein levels",
+      "secret levels doom 2",
+      "wolfenstein в doom 2",
+      "секретные уровни doom 2",
+      "wolfenstein levels in doom ii",
+      "secret wolfenstein levels",
+      "sekretnyye urovni wolfenstein v doom ii",
+      "sekretnye urovni wolfenstein v doom ii"
+     ],
+     "s": 0.002,
+     "en": "Wolfenstein levels in Doom II"
+    },
+    {
+     "c": "sudo insults",
+     "a": [
+      "sudo оскорбления",
+      "оскорбления sudo",
+      "sudo insult",
+      "insults sudo"
+     ],
+     "s": 0.0008,
+     "en": "sudo insults"
+    }
+   ],
+   "reject": [
+    "баг",
+    "feature",
+    "читы",
+    "cheat code",
+    "пасхалка",
+    "пасха",
+    "doodle",
+    "гугл дудл",
+    "мем",
+    "rickroll",
+    "рикролл",
+    "bug",
+    "cheats",
+    "easter egg",
+    "easter",
+    "google doodle",
+    "meme"
+   ],
+   "golden": {
+    "c": "Секретная комната в Adventure",
+    "why": "в игре Adventure для Atari 1979 года программист Уоррен Робинетт спрятал сообщение «Created by Warren Robinett», и она появляется, только если игрок принесёт в нужное место спрятанную точку размером в один пиксель"
+   },
+   "judgeHint": "Засчитывать настоящие пасхалки: спрятанные шутки, игры и функции в программах, играх и на сайтах, о которых разработчики не объявляли (динозаврик в Chrome, бочка в Google, симулятор полёта в Excel 97). Коды, открывающие скрытые возможности (код Konami), засчитываются. Обычные читы, баги, тематические логотипы (Google Doodle), интернет-мемы и розыгрыши не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "баг": "это ошибка, а не спрятанная шутка",
+    "feature": "это общий термин, а не конкретная пасхалка",
+    "читы": "это читы, а не пасхалка: нужна спрятанная шутка или функция",
+    "cheat code": "нужна спрятанная шутка или функция, а не чит-код вообще",
+    "пасхалка": "нужно назвать конкретную пасхалку",
+    "пасха": "это праздник, а не пасхалка",
+    "doodle": "это тематический логотип дня, а не спрятанная шутка",
+    "гугл дудл": "это тематический логотип дня, а не спрятанная шутка",
+    "мем": "это интернет-шутка, а не спрятанная в программе",
+    "rickroll": "это интернет-розыгрыш, а не пасхалка в программе",
+    "рикролл": "это интернет-розыгрыш, а не пасхалка в программе"
+   },
+   "en": {
+    "text": "Name an Easter egg hidden in software, a game or a website",
+    "note": "A real hidden joke or feature, like the Chrome dinosaur game",
+    "hint": "Count real Easter eggs: hidden jokes, games and features in software, games and websites that the developers did not announce (the Chrome dinosaur, barrel roll in Google, the flight simulator in Excel 97). Codes that unlock hidden things (Konami Code) count. Plain cheats, bugs, themed logos (Google Doodle), internet memes and pranks do not count. Russian and English names count the same.",
+    "golden": "in Atari's Adventure (1979) programmer Warren Robinett hid a message Created by Warren Robinett, and it appears only if the player carries a hidden one-pixel dot to the right place",
+    "rejectWhy": {
+     "bug": "a bug, not a hidden joke",
+     "feature": "a general term, not a specific Easter egg",
+     "cheats": "cheat codes are not hidden jokes; name a hidden joke or feature",
+     "cheat code": "name a hidden joke or feature, not cheat codes in general",
+     "easter egg": "name a specific Easter egg",
+     "easter": "a holiday, not an Easter egg",
+     "doodle": "a daily themed logo, not a hidden joke",
+     "google doodle": "a daily themed logo, not a hidden joke",
+     "meme": "an internet joke, not one hidden in software",
+     "rickroll": "an internet prank, not an Easter egg in software"
+    }
+   }
+  }
+ ],
+ "common": []
+}

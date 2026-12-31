@@ -1,0 +1,5473 @@
+{
+ "day": 10,
+ "rare": [
+  {
+   "id": "i10r1",
+   "text": "Назовите стриминговый сервис",
+   "note": "Видео, музыка или игры, любой страны",
+   "strip": [
+    "сервис",
+    "стриминговый сервис",
+    "стриминг",
+    "платформа",
+    "service",
+    "streaming service",
+    "streaming",
+    "platform",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Netflix",
+     "a": [
+      "нетфликс"
+     ],
+     "s": 0.208,
+     "en": "Netflix"
+    },
+    {
+     "c": "Spotify",
+     "a": [
+      "спотифай",
+      "спотифи",
+      "spotifiy",
+      "spotifyy"
+     ],
+     "s": 0.133,
+     "en": "Spotify"
+    },
+    {
+     "c": "YouTube",
+     "a": [
+      "ютуб",
+      "ютьюб",
+      "youtube video",
+      "you tube",
+      "yt",
+      "eutube"
+     ],
+     "s": 0.0663,
+     "en": "YouTube"
+    },
+    {
+     "c": "Amazon Prime Video",
+     "a": [
+      "prime video",
+      "праймвидео",
+      "прайм видео",
+      "амазон прайм",
+      "amazon prime"
+     ],
+     "s": 0.0474,
+     "en": "Amazon Prime Video"
+    },
+    {
+     "c": "Disney+",
+     "a": [
+      "disney plus",
+      "дисней плюс",
+      "дисней+"
+     ],
+     "s": 0.0474,
+     "en": "Disney+"
+    },
+    {
+     "c": "Twitch",
+     "a": [
+      "твич"
+     ],
+     "s": 0.0332,
+     "en": "Twitch"
+    },
+    {
+     "c": "HBO Max",
+     "a": [
+      "max",
+      "хбо макс",
+      "хбо",
+      "hbo",
+      "макс"
+     ],
+     "s": 0.0284,
+     "en": "HBO Max"
+    },
+    {
+     "c": "Apple TV+",
+     "a": [
+      "apple tv plus",
+      "эппл тв",
+      "эпл тв плюс"
+     ],
+     "s": 0.019,
+     "en": "Apple TV+"
+    },
+    {
+     "c": "Apple Music",
+     "a": [
+      "эппл мьюзик",
+      "эпл музыка"
+     ],
+     "s": 0.019,
+     "en": "Apple Music"
+    },
+    {
+     "c": "Hulu",
+     "a": [
+      "хулу"
+     ],
+     "s": 0.019,
+     "en": "Hulu"
+    },
+    {
+     "c": "Кинопоиск",
+     "a": [
+      "kinopoisk",
+      "кинопоиск hd",
+      "kinopoisk hd"
+     ],
+     "s": 0.0237,
+     "en": "Kinopoisk"
+    },
+    {
+     "c": "Яндекс Музыка",
+     "a": [
+      "yandex music",
+      "яндекс.музыка",
+      "ya music",
+      "yandeks muzyka",
+      "iandeks muzyka",
+      "iandex music"
+     ],
+     "s": 0.019,
+     "en": "Yandex Music"
+    },
+    {
+     "c": "ivi",
+     "a": [
+      "иви",
+      "ivi.ru"
+     ],
+     "s": 0.0171,
+     "en": "ivi"
+    },
+    {
+     "c": "Okko",
+     "a": [
+      "окко"
+     ],
+     "s": 0.0142,
+     "en": "Okko"
+    },
+    {
+     "c": "Wink",
+     "a": [
+      "винк",
+      "wink ростелеком"
+     ],
+     "s": 0.0114,
+     "en": "Wink"
+    },
+    {
+     "c": "YouTube Music",
+     "a": [
+      "ютуб мьюзик",
+      "ютуб музыка",
+      "eutube music"
+     ],
+     "s": 0.0114,
+     "en": "YouTube Music"
+    },
+    {
+     "c": "Paramount+",
+     "a": [
+      "paramount plus",
+      "парамаунт плюс",
+      "парамаунт"
+     ],
+     "s": 0.00948,
+     "en": "Paramount+"
+    },
+    {
+     "c": "Peacock",
+     "a": [
+      "пикок"
+     ],
+     "s": 0.00758,
+     "en": "Peacock"
+    },
+    {
+     "c": "Crunchyroll",
+     "a": [
+      "крантчироул",
+      "кранчиролл"
+     ],
+     "s": 0.00758,
+     "en": "Crunchyroll"
+    },
+    {
+     "c": "SoundCloud",
+     "a": [
+      "саундклауд",
+      "саунд клауд",
+      "sound cloud"
+     ],
+     "s": 0.00758,
+     "en": "SoundCloud"
+    },
+    {
+     "c": "Tidal",
+     "a": [
+      "тайдал"
+     ],
+     "s": 0.00569,
+     "en": "Tidal"
+    },
+    {
+     "c": "Deezer",
+     "a": [
+      "дизер"
+     ],
+     "s": 0.00663,
+     "en": "Deezer"
+    },
+    {
+     "c": "VK Видео",
+     "a": [
+      "вк видео",
+      "vk video",
+      "vkvideo"
+     ],
+     "s": 0.00758,
+     "en": "VK Video"
+    },
+    {
+     "c": "VK Музыка",
+     "a": [
+      "вк музыка",
+      "boom",
+      "бум",
+      "vk music",
+      "vk muzyka"
+     ],
+     "s": 0.00663,
+     "en": "VK Music"
+    },
+    {
+     "c": "Rutube",
+     "a": [
+      "рутуб"
+     ],
+     "s": 0.00758,
+     "en": "Rutube"
+    },
+    {
+     "c": "Premier",
+     "a": [
+      "премьер",
+      "premier one",
+      "премьер.one"
+     ],
+     "s": 0.00569,
+     "en": "Premier"
+    },
+    {
+     "c": "START",
+     "a": [
+      "старт",
+      "start.ru",
+      "старт ру"
+     ],
+     "s": 0.00569,
+     "en": "START"
+    },
+    {
+     "c": "KION",
+     "a": [
+      "кион",
+      "мтс кион",
+      "мтс tv",
+      "kion mts",
+      "mts kion"
+     ],
+     "s": 0.00663,
+     "en": "KION"
+    },
+    {
+     "c": "GeForce Now",
+     "a": [
+      "nvidia geforce now",
+      "джифорс нау"
+     ],
+     "s": 0.00758,
+     "en": "GeForce Now"
+    },
+    {
+     "c": "Xbox Cloud Gaming",
+     "a": [
+      "xcloud",
+      "xbox game pass",
+      "game pass",
+      "икс клауд"
+     ],
+     "s": 0.00663,
+     "en": "Xbox Cloud Gaming"
+    },
+    {
+     "c": "PlayStation Now",
+     "a": [
+      "ps now",
+      "playstation plus",
+      "ps plus",
+      "playstation plus premium"
+     ],
+     "s": 0.00474,
+     "en": "PlayStation Now"
+    },
+    {
+     "c": "Google Stadia",
+     "a": [
+      "stadia",
+      "стадиа",
+      "стэдия"
+     ],
+     "s": 0.00663,
+     "en": "Google Stadia"
+    },
+    {
+     "c": "Amazon Luna",
+     "a": [
+      "luna",
+      "амазон луна",
+      "luna cloud gaming"
+     ],
+     "s": 0.00284,
+     "en": "Amazon Luna"
+    },
+    {
+     "c": "Amazon Music",
+     "a": [
+      "амазон мьюзик",
+      "amazon music unlimited"
+     ],
+     "s": 0.00474,
+     "en": "Amazon Music"
+    },
+    {
+     "c": "Pandora",
+     "a": [
+      "пандора"
+     ],
+     "s": 0.00379,
+     "en": "Pandora"
+    },
+    {
+     "c": "Звук",
+     "a": [
+      "zvuk",
+      "сбер звук",
+      "sberzvuk",
+      "звук сбер",
+      "сберзвук",
+      "sber zvuk"
+     ],
+     "s": 0.00474,
+     "en": "Zvuk"
+    },
+    {
+     "c": "Bilibili",
+     "a": [
+      "билибили",
+      "bili bili"
+     ],
+     "s": 0.00284,
+     "en": "Bilibili"
+    },
+    {
+     "c": "iQIYI",
+     "a": [
+      "айцыи",
+      "aiqiyi"
+     ],
+     "s": 0.00284,
+     "en": "iQIYI"
+    },
+    {
+     "c": "Tencent Video",
+     "a": [
+      "wetv",
+      "тенсент видео"
+     ],
+     "s": 0.0019,
+     "en": "Tencent Video"
+    },
+    {
+     "c": "Youku",
+     "a": [
+      "юку",
+      "euku"
+     ],
+     "s": 0.0019,
+     "en": "Youku"
+    },
+    {
+     "c": "Niconico",
+     "a": [
+      "nico nico",
+      "нико нико",
+      "никонико"
+     ],
+     "s": 0.0019,
+     "en": "Niconico"
+    },
+    {
+     "c": "DAZN",
+     "a": [
+      "дазн"
+     ],
+     "s": 0.00379,
+     "en": "DAZN"
+    },
+    {
+     "c": "BBC iPlayer",
+     "a": [
+      "iplayer",
+      "айплеер",
+      "bbc iplaer"
+     ],
+     "s": 0.00379,
+     "en": "BBC iPlayer"
+    },
+    {
+     "c": "ITVX",
+     "a": [
+      "itv hub",
+      "itv player"
+     ],
+     "s": 0.00142,
+     "en": "ITVX"
+    },
+    {
+     "c": "Showtime",
+     "a": [
+      "шоутайм",
+      "showtime anytime"
+     ],
+     "s": 0.00284,
+     "en": "Showtime"
+    },
+    {
+     "c": "Starz",
+     "a": [
+      "старз"
+     ],
+     "s": 0.0019,
+     "en": "Starz"
+    },
+    {
+     "c": "Discovery+",
+     "a": [
+      "discovery plus",
+      "дискавери плюс",
+      "дискавери",
+      "discoveriy+",
+      "discoveryy+"
+     ],
+     "s": 0.00284,
+     "en": "Discovery+"
+    },
+    {
+     "c": "Plex",
+     "a": [
+      "плекс"
+     ],
+     "s": 0.00284,
+     "en": "Plex"
+    },
+    {
+     "c": "Pluto TV",
+     "a": [
+      "плуто тв",
+      "pluto"
+     ],
+     "s": 0.00284,
+     "en": "Pluto TV"
+    },
+    {
+     "c": "Tubi",
+     "a": [
+      "туби"
+     ],
+     "s": 0.00284,
+     "en": "Tubi"
+    },
+    {
+     "c": "Roku Channel",
+     "a": [
+      "roku",
+      "року"
+     ],
+     "s": 0.0019,
+     "en": "Roku Channel"
+    },
+    {
+     "c": "fuboTV",
+     "a": [
+      "fubo",
+      "фубо"
+     ],
+     "s": 0.0019,
+     "en": "fuboTV"
+    },
+    {
+     "c": "Sling TV",
+     "a": [
+      "sling",
+      "слинг"
+     ],
+     "s": 0.0019,
+     "en": "Sling TV"
+    },
+    {
+     "c": "Vimeo",
+     "a": [
+      "вимео"
+     ],
+     "s": 0.00379,
+     "en": "Vimeo"
+    },
+    {
+     "c": "Dailymotion",
+     "a": [
+      "дейлимоушн"
+     ],
+     "s": 0.00284,
+     "en": "Dailymotion"
+    },
+    {
+     "c": "Rumble",
+     "a": [
+      "рамбл"
+     ],
+     "s": 0.0019,
+     "en": "Rumble"
+    },
+    {
+     "c": "Kick",
+     "a": [
+      "кик"
+     ],
+     "s": 0.00284,
+     "en": "Kick"
+    },
+    {
+     "c": "Trovo",
+     "a": [
+      "трово"
+     ],
+     "s": 0.000569,
+     "en": "Trovo"
+    },
+    {
+     "c": "Mixer",
+     "a": [
+      "миксер",
+      "microsoft mixer"
+     ],
+     "s": 0.0019,
+     "en": "Mixer"
+    },
+    {
+     "c": "MUBI",
+     "a": [
+      "муби"
+     ],
+     "s": 0.00237,
+     "en": "MUBI"
+    },
+    {
+     "c": "Criterion Channel",
+     "a": [
+      "criterion",
+      "критерион"
+     ],
+     "s": 0.00142,
+     "en": "Criterion Channel"
+    },
+    {
+     "c": "Kanopy",
+     "a": [
+      "канопи",
+      "kanopiy",
+      "kanopyy"
+     ],
+     "s": 0.000758,
+     "en": "Kanopy"
+    },
+    {
+     "c": "Viki",
+     "a": [
+      "rakuten viki"
+     ],
+     "s": 0.00142,
+     "en": "Viki"
+    },
+    {
+     "c": "Crave",
+     "a": [
+      "крейв"
+     ],
+     "s": 0.00114,
+     "en": "Crave"
+    },
+    {
+     "c": "Stan",
+     "a": [
+      "стэн"
+     ],
+     "s": 0.000758,
+     "en": "Stan"
+    },
+    {
+     "c": "BritBox",
+     "a": [
+      "бритбокс"
+     ],
+     "s": 0.00114,
+     "en": "BritBox"
+    },
+    {
+     "c": "Disney+ Hotstar",
+     "a": [
+      "hotstar",
+      "хотстар",
+      "jiohotstar"
+     ],
+     "s": 0.00284,
+     "en": "Disney+ Hotstar"
+    },
+    {
+     "c": "JioCinema",
+     "a": [
+      "jio cinema",
+      "джио синема"
+     ],
+     "s": 0.000948,
+     "en": "JioCinema"
+    },
+    {
+     "c": "Funimation",
+     "a": [
+      "фуниметион",
+      "фанимейшн"
+     ],
+     "s": 0.00284,
+     "en": "Funimation"
+    },
+    {
+     "c": "HIDIVE",
+     "a": [
+      "хайдайв"
+     ],
+     "s": 0.000758,
+     "en": "HIDIVE"
+    },
+    {
+     "c": "Qobuz",
+     "a": [
+      "кобуз"
+     ],
+     "s": 0.00142,
+     "en": "Qobuz"
+    },
+    {
+     "c": "Napster",
+     "a": [
+      "напстер"
+     ],
+     "s": 0.00284,
+     "en": "Napster"
+    },
+    {
+     "c": "Last.fm",
+     "a": [
+      "ластфм",
+      "last fm"
+     ],
+     "s": 0.0019,
+     "en": "Last.fm"
+    },
+    {
+     "c": "Anghami",
+     "a": [
+      "ангами"
+     ],
+     "s": 0.000758,
+     "en": "Anghami"
+    },
+    {
+     "c": "JioSaavn",
+     "a": [
+      "saavn",
+      "саавн"
+     ],
+     "s": 0.000758,
+     "en": "JioSaavn"
+    },
+    {
+     "c": "NetEase Cloud Music",
+     "a": [
+      "netease music",
+      "нетис"
+     ],
+     "s": 0.000948,
+     "en": "NetEase Cloud Music"
+    },
+    {
+     "c": "QQ Music",
+     "a": [
+      "кью кью музыка"
+     ],
+     "s": 0.000948,
+     "en": "QQ Music"
+    },
+    {
+     "c": "Melon",
+     "a": [
+      "мелон"
+     ],
+     "s": 0.000758,
+     "en": "Melon"
+    },
+    {
+     "c": "Boomplay",
+     "a": [
+      "бумплей"
+     ],
+     "s": 0.000569,
+     "en": "Boomplay"
+    },
+    {
+     "c": "more.tv",
+     "a": [
+      "more tv",
+      "море тв"
+     ],
+     "s": 0.0019,
+     "en": "more.tv"
+    },
+    {
+     "c": "Quibi",
+     "a": [
+      "куиби",
+      "квиби"
+     ],
+     "s": 0.00142,
+     "en": "Quibi"
+    }
+   ],
+   "reject": [
+    "steam",
+    "tiktok",
+    "instagram",
+    "telegram",
+    "torrent",
+    "кино",
+    "стриминг",
+    "cinema",
+    "streaming"
+   ],
+   "golden": {
+    "c": "Quibi",
+    "why": "сервис запустили 6 апреля 2020 года, он привлёк 1,75 миллиарда долларов инвестиций, а закрылся меньше чем через восемь месяцев: о закрытии объявили в октябре 2020 года, остановили его около 1 декабря"
+   },
+   "judgeHint": "Засчитывать стриминговые сервисы видео, музыки и игр любой страны, в том числе трансляции (Twitch, YouTube) и закрытые сервисы (Quibi, Google Stadia). Один сервис под разными названиями (Max и HBO Max) считается одним ответом, а Netflix и Disney+ считаются разными. Магазины игр (Steam), соцсети, мессенджеры, торренты и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "steam": "это магазин и клиент игр, а не стриминговый сервис",
+    "tiktok": "это соцсеть с короткими видео, а не стриминговый сервис",
+    "instagram": "это соцсеть, а не стриминговый сервис",
+    "telegram": "это мессенджер, а не стриминговый сервис",
+    "torrent": "это способ скачивания файлов, а не стриминговый сервис",
+    "кино": "нужно назвать конкретный сервис",
+    "стриминг": "нужно назвать конкретный сервис"
+   },
+   "en": {
+    "text": "Name a streaming service",
+    "note": "Video, music or games, any country",
+    "hint": "Count video, music and game streaming services from any country, including live streaming (Twitch, YouTube) and closed services (Quibi, Google Stadia). One service under several names (Max and HBO Max) is one answer, while Netflix and Disney+ count as different. Game stores (Steam), social networks, messengers, torrents and general words do not count. Russian and English names count the same.",
+    "golden": "it launched on 6 April 2020 and raised 1.75 billion dollars from investors, then closed in under eight months: the closure was announced in October 2020 and the service shut down around 1 December",
+    "rejectWhy": {
+     "steam": "a game store and client, not a streaming service",
+     "tiktok": "a social network for short videos, not a streaming service",
+     "instagram": "a social network, not a streaming service",
+     "telegram": "a messenger, not a streaming service",
+     "torrent": "a way to download files, not a streaming service",
+     "cinema": "name a specific service",
+     "streaming": "name a specific service"
+    }
+   }
+  },
+  {
+   "id": "i10r2",
+   "text": "Назовите биржевой тикер IT-компании",
+   "note": "Буквы, как AAPL; любая биржа, нынешние или прошлые",
+   "strip": [
+    "тикер",
+    "биржевой тикер",
+    "компания",
+    "акции",
+    "ticker",
+    "stock ticker",
+    "symbol",
+    "stock symbol",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "AAPL",
+     "a": [
+      "аапл"
+     ],
+     "s": 0.187,
+     "en": "AAPL"
+    },
+    {
+     "c": "MSFT",
+     "a": [
+      "мсфт"
+     ],
+     "s": 0.112,
+     "en": "MSFT"
+    },
+    {
+     "c": "GOOGL",
+     "a": [],
+     "s": 0.0655,
+     "en": "GOOGL"
+    },
+    {
+     "c": "GOOG",
+     "a": [],
+     "s": 0.0187,
+     "en": "GOOG"
+    },
+    {
+     "c": "NVDA",
+     "a": [
+      "нвда"
+     ],
+     "s": 0.0748,
+     "en": "NVDA"
+    },
+    {
+     "c": "AMZN",
+     "a": [
+      "амзн"
+     ],
+     "s": 0.0561,
+     "en": "AMZN"
+    },
+    {
+     "c": "TSLA",
+     "a": [
+      "тсла"
+     ],
+     "s": 0.0468,
+     "en": "TSLA"
+    },
+    {
+     "c": "META",
+     "a": [],
+     "s": 0.0374,
+     "en": "META"
+    },
+    {
+     "c": "FB",
+     "a": [
+      "фб"
+     ],
+     "s": 0.0281,
+     "en": "FB"
+    },
+    {
+     "c": "NFLX",
+     "a": [
+      "нфлкс"
+     ],
+     "s": 0.0187,
+     "en": "NFLX"
+    },
+    {
+     "c": "INTC",
+     "a": [
+      "интц"
+     ],
+     "s": 0.0187,
+     "en": "INTC"
+    },
+    {
+     "c": "AMD",
+     "a": [
+      "амд"
+     ],
+     "s": 0.0234,
+     "en": "AMD"
+    },
+    {
+     "c": "IBM",
+     "a": [
+      "ибм"
+     ],
+     "s": 0.0234,
+     "en": "IBM"
+    },
+    {
+     "c": "ORCL",
+     "a": [],
+     "s": 0.0112,
+     "en": "ORCL"
+    },
+    {
+     "c": "ADBE",
+     "a": [],
+     "s": 0.00748,
+     "en": "ADBE"
+    },
+    {
+     "c": "CRM",
+     "a": [],
+     "s": 0.00748,
+     "en": "CRM"
+    },
+    {
+     "c": "QCOM",
+     "a": [],
+     "s": 0.00655,
+     "en": "QCOM"
+    },
+    {
+     "c": "AVGO",
+     "a": [],
+     "s": 0.00655,
+     "en": "AVGO"
+    },
+    {
+     "c": "TSM",
+     "a": [],
+     "s": 0.00748,
+     "en": "TSM"
+    },
+    {
+     "c": "ASML",
+     "a": [],
+     "s": 0.00468,
+     "en": "ASML"
+    },
+    {
+     "c": "SAP",
+     "a": [],
+     "s": 0.00561,
+     "en": "SAP"
+    },
+    {
+     "c": "UBER",
+     "a": [],
+     "s": 0.00561,
+     "en": "UBER"
+    },
+    {
+     "c": "PYPL",
+     "a": [],
+     "s": 0.00561,
+     "en": "PYPL"
+    },
+    {
+     "c": "PLTR",
+     "a": [],
+     "s": 0.00561,
+     "en": "PLTR"
+    },
+    {
+     "c": "SNAP",
+     "a": [],
+     "s": 0.00468,
+     "en": "SNAP"
+    },
+    {
+     "c": "SHOP",
+     "a": [],
+     "s": 0.00374,
+     "en": "SHOP"
+    },
+    {
+     "c": "SPOT",
+     "a": [],
+     "s": 0.00468,
+     "en": "SPOT"
+    },
+    {
+     "c": "TWTR",
+     "a": [
+      "твтр"
+     ],
+     "s": 0.00748,
+     "en": "TWTR"
+    },
+    {
+     "c": "YNDX",
+     "a": [
+      "yandex ticker",
+      "яндекс тикер"
+     ],
+     "s": 0.00935,
+     "en": "YNDX"
+    },
+    {
+     "c": "YDEX",
+     "a": [],
+     "s": 0.00374,
+     "en": "YDEX"
+    },
+    {
+     "c": "VKCO",
+     "a": [],
+     "s": 0.00281,
+     "en": "VKCO"
+    },
+    {
+     "c": "POSI",
+     "a": [],
+     "s": 0.000935,
+     "en": "POSI"
+    },
+    {
+     "c": "NBIS",
+     "a": [],
+     "s": 0.00187,
+     "en": "NBIS"
+    },
+    {
+     "c": "BABA",
+     "a": [],
+     "s": 0.00748,
+     "en": "BABA"
+    },
+    {
+     "c": "BIDU",
+     "a": [],
+     "s": 0.00374,
+     "en": "BIDU"
+    },
+    {
+     "c": "JD",
+     "a": [],
+     "s": 0.00281,
+     "en": "JD"
+    },
+    {
+     "c": "PDD",
+     "a": [],
+     "s": 0.00187,
+     "en": "PDD"
+    },
+    {
+     "c": "NTES",
+     "a": [],
+     "s": 0.000935,
+     "en": "NTES"
+    },
+    {
+     "c": "SONY",
+     "a": [
+      "soniy",
+      "sonyy"
+     ],
+     "s": 0.00281,
+     "en": "SONY"
+    },
+    {
+     "c": "HPQ",
+     "a": [],
+     "s": 0.00374,
+     "en": "HPQ"
+    },
+    {
+     "c": "DELL",
+     "a": [],
+     "s": 0.00374,
+     "en": "DELL"
+    },
+    {
+     "c": "MU",
+     "a": [],
+     "s": 0.00374,
+     "en": "MU"
+    },
+    {
+     "c": "TXN",
+     "a": [],
+     "s": 0.00281,
+     "en": "TXN"
+    },
+    {
+     "c": "ARM",
+     "a": [],
+     "s": 0.00374,
+     "en": "ARM"
+    },
+    {
+     "c": "SMCI",
+     "a": [],
+     "s": 0.00187,
+     "en": "SMCI"
+    },
+    {
+     "c": "SNOW",
+     "a": [],
+     "s": 0.00281,
+     "en": "SNOW"
+    },
+    {
+     "c": "DDOG",
+     "a": [],
+     "s": 0.00187,
+     "en": "DDOG"
+    },
+    {
+     "c": "NET",
+     "a": [],
+     "s": 0.00187,
+     "en": "NET"
+    },
+    {
+     "c": "CRWD",
+     "a": [],
+     "s": 0.00187,
+     "en": "CRWD"
+    },
+    {
+     "c": "PANW",
+     "a": [],
+     "s": 0.000935,
+     "en": "PANW"
+    },
+    {
+     "c": "ZM",
+     "a": [],
+     "s": 0.00374,
+     "en": "ZM"
+    },
+    {
+     "c": "DOCU",
+     "a": [],
+     "s": 0.000935,
+     "en": "DOCU"
+    },
+    {
+     "c": "ROKU",
+     "a": [],
+     "s": 0.00187,
+     "en": "ROKU"
+    },
+    {
+     "c": "COIN",
+     "a": [],
+     "s": 0.00281,
+     "en": "COIN"
+    },
+    {
+     "c": "RBLX",
+     "a": [],
+     "s": 0.00281,
+     "en": "RBLX"
+    },
+    {
+     "c": "U",
+     "a": [],
+     "s": 0.000935,
+     "en": "U"
+    },
+    {
+     "c": "TTD",
+     "a": [],
+     "s": 0.000935,
+     "en": "TTD"
+    },
+    {
+     "c": "EA",
+     "a": [],
+     "s": 0.00187,
+     "en": "EA"
+    },
+    {
+     "c": "ATVI",
+     "a": [],
+     "s": 0.00187,
+     "en": "ATVI"
+    },
+    {
+     "c": "TTWO",
+     "a": [],
+     "s": 0.000935,
+     "en": "TTWO"
+    },
+    {
+     "c": "NOK",
+     "a": [],
+     "s": 0.00281,
+     "en": "NOK"
+    },
+    {
+     "c": "ERIC",
+     "a": [],
+     "s": 0.000935,
+     "en": "ERIC"
+    },
+    {
+     "c": "BB",
+     "a": [],
+     "s": 0.00374,
+     "en": "BB"
+    },
+    {
+     "c": "RIMM",
+     "a": [],
+     "s": 0.0014,
+     "en": "RIMM"
+    },
+    {
+     "c": "BBRY",
+     "a": [
+      "bbriy",
+      "bbryy"
+     ],
+     "s": 0.000935,
+     "en": "BBRY"
+    },
+    {
+     "c": "YHOO",
+     "a": [],
+     "s": 0.00374,
+     "en": "YHOO"
+    },
+    {
+     "c": "SUNW",
+     "a": [],
+     "s": 0.00187,
+     "en": "SUNW"
+    },
+    {
+     "c": "AOL",
+     "a": [],
+     "s": 0.000748,
+     "en": "AOL"
+    },
+    {
+     "c": "MOT",
+     "a": [],
+     "s": 0.000935,
+     "en": "MOT"
+    },
+    {
+     "c": "MSI",
+     "a": [],
+     "s": 0.000748,
+     "en": "MSI"
+    },
+    {
+     "c": "CPQ",
+     "a": [],
+     "s": 0.000561,
+     "en": "CPQ"
+    },
+    {
+     "c": "NOVL",
+     "a": [],
+     "s": 0.000561,
+     "en": "NOVL"
+    },
+    {
+     "c": "CRAY",
+     "a": [],
+     "s": 0.000748,
+     "en": "CRAY"
+    },
+    {
+     "c": "LU",
+     "a": [],
+     "s": 0.000561,
+     "en": "LU"
+    },
+    {
+     "c": "VMW",
+     "a": [],
+     "s": 0.00187,
+     "en": "VMW"
+    },
+    {
+     "c": "NOW",
+     "a": [],
+     "s": 0.00187,
+     "en": "NOW"
+    },
+    {
+     "c": "WDAY",
+     "a": [],
+     "s": 0.000935,
+     "en": "WDAY"
+    },
+    {
+     "c": "INTU",
+     "a": [],
+     "s": 0.000935,
+     "en": "INTU"
+    },
+    {
+     "c": "ADSK",
+     "a": [],
+     "s": 0.000935,
+     "en": "ADSK"
+    },
+    {
+     "c": "TEAM",
+     "a": [],
+     "s": 0.000935,
+     "en": "TEAM"
+    },
+    {
+     "c": "OKTA",
+     "a": [],
+     "s": 0.000935,
+     "en": "OKTA"
+    },
+    {
+     "c": "TWLO",
+     "a": [],
+     "s": 0.000935,
+     "en": "TWLO"
+    },
+    {
+     "c": "MDB",
+     "a": [],
+     "s": 0.000935,
+     "en": "MDB"
+    },
+    {
+     "c": "PINS",
+     "a": [],
+     "s": 0.000935,
+     "en": "PINS"
+    },
+    {
+     "c": "LYFT",
+     "a": [],
+     "s": 0.00187,
+     "en": "LYFT"
+    },
+    {
+     "c": "EBAY",
+     "a": [],
+     "s": 0.00281,
+     "en": "EBAY"
+    },
+    {
+     "c": "ETSY",
+     "a": [
+      "etsiy",
+      "etsyy"
+     ],
+     "s": 0.000935,
+     "en": "ETSY"
+    },
+    {
+     "c": "CSCO",
+     "a": [
+      "цсцо"
+     ],
+     "s": 0.0014,
+     "en": "CSCO"
+    }
+   ],
+   "reject": [
+    "apple",
+    "microsoft",
+    "google",
+    "nasdaq",
+    "nyse",
+    "sp500",
+    "spy",
+    "qqq",
+    "ticker",
+    "тикер",
+    "stock ticker"
+   ],
+   "golden": {
+    "c": "CSCO",
+    "why": "название Cisco произошло от слова San Francisco, то есть от города, где основали компанию; акции с тикером CSCO торгуются на Nasdaq с 1990 года"
+   },
+   "judgeHint": "Засчитывать биржевые тикеры IT-компаний любой биржи (Nasdaq, NYSE, Мосбиржа и другие), нынешние и прошлые, в том числе сменённые (FB и META, TWTR). Тикеры из одной буквы тоже засчитываются. Названия компаний вместо букв, биржи, индексы, фонды и тикеры не-IT компаний не засчитывать. Разные тикеры одной компании (GOOG и GOOGL) считаются разными ответами. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "apple": "нужны буквы тикера, а не название компании",
+    "microsoft": "нужны буквы тикера, а не название компании",
+    "google": "нужны буквы тикера, а не название компании",
+    "nasdaq": "это биржа, а не тикер компании",
+    "nyse": "это биржа, а не тикер компании",
+    "sp500": "это индекс, а не тикер компании",
+    "spy": "это биржевой фонд, а не IT-компания",
+    "qqq": "это биржевой фонд, а не IT-компания",
+    "ticker": "нужно назвать конкретный тикер",
+    "тикер": "нужно назвать конкретный тикер"
+   },
+   "en": {
+    "text": "Name the stock ticker of a tech company",
+    "note": "The letters, like AAPL; any exchange, past or present",
+    "hint": "Count stock tickers of tech companies on any exchange (Nasdaq, NYSE, Moscow Exchange and others), current and past, including changed ones (FB and META, TWTR). One-letter tickers count too. Company names instead of letters, exchanges, indexes, funds and tickers of non-tech companies do not count. Different tickers of one company (GOOG and GOOGL) are different answers. Russian and English names count the same.",
+    "golden": "the name Cisco comes from San Francisco, the city where the company was founded; shares with the ticker CSCO have traded on Nasdaq since 1990",
+    "rejectWhy": {
+     "apple": "the ticker letters are needed, not the company name",
+     "microsoft": "the ticker letters are needed, not the company name",
+     "google": "the ticker letters are needed, not the company name",
+     "nasdaq": "an exchange, not a company ticker",
+     "nyse": "an exchange, not a company ticker",
+     "sp500": "an index, not a company ticker",
+     "spy": "an exchange-traded fund, not a tech company",
+     "qqq": "an exchange-traded fund, not a tech company",
+     "ticker": "name a specific ticker",
+     "stock ticker": "name a specific ticker"
+    }
+   }
+  },
+  {
+   "id": "i10r3",
+   "text": "Назовите оптимизатор для обучения нейросетей",
+   "note": "Как Adam или SGD",
+   "strip": [
+    "оптимизатор",
+    "алгоритм",
+    "оптимизация",
+    "optimizer",
+    "algorithm",
+    "optimization",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Adam",
+     "a": [
+      "адам",
+      "adam optimizer",
+      "adaptive moment estimation"
+     ],
+     "s": 0.27,
+     "en": "Adam"
+    },
+    {
+     "c": "SGD",
+     "a": [
+      "стохастический градиентный спуск",
+      "стохастический спуск",
+      "stochastic gradient descent",
+      "эсджиди"
+     ],
+     "s": 0.2,
+     "en": "SGD"
+    },
+    {
+     "c": "AdamW",
+     "a": [
+      "adam w",
+      "адамв",
+      "adamw optimizer"
+     ],
+     "s": 0.07,
+     "en": "AdamW"
+    },
+    {
+     "c": "RMSprop",
+     "a": [
+      "rms prop",
+      "армэспроп",
+      "рмспроп",
+      "rmsprop optimizer"
+     ],
+     "s": 0.06,
+     "en": "RMSprop"
+    },
+    {
+     "c": "Adagrad",
+     "a": [
+      "адаград",
+      "ada grad"
+     ],
+     "s": 0.035,
+     "en": "Adagrad"
+    },
+    {
+     "c": "Gradient Descent",
+     "a": [
+      "градиентный спуск",
+      "gd",
+      "batch gradient descent",
+      "mini batch gradient descent",
+      "minibatch gradient descent"
+     ],
+     "s": 0.03,
+     "en": "Gradient descent"
+    },
+    {
+     "c": "Momentum",
+     "a": [
+      "момент",
+      "sgd with momentum",
+      "sgd momentum",
+      "метод момента",
+      "импульс",
+      "сгд с моментом"
+     ],
+     "s": 0.025,
+     "en": "Momentum"
+    },
+    {
+     "c": "Adadelta",
+     "a": [
+      "ададельта",
+      "ada delta"
+     ],
+     "s": 0.02,
+     "en": "Adadelta"
+    },
+    {
+     "c": "Nesterov Accelerated Gradient",
+     "a": [
+      "nag",
+      "nesterov",
+      "нестеров",
+      "ускоренный градиент нестерова",
+      "nesterov momentum"
+     ],
+     "s": 0.015,
+     "en": "Nesterov accelerated gradient"
+    },
+    {
+     "c": "L-BFGS",
+     "a": [
+      "lbfgs",
+      "bfgs",
+      "л-бфгс",
+      "лбфгс"
+     ],
+     "s": 0.012,
+     "en": "L-BFGS"
+    },
+    {
+     "c": "Nadam",
+     "a": [
+      "надам"
+     ],
+     "s": 0.008,
+     "en": "Nadam"
+    },
+    {
+     "c": "Adamax",
+     "a": [
+      "адамакс"
+     ],
+     "s": 0.008,
+     "en": "Adamax"
+    },
+    {
+     "c": "AMSGrad",
+     "a": [
+      "ams grad",
+      "амсград"
+     ],
+     "s": 0.006,
+     "en": "AMSGrad"
+    },
+    {
+     "c": "RAdam",
+     "a": [
+      "rectified adam",
+      "радам"
+     ],
+     "s": 0.006,
+     "en": "RAdam"
+    },
+    {
+     "c": "LAMB",
+     "a": [
+      "ламб",
+      "lamb optimizer"
+     ],
+     "s": 0.004,
+     "en": "LAMB"
+    },
+    {
+     "c": "LARS",
+     "a": [
+      "ларс",
+      "lars optimizer"
+     ],
+     "s": 0.003,
+     "en": "LARS"
+    },
+    {
+     "c": "Lion",
+     "a": [
+      "лион",
+      "lion optimizer",
+      "evolved sign momentum"
+     ],
+     "s": 0.004,
+     "en": "Lion"
+    },
+    {
+     "c": "Adafactor",
+     "a": [
+      "адафактор"
+     ],
+     "s": 0.004,
+     "en": "Adafactor"
+    },
+    {
+     "c": "Lookahead",
+     "a": [
+      "lookahead optimizer",
+      "лукахед"
+     ],
+     "s": 0.003,
+     "en": "Lookahead"
+    },
+    {
+     "c": "Ranger",
+     "a": [
+      "рейнджер",
+      "ranger optimizer"
+     ],
+     "s": 0.003,
+     "en": "Ranger"
+    },
+    {
+     "c": "AdaBelief",
+     "a": [
+      "адабилиф"
+     ],
+     "s": 0.003,
+     "en": "AdaBelief"
+    },
+    {
+     "c": "Shampoo",
+     "a": [
+      "шампунь",
+      "shampoo optimizer"
+     ],
+     "s": 0.003,
+     "en": "Shampoo"
+    },
+    {
+     "c": "Sophia",
+     "a": [
+      "софия",
+      "sophia optimizer"
+     ],
+     "s": 0.0025,
+     "en": "Sophia"
+    },
+    {
+     "c": "Muon",
+     "a": [
+      "мюон",
+      "muon optimizer"
+     ],
+     "s": 0.003,
+     "en": "Muon"
+    },
+    {
+     "c": "Yogi",
+     "a": [
+      "yogi optimizer",
+      "egi"
+     ],
+     "s": 0.0012,
+     "en": "Yogi"
+    },
+    {
+     "c": "NovoGrad",
+     "a": [
+      "novo grad",
+      "новоград"
+     ],
+     "s": 0.0012,
+     "en": "NovoGrad"
+    },
+    {
+     "c": "AdaHessian",
+     "a": [
+      "ada hessian"
+     ],
+     "s": 0.001,
+     "en": "AdaHessian"
+    },
+    {
+     "c": "Rprop",
+     "a": [
+      "resilient backpropagation",
+      "resilient propagation",
+      "рпроп"
+     ],
+     "s": 0.0015,
+     "en": "Rprop"
+    },
+    {
+     "c": "Adan",
+     "a": [
+      "adan optimizer"
+     ],
+     "s": 0.001,
+     "en": "Adan"
+    },
+    {
+     "c": "Prodigy",
+     "a": [
+      "prodigy optimizer",
+      "продиджи",
+      "prodigiy",
+      "prodigyy"
+     ],
+     "s": 0.001,
+     "en": "Prodigy"
+    },
+    {
+     "c": "AdaBound",
+     "a": [
+      "ada bound"
+     ],
+     "s": 0.001,
+     "en": "AdaBound"
+    },
+    {
+     "c": "QHAdam",
+     "a": [
+      "qh adam",
+      "quasi hyperbolic adam"
+     ],
+     "s": 0.0006,
+     "en": "QHAdam"
+    },
+    {
+     "c": "DiffGrad",
+     "a": [
+      "diff grad"
+     ],
+     "s": 0.0006,
+     "en": "DiffGrad"
+    },
+    {
+     "c": "AdaMod",
+     "a": [
+      "ada mod"
+     ],
+     "s": 0.0005,
+     "en": "AdaMod"
+    },
+    {
+     "c": "signSGD",
+     "a": [
+      "sign sgd"
+     ],
+     "s": 0.001,
+     "en": "signSGD"
+    },
+    {
+     "c": "Schedule-Free",
+     "a": [
+      "schedulefree",
+      "schedule free adamw"
+     ],
+     "s": 0.0006,
+     "en": "Schedule-Free"
+    },
+    {
+     "c": "SOAP",
+     "a": [
+      "soap optimizer"
+     ],
+     "s": 0.0006,
+     "en": "SOAP"
+    },
+    {
+     "c": "MADGRAD",
+     "a": [
+      "mad grad",
+      "мэдград"
+     ],
+     "s": 0.0006,
+     "en": "MADGRAD"
+    },
+    {
+     "c": "SM3",
+     "a": [
+      "sm3 optimizer"
+     ],
+     "s": 0.0005,
+     "en": "SM3"
+    },
+    {
+     "c": "FTRL",
+     "a": [
+      "follow the regularized leader",
+      "ftrl proximal",
+      "ftrl optimizer"
+     ],
+     "s": 0.0025,
+     "en": "FTRL"
+    },
+    {
+     "c": "ASGD",
+     "a": [
+      "averaged sgd",
+      "averaged stochastic gradient descent",
+      "асгд"
+     ],
+     "s": 0.0012,
+     "en": "ASGD"
+    },
+    {
+     "c": "SparseAdam",
+     "a": [
+      "sparse adam"
+     ],
+     "s": 0.0008,
+     "en": "SparseAdam"
+    },
+    {
+     "c": "Conjugate Gradient",
+     "a": [
+      "cg",
+      "метод сопряжённых градиентов",
+      "сопряженные градиенты",
+      "conjugate gradient method"
+     ],
+     "s": 0.003,
+     "en": "Conjugate gradient"
+    },
+    {
+     "c": "Levenberg-Marquardt",
+     "a": [
+      "левенберг-марквардт",
+      "lm",
+      "lm algorithm"
+     ],
+     "s": 0.003,
+     "en": "Levenberg-Marquardt"
+    },
+    {
+     "c": "Newton's Method",
+     "a": [
+      "метод ньютона",
+      "ньютон",
+      "newton",
+      "newton method"
+     ],
+     "s": 0.004,
+     "en": "Newton's method"
+    },
+    {
+     "c": "Gauss-Newton",
+     "a": [
+      "гаусс ньютон",
+      "гаусса ньютона"
+     ],
+     "s": 0.001,
+     "en": "Gauss-Newton"
+    },
+    {
+     "c": "K-FAC",
+     "a": [
+      "kfac",
+      "kronecker factored approximate curvature"
+     ],
+     "s": 0.0012,
+     "en": "K-FAC"
+    },
+    {
+     "c": "Natural Gradient",
+     "a": [
+      "натуральный градиент",
+      "естественный градиент",
+      "natural gradient descent"
+     ],
+     "s": 0.0015,
+     "en": "Natural gradient"
+    },
+    {
+     "c": "Hessian-Free",
+     "a": [
+      "hessian free optimization",
+      "гессиан фри"
+     ],
+     "s": 0.0008,
+     "en": "Hessian-free"
+    },
+    {
+     "c": "Evolution Strategies",
+     "a": [
+      "es",
+      "эволюционные стратегии",
+      "openai es",
+      "evolution strategy"
+     ],
+     "s": 0.001,
+     "en": "Evolution strategies"
+    },
+    {
+     "c": "Genetic Algorithm",
+     "a": [
+      "генетический алгоритм",
+      "ga",
+      "neuroevolution",
+      "нейроэволюция"
+     ],
+     "s": 0.002,
+     "en": "Genetic algorithm"
+    },
+    {
+     "c": "Simulated Annealing",
+     "a": [
+      "имитация отжига",
+      "метод отжига",
+      "отжиг",
+      "annealing"
+     ],
+     "s": 0.0012,
+     "en": "Simulated annealing"
+    },
+    {
+     "c": "Particle Swarm Optimization",
+     "a": [
+      "pso",
+      "роевой алгоритм",
+      "метод роя частиц"
+     ],
+     "s": 0.001,
+     "en": "Particle swarm optimization"
+    },
+    {
+     "c": "Fromage",
+     "a": [
+      "фромаж"
+     ],
+     "s": 0.0004,
+     "en": "Fromage"
+    },
+    {
+     "c": "Apollo",
+     "a": [
+      "apollo optimizer",
+      "аполло"
+     ],
+     "s": 0.0005,
+     "en": "Apollo"
+    },
+    {
+     "c": "Adai",
+     "a": [
+      "adai optimizer"
+     ],
+     "s": 0.0004,
+     "en": "Adai"
+    },
+    {
+     "c": "Adam-mini",
+     "a": [
+      "адам мини"
+     ],
+     "s": 0.0006,
+     "en": "Adam-mini"
+    },
+    {
+     "c": "Padam",
+     "a": [
+      "partially adaptive momentum",
+      "падам"
+     ],
+     "s": 0.0005,
+     "en": "Padam"
+    },
+    {
+     "c": "AMSBound",
+     "a": [
+      "ams bound"
+     ],
+     "s": 0.0005,
+     "en": "AMSBound"
+    },
+    {
+     "c": "Ranger21",
+     "a": [
+      "ranger 21"
+     ],
+     "s": 0.0005,
+     "en": "Ranger21"
+    },
+    {
+     "c": "SWATS",
+     "a": [
+      "swats optimizer"
+     ],
+     "s": 0.0004,
+     "en": "SWATS"
+    },
+    {
+     "c": "Quickprop",
+     "a": [
+      "quick prop",
+      "квикпроп"
+     ],
+     "s": 0.0006,
+     "en": "Quickprop"
+    },
+    {
+     "c": "Tiger",
+     "a": [
+      "tiger optimizer"
+     ],
+     "s": 0.0004,
+     "en": "Tiger"
+    },
+    {
+     "c": "Delta-Bar-Delta",
+     "a": [],
+     "s": 0.0003,
+     "en": "Delta-Bar-Delta"
+    }
+   ],
+   "reject": [
+    "backpropagation",
+    "обратное распространение ошибки",
+    "mse",
+    "cross entropy",
+    "relu",
+    "dropout",
+    "batch norm",
+    "learning rate",
+    "оптимизатор",
+    "backprop",
+    "optimizer"
+   ],
+   "golden": {
+    "c": "Rprop",
+    "why": "алгоритм придумали Мартин Ридмиллер и Хайнрих Браун в 1992 году; он учитывает только знак частной производной, а не её величину"
+   },
+   "judgeHint": "Засчитывать алгоритмы оптимизации, которыми обучают нейросети: семейство градиентного спуска (SGD, Momentum, Nesterov), адаптивные (Adagrad, RMSprop, Adam, AdamW и их потомки), методы второго порядка (L-BFGS, K-FAC, Shampoo) и эволюционные. Общий градиентный спуск засчитывается отдельным ответом, SGD с моментом и Momentum считаются одним ответом. Функции потерь, функции активации, регуляризацию, планировщики скорости обучения и метод обратного распространения ошибки не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "backpropagation": "это способ вычисления градиентов, а не оптимизатор",
+    "обратное распространение ошибки": "это способ вычисления градиентов, а не оптимизатор",
+    "mse": "это функция потерь, а не оптимизатор",
+    "cross entropy": "это функция потерь, а не оптимизатор",
+    "relu": "это функция активации, а не оптимизатор",
+    "dropout": "это регуляризация, а не оптимизатор",
+    "batch norm": "это слой нормализации, а не оптимизатор",
+    "learning rate": "это гиперпараметр, а не оптимизатор",
+    "оптимизатор": "нужно назвать конкретный алгоритм"
+   },
+   "en": {
+    "text": "Name an optimizer used to train neural networks",
+    "note": "Like Adam or SGD",
+    "hint": "Count optimization algorithms used to train neural networks: the gradient descent family (SGD, Momentum, Nesterov), adaptive ones (Adagrad, RMSprop, Adam, AdamW and their descendants), second-order methods (L-BFGS, K-FAC, Shampoo) and evolutionary ones. Plain gradient descent counts as a separate answer, SGD with momentum and Momentum are one answer. Loss functions, activation functions, regularisation, learning-rate schedulers and backpropagation do not count. Russian and English names count the same.",
+    "golden": "it was created by Martin Riedmiller and Heinrich Braun in 1992 and uses only the sign of the partial derivative, not its size",
+    "rejectWhy": {
+     "backpropagation": "a way of computing gradients, not an optimizer",
+     "backprop": "a way of computing gradients, not an optimizer",
+     "mse": "a loss function, not an optimizer",
+     "cross entropy": "a loss function, not an optimizer",
+     "relu": "an activation function, not an optimizer",
+     "dropout": "a regulariser, not an optimizer",
+     "batch norm": "a normalisation layer, not an optimizer",
+     "learning rate": "a hyperparameter, not an optimizer",
+     "optimizer": "name a specific algorithm"
+    }
+   }
+  },
+  {
+   "id": "i10r4",
+   "text": "Назовите функцию SQL",
+   "note": "То, что вызывают со скобками, как COUNT(); любой диалект",
+   "strip": [
+    "функция",
+    "функция sql",
+    "sql",
+    "оператор",
+    "function",
+    "sql function",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "COUNT",
+     "a": [
+      "каунт",
+      "count distinct"
+     ],
+     "s": 0.194,
+     "en": "COUNT"
+    },
+    {
+     "c": "SUM",
+     "a": [
+      "сумм",
+      "сум",
+      "сумма"
+     ],
+     "s": 0.0971,
+     "en": "SUM"
+    },
+    {
+     "c": "AVG",
+     "a": [
+      "эйвиджи",
+      "среднее",
+      "average"
+     ],
+     "s": 0.0566,
+     "en": "AVG"
+    },
+    {
+     "c": "MAX",
+     "a": [
+      "макс",
+      "максимум"
+     ],
+     "s": 0.0404,
+     "en": "MAX"
+    },
+    {
+     "c": "MIN",
+     "a": [
+      "мин",
+      "минимум"
+     ],
+     "s": 0.0324,
+     "en": "MIN"
+    },
+    {
+     "c": "COALESCE",
+     "a": [
+      "коалеск",
+      "коалес",
+      "койлеск"
+     ],
+     "s": 0.0364,
+     "en": "COALESCE"
+    },
+    {
+     "c": "CONCAT",
+     "a": [
+      "конкат",
+      "concat ws"
+     ],
+     "s": 0.0202,
+     "en": "CONCAT"
+    },
+    {
+     "c": "SUBSTRING",
+     "a": [
+      "substr",
+      "субстринг"
+     ],
+     "s": 0.0202,
+     "en": "SUBSTRING"
+    },
+    {
+     "c": "LENGTH",
+     "a": [
+      "len",
+      "char length",
+      "character length",
+      "длина"
+     ],
+     "s": 0.0162,
+     "en": "LENGTH"
+    },
+    {
+     "c": "UPPER",
+     "a": [
+      "аппер"
+     ],
+     "s": 0.00971,
+     "en": "UPPER"
+    },
+    {
+     "c": "LOWER",
+     "a": [
+      "лоуэр"
+     ],
+     "s": 0.00971,
+     "en": "LOWER"
+    },
+    {
+     "c": "TRIM",
+     "a": [
+      "трим"
+     ],
+     "s": 0.00971,
+     "en": "TRIM"
+    },
+    {
+     "c": "ROUND",
+     "a": [
+      "раунд",
+      "округление"
+     ],
+     "s": 0.0121,
+     "en": "ROUND"
+    },
+    {
+     "c": "NOW",
+     "a": [
+      "нау"
+     ],
+     "s": 0.00971,
+     "en": "NOW"
+    },
+    {
+     "c": "CAST",
+     "a": [
+      "каст"
+     ],
+     "s": 0.0121,
+     "en": "CAST"
+    },
+    {
+     "c": "CONVERT",
+     "a": [
+      "конверт"
+     ],
+     "s": 0.00485,
+     "en": "CONVERT"
+    },
+    {
+     "c": "ROW_NUMBER",
+     "a": [
+      "rownumber",
+      "ровнамбер"
+     ],
+     "s": 0.0243,
+     "en": "ROW_NUMBER"
+    },
+    {
+     "c": "RANK",
+     "a": [
+      "ранк"
+     ],
+     "s": 0.00971,
+     "en": "RANK"
+    },
+    {
+     "c": "DENSE_RANK",
+     "a": [
+      "denserank",
+      "дэнс ранк"
+     ],
+     "s": 0.00809,
+     "en": "DENSE_RANK"
+    },
+    {
+     "c": "LAG",
+     "a": [
+      "лаг"
+     ],
+     "s": 0.00971,
+     "en": "LAG"
+    },
+    {
+     "c": "LEAD",
+     "a": [
+      "лид"
+     ],
+     "s": 0.00809,
+     "en": "LEAD"
+    },
+    {
+     "c": "NTILE",
+     "a": [
+      "n tile",
+      "нтайл"
+     ],
+     "s": 0.00243,
+     "en": "NTILE"
+    },
+    {
+     "c": "FIRST_VALUE",
+     "a": [
+      "firstvalue"
+     ],
+     "s": 0.00243,
+     "en": "FIRST_VALUE"
+    },
+    {
+     "c": "LAST_VALUE",
+     "a": [
+      "lastvalue"
+     ],
+     "s": 0.00243,
+     "en": "LAST_VALUE"
+    },
+    {
+     "c": "NTH_VALUE",
+     "a": [],
+     "s": 0.000809,
+     "en": "NTH_VALUE"
+    },
+    {
+     "c": "NULLIF",
+     "a": [
+      "нуллиф"
+     ],
+     "s": 0.00971,
+     "en": "NULLIF"
+    },
+    {
+     "c": "IFNULL",
+     "a": [
+      "if null"
+     ],
+     "s": 0.00809,
+     "en": "IFNULL"
+    },
+    {
+     "c": "ISNULL",
+     "a": [
+      "is null"
+     ],
+     "s": 0.00647,
+     "en": "ISNULL"
+    },
+    {
+     "c": "NVL",
+     "a": [
+      "нвл"
+     ],
+     "s": 0.00647,
+     "en": "NVL"
+    },
+    {
+     "c": "NVL2",
+     "a": [
+      "nvl 2"
+     ],
+     "s": 0.00162,
+     "en": "NVL2"
+    },
+    {
+     "c": "IF",
+     "a": [
+      "иф"
+     ],
+     "s": 0.00485,
+     "en": "IF"
+    },
+    {
+     "c": "IIF",
+     "a": [
+      "ииф"
+     ],
+     "s": 0.00324,
+     "en": "IIF"
+    },
+    {
+     "c": "DECODE",
+     "a": [
+      "декод"
+     ],
+     "s": 0.00243,
+     "en": "DECODE"
+    },
+    {
+     "c": "DATEDIFF",
+     "a": [
+      "date diff"
+     ],
+     "s": 0.00971,
+     "en": "DATEDIFF"
+    },
+    {
+     "c": "DATEADD",
+     "a": [
+      "date add"
+     ],
+     "s": 0.00647,
+     "en": "DATEADD"
+    },
+    {
+     "c": "DATE_TRUNC",
+     "a": [
+      "datetrunc"
+     ],
+     "s": 0.00809,
+     "en": "DATE_TRUNC"
+    },
+    {
+     "c": "EXTRACT",
+     "a": [
+      "экстракт"
+     ],
+     "s": 0.00647,
+     "en": "EXTRACT"
+    },
+    {
+     "c": "DATEPART",
+     "a": [
+      "date part"
+     ],
+     "s": 0.00485,
+     "en": "DATEPART"
+    },
+    {
+     "c": "DATENAME",
+     "a": [
+      "date name"
+     ],
+     "s": 0.00121,
+     "en": "DATENAME"
+    },
+    {
+     "c": "DATE_FORMAT",
+     "a": [
+      "dateformat"
+     ],
+     "s": 0.00324,
+     "en": "DATE_FORMAT"
+    },
+    {
+     "c": "STR_TO_DATE",
+     "a": [],
+     "s": 0.000809,
+     "en": "STR_TO_DATE"
+    },
+    {
+     "c": "TO_CHAR",
+     "a": [
+      "tochar"
+     ],
+     "s": 0.00485,
+     "en": "TO_CHAR"
+    },
+    {
+     "c": "TO_DATE",
+     "a": [
+      "todate"
+     ],
+     "s": 0.00485,
+     "en": "TO_DATE"
+    },
+    {
+     "c": "TO_NUMBER",
+     "a": [],
+     "s": 0.00162,
+     "en": "TO_NUMBER"
+    },
+    {
+     "c": "TO_TIMESTAMP",
+     "a": [],
+     "s": 0.00162,
+     "en": "TO_TIMESTAMP"
+    },
+    {
+     "c": "GETDATE",
+     "a": [
+      "get date"
+     ],
+     "s": 0.00647,
+     "en": "GETDATE"
+    },
+    {
+     "c": "SYSDATE",
+     "a": [
+      "sys date"
+     ],
+     "s": 0.00243,
+     "en": "SYSDATE"
+    },
+    {
+     "c": "CURRENT_DATE",
+     "a": [
+      "currentdate"
+     ],
+     "s": 0.00485,
+     "en": "CURRENT_DATE"
+    },
+    {
+     "c": "CURRENT_TIMESTAMP",
+     "a": [
+      "currenttimestamp"
+     ],
+     "s": 0.00485,
+     "en": "CURRENT_TIMESTAMP"
+    },
+    {
+     "c": "EOMONTH",
+     "a": [
+      "eo month",
+      "end of month"
+     ],
+     "s": 0.00162,
+     "en": "EOMONTH"
+    },
+    {
+     "c": "ADD_MONTHS",
+     "a": [
+      "addmonths"
+     ],
+     "s": 0.00162,
+     "en": "ADD_MONTHS"
+    },
+    {
+     "c": "MONTHS_BETWEEN",
+     "a": [],
+     "s": 0.00121,
+     "en": "MONTHS_BETWEEN"
+    },
+    {
+     "c": "YEAR",
+     "a": [
+      "год",
+      "ear"
+     ],
+     "s": 0.00404,
+     "en": "YEAR"
+    },
+    {
+     "c": "MONTH",
+     "a": [
+      "месяц"
+     ],
+     "s": 0.00324,
+     "en": "MONTH"
+    },
+    {
+     "c": "DAY",
+     "a": [
+      "день"
+     ],
+     "s": 0.00243,
+     "en": "DAY"
+    },
+    {
+     "c": "AGE",
+     "a": [
+      "возраст"
+     ],
+     "s": 0.00121,
+     "en": "AGE"
+    },
+    {
+     "c": "REPLACE",
+     "a": [
+      "реплейс"
+     ],
+     "s": 0.0121,
+     "en": "REPLACE"
+    },
+    {
+     "c": "LEFT",
+     "a": [
+      "лефт"
+     ],
+     "s": 0.00485,
+     "en": "LEFT"
+    },
+    {
+     "c": "RIGHT",
+     "a": [
+      "райт"
+     ],
+     "s": 0.00404,
+     "en": "RIGHT"
+    },
+    {
+     "c": "LTRIM",
+     "a": [
+      "л трим"
+     ],
+     "s": 0.00243,
+     "en": "LTRIM"
+    },
+    {
+     "c": "RTRIM",
+     "a": [
+      "р трим"
+     ],
+     "s": 0.00243,
+     "en": "RTRIM"
+    },
+    {
+     "c": "CHARINDEX",
+     "a": [
+      "char index"
+     ],
+     "s": 0.00324,
+     "en": "CHARINDEX"
+    },
+    {
+     "c": "POSITION",
+     "a": [
+      "позиция"
+     ],
+     "s": 0.00243,
+     "en": "POSITION"
+    },
+    {
+     "c": "INSTR",
+     "a": [
+      "инстр"
+     ],
+     "s": 0.00324,
+     "en": "INSTR"
+    },
+    {
+     "c": "LOCATE",
+     "a": [],
+     "s": 0.00121,
+     "en": "LOCATE"
+    },
+    {
+     "c": "STRING_AGG",
+     "a": [
+      "stringagg"
+     ],
+     "s": 0.00809,
+     "en": "STRING_AGG"
+    },
+    {
+     "c": "GROUP_CONCAT",
+     "a": [
+      "groupconcat"
+     ],
+     "s": 0.00647,
+     "en": "GROUP_CONCAT"
+    },
+    {
+     "c": "LISTAGG",
+     "a": [
+      "list agg",
+      "листагг"
+     ],
+     "s": 0.00404,
+     "en": "LISTAGG"
+    },
+    {
+     "c": "ARRAY_AGG",
+     "a": [
+      "arrayagg"
+     ],
+     "s": 0.00566,
+     "en": "ARRAY_AGG"
+    },
+    {
+     "c": "JSON_EXTRACT",
+     "a": [],
+     "s": 0.00243,
+     "en": "JSON_EXTRACT"
+    },
+    {
+     "c": "JSON_VALUE",
+     "a": [],
+     "s": 0.00162,
+     "en": "JSON_VALUE"
+    },
+    {
+     "c": "ABS",
+     "a": [
+      "абс"
+     ],
+     "s": 0.00647,
+     "en": "ABS"
+    },
+    {
+     "c": "CEIL",
+     "a": [
+      "ceiling"
+     ],
+     "s": 0.00404,
+     "en": "CEIL"
+    },
+    {
+     "c": "FLOOR",
+     "a": [
+      "флор"
+     ],
+     "s": 0.00404,
+     "en": "FLOOR"
+    },
+    {
+     "c": "POWER",
+     "a": [
+      "pow"
+     ],
+     "s": 0.00243,
+     "en": "POWER"
+    },
+    {
+     "c": "SQRT",
+     "a": [
+      "корень"
+     ],
+     "s": 0.00243,
+     "en": "SQRT"
+    },
+    {
+     "c": "MOD",
+     "a": [
+      "остаток"
+     ],
+     "s": 0.00243,
+     "en": "MOD"
+    },
+    {
+     "c": "RAND",
+     "a": [
+      "random"
+     ],
+     "s": 0.00324,
+     "en": "RAND"
+    },
+    {
+     "c": "GREATEST",
+     "a": [],
+     "s": 0.00324,
+     "en": "GREATEST"
+    },
+    {
+     "c": "LEAST",
+     "a": [],
+     "s": 0.00324,
+     "en": "LEAST"
+    },
+    {
+     "c": "SIGN",
+     "a": [],
+     "s": 0.00121,
+     "en": "SIGN"
+    },
+    {
+     "c": "TRUNC",
+     "a": [
+      "truncate"
+     ],
+     "s": 0.00243,
+     "en": "TRUNC"
+    },
+    {
+     "c": "EXP",
+     "a": [],
+     "s": 0.000809,
+     "en": "EXP"
+    },
+    {
+     "c": "LN",
+     "a": [],
+     "s": 0.000809,
+     "en": "LN"
+    },
+    {
+     "c": "LOG",
+     "a": [],
+     "s": 0.00162,
+     "en": "LOG"
+    },
+    {
+     "c": "PI",
+     "a": [],
+     "s": 0.000809,
+     "en": "PI"
+    },
+    {
+     "c": "STDDEV",
+     "a": [
+      "std",
+      "stdev",
+      "stddev_pop",
+      "stddev_samp"
+     ],
+     "s": 0.00404,
+     "en": "STDDEV"
+    },
+    {
+     "c": "VARIANCE",
+     "a": [
+      "var",
+      "var_pop",
+      "var_samp"
+     ],
+     "s": 0.00243,
+     "en": "VARIANCE"
+    },
+    {
+     "c": "MEDIAN",
+     "a": [
+      "медиана"
+     ],
+     "s": 0.00324,
+     "en": "MEDIAN"
+    },
+    {
+     "c": "PERCENTILE_CONT",
+     "a": [
+      "percentile_disc"
+     ],
+     "s": 0.00324,
+     "en": "PERCENTILE_CONT"
+    },
+    {
+     "c": "PERCENT_RANK",
+     "a": [],
+     "s": 0.00162,
+     "en": "PERCENT_RANK"
+    },
+    {
+     "c": "CUME_DIST",
+     "a": [],
+     "s": 0.00121,
+     "en": "CUME_DIST"
+    },
+    {
+     "c": "CORR",
+     "a": [],
+     "s": 0.000971,
+     "en": "CORR"
+    },
+    {
+     "c": "LPAD",
+     "a": [],
+     "s": 0.00162,
+     "en": "LPAD"
+    },
+    {
+     "c": "RPAD",
+     "a": [],
+     "s": 0.00162,
+     "en": "RPAD"
+    },
+    {
+     "c": "INITCAP",
+     "a": [
+      "init cap"
+     ],
+     "s": 0.000809,
+     "en": "INITCAP"
+    },
+    {
+     "c": "TRANSLATE",
+     "a": [],
+     "s": 0.000971,
+     "en": "TRANSLATE"
+    },
+    {
+     "c": "REVERSE",
+     "a": [],
+     "s": 0.00162,
+     "en": "REVERSE"
+    },
+    {
+     "c": "REPEAT",
+     "a": [],
+     "s": 0.000971,
+     "en": "REPEAT"
+    },
+    {
+     "c": "ASCII",
+     "a": [],
+     "s": 0.000809,
+     "en": "ASCII"
+    },
+    {
+     "c": "REGEXP_REPLACE",
+     "a": [],
+     "s": 0.00243,
+     "en": "REGEXP_REPLACE"
+    },
+    {
+     "c": "REGEXP_LIKE",
+     "a": [],
+     "s": 0.00121,
+     "en": "REGEXP_LIKE"
+    },
+    {
+     "c": "STRING_SPLIT",
+     "a": [],
+     "s": 0.00162,
+     "en": "STRING_SPLIT"
+    },
+    {
+     "c": "UNNEST",
+     "a": [],
+     "s": 0.00243,
+     "en": "UNNEST"
+    },
+    {
+     "c": "GENERATE_SERIES",
+     "a": [],
+     "s": 0.00162,
+     "en": "GENERATE_SERIES"
+    },
+    {
+     "c": "FORMAT",
+     "a": [],
+     "s": 0.00162,
+     "en": "FORMAT"
+    },
+    {
+     "c": "TRY_CAST",
+     "a": [],
+     "s": 0.000809,
+     "en": "TRY_CAST"
+    },
+    {
+     "c": "TRY_CONVERT",
+     "a": [],
+     "s": 0.000809,
+     "en": "TRY_CONVERT"
+    },
+    {
+     "c": "NEWID",
+     "a": [
+      "new id"
+     ],
+     "s": 0.00121,
+     "en": "NEWID"
+    },
+    {
+     "c": "HASHBYTES",
+     "a": [
+      "hash bytes"
+     ],
+     "s": 0.000647,
+     "en": "HASHBYTES"
+    },
+    {
+     "c": "MD5",
+     "a": [],
+     "s": 0.00121,
+     "en": "MD5"
+    },
+    {
+     "c": "LAST_INSERT_ID",
+     "a": [],
+     "s": 0.00121,
+     "en": "LAST_INSERT_ID"
+    },
+    {
+     "c": "SCOPE_IDENTITY",
+     "a": [
+      "scope_identitiy",
+      "scope_identityy"
+     ],
+     "s": 0.000647,
+     "en": "SCOPE_IDENTITY"
+    },
+    {
+     "c": "ROW_COUNT",
+     "a": [],
+     "s": 0.000485,
+     "en": "ROW_COUNT"
+    },
+    {
+     "c": "BIT_AND",
+     "a": [],
+     "s": 0.000324,
+     "en": "BIT_AND"
+    },
+    {
+     "c": "BOOL_AND",
+     "a": [],
+     "s": 0.000324,
+     "en": "BOOL_AND"
+    },
+    {
+     "c": "CHECKSUM",
+     "a": [
+      "check sum"
+     ],
+     "s": 0.000404,
+     "en": "CHECKSUM"
+    },
+    {
+     "c": "REGR_SLOPE",
+     "a": [],
+     "s": 0.000243,
+     "en": "REGR_SLOPE"
+    },
+    {
+     "c": "DIFFERENCE",
+     "a": [],
+     "s": 0.000647,
+     "en": "DIFFERENCE"
+    },
+    {
+     "c": "SOUNDEX",
+     "a": [
+      "саундекс",
+      "soundex function"
+     ],
+     "s": 0.00121,
+     "en": "SOUNDEX"
+    }
+   ],
+   "reject": [
+    "select",
+    "where",
+    "join",
+    "group by",
+    "case",
+    "distinct",
+    "having",
+    "over",
+    "функция",
+    "function"
+   ],
+   "golden": {
+    "c": "SOUNDEX",
+    "why": "функцию сравнения слов по звучанию запатентовали ещё в 1918 и 1922 годах Роберт Рассел и Маргарет Одел, задолго до появления SQL"
+   },
+   "judgeHint": "Засчитывать функции SQL любого диалекта (PostgreSQL, MySQL, SQL Server, Oracle, BigQuery и других): агрегатные (COUNT, SUM), оконные (ROW_NUMBER, LAG), строковые, числовые, даты и времени, условные (COALESCE, NULLIF). Функции с разными именами в разных диалектах (IFNULL, ISNULL, NVL) засчитываются каждая как отдельный ответ. Ключевые слова и операторы (SELECT, JOIN, WHERE, CASE, GROUP BY) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "select": "это оператор, а не функция",
+    "where": "это условие запроса, а не функция",
+    "join": "это оператор объединения, а не функция",
+    "group by": "это конструкция запроса, а не функция",
+    "case": "это выражение, а не функция",
+    "distinct": "это модификатор запроса, а не функция",
+    "having": "это конструкция запроса, а не функция",
+    "over": "это часть оконной функции, а не отдельная функция",
+    "функция": "нужно назвать конкретную функцию"
+   },
+   "en": {
+    "text": "Name an SQL function",
+    "note": "Something you call with brackets, like COUNT(); any dialect",
+    "hint": "Count SQL functions of any dialect (PostgreSQL, MySQL, SQL Server, Oracle, BigQuery and others): aggregate (COUNT, SUM), window (ROW_NUMBER, LAG), string, numeric, date and time, conditional (COALESCE, NULLIF). Functions with different names in different dialects (IFNULL, ISNULL, NVL) each count as a separate answer. Keywords and operators (SELECT, JOIN, WHERE, CASE, GROUP BY) do not count. Russian and English names count the same.",
+    "golden": "this function for comparing words by sound was patented in 1918 and 1922 by Robert Russell and Margaret Odell, long before SQL existed",
+    "rejectWhy": {
+     "select": "a statement, not a function",
+     "where": "a clause, not a function",
+     "join": "a join clause, not a function",
+     "group by": "a query clause, not a function",
+     "case": "an expression, not a function",
+     "distinct": "a query modifier, not a function",
+     "having": "a query clause, not a function",
+     "over": "part of a window function, not a function of its own",
+     "function": "name a specific function"
+    }
+   }
+  },
+  {
+   "id": "i10r5",
+   "text": "Назовите ошибку или исключение",
+   "note": "Ошибка с названием из любого языка или ОС, как Segmentation fault",
+   "strip": [
+    "ошибка",
+    "исключение",
+    "эксепшн",
+    "эррор",
+    "error",
+    "exception",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Segmentation fault",
+     "a": [
+      "segfault",
+      "сегфолт",
+      "ошибка сегментации",
+      "segmentation fault core dumped",
+      "sigsegv",
+      "сегментация",
+      "segmentation violation"
+     ],
+     "s": 0.123,
+     "en": "Segmentation fault"
+    },
+    {
+     "c": "NullPointerException",
+     "a": [
+      "npe",
+      "null pointer exception",
+      "null pointer",
+      "нулл поинтер",
+      "нулевой указатель"
+     ],
+     "s": 0.181,
+     "en": "NullPointerException"
+    },
+    {
+     "c": "404 Not Found",
+     "a": [
+      "404",
+      "404 error",
+      "ошибка 404",
+      "not found",
+      "страница не найдена"
+     ],
+     "s": 0.074,
+     "en": "404 Not Found"
+    },
+    {
+     "c": "Blue Screen of Death",
+     "a": [
+      "bsod",
+      "синий экран",
+      "синий экран смерти",
+      "blue screen",
+      "экран смерти",
+      "stop error"
+     ],
+     "s": 0.0411,
+     "en": "Blue Screen of Death"
+    },
+    {
+     "c": "Stack overflow",
+     "a": [
+      "stackoverflowerror",
+      "stack overflow error",
+      "переполнение стека",
+      "stackoverflow"
+     ],
+     "s": 0.0288,
+     "en": "Stack overflow"
+    },
+    {
+     "c": "Kernel panic",
+     "a": [
+      "паника ядра",
+      "кернел паник"
+     ],
+     "s": 0.0247,
+     "en": "Kernel panic"
+    },
+    {
+     "c": "OutOfMemoryError",
+     "a": [
+      "out of memory",
+      "oom",
+      "нехватка памяти",
+      "java heap space",
+      "memoryerror",
+      "outofmemorerror"
+     ],
+     "s": 0.0206,
+     "en": "OutOfMemoryError"
+    },
+    {
+     "c": "TypeError",
+     "a": [
+      "type error",
+      "тайп эррор",
+      "ошибка типа"
+     ],
+     "s": 0.0206,
+     "en": "TypeError"
+    },
+    {
+     "c": "IndexError",
+     "a": [
+      "index error",
+      "индекс эррор",
+      "list index out of range"
+     ],
+     "s": 0.0164,
+     "en": "IndexError"
+    },
+    {
+     "c": "KeyError",
+     "a": [
+      "key error",
+      "кей эррор",
+      "keerror"
+     ],
+     "s": 0.0123,
+     "en": "KeyError"
+    },
+    {
+     "c": "ValueError",
+     "a": [
+      "value error",
+      "валью эррор"
+     ],
+     "s": 0.0123,
+     "en": "ValueError"
+    },
+    {
+     "c": "AttributeError",
+     "a": [
+      "attribute error"
+     ],
+     "s": 0.0123,
+     "en": "AttributeError"
+    },
+    {
+     "c": "ZeroDivisionError",
+     "a": [
+      "zero division error",
+      "деление на ноль",
+      "division by zero",
+      "arithmeticexception"
+     ],
+     "s": 0.0164,
+     "en": "ZeroDivisionError"
+    },
+    {
+     "c": "SyntaxError",
+     "a": [
+      "syntax error",
+      "синтаксическая ошибка",
+      "синтакс эррор"
+     ],
+     "s": 0.0164,
+     "en": "SyntaxError"
+    },
+    {
+     "c": "IndentationError",
+     "a": [
+      "indentation error"
+     ],
+     "s": 0.00822,
+     "en": "IndentationError"
+    },
+    {
+     "c": "NameError",
+     "a": [
+      "name error"
+     ],
+     "s": 0.00822,
+     "en": "NameError"
+    },
+    {
+     "c": "ImportError",
+     "a": [
+      "import error"
+     ],
+     "s": 0.00658,
+     "en": "ImportError"
+    },
+    {
+     "c": "ModuleNotFoundError",
+     "a": [
+      "module not found error",
+      "no module named"
+     ],
+     "s": 0.00987,
+     "en": "ModuleNotFoundError"
+    },
+    {
+     "c": "FileNotFoundError",
+     "a": [
+      "file not found error",
+      "file not found",
+      "filenotfoundexception",
+      "файл не найден"
+     ],
+     "s": 0.00822,
+     "en": "FileNotFoundError"
+    },
+    {
+     "c": "RecursionError",
+     "a": [
+      "recursion error",
+      "maximum recursion depth exceeded"
+     ],
+     "s": 0.00493,
+     "en": "RecursionError"
+    },
+    {
+     "c": "KeyboardInterrupt",
+     "a": [
+      "keyboard interrupt"
+     ],
+     "s": 0.00247,
+     "en": "KeyboardInterrupt"
+    },
+    {
+     "c": "StopIteration",
+     "a": [
+      "stop iteration"
+     ],
+     "s": 0.00247,
+     "en": "StopIteration"
+    },
+    {
+     "c": "AssertionError",
+     "a": [
+      "assertion error"
+     ],
+     "s": 0.00411,
+     "en": "AssertionError"
+    },
+    {
+     "c": "RuntimeError",
+     "a": [
+      "runtime error",
+      "ошибка времени выполнения",
+      "рантайм эррор"
+     ],
+     "s": 0.00822,
+     "en": "RuntimeError"
+    },
+    {
+     "c": "NotImplementedError",
+     "a": [
+      "not implemented error",
+      "notimplementedexception"
+     ],
+     "s": 0.00247,
+     "en": "NotImplementedError"
+    },
+    {
+     "c": "UnboundLocalError",
+     "a": [
+      "unbound local error"
+     ],
+     "s": 0.00164,
+     "en": "UnboundLocalError"
+    },
+    {
+     "c": "OverflowError",
+     "a": [
+      "overflow error",
+      "integer overflow",
+      "переполнение"
+     ],
+     "s": 0.00411,
+     "en": "OverflowError"
+    },
+    {
+     "c": "PermissionError",
+     "a": [
+      "permission error"
+     ],
+     "s": 0.00247,
+     "en": "PermissionError"
+    },
+    {
+     "c": "TimeoutError",
+     "a": [
+      "timeout error",
+      "timeout",
+      "таймаут"
+     ],
+     "s": 0.00411,
+     "en": "TimeoutError"
+    },
+    {
+     "c": "UnicodeDecodeError",
+     "a": [
+      "unicode decode error",
+      "unicodeencodeerror",
+      "кракозябры"
+     ],
+     "s": 0.00493,
+     "en": "UnicodeDecodeError"
+    },
+    {
+     "c": "ArrayIndexOutOfBoundsException",
+     "a": [
+      "array index out of bounds",
+      "indexoutofboundsexception",
+      "выход за границы массива",
+      "out of bounds",
+      "arrayindexoutofbounds"
+     ],
+     "s": 0.00987,
+     "en": "ArrayIndexOutOfBoundsException"
+    },
+    {
+     "c": "ClassCastException",
+     "a": [
+      "class cast exception"
+     ],
+     "s": 0.00411,
+     "en": "ClassCastException"
+    },
+    {
+     "c": "NumberFormatException",
+     "a": [
+      "number format exception"
+     ],
+     "s": 0.00247,
+     "en": "NumberFormatException"
+    },
+    {
+     "c": "IllegalArgumentException",
+     "a": [
+      "illegal argument exception"
+     ],
+     "s": 0.00329,
+     "en": "IllegalArgumentException"
+    },
+    {
+     "c": "IllegalStateException",
+     "a": [
+      "illegal state exception"
+     ],
+     "s": 0.00164,
+     "en": "IllegalStateException"
+    },
+    {
+     "c": "ConcurrentModificationException",
+     "a": [
+      "concurrent modification exception"
+     ],
+     "s": 0.00329,
+     "en": "ConcurrentModificationException"
+    },
+    {
+     "c": "NoSuchElementException",
+     "a": [
+      "no such element exception"
+     ],
+     "s": 0.00123,
+     "en": "NoSuchElementException"
+    },
+    {
+     "c": "IOException",
+     "a": [
+      "io exception"
+     ],
+     "s": 0.00247,
+     "en": "IOException"
+    },
+    {
+     "c": "ClassNotFoundException",
+     "a": [
+      "class not found exception"
+     ],
+     "s": 0.00329,
+     "en": "ClassNotFoundException"
+    },
+    {
+     "c": "NoClassDefFoundError",
+     "a": [
+      "no class def found error"
+     ],
+     "s": 0.00164,
+     "en": "NoClassDefFoundError"
+    },
+    {
+     "c": "InterruptedException",
+     "a": [
+      "interrupted exception"
+     ],
+     "s": 0.00123,
+     "en": "InterruptedException"
+    },
+    {
+     "c": "UnsupportedOperationException",
+     "a": [
+      "unsupported operation exception"
+     ],
+     "s": 0.00123,
+     "en": "UnsupportedOperationException"
+    },
+    {
+     "c": "NullReferenceException",
+     "a": [
+      "null reference exception",
+      "object reference not set to an instance of an object"
+     ],
+     "s": 0.0206,
+     "en": "NullReferenceException"
+    },
+    {
+     "c": "InvalidCastException",
+     "a": [
+      "invalid cast exception"
+     ],
+     "s": 0.00164,
+     "en": "InvalidCastException"
+    },
+    {
+     "c": "IndexOutOfRangeException",
+     "a": [
+      "index out of range exception",
+      "index out of range"
+     ],
+     "s": 0.00329,
+     "en": "IndexOutOfRangeException"
+    },
+    {
+     "c": "StackOverflowException",
+     "a": [
+      "stack overflow exception"
+     ],
+     "s": 0.00123,
+     "en": "StackOverflowException"
+    },
+    {
+     "c": "DivideByZeroException",
+     "a": [
+      "divide by zero exception",
+      "divide by zero"
+     ],
+     "s": 0.00247,
+     "en": "DivideByZeroException"
+    },
+    {
+     "c": "KeyNotFoundException",
+     "a": [
+      "key not found exception"
+     ],
+     "s": 0.00123,
+     "en": "KeyNotFoundException"
+    },
+    {
+     "c": "ArgumentNullException",
+     "a": [
+      "argument null exception"
+     ],
+     "s": 0.00164,
+     "en": "ArgumentNullException"
+    },
+    {
+     "c": "InvalidOperationException",
+     "a": [
+      "invalid operation exception"
+     ],
+     "s": 0.00164,
+     "en": "InvalidOperationException"
+    },
+    {
+     "c": "FormatException",
+     "a": [
+      "format exception"
+     ],
+     "s": 0.00123,
+     "en": "FormatException"
+    },
+    {
+     "c": "SQLException",
+     "a": [
+      "sql exception"
+     ],
+     "s": 0.00164,
+     "en": "SQLException"
+    },
+    {
+     "c": "undefined is not a function",
+     "a": [
+      "is not a function",
+      "x is not a function"
+     ],
+     "s": 0.00822,
+     "en": "undefined is not a function"
+    },
+    {
+     "c": "Cannot read properties of undefined",
+     "a": [
+      "cannot read property of undefined",
+      "cannot read property",
+      "undefined is not an object"
+     ],
+     "s": 0.00987,
+     "en": "Cannot read properties of undefined"
+    },
+    {
+     "c": "ReferenceError",
+     "a": [
+      "reference error",
+      "is not defined",
+      "x is not defined"
+     ],
+     "s": 0.00411,
+     "en": "ReferenceError"
+    },
+    {
+     "c": "RangeError",
+     "a": [
+      "range error",
+      "maximum call stack size exceeded",
+      "call stack size exceeded"
+     ],
+     "s": 0.00164,
+     "en": "RangeError"
+    },
+    {
+     "c": "Bus error",
+     "a": [
+      "sigbus",
+      "ошибка шины"
+     ],
+     "s": 0.00247,
+     "en": "Bus error"
+    },
+    {
+     "c": "General protection fault",
+     "a": [
+      "gpf",
+      "gp fault"
+     ],
+     "s": 0.00247,
+     "en": "General protection fault"
+    },
+    {
+     "c": "Page fault",
+     "a": [
+      "страничная ошибка",
+      "page fault in nonpaged area"
+     ],
+     "s": 0.00247,
+     "en": "Page fault"
+    },
+    {
+     "c": "Access violation",
+     "a": [
+      "0xc0000005",
+      "нарушение доступа"
+     ],
+     "s": 0.00411,
+     "en": "Access violation"
+    },
+    {
+     "c": "Stack smashing detected",
+     "a": [
+      "stack smashing"
+     ],
+     "s": 0.000987,
+     "en": "Stack smashing detected"
+    },
+    {
+     "c": "Double free",
+     "a": [
+      "double free or corruption"
+     ],
+     "s": 0.00123,
+     "en": "Double free"
+    },
+    {
+     "c": "Buffer overflow",
+     "a": [
+      "переполнение буфера"
+     ],
+     "s": 0.00987,
+     "en": "Buffer overflow"
+    },
+    {
+     "c": "Illegal instruction",
+     "a": [
+      "sigill",
+      "illegal instruction core dumped"
+     ],
+     "s": 0.00123,
+     "en": "Illegal instruction"
+    },
+    {
+     "c": "Floating point exception",
+     "a": [
+      "sigfpe",
+      "floating point exception core dumped"
+     ],
+     "s": 0.00123,
+     "en": "Floating point exception"
+    },
+    {
+     "c": "Broken pipe",
+     "a": [
+      "epipe",
+      "sigpipe",
+      "broken pipe error",
+      "сломанная труба"
+     ],
+     "s": 0.00247,
+     "en": "Broken pipe"
+    },
+    {
+     "c": "Permission denied",
+     "a": [
+      "access denied",
+      "eacces",
+      "отказано в доступе",
+      "доступ запрещён"
+     ],
+     "s": 0.00822,
+     "en": "Permission denied"
+    },
+    {
+     "c": "No such file or directory",
+     "a": [
+      "enoent",
+      "нет такого файла или каталога",
+      "нет такого файла",
+      "no such file or directoriy",
+      "no such file or directoryy"
+     ],
+     "s": 0.00411,
+     "en": "No such file or directory"
+    },
+    {
+     "c": "Connection refused",
+     "a": [
+      "econnrefused",
+      "connection refused error",
+      "соединение отклонено"
+     ],
+     "s": 0.00493,
+     "en": "Connection refused"
+    },
+    {
+     "c": "Connection reset by peer",
+     "a": [
+      "econnreset",
+      "connection reset",
+      "connection reset biy peer",
+      "connection reset byy peer"
+     ],
+     "s": 0.00247,
+     "en": "Connection reset by peer"
+    },
+    {
+     "c": "Connection timed out",
+     "a": [
+      "etimedout",
+      "connection timeout",
+      "ошибка таймаута соединения"
+     ],
+     "s": 0.00329,
+     "en": "Connection timed out"
+    },
+    {
+     "c": "Address already in use",
+     "a": [
+      "eaddrinuse",
+      "port already in use",
+      "порт занят",
+      "address alreadiy in use",
+      "address alreadyy in use"
+     ],
+     "s": 0.00247,
+     "en": "Address already in use"
+    },
+    {
+     "c": "Too many open files",
+     "a": [
+      "emfile",
+      "too many open files error",
+      "too maniy open files",
+      "too manyy open files"
+     ],
+     "s": 0.00123,
+     "en": "Too many open files"
+    },
+    {
+     "c": "500 Internal Server Error",
+     "a": [
+      "500",
+      "500 error",
+      "ошибка 500",
+      "internal server error"
+     ],
+     "s": 0.0247,
+     "en": "500 Internal Server Error"
+    },
+    {
+     "c": "502 Bad Gateway",
+     "a": [
+      "502",
+      "bad gateway"
+     ],
+     "s": 0.00658,
+     "en": "502 Bad Gateway"
+    },
+    {
+     "c": "503 Service Unavailable",
+     "a": [
+      "503",
+      "service unavailable"
+     ],
+     "s": 0.00658,
+     "en": "503 Service Unavailable"
+    },
+    {
+     "c": "504 Gateway Timeout",
+     "a": [
+      "504",
+      "gateway timeout"
+     ],
+     "s": 0.00411,
+     "en": "504 Gateway Timeout"
+    },
+    {
+     "c": "403 Forbidden",
+     "a": [
+      "403",
+      "forbidden"
+     ],
+     "s": 0.0123,
+     "en": "403 Forbidden"
+    },
+    {
+     "c": "401 Unauthorized",
+     "a": [
+      "401",
+      "unauthorized"
+     ],
+     "s": 0.00493,
+     "en": "401 Unauthorized"
+    },
+    {
+     "c": "418 I'm a teapot",
+     "a": [
+      "418",
+      "im a teapot",
+      "я чайник",
+      "418 teapot"
+     ],
+     "s": 0.00411,
+     "en": "418 I'm a teapot"
+    },
+    {
+     "c": "Deadlock",
+     "a": [
+      "deadlock detected",
+      "взаимная блокировка",
+      "дедлок",
+      "мёртвая блокировка"
+     ],
+     "s": 0.00658,
+     "en": "Deadlock"
+    },
+    {
+     "c": "Race condition",
+     "a": [
+      "гонка",
+      "состояние гонки",
+      "гонка данных",
+      "data race"
+     ],
+     "s": 0.00493,
+     "en": "Race condition"
+    },
+    {
+     "c": "Kernel oops",
+     "a": [
+      "oops",
+      "linux oops"
+     ],
+     "s": 0.000987,
+     "en": "Kernel oops"
+    },
+    {
+     "c": "Sad Mac",
+     "a": [
+      "грустный мак"
+     ],
+     "s": 0.000822,
+     "en": "Sad Mac"
+    },
+    {
+     "c": "Red Screen of Death",
+     "a": [
+      "rsod",
+      "красный экран смерти",
+      "красный экран"
+     ],
+     "s": 0.00123,
+     "en": "Red Screen of Death"
+    },
+    {
+     "c": "Abort, Retry, Fail?",
+     "a": [
+      "abort retry ignore",
+      "abort, retriy, fail?",
+      "abort, retryy, fail?"
+     ],
+     "s": 0.000822,
+     "en": "Abort, Retry, Fail?"
+    },
+    {
+     "c": "Aw, Snap!",
+     "a": [
+      "aw snap chrome",
+      "ой всё сломалось"
+     ],
+     "s": 0.00123,
+     "en": "Aw, Snap!"
+    },
+    {
+     "c": "ERR_NAME_NOT_RESOLVED",
+     "a": [
+      "name not resolved",
+      "dns error"
+     ],
+     "s": 0.00123,
+     "en": "ERR_NAME_NOT_RESOLVED"
+    },
+    {
+     "c": "ORA-00942",
+     "a": [
+      "table or view does not exist"
+     ],
+     "s": 0.000987,
+     "en": "ORA-00942"
+    },
+    {
+     "c": "ERROR 1064",
+     "a": [
+      "1064",
+      "mysql 1064"
+     ],
+     "s": 0.000658,
+     "en": "ERROR 1064"
+    },
+    {
+     "c": "ERROR 1045",
+     "a": [
+      "1045",
+      "access denied for user"
+     ],
+     "s": 0.000658,
+     "en": "ERROR 1045"
+    },
+    {
+     "c": "nil pointer dereference",
+     "a": [
+      "nil pointer",
+      "go nil pointer",
+      "panic nil pointer dereference"
+     ],
+     "s": 0.00247,
+     "en": "nil pointer dereference"
+    },
+    {
+     "c": "Go panic",
+     "a": [
+      "panic",
+      "паника",
+      "runtime panic",
+      "panic go",
+      "goroutine panic"
+     ],
+     "s": 0.00247,
+     "en": "Go panic"
+    },
+    {
+     "c": "Core dumped",
+     "a": [
+      "core dump",
+      "дамп памяти"
+     ],
+     "s": 0.00493,
+     "en": "Core dumped"
+    },
+    {
+     "c": "Heap corruption",
+     "a": [
+      "повреждение кучи"
+     ],
+     "s": 0.000987,
+     "en": "Heap corruption"
+    },
+    {
+     "c": "Guru Meditation",
+     "a": [
+      "guru meditation error",
+      "гуру медитейшн",
+      "медитация гуру"
+     ],
+     "s": 0.000658,
+     "en": "Guru Meditation"
+    }
+   ],
+   "reject": [
+    "баг",
+    "ошибка",
+    "исключение",
+    "heisenbug",
+    "вирус",
+    "bug",
+    "error",
+    "exception",
+    "virus"
+   ],
+   "golden": {
+    "c": "Guru Meditation",
+    "why": "так компьютер Amiga сообщал о критическом сбое; название пошло от внутренней шутки: разработчики сидели в позе гуру на игровой доске Joyboard для Atari 2600 и проигрывали, если слишком двигались"
+   },
+   "judgeHint": "Засчитывать ошибки и исключения с названием из любого языка, ОС, базы данных или протокола (HTTP 404, BSOD, NullPointerException, ORA-00942, Kernel panic). Одна и та же ошибка под разными названиями (segfault и Segmentation fault, BSOD и синий экран) считается одним ответом; похожие ошибки разных языков (IndexError в Python, IndexOutOfRangeException в C#) считаются разными. Общие слова («баг», «ошибка»), вирусы и классы багов не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "баг": "это общее название дефекта, а не ошибка с названием",
+    "ошибка": "нужна ошибка с конкретным названием",
+    "исключение": "нужна ошибка с конкретным названием",
+    "heisenbug": "это класс багов, а не ошибка с названием",
+    "вирус": "это вредоносная программа, а не ошибка"
+   },
+   "en": {
+    "text": "Name an error or exception",
+    "note": "A named error from any language or OS, like Segmentation fault",
+    "hint": "Count named errors and exceptions from any language, OS, database or protocol (HTTP 404, BSOD, NullPointerException, ORA-00942, Kernel panic). One error under several names (segfault and Segmentation fault, BSOD and blue screen) is one answer; similar errors of different languages (IndexError in Python, IndexOutOfRangeException in C#) are different. General words (bug, error), viruses and bug classes do not count. Russian and English names count the same.",
+    "golden": "this is what the Amiga showed on a crash; the name comes from an in-house joke: developers sat cross-legged like a guru on the Atari 2600 Joyboard and lost if they moved too much",
+    "rejectWhy": {
+     "bug": "a general word for a defect, not a named error",
+     "error": "a specific named error is needed",
+     "exception": "a specific named error is needed",
+     "heisenbug": "a class of bugs, not a named error",
+     "virus": "malware, not an error"
+    }
+   }
+  },
+  {
+   "id": "i10r6",
+   "text": "Назовите тип кабеля или разъёма",
+   "note": "Как USB-C или HDMI; любой эпохи",
+   "strip": [
+    "кабель",
+    "разъём",
+    "разъем",
+    "тип кабеля",
+    "порт",
+    "шнур",
+    "cable",
+    "connector",
+    "port",
+    "type of cable",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "USB-C",
+     "a": [
+      "usbc",
+      "type c",
+      "usb type c",
+      "тайп си",
+      "юсб си"
+     ],
+     "s": 0.164,
+     "en": "USB-C"
+    },
+    {
+     "c": "HDMI",
+     "a": [
+      "эйчдиэмай",
+      "хдми",
+      "hdmi cable"
+     ],
+     "s": 0.147,
+     "en": "HDMI"
+    },
+    {
+     "c": "USB-A",
+     "a": [
+      "usb",
+      "usb type a",
+      "type a",
+      "юсб",
+      "usb 2.0",
+      "usb 3.0",
+      "usb 3.1",
+      "usb3"
+     ],
+     "s": 0.0604,
+     "en": "USB-A"
+    },
+    {
+     "c": "Ethernet",
+     "a": [
+      "ethernet cable",
+      "эзернет",
+      "витая пара",
+      "патч корд",
+      "patch cord",
+      "patch cable",
+      "lan кабель",
+      "lan cable",
+      "utp",
+      "twisted pair"
+     ],
+     "s": 0.0431,
+     "en": "Ethernet"
+    },
+    {
+     "c": "RJ45",
+     "a": [
+      "rj 45",
+      "8p8c",
+      "rj45 connector"
+     ],
+     "s": 0.0345,
+     "en": "RJ45"
+    },
+    {
+     "c": "VGA",
+     "a": [
+      "вга",
+      "d-sub",
+      "dsub",
+      "vga cable",
+      "db15"
+     ],
+     "s": 0.0388,
+     "en": "VGA"
+    },
+    {
+     "c": "DVI",
+     "a": [
+      "дви",
+      "dvi-d",
+      "dvi-i"
+     ],
+     "s": 0.0216,
+     "en": "DVI"
+    },
+    {
+     "c": "DisplayPort",
+     "a": [
+      "display port",
+      "дисплейпорт",
+      "dp"
+     ],
+     "s": 0.0302,
+     "en": "DisplayPort"
+    },
+    {
+     "c": "Lightning",
+     "a": [
+      "лайтнинг",
+      "apple lightning"
+     ],
+     "s": 0.0259,
+     "en": "Lightning"
+    },
+    {
+     "c": "Micro USB",
+     "a": [
+      "microusb",
+      "микро юсб",
+      "micro usb b",
+      "micro-b"
+     ],
+     "s": 0.0259,
+     "en": "Micro USB"
+    },
+    {
+     "c": "Mini USB",
+     "a": [
+      "miniusb",
+      "мини юсб"
+     ],
+     "s": 0.0103,
+     "en": "Mini USB"
+    },
+    {
+     "c": "USB-B",
+     "a": [
+      "usb type b",
+      "type b"
+     ],
+     "s": 0.00862,
+     "en": "USB-B"
+    },
+    {
+     "c": "Thunderbolt",
+     "a": [
+      "тандерболт",
+      "thunderbolt 3",
+      "thunderbolt 4"
+     ],
+     "s": 0.0172,
+     "en": "Thunderbolt"
+    },
+    {
+     "c": "FireWire",
+     "a": [
+      "файрвайр",
+      "ieee 1394",
+      "i.link",
+      "i link"
+     ],
+     "s": 0.0103,
+     "en": "FireWire"
+    },
+    {
+     "c": "SATA",
+     "a": [
+      "сата",
+      "serial ata"
+     ],
+     "s": 0.0216,
+     "en": "SATA"
+    },
+    {
+     "c": "eSATA",
+     "a": [
+      "есата"
+     ],
+     "s": 0.00345,
+     "en": "eSATA"
+    },
+    {
+     "c": "IDE",
+     "a": [
+      "pata",
+      "parallel ata",
+      "ide cable",
+      "ide шлейф"
+     ],
+     "s": 0.0069,
+     "en": "IDE"
+    },
+    {
+     "c": "SCSI",
+     "a": [
+      "скази",
+      "scsi cable"
+     ],
+     "s": 0.00604,
+     "en": "SCSI"
+    },
+    {
+     "c": "PS/2",
+     "a": [
+      "ps 2",
+      "пс2",
+      "ps2"
+     ],
+     "s": 0.0103,
+     "en": "PS/2"
+    },
+    {
+     "c": "RS-232",
+     "a": [
+      "rs232",
+      "com port",
+      "com порт",
+      "serial port",
+      "serial",
+      "последовательный порт",
+      "com"
+     ],
+     "s": 0.0103,
+     "en": "RS-232"
+    },
+    {
+     "c": "DB-9",
+     "a": [
+      "db9",
+      "d-sub 9"
+     ],
+     "s": 0.00862,
+     "en": "DB-9"
+    },
+    {
+     "c": "DB-25",
+     "a": [
+      "db25"
+     ],
+     "s": 0.00345,
+     "en": "DB-25"
+    },
+    {
+     "c": "Parallel port",
+     "a": [
+      "lpt",
+      "lpt порт",
+      "параллельный порт",
+      "lpt1"
+     ],
+     "s": 0.00431,
+     "en": "Parallel port"
+    },
+    {
+     "c": "Centronics",
+     "a": [
+      "центроникс",
+      "centronics 36"
+     ],
+     "s": 0.00129,
+     "en": "Centronics"
+    },
+    {
+     "c": "3.5 mm jack",
+     "a": [
+      "jack",
+      "3.5 jack",
+      "jack 3.5",
+      "mini jack",
+      "мини джек",
+      "джек",
+      "minijack",
+      "aux",
+      "3.5 мм",
+      "trs",
+      "aux кабель",
+      "3.5mm"
+     ],
+     "s": 0.0345,
+     "en": "3.5 mm jack"
+    },
+    {
+     "c": "6.35 mm jack",
+     "a": [
+      "6.35 jack",
+      "6.35",
+      "1/4 inch jack",
+      "quarter inch jack",
+      "большой джек",
+      "6.3 mm jack"
+     ],
+     "s": 0.00345,
+     "en": "6.35 mm jack"
+    },
+    {
+     "c": "XLR",
+     "a": [
+      "xlr cable",
+      "икс эл ар",
+      "canon connector"
+     ],
+     "s": 0.00517,
+     "en": "XLR"
+    },
+    {
+     "c": "RCA",
+     "a": [
+      "rca cable",
+      "тюльпан",
+      "тюльпаны",
+      "rca connector"
+     ],
+     "s": 0.0216,
+     "en": "RCA"
+    },
+    {
+     "c": "S-Video",
+     "a": [
+      "svideo",
+      "с-видео"
+     ],
+     "s": 0.00517,
+     "en": "S-Video"
+    },
+    {
+     "c": "Composite video",
+     "a": [
+      "composite",
+      "композитный",
+      "композитный кабель"
+     ],
+     "s": 0.00345,
+     "en": "Composite video"
+    },
+    {
+     "c": "Component video",
+     "a": [
+      "component",
+      "компонентный",
+      "ypbpr"
+     ],
+     "s": 0.00259,
+     "en": "Component video"
+    },
+    {
+     "c": "SCART",
+     "a": [
+      "скарт",
+      "euroconnector"
+     ],
+     "s": 0.00345,
+     "en": "SCART"
+    },
+    {
+     "c": "TOSLINK",
+     "a": [
+      "тослинк",
+      "optical audio",
+      "оптический аудио",
+      "оптика",
+      "optical cable",
+      "s/pdif optical"
+     ],
+     "s": 0.00129,
+     "en": "TOSLINK"
+    },
+    {
+     "c": "Coaxial cable",
+     "a": [
+      "coax",
+      "коаксиал",
+      "коаксиальный кабель",
+      "coaxial"
+     ],
+     "s": 0.0172,
+     "en": "Coaxial cable"
+    },
+    {
+     "c": "BNC",
+     "a": [
+      "бнц",
+      "bnc connector"
+     ],
+     "s": 0.00517,
+     "en": "BNC"
+    },
+    {
+     "c": "F connector",
+     "a": [
+      "f коннектор",
+      "f-разъём"
+     ],
+     "s": 0.00259,
+     "en": "F connector"
+    },
+    {
+     "c": "RJ11",
+     "a": [
+      "rj 11",
+      "6p2c",
+      "6p4c",
+      "телефонный разъём"
+     ],
+     "s": 0.0069,
+     "en": "RJ11"
+    },
+    {
+     "c": "Optical fiber",
+     "a": [
+      "fiber optic",
+      "оптоволокно",
+      "оптический кабель",
+      "fibre optic cable",
+      "fiber optic cable"
+     ],
+     "s": 0.0172,
+     "en": "Optical fiber"
+    },
+    {
+     "c": "LC connector",
+     "a": [
+      "lc",
+      "lc разъём"
+     ],
+     "s": 0.00259,
+     "en": "LC connector"
+    },
+    {
+     "c": "SC connector",
+     "a": [
+      "sc",
+      "sc разъём"
+     ],
+     "s": 0.00259,
+     "en": "SC connector"
+    },
+    {
+     "c": "ST connector",
+     "a": [
+      "st"
+     ],
+     "s": 0.00103,
+     "en": "ST connector"
+    },
+    {
+     "c": "MPO",
+     "a": [
+      "mpo connector",
+      "mtp"
+     ],
+     "s": 0.00069,
+     "en": "MPO"
+    },
+    {
+     "c": "Molex",
+     "a": [
+      "молекс",
+      "molex connector"
+     ],
+     "s": 0.0069,
+     "en": "Molex"
+    },
+    {
+     "c": "ATX 24-pin",
+     "a": [
+      "atx",
+      "24 pin"
+     ],
+     "s": 0.00259,
+     "en": "ATX 24-pin"
+    },
+    {
+     "c": "PCIe power",
+     "a": [
+      "pci e power",
+      "6+2",
+      "6 pin",
+      "8 pin",
+      "pcie 8 pin",
+      "12vhpwr",
+      "12v 2x6"
+     ],
+     "s": 0.00345,
+     "en": "PCIe power"
+    },
+    {
+     "c": "EPS12V",
+     "a": [
+      "eps",
+      "eps 8 pin",
+      "cpu power",
+      "cpu 4+4"
+     ],
+     "s": 0.00103,
+     "en": "EPS12V"
+    },
+    {
+     "c": "SFP",
+     "a": [
+      "сфп",
+      "sfp module",
+      "qsfp",
+      "sfp28"
+     ],
+     "s": 0.00517,
+     "en": "SFP"
+    },
+    {
+     "c": "Cat5e",
+     "a": [
+      "cat 5e",
+      "cat5",
+      "cat 5",
+      "категория 5e",
+      "cat5e кабель"
+     ],
+     "s": 0.0103,
+     "en": "Cat5e"
+    },
+    {
+     "c": "Cat6",
+     "a": [
+      "cat 6",
+      "cat6a",
+      "cat 6a",
+      "cat7",
+      "cat 7",
+      "cat8",
+      "cat 8"
+     ],
+     "s": 0.00862,
+     "en": "Cat6"
+    },
+    {
+     "c": "Twinax",
+     "a": [
+      "twinaxial",
+      "твинакс"
+     ],
+     "s": 0.000862,
+     "en": "Twinax"
+    },
+    {
+     "c": "AUI",
+     "a": [
+      "aui cable",
+      "attachment unit interface"
+     ],
+     "s": 0.00103,
+     "en": "AUI"
+    },
+    {
+     "c": "Thinnet",
+     "a": [
+      "10base2",
+      "10 base 2",
+      "thin ethernet",
+      "тонкий коаксиал",
+      "10base-2"
+     ],
+     "s": 0.00129,
+     "en": "Thinnet"
+    },
+    {
+     "c": "Thicknet",
+     "a": [
+      "10base5",
+      "10 base 5",
+      "thick ethernet",
+      "толстый коаксиал"
+     ],
+     "s": 0.00069,
+     "en": "Thicknet"
+    },
+    {
+     "c": "Apple 30-pin",
+     "a": [
+      "30 pin",
+      "dock connector",
+      "30-pin dock connector"
+     ],
+     "s": 0.0069,
+     "en": "Apple 30-pin"
+    },
+    {
+     "c": "MagSafe",
+     "a": [
+      "магсейф",
+      "mag safe",
+      "magsafe 2"
+     ],
+     "s": 0.00517,
+     "en": "MagSafe"
+    },
+    {
+     "c": "ADB",
+     "a": [
+      "apple desktop bus",
+      "adb apple",
+      "apple adb"
+     ],
+     "s": 0.00103,
+     "en": "ADB"
+    },
+    {
+     "c": "Mini-DIN",
+     "a": [
+      "мини дин"
+     ],
+     "s": 0.00172,
+     "en": "Mini-DIN"
+    },
+    {
+     "c": "DIN connector",
+     "a": [
+      "din",
+      "din 5",
+      "midi",
+      "midi din",
+      "миди"
+     ],
+     "s": 0.00259,
+     "en": "DIN connector"
+    },
+    {
+     "c": "Micro HDMI",
+     "a": [
+      "микро hdmi"
+     ],
+     "s": 0.00302,
+     "en": "Micro HDMI"
+    },
+    {
+     "c": "Mini HDMI",
+     "a": [
+      "мини hdmi"
+     ],
+     "s": 0.00302,
+     "en": "Mini HDMI"
+    },
+    {
+     "c": "Mini DisplayPort",
+     "a": [
+      "minidp",
+      "mini dp",
+      "мини дисплейпорт"
+     ],
+     "s": 0.00345,
+     "en": "Mini DisplayPort"
+    },
+    {
+     "c": "OCuLink",
+     "a": [
+      "окулинк"
+     ],
+     "s": 0.000517,
+     "en": "OCuLink"
+    },
+    {
+     "c": "Barrel jack",
+     "a": [
+      "dc jack",
+      "dc connector",
+      "круглый разъём питания",
+      "разъём питания",
+      "dc plug",
+      "barrel plug"
+     ],
+     "s": 0.0069,
+     "en": "Barrel jack"
+    },
+    {
+     "c": "IEC C13",
+     "a": [
+      "c13",
+      "iec 60320",
+      "kettle lead",
+      "iec c14",
+      "c14"
+     ],
+     "s": 0.00259,
+     "en": "IEC C13"
+    },
+    {
+     "c": "Banana plug",
+     "a": [
+      "banana",
+      "банан",
+      "banana connector"
+     ],
+     "s": 0.000345,
+     "en": "Banana plug"
+    },
+    {
+     "c": "Token Ring",
+     "a": [
+      "токен ринг",
+      "ibm token ring"
+     ],
+     "s": 0.00069,
+     "en": "Token Ring"
+    }
+   ],
+   "reject": [
+    "wifi",
+    "wi-fi",
+    "bluetooth",
+    "кабель",
+    "провод",
+    "разъём",
+    "usb flash",
+    "pcie",
+    "cable",
+    "wire",
+    "connector",
+    "usb stick"
+   ],
+   "golden": {
+    "c": "TOSLINK",
+    "why": "Toshiba создала оптический разъём для подключения своих проигрывателей компакт-дисков к приёмникам, а название произошло от слов Toshiba Link"
+   },
+   "judgeHint": "Засчитывать типы кабелей и разъёмов для данных, видео, звука и питания любой эпохи: USB (A, B, C, Micro, Mini), видео (HDMI, VGA, DVI, DisplayPort), сеть (Ethernet, RJ45, оптоволокно, коаксиал), диски (SATA, IDE, SCSI), старые порты (PS/2, COM, LPT). Просто «USB» засчитывается как USB-A. Категории кабеля (Cat5e, Cat6) засчитываются как отдельные ответы. Беспроводную связь, шины (PCIe) и общие слова («кабель») не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "wifi": "это беспроводная связь, а не кабель или разъём",
+    "wi-fi": "это беспроводная связь, а не кабель или разъём",
+    "bluetooth": "это беспроводная связь, а не кабель или разъём",
+    "кабель": "нужно назвать конкретный тип",
+    "провод": "нужно назвать конкретный тип",
+    "разъём": "нужно назвать конкретный тип",
+    "usb flash": "это накопитель, а не кабель или разъём",
+    "pcie": "это шина, а не кабель или разъём"
+   },
+   "en": {
+    "text": "Name a type of cable or connector",
+    "note": "Like USB-C or HDMI; any era",
+    "hint": "Count types of cables and connectors for data, video, audio and power of any era: USB (A, B, C, Micro, Mini), video (HDMI, VGA, DVI, DisplayPort), network (Ethernet, RJ45, optical fibre, coaxial), disk drives (SATA, IDE, SCSI), old ports (PS/2, COM, LPT). Plain USB counts as USB-A. Cable categories (Cat5e, Cat6) count as their own answers. Wireless links, buses (PCIe) and general words (cable) do not count. Russian and English names count the same.",
+    "golden": "Toshiba created this optical connector to link its CD players to its receivers, and the name comes from Toshiba Link",
+    "rejectWhy": {
+     "wifi": "wireless, not a cable or a connector",
+     "wi fi": "wireless, not a cable or a connector",
+     "bluetooth": "wireless, not a cable or a connector",
+     "cable": "name a specific type",
+     "wire": "name a specific type",
+     "connector": "name a specific type",
+     "usb stick": "a storage stick, not a cable or a connector",
+     "pcie": "a bus, not a cable or a connector"
+    }
+   }
+  },
+  {
+   "id": "i10r7",
+   "text": "Назовите вымышленную IT-компанию из фильма, сериала, книги или игры",
+   "note": "Как Cyberdyne Systems из «Терминатора»",
+   "strip": [
+    "компания",
+    "корпорация",
+    "вымышленная компания",
+    "company",
+    "corporation",
+    "fictional company",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Cyberdyne Systems",
+     "a": [
+      "cyberdyne",
+      "кибердайн",
+      "кибердайн системс",
+      "cyberdyne systems corporation"
+     ],
+     "s": 0.176,
+     "en": "Cyberdyne Systems"
+    },
+    {
+     "c": "Umbrella Corporation",
+     "a": [
+      "umbrella",
+      "амбрелла",
+      "умбрелла",
+      "umbrella corp"
+     ],
+     "s": 0.0782,
+     "en": "Umbrella Corporation"
+    },
+    {
+     "c": "Aperture Science",
+     "a": [
+      "aperture",
+      "апертура",
+      "aperture laboratories",
+      "апертюр"
+     ],
+     "s": 0.0782,
+     "en": "Aperture Science"
+    },
+    {
+     "c": "Weyland-Yutani",
+     "a": [
+      "вейланд-ютани",
+      "weyland corp",
+      "weyland",
+      "weyland-iutani"
+     ],
+     "s": 0.0684,
+     "en": "Weyland-Yutani"
+    },
+    {
+     "c": "Hooli",
+     "a": [
+      "хули"
+     ],
+     "s": 0.0587,
+     "en": "Hooli"
+    },
+    {
+     "c": "Pied Piper",
+     "a": [
+      "пайд пайпер",
+      "пэйд пайпер",
+      "пайдпайпер",
+      "piedpiper"
+     ],
+     "s": 0.0489,
+     "en": "Pied Piper"
+    },
+    {
+     "c": "Stark Industries",
+     "a": [
+      "старк индастриз",
+      "stark",
+      "старк"
+     ],
+     "s": 0.0489,
+     "en": "Stark Industries"
+    },
+    {
+     "c": "Initech",
+     "a": [
+      "инитех"
+     ],
+     "s": 0.0391,
+     "en": "Initech"
+    },
+    {
+     "c": "Tyrell Corporation",
+     "a": [
+      "tyrell",
+      "тайрелл",
+      "тирелл",
+      "tyrell corp"
+     ],
+     "s": 0.0391,
+     "en": "Tyrell Corporation"
+    },
+    {
+     "c": "Black Mesa",
+     "a": [
+      "блэк меса",
+      "black mesa research facility",
+      "black mesa labs"
+     ],
+     "s": 0.0293,
+     "en": "Black Mesa"
+    },
+    {
+     "c": "Wayne Enterprises",
+     "a": [
+      "wayne tech",
+      "уэйн энтерпрайзес",
+      "wayne industries"
+     ],
+     "s": 0.0293,
+     "en": "Wayne Enterprises"
+    },
+    {
+     "c": "Arasaka",
+     "a": [
+      "арасака",
+      "arasaka corporation"
+     ],
+     "s": 0.0293,
+     "en": "Arasaka"
+    },
+    {
+     "c": "Buy n Large",
+     "a": [
+      "bnl",
+      "buy and large",
+      "бай н ларж"
+     ],
+     "s": 0.0196,
+     "en": "Buy n Large"
+    },
+    {
+     "c": "Abstergo Industries",
+     "a": [
+      "abstergo",
+      "абстерго"
+     ],
+     "s": 0.0196,
+     "en": "Abstergo Industries"
+    },
+    {
+     "c": "Vault-Tec",
+     "a": [
+      "волт-тек"
+     ],
+     "s": 0.0147,
+     "en": "Vault-Tec"
+    },
+    {
+     "c": "OsCorp",
+     "a": [
+      "озкорп",
+      "oscorp industries"
+     ],
+     "s": 0.0147,
+     "en": "OsCorp"
+    },
+    {
+     "c": "Omni Consumer Products",
+     "a": [
+      "ocp",
+      "омни консьюмер продактс",
+      "omnicorp"
+     ],
+     "s": 0.0147,
+     "en": "Omni Consumer Products"
+    },
+    {
+     "c": "LexCorp",
+     "a": [
+      "lex corp",
+      "лекскорп",
+      "luthorcorp",
+      "lex luthor corp"
+     ],
+     "s": 0.00978,
+     "en": "LexCorp"
+    },
+    {
+     "c": "ENCOM",
+     "a": [
+      "энком",
+      "encom corporation",
+      "encom international"
+     ],
+     "s": 0.00978,
+     "en": "ENCOM"
+    },
+    {
+     "c": "InGen",
+     "a": [
+      "ин-джен",
+      "international genetic technologies"
+     ],
+     "s": 0.00978,
+     "en": "InGen"
+    },
+    {
+     "c": "Shinra Electric Power Company",
+     "a": [
+      "shinra",
+      "шинра",
+      "shinra inc",
+      "shinra electric power",
+      "shinra electric power companiy",
+      "shinra electric power companyy"
+     ],
+     "s": 0.00391,
+     "en": "Shinra Electric Power Company"
+    },
+    {
+     "c": "Hyperion Corporation",
+     "a": [
+      "hyperion",
+      "хайперион",
+      "hyperion corp"
+     ],
+     "s": 0.00782,
+     "en": "Hyperion Corporation"
+    },
+    {
+     "c": "Militech",
+     "a": [
+      "милитек",
+      "militech international"
+     ],
+     "s": 0.00489,
+     "en": "Militech"
+    },
+    {
+     "c": "Massive Dynamic",
+     "a": [
+      "массив динамик",
+      "massive dynamics"
+     ],
+     "s": 0.00587,
+     "en": "Massive Dynamic"
+    },
+    {
+     "c": "Delos Incorporated",
+     "a": [
+      "delos",
+      "делос",
+      "delos inc"
+     ],
+     "s": 0.00587,
+     "en": "Delos Incorporated"
+    },
+    {
+     "c": "RobCo Industries",
+     "a": [
+      "robco",
+      "робко"
+     ],
+     "s": 0.00489,
+     "en": "RobCo Industries"
+    },
+    {
+     "c": "Sirius Cybernetics Corporation",
+     "a": [
+      "sirius cybernetics",
+      "сириус кибернетикс",
+      "sirius cybernetics corp"
+     ],
+     "s": 0.00391,
+     "en": "Sirius Cybernetics Corporation"
+    },
+    {
+     "c": "MomCorp",
+     "a": [
+      "mom corp",
+      "mom's friendly robot company",
+      "мамкорп",
+      "мамина корпорация",
+      "mom's friendly robot"
+     ],
+     "s": 0.00391,
+     "en": "MomCorp"
+    },
+    {
+     "c": "Wallace Corporation",
+     "a": [
+      "wallace corp",
+      "уоллес корпорейшн",
+      "wallace"
+     ],
+     "s": 0.00391,
+     "en": "Wallace Corporation"
+    },
+    {
+     "c": "Metacortex",
+     "a": [
+      "метакортекс",
+      "meta cortex"
+     ],
+     "s": 0.00293,
+     "en": "Metacortex"
+    },
+    {
+     "c": "Bluebook",
+     "a": [
+      "blue book",
+      "блубук",
+      "блю бук"
+     ],
+     "s": 0.00196,
+     "en": "Bluebook"
+    },
+    {
+     "c": "Innovative Online Industries",
+     "a": [
+      "ioi",
+      "ай-о-ай",
+      "ioi corporation"
+     ],
+     "s": 0.00391,
+     "en": "Innovative Online Industries"
+    },
+    {
+     "c": "Rekall",
+     "a": [
+      "рекол",
+      "rekall incorporated"
+     ],
+     "s": 0.00293,
+     "en": "Rekall"
+    },
+    {
+     "c": "Pym Technologies",
+     "a": [
+      "pym tech",
+      "пим технолоджис",
+      "pym"
+     ],
+     "s": 0.00293,
+     "en": "Pym Technologies"
+    },
+    {
+     "c": "Veridian Dynamics",
+     "a": [
+      "веридиан динамикс"
+     ],
+     "s": 0.00293,
+     "en": "Veridian Dynamics"
+    },
+    {
+     "c": "Zorg Industries",
+     "a": [
+      "zorg",
+      "зорг индастриз"
+     ],
+     "s": 0.00196,
+     "en": "Zorg Industries"
+    },
+    {
+     "c": "Tessier-Ashpool",
+     "a": [
+      "тессье-эшпул"
+     ],
+     "s": 0.00196,
+     "en": "Tessier-Ashpool"
+    },
+    {
+     "c": "Cardiff Electric",
+     "a": [
+      "кардифф электрик",
+      "cardiff"
+     ],
+     "s": 0.00196,
+     "en": "Cardiff Electric"
+    },
+    {
+     "c": "Rossum Corporation",
+     "a": [
+      "rossum",
+      "россум",
+      "rossums universal robots",
+      "r.u.r.",
+      "россумские универсальные роботы"
+     ],
+     "s": 0.00196,
+     "en": "Rossum Corporation"
+    },
+    {
+     "c": "Fontaine Futuristics",
+     "a": [
+      "fontaine",
+      "фонтейн футуристикс"
+     ],
+     "s": 0.000978,
+     "en": "Fontaine Futuristics"
+    },
+    {
+     "c": "TriOptimum",
+     "a": [
+      "trioptimum corporation",
+      "триоптимум"
+     ],
+     "s": 0.000978,
+     "en": "TriOptimum"
+    },
+    {
+     "c": "Versalife",
+     "a": [
+      "версалайф",
+      "versalife corporation"
+     ],
+     "s": 0.000978,
+     "en": "Versalife"
+    },
+    {
+     "c": "Sarif Industries",
+     "a": [
+      "sarif",
+      "сариф"
+     ],
+     "s": 0.000978,
+     "en": "Sarif Industries"
+    },
+    {
+     "c": "Smithereen",
+     "a": [
+      "смизерин",
+      "смизерен"
+     ],
+     "s": 0.00147,
+     "en": "Smithereen"
+    },
+    {
+     "c": "E Corp",
+     "a": [
+      "ecorp",
+      "evil corp",
+      "ивил корп",
+      "е корп",
+      "э корп",
+      "эвил корп"
+     ],
+     "s": 0.000978,
+     "en": "E Corp"
+    },
+    {
+     "c": "Allsafe",
+     "a": [
+      "allsafe cybersecurity",
+      "олсейф"
+     ],
+     "s": 0.000391,
+     "en": "Allsafe"
+    },
+    {
+     "c": "Raviga",
+     "a": [
+      "равига",
+      "raviga capital"
+     ],
+     "s": 0.000587,
+     "en": "Raviga"
+    },
+    {
+     "c": "Mutiny",
+     "a": [
+      "мьютини",
+      "mutiniy",
+      "mutinyy"
+     ],
+     "s": 0.000782,
+     "en": "Mutiny"
+    },
+    {
+     "c": "Callister Inc",
+     "a": [
+      "callister",
+      "каллистер",
+      "callister incorporated"
+     ],
+     "s": 0.000489,
+     "en": "Callister Inc"
+    },
+    {
+     "c": "Hosaka",
+     "a": [
+      "хосака",
+      "hosaka corporation"
+     ],
+     "s": 0.000978,
+     "en": "Hosaka"
+    },
+    {
+     "c": "Ono-Sendai",
+     "a": [
+      "оно-сендай"
+     ],
+     "s": 0.000978,
+     "en": "Ono-Sendai"
+    },
+    {
+     "c": "Biotechnica",
+     "a": [
+      "биотехника"
+     ],
+     "s": 0.00147,
+     "en": "Biotechnica"
+    },
+    {
+     "c": "Kang Tao",
+     "a": [
+      "канг тао"
+     ],
+     "s": 0.000978,
+     "en": "Kang Tao"
+    },
+    {
+     "c": "Tricell",
+     "a": [
+      "трайселл",
+      "tricell inc"
+     ],
+     "s": 0.000978,
+     "en": "Tricell"
+    },
+    {
+     "c": "Ellingson Mineral Corporation",
+     "a": [
+      "ellingson mineral",
+      "ellingson",
+      "эллингсон"
+     ],
+     "s": 0.000782,
+     "en": "Ellingson Mineral Corporation"
+    },
+    {
+     "c": "Pharmakom",
+     "a": [
+      "фармаком"
+     ],
+     "s": 0.000489,
+     "en": "Pharmakom"
+    },
+    {
+     "c": "Protovision",
+     "a": [
+      "протовижн"
+     ],
+     "s": 0.000489,
+     "en": "Protovision"
+    },
+    {
+     "c": "Element Software",
+     "a": [
+      "element",
+      "элемент софтвер"
+     ],
+     "s": 0.000782,
+     "en": "Element Software"
+    },
+    {
+     "c": "Armadyne",
+     "a": [
+      "армадайн",
+      "armadyne corporation"
+     ],
+     "s": 0.000978,
+     "en": "Armadyne"
+    },
+    {
+     "c": "Cybertronics",
+     "a": [
+      "cybertronics manufacturing",
+      "кибертроникс"
+     ],
+     "s": 0.000978,
+     "en": "Cybertronics"
+    },
+    {
+     "c": "Tetravaal",
+     "a": [
+      "тетравааль",
+      "тетравал"
+     ],
+     "s": 0.000978,
+     "en": "Tetravaal"
+    },
+    {
+     "c": "Nova Robotics",
+     "a": [
+      "nova",
+      "нова роботикс"
+     ],
+     "s": 0.000978,
+     "en": "Nova Robotics"
+    },
+    {
+     "c": "Yoyodyne Propulsion Systems",
+     "a": [
+      "yoyodyne",
+      "йойодайн",
+      "eedyne propulsion systems"
+     ],
+     "s": 0.000782,
+     "en": "Yoyodyne Propulsion Systems"
+    },
+    {
+     "c": "Gregarious Games",
+     "a": [
+      "gregarious",
+      "грегариус геймс"
+     ],
+     "s": 0.000782,
+     "en": "Gregarious Games"
+    },
+    {
+     "c": "Jupiter Mining Corporation",
+     "a": [
+      "jmc",
+      "jupiter mining",
+      "юпитер майнинг"
+     ],
+     "s": 0.000782,
+     "en": "Jupiter Mining Corporation"
+    },
+    {
+     "c": "Eurocorp",
+     "a": [
+      "euro corp",
+      "еврокорп"
+     ],
+     "s": 0.000489,
+     "en": "Eurocorp"
+    },
+    {
+     "c": "Ryan Industries",
+     "a": [
+      "райан индастриз",
+      "rian industries"
+     ],
+     "s": 0.000489,
+     "en": "Ryan Industries"
+    }
+   ],
+   "reject": [
+    "skynet",
+    "hal 9000",
+    "contoso",
+    "acme",
+    "google",
+    "компания",
+    "company"
+   ],
+   "golden": {
+    "c": "E Corp",
+    "why": "в сериале «Мистер Робот» это крупнейший конгломерат мира, а главный герой Эллиот читает его название как Evil Corp, то есть «корпорация зла»"
+   },
+   "judgeHint": "Засчитывать вымышленные технологические компании, корпорации и лаборатории (роботы, ИИ, софт, электроника, биотех) из фильмов, сериалов, книг и игр. Короткое название без суффикса (Cyberdyne, Weyland) засчитывать. Искусственные интеллекты (Skynet, HAL 9000), настоящие компании, учебные компании из документации (Contoso) и не-IT вымышленные компании не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "skynet": "это ИИ-система, а не компания",
+    "hal 9000": "это компьютер, а не компания",
+    "contoso": "это учебная компания из примеров Microsoft, а не из фильма, сериала, книги или игры",
+    "acme": "это вымышленная компания, но не IT",
+    "google": "это настоящая компания",
+    "компания": "нужно назвать конкретную компанию"
+   },
+   "en": {
+    "text": "Name a fictional tech company from a film, series, book or game",
+    "note": "Like Cyberdyne Systems from Terminator",
+    "hint": "Count fictional technology companies, corporations and laboratories (robots, AI, software, electronics, biotech) from films, series, books and games. A short name without the suffix (Cyberdyne, Weyland) counts. AI systems (Skynet, HAL 9000), real companies, sample companies from documentation (Contoso) and non-tech fictional companies do not count. Russian and English names count the same.",
+    "golden": "in the series Mr. Robot it is the largest conglomerate in the world, and the hero Elliot reads its name as Evil Corp",
+    "rejectWhy": {
+     "skynet": "an AI system, not a company",
+     "hal 9000": "a computer, not a company",
+     "contoso": "a sample company from Microsoft docs, not from a film, series, book or game",
+     "acme": "a fictional company, but not a tech one",
+     "google": "a real company",
+     "company": "name a specific company"
+    }
+   }
+  }
+ ],
+ "common": []
+}

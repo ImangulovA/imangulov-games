@@ -1,0 +1,5211 @@
+{
+ "day": 13,
+ "rare": [
+  {
+   "id": "i13r1",
+   "text": "Назовите слово или термин, которым говорят о больших языковых моделях",
+   "note": "Как токен или галлюцинация",
+   "strip": [
+    "термин",
+    "слово",
+    "понятие",
+    "term",
+    "word",
+    "concept",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Токен",
+     "a": [
+      "token",
+      "токены",
+      "tokens"
+     ],
+     "s": 0.2,
+     "en": "Token"
+    },
+    {
+     "c": "Галлюцинация",
+     "a": [
+      "hallucination",
+      "галлюцинации",
+      "галюцинация",
+      "hallucinations",
+      "gallyutsinatsiya",
+      "galliutsinatsiia"
+     ],
+     "s": 0.1054,
+     "en": "Hallucination"
+    },
+    {
+     "c": "Промпт",
+     "a": [
+      "prompt",
+      "запрос",
+      "промт",
+      "prompts"
+     ],
+     "s": 0.062,
+     "en": "Prompt"
+    },
+    {
+     "c": "Контекстное окно",
+     "a": [
+      "context window",
+      "окно контекста",
+      "контекст",
+      "context",
+      "context length",
+      "kontekstnoye okno",
+      "kontekstnoe okno"
+     ],
+     "s": 0.0434,
+     "en": "Context window"
+    },
+    {
+     "c": "Трансформер",
+     "a": [
+      "transformer",
+      "трансформеры",
+      "transformers"
+     ],
+     "s": 0.0372,
+     "en": "Transformer"
+    },
+    {
+     "c": "Дообучение",
+     "a": [
+      "fine-tuning",
+      "файнтюнинг",
+      "файн тюнинг",
+      "файнтьюнинг",
+      "finetuning",
+      "doobucheniye",
+      "doobuchenie"
+     ],
+     "s": 0.031,
+     "en": "Fine-tuning"
+    },
+    {
+     "c": "Эмбеддинг",
+     "a": [
+      "embedding",
+      "embeddings",
+      "эмбединг",
+      "векторное представление"
+     ],
+     "s": 0.0248,
+     "en": "Embedding"
+    },
+    {
+     "c": "Внимание",
+     "a": [
+      "attention",
+      "механизм внимания",
+      "self-attention",
+      "аттеншн",
+      "самовнимание",
+      "vnimaniye",
+      "vnimanie"
+     ],
+     "s": 0.0248,
+     "en": "Attention"
+    },
+    {
+     "c": "Температура",
+     "a": [
+      "temperature",
+      "temperatura"
+     ],
+     "s": 0.0186,
+     "en": "Temperature"
+    },
+    {
+     "c": "RAG",
+     "a": [
+      "рэг",
+      "рег",
+      "retrieval augmented generation",
+      "генерация с дополнением поиском"
+     ],
+     "s": 0.0186,
+     "en": "RAG"
+    },
+    {
+     "c": "Параметры",
+     "a": [
+      "parameters",
+      "число параметров",
+      "миллиарды параметров",
+      "parameter count",
+      "parametry",
+      "parametriy",
+      "parametryy"
+     ],
+     "s": 0.0155,
+     "en": "Parameters"
+    },
+    {
+     "c": "Веса",
+     "a": [
+      "weights",
+      "весы модели",
+      "model weights",
+      "vesa"
+     ],
+     "s": 0.0124,
+     "en": "Weights"
+    },
+    {
+     "c": "LoRA",
+     "a": [
+      "лора",
+      "low rank adaptation"
+     ],
+     "s": 0.0093,
+     "en": "LoRA"
+    },
+    {
+     "c": "RLHF",
+     "a": [
+      "рлхф",
+      "reinforcement learning from human feedback",
+      "обучение с подкреплением от обратной связи людей"
+     ],
+     "s": 0.0093,
+     "en": "RLHF"
+    },
+    {
+     "c": "Инференс",
+     "a": [
+      "inference",
+      "вывод",
+      "выполнение модели",
+      "inferens"
+     ],
+     "s": 0.0093,
+     "en": "Inference"
+    },
+    {
+     "c": "Предобучение",
+     "a": [
+      "pretraining",
+      "pre-training",
+      "predobucheniye",
+      "predobuchenie"
+     ],
+     "s": 0.0062,
+     "en": "Pretraining"
+    },
+    {
+     "c": "Промпт-инжиниринг",
+     "a": [
+      "prompt engineering",
+      "инженерия промптов",
+      "prompt engineer",
+      "prompt-inzhiniring"
+     ],
+     "s": 0.0093,
+     "en": "Prompt engineering"
+    },
+    {
+     "c": "Цепочка рассуждений",
+     "a": [
+      "chain of thought",
+      "cot",
+      "цепочка мыслей",
+      "tsepochka rassuzhdeny",
+      "tsepochka rassuzhdeniy",
+      "tsepochka rassuzhdenyy"
+     ],
+     "s": 0.00744,
+     "en": "Chain of thought"
+    },
+    {
+     "c": "Zero-shot",
+     "a": [
+      "зеро шот",
+      "без примеров"
+     ],
+     "s": 0.0062,
+     "en": "Zero-shot"
+    },
+    {
+     "c": "Few-shot",
+     "a": [
+      "фью шот",
+      "несколько примеров"
+     ],
+     "s": 0.0062,
+     "en": "Few-shot"
+    },
+    {
+     "c": "Обучение в контексте",
+     "a": [
+      "in-context learning",
+      "icl",
+      "obucheniye v kontekste",
+      "obuchenie v kontekste"
+     ],
+     "s": 0.00372,
+     "en": "In-context learning"
+    },
+    {
+     "c": "Выравнивание",
+     "a": [
+      "alignment",
+      "алайнмент",
+      "vyravnivaniye",
+      "vyravnivanie"
+     ],
+     "s": 0.00744,
+     "en": "Alignment"
+    },
+    {
+     "c": "Джейлбрейк",
+     "a": [
+      "jailbreak",
+      "взлом промптом",
+      "jail break",
+      "dzheylbreyk"
+     ],
+     "s": 0.00744,
+     "en": "Jailbreak"
+    },
+    {
+     "c": "Токенизатор",
+     "a": [
+      "tokenizer",
+      "токенизация",
+      "tokenization",
+      "tokenizator"
+     ],
+     "s": 0.00744,
+     "en": "Tokenizer"
+    },
+    {
+     "c": "BPE",
+     "a": [
+      "бпе",
+      "byte pair encoding"
+     ],
+     "s": 0.00248,
+     "en": "BPE"
+    },
+    {
+     "c": "Квантизация",
+     "a": [
+      "quantization",
+      "квантование",
+      "quantisation",
+      "kvantizatsiya",
+      "kvantizatsiia"
+     ],
+     "s": 0.0062,
+     "en": "Quantization"
+    },
+    {
+     "c": "Дистилляция",
+     "a": [
+      "distillation",
+      "knowledge distillation",
+      "дистиляция",
+      "distillyatsiya",
+      "distilliatsiia"
+     ],
+     "s": 0.00496,
+     "en": "Distillation"
+    },
+    {
+     "c": "Mixture of Experts",
+     "a": [
+      "moe",
+      "смесь экспертов",
+      "мое"
+     ],
+     "s": 0.00496,
+     "en": "Mixture of Experts"
+    },
+    {
+     "c": "Законы масштабирования",
+     "a": [
+      "scaling laws",
+      "scaling law",
+      "закон масштабирования",
+      "zakony masshtabirovaniya",
+      "zakony masshtabirovaniia",
+      "zakoniy masshtabirovaniya",
+      "zakonyy masshtabirovaniya"
+     ],
+     "s": 0.00372,
+     "en": "Scaling laws"
+    },
+    {
+     "c": "Эмерджентные способности",
+     "a": [
+      "emergent abilities",
+      "эмерджентность",
+      "emergence",
+      "эмерджентные свойства",
+      "emerdzhentnyye sposobnosti",
+      "emerdzhentnye sposobnosti"
+     ],
+     "s": 0.00248,
+     "en": "Emergent abilities"
+    },
+    {
+     "c": "Top-p",
+     "a": [
+      "топ п",
+      "nucleus sampling",
+      "ядерная выборка"
+     ],
+     "s": 0.0031,
+     "en": "Top-p"
+    },
+    {
+     "c": "Top-k",
+     "a": [
+      "топ к"
+     ],
+     "s": 0.0031,
+     "en": "Top-k"
+    },
+    {
+     "c": "Beam search",
+     "a": [
+      "лучевой поиск",
+      "бим сёрч",
+      "beam"
+     ],
+     "s": 0.003,
+     "en": "Beam search"
+    },
+    {
+     "c": "Softmax",
+     "a": [
+      "софтмакс"
+     ],
+     "s": 0.00248,
+     "en": "Softmax"
+    },
+    {
+     "c": "Логиты",
+     "a": [
+      "logits",
+      "логит",
+      "logit",
+      "logity",
+      "logitiy",
+      "logityy"
+     ],
+     "s": 0.003,
+     "en": "Logits"
+    },
+    {
+     "c": "Перплексия",
+     "a": [
+      "perplexity",
+      "перплексити",
+      "perpleksiya",
+      "perpleksiia"
+     ],
+     "s": 0.00248,
+     "en": "Perplexity"
+    },
+    {
+     "c": "Агент",
+     "a": [
+      "agent",
+      "ai agent",
+      "агентность",
+      "agentic",
+      "ии агент"
+     ],
+     "s": 0.00744,
+     "en": "Agent"
+    },
+    {
+     "c": "Вызов функций",
+     "a": [
+      "function calling",
+      "tool use",
+      "tool calling",
+      "использование инструментов",
+      "vyzov funktsy",
+      "vyzov funktsiy",
+      "vyzov funktsyy"
+     ],
+     "s": 0.00372,
+     "en": "Function calling"
+    },
+    {
+     "c": "MCP",
+     "a": [
+      "model context protocol",
+      "эмси пи",
+      "протокол контекста модели"
+     ],
+     "s": 0.00248,
+     "en": "MCP"
+    },
+    {
+     "c": "Системный промпт",
+     "a": [
+      "system prompt",
+      "системный запрос",
+      "system message",
+      "sistemny prompt",
+      "sistemniy prompt",
+      "sistemnyy prompt"
+     ],
+     "s": 0.00496,
+     "en": "System prompt"
+    },
+    {
+     "c": "Ограничители",
+     "a": [
+      "guardrails",
+      "гардрейлы",
+      "защитные барьеры",
+      "ogranichiteli"
+     ],
+     "s": 0.003,
+     "en": "Guardrails"
+    },
+    {
+     "c": "Угодничество",
+     "a": [
+      "sycophancy",
+      "сикофантство",
+      "подхалимство",
+      "ugodnichestvo"
+     ],
+     "s": 0.002,
+     "en": "Sycophancy"
+    },
+    {
+     "c": "Стохастический попугай",
+     "a": [
+      "stochastic parrot",
+      "стохастические попугаи",
+      "stochastic parrots",
+      "stokhastichesky popugay",
+      "stohastichesky popugay",
+      "stokhasticheskiy popugay",
+      "stokhasticheskyy popugay"
+     ],
+     "s": 0.0012,
+     "en": "Stochastic parrot"
+    },
+    {
+     "c": "Грокинг",
+     "a": [
+      "grokking",
+      "grok",
+      "groking"
+     ],
+     "s": 0.0015,
+     "en": "Grokking"
+    },
+    {
+     "c": "KV-кэш",
+     "a": [
+      "kv cache",
+      "кэш ключей и значений",
+      "kv-kesh"
+     ],
+     "s": 0.003,
+     "en": "KV cache"
+    },
+    {
+     "c": "Flash Attention",
+     "a": [
+      "flashattention",
+      "флеш аттеншн",
+      "flash attn"
+     ],
+     "s": 0.002,
+     "en": "Flash Attention"
+    },
+    {
+     "c": "Позиционное кодирование",
+     "a": [
+      "positional encoding",
+      "rope",
+      "позиционные эмбеддинги",
+      "позиционные кодировки",
+      "positional embeddings",
+      "pozitsionnoye kodirovaniye",
+      "pozitsionnoe kodirovanie"
+     ],
+     "s": 0.00248,
+     "en": "Positional encoding"
+    },
+    {
+     "c": "GPT",
+     "a": [
+      "джипити",
+      "жпт",
+      "gpt-4",
+      "gpt4",
+      "чат gpt",
+      "гпт"
+     ],
+     "s": 0.0155,
+     "en": "GPT"
+    },
+    {
+     "c": "LLM",
+     "a": [
+      "ллм",
+      "large language model",
+      "большая языковая модель"
+     ],
+     "s": 0.0124,
+     "en": "LLM"
+    },
+    {
+     "c": "Базовая модель",
+     "a": [
+      "foundation model",
+      "foundation models",
+      "фундаментальная модель",
+      "bazovaya model",
+      "bazovaia model"
+     ],
+     "s": 0.0031,
+     "en": "Foundation model"
+    },
+    {
+     "c": "Инструктивная настройка",
+     "a": [
+      "instruction tuning",
+      "обучение инструкциям",
+      "instruktivnaya nastroyka",
+      "instruktivnaia nastroyka"
+     ],
+     "s": 0.003,
+     "en": "Instruction tuning"
+    },
+    {
+     "c": "SFT",
+     "a": [
+      "сфт",
+      "supervised fine-tuning"
+     ],
+     "s": 0.003,
+     "en": "SFT"
+    },
+    {
+     "c": "DPO",
+     "a": [
+      "дпо",
+      "direct preference optimization"
+     ],
+     "s": 0.002,
+     "en": "DPO"
+    },
+    {
+     "c": "Модель вознаграждения",
+     "a": [
+      "reward model",
+      "награда модель",
+      "reward",
+      "model voznagrazhdeniya",
+      "model voznagrazhdeniia"
+     ],
+     "s": 0.003,
+     "en": "Reward model"
+    },
+    {
+     "c": "Конституционный ИИ",
+     "a": [
+      "constitutional ai",
+      "конституциональный ии",
+      "konstitutsionny ii",
+      "konstitutsionniy ii",
+      "konstitutsionnyy ii"
+     ],
+     "s": 0.0015,
+     "en": "Constitutional AI"
+    },
+    {
+     "c": "Red teaming",
+     "a": [
+      "ред тиминг",
+      "красная команда",
+      "редтиминг",
+      "red team"
+     ],
+     "s": 0.003,
+     "en": "Red teaming"
+    },
+    {
+     "c": "Бенчмарк",
+     "a": [
+      "benchmark",
+      "бенчмарки",
+      "benchmarks"
+     ],
+     "s": 0.0062,
+     "en": "Benchmark"
+    },
+    {
+     "c": "Open weights",
+     "a": [
+      "открытые веса",
+      "openweights",
+      "опен вейтс"
+     ],
+     "s": 0.00248,
+     "en": "Open weights"
+    },
+    {
+     "c": "Рассуждающая модель",
+     "a": [
+      "reasoning model",
+      "reasoning",
+      "модель рассуждения",
+      "ризонинг",
+      "rassuzhdayushchaya model",
+      "rassuzhdaiuschaia model"
+     ],
+     "s": 0.00372,
+     "en": "Reasoning model"
+    },
+    {
+     "c": "Test-time compute",
+     "a": [
+      "тест тайм компьют",
+      "вычисления при выводе",
+      "inference-time compute"
+     ],
+     "s": 0.0012,
+     "en": "Test-time compute"
+    },
+    {
+     "c": "Длинный контекст",
+     "a": [
+      "long context",
+      "dlinny kontekst",
+      "dlinniy kontekst",
+      "dlinnyy kontekst"
+     ],
+     "s": 0.002,
+     "en": "Long context"
+    },
+    {
+     "c": "Needle in a haystack",
+     "a": [
+      "иголка в стоге сена",
+      "нидл ин э хейстек",
+      "иголка в стоге"
+     ],
+     "s": 0.0012,
+     "en": "Needle in a haystack"
+    },
+    {
+     "c": "Спекулятивное декодирование",
+     "a": [
+      "speculative decoding",
+      "спекулятивная расшифровка",
+      "spekulyativnoye dekodirovaniye",
+      "spekuliativnoe dekodirovanie"
+     ],
+     "s": 0.0008,
+     "en": "Speculative decoding"
+    },
+    {
+     "c": "Векторная база данных",
+     "a": [
+      "vector database",
+      "vector db",
+      "векторная бд",
+      "векторная база",
+      "vektornaya baza dannykh",
+      "vektornaia baza dannyh"
+     ],
+     "s": 0.00248,
+     "en": "Vector database"
+    },
+    {
+     "c": "Чанкинг",
+     "a": [
+      "chunking",
+      "чанки",
+      "чанк",
+      "chunk",
+      "chunks",
+      "chanking"
+     ],
+     "s": 0.003,
+     "en": "Chunking"
+    },
+    {
+     "c": "Промпт-инъекция",
+     "a": [
+      "prompt injection",
+      "инъекция промпта",
+      "prompt-inyektsiya",
+      "prompt-inektsiia"
+     ],
+     "s": 0.00372,
+     "en": "Prompt injection"
+    },
+    {
+     "c": "Коллапс модели",
+     "a": [
+      "model collapse",
+      "коллапс",
+      "kollaps modeli"
+     ],
+     "s": 0.0008,
+     "en": "Model collapse"
+    },
+    {
+     "c": "Катастрофическое забывание",
+     "a": [
+      "catastrophic forgetting",
+      "забывание",
+      "katastroficheskoye zabyvaniye",
+      "katastroficheskoe zabyvanie"
+     ],
+     "s": 0.0015,
+     "en": "Catastrophic forgetting"
+    },
+    {
+     "c": "Переобучение",
+     "a": [
+      "overfitting",
+      "оверфиттинг",
+      "over fitting",
+      "pereobucheniye",
+      "pereobuchenie"
+     ],
+     "s": 0.00372,
+     "en": "Overfitting"
+    },
+    {
+     "c": "Функция потерь",
+     "a": [
+      "loss",
+      "loss function",
+      "лосс",
+      "потери",
+      "funktsiya poter",
+      "funktsiia poter"
+     ],
+     "s": 0.0031,
+     "en": "Loss"
+    },
+    {
+     "c": "Эпоха",
+     "a": [
+      "epoch",
+      "эпохи",
+      "epokha",
+      "epoha"
+     ],
+     "s": 0.002,
+     "en": "Epoch"
+    },
+    {
+     "c": "Размер батча",
+     "a": [
+      "batch size",
+      "батч",
+      "batch",
+      "razmer batcha"
+     ],
+     "s": 0.002,
+     "en": "Batch size"
+    },
+    {
+     "c": "Скорость обучения",
+     "a": [
+      "learning rate",
+      "лёрнинг рейт",
+      "lr",
+      "skorost obucheniya",
+      "skorost obucheniia"
+     ],
+     "s": 0.002,
+     "en": "Learning rate"
+    },
+    {
+     "c": "Градиент",
+     "a": [
+      "gradient",
+      "gradients",
+      "градиенты",
+      "gradiyent"
+     ],
+     "s": 0.002,
+     "en": "Gradient"
+    },
+    {
+     "c": "Мультимодальность",
+     "a": [
+      "multimodal",
+      "multimodality",
+      "мультимодальная модель",
+      "multimodalnost"
+     ],
+     "s": 0.00496,
+     "en": "Multimodal"
+    },
+    {
+     "c": "Жадное декодирование",
+     "a": [
+      "greedy decoding",
+      "greedy",
+      "жадный поиск",
+      "zhadnoye dekodirovaniye",
+      "zhadnoe dekodirovanie"
+     ],
+     "s": 0.0012,
+     "en": "Greedy decoding"
+    },
+    {
+     "c": "Атака на промпт",
+     "a": [
+      "prompt leaking",
+      "утечка промпта",
+      "prompt leak",
+      "ataka na prompt"
+     ],
+     "s": 0.0008,
+     "en": "Prompt leaking"
+    },
+    {
+     "c": "Мир-модель",
+     "a": [
+      "world model",
+      "модель мира",
+      "world models",
+      "mir-model"
+     ],
+     "s": 0.0012,
+     "en": "World model"
+    },
+    {
+     "c": "Chinchilla",
+     "a": [
+      "чинчилла",
+      "закон чинчиллы",
+      "chinchilla scaling"
+     ],
+     "s": 0.0012,
+     "en": "Chinchilla"
+    }
+   ],
+   "reject": [
+    "нейросеть",
+    "искусственный интеллект",
+    "ии",
+    "бот",
+    "chatgpt",
+    "openai",
+    "алгоритм",
+    "python",
+    "data science",
+    "neural network",
+    "artificial intelligence",
+    "ai",
+    "bot",
+    "algorithm"
+   ],
+   "golden": {
+    "c": "Стохастический попугай",
+    "why": "это выражение пришло из статьи 2021 года «On the Dangers of Stochastic Parrots» Тимнит Гебру, Эмили Бендер, Анджелины Макмиллан-Мейджор и Маргарет Митчелл; слово «попугай» говорит о способности повторять человеческую речь без понимания"
+   },
+   "judgeHint": "Засчитывать термины, которыми описывают устройство, обучение, использование и проблемы больших языковых моделей: токен, контекстное окно, промпт, дообучение, эмбеддинг, температура, RAG, галлюцинация и так далее. Названия методов (LoRA, RLHF) и частей (трансформер, внимание) засчитывать. Названия продуктов и компаний (ChatGPT, OpenAI), общие слова об ИИ и нейросетях не засчитывать. Русская форма и английская (дообучение и fine-tuning) считаются одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "нейросеть": "это общее слово про нейронные сети, а не термин именно о больших языковых моделях",
+    "искусственный интеллект": "это общее название области, а не термин о больших языковых моделях",
+    "ии": "это общее название области, а не термин о больших языковых моделях",
+    "бот": "это общее слово, а не термин о больших языковых моделях",
+    "chatgpt": "это название конкретного продукта, а не термин",
+    "openai": "это название компании, а не термин",
+    "алгоритм": "это слишком общее слово",
+    "python": "это язык программирования, а не термин о больших языковых моделях",
+    "data science": "это название области, а не термин о больших языковых моделях"
+   },
+   "en": {
+    "text": "Name a word or term used when talking about large language models",
+    "note": "Like token or hallucination",
+    "hint": "Count terms used to describe how large language models are built, trained, used and fail: token, context window, prompt, fine-tuning, embedding, temperature, RAG, hallucination and so on. Names of methods (LoRA, RLHF) and of parts (transformer, attention) count. Product and company names (ChatGPT, OpenAI) and general words about AI and neural networks do not count. The Russian and English forms (дообучение and fine-tuning) are one answer. Russian and English names count the same.",
+    "golden": "the phrase comes from the 2021 paper \"On the Dangers of Stochastic Parrots\" by Timnit Gebru, Emily Bender, Angelina McMillan-Major and Margaret Mitchell; the word parrot points to mimicking human speech without understanding",
+    "rejectWhy": {
+     "neural network": "a general word for neural networks, not a term specific to large language models",
+     "artificial intelligence": "a name of the whole field, not a term about large language models",
+     "ai": "a name of the whole field, not a term about large language models",
+     "bot": "a general word, not a term about large language models",
+     "chatgpt": "a product name, not a term",
+     "openai": "a company name, not a term",
+     "algorithm": "too general a word",
+     "python": "a programming language, not a term about large language models",
+     "data science": "a name of a field, not a term about large language models"
+    }
+   }
+  },
+  {
+   "id": "i13r2",
+   "text": "Назовите ИИ-систему, созданную DeepMind",
+   "note": "Как AlphaGo",
+   "strip": [
+    "система",
+    "модель",
+    "ии",
+    "deepmind",
+    "дипмайнд",
+    "system",
+    "model",
+    "ai",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "AlphaGo",
+     "a": [
+      "альфаго",
+      "альфа го",
+      "alpha go",
+      "alphago zero",
+      "alphago master"
+     ],
+     "s": 0.3,
+     "en": "AlphaGo"
+    },
+    {
+     "c": "AlphaFold",
+     "a": [
+      "альфафолд",
+      "альфа фолд",
+      "alpha fold",
+      "alphafold 2",
+      "alphafold2",
+      "alphafold 3"
+     ],
+     "s": 0.2,
+     "en": "AlphaFold"
+    },
+    {
+     "c": "AlphaZero",
+     "a": [
+      "альфазеро",
+      "альфа зеро",
+      "alpha zero"
+     ],
+     "s": 0.1,
+     "en": "AlphaZero"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "джемини",
+      "гемини",
+      "google gemini",
+      "gemini ultra",
+      "gemini pro",
+      "gemini 2.5"
+     ],
+     "s": 0.05,
+     "en": "Gemini"
+    },
+    {
+     "c": "AlphaStar",
+     "a": [
+      "альфастар",
+      "альфа стар",
+      "alpha star"
+     ],
+     "s": 0.04,
+     "en": "AlphaStar"
+    },
+    {
+     "c": "AlphaCode",
+     "a": [
+      "альфакод",
+      "альфа код",
+      "alpha code",
+      "alphacode 2"
+     ],
+     "s": 0.02,
+     "en": "AlphaCode"
+    },
+    {
+     "c": "MuZero",
+     "a": [
+      "мюзеро",
+      "му зеро",
+      "mu zero"
+     ],
+     "s": 0.02,
+     "en": "MuZero"
+    },
+    {
+     "c": "AlphaGeometry",
+     "a": [
+      "альфагеометри",
+      "альфа геометри",
+      "alpha geometry",
+      "alphageometriy",
+      "alphageometryy"
+     ],
+     "s": 0.015,
+     "en": "AlphaGeometry"
+    },
+    {
+     "c": "AlphaProof",
+     "a": [
+      "альфапруф",
+      "альфа пруф",
+      "alpha proof"
+     ],
+     "s": 0.01,
+     "en": "AlphaProof"
+    },
+    {
+     "c": "AlphaEvolve",
+     "a": [
+      "альфаэволв",
+      "альфа эволв",
+      "alpha evolve"
+     ],
+     "s": 0.008,
+     "en": "AlphaEvolve"
+    },
+    {
+     "c": "Gato",
+     "a": [
+      "гато"
+     ],
+     "s": 0.006,
+     "en": "Gato"
+    },
+    {
+     "c": "Chinchilla",
+     "a": [
+      "чинчилла"
+     ],
+     "s": 0.005,
+     "en": "Chinchilla"
+    },
+    {
+     "c": "Gopher",
+     "a": [
+      "гофер"
+     ],
+     "s": 0.005,
+     "en": "Gopher"
+    },
+    {
+     "c": "WaveNet",
+     "a": [
+      "вейвнет",
+      "вэйвнет",
+      "wave net"
+     ],
+     "s": 0.01,
+     "en": "WaveNet"
+    },
+    {
+     "c": "DQN",
+     "a": [
+      "deep q network",
+      "дикьюэн",
+      "глубокая q сеть"
+     ],
+     "s": 0.012,
+     "en": "DQN"
+    },
+    {
+     "c": "Flamingo",
+     "a": [
+      "фламинго"
+     ],
+     "s": 0.004,
+     "en": "Flamingo"
+    },
+    {
+     "c": "Perceiver",
+     "a": [
+      "персивер",
+      "перцептрон персивер"
+     ],
+     "s": 0.002,
+     "en": "Perceiver"
+    },
+    {
+     "c": "Genie",
+     "a": [
+      "джини"
+     ],
+     "s": 0.004,
+     "en": "Genie"
+    },
+    {
+     "c": "Veo",
+     "a": [
+      "вео"
+     ],
+     "s": 0.01,
+     "en": "Veo"
+    },
+    {
+     "c": "Gemma",
+     "a": [
+      "джемма",
+      "гемма"
+     ],
+     "s": 0.01,
+     "en": "Gemma"
+    },
+    {
+     "c": "GraphCast",
+     "a": [
+      "график каст",
+      "графкаст",
+      "graph cast"
+     ],
+     "s": 0.004,
+     "en": "GraphCast"
+    },
+    {
+     "c": "GNoME",
+     "a": [
+      "гном"
+     ],
+     "s": 0.0025,
+     "en": "GNoME"
+    },
+    {
+     "c": "AlphaDev",
+     "a": [
+      "альфадев",
+      "альфа дев",
+      "alpha dev"
+     ],
+     "s": 0.0025,
+     "en": "AlphaDev"
+    },
+    {
+     "c": "AlphaMissense",
+     "a": [
+      "альфамиссенс",
+      "альфа миссенс",
+      "alpha missense"
+     ],
+     "s": 0.0025,
+     "en": "AlphaMissense"
+    },
+    {
+     "c": "AlphaTensor",
+     "a": [
+      "альфатензор",
+      "альфа тензор",
+      "alpha tensor"
+     ],
+     "s": 0.0006,
+     "en": "AlphaTensor"
+    },
+    {
+     "c": "AlphaProteo",
+     "a": [
+      "альфапротео",
+      "альфа протео",
+      "alpha proteo"
+     ],
+     "s": 0.0008,
+     "en": "AlphaProteo"
+    },
+    {
+     "c": "AlphaChip",
+     "a": [
+      "альфачип",
+      "альфа чип",
+      "alpha chip"
+     ],
+     "s": 0.0012,
+     "en": "AlphaChip"
+    },
+    {
+     "c": "AlphaQubit",
+     "a": [
+      "альфакубит",
+      "альфа кубит",
+      "alpha qubit"
+     ],
+     "s": 0.0006,
+     "en": "AlphaQubit"
+    },
+    {
+     "c": "Agent57",
+     "a": [
+      "agent 57",
+      "агент 57"
+     ],
+     "s": 0.0012,
+     "en": "Agent57"
+    },
+    {
+     "c": "Differentiable Neural Computer",
+     "a": [
+      "dnc",
+      "дифференцируемый нейронный компьютер",
+      "дифференцируемый нейрокомпьютер"
+     ],
+     "s": 0.0015,
+     "en": "Differentiable Neural Computer"
+    },
+    {
+     "c": "Neural Turing Machine",
+     "a": [
+      "нейронная машина тьюринга",
+      "ntm",
+      "нейронная тьюринг машина"
+     ],
+     "s": 0.0012,
+     "en": "Neural Turing Machine"
+    },
+    {
+     "c": "SIMA",
+     "a": [
+      "сима",
+      "sima agent"
+     ],
+     "s": 0.0008,
+     "en": "SIMA"
+    },
+    {
+     "c": "RT-2",
+     "a": [
+      "rt2",
+      "рт 2",
+      "robotic transformer 2"
+     ],
+     "s": 0.0008,
+     "en": "RT-2"
+    },
+    {
+     "c": "Sparrow",
+     "a": [
+      "спарроу",
+      "воробей"
+     ],
+     "s": 0.0015,
+     "en": "Sparrow"
+    },
+    {
+     "c": "SynthID",
+     "a": [
+      "синтид",
+      "synth id"
+     ],
+     "s": 0.0015,
+     "en": "SynthID"
+    },
+    {
+     "c": "Ithaca",
+     "a": [
+      "итака"
+     ],
+     "s": 0.0012,
+     "en": "Ithaca"
+    },
+    {
+     "c": "DeepNash",
+     "a": [
+      "дипнэш",
+      "дип нэш",
+      "deep nash"
+     ],
+     "s": 0.0006,
+     "en": "DeepNash"
+    },
+    {
+     "c": "Lyria",
+     "a": [
+      "лирия",
+      "лириа"
+     ],
+     "s": 0.002,
+     "en": "Lyria"
+    },
+    {
+     "c": "FunSearch",
+     "a": [
+      "фанcерч",
+      "fun search",
+      "фан серч"
+     ],
+     "s": 0.0012,
+     "en": "FunSearch"
+    },
+    {
+     "c": "TacticAI",
+     "a": [
+      "тактикай",
+      "tactic ai"
+     ],
+     "s": 0.0006,
+     "en": "TacticAI"
+    },
+    {
+     "c": "GenCast",
+     "a": [
+      "генкаст",
+      "gen cast"
+     ],
+     "s": 0.0006,
+     "en": "GenCast"
+    },
+    {
+     "c": "IMPALA",
+     "a": [
+      "импала"
+     ],
+     "s": 0.0008,
+     "en": "IMPALA"
+    },
+    {
+     "c": "Rainbow",
+     "a": [
+      "рэйнбоу",
+      "радуга"
+     ],
+     "s": 0.0006,
+     "en": "Rainbow"
+    },
+    {
+     "c": "PonderNet",
+     "a": [
+      "пондернет",
+      "ponder net"
+     ],
+     "s": 0.0003,
+     "en": "PonderNet"
+    },
+    {
+     "c": "Project Astra",
+     "a": [
+      "astra",
+      "астра",
+      "проект астра"
+     ],
+     "s": 0.004,
+     "en": "Project Astra"
+    },
+    {
+     "c": "Gemini Robotics",
+     "a": [
+      "джемини роботикс"
+     ],
+     "s": 0.001,
+     "en": "Gemini Robotics"
+    },
+    {
+     "c": "RETRO",
+     "a": [
+      "ретро"
+     ],
+     "s": 0.0006,
+     "en": "RETRO"
+    },
+    {
+     "c": "DeepMind Health Streams",
+     "a": [
+      "streams",
+      "стримс",
+      "streams app"
+     ],
+     "s": 0.0003,
+     "en": "Streams"
+    },
+    {
+     "c": "Ape-X",
+     "a": [
+      "эйп икс"
+     ],
+     "s": 0.0003,
+     "en": "Ape-X"
+    },
+    {
+     "c": "R2D2",
+     "a": [
+      "р2д2"
+     ],
+     "s": 0.0003,
+     "en": "R2D2"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "gpt",
+    "deep blue",
+    "watson",
+    "bard",
+    "llama",
+    "claude",
+    "bert",
+    "palm",
+    "tensorflow",
+    "дип блю",
+    "ватсон"
+   ],
+   "golden": {
+    "c": "AlphaTensor",
+    "why": "эта система нашла способ умножить две матрицы 4 на 4 над полем из двух элементов за 47 умножений, тогда как рекурсивный алгоритм Штрассена требует 49; статья вышла в Nature в октябре 2022 года"
+   },
+   "judgeHint": "Засчитывать ИИ-системы, модели и агентов, созданные DeepMind (в том числе Google DeepMind): AlphaGo, AlphaFold, AlphaZero, Gemini, WaveNet, DQN и другие. Версии одной системы (AlphaFold 2 и 3, AlphaGo Zero и AlphaGo) считаются одним ответом, а AlphaGo и AlphaZero разными. Системы других компаний (ChatGPT, Watson, BERT), библиотеки и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это продукт OpenAI, а не DeepMind",
+    "gpt": "это модели OpenAI, а не DeepMind",
+    "deep blue": "это шахматный компьютер IBM, а не DeepMind",
+    "watson": "это система IBM, а не DeepMind",
+    "bard": "это чат-бот Google, а не DeepMind",
+    "llama": "это модель Meta, а не DeepMind",
+    "claude": "это модель Anthropic, а не DeepMind",
+    "bert": "это модель Google AI, а не DeepMind",
+    "palm": "это модель Google Research, а не DeepMind",
+    "tensorflow": "это библиотека, а не ИИ-система"
+   },
+   "en": {
+    "text": "Name an AI system made by DeepMind",
+    "note": "Like AlphaGo",
+    "hint": "Count AI systems, models and agents made by DeepMind (including Google DeepMind): AlphaGo, AlphaFold, AlphaZero, Gemini, WaveNet, DQN and others. Versions of one system (AlphaFold 2 and 3, AlphaGo Zero and AlphaGo) are one answer, while AlphaGo and AlphaZero differ. Systems of other companies (ChatGPT, Watson, BERT), libraries and general words do not count. Russian and English names count the same.",
+    "golden": "this system found a way to multiply two 4 by 4 matrices over a two-element field with 47 multiplications, where recursive Strassen needs 49; the paper appeared in Nature in October 2022",
+    "rejectWhy": {
+     "chatgpt": "a product of OpenAI, not of DeepMind",
+     "gpt": "models of OpenAI, not of DeepMind",
+     "дип блю": "an IBM chess computer, not DeepMind",
+     "ватсон": "an IBM system, not DeepMind",
+     "bard": "a Google chatbot, not a DeepMind system",
+     "llama": "a Meta model, not a DeepMind one",
+     "claude": "an Anthropic model, not a DeepMind one",
+     "bert": "a Google AI model, not a DeepMind one",
+     "palm": "a Google Research model, not a DeepMind one",
+     "tensorflow": "a library, not an AI system"
+    }
+   }
+  },
+  {
+   "id": "i13r3",
+   "text": "Назовите термин из теории вероятностей",
+   "note": "Как математическое ожидание; не название распределения",
+   "strip": [
+    "термин",
+    "понятие",
+    "term",
+    "concept",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Математическое ожидание",
+     "a": [
+      "expected value",
+      "мат ожидание",
+      "матожидание",
+      "ожидание",
+      "expectation",
+      "среднее значение",
+      "mean",
+      "expected",
+      "matematicheskoye ozhidaniye",
+      "matematicheskoe ozhidanie"
+     ],
+     "s": 0.2,
+     "en": "Expected value"
+    },
+    {
+     "c": "Дисперсия",
+     "a": [
+      "variance",
+      "разброс",
+      "var",
+      "dispersiya",
+      "dispersiia"
+     ],
+     "s": 0.0825,
+     "en": "Variance"
+    },
+    {
+     "c": "Условная вероятность",
+     "a": [
+      "conditional probability",
+      "вероятность при условии",
+      "uslovnaya veroyatnost",
+      "uslovnaia veroiatnost"
+     ],
+     "s": 0.044,
+     "en": "Conditional probability"
+    },
+    {
+     "c": "Теорема Байеса",
+     "a": [
+      "формула байеса",
+      "байес",
+      "bayes theorem",
+      "bayes rule",
+      "правило байеса",
+      "bayes",
+      "teorema bayesa",
+      "teorema baesa",
+      "baes' theorem"
+     ],
+     "s": 0.044,
+     "en": "Bayes' theorem"
+    },
+    {
+     "c": "Вероятность",
+     "a": [
+      "probability",
+      "шанс",
+      "chance",
+      "veroyatnost",
+      "veroiatnost"
+     ],
+     "s": 0.0385,
+     "en": "Probability"
+    },
+    {
+     "c": "Независимость",
+     "a": [
+      "independence",
+      "независимые события",
+      "независимые величины",
+      "independent events",
+      "nezavisimost"
+     ],
+     "s": 0.0275,
+     "en": "Independence"
+    },
+    {
+     "c": "Закон больших чисел",
+     "a": [
+      "law of large numbers",
+      "збч",
+      "lln",
+      "zakon bolshikh chisel",
+      "zakon bolshih chisel"
+     ],
+     "s": 0.033,
+     "en": "Law of large numbers"
+    },
+    {
+     "c": "Центральная предельная теорема",
+     "a": [
+      "цпт",
+      "central limit theorem",
+      "clt",
+      "предельная теорема",
+      "tsentralnaya predelnaya teorema",
+      "tsentralnaia predelnaia teorema"
+     ],
+     "s": 0.033,
+     "en": "Central limit theorem"
+    },
+    {
+     "c": "Случайная величина",
+     "a": [
+      "random variable",
+      "св",
+      "случайная переменная",
+      "rv",
+      "sluchaynaya velichina",
+      "sluchaynaia velichina"
+     ],
+     "s": 0.0275,
+     "en": "Random variable"
+    },
+    {
+     "c": "Стандартное отклонение",
+     "a": [
+      "standard deviation",
+      "сигма",
+      "std",
+      "среднеквадратичное отклонение",
+      "ско",
+      "sigma",
+      "standartnoye otkloneniye",
+      "standartnoe otklonenie"
+     ],
+     "s": 0.0165,
+     "en": "Standard deviation"
+    },
+    {
+     "c": "Событие",
+     "a": [
+      "event",
+      "случайное событие",
+      "random event",
+      "sobytiye",
+      "sobytie"
+     ],
+     "s": 0.0165,
+     "en": "Event"
+    },
+    {
+     "c": "Ковариация",
+     "a": [
+      "covariance",
+      "ковариационная матрица",
+      "kovariatsiya",
+      "kovariatsiia"
+     ],
+     "s": 0.011,
+     "en": "Covariance"
+    },
+    {
+     "c": "Корреляция",
+     "a": [
+      "correlation",
+      "коэффициент корреляции",
+      "korrelyatsiya",
+      "korreliatsiia"
+     ],
+     "s": 0.011,
+     "en": "Correlation"
+    },
+    {
+     "c": "Функция распределения",
+     "a": [
+      "cdf",
+      "cumulative distribution function",
+      "функция распределения вероятностей",
+      "накопленная вероятность",
+      "distribution function",
+      "funktsiya raspredeleniya",
+      "funktsiia raspredeleniia"
+     ],
+     "s": 0.011,
+     "en": "Cumulative distribution function"
+    },
+    {
+     "c": "Плотность вероятности",
+     "a": [
+      "pdf",
+      "density",
+      "плотность распределения",
+      "probability density",
+      "probability density function",
+      "plotnost veroyatnosti",
+      "plotnost veroiatnosti"
+     ],
+     "s": 0.011,
+     "en": "Probability density function"
+    },
+    {
+     "c": "Марковская цепь",
+     "a": [
+      "цепь маркова",
+      "markov chain",
+      "марковский процесс",
+      "markov process",
+      "markovskaya tsep",
+      "markovskaia tsep"
+     ],
+     "s": 0.011,
+     "en": "Markov chain"
+    },
+    {
+     "c": "Квантиль",
+     "a": [
+      "quantile",
+      "процентиль",
+      "percentile",
+      "kvantil"
+     ],
+     "s": 0.0066,
+     "en": "Quantile"
+    },
+    {
+     "c": "Пространство элементарных исходов",
+     "a": [
+      "sample space",
+      "элементарные исходы",
+      "пространство исходов",
+      "пространство событий",
+      "outcome space",
+      "prostranstvo elementarnykh iskhodov",
+      "prostranstvo elementarnyh ishodov"
+     ],
+     "s": 0.00825,
+     "en": "Sample space"
+    },
+    {
+     "c": "Сигма-алгебра",
+     "a": [
+      "sigma algebra",
+      "σ-алгебра"
+     ],
+     "s": 0.0044,
+     "en": "Sigma-algebra"
+    },
+    {
+     "c": "Формула полной вероятности",
+     "a": [
+      "law of total probability",
+      "полная вероятность",
+      "total probability",
+      "formula polnoy veroyatnosti",
+      "formula polnoy veroiatnosti"
+     ],
+     "s": 0.0066,
+     "en": "Law of total probability"
+    },
+    {
+     "c": "Неравенство Чебышёва",
+     "a": [
+      "chebyshev inequality",
+      "чебышёв",
+      "chebyshev's inequality",
+      "chebyshev",
+      "neravenstvo chebyshyova",
+      "neravenstvo chebysheva"
+     ],
+     "s": 0.0055,
+     "en": "Chebyshev's inequality"
+    },
+    {
+     "c": "Неравенство Маркова",
+     "a": [
+      "markov inequality",
+      "markov's inequality",
+      "neravenstvo markova"
+     ],
+     "s": 0.0033,
+     "en": "Markov's inequality"
+    },
+    {
+     "c": "Неравенство Йенсена",
+     "a": [
+      "jensen inequality",
+      "йенсен",
+      "jensen's inequality",
+      "jensen",
+      "neravenstvo yensena",
+      "neravenstvo ensena"
+     ],
+     "s": 0.00275,
+     "en": "Jensen's inequality"
+    },
+    {
+     "c": "Мартингал",
+     "a": [
+      "martingale",
+      "martingal"
+     ],
+     "s": 0.002,
+     "en": "Martingale"
+    },
+    {
+     "c": "Энтропия",
+     "a": [
+      "entropy",
+      "информационная энтропия",
+      "entropiya",
+      "entropiia"
+     ],
+     "s": 0.0055,
+     "en": "Entropy"
+    },
+    {
+     "c": "Момент",
+     "a": [
+      "moment",
+      "начальный момент",
+      "центральный момент",
+      "моменты",
+      "moments"
+     ],
+     "s": 0.0044,
+     "en": "Moment"
+    },
+    {
+     "c": "Асимметрия",
+     "a": [
+      "skewness",
+      "коэффициент асимметрии",
+      "asimmetriya",
+      "asimmetriia"
+     ],
+     "s": 0.0044,
+     "en": "Skewness"
+    },
+    {
+     "c": "Эксцесс",
+     "a": [
+      "kurtosis",
+      "куртозис",
+      "ekstsess"
+     ],
+     "s": 0.0044,
+     "en": "Kurtosis"
+    },
+    {
+     "c": "Характеристическая функция",
+     "a": [
+      "characteristic function",
+      "kharakteristicheskaya funktsiya",
+      "harakteristicheskaia funktsiia"
+     ],
+     "s": 0.0022,
+     "en": "Characteristic function"
+    },
+    {
+     "c": "Производящая функция",
+     "a": [
+      "generating function",
+      "probability generating function",
+      "moment generating function",
+      "mgf",
+      "proizvodyashchaya funktsiya",
+      "proizvodiaschaia funktsiia"
+     ],
+     "s": 0.0022,
+     "en": "Generating function"
+    },
+    {
+     "c": "Схема Бернулли",
+     "a": [
+      "bernoulli trials",
+      "испытания бернулли",
+      "испытание бернулли",
+      "bernoulli process",
+      "bernoulli scheme",
+      "skhema bernulli",
+      "shema bernulli"
+     ],
+     "s": 0.0055,
+     "en": "Bernoulli trials"
+    },
+    {
+     "c": "Урновая схема",
+     "a": [
+      "urn model",
+      "урна",
+      "urn problem",
+      "схема урн",
+      "urnovaya skhema",
+      "urnovaia shema"
+     ],
+     "s": 0.0022,
+     "en": "Urn model"
+    },
+    {
+     "c": "Парадокс дней рождения",
+     "a": [
+      "birthday paradox",
+      "birthday problem",
+      "задача о днях рождения",
+      "paradoks dney rozhdeniya",
+      "paradoks dney rozhdeniia"
+     ],
+     "s": 0.0044,
+     "en": "Birthday paradox"
+    },
+    {
+     "c": "Парадокс Монти Холла",
+     "a": [
+      "monty hall problem",
+      "монти холл",
+      "monty hall",
+      "задача монти холла",
+      "paradoks monti kholla",
+      "paradoks monti holla"
+     ],
+     "s": 0.0055,
+     "en": "Monty Hall problem"
+    },
+    {
+     "c": "Задача о разорении игрока",
+     "a": [
+      "gambler's ruin",
+      "разорение игрока",
+      "zadacha o razorenii igroka"
+     ],
+     "s": 0.002,
+     "en": "Gambler's ruin"
+    },
+    {
+     "c": "Лемма Бореля-Кантелли",
+     "a": [
+      "borel cantelli lemma",
+      "борель кантелли",
+      "borel cantelli",
+      "lemma borelya-kantelli",
+      "lemma borelia-kantelli"
+     ],
+     "s": 0.0015,
+     "en": "Borel-Cantelli lemma"
+    },
+    {
+     "c": "Закон нуля и единицы Колмогорова",
+     "a": [
+      "kolmogorov zero one law",
+      "закон 0 1",
+      "zero-one law",
+      "kolmogorov's zero-one law",
+      "zakon nulya i yedinitsy kolmogorova",
+      "zakon nulia i edinitsy kolmogorova",
+      "zakon nulya i yedinitsiy kolmogorova",
+      "zakon nulya i yedinitsyy kolmogorova"
+     ],
+     "s": 0.0008,
+     "en": "Kolmogorov's zero-one law"
+    },
+    {
+     "c": "Сходимость по вероятности",
+     "a": [
+      "convergence in probability",
+      "сходимость вероятностей",
+      "skhodimost po veroyatnosti",
+      "shodimost po veroiatnosti"
+     ],
+     "s": 0.0022,
+     "en": "Convergence in probability"
+    },
+    {
+     "c": "Сходимость почти наверное",
+     "a": [
+      "almost sure convergence",
+      "почти наверное",
+      "almost surely",
+      "skhodimost pochti navernoye",
+      "shodimost pochti navernoe"
+     ],
+     "s": 0.003,
+     "en": "Almost sure convergence"
+    },
+    {
+     "c": "Слабая сходимость",
+     "a": [
+      "weak convergence",
+      "сходимость по распределению",
+      "convergence in distribution",
+      "slabaya skhodimost",
+      "slabaia shodimost"
+     ],
+     "s": 0.003,
+     "en": "Convergence in distribution"
+    },
+    {
+     "c": "Эргодичность",
+     "a": [
+      "ergodicity",
+      "эргодическая теорема",
+      "ergodic",
+      "ergodichnost"
+     ],
+     "s": 0.0015,
+     "en": "Ergodicity"
+    },
+    {
+     "c": "Стационарное распределение",
+     "a": [
+      "stationary distribution",
+      "стационарный режим",
+      "invariant distribution",
+      "statsionarnoye raspredeleniye",
+      "statsionarnoe raspredelenie"
+     ],
+     "s": 0.003,
+     "en": "Stationary distribution"
+    },
+    {
+     "c": "Правдоподобие",
+     "a": [
+      "likelihood",
+      "функция правдоподобия",
+      "likelihood function",
+      "pravdopodobiye",
+      "pravdopodobie"
+     ],
+     "s": 0.0066,
+     "en": "Likelihood"
+    },
+    {
+     "c": "Априорная вероятность",
+     "a": [
+      "prior",
+      "prior probability",
+      "априори",
+      "априорное распределение",
+      "prior distribution",
+      "apriornaya veroyatnost",
+      "apriornaia veroiatnost"
+     ],
+     "s": 0.0066,
+     "en": "Prior probability"
+    },
+    {
+     "c": "Апостериорная вероятность",
+     "a": [
+      "posterior",
+      "posterior probability",
+      "апостериори",
+      "апостериорное распределение",
+      "posterior distribution",
+      "aposteriornaya veroyatnost",
+      "aposteriornaia veroiatnost"
+     ],
+     "s": 0.0055,
+     "en": "Posterior probability"
+    },
+    {
+     "c": "Совместное распределение",
+     "a": [
+      "joint distribution",
+      "joint probability",
+      "совместная вероятность",
+      "sovmestnoye raspredeleniye",
+      "sovmestnoe raspredelenie"
+     ],
+     "s": 0.0044,
+     "en": "Joint distribution"
+    },
+    {
+     "c": "Маргинальное распределение",
+     "a": [
+      "marginal distribution",
+      "marginal probability",
+      "маргинальная вероятность",
+      "маргинализация",
+      "marginalnoye raspredeleniye",
+      "marginalnoe raspredelenie"
+     ],
+     "s": 0.0033,
+     "en": "Marginal distribution"
+    },
+    {
+     "c": "Несовместные события",
+     "a": [
+      "mutually exclusive",
+      "disjoint events",
+      "взаимоисключающие события",
+      "несовместность",
+      "mutually exclusive events",
+      "nesovmestnyye sobytiya",
+      "nesovmestnye sobytiia"
+     ],
+     "s": 0.0022,
+     "en": "Mutually exclusive events"
+    },
+    {
+     "c": "Полная группа событий",
+     "a": [
+      "exhaustive events",
+      "partition",
+      "разбиение пространства",
+      "polnaya gruppa sobyty",
+      "polnaia gruppa sobyty",
+      "polnaya gruppa sobytiy",
+      "polnaya gruppa sobytyy"
+     ],
+     "s": 0.002,
+     "en": "Exhaustive events"
+    },
+    {
+     "c": "Вероятностная мера",
+     "a": [
+      "probability measure",
+      "мера вероятности",
+      "veroyatnostnaya mera",
+      "veroiatnostnaia mera"
+     ],
+     "s": 0.003,
+     "en": "Probability measure"
+    },
+    {
+     "c": "Аксиомы Колмогорова",
+     "a": [
+      "kolmogorov axioms",
+      "аксиоматика колмогорова",
+      "aksiomy kolmogorova",
+      "aksiomiy kolmogorova",
+      "aksiomyy kolmogorova"
+     ],
+     "s": 0.0033,
+     "en": "Kolmogorov axioms"
+    },
+    {
+     "c": "Теорема Муавра-Лапласа",
+     "a": [
+      "de moivre laplace theorem",
+      "муавр лаплас",
+      "moivre-laplace",
+      "teorema muavra-laplasa"
+     ],
+     "s": 0.003,
+     "en": "De Moivre-Laplace theorem"
+    },
+    {
+     "c": "Неравенство Хёфдинга",
+     "a": [
+      "hoeffding inequality",
+      "хёфдинг",
+      "hoeffding's inequality",
+      "хеффдинг",
+      "neravenstvo khyofdinga",
+      "neravenstvo hefdinga"
+     ],
+     "s": 0.0015,
+     "en": "Hoeffding's inequality"
+    },
+    {
+     "c": "Закон повторного логарифма",
+     "a": [
+      "law of the iterated logarithm",
+      "lil",
+      "zakon povtornogo logarifma"
+     ],
+     "s": 0.0008,
+     "en": "Law of the iterated logarithm"
+    },
+    {
+     "c": "Броуновское движение",
+     "a": [
+      "brownian motion",
+      "винеровский процесс",
+      "wiener process",
+      "brounovskoye dvizheniye",
+      "brounovskoe dvizhenie"
+     ],
+     "s": 0.0044,
+     "en": "Brownian motion"
+    },
+    {
+     "c": "Случайное блуждание",
+     "a": [
+      "random walk",
+      "блуждание",
+      "sluchaynoye bluzhdaniye",
+      "sluchaynoe bluzhdanie"
+     ],
+     "s": 0.0066,
+     "en": "Random walk"
+    },
+    {
+     "c": "Процесс Пуассона",
+     "a": [
+      "poisson process",
+      "пуассоновский процесс",
+      "protsess puassona"
+     ],
+     "s": 0.0033,
+     "en": "Poisson process"
+    },
+    {
+     "c": "Мода",
+     "a": [
+      "mode",
+      "moda"
+     ],
+     "s": 0.0033,
+     "en": "Mode"
+    },
+    {
+     "c": "Медиана",
+     "a": [
+      "median",
+      "mediana"
+     ],
+     "s": 0.0066,
+     "en": "Median"
+    },
+    {
+     "c": "Размах",
+     "a": [
+      "range",
+      "razmakh",
+      "razmah"
+     ],
+     "s": 0.002,
+     "en": "Range"
+    },
+    {
+     "c": "Доверительный интервал",
+     "a": [
+      "confidence interval",
+      "ди",
+      "doveritelny interval",
+      "doveritelniy interval",
+      "doveritelnyy interval"
+     ],
+     "s": 0.0044,
+     "en": "Confidence interval"
+    },
+    {
+     "c": "Гипотеза",
+     "a": [
+      "hypothesis",
+      "нулевая гипотеза",
+      "null hypothesis",
+      "gipoteza"
+     ],
+     "s": 0.0033,
+     "en": "Null hypothesis"
+    },
+    {
+     "c": "P-значение",
+     "a": [
+      "p value",
+      "пи значение",
+      "p-znacheniye",
+      "p-znachenie"
+     ],
+     "s": 0.0033,
+     "en": "P-value"
+    },
+    {
+     "c": "Выборочное среднее",
+     "a": [
+      "sample mean",
+      "выборка",
+      "vyborochnoye sredneye",
+      "vyborochnoe srednee"
+     ],
+     "s": 0.0022,
+     "en": "Sample mean"
+    },
+    {
+     "c": "Равновозможные исходы",
+     "a": [
+      "equally likely outcomes",
+      "классическое определение вероятности",
+      "classical probability",
+      "ravnovozmozhnyye iskhody",
+      "ravnovozmozhnye ishody",
+      "ravnovozmozhnyye iskhodiy",
+      "ravnovozmozhnyye iskhodyy"
+     ],
+     "s": 0.0033,
+     "en": "Equally likely outcomes"
+    },
+    {
+     "c": "Геометрическая вероятность",
+     "a": [
+      "geometric probability",
+      "задача о встрече",
+      "geometricheskaya veroyatnost",
+      "geometricheskaia veroiatnost"
+     ],
+     "s": 0.0015,
+     "en": "Geometric probability"
+    },
+    {
+     "c": "Формула включений-исключений",
+     "a": [
+      "inclusion exclusion",
+      "включения исключения",
+      "inclusion-exclusion principle",
+      "formula vklyucheny-isklyucheny",
+      "formula vkliucheny-iskliucheny",
+      "formula vklyucheniy-isklyucheniy",
+      "formula vklyuchenyy-isklyuchenyy"
+     ],
+     "s": 0.002,
+     "en": "Inclusion-exclusion principle"
+    },
+    {
+     "c": "Информация по Шеннону",
+     "a": [
+      "shannon information",
+      "self-information",
+      "собственная информация",
+      "информация",
+      "informatsiya po shennonu",
+      "informatsiia po shennonu"
+     ],
+     "s": 0.0012,
+     "en": "Self-information"
+    },
+    {
+     "c": "Взаимная информация",
+     "a": [
+      "mutual information",
+      "мутуальная информация",
+      "vzaimnaya informatsiya",
+      "vzaimnaia informatsiia"
+     ],
+     "s": 0.003,
+     "en": "Mutual information"
+    },
+    {
+     "c": "Расхождение Кульбака-Лейблера",
+     "a": [
+      "kl divergence",
+      "дивергенция кульбака лейблера",
+      "кл дивергенция",
+      "kullback leibler",
+      "kullback-leibler divergence",
+      "raskhozhdeniye kulbaka-leyblera",
+      "rashozhdenie kulbaka-leyblera"
+     ],
+     "s": 0.0022,
+     "en": "Kullback-Leibler divergence"
+    },
+    {
+     "c": "Санкт-Петербургский парадокс",
+     "a": [
+      "st petersburg paradox",
+      "petersburg paradox",
+      "петербургский парадокс",
+      "sankt-peterburgsky paradoks",
+      "sankt-peterburgskiy paradoks",
+      "sankt-peterburgskyy paradoks"
+     ],
+     "s": 0.0012,
+     "en": "St. Petersburg paradox"
+    },
+    {
+     "c": "Парадокс Бертрана",
+     "a": [
+      "bertrand paradox",
+      "bertrand's paradox",
+      "paradoks bertrana"
+     ],
+     "s": 0.0008,
+     "en": "Bertrand paradox"
+    }
+   ],
+   "reject": [
+    "нормальное распределение",
+    "распределение пуассона",
+    "биномиальное распределение",
+    "гауссиана",
+    "равномерное распределение",
+    "статистика",
+    "матстат",
+    "интеграл",
+    "производная",
+    "комбинаторика",
+    "normal distribution",
+    "poisson distribution",
+    "binomial distribution",
+    "gaussian",
+    "uniform distribution",
+    "statistics",
+    "mathematical statistics",
+    "integral",
+    "derivative",
+    "combinatorics"
+   ],
+   "golden": {
+    "c": "Мартингал",
+    "why": "слово первоначально означало семейство стратегий ставок, популярных во Франции в XVIII веке; идею в 1934 году предложил Поль Леви, не дав ей названия, а имя ей в 1939 году дал Жан Вилль"
+   },
+   "judgeHint": "Засчитывать понятия, теоремы, неравенства, парадоксы и величины теории вероятностей и близкой к ней математической статистики (математическое ожидание, дисперсия, закон больших чисел, теорема Байеса, мартингал, p-значение). Названия распределений (нормальное, Пуассона, биномиальное) не засчитывать; общие названия областей (статистика, комбинаторика) и термины других разделов математики тоже. Русская и английская формы считаются одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "нормальное распределение": "это название распределения, а условие просит не распределения",
+    "распределение пуассона": "это название распределения, а условие просит не распределения",
+    "биномиальное распределение": "это название распределения, а условие просит не распределения",
+    "гауссиана": "это название распределения, а условие просит не распределения",
+    "равномерное распределение": "это название распределения, а условие просит не распределения",
+    "статистика": "это название раздела, а не термин теории вероятностей",
+    "матстат": "это название раздела, а не термин теории вероятностей",
+    "интеграл": "это термин математического анализа, а не теории вероятностей",
+    "производная": "это термин математического анализа, а не теории вероятностей",
+    "комбинаторика": "это название раздела, а не термин теории вероятностей"
+   },
+   "en": {
+    "text": "Name a term from probability theory",
+    "note": "Like expected value; not a distribution name",
+    "hint": "Count concepts, theorems, inequalities, paradoxes and quantities of probability theory and its close neighbour mathematical statistics (expected value, variance, law of large numbers, Bayes' theorem, martingale, p-value). Distribution names (normal, Poisson, binomial) do not count; general names of fields (statistics, combinatorics) and terms of other branches of mathematics do not either. The Russian and English forms are one answer. Russian and English names count the same.",
+    "golden": "the word originally meant a family of betting strategies popular in 18th-century France; Paul Levy introduced the idea in 1934 without naming it, and Jean Ville gave it the name in 1939",
+    "rejectWhy": {
+     "normal distribution": "a distribution name, which the prompt excludes",
+     "poisson distribution": "a distribution name, which the prompt excludes",
+     "binomial distribution": "a distribution name, which the prompt excludes",
+     "gaussian": "a distribution name, which the prompt excludes",
+     "uniform distribution": "a distribution name, which the prompt excludes",
+     "statistics": "the name of a field, not a term of probability theory",
+     "mathematical statistics": "the name of a field, not a term of probability theory",
+     "integral": "a calculus term, not probability theory",
+     "derivative": "a calculus term, not probability theory",
+     "combinatorics": "the name of a field, not a term of probability theory"
+    }
+   }
+  },
+  {
+   "id": "i13r4",
+   "text": "Назовите сетевой протокол",
+   "note": "Любого уровня, как HTTP или TCP",
+   "strip": [
+    "протокол",
+    "сетевой протокол",
+    "protocol",
+    "network protocol",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "HTTP",
+     "a": [
+      "эйчтитипи",
+      "http/1.1",
+      "http 1.1",
+      "http/2",
+      "http/3",
+      "протокол http",
+      "http2",
+      "http3"
+     ],
+     "s": 0.198,
+     "en": "HTTP"
+    },
+    {
+     "c": "TCP",
+     "a": [
+      "тсп",
+      "тисипи",
+      "tcp/ip",
+      "tcp ip"
+     ],
+     "s": 0.119,
+     "en": "TCP"
+    },
+    {
+     "c": "IP",
+     "a": [
+      "ип",
+      "ай пи",
+      "ipv4",
+      "ipv6",
+      "internet protocol"
+     ],
+     "s": 0.0793,
+     "en": "IP"
+    },
+    {
+     "c": "HTTPS",
+     "a": [
+      "хттпс",
+      "эйчтитипиэс"
+     ],
+     "s": 0.0634,
+     "en": "HTTPS"
+    },
+    {
+     "c": "UDP",
+     "a": [
+      "юдп",
+      "юдипи"
+     ],
+     "s": 0.0476,
+     "en": "UDP"
+    },
+    {
+     "c": "DNS",
+     "a": [
+      "днс",
+      "ди эн эс",
+      "domain name system"
+     ],
+     "s": 0.0397,
+     "en": "DNS"
+    },
+    {
+     "c": "FTP",
+     "a": [
+      "фтп",
+      "эфтипи"
+     ],
+     "s": 0.0317,
+     "en": "FTP"
+    },
+    {
+     "c": "SSH",
+     "a": [
+      "ссш",
+      "эсэсэйч",
+      "secure shell"
+     ],
+     "s": 0.0317,
+     "en": "SSH"
+    },
+    {
+     "c": "SMTP",
+     "a": [
+      "смтп"
+     ],
+     "s": 0.0238,
+     "en": "SMTP"
+    },
+    {
+     "c": "TLS",
+     "a": [
+      "тлс",
+      "ssl",
+      "ссл",
+      "ssl/tls",
+      "tls/ssl"
+     ],
+     "s": 0.0238,
+     "en": "TLS"
+    },
+    {
+     "c": "DHCP",
+     "a": [
+      "дхцп",
+      "дхсп"
+     ],
+     "s": 0.0238,
+     "en": "DHCP"
+    },
+    {
+     "c": "ICMP",
+     "a": [
+      "айсиэмпи",
+      "ицмп"
+     ],
+     "s": 0.0119,
+     "en": "ICMP"
+    },
+    {
+     "c": "ARP",
+     "a": [
+      "арп"
+     ],
+     "s": 0.0119,
+     "en": "ARP"
+    },
+    {
+     "c": "POP3",
+     "a": [
+      "пop3",
+      "pop",
+      "поп3"
+     ],
+     "s": 0.00952,
+     "en": "POP3"
+    },
+    {
+     "c": "IMAP",
+     "a": [
+      "имап"
+     ],
+     "s": 0.00952,
+     "en": "IMAP"
+    },
+    {
+     "c": "WebSocket",
+     "a": [
+      "вебсокет",
+      "websockets",
+      "вебсокеты",
+      "ws",
+      "веб сокет",
+      "web socket"
+     ],
+     "s": 0.0119,
+     "en": "WebSocket"
+    },
+    {
+     "c": "MQTT",
+     "a": [
+      "мктт",
+      "эмкьютити"
+     ],
+     "s": 0.00952,
+     "en": "MQTT"
+    },
+    {
+     "c": "BGP",
+     "a": [
+      "бгп"
+     ],
+     "s": 0.00793,
+     "en": "BGP"
+    },
+    {
+     "c": "OSPF",
+     "a": [
+      "оспф"
+     ],
+     "s": 0.00634,
+     "en": "OSPF"
+    },
+    {
+     "c": "RIP",
+     "a": [
+      "рип",
+      "routing information protocol"
+     ],
+     "s": 0.00476,
+     "en": "RIP"
+    },
+    {
+     "c": "SNMP",
+     "a": [
+      "снмп"
+     ],
+     "s": 0.00634,
+     "en": "SNMP"
+    },
+    {
+     "c": "NTP",
+     "a": [
+      "нтп"
+     ],
+     "s": 0.00634,
+     "en": "NTP"
+    },
+    {
+     "c": "Telnet",
+     "a": [
+      "телнет",
+      "телнэт"
+     ],
+     "s": 0.00952,
+     "en": "Telnet"
+    },
+    {
+     "c": "TFTP",
+     "a": [
+      "тфтп"
+     ],
+     "s": 0.00317,
+     "en": "TFTP"
+    },
+    {
+     "c": "SFTP",
+     "a": [
+      "сфтп"
+     ],
+     "s": 0.00476,
+     "en": "SFTP"
+    },
+    {
+     "c": "LDAP",
+     "a": [
+      "лдап"
+     ],
+     "s": 0.00476,
+     "en": "LDAP"
+    },
+    {
+     "c": "Kerberos",
+     "a": [
+      "керберос"
+     ],
+     "s": 0.00317,
+     "en": "Kerberos"
+    },
+    {
+     "c": "QUIC",
+     "a": [
+      "квик",
+      "куик"
+     ],
+     "s": 0.00476,
+     "en": "QUIC"
+    },
+    {
+     "c": "gRPC",
+     "a": [
+      "грпц",
+      "джи ар пи си"
+     ],
+     "s": 0.00634,
+     "en": "gRPC"
+    },
+    {
+     "c": "AMQP",
+     "a": [
+      "амкп"
+     ],
+     "s": 0.00297,
+     "en": "AMQP"
+    },
+    {
+     "c": "CoAP",
+     "a": [
+      "коап"
+     ],
+     "s": 0.00297,
+     "en": "CoAP"
+    },
+    {
+     "c": "RTP",
+     "a": [
+      "ртп"
+     ],
+     "s": 0.00297,
+     "en": "RTP"
+    },
+    {
+     "c": "RTSP",
+     "a": [
+      "ртсп"
+     ],
+     "s": 0.00297,
+     "en": "RTSP"
+    },
+    {
+     "c": "SIP",
+     "a": [
+      "сип"
+     ],
+     "s": 0.00317,
+     "en": "SIP"
+    },
+    {
+     "c": "BitTorrent",
+     "a": [
+      "битторрент",
+      "торрент",
+      "bittorrent protocol",
+      "torrent"
+     ],
+     "s": 0.00476,
+     "en": "BitTorrent"
+    },
+    {
+     "c": "WireGuard",
+     "a": [
+      "вайргард",
+      "вирегард"
+     ],
+     "s": 0.00317,
+     "en": "WireGuard"
+    },
+    {
+     "c": "OpenVPN",
+     "a": [
+      "опенвпн",
+      "open vpn"
+     ],
+     "s": 0.00317,
+     "en": "OpenVPN"
+    },
+    {
+     "c": "IPsec",
+     "a": [
+      "айпи сек",
+      "ипсек",
+      "ip sec"
+     ],
+     "s": 0.00317,
+     "en": "IPsec"
+    },
+    {
+     "c": "L2TP",
+     "a": [
+      "л2тп"
+     ],
+     "s": 0.00198,
+     "en": "L2TP"
+    },
+    {
+     "c": "PPTP",
+     "a": [
+      "пптп"
+     ],
+     "s": 0.00297,
+     "en": "PPTP"
+    },
+    {
+     "c": "PPP",
+     "a": [
+      "ппп",
+      "point to point protocol"
+     ],
+     "s": 0.00297,
+     "en": "PPP"
+    },
+    {
+     "c": "Ethernet",
+     "a": [
+      "эзернет",
+      "этернет",
+      "ethernet протокол"
+     ],
+     "s": 0.00952,
+     "en": "Ethernet"
+    },
+    {
+     "c": "Modbus",
+     "a": [
+      "модбас"
+     ],
+     "s": 0.00297,
+     "en": "Modbus"
+    },
+    {
+     "c": "NFS",
+     "a": [
+      "нфс"
+     ],
+     "s": 0.00317,
+     "en": "NFS"
+    },
+    {
+     "c": "SMB",
+     "a": [
+      "смб",
+      "samba",
+      "самба",
+      "cifs"
+     ],
+     "s": 0.00476,
+     "en": "SMB"
+    },
+    {
+     "c": "RDP",
+     "a": [
+      "рдп",
+      "remote desktop protocol"
+     ],
+     "s": 0.00476,
+     "en": "RDP"
+    },
+    {
+     "c": "VNC",
+     "a": [
+      "внц"
+     ],
+     "s": 0.00317,
+     "en": "VNC"
+    },
+    {
+     "c": "XMPP",
+     "a": [
+      "хмпп",
+      "jabber",
+      "джаббер"
+     ],
+     "s": 0.00297,
+     "en": "XMPP"
+    },
+    {
+     "c": "IRC",
+     "a": [
+      "ирк",
+      "internet relay chat"
+     ],
+     "s": 0.00317,
+     "en": "IRC"
+    },
+    {
+     "c": "Gopher",
+     "a": [
+      "гофер"
+     ],
+     "s": 0.00198,
+     "en": "Gopher"
+    },
+    {
+     "c": "NNTP",
+     "a": [
+      "ннтп",
+      "usenet"
+     ],
+     "s": 0.00198,
+     "en": "NNTP"
+    },
+    {
+     "c": "UUCP",
+     "a": [
+      "уукп"
+     ],
+     "s": 0.000793,
+     "en": "UUCP"
+    },
+    {
+     "c": "X.25",
+     "a": [
+      "х25"
+     ],
+     "s": 0.00119,
+     "en": "X.25"
+    },
+    {
+     "c": "Frame Relay",
+     "a": [
+      "фрейм релей"
+     ],
+     "s": 0.000793,
+     "en": "Frame Relay"
+    },
+    {
+     "c": "ATM",
+     "a": [
+      "атм",
+      "asynchronous transfer mode"
+     ],
+     "s": 0.00149,
+     "en": "ATM"
+    },
+    {
+     "c": "MPLS",
+     "a": [
+      "мпls",
+      "млпс"
+     ],
+     "s": 0.00198,
+     "en": "MPLS"
+    },
+    {
+     "c": "STP",
+     "a": [
+      "спанинг три",
+      "spanning tree",
+      "spanning tree protocol",
+      "стп"
+     ],
+     "s": 0.00297,
+     "en": "STP"
+    },
+    {
+     "c": "LACP",
+     "a": [
+      "лакп"
+     ],
+     "s": 0.000991,
+     "en": "LACP"
+    },
+    {
+     "c": "HSRP",
+     "a": [
+      "хсрп"
+     ],
+     "s": 0.000793,
+     "en": "HSRP"
+    },
+    {
+     "c": "VRRP",
+     "a": [
+      "врррп"
+     ],
+     "s": 0.000793,
+     "en": "VRRP"
+    },
+    {
+     "c": "IGMP",
+     "a": [
+      "игмп"
+     ],
+     "s": 0.00119,
+     "en": "IGMP"
+    },
+    {
+     "c": "SCTP",
+     "a": [
+      "сктп"
+     ],
+     "s": 0.000991,
+     "en": "SCTP"
+    },
+    {
+     "c": "DCCP",
+     "a": [
+      "дсспп"
+     ],
+     "s": 0.000397,
+     "en": "DCCP"
+    },
+    {
+     "c": "RADIUS",
+     "a": [
+      "радиус"
+     ],
+     "s": 0.00149,
+     "en": "RADIUS"
+    },
+    {
+     "c": "TACACS+",
+     "a": [
+      "такакс"
+     ],
+     "s": 0.000595,
+     "en": "TACACS+"
+    },
+    {
+     "c": "SOAP",
+     "a": [
+      "соап"
+     ],
+     "s": 0.00317,
+     "en": "SOAP"
+    },
+    {
+     "c": "WebRTC",
+     "a": [
+      "вебртц",
+      "web rtc",
+      "веб ртс"
+     ],
+     "s": 0.00476,
+     "en": "WebRTC"
+    },
+    {
+     "c": "Matrix",
+     "a": [
+      "матрикс",
+      "matrix protocol"
+     ],
+     "s": 0.00149,
+     "en": "Matrix protocol"
+    },
+    {
+     "c": "Signal Protocol",
+     "a": [
+      "сигнал протокол",
+      "signal",
+      "протокол signal"
+     ],
+     "s": 0.00119,
+     "en": "Signal Protocol"
+    },
+    {
+     "c": "Zigbee",
+     "a": [
+      "зигби"
+     ],
+     "s": 0.00297,
+     "en": "Zigbee"
+    },
+    {
+     "c": "LoRaWAN",
+     "a": [
+      "лора ван",
+      "lora",
+      "лора"
+     ],
+     "s": 0.00198,
+     "en": "LoRaWAN"
+    },
+    {
+     "c": "Z-Wave",
+     "a": [
+      "зи вэйв"
+     ],
+     "s": 0.00149,
+     "en": "Z-Wave"
+    },
+    {
+     "c": "BACnet",
+     "a": [
+      "бакнет"
+     ],
+     "s": 0.000595,
+     "en": "BACnet"
+    },
+    {
+     "c": "OPC UA",
+     "a": [
+      "опс уа",
+      "опц уа"
+     ],
+     "s": 0.000991,
+     "en": "OPC UA"
+    },
+    {
+     "c": "NetBIOS",
+     "a": [
+      "нетбиос"
+     ],
+     "s": 0.000991,
+     "en": "NetBIOS"
+    },
+    {
+     "c": "AppleTalk",
+     "a": [
+      "эпплток"
+     ],
+     "s": 0.00149,
+     "en": "AppleTalk"
+    },
+    {
+     "c": "IPX/SPX",
+     "a": [
+      "ipx",
+      "ipx spx",
+      "ипикс"
+     ],
+     "s": 0.000991,
+     "en": "IPX/SPX"
+    },
+    {
+     "c": "DECnet",
+     "a": [
+      "декнет"
+     ],
+     "s": 0.000397,
+     "en": "DECnet"
+    },
+    {
+     "c": "IP over Avian Carriers",
+     "a": [
+      "ipoac",
+      "rfc 1149",
+      "голубиная почта",
+      "ip через голубей",
+      "avian carriers"
+     ],
+     "s": 0.000595,
+     "en": "IP over Avian Carriers"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "gemini protocol",
+      "джемини протокол"
+     ],
+     "s": 0.000297,
+     "en": "Gemini protocol"
+    }
+   ],
+   "reject": [
+    "ethernet cable",
+    "wifi",
+    "bluetooth",
+    "rest",
+    "graphql",
+    "json",
+    "api",
+    "osi",
+    "vpn",
+    "протокол",
+    "кабель",
+    "wi-fi",
+    "блютуз",
+    "protocol"
+   ],
+   "golden": {
+    "c": "IP over Avian Carriers",
+    "why": "это шуточный стандарт RFC 1149 от 1 апреля 1990 года про передачу пакетов с голубями; в 2001 году норвежская группа пользователей Linux в Бергене проверила его на девяти голубях, и четыре ответа вернулись, потери 55 процентов"
+   },
+   "judgeHint": "Засчитывать сетевые протоколы любого уровня: прикладные (HTTP, DNS, SMTP), транспортные (TCP, UDP, QUIC), сетевые (IP, ICMP, BGP), канальные (Ethernet, ARP), а также протоколы для устройств (MQTT, Zigbee) и VPN (WireGuard, IPsec). Версии одного протокола (HTTP/1.1, HTTP/2, HTTP/3; IPv4, IPv6) считаются одним ответом, а HTTP и HTTPS разными. Модели (OSI), форматы (JSON), стили (REST), технологии (Wi-Fi, Bluetooth) и общее слово «протокол» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ethernet cable": "это кабель, а не протокол",
+    "wifi": "это название технологии, а не протокол",
+    "bluetooth": "это технология, а не сетевой протокол",
+    "rest": "это архитектурный стиль, а не протокол",
+    "graphql": "это язык запросов, а не сетевой протокол",
+    "json": "это формат данных, а не протокол",
+    "api": "это общее понятие, а не протокол",
+    "osi": "это модель, а не протокол",
+    "vpn": "это способ соединения, а не конкретный протокол",
+    "протокол": "нужно назвать конкретный протокол"
+   },
+   "en": {
+    "text": "Name a network protocol",
+    "note": "Any layer, like HTTP or TCP",
+    "hint": "Count network protocols of any layer: application (HTTP, DNS, SMTP), transport (TCP, UDP, QUIC), network (IP, ICMP, BGP), link (Ethernet, ARP), as well as device protocols (MQTT, Zigbee) and VPN ones (WireGuard, IPsec). Versions of one protocol (HTTP/1.1, HTTP/2, HTTP/3; IPv4, IPv6) are one answer, while HTTP and HTTPS differ. Models (OSI), formats (JSON), styles (REST), technologies (Wi-Fi, Bluetooth) and the bare word protocol do not count. Russian and English names count the same.",
+    "golden": "a joke standard, RFC 1149 of 1 April 1990, about carrying packets by pigeon; in 2001 the Linux user group in Bergen, Norway tested it with nine pigeons, four replies came back, 55 percent packet loss",
+    "rejectWhy": {
+     "кабель": "a cable, not a protocol",
+     "wi-fi": "a technology name, not a protocol",
+     "блютуз": "a technology, not a network protocol",
+     "rest": "an architectural style, not a protocol",
+     "graphql": "a query language, not a network protocol",
+     "json": "a data format, not a protocol",
+     "api": "a general concept, not a protocol",
+     "osi": "a model, not a protocol",
+     "vpn": "a way of connecting, not a specific protocol",
+     "protocol": "name a specific protocol"
+    }
+   }
+  },
+  {
+   "id": "i13r5",
+   "text": "Назовите почтовый сервис или почтовую программу",
+   "note": "Как Gmail или Outlook; любой эпохи",
+   "strip": [
+    "почтовый сервис",
+    "почтовая программа",
+    "почтовый клиент",
+    "сервис",
+    "программа",
+    "email service",
+    "email app",
+    "email client",
+    "mail",
+    "service",
+    "app",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Gmail",
+     "a": [
+      "джимейл",
+      "гмейл",
+      "гугл почта",
+      "google mail",
+      "gmail.com",
+      "гмаил",
+      "жмейл",
+      "gmail com"
+     ],
+     "s": 0.267,
+     "en": "Gmail"
+    },
+    {
+     "c": "Outlook",
+     "a": [
+      "аутлук",
+      "outlook.com",
+      "outlook express",
+      "ms outlook",
+      "microsoft outlook",
+      "аутлук экспресс",
+      "outlook com"
+     ],
+     "s": 0.178,
+     "en": "Outlook"
+    },
+    {
+     "c": "Яндекс Почта",
+     "a": [
+      "yandex mail",
+      "яндекс.почта",
+      "яндекс мейл",
+      "yandex.mail",
+      "ya.ru",
+      "yandeks pochta",
+      "iandeks pochta",
+      "iandex mail"
+     ],
+     "s": 0.0891,
+     "en": "Yandex Mail"
+    },
+    {
+     "c": "Mail.ru",
+     "a": [
+      "мейл ру",
+      "майл ру",
+      "почта мейл",
+      "mail ru",
+      "мейл.ру",
+      "майл.ру"
+     ],
+     "s": 0.0891,
+     "en": "Mail.ru"
+    },
+    {
+     "c": "Yahoo Mail",
+     "a": [
+      "яху",
+      "yahoo",
+      "ямайл",
+      "яху почта",
+      "yahoo почта",
+      "iahoo mail"
+     ],
+     "s": 0.0446,
+     "en": "Yahoo Mail"
+    },
+    {
+     "c": "Thunderbird",
+     "a": [
+      "тандербёрд",
+      "mozilla thunderbird",
+      "тундерберд"
+     ],
+     "s": 0.0356,
+     "en": "Thunderbird"
+    },
+    {
+     "c": "Hotmail",
+     "a": [
+      "хотмейл",
+      "hotmail.com",
+      "hotmail com"
+     ],
+     "s": 0.0267,
+     "en": "Hotmail"
+    },
+    {
+     "c": "ProtonMail",
+     "a": [
+      "протонмейл",
+      "proton mail",
+      "протон",
+      "proton",
+      "протон почта"
+     ],
+     "s": 0.0267,
+     "en": "Proton Mail"
+    },
+    {
+     "c": "iCloud Mail",
+     "a": [
+      "айклауд",
+      "icloud",
+      "айклауд почта",
+      "me.com",
+      "icloud.com"
+     ],
+     "s": 0.0178,
+     "en": "iCloud Mail"
+    },
+    {
+     "c": "Apple Mail",
+     "a": [
+      "эппл мейл",
+      "apple",
+      "почта apple",
+      "mail.app",
+      "mail app"
+     ],
+     "s": 0.0178,
+     "en": "Apple Mail"
+    },
+    {
+     "c": "Rambler",
+     "a": [
+      "рамблер",
+      "рамблер почта",
+      "rambler.ru",
+      "rambler mail"
+     ],
+     "s": 0.00891,
+     "en": "Rambler"
+    },
+    {
+     "c": "Microsoft Exchange",
+     "a": [
+      "exchange",
+      "эксчендж",
+      "обмен",
+      "exchange server"
+     ],
+     "s": 0.00891,
+     "en": "Microsoft Exchange"
+    },
+    {
+     "c": "Lotus Notes",
+     "a": [
+      "lotus",
+      "лотус нотс",
+      "лотус",
+      "ibm notes",
+      "ibm lotus notes"
+     ],
+     "s": 0.00713,
+     "en": "Lotus Notes"
+    },
+    {
+     "c": "The Bat!",
+     "a": [
+      "бэт",
+      "bat",
+      "зе бэт",
+      "летучая мышь"
+     ],
+     "s": 0.0107,
+     "en": "The Bat!"
+    },
+    {
+     "c": "Eudora",
+     "a": [
+      "юдора",
+      "эудора"
+     ],
+     "s": 0.00134,
+     "en": "Eudora"
+    },
+    {
+     "c": "Pegasus Mail",
+     "a": [
+      "pegasus",
+      "пегас"
+     ],
+     "s": 0.00178,
+     "en": "Pegasus Mail"
+    },
+    {
+     "c": "Mutt",
+     "a": [
+      "мутт"
+     ],
+     "s": 0.00267,
+     "en": "Mutt"
+    },
+    {
+     "c": "Pine",
+     "a": [
+      "пайн"
+     ],
+     "s": 0.00267,
+     "en": "Pine"
+    },
+    {
+     "c": "Alpine",
+     "a": [
+      "альпин"
+     ],
+     "s": 0.00223,
+     "en": "Alpine"
+    },
+    {
+     "c": "Elm",
+     "a": [
+      "элм"
+     ],
+     "s": 0.00107,
+     "en": "Elm"
+    },
+    {
+     "c": "Evolution",
+     "a": [
+      "эволюшн",
+      "gnome evolution"
+     ],
+     "s": 0.00267,
+     "en": "Evolution"
+    },
+    {
+     "c": "KMail",
+     "a": [
+      "кмейл",
+      "kde mail"
+     ],
+     "s": 0.00267,
+     "en": "KMail"
+    },
+    {
+     "c": "Mailspring",
+     "a": [
+      "мейлспринг"
+     ],
+     "s": 0.00267,
+     "en": "Mailspring"
+    },
+    {
+     "c": "Spark",
+     "a": [
+      "спарк",
+      "spark mail"
+     ],
+     "s": 0.00535,
+     "en": "Spark"
+    },
+    {
+     "c": "Superhuman",
+     "a": [
+      "супергьюман",
+      "супер хьюман"
+     ],
+     "s": 0.00356,
+     "en": "Superhuman"
+    },
+    {
+     "c": "HEY",
+     "a": [
+      "хей",
+      "hey.com",
+      "hey com",
+      "hey email"
+     ],
+     "s": 0.00356,
+     "en": "HEY"
+    },
+    {
+     "c": "Fastmail",
+     "a": [
+      "фастмейл",
+      "fast mail"
+     ],
+     "s": 0.00356,
+     "en": "Fastmail"
+    },
+    {
+     "c": "Tuta",
+     "a": [
+      "tutanota",
+      "тутанота",
+      "тута"
+     ],
+     "s": 0.00356,
+     "en": "Tuta"
+    },
+    {
+     "c": "Mailbox",
+     "a": [
+      "мейлбокс"
+     ],
+     "s": 0.00107,
+     "en": "Mailbox"
+    },
+    {
+     "c": "Sparrow",
+     "a": [
+      "спарроу"
+     ],
+     "s": 0.00107,
+     "en": "Sparrow"
+    },
+    {
+     "c": "Airmail",
+     "a": [
+      "эйрмейл"
+     ],
+     "s": 0.00178,
+     "en": "Airmail"
+    },
+    {
+     "c": "Postbox",
+     "a": [
+      "постбокс"
+     ],
+     "s": 0.00134,
+     "en": "Postbox"
+    },
+    {
+     "c": "Opera Mail",
+     "a": [
+      "опера мейл",
+      "m2",
+      "opera m2"
+     ],
+     "s": 0.00178,
+     "en": "Opera Mail"
+    },
+    {
+     "c": "Windows Live Mail",
+     "a": [
+      "live mail",
+      "лайв мейл",
+      "windows mail"
+     ],
+     "s": 0.00267,
+     "en": "Windows Live Mail"
+    },
+    {
+     "c": "Mailfence",
+     "a": [
+      "мейлфенс"
+     ],
+     "s": 0.000713,
+     "en": "Mailfence"
+    },
+    {
+     "c": "GMX",
+     "a": [
+      "гмх",
+      "gmx.de",
+      "gmx mail",
+      "gmx de"
+     ],
+     "s": 0.00356,
+     "en": "GMX"
+    },
+    {
+     "c": "Zoho Mail",
+     "a": [
+      "зохо",
+      "зохо мейл",
+      "zoho"
+     ],
+     "s": 0.00267,
+     "en": "Zoho Mail"
+    },
+    {
+     "c": "AOL Mail",
+     "a": [
+      "aol",
+      "аол",
+      "аол мейл",
+      "aol.com"
+     ],
+     "s": 0.0107,
+     "en": "AOL Mail"
+    },
+    {
+     "c": "Mail.com",
+     "a": [
+      "mail com",
+      "мейл ком"
+     ],
+     "s": 0.00178,
+     "en": "Mail.com"
+    },
+    {
+     "c": "Inbox by Gmail",
+     "a": [
+      "inbox",
+      "инбокс",
+      "инбокс от гугл",
+      "inbox biy gmail",
+      "inbox byy gmail"
+     ],
+     "s": 0.00356,
+     "en": "Inbox by Gmail"
+    },
+    {
+     "c": "Runbox",
+     "a": [
+      "ранбокс"
+     ],
+     "s": 0.000356,
+     "en": "Runbox"
+    },
+    {
+     "c": "Posteo",
+     "a": [
+      "постео"
+     ],
+     "s": 0.000535,
+     "en": "Posteo"
+    },
+    {
+     "c": "Mailbird",
+     "a": [
+      "мейлберд"
+     ],
+     "s": 0.00178,
+     "en": "Mailbird"
+    },
+    {
+     "c": "eM Client",
+     "a": [
+      "эм клиент",
+      "емклиент"
+     ],
+     "s": 0.00267,
+     "en": "eM Client"
+    },
+    {
+     "c": "Claws Mail",
+     "a": [
+      "клаус мейл",
+      "claws",
+      "клоус"
+     ],
+     "s": 0.000713,
+     "en": "Claws Mail"
+    },
+    {
+     "c": "Sylpheed",
+     "a": [
+      "сильфид"
+     ],
+     "s": 0.000535,
+     "en": "Sylpheed"
+    },
+    {
+     "c": "Geary",
+     "a": [
+      "гири",
+      "geariy",
+      "gearyy"
+     ],
+     "s": 0.000713,
+     "en": "Geary"
+    },
+    {
+     "c": "Mulberry",
+     "a": [
+      "малберри",
+      "mulberriy",
+      "mulberryy"
+     ],
+     "s": 0.000267,
+     "en": "Mulberry"
+    },
+    {
+     "c": "Netscape Mail",
+     "a": [
+      "нетскейп мейл",
+      "netscape",
+      "нетскейп"
+     ],
+     "s": 0.00267,
+     "en": "Netscape Mail"
+    },
+    {
+     "c": "Hushmail",
+     "a": [
+      "хашмейл"
+     ],
+     "s": 0.000713,
+     "en": "Hushmail"
+    },
+    {
+     "c": "Ukr.net",
+     "a": [
+      "укр нет",
+      "укрнет",
+      "ukr net"
+     ],
+     "s": 0.00267,
+     "en": "Ukr.net"
+    },
+    {
+     "c": "SquirrelMail",
+     "a": [
+      "сквиррелмейл",
+      "squirrel mail"
+     ],
+     "s": 0.00107,
+     "en": "SquirrelMail"
+    },
+    {
+     "c": "Roundcube",
+     "a": [
+      "раундкьюб",
+      "round cube"
+     ],
+     "s": 0.00178,
+     "en": "Roundcube"
+    },
+    {
+     "c": "Horde",
+     "a": [
+      "хорд",
+      "horde webmail"
+     ],
+     "s": 0.000713,
+     "en": "Horde"
+    },
+    {
+     "c": "K-9 Mail",
+     "a": [
+      "k9 mail",
+      "к9 мейл",
+      "k9"
+     ],
+     "s": 0.00134,
+     "en": "K-9 Mail"
+    },
+    {
+     "c": "FairEmail",
+     "a": [
+      "фейр имейл",
+      "fair email"
+     ],
+     "s": 0.000713,
+     "en": "FairEmail"
+    },
+    {
+     "c": "BlueMail",
+     "a": [
+      "блю мейл",
+      "blue mail"
+     ],
+     "s": 0.00178,
+     "en": "BlueMail"
+    },
+    {
+     "c": "Newton Mail",
+     "a": [
+      "ньютон мейл",
+      "newton",
+      "cloudmagic"
+     ],
+     "s": 0.00107,
+     "en": "Newton Mail"
+    },
+    {
+     "c": "Edison Mail",
+     "a": [
+      "эдисон мейл",
+      "edison"
+     ],
+     "s": 0.00134,
+     "en": "Edison Mail"
+    },
+    {
+     "c": "Shortwave",
+     "a": [
+      "шортвейв"
+     ],
+     "s": 0.000713,
+     "en": "Shortwave"
+    },
+    {
+     "c": "Missive",
+     "a": [
+      "мисив"
+     ],
+     "s": 0.000356,
+     "en": "Missive"
+    },
+    {
+     "c": "Zimbra",
+     "a": [
+      "зимбра"
+     ],
+     "s": 0.00356,
+     "en": "Zimbra"
+    },
+    {
+     "c": "Seznam",
+     "a": [
+      "seznam email",
+      "сезнам"
+     ],
+     "s": 0.00107,
+     "en": "Seznam"
+    }
+   ],
+   "reject": [
+    "telegram",
+    "телеграм",
+    "whatsapp",
+    "slack",
+    "mailchimp",
+    "sendgrid",
+    "sms",
+    "почта россии",
+    "почта",
+    "russian post",
+    "mail"
+   ],
+   "golden": {
+    "c": "Eudora",
+    "why": "её написал Стив Дорнер в 1988 году в Университете Иллинойса и назвал в честь писательницы Юдоры Уэлти по мотивам её рассказа «Why I Live at the P.O.»; девиз Дорнер сделал из названия рассказа: «Bringing the P.O. to Where You Live»"
+   },
+   "judgeHint": "Засчитывать сервисы электронной почты и почтовые программы любой эпохи: веб-почту (Gmail, Яндекс Почта, Mail.ru, Yahoo), клиенты (Outlook, Thunderbird, The Bat!, Apple Mail, Mutt), почтовые серверы и платформы (Exchange, Zimbra, Lotus Notes). Версии одного продукта (Outlook и Outlook Express считаются одним ответом; Looker и подобные не относятся). Мессенджеры, сервисы рассылок, SMS и бумажная почта не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "telegram": "это мессенджер, а не почтовый сервис",
+    "телеграм": "это мессенджер, а не почтовый сервис",
+    "whatsapp": "это мессенджер, а не почтовый сервис",
+    "slack": "это корпоративный мессенджер, а не почтовый сервис",
+    "mailchimp": "это сервис рассылок, а не почтовый ящик",
+    "sendgrid": "это сервис отправки писем из программ, а не почтовый ящик",
+    "sms": "это не электронная почта",
+    "почта россии": "это бумажная почта, а не электронная",
+    "почта": "нужно назвать конкретный сервис"
+   },
+   "en": {
+    "text": "Name an email service or email app",
+    "note": "Like Gmail or Outlook; any era",
+    "hint": "Count email services and mail programs of any era: webmail (Gmail, Yandex Mail, Mail.ru, Yahoo), clients (Outlook, Thunderbird, The Bat!, Apple Mail, Mutt), mail servers and platforms (Exchange, Zimbra, Lotus Notes). Versions of one product (Outlook and Outlook Express are one answer). Messengers, newsletter services, SMS and paper mail do not count. Russian and English names count the same.",
+    "golden": "Steve Dorner wrote it in 1988 at the University of Illinois and named it after the author Eudora Welty, after her short story \"Why I Live at the P.O.\"; he turned the story's title into the slogan \"Bringing the P.O. to Where You Live\"",
+    "rejectWhy": {
+     "telegram": "a messenger, not an email service",
+     "whatsapp": "a messenger, not an email service",
+     "slack": "a workplace messenger, not an email service",
+     "mailchimp": "a newsletter service, not a mailbox",
+     "sendgrid": "a sending API, not a mailbox",
+     "sms": "not email",
+     "russian post": "paper mail, not email",
+     "mail": "name a specific service"
+    }
+   }
+  },
+  {
+   "id": "i13r6",
+   "text": "Назовите алгоритм шифрования или хеширования",
+   "note": "Как AES или MD5",
+   "strip": [
+    "алгоритм",
+    "шифр",
+    "хеш",
+    "хэш",
+    "algorithm",
+    "cipher",
+    "hash",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "AES",
+     "a": [
+      "аес",
+      "rijndael",
+      "риндаль",
+      "advanced encryption standard",
+      "aes-256",
+      "aes-128"
+     ],
+     "s": 0.195,
+     "en": "AES"
+    },
+    {
+     "c": "MD5",
+     "a": [
+      "мд5",
+      "md 5",
+      "эм ди 5",
+      "эмдэ5",
+      "md5 hash"
+     ],
+     "s": 0.178,
+     "en": "MD5"
+    },
+    {
+     "c": "SHA-256",
+     "a": [
+      "sha256",
+      "ша 256",
+      "ша256",
+      "sha2",
+      "sha-2",
+      "sha-224",
+      "sha-384",
+      "sha-512"
+     ],
+     "s": 0.107,
+     "en": "SHA-256"
+    },
+    {
+     "c": "RSA",
+     "a": [
+      "рса",
+      "эрэса",
+      "rsa-2048"
+     ],
+     "s": 0.0888,
+     "en": "RSA"
+    },
+    {
+     "c": "SHA-1",
+     "a": [
+      "sha1",
+      "ша 1",
+      "ша1"
+     ],
+     "s": 0.0533,
+     "en": "SHA-1"
+    },
+    {
+     "c": "DES",
+     "a": [
+      "дес",
+      "data encryption standard"
+     ],
+     "s": 0.0266,
+     "en": "DES"
+    },
+    {
+     "c": "Triple DES",
+     "a": [
+      "3des",
+      "3 des",
+      "tdes",
+      "тройной des",
+      "тройной дес",
+      "des-ede"
+     ],
+     "s": 0.0133,
+     "en": "Triple DES"
+    },
+    {
+     "c": "bcrypt",
+     "a": [
+      "бикрипт",
+      "би крипт",
+      "бикрипт хеш"
+     ],
+     "s": 0.0266,
+     "en": "bcrypt"
+    },
+    {
+     "c": "Blowfish",
+     "a": [
+      "блоуфиш",
+      "блофиш"
+     ],
+     "s": 0.0133,
+     "en": "Blowfish"
+    },
+    {
+     "c": "Twofish",
+     "a": [
+      "твофиш"
+     ],
+     "s": 0.00711,
+     "en": "Twofish"
+    },
+    {
+     "c": "ChaCha20",
+     "a": [
+      "chacha",
+      "чача20",
+      "чача 20",
+      "чача",
+      "chacha20-poly1305"
+     ],
+     "s": 0.00888,
+     "en": "ChaCha20"
+    },
+    {
+     "c": "Argon2",
+     "a": [
+      "аргон2",
+      "аргон 2",
+      "argon"
+     ],
+     "s": 0.00888,
+     "en": "Argon2"
+    },
+    {
+     "c": "scrypt",
+     "a": [
+      "скрипт",
+      "эскрипт"
+     ],
+     "s": 0.00533,
+     "en": "scrypt"
+    },
+    {
+     "c": "PBKDF2",
+     "a": [
+      "пбкдф2",
+      "pbkdf"
+     ],
+     "s": 0.00711,
+     "en": "PBKDF2"
+    },
+    {
+     "c": "SHA-3",
+     "a": [
+      "sha3",
+      "ша 3",
+      "ша3",
+      "keccak",
+      "кекчак",
+      "кеккак"
+     ],
+     "s": 0.0107,
+     "en": "SHA-3"
+    },
+    {
+     "c": "Шифр Цезаря",
+     "a": [
+      "caesar cipher",
+      "цезарь",
+      "caesar",
+      "шифр цезарь",
+      "caesar shift",
+      "shifr tsezarya",
+      "shifr tsezaria"
+     ],
+     "s": 0.0533,
+     "en": "Caesar cipher"
+    },
+    {
+     "c": "ROT13",
+     "a": [
+      "рот13",
+      "rot 13",
+      "рот 13"
+     ],
+     "s": 0.0133,
+     "en": "ROT13"
+    },
+    {
+     "c": "Шифр Виженера",
+     "a": [
+      "vigenere cipher",
+      "виженер",
+      "vigenere",
+      "vigenère",
+      "шифр вижинера",
+      "vigenère cipher",
+      "shifr vizhenera"
+     ],
+     "s": 0.0107,
+     "en": "Vigenère cipher"
+    },
+    {
+     "c": "Энигма",
+     "a": [
+      "enigma",
+      "шифровальная машина энигма",
+      "enigma machine"
+     ],
+     "s": 0.0133,
+     "en": "Enigma"
+    },
+    {
+     "c": "Одноразовый блокнот",
+     "a": [
+      "one-time pad",
+      "otp",
+      "шифр вернама",
+      "вернам",
+      "odnorazovy bloknot",
+      "odnorazoviy bloknot",
+      "odnorazovyy bloknot"
+     ],
+     "s": 0.00711,
+     "en": "One-time pad"
+    },
+    {
+     "c": "Шифр Атбаш",
+     "a": [
+      "atbash",
+      "атбаш",
+      "shifr atbash"
+     ],
+     "s": 0.00178,
+     "en": "Atbash"
+    },
+    {
+     "c": "Шифр Плейфера",
+     "a": [
+      "playfair",
+      "плейфер",
+      "playfair cipher",
+      "shifr pleyfera"
+     ],
+     "s": 0.00178,
+     "en": "Playfair cipher"
+    },
+    {
+     "c": "Кузнечик",
+     "a": [
+      "kuznyechik",
+      "kuznechik",
+      "гост р 34.12-2015",
+      "гост 34.12",
+      "grasshopper"
+     ],
+     "s": 0.0133,
+     "en": "Kuznyechik"
+    },
+    {
+     "c": "Магма",
+     "a": [
+      "magma",
+      "гост 28147-89",
+      "гост 28147",
+      "gost 28147-89"
+     ],
+     "s": 0.00711,
+     "en": "Magma"
+    },
+    {
+     "c": "Стрибог",
+     "a": [
+      "streebog",
+      "stribog",
+      "гост 34.11",
+      "гост р 34.11-2012",
+      "streebog hash"
+     ],
+     "s": 0.00888,
+     "en": "Streebog"
+    },
+    {
+     "c": "RC4",
+     "a": [
+      "рц4",
+      "arcfour",
+      "arc4",
+      "rc 4"
+     ],
+     "s": 0.0107,
+     "en": "RC4"
+    },
+    {
+     "c": "RC5",
+     "a": [
+      "рц5"
+     ],
+     "s": 0.00178,
+     "en": "RC5"
+    },
+    {
+     "c": "RC6",
+     "a": [
+      "рц6"
+     ],
+     "s": 0.00107,
+     "en": "RC6"
+    },
+    {
+     "c": "IDEA",
+     "a": [
+      "идея",
+      "international data encryption algorithm"
+     ],
+     "s": 0.00355,
+     "en": "IDEA"
+    },
+    {
+     "c": "CAST-5",
+     "a": [
+      "cast5",
+      "cast-128",
+      "cast128"
+     ],
+     "s": 0.000888,
+     "en": "CAST-5"
+    },
+    {
+     "c": "Serpent",
+     "a": [
+      "серпент"
+     ],
+     "s": 0.00266,
+     "en": "Serpent"
+    },
+    {
+     "c": "Camellia",
+     "a": [
+      "камелия"
+     ],
+     "s": 0.00266,
+     "en": "Camellia"
+    },
+    {
+     "c": "SEED",
+     "a": [
+      "сид"
+     ],
+     "s": 0.000711,
+     "en": "SEED"
+    },
+    {
+     "c": "ARIA",
+     "a": [
+      "ария"
+     ],
+     "s": 0.000533,
+     "en": "ARIA"
+    },
+    {
+     "c": "Salsa20",
+     "a": [
+      "сальса20",
+      "сальса 20",
+      "salsa"
+     ],
+     "s": 0.00266,
+     "en": "Salsa20"
+    },
+    {
+     "c": "BLAKE2",
+     "a": [
+      "блейк2",
+      "blake",
+      "блейк",
+      "blake3",
+      "блейк3"
+     ],
+     "s": 0.00355,
+     "en": "BLAKE2"
+    },
+    {
+     "c": "RIPEMD-160",
+     "a": [
+      "ripemd",
+      "рипемд",
+      "ripemd160"
+     ],
+     "s": 0.00266,
+     "en": "RIPEMD-160"
+    },
+    {
+     "c": "Whirlpool",
+     "a": [
+      "вирпул",
+      "вёрлпул"
+     ],
+     "s": 0.00178,
+     "en": "Whirlpool"
+    },
+    {
+     "c": "Tiger",
+     "a": [
+      "тайгер",
+      "tiger hash"
+     ],
+     "s": 0.00107,
+     "en": "Tiger"
+    },
+    {
+     "c": "MD4",
+     "a": [
+      "мд4",
+      "md 4"
+     ],
+     "s": 0.00178,
+     "en": "MD4"
+    },
+    {
+     "c": "MD2",
+     "a": [
+      "мд2",
+      "md 2"
+     ],
+     "s": 0.000888,
+     "en": "MD2"
+    },
+    {
+     "c": "Tiny Encryption Algorithm",
+     "a": [
+      "tea",
+      "теа",
+      "xtea",
+      "xxtea",
+      "хтеа",
+      "ксtea",
+      "tiniy encryption algorithm",
+      "tinyy encryption algorithm"
+     ],
+     "s": 0.00195,
+     "en": "Tiny Encryption Algorithm"
+    },
+    {
+     "c": "Skipjack",
+     "a": [
+      "скипджек"
+     ],
+     "s": 0.000888,
+     "en": "Skipjack"
+    },
+    {
+     "c": "Lucifer",
+     "a": [
+      "люцифер"
+     ],
+     "s": 0.000888,
+     "en": "Lucifer"
+    },
+    {
+     "c": "FEAL",
+     "a": [
+      "физ",
+      "feal-4",
+      "feal-8"
+     ],
+     "s": 0.000533,
+     "en": "FEAL"
+    },
+    {
+     "c": "ElGamal",
+     "a": [
+      "эль-гамаль",
+      "элгамаль",
+      "el gamal"
+     ],
+     "s": 0.00266,
+     "en": "ElGamal"
+    },
+    {
+     "c": "Rabin",
+     "a": [
+      "рабин",
+      "rabin cryptosystem"
+     ],
+     "s": 0.000533,
+     "en": "Rabin"
+    },
+    {
+     "c": "Paillier",
+     "a": [
+      "пайе",
+      "paillier cryptosystem"
+     ],
+     "s": 0.000355,
+     "en": "Paillier"
+    },
+    {
+     "c": "NTRU",
+     "a": [
+      "нтру"
+     ],
+     "s": 0.000711,
+     "en": "NTRU"
+    },
+    {
+     "c": "Kyber",
+     "a": [
+      "кайбер",
+      "ml-kem",
+      "mlkem"
+     ],
+     "s": 0.00178,
+     "en": "Kyber"
+    },
+    {
+     "c": "McEliece",
+     "a": [
+      "мак-элис",
+      "макэлис",
+      "mceliece cryptosystem"
+     ],
+     "s": 0.000533,
+     "en": "McEliece"
+    }
+   ],
+   "reject": [
+    "base64",
+    "crc32",
+    "jwt",
+    "ssl",
+    "https",
+    "vpn",
+    "pgp",
+    "gzip",
+    "zip",
+    "blockchain",
+    "шифрование",
+    "хеш",
+    "crc",
+    "блокчейн",
+    "encryption",
+    "hash"
+   ],
+   "golden": {
+    "c": "Tiny Encryption Algorithm",
+    "why": "его придумали Дэвид Уилер и Роджер Нидем, представили в 1994 году в Лёвене, и он знаменит простотой записи и реализации, но у каждого ключа есть три эквивалентных, так что реальная длина ключа 126 бит вместо 128"
+   },
+   "judgeHint": "Засчитывать алгоритмы шифрования (AES, RSA, ChaCha20), классические шифры (Цезаря, Виженера, Энигма), хеш-функции (MD5, SHA-256, Стрибог) и функции хеширования паролей (bcrypt, Argon2). Версии одного семейства (SHA-2: SHA-256, SHA-512) считаются одним ответом, а SHA-1, SHA-2 и SHA-3 разными. Кодирования (Base64), контрольные суммы (CRC32), протоколы (SSL, HTTPS), форматы (JWT) и сжатие не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "base64": "это кодирование, а не шифрование и не хеширование",
+    "crc32": "это контрольная сумма, а не криптографический алгоритм",
+    "jwt": "это формат токена, а не алгоритм шифрования",
+    "ssl": "это протокол, а не алгоритм",
+    "https": "это протокол, а не алгоритм",
+    "vpn": "это способ соединения, а не алгоритм",
+    "pgp": "это программа и стандарт, а не один алгоритм",
+    "gzip": "это сжатие, а не шифрование",
+    "zip": "это сжатие, а не шифрование",
+    "blockchain": "это технология, а не алгоритм шифрования",
+    "шифрование": "нужно назвать конкретный алгоритм",
+    "хеш": "нужно назвать конкретный алгоритм"
+   },
+   "en": {
+    "text": "Name an encryption or hashing algorithm",
+    "note": "Like AES or MD5",
+    "hint": "Count encryption algorithms (AES, RSA, ChaCha20), classical ciphers (Caesar, Vigenere, Enigma), hash functions (MD5, SHA-256, Streebog) and password hashing functions (bcrypt, Argon2). Versions of one family (SHA-2: SHA-256, SHA-512) are one answer, while SHA-1, SHA-2 and SHA-3 differ. Encodings (Base64), checksums (CRC32), protocols (SSL, HTTPS), formats (JWT) and compression do not count. Russian and English names count the same.",
+    "golden": "David Wheeler and Roger Needham designed it, it was presented in Leuven in 1994 and is famous for its simple description and implementation, but every key has three equivalent keys, so the real key size is 126 bits instead of 128",
+    "rejectWhy": {
+     "base64": "an encoding, not encryption or hashing",
+     "crc": "a checksum, not a cryptographic algorithm",
+     "jwt": "a token format, not an encryption algorithm",
+     "ssl": "a protocol, not an algorithm",
+     "https": "a protocol, not an algorithm",
+     "vpn": "a way of connecting, not an algorithm",
+     "pgp": "a program and standard, not a single algorithm",
+     "gzip": "compression, not encryption",
+     "zip": "compression, not encryption",
+     "блокчейн": "a technology, not an encryption algorithm",
+     "encryption": "name a specific algorithm",
+     "hash": "name a specific algorithm"
+    }
+   }
+  },
+  {
+   "id": "i13r7",
+   "text": "Назовите термин из Agile или Scrum",
+   "note": "Как спринт или стендап",
+   "strip": [
+    "термин",
+    "понятие",
+    "agile",
+    "scrum",
+    "скрам",
+    "term",
+    "concept",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Спринт",
+     "a": [
+      "sprint",
+      "спринты",
+      "итерация",
+      "iteration",
+      "sprints"
+     ],
+     "s": 0.2,
+     "en": "Sprint"
+    },
+    {
+     "c": "Стендап",
+     "a": [
+      "stand-up",
+      "standup",
+      "daily",
+      "дейли",
+      "стэндап",
+      "daily scrum",
+      "стенд ап",
+      "ежедневная встреча",
+      "daily standup",
+      "stendap"
+     ],
+     "s": 0.11,
+     "en": "Stand-up"
+    },
+    {
+     "c": "Бэклог",
+     "a": [
+      "backlog",
+      "бэклоги",
+      "product backlog",
+      "бэклог продукта",
+      "беклог",
+      "beklog"
+     ],
+     "s": 0.066,
+     "en": "Backlog"
+    },
+    {
+     "c": "Скрам",
+     "a": [
+      "scrum",
+      "skram"
+     ],
+     "s": 0.055,
+     "en": "Scrum"
+    },
+    {
+     "c": "Ретроспектива",
+     "a": [
+      "retrospective",
+      "ретро",
+      "retro",
+      "sprint retrospective",
+      "ретроспективы",
+      "retrospektiva"
+     ],
+     "s": 0.044,
+     "en": "Retrospective"
+    },
+    {
+     "c": "Пользовательская история",
+     "a": [
+      "user story",
+      "юзер стори",
+      "user stories",
+      "история пользователя",
+      "polzovatelskaya istoriya",
+      "polzovatelskaia istoriia"
+     ],
+     "s": 0.033,
+     "en": "User story"
+    },
+    {
+     "c": "Story points",
+     "a": [
+      "сторипоинты",
+      "стори пойнты",
+      "story point",
+      "стори поинты",
+      "сторипоинт",
+      "оценка в очках",
+      "storiy points",
+      "storyy points"
+     ],
+     "s": 0.022,
+     "en": "Story points"
+    },
+    {
+     "c": "Scrum Master",
+     "a": [
+      "скрам мастер"
+     ],
+     "s": 0.0275,
+     "en": "Scrum Master"
+    },
+    {
+     "c": "Product Owner",
+     "a": [
+      "продакт оунер",
+      "владелец продукта",
+      "po",
+      "продакт овнер",
+      "по"
+     ],
+     "s": 0.022,
+     "en": "Product Owner"
+    },
+    {
+     "c": "Kanban",
+     "a": [
+      "канбан",
+      "канбан доска",
+      "kanban board"
+     ],
+     "s": 0.0275,
+     "en": "Kanban"
+    },
+    {
+     "c": "Планирование спринта",
+     "a": [
+      "sprint planning",
+      "планинг",
+      "планирование",
+      "спринт планнинг",
+      "planning",
+      "planirovaniye sprinta",
+      "planirovanie sprinta"
+     ],
+     "s": 0.0165,
+     "en": "Sprint planning"
+    },
+    {
+     "c": "Демо",
+     "a": [
+      "sprint review",
+      "ревью спринта",
+      "review",
+      "демонстрация",
+      "sprint demo",
+      "ревью",
+      "demo"
+     ],
+     "s": 0.0165,
+     "en": "Sprint review"
+    },
+    {
+     "c": "Burndown chart",
+     "a": [
+      "бёрндаун",
+      "бернаун",
+      "диаграмма сгорания",
+      "burndown"
+     ],
+     "s": 0.00825,
+     "en": "Burndown chart"
+    },
+    {
+     "c": "Velocity",
+     "a": [
+      "скорость команды",
+      "велосити",
+      "team velocity",
+      "velocitiy",
+      "velocityy"
+     ],
+     "s": 0.011,
+     "en": "Velocity"
+    },
+    {
+     "c": "Эпик",
+     "a": [
+      "epic",
+      "эпики",
+      "epics",
+      "epik"
+     ],
+     "s": 0.011,
+     "en": "Epic"
+    },
+    {
+     "c": "Definition of Done",
+     "a": [
+      "dod",
+      "критерии готовности",
+      "определение готовности",
+      "готово"
+     ],
+     "s": 0.00825,
+     "en": "Definition of Done"
+    },
+    {
+     "c": "MVP",
+     "a": [
+      "мвп",
+      "минимально жизнеспособный продукт",
+      "minimum viable product"
+     ],
+     "s": 0.0066,
+     "en": "MVP"
+    },
+    {
+     "c": "WIP-лимит",
+     "a": [
+      "wip limit",
+      "wip",
+      "лимит wip",
+      "вип лимит"
+     ],
+     "s": 0.0033,
+     "en": "WIP limit"
+    },
+    {
+     "c": "Груминг",
+     "a": [
+      "backlog refinement",
+      "grooming",
+      "refinement",
+      "рефайнмент",
+      "бэклог груминг",
+      "backlog grooming",
+      "gruming"
+     ],
+     "s": 0.011,
+     "en": "Backlog refinement"
+    },
+    {
+     "c": "Инкремент",
+     "a": [
+      "increment",
+      "продуктовый инкремент",
+      "inkrement"
+     ],
+     "s": 0.0033,
+     "en": "Increment"
+    },
+    {
+     "c": "Таймбокс",
+     "a": [
+      "timebox",
+      "time box",
+      "taymboks"
+     ],
+     "s": 0.0022,
+     "en": "Timebox"
+    },
+    {
+     "c": "Технический долг",
+     "a": [
+      "technical debt",
+      "tech debt",
+      "техдолг",
+      "tekhnichesky dolg",
+      "tehnichesky dolg",
+      "tekhnicheskiy dolg",
+      "tekhnicheskyy dolg"
+     ],
+     "s": 0.0066,
+     "en": "Technical debt"
+    },
+    {
+     "c": "Экстремальное программирование",
+     "a": [
+      "xp",
+      "extreme programming",
+      "икс пи",
+      "ekstremalnoye programmirovaniye",
+      "ekstremalnoe programmirovanie"
+     ],
+     "s": 0.0055,
+     "en": "Extreme programming"
+    },
+    {
+     "c": "Парное программирование",
+     "a": [
+      "pair programming",
+      "pair",
+      "пэр программинг",
+      "pairing",
+      "parnoye programmirovaniye",
+      "parnoe programmirovanie"
+     ],
+     "s": 0.0066,
+     "en": "Pair programming"
+    },
+    {
+     "c": "TDD",
+     "a": [
+      "тдд",
+      "test driven development",
+      "разработка через тестирование"
+     ],
+     "s": 0.0044,
+     "en": "TDD"
+    },
+    {
+     "c": "Spike",
+     "a": [
+      "спайк"
+     ],
+     "s": 0.0022,
+     "en": "Spike"
+    },
+    {
+     "c": "Критерии приёмки",
+     "a": [
+      "acceptance criteria",
+      "ac",
+      "kriterii priyomki",
+      "kriterii priemki"
+     ],
+     "s": 0.0066,
+     "en": "Acceptance criteria"
+    },
+    {
+     "c": "Агильный манифест",
+     "a": [
+      "agile manifesto",
+      "манифест agile",
+      "манифест гибкой разработки",
+      "манифест",
+      "manifesto",
+      "agilny manifest",
+      "agilniy manifest",
+      "agilnyy manifest"
+     ],
+     "s": 0.0044,
+     "en": "Agile manifesto"
+    },
+    {
+     "c": "Lean",
+     "a": [
+      "лин",
+      "бережливое производство",
+      "lean software development"
+     ],
+     "s": 0.0033,
+     "en": "Lean"
+    },
+    {
+     "c": "SAFe",
+     "a": [
+      "сейф",
+      "scaled agile framework"
+     ],
+     "s": 0.0044,
+     "en": "SAFe"
+    },
+    {
+     "c": "LeSS",
+     "a": [
+      "лесс",
+      "large scale scrum"
+     ],
+     "s": 0.002,
+     "en": "LeSS"
+    },
+    {
+     "c": "Nexus",
+     "a": [
+      "нексус"
+     ],
+     "s": 0.0012,
+     "en": "Nexus"
+    },
+    {
+     "c": "Crystal",
+     "a": [
+      "кристал"
+     ],
+     "s": 0.0008,
+     "en": "Crystal"
+    },
+    {
+     "c": "DSDM",
+     "a": [
+      "дсдм"
+     ],
+     "s": 0.0006,
+     "en": "DSDM"
+    },
+    {
+     "c": "FDD",
+     "a": [
+      "фдд",
+      "feature driven development"
+     ],
+     "s": 0.001,
+     "en": "FDD"
+    },
+    {
+     "c": "Scrumban",
+     "a": [
+      "скрамбан"
+     ],
+     "s": 0.0015,
+     "en": "Scrumban"
+    },
+    {
+     "c": "Cycle time",
+     "a": [
+      "цикл тайм",
+      "время цикла"
+     ],
+     "s": 0.0022,
+     "en": "Cycle time"
+    },
+    {
+     "c": "Lead time",
+     "a": [
+      "лид тайм"
+     ],
+     "s": 0.0022,
+     "en": "Lead time"
+    },
+    {
+     "c": "Cumulative flow diagram",
+     "a": [
+      "cfd",
+      "диаграмма кумулятивного потока"
+     ],
+     "s": 0.0008,
+     "en": "Cumulative flow diagram"
+    },
+    {
+     "c": "Swarming",
+     "a": [
+      "сворминг",
+      "роение"
+     ],
+     "s": 0.0008,
+     "en": "Swarming"
+    },
+    {
+     "c": "Mob programming",
+     "a": [
+      "моб программинг",
+      "мобинг",
+      "mobbing",
+      "групповое программирование"
+     ],
+     "s": 0.0015,
+     "en": "Mob programming"
+    },
+    {
+     "c": "Препятствие",
+     "a": [
+      "impediment",
+      "блокер",
+      "blocker",
+      "impediments",
+      "prepyatstviye",
+      "prepiatstvie"
+     ],
+     "s": 0.0022,
+     "en": "Impediment"
+    },
+    {
+     "c": "Цель спринта",
+     "a": [
+      "sprint goal",
+      "спринт гол",
+      "tsel sprinta"
+     ],
+     "s": 0.0044,
+     "en": "Sprint goal"
+    },
+    {
+     "c": "Нулевой спринт",
+     "a": [
+      "sprint 0",
+      "sprint zero",
+      "спринт 0",
+      "nulevoy sprint"
+     ],
+     "s": 0.0012,
+     "en": "Sprint zero"
+    },
+    {
+     "c": "Release train",
+     "a": [
+      "agile release train",
+      "art",
+      "релизный поезд"
+     ],
+     "s": 0.0015,
+     "en": "Release train"
+    },
+    {
+     "c": "PI Planning",
+     "a": [
+      "pi планирование",
+      "пи планинг",
+      "program increment planning"
+     ],
+     "s": 0.0015,
+     "en": "PI Planning"
+    },
+    {
+     "c": "T-shirt sizing",
+     "a": [
+      "футболки",
+      "размеры футболок",
+      "оценка футболками",
+      "tshirt sizing"
+     ],
+     "s": 0.002,
+     "en": "T-shirt sizing"
+    },
+    {
+     "c": "Последовательность Фибоначчи",
+     "a": [
+      "fibonacci",
+      "фибоначчи",
+      "fibonacci sequence",
+      "posledovatelnost fibonachchi"
+     ],
+     "s": 0.0022,
+     "en": "Fibonacci sequence"
+    },
+    {
+     "c": "MoSCoW",
+     "a": [
+      "москоу",
+      "moscow method",
+      "метод москоу"
+     ],
+     "s": 0.003,
+     "en": "MoSCoW"
+    },
+    {
+     "c": "INVEST",
+     "a": [
+      "инвест"
+     ],
+     "s": 0.001,
+     "en": "INVEST"
+    },
+    {
+     "c": "Scrum of Scrums",
+     "a": [
+      "скрам скрамов",
+      "скрам оф скрамс"
+     ],
+     "s": 0.0008,
+     "en": "Scrum of Scrums"
+    },
+    {
+     "c": "Информационный радиатор",
+     "a": [
+      "information radiator",
+      "инфо радиатор",
+      "informatsionny radiator",
+      "informatsionniy radiator",
+      "informatsionnyy radiator"
+     ],
+     "s": 0.0012,
+     "en": "Information radiator"
+    },
+    {
+     "c": "Planning poker",
+     "a": [
+      "покер планирования",
+      "планнинг покер",
+      "scrum poker",
+      "покер планинг",
+      "скрам покер"
+     ],
+     "s": 0.0022,
+     "en": "Planning poker"
+    },
+    {
+     "c": "Definition of Ready",
+     "a": [
+      "dor",
+      "критерии готовности к работе",
+      "готовность к работе",
+      "definition of readiy",
+      "definition of readyy"
+     ],
+     "s": 0.002,
+     "en": "Definition of Ready"
+    },
+    {
+     "c": "Непрерывная интеграция",
+     "a": [
+      "ci",
+      "continuous integration",
+      "сиай",
+      "nepreryvnaya integratsiya",
+      "nepreryvnaia integratsiia"
+     ],
+     "s": 0.0033,
+     "en": "Continuous integration"
+    },
+    {
+     "c": "Кросс-функциональная команда",
+     "a": [
+      "cross-functional team",
+      "кросс-функциональность",
+      "kross-funktsionalnaya komanda",
+      "kross-funktsionalnaia komanda"
+     ],
+     "s": 0.0022,
+     "en": "Cross-functional team"
+    },
+    {
+     "c": "Самоорганизующаяся команда",
+     "a": [
+      "self-organizing team",
+      "самоорганизация",
+      "самоорганизующиеся команды",
+      "samoorganizuyushchayasya komanda",
+      "samoorganizuiuschaiasia komanda"
+     ],
+     "s": 0.0022,
+     "en": "Self-organizing team"
+    },
+    {
+     "c": "Дорожная карта",
+     "a": [
+      "roadmap",
+      "роадмап",
+      "product roadmap",
+      "dorozhnaya karta",
+      "dorozhnaia karta"
+     ],
+     "s": 0.0044,
+     "en": "Roadmap"
+    },
+    {
+     "c": "Персона",
+     "a": [
+      "persona",
+      "user persona"
+     ],
+     "s": 0.002,
+     "en": "Persona"
+    }
+   ],
+   "reject": [
+    "waterfall",
+    "каскадная модель",
+    "jira",
+    "trello",
+    "agile",
+    "devops",
+    "ci/cd",
+    "встреча",
+    "митинг",
+    "водопад",
+    "waterfall model",
+    "аджайл",
+    "meeting"
+   ],
+   "golden": {
+    "c": "Planning poker",
+    "why": "метод оценки задач картами придумал и назвал Джеймс Греннинг в 2002 году, а позже его популяризировал Майк Кон; в типичной колоде числа Фибоначчи: 0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89"
+   },
+   "judgeHint": "Засчитывать термины, роли, события, артефакты и практики Agile, Scrum, Kanban и близких подходов: спринт, стендап, бэклог, ретроспектива, пользовательская история, Scrum Master, Product Owner, story points, Planning poker, SAFe. Русская и английская формы считаются одним ответом (стендап и stand-up). Названия инструментов (Jira), общие слова (встреча), противоположные подходы (waterfall) и само слово Agile не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "waterfall": "это каскадная модель, противоположность Agile",
+    "каскадная модель": "это противоположность Agile",
+    "jira": "это инструмент, а не термин Agile",
+    "trello": "это инструмент, а не термин Agile",
+    "agile": "это название самой методологии, а не её термин",
+    "devops": "это отдельная практика, а не термин Agile или Scrum",
+    "ci/cd": "это инженерная практика, а не термин Agile или Scrum",
+    "встреча": "это слишком общее слово",
+    "митинг": "это слишком общее слово"
+   },
+   "en": {
+    "text": "Name a term from Agile or Scrum",
+    "note": "Like sprint or stand-up",
+    "hint": "Count terms, roles, events, artifacts and practices of Agile, Scrum, Kanban and related approaches: sprint, stand-up, backlog, retrospective, user story, Scrum Master, Product Owner, story points, planning poker, SAFe. The Russian and English forms are one answer (стендап and stand-up). Tool names (Jira), general words (meeting), opposite approaches (waterfall) and the word Agile itself do not count. Russian and English names count the same.",
+    "golden": "James Grenning first defined and named this card-based estimation method in 2002, and Mike Cohn later popularised it; a typical deck uses Fibonacci numbers: 0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89",
+    "rejectWhy": {
+     "водопад": "the waterfall model, the opposite of Agile",
+     "waterfall model": "the opposite of Agile",
+     "jira": "a tool, not an Agile term",
+     "trello": "a tool, not an Agile term",
+     "аджайл": "the name of the methodology itself, not a term from it",
+     "devops": "a separate practice, not an Agile or Scrum term",
+     "ci/cd": "an engineering practice, not an Agile or Scrum term",
+     "meeting": "too general a word",
+     "митинг": "too general a word"
+    }
+   }
+  }
+ ],
+ "common": []
+}

@@ -1,0 +1,4476 @@
+{
+ "day": 12,
+ "rare": [
+  {
+   "id": "i12r1",
+   "text": "Назовите текстовый смайлик или каомодзи",
+   "note": "Набранный символами, как :) или ^_^",
+   "strip": [
+    "смайлик",
+    "смайл",
+    "каомодзи",
+    "эмотикон",
+    "emoticon",
+    "kaomoji",
+    "smiley",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Улыбка :)",
+     "a": [
+      "смайлик",
+      "смайл",
+      "смайлик улыбка",
+      "улыбающийся смайлик",
+      "улыбающийся",
+      "smile",
+      "smiley",
+      "happy face",
+      "smiley face",
+      "ulybka :)"
+     ],
+     "s": 0.2,
+     "en": "Smiley :)"
+    },
+    {
+     "c": "Грустный смайлик :(",
+     "a": [
+      "грусть",
+      "грустный",
+      "грустный смайл",
+      "печальный смайлик",
+      "sad",
+      "sad face",
+      "sad smiley",
+      "frown",
+      "grustny smaylik :(",
+      "grustniy smaylik :(",
+      "grustnyy smaylik :("
+     ],
+     "s": 0.08,
+     "en": "Sad face :("
+    },
+    {
+     "c": "Подмигивание ;)",
+     "a": [
+      "подмигивающий",
+      "подмигивающий смайлик",
+      "wink",
+      "winking face",
+      "podmigivaniye ;)",
+      "podmigivanie ;)"
+     ],
+     "s": 0.06,
+     "en": "Wink ;)"
+    },
+    {
+     "c": "XD",
+     "a": [
+      "хд",
+      "икс ди",
+      "xdd",
+      "xd смех",
+      "laughing face"
+     ],
+     "s": 0.07,
+     "en": "XD"
+    },
+    {
+     "c": "Шраг ¯\\_(ツ)_/¯",
+     "a": [
+      "шрагг",
+      "шраги",
+      "пожимание плечами",
+      "пожал плечами",
+      "shrug",
+      "shruggie",
+      "ツ",
+      "shrug ¯\\_(ツ)_/¯",
+      "shrugging",
+      "shrag ¯\\_(ツ)_/¯"
+     ],
+     "s": 0.06,
+     "en": "Shrug ¯\\_(ツ)_/¯"
+    },
+    {
+     "c": "Ленни ( ͡° ͜ʖ ͡°)",
+     "a": [
+      "ленни",
+      "ленни фейс",
+      "lenny face",
+      "lenny",
+      "ленни смайл",
+      "ʖ",
+      "lenny face ( ͡° ͜ʖ ͡°)",
+      "lenni ( ͡° ͜ʖ ͡°)"
+     ],
+     "s": 0.04,
+     "en": "Lenny face ( ͡° ͜ʖ ͡°)"
+    },
+    {
+     "c": "Переворот стола (╯°□°)╯︵ ┻━┻",
+     "a": [
+      "переворот стола смайлик",
+      "table flip",
+      "tableflip",
+      "перевернуть стол",
+      "швырок стола",
+      "flip table",
+      "perevorot stola (╯°□°)╯︵ ┻━┻"
+     ],
+     "s": 0.04,
+     "en": "Table flip (╯°□°)╯︵ ┻━┻"
+    },
+    {
+     "c": "Скобки )))",
+     "a": [
+      "скобочки",
+      "скобка",
+      "скобочка",
+      "смех скобками",
+      "много скобок",
+      "parentheses laugh )))",
+      "skobki )))"
+     ],
+     "s": 0.03,
+     "en": "Parentheses laugh )))"
+    },
+    {
+     "c": "UwU",
+     "a": [
+      "уву",
+      "юву",
+      "uwu смайлик"
+     ],
+     "s": 0.02,
+     "en": "UwU"
+    },
+    {
+     "c": "OwO",
+     "a": [
+      "ово",
+      "owo смайлик"
+     ],
+     "s": 0.01,
+     "en": "OwO"
+    },
+    {
+     "c": "o_O",
+     "a": [
+      "о о",
+      "удивлённый смайлик",
+      "confused face"
+     ],
+     "s": 0.012,
+     "en": "o_O"
+    },
+    {
+     "c": "Плачущий T_T",
+     "a": [
+      "плачущий",
+      "т т",
+      "tt",
+      "t_t",
+      "плач",
+      "cry",
+      "crying",
+      "crying t_t",
+      "plachushchy t_t",
+      "plachuschy t_t",
+      "plachushchiy t_t",
+      "plachushchyy t_t"
+     ],
+     "s": 0.012,
+     "en": "Crying T_T"
+    },
+    {
+     "c": "Большая улыбка :D",
+     "a": [
+      "большая улыбка",
+      "смех",
+      "широкая улыбка",
+      "big grin",
+      "grin",
+      "big grin :d",
+      "big smile",
+      "laughing",
+      "bolshaya ulybka :d",
+      "bolshaia ulybka :d"
+     ],
+     "s": 0.02,
+     "en": "Big grin :D"
+    },
+    {
+     "c": "Язык :P",
+     "a": [
+      "язык",
+      "высунутый язык",
+      "показывает язык",
+      "tongue",
+      "tongue out",
+      "tongue out :p",
+      "playful face",
+      "yazyk :p",
+      "iazyk :p"
+     ],
+     "s": 0.015,
+     "en": "Tongue out :P"
+    },
+    {
+     "c": "Сердечко <3",
+     "a": [
+      "сердечко",
+      "сердце",
+      "heart",
+      "love",
+      "heart <3",
+      "sideways heart",
+      "serdechko <3"
+     ],
+     "s": 0.012,
+     "en": "Heart <3"
+    },
+    {
+     "c": "Круто B)",
+     "a": [
+      "круто",
+      "очки",
+      "крутой смайлик",
+      "cool",
+      "sunglasses",
+      "cool b)",
+      "cool face",
+      "kruto b)"
+     ],
+     "s": 0.008,
+     "en": "Cool B)"
+    },
+    {
+     "c": "Нейтральный смайлик",
+     "a": [
+      "нейтральный",
+      "равнодушный",
+      "мэх",
+      "meh",
+      "neutral face",
+      "straight face",
+      "neytralny smaylik",
+      "neytralniy smaylik",
+      "neytralnyy smaylik"
+     ],
+     "s": 0.005,
+     "en": "Neutral face"
+    },
+    {
+     "c": "Недоумение :/",
+     "a": [
+      "скептик",
+      "скептичный",
+      "skeptical",
+      "unsure",
+      "nedoumeniye :/",
+      "nedoumenie :/"
+     ],
+     "s": 0.005,
+     "en": "Skeptical :/"
+    },
+    {
+     "c": "Ангел O:)",
+     "a": [
+      "ангел",
+      "ангелочек",
+      "angel",
+      "angel o:)"
+     ],
+     "s": 0.004,
+     "en": "Angel O:)"
+    },
+    {
+     "c": "Дьявол >:)",
+     "a": [
+      "чёрт",
+      "злодей",
+      "devil",
+      "evil grin",
+      "dyavol >:)",
+      "diavol >:)"
+     ],
+     "s": 0.004,
+     "en": "Devil >:)"
+    },
+    {
+     "c": "Удивление :O",
+     "a": [
+      "удивление",
+      "ого",
+      "шок",
+      "surprised",
+      "shocked",
+      "surprised :o",
+      "udivleniye :o",
+      "udivlenie :o"
+     ],
+     "s": 0.006,
+     "en": "Surprised :O"
+    },
+    {
+     "c": "Поцелуй :*",
+     "a": [
+      "чмок",
+      "kiss",
+      "potseluy :*"
+     ],
+     "s": 0.005,
+     "en": "Kiss :*"
+    },
+    {
+     "c": "Мордочка кота :3",
+     "a": [
+      "кошачья мордочка",
+      "мордочка кошки",
+      "смайлик кот",
+      "cat face",
+      "cat face :3",
+      "w face",
+      "mordochka kota :3"
+     ],
+     "s": 0.008,
+     "en": "Cat face :3"
+    },
+    {
+     "c": "Каомодзи ^_^",
+     "a": [
+      "японский смайлик",
+      "довольный",
+      "счастливый",
+      "kaomoji",
+      "anime smile",
+      "kaomodzi ^_^"
+     ],
+     "s": 0.03,
+     "en": "Kaomoji ^_^"
+    },
+    {
+     "c": "Недовольство -_-",
+     "a": [
+      "усталость",
+      "unamused",
+      "tired face",
+      "nedovolstvo -_-"
+     ],
+     "s": 0.006,
+     "en": "Unamused -_-"
+    },
+    {
+     "c": "Зажмуренный >_<",
+     "a": [
+      "смущение",
+      "зажмурился",
+      "squint",
+      "frustrated",
+      "zazhmurenny >_<",
+      "zazhmurenniy >_<",
+      "zazhmurennyy >_<"
+     ],
+     "s": 0.004,
+     "en": "Squint >_<"
+    },
+    {
+     "c": "Танцующий <(^.^)>",
+     "a": [
+      "танцует",
+      "dancing",
+      "dance",
+      "tantsuyushchy <(^.^)>",
+      "tantsuiuschy <(^.^)>",
+      "tantsuyushchiy <(^.^)>",
+      "tantsuyushchyy <(^.^)>"
+     ],
+     "s": 0.003,
+     "en": "Dancing <(^.^)>"
+    },
+    {
+     "c": "Объятие (>^_^)>",
+     "a": [
+      "обнимашки",
+      "hug",
+      "объятия",
+      "obyatiye (>^_^)>",
+      "obiatie (>^_^)>"
+     ],
+     "s": 0.004,
+     "en": "Hug (>^_^)>"
+    },
+    {
+     "c": "Осуждение ಠ_ಠ",
+     "a": [
+      "осуждение",
+      "взгляд осуждения",
+      "look of disapproval",
+      "disapproval",
+      "look of disapproval ಠ_ಠ",
+      "osuzhdeniye ಠ_ಠ",
+      "osuzhdenie ಠ_ಠ"
+     ],
+     "s": 0.008,
+     "en": "Look of disapproval ಠ_ಠ"
+    },
+    {
+     "c": "Злой переворот стола (ノಠ益ಠ)ノ彡┻━┻",
+     "a": [
+      "злой стол",
+      "ярость",
+      "rage flip",
+      "angry table flip",
+      "ノಠ益ಠ",
+      "angry table flip (ノಠ益ಠ)ノ彡┻━┻",
+      "angry table flip ノ彡┻━┻",
+      "zloy perevorot stola (ノಠ益ಠ)ノ彡┻━┻"
+     ],
+     "s": 0.003,
+     "en": "Angry table flip (ノಠ益ಠ)ノ彡┻━┻"
+    },
+    {
+     "c": "Медвежонок ʕ•ᴥ•ʔ",
+     "a": [
+      "медведь",
+      "медвежонок",
+      "bear",
+      "bear face",
+      "bear ʕ•ᴥ•ʔ",
+      "medvezhonok ʕ•ᴥ•ʔ"
+     ],
+     "s": 0.004,
+     "en": "Bear ʕ•ᴥ•ʔ"
+    },
+    {
+     "c": "orz",
+     "a": [
+      "орз",
+      "орс",
+      "поклон",
+      "otz",
+      "kneeling",
+      "kneeling person",
+      "bowing"
+     ],
+     "s": 0.0015,
+     "en": "orz"
+    },
+    {
+     "c": "Приветствие o/",
+     "a": [
+      "приветствие",
+      "привет рукой",
+      "wave",
+      "hi",
+      "waving o/",
+      "privetstviye o/",
+      "privetstvie o/"
+     ],
+     "s": 0.002,
+     "en": "Waving o/"
+    },
+    {
+     "c": "Подозрение (¬_¬)",
+     "a": [
+      "ну ну",
+      "подозрительный",
+      "suspicious",
+      "podozreniye (¬_¬)",
+      "podozrenie (¬_¬)"
+     ],
+     "s": 0.003,
+     "en": "Suspicious (¬_¬)"
+    },
+    {
+     "c": "Фейспалм",
+     "a": [
+      "рукалицо",
+      "facepalm",
+      "face palm",
+      "feyspalm"
+     ],
+     "s": 0.01,
+     "en": "Facepalm"
+    },
+    {
+     "c": "Сонный (-_-)zzz",
+     "a": [
+      "сонный",
+      "спит",
+      "спящий",
+      "sleepy",
+      "zzz",
+      "sleepy (-_-)zzz",
+      "sonny (-_-)zzz",
+      "sonniy (-_-)zzz",
+      "sonnyy (-_-)zzz"
+     ],
+     "s": 0.003,
+     "en": "Sleepy (-_-)zzz"
+    },
+    {
+     "c": "Головокружение @_@",
+     "a": [
+      "голова кругом",
+      "dizzy",
+      "golovokruzheniye @_@",
+      "golovokruzhenie @_@"
+     ],
+     "s": 0.002,
+     "en": "Dizzy @_@"
+    },
+    {
+     "c": "Мёртвый x_x",
+     "a": [
+      "мертвый",
+      "умер",
+      "dead",
+      "dead x_x",
+      "xx",
+      "myortvy x_x",
+      "mertvy x_x",
+      "myortviy x_x",
+      "myortvyy x_x"
+     ],
+     "s": 0.003,
+     "en": "Dead x_x"
+    },
+    {
+     "c": "Обнимашка (づ｡◕‿‿◕｡)づ",
+     "a": [
+      "обнимашка づ",
+      "づ｡◕‿‿◕｡づ",
+      "hug (づ｡◕‿‿◕｡)づ",
+      "hug づ",
+      "obnimashka (づ｡◕‿‿◕｡)づ"
+     ],
+     "s": 0.002,
+     "en": "Hug (づ｡◕‿‿◕｡)づ"
+    },
+    {
+     "c": "Блёстки (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+     "a": [
+      "магия",
+      "блёстки",
+      "sparkle",
+      "magic",
+      "sparkle (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+      "sparkle ﾉ*:･ﾟ✧",
+      "blyostki (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧",
+      "blestki (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧"
+     ],
+     "s": 0.0015,
+     "en": "Sparkle (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧"
+    },
+    {
+     "c": "Кот =^.^=",
+     "a": [
+      "кошка",
+      "кошечка",
+      "cat",
+      "kitty",
+      "kot =^.^="
+     ],
+     "s": 0.004,
+     "en": "Cat =^.^="
+    },
+    {
+     "c": "Паника Σ(°△°",
+     "a": [
+      "паника",
+      "ужас",
+      "panic",
+      "panika σ(°△°"
+     ],
+     "s": 0.0005,
+     "en": ")︴"
+    },
+    {
+     "c": "Смущённый (〃ω〃)",
+     "a": [
+      "румянец",
+      "blush",
+      "blushing",
+      "blush (〃ω〃)",
+      "smushchyonny (〃ω〃)",
+      "smuschenny (〃ω〃)",
+      "smushchyonniy (〃ω〃)",
+      "smushchyonnyy (〃ω〃)"
+     ],
+     "s": 0.0012,
+     "en": "Blush (〃ω〃)"
+    },
+    {
+     "c": "Бедняга (╥_╥)",
+     "a": [
+      "горе",
+      "горький плач",
+      "sob",
+      "sobbing",
+      "bednyaga (╥_╥)",
+      "bedniaga (╥_╥)"
+     ],
+     "s": 0.0012,
+     "en": "Sobbing (╥_╥)"
+    },
+    {
+     "c": "Ура ٩(◕‿◕｡)۶",
+     "a": [
+      "победа",
+      "ура",
+      "yay",
+      "victory",
+      "yay ٩(◕‿◕｡)۶",
+      "yay ٩ ۶",
+      "ura ٩(◕‿◕｡)۶",
+      "iay ٩ ۶"
+     ],
+     "s": 0.0012,
+     "en": "Yay ٩(◕‿◕｡)۶"
+    },
+    {
+     "c": "Крутые очки (•_•) ( •_•)>⌐■-■ (⌐■_■)",
+     "a": [
+      "deal with it",
+      "дил виз ит",
+      "очки с пикселями",
+      "krutyye ochki (•_•) ( •_•)>⌐■-■ (⌐■_■)",
+      "krutye ochki (•_•) ( •_•)>⌐■-■ (⌐■_■)"
+     ],
+     "s": 0.004,
+     "en": "Deal with it"
+    },
+    {
+     "c": "Злой :( >:(",
+     "a": [
+      "сердитый",
+      "angry",
+      "grr",
+      "zloy :( >:("
+     ],
+     "s": 0.004,
+     "en": "Angry >:("
+    },
+    {
+     "c": "Сомнение :S",
+     "a": [
+      "сомнение",
+      "растерянный",
+      "confused",
+      "confused :s",
+      "somneniye :s",
+      "somnenie :s"
+     ],
+     "s": 0.002,
+     "en": "Confused :S"
+    },
+    {
+     "c": "Стеснение :$",
+     "a": [
+      "смущение краснеет",
+      "embarrassed",
+      "stesneniye :$",
+      "stesnenie :$"
+     ],
+     "s": 0.0012,
+     "en": "Embarrassed :$"
+    },
+    {
+     "c": "Молчание :X",
+     "a": [
+      "молчание",
+      "рот на замке",
+      "sealed lips",
+      "sealed lips :x",
+      "molchaniye :x",
+      "molchanie :x"
+     ],
+     "s": 0.0012,
+     "en": "Sealed lips :X"
+    },
+    {
+     "c": "Обезьянка :o)",
+     "a": [
+      "обезьянка",
+      "клоун",
+      "monkey",
+      "clown",
+      "monkey :o)",
+      "obezyanka :o)",
+      "obezianka :o)"
+     ],
+     "s": 0.0008,
+     "en": "Monkey :o)"
+    },
+    {
+     "c": "Усы :{",
+     "a": [
+      "усатый",
+      "moustache",
+      "mustache",
+      "usy :{",
+      "usiy :{",
+      "usyy :{"
+     ],
+     "s": 0.0008,
+     "en": "Moustache :{"
+    },
+    {
+     "c": "Слёзы ;_;",
+     "a": [
+      "слезинка",
+      "грустные слёзы",
+      "tears",
+      "slyozy ;_;",
+      "slezy ;_;",
+      "slyoziy ;_;",
+      "slyozyy ;_;"
+     ],
+     "s": 0.002,
+     "en": "Tears ;_;"
+    }
+   ],
+   "reject": [
+    "emoji",
+    "эмодзи",
+    "стикер",
+    "гифка",
+    "мем",
+    "ascii",
+    "лол",
+    "sticker",
+    "gif",
+    "meme",
+    "ascii art",
+    "lol"
+   ],
+   "golden": {
+    "c": "orz",
+    "why": "эта комбинация из трёх букв изображает человека, который стоит на коленях и кланяется: o это голова, r руки и туловище, z ноги, если смотреть на запись набок"
+   },
+   "judgeHint": "Засчитывать текстовые смайлики и каомодзи: западные (:), :(, ;), XD), японские (^_^, orz, UwU) и составные (шраг, ленни, переворот стола). Игра сравнивает ответы без знаков препинания, поэтому символьный смайлик засчитывать и тогда, когда игрок назвал его словами (улыбка, подмигивание, шраг) или набрал только буквенную часть (XD, UwU, orz, ツ). Эмодзи-картинки, стикеры, гифки и мемы не засчитывать. Один и тот же смайлик с носом и без (:-) и :)) считается одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "emoji": "это картинки Юникода, а не символьные смайлики",
+    "эмодзи": "это картинки Юникода, а не символьные смайлики",
+    "стикер": "это картинка, а не набор символов",
+    "гифка": "это анимация, а не набор символов",
+    "мем": "это шутка из картинки, а не смайлик",
+    "ascii": "это название набора символов, а не конкретный смайлик",
+    "лол": "это слово-междометие, а не смайлик"
+   },
+   "en": {
+    "text": "Name a text emoticon or kaomoji",
+    "note": "Typed with symbols, like :) or ^_^",
+    "hint": "Count text emoticons and kaomoji: Western (:), :(, ;), XD), Japanese (^_^, orz, UwU) and composite ones (shrug, lenny, table flip). The game compares answers with punctuation removed, so a symbol emoticon also counts when the player names it in words (smile, wink, shrug) or types only its letter part (XD, UwU, orz, ツ). Emoji pictures, stickers, gifs and memes do not count. The same emoticon with and without a nose (:-) and :)) is one answer. Russian and English names count the same.",
+    "golden": "this three-letter combination depicts a person kneeling or bowing: o is the head, r the arms and torso, z the legs, when you look at it sideways",
+    "rejectWhy": {
+     "emoji": "Unicode pictures, not text emoticons",
+     "sticker": "a picture, not a string of symbols",
+     "gif": "an animation, not a string of symbols",
+     "meme": "a picture joke, not an emoticon",
+     "ascii art": "a character set, not a specific emoticon",
+     "lol": "an interjection, not an emoticon"
+    }
+   }
+  },
+  {
+   "id": "i12r2",
+   "text": "Назовите видеоигру о хакерах, программировании или ИИ",
+   "note": "Где это главная тема, как Watch Dogs",
+   "strip": [
+    "игра",
+    "видеоигра",
+    "компьютерная игра",
+    "game",
+    "video game",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Watch Dogs",
+     "a": [
+      "вотч догс",
+      "вочдогс",
+      "watch dogs 2",
+      "watch dogs legion",
+      "вотч догс 2",
+      "вотч догс легион"
+     ],
+     "s": 0.2,
+     "en": "Watch Dogs"
+    },
+    {
+     "c": "Cyberpunk 2077",
+     "a": [
+      "киберпанк",
+      "киберпанк 2077",
+      "cyberpunk"
+     ],
+     "s": 0.12,
+     "en": "Cyberpunk 2077"
+    },
+    {
+     "c": "Detroit: Become Human",
+     "a": [
+      "детройт",
+      "детроит",
+      "detroit",
+      "детройт стать человеком"
+     ],
+     "s": 0.08,
+     "en": "Detroit: Become Human"
+    },
+    {
+     "c": "Hacknet",
+     "a": [
+      "хакнет"
+     ],
+     "s": 0.06,
+     "en": "Hacknet"
+    },
+    {
+     "c": "Uplink",
+     "a": [
+      "аплинк",
+      "uplink hacker elite"
+     ],
+     "s": 0.04,
+     "en": "Uplink"
+    },
+    {
+     "c": "Deus Ex",
+     "a": [
+      "деус экс",
+      "дэус экс",
+      "deus ex human revolution",
+      "deus ex mankind divided"
+     ],
+     "s": 0.05,
+     "en": "Deus Ex"
+    },
+    {
+     "c": "System Shock",
+     "a": [
+      "систем шок",
+      "system shock 2",
+      "систем шок 2",
+      "shodan"
+     ],
+     "s": 0.02,
+     "en": "System Shock"
+    },
+    {
+     "c": "The Talos Principle",
+     "a": [
+      "талос принцип",
+      "принцип талоса",
+      "talos principle"
+     ],
+     "s": 0.012,
+     "en": "The Talos Principle"
+    },
+    {
+     "c": "SOMA",
+     "a": [
+      "сома"
+     ],
+     "s": 0.01,
+     "en": "SOMA"
+    },
+    {
+     "c": "Human Resource Machine",
+     "a": [
+      "хьюман ресурс машин"
+     ],
+     "s": 0.008,
+     "en": "Human Resource Machine"
+    },
+    {
+     "c": "7 Billion Humans",
+     "a": [
+      "seven billion humans",
+      "7 миллиардов людей",
+      "7 billion"
+     ],
+     "s": 0.004,
+     "en": "7 Billion Humans"
+    },
+    {
+     "c": "Shenzhen I/O",
+     "a": [
+      "шэньчжэнь",
+      "шеньжень io",
+      "шэньчжэнь io",
+      "shenzhen io"
+     ],
+     "s": 0.004,
+     "en": "Shenzhen I/O"
+    },
+    {
+     "c": "EXAPUNKS",
+     "a": [
+      "экзапанкс",
+      "exa punks"
+     ],
+     "s": 0.005,
+     "en": "EXAPUNKS"
+    },
+    {
+     "c": "SpaceChem",
+     "a": [
+      "спейсхем",
+      "space chem"
+     ],
+     "s": 0.003,
+     "en": "SpaceChem"
+    },
+    {
+     "c": "Infinifactory",
+     "a": [
+      "инфинифактори",
+      "infinifactoriy",
+      "infinifactoryy"
+     ],
+     "s": 0.002,
+     "en": "Infinifactory"
+    },
+    {
+     "c": "Else Heart.Break()",
+     "a": [
+      "else heart break",
+      "элс харт брейк"
+     ],
+     "s": 0.0015,
+     "en": "Else Heart.Break()"
+    },
+    {
+     "c": "Hack 'n' Slash",
+     "a": [
+      "хак н слэш",
+      "hack and slash"
+     ],
+     "s": 0.002,
+     "en": "Hack 'n' Slash"
+    },
+    {
+     "c": "Hacker Evolution",
+     "a": [
+      "хакер эволюшн"
+     ],
+     "s": 0.0015,
+     "en": "Hacker Evolution"
+    },
+    {
+     "c": "Digital: A Love Story",
+     "a": [
+      "диджитал",
+      "диджитал э лав стори",
+      "digital: a love storiy",
+      "digital: a love storyy"
+     ],
+     "s": 0.0015,
+     "en": "Digital: A Love Story"
+    },
+    {
+     "c": "Orwell",
+     "a": [
+      "оруэлл",
+      "orwell keeping an eye on you"
+     ],
+     "s": 0.003,
+     "en": "Orwell"
+    },
+    {
+     "c": "Quadrilateral Cowboy",
+     "a": [
+      "квадрилатерал ковбой"
+     ],
+     "s": 0.0012,
+     "en": "Quadrilateral Cowboy"
+    },
+    {
+     "c": "Duskers",
+     "a": [
+      "даскерс"
+     ],
+     "s": 0.0015,
+     "en": "Duskers"
+    },
+    {
+     "c": "Replica",
+     "a": [
+      "реплика",
+      "replica game"
+     ],
+     "s": 0.0012,
+     "en": "Replica"
+    },
+    {
+     "c": "Hackmud",
+     "a": [
+      "хакмад"
+     ],
+     "s": 0.0015,
+     "en": "Hackmud"
+    },
+    {
+     "c": "Bitburner",
+     "a": [
+      "битбёрнер"
+     ],
+     "s": 0.0012,
+     "en": "Bitburner"
+    },
+    {
+     "c": "Screeps",
+     "a": [
+      "скрипс"
+     ],
+     "s": 0.0015,
+     "en": "Screeps"
+    },
+    {
+     "c": "CodeCombat",
+     "a": [
+      "кодкомбат",
+      "код комбат",
+      "code combat"
+     ],
+     "s": 0.0015,
+     "en": "CodeCombat"
+    },
+    {
+     "c": "Colobot",
+     "a": [
+      "колобот"
+     ],
+     "s": 0.0008,
+     "en": "Colobot"
+    },
+    {
+     "c": "Core War",
+     "a": [
+      "кор вар",
+      "корвар",
+      "corewar"
+     ],
+     "s": 0.001,
+     "en": "Core War"
+    },
+    {
+     "c": "Grey Hack",
+     "a": [
+      "грей хак",
+      "gray hack"
+     ],
+     "s": 0.0008,
+     "en": "Grey Hack"
+    },
+    {
+     "c": "Observation",
+     "a": [
+      "обзервейшн"
+     ],
+     "s": 0.0012,
+     "en": "Observation"
+    },
+    {
+     "c": "Neuromancer",
+     "a": [
+      "нейромант"
+     ],
+     "s": 0.0012,
+     "en": "Neuromancer"
+    },
+    {
+     "c": "Hacker",
+     "a": [
+      "хакер",
+      "hacker 1985"
+     ],
+     "s": 0.002,
+     "en": "Hacker"
+    },
+    {
+     "c": "Darwinia",
+     "a": [
+      "дарвиния"
+     ],
+     "s": 0.0008,
+     "en": "Darwinia"
+    },
+    {
+     "c": "Tron 2.0",
+     "a": [
+      "трон 2.0",
+      "трон 2",
+      "tron 2"
+     ],
+     "s": 0.002,
+     "en": "Tron 2.0"
+    },
+    {
+     "c": "while True: learn()",
+     "a": [
+      "вайл тру лёрн"
+     ],
+     "s": 0.0008,
+     "en": "while True: learn()"
+    },
+    {
+     "c": "Midnight Protocol",
+     "a": [
+      "миднайт протокол"
+     ],
+     "s": 0.0006,
+     "en": "Midnight Protocol"
+    },
+    {
+     "c": "NITE Team 4",
+     "a": [
+      "nite team",
+      "найт тим 4"
+     ],
+     "s": 0.0006,
+     "en": "NITE Team 4"
+    },
+    {
+     "c": "Turing Complete",
+     "a": [
+      "тьюринг комплит"
+     ],
+     "s": 0.0008,
+     "en": "Turing Complete"
+    },
+    {
+     "c": "Last Call BBS",
+     "a": [
+      "ласт колл",
+      "last call"
+     ],
+     "s": 0.0004,
+     "en": "Last Call BBS"
+    },
+    {
+     "c": "Robot Odyssey",
+     "a": [
+      "робот одиссей"
+     ],
+     "s": 0.0004,
+     "en": "Robot Odyssey"
+    },
+    {
+     "c": "Robocode",
+     "a": [
+      "робокод"
+     ],
+     "s": 0.0006,
+     "en": "Robocode"
+    },
+    {
+     "c": "The Turing Test",
+     "a": [
+      "тьюринг тест",
+      "игра тьюринг тест",
+      "turing test"
+     ],
+     "s": 0.0012,
+     "en": "The Turing Test"
+    },
+    {
+     "c": "Event[0]",
+     "a": [
+      "event 0",
+      "ивент 0",
+      "ивент ноль"
+     ],
+     "s": 0.0008,
+     "en": "Event[0]"
+    },
+    {
+     "c": "Pony Island",
+     "a": [
+      "пони айленд",
+      "poniy island",
+      "ponyy island"
+     ],
+     "s": 0.0012,
+     "en": "Pony Island"
+    },
+    {
+     "c": "Gunpoint",
+     "a": [
+      "ганпоинт"
+     ],
+     "s": 0.0015,
+     "en": "Gunpoint"
+    },
+    {
+     "c": "Molek-Syntez",
+     "a": [
+      "молек синтез"
+     ],
+     "s": 0.0003,
+     "en": "Molek-Syntez"
+    },
+    {
+     "c": "Lightbot",
+     "a": [
+      "лайтбот",
+      "light bot"
+     ],
+     "s": 0.0006,
+     "en": "Lightbot"
+    },
+    {
+     "c": "GladiaBots",
+     "a": [
+      "гладиаботс",
+      "gladia bots"
+     ],
+     "s": 0.0003,
+     "en": "GladiaBots"
+    },
+    {
+     "c": "Autonauts",
+     "a": [
+      "автонавтс"
+     ],
+     "s": 0.0004,
+     "en": "Autonauts"
+    },
+    {
+     "c": "TIS-100",
+     "a": [
+      "тис 100"
+     ],
+     "s": 0.0006,
+     "en": "TIS-100"
+    }
+   ],
+   "reject": [
+    "gta",
+    "minecraft",
+    "scratch",
+    "hackthebox",
+    "hack the box",
+    "hackerrank",
+    "leetcode",
+    "matrix",
+    "игра",
+    "матрица",
+    "game"
+   ],
+   "golden": {
+    "c": "TIS-100",
+    "why": "в этой головоломке 2015 года от Zachtronics игрок пишет код на выдуманном ассемблере, чтобы чинить повреждённый компьютер из 1970-х"
+   },
+   "judgeHint": "Засчитывать видеоигры, где взлом, программирование или искусственный интеллект составляют главную тему или основу игрового процесса: хакерские симуляторы (Hacknet, Uplink), программируемые головоломки (TIS-100, Human Resource Machine), игры про ИИ и роботов (Detroit: Become Human, The Talos Principle, SOMA). Части одной серии (Watch Dogs, Watch Dogs 2) считаются одним ответом. Игры, где взлом лишь эпизод (GTA), учебные платформы (HackTheBox), фильмы и книги не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "gta": "это не игра о хакерах или ИИ: взлом там случайный эпизод",
+    "minecraft": "это не игра о программировании как главной теме",
+    "scratch": "это среда обучения, а не видеоигра",
+    "hackthebox": "это учебная платформа, а не видеоигра",
+    "hack the box": "это учебная платформа, а не видеоигра",
+    "hackerrank": "это платформа задач, а не видеоигра",
+    "leetcode": "это платформа задач, а не видеоигра",
+    "matrix": "это фильм, а не видеоигра",
+    "игра": "нужно назвать конкретную игру"
+   },
+   "en": {
+    "text": "Name a video game about hacking, programming or AI",
+    "note": "Where it is a main theme, like Watch Dogs",
+    "hint": "Count video games where hacking, programming or artificial intelligence is the main theme or the core of the gameplay: hacking simulators (Hacknet, Uplink), programmable puzzles (TIS-100, Human Resource Machine), games about AI and robots (Detroit: Become Human, The Talos Principle, SOMA). Entries of one series (Watch Dogs, Watch Dogs 2) are one answer. Games where hacking is only an episode (GTA), training platforms (HackTheBox), films and books do not count. Russian and English names count the same.",
+    "golden": "in this 2015 puzzle by Zachtronics the player writes code in a made-up assembly language to repair a corrupted 1970s-style computer",
+    "rejectWhy": {
+     "gta": "hacking there is a side episode, not the theme",
+     "minecraft": "programming is not its main theme",
+     "scratch": "a learning environment, not a video game",
+     "hackthebox": "a training platform, not a video game",
+     "hack the box": "a training platform, not a video game",
+     "hackerrank": "a coding-task platform, not a video game",
+     "leetcode": "a coding-task platform, not a video game",
+     "матрица": "a film, not a video game",
+     "game": "name a specific game"
+    }
+   }
+  },
+  {
+   "id": "i12r3",
+   "text": "Назовите шахматный движок или шахматный компьютер",
+   "note": "Программа или машина, которая играет в шахматы, как Stockfish",
+   "strip": [
+    "движок",
+    "шахматный движок",
+    "шахматная программа",
+    "компьютер",
+    "engine",
+    "chess engine",
+    "program",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Stockfish",
+     "a": [
+      "стокфиш",
+      "сток фиш",
+      "stockfish 16",
+      "stockfish nnue",
+      "стокфиш 17"
+     ],
+     "s": 0.25,
+     "en": "Stockfish"
+    },
+    {
+     "c": "Deep Blue",
+     "a": [
+      "дип блю",
+      "дипблю",
+      "дип блу",
+      "deep blue ibm",
+      "дипблу"
+     ],
+     "s": 0.2,
+     "en": "Deep Blue"
+    },
+    {
+     "c": "AlphaZero",
+     "a": [
+      "альфазеро",
+      "альфа зеро",
+      "alpha zero"
+     ],
+     "s": 0.1,
+     "en": "AlphaZero"
+    },
+    {
+     "c": "Leela Chess Zero",
+     "a": [
+      "lc0",
+      "лила",
+      "лила чесс зеро",
+      "leela",
+      "лила зеро",
+      "leela zero"
+     ],
+     "s": 0.05,
+     "en": "Leela Chess Zero"
+    },
+    {
+     "c": "Fritz",
+     "a": [
+      "фриц",
+      "chessbase fritz",
+      "deep fritz",
+      "дип фриц"
+     ],
+     "s": 0.04,
+     "en": "Fritz"
+    },
+    {
+     "c": "Komodo",
+     "a": [
+      "комодо"
+     ],
+     "s": 0.03,
+     "en": "Komodo"
+    },
+    {
+     "c": "Houdini",
+     "a": [
+      "гудини",
+      "хаудини"
+     ],
+     "s": 0.02,
+     "en": "Houdini"
+    },
+    {
+     "c": "Rybka",
+     "a": [
+      "рыбка",
+      "рибка"
+     ],
+     "s": 0.02,
+     "en": "Rybka"
+    },
+    {
+     "c": "Deep Thought",
+     "a": [
+      "дип сот",
+      "дип тхот"
+     ],
+     "s": 0.012,
+     "en": "Deep Thought"
+    },
+    {
+     "c": "Shredder",
+     "a": [
+      "шреддер",
+      "шредер"
+     ],
+     "s": 0.008,
+     "en": "Shredder"
+    },
+    {
+     "c": "Chessmaster",
+     "a": [
+      "чессмастер",
+      "шахматный мастер"
+     ],
+     "s": 0.006,
+     "en": "Chessmaster"
+    },
+    {
+     "c": "GNU Chess",
+     "a": [
+      "гну чесс",
+      "gnuchess"
+     ],
+     "s": 0.005,
+     "en": "GNU Chess"
+    },
+    {
+     "c": "Crafty",
+     "a": [
+      "крафти",
+      "craftiy",
+      "craftyy"
+     ],
+     "s": 0.004,
+     "en": "Crafty"
+    },
+    {
+     "c": "Junior",
+     "a": [
+      "джуниор",
+      "deep junior"
+     ],
+     "s": 0.004,
+     "en": "Junior"
+    },
+    {
+     "c": "Hydra",
+     "a": [
+      "гидра",
+      "hydra chess"
+     ],
+     "s": 0.004,
+     "en": "Hydra"
+    },
+    {
+     "c": "Belle",
+     "a": [
+      "белль",
+      "белл",
+      "bell"
+     ],
+     "s": 0.0015,
+     "en": "Belle"
+    },
+    {
+     "c": "Sargon",
+     "a": [
+      "саргон"
+     ],
+     "s": 0.003,
+     "en": "Sargon"
+    },
+    {
+     "c": "Mephisto",
+     "a": [
+      "мефисто"
+     ],
+     "s": 0.0025,
+     "en": "Mephisto"
+    },
+    {
+     "c": "Fidelity Chess Challenger",
+     "a": [
+      "chess challenger",
+      "чесс челленджер",
+      "fidelity",
+      "fidelitiy chess challenger",
+      "fidelityy chess challenger"
+     ],
+     "s": 0.0025,
+     "en": "Fidelity Chess Challenger"
+    },
+    {
+     "c": "Fat Fritz",
+     "a": [
+      "фэт фриц"
+     ],
+     "s": 0.002,
+     "en": "Fat Fritz"
+    },
+    {
+     "c": "MuZero",
+     "a": [
+      "мюзеро",
+      "му зеро",
+      "mu zero"
+     ],
+     "s": 0.002,
+     "en": "MuZero"
+    },
+    {
+     "c": "Hiarcs",
+     "a": [
+      "хиарс"
+     ],
+     "s": 0.0012,
+     "en": "Hiarcs"
+    },
+    {
+     "c": "Critter",
+     "a": [
+      "критер"
+     ],
+     "s": 0.0008,
+     "en": "Critter"
+    },
+    {
+     "c": "Fruit",
+     "a": [
+      "фрут",
+      "фрукт"
+     ],
+     "s": 0.0008,
+     "en": "Fruit"
+    },
+    {
+     "c": "Glaurung",
+     "a": [
+      "глаурунг"
+     ],
+     "s": 0.0008,
+     "en": "Glaurung"
+    },
+    {
+     "c": "Toga II",
+     "a": [
+      "тога",
+      "toga",
+      "тога 2"
+     ],
+     "s": 0.0008,
+     "en": "Toga II"
+    },
+    {
+     "c": "Zappa",
+     "a": [
+      "заппа"
+     ],
+     "s": 0.0006,
+     "en": "Zappa"
+    },
+    {
+     "c": "Ruffian",
+     "a": [
+      "раффиан"
+     ],
+     "s": 0.0005,
+     "en": "Ruffian"
+    },
+    {
+     "c": "Naum",
+     "a": [
+      "наум"
+     ],
+     "s": 0.0006,
+     "en": "Naum"
+    },
+    {
+     "c": "Booot",
+     "a": [
+      "бут"
+     ],
+     "s": 0.0004,
+     "en": "Booot"
+    },
+    {
+     "c": "Arasan",
+     "a": [
+      "араcан"
+     ],
+     "s": 0.0004,
+     "en": "Arasan"
+    },
+    {
+     "c": "Ethereal",
+     "a": [
+      "этереал"
+     ],
+     "s": 0.0006,
+     "en": "Ethereal"
+    },
+    {
+     "c": "Berserk",
+     "a": [
+      "берсерк"
+     ],
+     "s": 0.0004,
+     "en": "Berserk"
+    },
+    {
+     "c": "RubiChess",
+     "a": [
+      "рубичесс"
+     ],
+     "s": 0.0003,
+     "en": "RubiChess"
+    },
+    {
+     "c": "Igel",
+     "a": [
+      "игель"
+     ],
+     "s": 0.0003,
+     "en": "Igel"
+    },
+    {
+     "c": "Seer",
+     "a": [
+      "сиир"
+     ],
+     "s": 0.0003,
+     "en": "Seer"
+    },
+    {
+     "c": "Torch",
+     "a": [
+      "торч"
+     ],
+     "s": 0.0004,
+     "en": "Torch"
+    },
+    {
+     "c": "Maia",
+     "a": [
+      "майя",
+      "maia chess"
+     ],
+     "s": 0.0008,
+     "en": "Maia"
+    },
+    {
+     "c": "Sunfish",
+     "a": [
+      "санфиш"
+     ],
+     "s": 0.0004,
+     "en": "Sunfish"
+    },
+    {
+     "c": "Kaissa",
+     "a": [
+      "каисса",
+      "caissa"
+     ],
+     "s": 0.0006,
+     "en": "Kaissa"
+    },
+    {
+     "c": "Mac Hack",
+     "a": [
+      "mac hack vi",
+      "мак хак",
+      "мак хак 6"
+     ],
+     "s": 0.0008,
+     "en": "Mac Hack"
+    },
+    {
+     "c": "Cray Blitz",
+     "a": [
+      "крей блиц"
+     ],
+     "s": 0.0004,
+     "en": "Cray Blitz"
+    },
+    {
+     "c": "HiTech",
+     "a": [
+      "хайтек",
+      "hi tech"
+     ],
+     "s": 0.0006,
+     "en": "HiTech"
+    },
+    {
+     "c": "ChipTest",
+     "a": [
+      "чиптест",
+      "chip test"
+     ],
+     "s": 0.0004,
+     "en": "ChipTest"
+    },
+    {
+     "c": "Turochamp",
+     "a": [
+      "турочамп",
+      "turing chess",
+      "машина тьюринга шахматы"
+     ],
+     "s": 0.0006,
+     "en": "Turochamp"
+    },
+    {
+     "c": "El Ajedrecista",
+     "a": [
+      "эль ахедресиста",
+      "ахедресиста",
+      "шахматный автомат торреса кеведо",
+      "ajedrecista"
+     ],
+     "s": 0.0003,
+     "en": "El Ajedrecista"
+    },
+    {
+     "c": "Los Alamos Chess",
+     "a": [
+      "лос аламос шахматы",
+      "лос-аламос",
+      "los alamos"
+     ],
+     "s": 0.0004,
+     "en": "Los Alamos Chess"
+    },
+    {
+     "c": "Chess 4.7",
+     "a": [
+      "chess 4",
+      "чесс 4",
+      "чесс 4.7",
+      "chess 4.x"
+     ],
+     "s": 0.0008,
+     "en": "Chess 4.7"
+    },
+    {
+     "c": "Chess Titans",
+     "a": [
+      "чесс титанс"
+     ],
+     "s": 0.0012,
+     "en": "Chess Titans"
+    },
+    {
+     "c": "Boris",
+     "a": [
+      "борис",
+      "boris chess computer"
+     ],
+     "s": 0.0004,
+     "en": "Boris"
+    },
+    {
+     "c": "Genius",
+     "a": [
+      "женюс",
+      "дженьюс",
+      "chess genius"
+     ],
+     "s": 0.0006,
+     "en": "Genius"
+    },
+    {
+     "c": "Rebel",
+     "a": [
+      "ребел"
+     ],
+     "s": 0.0006,
+     "en": "Rebel"
+    },
+    {
+     "c": "Dragon",
+     "a": [
+      "дракон",
+      "dragon by komodo"
+     ],
+     "s": 0.0008,
+     "en": "Dragon"
+    },
+    {
+     "c": "Ippolit",
+     "a": [
+      "иппо литт",
+      "ипполит"
+     ],
+     "s": 0.0003,
+     "en": "Ippolit"
+    },
+    {
+     "c": "Robbolito",
+     "a": [
+      "роббо лито"
+     ],
+     "s": 0.0003,
+     "en": "Robbolito"
+    },
+    {
+     "c": "Gull",
+     "a": [
+      "гулл"
+     ],
+     "s": 0.0003,
+     "en": "Gull"
+    },
+    {
+     "c": "Spike",
+     "a": [
+      "спайк"
+     ],
+     "s": 0.0003,
+     "en": "Spike"
+    },
+    {
+     "c": "Loop",
+     "a": [
+      "луп"
+     ],
+     "s": 0.0003,
+     "en": "Loop"
+    }
+   ],
+   "reject": [
+    "alphago",
+    "альфаго",
+    "chess.com",
+    "lichess",
+    "личесс",
+    "chessbase",
+    "магнус карлсен",
+    "каспаров",
+    "watson",
+    "chatgpt",
+    "magnus carlsen",
+    "kasparov",
+    "ватсон"
+   ],
+   "golden": {
+    "c": "Kaissa",
+    "why": "советская программа Kaissa выиграла первый чемпионат мира среди компьютеров в Стокгольме в 1974 году, выиграв все четыре партии"
+   },
+   "judgeHint": "Засчитывать шахматные программы и машины любой эпохи: современные движки (Stockfish, Leela Chess Zero), нейросетевые (AlphaZero, MuZero), исторические (Deep Blue, Kaissa, Belle) и карманные шахматные компьютеры (Fidelity Chess Challenger, Mephisto). Версии одного движка (Stockfish 16 и 17) считаются одним ответом, а Fritz и Deep Fritz тоже один. Сайты (chess.com, Lichess), шахматисты, базы партий (ChessBase) и универсальные чат-боты не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "alphago": "это программа для го, а не для шахмат",
+    "альфаго": "это программа для го, а не для шахмат",
+    "chess.com": "это сайт, а не шахматный движок",
+    "lichess": "это сайт, а не шахматный движок",
+    "личесс": "это сайт, а не шахматный движок",
+    "chessbase": "это база и оболочка, а не движок",
+    "магнус карлсен": "это шахматист, а не программа",
+    "каспаров": "это шахматист, а не программа",
+    "watson": "это не шахматная программа",
+    "chatgpt": "это не шахматный движок"
+   },
+   "en": {
+    "text": "Name a chess engine or chess computer",
+    "note": "A program or machine that plays chess, like Stockfish",
+    "hint": "Count chess programs and machines of any era: modern engines (Stockfish, Leela Chess Zero), neural ones (AlphaZero, MuZero), historical ones (Deep Blue, Kaissa, Belle) and handheld chess computers (Fidelity Chess Challenger, Mephisto). Versions of one engine (Stockfish 16 and 17) are one answer, and Fritz and Deep Fritz are one too. Websites (chess.com, Lichess), players, game databases (ChessBase) and general chatbots do not count. Russian and English names count the same.",
+    "golden": "the Soviet program Kaissa won the first world computer chess championship in Stockholm in 1974, winning all four games",
+    "rejectWhy": {
+     "alphago": "a Go program, not a chess one",
+     "chess.com": "a website, not a chess engine",
+     "lichess": "a website, not a chess engine",
+     "chessbase": "a database and interface, not an engine",
+     "magnus carlsen": "a player, not a program",
+     "kasparov": "a player, not a program",
+     "ватсон": "not a chess program",
+     "chatgpt": "not a chess engine"
+    }
+   }
+  },
+  {
+   "id": "i12r4",
+   "text": "Назовите инструмент для визуализации данных или BI",
+   "note": "Программа или библиотека, как Tableau",
+   "strip": [
+    "инструмент",
+    "библиотека",
+    "bi",
+    "би ай",
+    "программа",
+    "tool",
+    "library",
+    "software",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Tableau",
+     "a": [
+      "табло",
+      "тэбло",
+      "tableau public",
+      "tableau desktop"
+     ],
+     "s": 0.219,
+     "en": "Tableau"
+    },
+    {
+     "c": "Power BI",
+     "a": [
+      "повер би ай",
+      "пауэр би ай",
+      "пауэр би",
+      "power bi desktop",
+      "powerbi",
+      "повербиай",
+      "пауэрби"
+     ],
+     "s": 0.199,
+     "en": "Power BI"
+    },
+    {
+     "c": "Matplotlib",
+     "a": [
+      "матплотлиб",
+      "matplotlib pyplot",
+      "pyplot",
+      "мат плот либ"
+     ],
+     "s": 0.0798,
+     "en": "Matplotlib"
+    },
+    {
+     "c": "Grafana",
+     "a": [
+      "графана"
+     ],
+     "s": 0.0698,
+     "en": "Grafana"
+    },
+    {
+     "c": "Looker",
+     "a": [
+      "лукер",
+      "looker studio",
+      "лукер студио",
+      "google data studio",
+      "data studio",
+      "гугл дата студио"
+     ],
+     "s": 0.0498,
+     "en": "Looker"
+    },
+    {
+     "c": "Qlik",
+     "a": [
+      "клик",
+      "qlik sense",
+      "qlikview",
+      "куликвью",
+      "клик сенс"
+     ],
+     "s": 0.0299,
+     "en": "Qlik"
+    },
+    {
+     "c": "Metabase",
+     "a": [
+      "метабейс",
+      "метабаза"
+     ],
+     "s": 0.0299,
+     "en": "Metabase"
+    },
+    {
+     "c": "Plotly",
+     "a": [
+      "плотли",
+      "plotly dash",
+      "plotly express",
+      "plotliy",
+      "plotlyy"
+     ],
+     "s": 0.0299,
+     "en": "Plotly"
+    },
+    {
+     "c": "D3.js",
+     "a": [
+      "d3",
+      "д3",
+      "дэ три",
+      "d3 js",
+      "д3 жс"
+     ],
+     "s": 0.0399,
+     "en": "D3.js"
+    },
+    {
+     "c": "Seaborn",
+     "a": [
+      "сиборн",
+      "сибон"
+     ],
+     "s": 0.0299,
+     "en": "Seaborn"
+    },
+    {
+     "c": "Kibana",
+     "a": [
+      "кибана"
+     ],
+     "s": 0.0199,
+     "en": "Kibana"
+    },
+    {
+     "c": "Redash",
+     "a": [
+      "редаш"
+     ],
+     "s": 0.00598,
+     "en": "Redash"
+    },
+    {
+     "c": "Apache Superset",
+     "a": [
+      "superset",
+      "суперсет",
+      "апач суперсет"
+     ],
+     "s": 0.00199,
+     "en": "Apache Superset"
+    },
+    {
+     "c": "Yandex DataLens",
+     "a": [
+      "datalens",
+      "даталенс",
+      "яндекс даталенс",
+      "дата ленс",
+      "iandex datalens"
+     ],
+     "s": 0.00997,
+     "en": "Yandex DataLens"
+    },
+    {
+     "c": "Sisense",
+     "a": [
+      "сайсенс",
+      "сисенс"
+     ],
+     "s": 0.00399,
+     "en": "Sisense"
+    },
+    {
+     "c": "MicroStrategy",
+     "a": [
+      "майкростратеджи",
+      "микростратеджи",
+      "microstrategiy",
+      "microstrategyy"
+     ],
+     "s": 0.00399,
+     "en": "MicroStrategy"
+    },
+    {
+     "c": "SAP BusinessObjects",
+     "a": [
+      "business objects",
+      "businessobjects",
+      "бизнес объектс",
+      "сап бизнес обджектс"
+     ],
+     "s": 0.00399,
+     "en": "SAP BusinessObjects"
+    },
+    {
+     "c": "IBM Cognos",
+     "a": [
+      "cognos",
+      "когнос"
+     ],
+     "s": 0.00399,
+     "en": "IBM Cognos"
+    },
+    {
+     "c": "Domo",
+     "a": [
+      "домо"
+     ],
+     "s": 0.00299,
+     "en": "Domo"
+    },
+    {
+     "c": "ThoughtSpot",
+     "a": [
+      "тхотспот",
+      "сотспот"
+     ],
+     "s": 0.00299,
+     "en": "ThoughtSpot"
+    },
+    {
+     "c": "Spotfire",
+     "a": [
+      "спотфайр",
+      "tibco spotfire"
+     ],
+     "s": 0.00299,
+     "en": "Spotfire"
+    },
+    {
+     "c": "Zoho Analytics",
+     "a": [
+      "зохо аналитикс",
+      "zoho"
+     ],
+     "s": 0.00299,
+     "en": "Zoho Analytics"
+    },
+    {
+     "c": "Chart.js",
+     "a": [
+      "чартжс",
+      "чарт js"
+     ],
+     "s": 0.00798,
+     "en": "Chart.js"
+    },
+    {
+     "c": "Highcharts",
+     "a": [
+      "хайчартс"
+     ],
+     "s": 0.00598,
+     "en": "Highcharts"
+    },
+    {
+     "c": "ggplot2",
+     "a": [
+      "ggplot",
+      "джиджиплот",
+      "жж плот"
+     ],
+     "s": 0.012,
+     "en": "ggplot2"
+    },
+    {
+     "c": "Bokeh",
+     "a": [
+      "боке",
+      "бокех"
+     ],
+     "s": 0.00798,
+     "en": "Bokeh"
+    },
+    {
+     "c": "Altair",
+     "a": [
+      "альтаир"
+     ],
+     "s": 0.00399,
+     "en": "Altair"
+    },
+    {
+     "c": "Dash",
+     "a": [
+      "дэш"
+     ],
+     "s": 0.00299,
+     "en": "Dash"
+    },
+    {
+     "c": "Observable",
+     "a": [
+      "обзервабл",
+      "observable plot",
+      "observable framework"
+     ],
+     "s": 0.00199,
+     "en": "Observable"
+    },
+    {
+     "c": "Datawrapper",
+     "a": [
+      "датаврэппер"
+     ],
+     "s": 0.00199,
+     "en": "Datawrapper"
+    },
+    {
+     "c": "Flourish",
+     "a": [
+      "флориш"
+     ],
+     "s": 0.00199,
+     "en": "Flourish"
+    },
+    {
+     "c": "RAWGraphs",
+     "a": [
+      "raw graphs",
+      "рав графс"
+     ],
+     "s": 0.000997,
+     "en": "RAWGraphs"
+    },
+    {
+     "c": "Gephi",
+     "a": [
+      "гефи"
+     ],
+     "s": 0.0015,
+     "en": "Gephi"
+    },
+    {
+     "c": "Apache ECharts",
+     "a": [
+      "echarts",
+      "эчартс",
+      "e charts"
+     ],
+     "s": 0.00399,
+     "en": "Apache ECharts"
+    },
+    {
+     "c": "Vega-Lite",
+     "a": [
+      "vega",
+      "вега"
+     ],
+     "s": 0.0015,
+     "en": "Vega-Lite"
+    },
+    {
+     "c": "Lightdash",
+     "a": [
+      "лайтдэш"
+     ],
+     "s": 0.000798,
+     "en": "Lightdash"
+    },
+    {
+     "c": "Evidence",
+     "a": [
+      "evidence dev"
+     ],
+     "s": 0.000399,
+     "en": "Evidence"
+    },
+    {
+     "c": "Preset",
+     "a": [
+      "пресет"
+     ],
+     "s": 0.000598,
+     "en": "Preset"
+    },
+    {
+     "c": "Holistics",
+     "a": [
+      "холистикс"
+     ],
+     "s": 0.000399,
+     "en": "Holistics"
+    },
+    {
+     "c": "Amazon QuickSight",
+     "a": [
+      "quicksight",
+      "куиксайт",
+      "квиксайт"
+     ],
+     "s": 0.00399,
+     "en": "Amazon QuickSight"
+    },
+    {
+     "c": "Visiology",
+     "a": [
+      "визиолоджи",
+      "visiologiy",
+      "visiologyy"
+     ],
+     "s": 0.00199,
+     "en": "Visiology"
+    },
+    {
+     "c": "Luxms BI",
+     "a": [
+      "luxms",
+      "люксмс"
+     ],
+     "s": 0.000997,
+     "en": "Luxms BI"
+    },
+    {
+     "c": "Mode",
+     "a": [
+      "mode analytics"
+     ],
+     "s": 0.0012,
+     "en": "Mode"
+    },
+    {
+     "c": "Chartio",
+     "a": [
+      "чартио"
+     ],
+     "s": 0.000598,
+     "en": "Chartio"
+    },
+    {
+     "c": "Periscope Data",
+     "a": [
+      "periscope",
+      "перископ"
+     ],
+     "s": 0.000598,
+     "en": "Periscope Data"
+    },
+    {
+     "c": "Birst",
+     "a": [
+      "бёрст"
+     ],
+     "s": 0.000299,
+     "en": "Birst"
+    },
+    {
+     "c": "Pentaho",
+     "a": [
+      "пентахо"
+     ],
+     "s": 0.0012,
+     "en": "Pentaho"
+    },
+    {
+     "c": "JasperReports",
+     "a": [
+      "jasper",
+      "джаспер",
+      "jaspersoft"
+     ],
+     "s": 0.0012,
+     "en": "JasperReports"
+    },
+    {
+     "c": "BIRT",
+     "a": [
+      "бёрт"
+     ],
+     "s": 0.000399,
+     "en": "BIRT"
+    },
+    {
+     "c": "Infogram",
+     "a": [
+      "инфограм"
+     ],
+     "s": 0.000798,
+     "en": "Infogram"
+    },
+    {
+     "c": "Google Charts",
+     "a": [
+      "гугл чартс",
+      "google chart"
+     ],
+     "s": 0.00299,
+     "en": "Google Charts"
+    },
+    {
+     "c": "Recharts",
+     "a": [
+      "рэчартс",
+      "ричартс"
+     ],
+     "s": 0.000798,
+     "en": "Recharts"
+    },
+    {
+     "c": "Nivo",
+     "a": [
+      "нево",
+      "нивоу"
+     ],
+     "s": 0.000299,
+     "en": "Nivo"
+    },
+    {
+     "c": "FusionCharts",
+     "a": [
+      "фьюжн чартс"
+     ],
+     "s": 0.000798,
+     "en": "FusionCharts"
+    },
+    {
+     "c": "amCharts",
+     "a": [
+      "амчартс",
+      "am charts"
+     ],
+     "s": 0.000598,
+     "en": "amCharts"
+    },
+    {
+     "c": "Gnuplot",
+     "a": [
+      "гнуплот",
+      "gnu plot"
+     ],
+     "s": 0.00399,
+     "en": "Gnuplot"
+    },
+    {
+     "c": "Origin",
+     "a": [
+      "ориджин",
+      "originlab"
+     ],
+     "s": 0.000997,
+     "en": "Origin"
+    },
+    {
+     "c": "Plotnine",
+     "a": [
+      "плотнайн"
+     ],
+     "s": 0.000299,
+     "en": "Plotnine"
+    },
+    {
+     "c": "HoloViews",
+     "a": [
+      "холовьюс"
+     ],
+     "s": 0.000299,
+     "en": "HoloViews"
+    },
+    {
+     "c": "Shiny",
+     "a": [
+      "шайни",
+      "r shiny",
+      "shiniy",
+      "shinyy"
+     ],
+     "s": 0.00399,
+     "en": "Shiny"
+    },
+    {
+     "c": "Folium",
+     "a": [
+      "фолиум"
+     ],
+     "s": 0.000598,
+     "en": "Folium"
+    },
+    {
+     "c": "Kepler.gl",
+     "a": [
+      "kepler",
+      "кеплер",
+      "kepler gl"
+     ],
+     "s": 0.000598,
+     "en": "Kepler.gl"
+    }
+   ],
+   "reject": [
+    "excel",
+    "эксель",
+    "google sheets",
+    "pandas",
+    "jupyter",
+    "sql",
+    "python",
+    "canva",
+    "figma",
+    "powerpoint",
+    "splunk"
+   ],
+   "golden": {
+    "c": "Apache Superset",
+    "why": "его начали как хакатонный проект Максима Бошемена в Airbnb; тот же автор создал Apache Airflow"
+   },
+   "judgeHint": "Засчитывать программы, сервисы и библиотеки, главная задача которых построение графиков, дашбордов и отчётов: BI-системы (Tableau, Power BI, Qlik, Metabase), панели мониторинга (Grafana, Kibana) и библиотеки графиков (Matplotlib, D3.js, Plotly, ggplot2). Версии и редакции одного продукта (Tableau Public и Desktop; Looker и Looker Studio) считаются одним ответом. Табличные процессоры (Excel), библиотеки обработки данных (pandas), блокнотные среды (Jupyter), графические редакторы и языки не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "excel": "это табличный процессор, а не инструмент визуализации или BI",
+    "эксель": "это табличный процессор, а не инструмент визуализации или BI",
+    "google sheets": "это табличный процессор, а не инструмент визуализации или BI",
+    "pandas": "это библиотека обработки данных, а не визуализации",
+    "jupyter": "это среда блокнотов, а не инструмент визуализации",
+    "sql": "это язык запросов, а не инструмент визуализации",
+    "python": "это язык программирования, а не инструмент визуализации",
+    "canva": "это графический редактор, а не инструмент данных",
+    "figma": "это графический редактор, а не инструмент данных",
+    "powerpoint": "это редактор презентаций, а не инструмент данных",
+    "splunk": "это система журналов и поиска, а не инструмент визуализации"
+   },
+   "en": {
+    "text": "Name a data visualization or BI tool",
+    "note": "Software or library, like Tableau",
+    "hint": "Count software, services and libraries whose main job is charts, dashboards and reports: BI systems (Tableau, Power BI, Qlik, Metabase), monitoring panels (Grafana, Kibana) and chart libraries (Matplotlib, D3.js, Plotly, ggplot2). Versions and editions of one product (Tableau Public and Desktop; Looker and Looker Studio) are one answer. Spreadsheets (Excel), data-processing libraries (pandas), notebook environments (Jupyter), design editors and languages do not count. Russian and English names count the same.",
+    "golden": "it started as a hackathon project by Maxime Beauchemin at Airbnb; the same author created Apache Airflow",
+    "rejectWhy": {
+     "excel": "a spreadsheet, not a visualization or BI tool",
+     "google sheets": "a spreadsheet, not a visualization or BI tool",
+     "pandas": "a data-processing library, not a visualization one",
+     "jupyter": "a notebook environment, not a visualization tool",
+     "sql": "a query language, not a visualization tool",
+     "python": "a programming language, not a visualization tool",
+     "canva": "a graphic design editor, not a data tool",
+     "figma": "a design editor, not a data tool",
+     "powerpoint": "a slide editor, not a data tool",
+     "splunk": "a log search platform, not a visualization tool"
+    }
+   }
+  },
+  {
+   "id": "i12r5",
+   "text": "Назовите командную оболочку или терминал",
+   "note": "Как bash или Windows Terminal",
+   "strip": [
+    "оболочка",
+    "терминал",
+    "шелл",
+    "командная",
+    "shell",
+    "terminal",
+    "command line",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "bash",
+     "a": [
+      "баш",
+      "бэш",
+      "bourne again shell",
+      "git bash",
+      "баш шелл"
+     ],
+     "s": 0.242,
+     "en": "bash"
+    },
+    {
+     "c": "PowerShell",
+     "a": [
+      "павершелл",
+      "пауэршелл",
+      "powershell core",
+      "pwsh",
+      "повершелл"
+     ],
+     "s": 0.116,
+     "en": "PowerShell"
+    },
+    {
+     "c": "Windows Terminal",
+     "a": [
+      "виндовс терминал",
+      "windows terminal app"
+     ],
+     "s": 0.0968,
+     "en": "Windows Terminal"
+    },
+    {
+     "c": "cmd",
+     "a": [
+      "командная строка",
+      "cmd.exe",
+      "command prompt",
+      "ком промт",
+      "командная строка windows",
+      "cmd exe"
+     ],
+     "s": 0.0968,
+     "en": "cmd"
+    },
+    {
+     "c": "zsh",
+     "a": [
+      "зш",
+      "z shell",
+      "зет шелл",
+      "oh my zsh"
+     ],
+     "s": 0.0775,
+     "en": "zsh"
+    },
+    {
+     "c": "Terminal (macOS)",
+     "a": [
+      "терминал mac",
+      "terminal app",
+      "macos terminal",
+      "терминал macos"
+     ],
+     "s": 0.0387,
+     "en": "Terminal (macOS)"
+    },
+    {
+     "c": "iTerm2",
+     "a": [
+      "итерм",
+      "iterm",
+      "итерм2",
+      "айтерм",
+      "итерм 2"
+     ],
+     "s": 0.0387,
+     "en": "iTerm2"
+    },
+    {
+     "c": "fish",
+     "a": [
+      "фиш",
+      "friendly interactive shell"
+     ],
+     "s": 0.0242,
+     "en": "fish"
+    },
+    {
+     "c": "sh",
+     "a": [
+      "эс эйч",
+      "bourne shell",
+      "борн шелл"
+     ],
+     "s": 0.0194,
+     "en": "sh"
+    },
+    {
+     "c": "PuTTY",
+     "a": [
+      "патти",
+      "путти",
+      "пюти",
+      "puttiy",
+      "puttyy"
+     ],
+     "s": 0.0242,
+     "en": "PuTTY"
+    },
+    {
+     "c": "tmux",
+     "a": [
+      "тмукс",
+      "тмакс",
+      "т мукс"
+     ],
+     "s": 0.0194,
+     "en": "tmux"
+    },
+    {
+     "c": "Alacritty",
+     "a": [
+      "алакритти",
+      "алакрити",
+      "alacrittiy",
+      "alacrittyy"
+     ],
+     "s": 0.00968,
+     "en": "Alacritty"
+    },
+    {
+     "c": "kitty",
+     "a": [
+      "китти",
+      "kittiy",
+      "kittyy"
+     ],
+     "s": 0.00775,
+     "en": "kitty"
+    },
+    {
+     "c": "GNOME Terminal",
+     "a": [
+      "гном терминал"
+     ],
+     "s": 0.00775,
+     "en": "GNOME Terminal"
+    },
+    {
+     "c": "Konsole",
+     "a": [
+      "консоль kde",
+      "konsole kde"
+     ],
+     "s": 0.00581,
+     "en": "Konsole"
+    },
+    {
+     "c": "xterm",
+     "a": [
+      "икс терм"
+     ],
+     "s": 0.00581,
+     "en": "xterm"
+    },
+    {
+     "c": "Warp",
+     "a": [
+      "уорп",
+      "warp terminal"
+     ],
+     "s": 0.00775,
+     "en": "Warp"
+    },
+    {
+     "c": "Hyper",
+     "a": [
+      "хайпер"
+     ],
+     "s": 0.00387,
+     "en": "Hyper"
+    },
+    {
+     "c": "Cygwin",
+     "a": [
+      "сигвин",
+      "цигвин"
+     ],
+     "s": 0.00581,
+     "en": "Cygwin"
+    },
+    {
+     "c": "tcsh",
+     "a": [
+      "ти си эс",
+      "tc shell"
+     ],
+     "s": 0.0029,
+     "en": "tcsh"
+    },
+    {
+     "c": "csh",
+     "a": [
+      "си шелл",
+      "c shell",
+      "си эс эйч"
+     ],
+     "s": 0.00581,
+     "en": "csh"
+    },
+    {
+     "c": "ksh",
+     "a": [
+      "korn shell",
+      "корн шелл",
+      "кш"
+     ],
+     "s": 0.00581,
+     "en": "ksh"
+    },
+    {
+     "c": "Nushell",
+     "a": [
+      "nu",
+      "нушелл",
+      "nu shell",
+      "ню шелл"
+     ],
+     "s": 0.00581,
+     "en": "Nushell"
+    },
+    {
+     "c": "Terminator",
+     "a": [
+      "терминатор"
+     ],
+     "s": 0.00387,
+     "en": "Terminator"
+    },
+    {
+     "c": "Tilix",
+     "a": [
+      "тиликс"
+     ],
+     "s": 0.00194,
+     "en": "Tilix"
+    },
+    {
+     "c": "Guake",
+     "a": [
+      "гуак"
+     ],
+     "s": 0.00194,
+     "en": "Guake"
+    },
+    {
+     "c": "Yakuake",
+     "a": [
+      "якуаке",
+      "iakuake"
+     ],
+     "s": 0.00116,
+     "en": "Yakuake"
+    },
+    {
+     "c": "ConEmu",
+     "a": [
+      "конэму"
+     ],
+     "s": 0.00581,
+     "en": "ConEmu"
+    },
+    {
+     "c": "Cmder",
+     "a": [
+      "кмдер"
+     ],
+     "s": 0.00387,
+     "en": "Cmder"
+    },
+    {
+     "c": "MobaXterm",
+     "a": [
+      "мобаксерм",
+      "мобаикстерм"
+     ],
+     "s": 0.00387,
+     "en": "MobaXterm"
+    },
+    {
+     "c": "Termius",
+     "a": [
+      "термиус"
+     ],
+     "s": 0.0029,
+     "en": "Termius"
+    },
+    {
+     "c": "SecureCRT",
+     "a": [
+      "secure crt",
+      "секьюр crt"
+     ],
+     "s": 0.00145,
+     "en": "SecureCRT"
+    },
+    {
+     "c": "rxvt",
+     "a": [
+      "rxvt-unicode",
+      "urxvt"
+     ],
+     "s": 0.00194,
+     "en": "rxvt"
+    },
+    {
+     "c": "WezTerm",
+     "a": [
+      "wez term",
+      "везтерм"
+     ],
+     "s": 0.00145,
+     "en": "WezTerm"
+    },
+    {
+     "c": "Ghostty",
+     "a": [
+      "гостти",
+      "ghosttiy",
+      "ghosttyy"
+     ],
+     "s": 0.00194,
+     "en": "Ghostty"
+    },
+    {
+     "c": "Elvish",
+     "a": [
+      "элвиш"
+     ],
+     "s": 0.00116,
+     "en": "Elvish"
+    },
+    {
+     "c": "xonsh",
+     "a": [
+      "ксонш",
+      "иксонш"
+     ],
+     "s": 0.00194,
+     "en": "xonsh"
+    },
+    {
+     "c": "Oils",
+     "a": [
+      "oil shell",
+      "oilshell",
+      "ysh"
+     ],
+     "s": 0.000775,
+     "en": "Oils"
+    },
+    {
+     "c": "dash",
+     "a": [
+      "дэш",
+      "debian almquist shell"
+     ],
+     "s": 0.0029,
+     "en": "dash"
+    },
+    {
+     "c": "Almquist shell",
+     "a": [
+      "ash",
+      "ащ",
+      "ash shell",
+      "busybox ash"
+     ],
+     "s": 0.00116,
+     "en": "Almquist shell"
+    },
+    {
+     "c": "Eshell",
+     "a": [
+      "эшелл",
+      "emacs shell"
+     ],
+     "s": 0.000775,
+     "en": "Eshell"
+    },
+    {
+     "c": "COMMAND.COM",
+     "a": [
+      "command com",
+      "командком"
+     ],
+     "s": 0.00145,
+     "en": "COMMAND.COM"
+    },
+    {
+     "c": "Thompson shell",
+     "a": [
+      "thompson",
+      "томпсон",
+      "шелл томпсона",
+      "оболочка томпсона"
+     ],
+     "s": 0.000484,
+     "en": "Thompson shell"
+    },
+    {
+     "c": "GNU Screen",
+     "a": [
+      "screen",
+      "скрин"
+     ],
+     "s": 0.00387,
+     "en": "GNU Screen"
+    },
+    {
+     "c": "Cool Retro Term",
+     "a": [
+      "cool retro",
+      "крутой ретро терминал"
+     ],
+     "s": 0.00116,
+     "en": "Cool Retro Term"
+    },
+    {
+     "c": "Termux",
+     "a": [
+      "термукс"
+     ],
+     "s": 0.00581,
+     "en": "Termux"
+    },
+    {
+     "c": "Zellij",
+     "a": [
+      "зеллидж"
+     ],
+     "s": 0.000775,
+     "en": "Zellij"
+    },
+    {
+     "c": "Tabby",
+     "a": [
+      "табби",
+      "tabbiy",
+      "tabbyy"
+     ],
+     "s": 0.00145,
+     "en": "Tabby"
+    },
+    {
+     "c": "Wave Terminal",
+     "a": [
+      "wave",
+      "wave term"
+     ],
+     "s": 0.000387,
+     "en": "Wave Terminal"
+    },
+    {
+     "c": "Rio",
+     "a": [
+      "рио",
+      "rio terminal"
+     ],
+     "s": 0.00029,
+     "en": "Rio"
+    },
+    {
+     "c": "foot",
+     "a": [
+      "фут"
+     ],
+     "s": 0.00029,
+     "en": "foot"
+    },
+    {
+     "c": "st",
+     "a": [
+      "simple terminal",
+      "suckless terminal"
+     ],
+     "s": 0.000387,
+     "en": "st"
+    },
+    {
+     "c": "Terminology",
+     "a": [
+      "терминолоджи",
+      "terminologiy",
+      "terminologyy"
+     ],
+     "s": 0.00029,
+     "en": "Terminology"
+    },
+    {
+     "c": "Fluent Terminal",
+     "a": [
+      "флуент терминал"
+     ],
+     "s": 0.000387,
+     "en": "Fluent Terminal"
+    },
+    {
+     "c": "Windows Console Host",
+     "a": [
+      "conhost",
+      "conhost.exe",
+      "консольный хост",
+      "conhost exe"
+     ],
+     "s": 0.00116,
+     "en": "Windows Console Host"
+    },
+    {
+     "c": "Ion shell",
+     "a": [
+      "ion"
+     ],
+     "s": 0.00029,
+     "en": "Ion shell"
+    },
+    {
+     "c": "Kermit",
+     "a": [
+      "кермит",
+      "c-kermit"
+     ],
+     "s": 0.000581,
+     "en": "Kermit"
+    },
+    {
+     "c": "HyperTerminal",
+     "a": [
+      "гипертерминал",
+      "hyperterminal windows"
+     ],
+     "s": 0.00116,
+     "en": "HyperTerminal"
+    },
+    {
+     "c": "Mintty",
+     "a": [
+      "минтти",
+      "minttiy",
+      "minttyy"
+     ],
+     "s": 0.000387,
+     "en": "Mintty"
+    }
+   ],
+   "reject": [
+    "linux",
+    "ubuntu",
+    "python",
+    "vim",
+    "vscode",
+    "ssh",
+    "docker",
+    "git",
+    "консоль",
+    "терминал",
+    "console",
+    "terminal"
+   ],
+   "golden": {
+    "c": "Thompson shell",
+    "why": "её написал Кен Томпсон для первой версии Unix в 1971 году; даже команда goto в ней была внешней программой, а подстановка масок файлов тоже делалась отдельной командой glob"
+   },
+   "judgeHint": "Засчитывать командные оболочки (bash, zsh, fish, PowerShell, cmd), эмуляторы терминала (iTerm2, Alacritty, Windows Terminal, PuTTY) и мультиплексоры (tmux, GNU Screen). Версии одной оболочки (bash 5) считаются одним ответом; Git Bash засчитывается вместе с bash. Операционные системы, редакторы, протоколы (SSH), языки и инструменты вроде Docker и Git не засчитывать; общие слова «консоль» и «терминал» тоже. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "linux": "это операционная система, а не оболочка и не терминал",
+    "ubuntu": "это дистрибутив, а не оболочка и не терминал",
+    "python": "это язык программирования, а не оболочка",
+    "vim": "это редактор, а не оболочка",
+    "vscode": "это редактор, а не терминал",
+    "ssh": "это протокол, а не оболочка и не терминал",
+    "docker": "это платформа контейнеров, а не оболочка",
+    "git": "это система контроля версий, а не оболочка",
+    "консоль": "нужно назвать конкретную программу",
+    "терминал": "нужно назвать конкретную программу"
+   },
+   "en": {
+    "text": "Name a command-line shell or terminal app",
+    "note": "Like bash or Windows Terminal",
+    "hint": "Count command-line shells (bash, zsh, fish, PowerShell, cmd), terminal emulators (iTerm2, Alacritty, Windows Terminal, PuTTY) and multiplexers (tmux, GNU Screen). Versions of one shell (bash 5) are one answer; Git Bash counts together with bash. Operating systems, editors, protocols (SSH), languages and tools like Docker and Git do not count, nor do the bare words console and terminal. Russian and English names count the same.",
+    "golden": "Ken Thompson wrote it for the first version of Unix in 1971; even its goto was an external program, and file-name globbing was done by a separate glob command",
+    "rejectWhy": {
+     "linux": "an operating system, not a shell or terminal",
+     "ubuntu": "a distribution, not a shell or terminal",
+     "python": "a programming language, not a shell",
+     "vim": "an editor, not a shell",
+     "vscode": "an editor, not a terminal",
+     "ssh": "a protocol, not a shell or terminal",
+     "docker": "a container platform, not a shell",
+     "git": "a version control system, not a shell",
+     "console": "name a specific program",
+     "terminal": "name a specific program"
+    }
+   }
+  },
+  {
+   "id": "i12r6",
+   "text": "Назовите компанию, которую купили Google, Apple, Microsoft, Amazon или Meta",
+   "note": "Завершённая сделка, как YouTube",
+   "strip": [
+    "компания",
+    "стартап",
+    "купленная",
+    "company",
+    "startup",
+    "acquired",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "YouTube",
+     "a": [
+      "ютуб",
+      "you tube",
+      "ютьюб",
+      "eutube"
+     ],
+     "s": 0.22,
+     "en": "YouTube"
+    },
+    {
+     "c": "Instagram",
+     "a": [
+      "инстаграм",
+      "инста",
+      "инстаграмм",
+      "insta"
+     ],
+     "s": 0.1054,
+     "en": "Instagram"
+    },
+    {
+     "c": "WhatsApp",
+     "a": [
+      "ватсап",
+      "вацап",
+      "воцап",
+      "ватсапп",
+      "whats app"
+     ],
+     "s": 0.062,
+     "en": "WhatsApp"
+    },
+    {
+     "c": "GitHub",
+     "a": [
+      "гитхаб",
+      "гит хаб",
+      "git hub"
+     ],
+     "s": 0.0496,
+     "en": "GitHub"
+    },
+    {
+     "c": "LinkedIn",
+     "a": [
+      "линкедин",
+      "линкед ин",
+      "linked in"
+     ],
+     "s": 0.0372,
+     "en": "LinkedIn"
+    },
+    {
+     "c": "Skype",
+     "a": [
+      "скайп"
+     ],
+     "s": 0.0248,
+     "en": "Skype"
+    },
+    {
+     "c": "DeepMind",
+     "a": [
+      "дипмайнд",
+      "дип майнд",
+      "deep mind"
+     ],
+     "s": 0.0248,
+     "en": "DeepMind"
+    },
+    {
+     "c": "Android",
+     "a": [
+      "андроид",
+      "android inc"
+     ],
+     "s": 0.0248,
+     "en": "Android"
+    },
+    {
+     "c": "Twitch",
+     "a": [
+      "твич"
+     ],
+     "s": 0.0186,
+     "en": "Twitch"
+    },
+    {
+     "c": "Oculus",
+     "a": [
+      "окулус",
+      "oculus vr"
+     ],
+     "s": 0.0186,
+     "en": "Oculus"
+    },
+    {
+     "c": "Mojang",
+     "a": [
+      "моджанг",
+      "minecraft",
+      "майнкрафт"
+     ],
+     "s": 0.0186,
+     "en": "Mojang"
+    },
+    {
+     "c": "Beats",
+     "a": [
+      "битс",
+      "beats electronics",
+      "beats by dre"
+     ],
+     "s": 0.0186,
+     "en": "Beats"
+    },
+    {
+     "c": "Nest",
+     "a": [
+      "нест",
+      "nest labs"
+     ],
+     "s": 0.0124,
+     "en": "Nest"
+    },
+    {
+     "c": "Fitbit",
+     "a": [
+      "фитбит"
+     ],
+     "s": 0.0124,
+     "en": "Fitbit"
+    },
+    {
+     "c": "Waze",
+     "a": [
+      "вейз",
+      "уэйз"
+     ],
+     "s": 0.0124,
+     "en": "Waze"
+    },
+    {
+     "c": "Whole Foods",
+     "a": [
+      "whole foods market",
+      "хол фудс"
+     ],
+     "s": 0.0124,
+     "en": "Whole Foods"
+    },
+    {
+     "c": "Activision Blizzard",
+     "a": [
+      "activision",
+      "blizzard",
+      "активижн",
+      "близзард",
+      "активижн близзард"
+     ],
+     "s": 0.0124,
+     "en": "Activision Blizzard"
+    },
+    {
+     "c": "ZeniMax",
+     "a": [
+      "zenimax media",
+      "bethesda",
+      "бетесда",
+      "зенимакс"
+     ],
+     "s": 0.0093,
+     "en": "ZeniMax"
+    },
+    {
+     "c": "Motorola Mobility",
+     "a": [
+      "motorola",
+      "моторола",
+      "моторола мобилити",
+      "motorola mobilitiy",
+      "motorola mobilityy"
+     ],
+     "s": 0.0093,
+     "en": "Motorola Mobility"
+    },
+    {
+     "c": "Nokia",
+     "a": [
+      "нокиа",
+      "nokia devices",
+      "нокиа девайсес"
+     ],
+     "s": 0.00744,
+     "en": "Nokia"
+    },
+    {
+     "c": "Mandiant",
+     "a": [
+      "мандиант"
+     ],
+     "s": 0.0062,
+     "en": "Mandiant"
+    },
+    {
+     "c": "Shazam",
+     "a": [
+      "шазам"
+     ],
+     "s": 0.0062,
+     "en": "Shazam"
+    },
+    {
+     "c": "Siri",
+     "a": [
+      "сири"
+     ],
+     "s": 0.0062,
+     "en": "Siri"
+    },
+    {
+     "c": "NeXT",
+     "a": [
+      "некст",
+      "next computer"
+     ],
+     "s": 0.00372,
+     "en": "NeXT"
+    },
+    {
+     "c": "Zappos",
+     "a": [
+      "заппос"
+     ],
+     "s": 0.00496,
+     "en": "Zappos"
+    },
+    {
+     "c": "Audible",
+     "a": [
+      "аудибл"
+     ],
+     "s": 0.00496,
+     "en": "Audible"
+    },
+    {
+     "c": "IMDb",
+     "a": [
+      "имдб",
+      "imdb.com",
+      "imdb com"
+     ],
+     "s": 0.00496,
+     "en": "IMDb"
+    },
+    {
+     "c": "Ring",
+     "a": [
+      "ринг",
+      "ring doorbell"
+     ],
+     "s": 0.00496,
+     "en": "Ring"
+    },
+    {
+     "c": "MGM",
+     "a": [
+      "mgm studios",
+      "metro goldwyn mayer",
+      "мгм"
+     ],
+     "s": 0.0062,
+     "en": "MGM"
+    },
+    {
+     "c": "Kaggle",
+     "a": [
+      "кэггл",
+      "каггл"
+     ],
+     "s": 0.00496,
+     "en": "Kaggle"
+    },
+    {
+     "c": "Giphy",
+     "a": [
+      "гифи",
+      "giphiy",
+      "giphyy"
+     ],
+     "s": 0.0062,
+     "en": "Giphy"
+    },
+    {
+     "c": "Goodreads",
+     "a": [
+      "гудридс"
+     ],
+     "s": 0.00372,
+     "en": "Goodreads"
+    },
+    {
+     "c": "DoubleClick",
+     "a": [
+      "дабл клик",
+      "доубл клик",
+      "double click"
+     ],
+     "s": 0.00372,
+     "en": "DoubleClick"
+    },
+    {
+     "c": "Picasa",
+     "a": [
+      "пикаса"
+     ],
+     "s": 0.00248,
+     "en": "Picasa"
+    },
+    {
+     "c": "Blogger",
+     "a": [
+      "блоггер",
+      "blogger.com",
+      "блогспот",
+      "blogger com",
+      "blogspot"
+     ],
+     "s": 0.00248,
+     "en": "Blogger"
+    },
+    {
+     "c": "Hotmail",
+     "a": [
+      "хотмейл",
+      "hotmail.com",
+      "hotmail com"
+     ],
+     "s": 0.00496,
+     "en": "Hotmail"
+    },
+    {
+     "c": "Yammer",
+     "a": [
+      "ямер",
+      "яммер",
+      "iammer"
+     ],
+     "s": 0.00248,
+     "en": "Yammer"
+    },
+    {
+     "c": "Xamarin",
+     "a": [
+      "ксамарин"
+     ],
+     "s": 0.00248,
+     "en": "Xamarin"
+    },
+    {
+     "c": "Nuance",
+     "a": [
+      "нюанс",
+      "нуанс",
+      "nuance communications"
+     ],
+     "s": 0.00372,
+     "en": "Nuance"
+    },
+    {
+     "c": "Dark Sky",
+     "a": [
+      "дарк скай",
+      "dark sky weather",
+      "dark skiy",
+      "dark skyy"
+     ],
+     "s": 0.00248,
+     "en": "Dark Sky"
+    },
+    {
+     "c": "PrimeSense",
+     "a": [
+      "праймсенс",
+      "prime sense"
+     ],
+     "s": 0.00186,
+     "en": "PrimeSense"
+    },
+    {
+     "c": "Texture",
+     "a": [
+      "текстчур"
+     ],
+     "s": 0.000744,
+     "en": "Texture"
+    },
+    {
+     "c": "Anobit",
+     "a": [
+      "анобит"
+     ],
+     "s": 0.000496,
+     "en": "Anobit"
+    },
+    {
+     "c": "P.A. Semi",
+     "a": [
+      "па семи",
+      "p a semi"
+     ],
+     "s": 0.00186,
+     "en": "P.A. Semi"
+    },
+    {
+     "c": "Beluga",
+     "a": [
+      "белуга"
+     ],
+     "s": 0.000496,
+     "en": "Beluga"
+    },
+    {
+     "c": "Onavo",
+     "a": [
+      "онаво"
+     ],
+     "s": 0.00093,
+     "en": "Onavo"
+    },
+    {
+     "c": "Kustomer",
+     "a": [
+      "кастомер"
+     ],
+     "s": 0.00062,
+     "en": "Kustomer"
+    },
+    {
+     "c": "CTRL-labs",
+     "a": [
+      "контрол лабс"
+     ],
+     "s": 0.000744,
+     "en": "CTRL-labs"
+    },
+    {
+     "c": "Parse",
+     "a": [
+      "парс"
+     ],
+     "s": 0.00124,
+     "en": "Parse"
+    },
+    {
+     "c": "LiveRail",
+     "a": [
+      "лайврейл"
+     ],
+     "s": 0.000496,
+     "en": "LiveRail"
+    },
+    {
+     "c": "Face.com",
+     "a": [
+      "face com",
+      "фейс.ком"
+     ],
+     "s": 0.000496,
+     "en": "Face.com"
+    },
+    {
+     "c": "Mapillary",
+     "a": [
+      "мапиллари",
+      "mapillariy",
+      "mapillaryy"
+     ],
+     "s": 0.000744,
+     "en": "Mapillary"
+    },
+    {
+     "c": "Keyhole",
+     "a": [
+      "кейхол",
+      "google earth",
+      "гугл эрс"
+     ],
+     "s": 0.00155,
+     "en": "Keyhole"
+    },
+    {
+     "c": "Applied Semantics",
+     "a": [
+      "апплайд семантикс"
+     ],
+     "s": 0.000496,
+     "en": "Applied Semantics"
+    },
+    {
+     "c": "ITA Software",
+     "a": [
+      "ita",
+      "ита софтвер"
+     ],
+     "s": 0.000744,
+     "en": "ITA Software"
+    },
+    {
+     "c": "Zagat",
+     "a": [
+      "загат"
+     ],
+     "s": 0.00093,
+     "en": "Zagat"
+    },
+    {
+     "c": "Titan Aerospace",
+     "a": [
+      "титан аэроспейс"
+     ],
+     "s": 0.000496,
+     "en": "Titan Aerospace"
+    },
+    {
+     "c": "Looker",
+     "a": [
+      "лукер"
+     ],
+     "s": 0.00248,
+     "en": "Looker"
+    },
+    {
+     "c": "Quidsi",
+     "a": [
+      "diapers.com",
+      "diapers com"
+     ],
+     "s": 0.000496,
+     "en": "Quidsi"
+    },
+    {
+     "c": "Woot",
+     "a": [
+      "вут"
+     ],
+     "s": 0.00093,
+     "en": "Woot"
+    },
+    {
+     "c": "Kiva Systems",
+     "a": [
+      "kiva",
+      "кива"
+     ],
+     "s": 0.00186,
+     "en": "Kiva Systems"
+    },
+    {
+     "c": "Annapurna Labs",
+     "a": [
+      "annapurna",
+      "аннапурна"
+     ],
+     "s": 0.00093,
+     "en": "Annapurna Labs"
+    },
+    {
+     "c": "Zoox",
+     "a": [
+      "зокс"
+     ],
+     "s": 0.00155,
+     "en": "Zoox"
+    },
+    {
+     "c": "Eero",
+     "a": [
+      "ееро",
+      "иро"
+     ],
+     "s": 0.00093,
+     "en": "Eero"
+    },
+    {
+     "c": "PillPack",
+     "a": [
+      "пиллпак"
+     ],
+     "s": 0.00093,
+     "en": "PillPack"
+    },
+    {
+     "c": "Souq",
+     "a": [
+      "сук",
+      "souq.com",
+      "souq com"
+     ],
+     "s": 0.000496,
+     "en": "Souq"
+    },
+    {
+     "c": "Wickr",
+     "a": [
+      "викр"
+     ],
+     "s": 0.000248,
+     "en": "Wickr"
+    },
+    {
+     "c": "ComiXology",
+     "a": [
+      "комиксология",
+      "comixologiy",
+      "comixologyy"
+     ],
+     "s": 0.000744,
+     "en": "ComiXology"
+    },
+    {
+     "c": "Workflow",
+     "a": [
+      "воркфлоу"
+     ],
+     "s": 0.00062,
+     "en": "Workflow"
+    },
+    {
+     "c": "Turi",
+     "a": [
+      "тури"
+     ],
+     "s": 0.000248,
+     "en": "Turi"
+    },
+    {
+     "c": "Pixelmator",
+     "a": [
+      "пикселматор"
+     ],
+     "s": 0.000496,
+     "en": "Pixelmator"
+    },
+    {
+     "c": "Emagic",
+     "a": [
+      "эмаджик"
+     ],
+     "s": 0.000372,
+     "en": "Emagic"
+    },
+    {
+     "c": "Metaio",
+     "a": [
+      "метайо"
+     ],
+     "s": 0.000248,
+     "en": "Metaio"
+    },
+    {
+     "c": "npm",
+     "a": [
+      "нпм"
+     ],
+     "s": 0.00186,
+     "en": "npm"
+    }
+   ],
+   "reject": [
+    "tesla",
+    "тесла",
+    "openai",
+    "twitter",
+    "твиттер",
+    "tiktok",
+    "slack",
+    "figma",
+    "arm",
+    "netflix"
+   ],
+   "golden": {
+    "c": "Anobit",
+    "why": "израильская компания, делавшая контроллеры флеш-памяти; Apple купила её в 2012 году, а цену не раскрыли: по сообщению Bloomberg, около 390 миллионов долларов"
+   },
+   "judgeHint": "Засчитывать компании и продукты, которые были куплены одной из пяти названных компаний (Google/Alphabet, Apple, Microsoft, Amazon, Meta/Facebook) и сделка завершилась. Подойдёт название самой компании или её главного продукта (Mojang или Minecraft, Beats). Сорванные сделки (Arm, Figma), покупки другими компаниями (Slack, Twitter) и собственные продукты пяти компаний (Gmail, iPhone) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "tesla": "её никто из названных пяти компаний не покупал",
+    "тесла": "её никто из названных пяти компаний не покупал",
+    "openai": "её не покупала ни одна из пяти компаний",
+    "twitter": "её купил не один из пяти названных, а другой покупатель",
+    "твиттер": "её купил не один из пяти названных, а другой покупатель",
+    "tiktok": "её не покупала ни одна из пяти компаний",
+    "slack": "её купила Salesforce, а не одна из пяти компаний",
+    "figma": "сделку не завершили",
+    "arm": "сделку не завершили",
+    "netflix": "её не покупала ни одна из пяти компаний"
+   },
+   "en": {
+    "text": "Name a company bought by Google, Apple, Microsoft, Amazon or Meta",
+    "note": "A completed acquisition, like YouTube",
+    "hint": "Count companies and products that were bought by one of the five named companies (Google/Alphabet, Apple, Microsoft, Amazon, Meta/Facebook) in a completed deal. The name of the company itself or of its main product works (Mojang or Minecraft, Beats). Collapsed deals (Arm, Figma), purchases by other companies (Slack, Twitter) and the five companies' own products (Gmail, iPhone) do not count. Russian and English names count the same.",
+    "golden": "an Israeli maker of flash memory controllers; Apple bought it in 2012 and never disclosed the price: Bloomberg reported about $390 million",
+    "rejectWhy": {
+     "tesla": "none of the five named companies bought it",
+     "openai": "none of the five companies bought it",
+     "twitter": "bought by a buyer outside the five named",
+     "tiktok": "none of the five companies bought it",
+     "slack": "bought by Salesforce, not one of the five",
+     "figma": "the deal was never completed",
+     "arm": "the deal was never completed",
+     "netflix": "none of the five companies bought it"
+    }
+   }
+  },
+  {
+   "id": "i12r7",
+   "text": "Назовите единицу измерения информации",
+   "note": "Как байт или гигабайт",
+   "strip": [
+    "единица",
+    "единица измерения",
+    "единица информации",
+    "unit",
+    "unit of information",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Байт",
+     "a": [
+      "byte",
+      "байты",
+      "б",
+      "bytes",
+      "bayt"
+     ],
+     "s": 0.22,
+     "en": "Byte"
+    },
+    {
+     "c": "Гигабайт",
+     "a": [
+      "gigabyte",
+      "гб",
+      "гигабайты",
+      "гиг",
+      "гигов",
+      "gb",
+      "gig",
+      "gigabytes",
+      "gigabayt"
+     ],
+     "s": 0.17,
+     "en": "Gigabyte"
+    },
+    {
+     "c": "Мегабайт",
+     "a": [
+      "megabyte",
+      "мб",
+      "мегабайты",
+      "мег",
+      "mb",
+      "megabytes",
+      "megabayt"
+     ],
+     "s": 0.12,
+     "en": "Megabyte"
+    },
+    {
+     "c": "Килобайт",
+     "a": [
+      "kilobyte",
+      "кб",
+      "килобайты",
+      "kb",
+      "kilobytes",
+      "kilobayt"
+     ],
+     "s": 0.09,
+     "en": "Kilobyte"
+    },
+    {
+     "c": "Терабайт",
+     "a": [
+      "terabyte",
+      "тб",
+      "терабайты",
+      "tb",
+      "terabytes",
+      "terabayt"
+     ],
+     "s": 0.09,
+     "en": "Terabyte"
+    },
+    {
+     "c": "Бит",
+     "a": [
+      "bit",
+      "биты",
+      "bits"
+     ],
+     "s": 0.07,
+     "en": "Bit"
+    },
+    {
+     "c": "Петабайт",
+     "a": [
+      "petabyte",
+      "пб",
+      "pb",
+      "petabayt"
+     ],
+     "s": 0.025,
+     "en": "Petabyte"
+    },
+    {
+     "c": "Экзабайт",
+     "a": [
+      "exabyte",
+      "эб",
+      "eb",
+      "ekzabayt"
+     ],
+     "s": 0.012,
+     "en": "Exabyte"
+    },
+    {
+     "c": "Зеттабайт",
+     "a": [
+      "zettabyte",
+      "зб",
+      "zb",
+      "зетабайт",
+      "zetabyte",
+      "zettabayt"
+     ],
+     "s": 0.008,
+     "en": "Zettabyte"
+    },
+    {
+     "c": "Йоттабайт",
+     "a": [
+      "yottabyte",
+      "йб",
+      "yb",
+      "йотабайт",
+      "yotabyte",
+      "yottabayt",
+      "ettabayt",
+      "ettabyte"
+     ],
+     "s": 0.006,
+     "en": "Yottabyte"
+    },
+    {
+     "c": "Ниббл",
+     "a": [
+      "nibble",
+      "нибл",
+      "полубайт",
+      "тетрада",
+      "nybble",
+      "half byte",
+      "nibbl"
+     ],
+     "s": 0.01,
+     "en": "Nibble"
+    },
+    {
+     "c": "Слово",
+     "a": [
+      "word",
+      "машинное слово",
+      "machine word",
+      "slovo"
+     ],
+     "s": 0.006,
+     "en": "Word"
+    },
+    {
+     "c": "Гибибайт",
+     "a": [
+      "gibibyte",
+      "гибибайты",
+      "gib",
+      "gibibayt"
+     ],
+     "s": 0.007,
+     "en": "Gibibyte"
+    },
+    {
+     "c": "Мебибайт",
+     "a": [
+      "mebibyte",
+      "мебибайты",
+      "mib",
+      "mebibayt"
+     ],
+     "s": 0.007,
+     "en": "Mebibyte"
+    },
+    {
+     "c": "Кибибайт",
+     "a": [
+      "kibibyte",
+      "кибибайты",
+      "kib",
+      "kibibayt"
+     ],
+     "s": 0.007,
+     "en": "Kibibyte"
+    },
+    {
+     "c": "Тебибайт",
+     "a": [
+      "tebibyte",
+      "тебибайты",
+      "tib",
+      "tebibayt"
+     ],
+     "s": 0.004,
+     "en": "Tebibyte"
+    },
+    {
+     "c": "Пебибайт",
+     "a": [
+      "pebibyte",
+      "pib",
+      "pebibayt"
+     ],
+     "s": 0.0015,
+     "en": "Pebibyte"
+    },
+    {
+     "c": "Эксбибайт",
+     "a": [
+      "exbibyte",
+      "eib",
+      "эксибайт",
+      "eksbibayt"
+     ],
+     "s": 0.001,
+     "en": "Exbibyte"
+    },
+    {
+     "c": "Зебибайт",
+     "a": [
+      "zebibyte",
+      "zib",
+      "zebibayt"
+     ],
+     "s": 0.0008,
+     "en": "Zebibyte"
+    },
+    {
+     "c": "Йобибайт",
+     "a": [
+      "yobibyte",
+      "yib",
+      "yobibayt",
+      "ebibayt",
+      "ebibyte"
+     ],
+     "s": 0.0006,
+     "en": "Yobibyte"
+    },
+    {
+     "c": "Ронабайт",
+     "a": [
+      "ronnabyte",
+      "ронна байт",
+      "ronabyte",
+      "ronabayt"
+     ],
+     "s": 0.0006,
+     "en": "Ronnabyte"
+    },
+    {
+     "c": "Кветтабайт",
+     "a": [
+      "quettabyte",
+      "кветта байт",
+      "kvettabayt"
+     ],
+     "s": 0.0004,
+     "en": "Quettabyte"
+    },
+    {
+     "c": "Килобит",
+     "a": [
+      "kilobit",
+      "кбит",
+      "kbit"
+     ],
+     "s": 0.012,
+     "en": "Kilobit"
+    },
+    {
+     "c": "Мегабит",
+     "a": [
+      "megabit",
+      "мбит",
+      "mbit"
+     ],
+     "s": 0.014,
+     "en": "Megabit"
+    },
+    {
+     "c": "Гигабит",
+     "a": [
+      "gigabit",
+      "гбит",
+      "gbit"
+     ],
+     "s": 0.008,
+     "en": "Gigabit"
+    },
+    {
+     "c": "Терабит",
+     "a": [
+      "terabit",
+      "тбит",
+      "tbit"
+     ],
+     "s": 0.003,
+     "en": "Terabit"
+    },
+    {
+     "c": "Шеннон",
+     "a": [
+      "shannon",
+      "sh",
+      "shennon"
+     ],
+     "s": 0.0012,
+     "en": "Shannon"
+    },
+    {
+     "c": "Нат",
+     "a": [
+      "nat",
+      "нит",
+      "nit"
+     ],
+     "s": 0.0015,
+     "en": "Nat"
+    },
+    {
+     "c": "Хартли",
+     "a": [
+      "hartley",
+      "hart",
+      "харли",
+      "ban",
+      "бан",
+      "dit",
+      "дит",
+      "khartli",
+      "hartli"
+     ],
+     "s": 0.0006,
+     "en": "Hartley"
+    },
+    {
+     "c": "Трит",
+     "a": [
+      "trit",
+      "ternary digit"
+     ],
+     "s": 0.0015,
+     "en": "Trit"
+    },
+    {
+     "c": "Кубит",
+     "a": [
+      "qubit",
+      "qbit",
+      "кьюбит",
+      "kubit"
+     ],
+     "s": 0.012,
+     "en": "Qubit"
+    },
+    {
+     "c": "Кутрит",
+     "a": [
+      "qutrit",
+      "kutrit"
+     ],
+     "s": 0.0004,
+     "en": "Qutrit"
+    },
+    {
+     "c": "Октет",
+     "a": [
+      "octet",
+      "октеты",
+      "octets",
+      "oktet"
+     ],
+     "s": 0.004,
+     "en": "Octet"
+    },
+    {
+     "c": "Двойное слово",
+     "a": [
+      "dword",
+      "double word",
+      "дабл ворд",
+      "dvoynoye slovo",
+      "dvoynoe slovo"
+     ],
+     "s": 0.002,
+     "en": "Double word"
+    },
+    {
+     "c": "Четверное слово",
+     "a": [
+      "qword",
+      "quad word",
+      "квад ворд",
+      "chetvernoye slovo",
+      "chetvernoe slovo"
+     ],
+     "s": 0.0008,
+     "en": "Quad word"
+    },
+    {
+     "c": "Кибибит",
+     "a": [
+      "kibibit",
+      "kibit"
+     ],
+     "s": 0.0004,
+     "en": "Kibibit"
+    },
+    {
+     "c": "Мебибит",
+     "a": [
+      "mebibit",
+      "mibit"
+     ],
+     "s": 0.0004,
+     "en": "Mebibit"
+    },
+    {
+     "c": "Гибибит",
+     "a": [
+      "gibibit",
+      "gibit"
+     ],
+     "s": 0.0003,
+     "en": "Gibibit"
+    },
+    {
+     "c": "Эксабит",
+     "a": [
+      "exabit",
+      "эбит",
+      "ebit",
+      "eksabit"
+     ],
+     "s": 0.0004,
+     "en": "Exabit"
+    },
+    {
+     "c": "Петабит",
+     "a": [
+      "petabit",
+      "пбит",
+      "pbit"
+     ],
+     "s": 0.0006,
+     "en": "Petabit"
+    },
+    {
+     "c": "Зеттабит",
+     "a": [
+      "zettabit",
+      "збит",
+      "zbit"
+     ],
+     "s": 0.0003,
+     "en": "Zettabit"
+    },
+    {
+     "c": "Йоттабит",
+     "a": [
+      "yottabit",
+      "йбит",
+      "ybit",
+      "ettabit"
+     ],
+     "s": 0.0003,
+     "en": "Yottabit"
+    },
+    {
+     "c": "Ронабит",
+     "a": [
+      "ronnabit",
+      "ronabit"
+     ],
+     "s": 0.0003,
+     "en": "Ronnabit"
+    },
+    {
+     "c": "Кветтабит",
+     "a": [
+      "quettabit",
+      "kvettabit"
+     ],
+     "s": 0.0003,
+     "en": "Quettabit"
+    },
+    {
+     "c": "Тебибит",
+     "a": [
+      "tebibit",
+      "tibit"
+     ],
+     "s": 0.0003,
+     "en": "Tebibit"
+    },
+    {
+     "c": "Пебибит",
+     "a": [
+      "pebibit",
+      "pibit"
+     ],
+     "s": 0.0003,
+     "en": "Pebibit"
+    },
+    {
+     "c": "Эксбибит",
+     "a": [
+      "exbibit",
+      "eibit",
+      "eksbibit"
+     ],
+     "s": 0.0003,
+     "en": "Exbibit"
+    }
+   ],
+   "reject": [
+    "герц",
+    "гц",
+    "бод",
+    "бит в секунду",
+    "мбит/с",
+    "мегагерц",
+    "пиксель",
+    "вольт",
+    "ватт",
+    "hertz",
+    "hz",
+    "baud",
+    "bits per second",
+    "mbps",
+    "megahertz",
+    "pixel",
+    "volt",
+    "watt"
+   ],
+   "golden": {
+    "c": "Хартли",
+    "why": "это единица информации по десятичному логарифму, названная в честь Ральфа Хартли; её же называют бан или дит; один хартли равен примерно 3,322 бита"
+   },
+   "judgeHint": "Засчитывать единицы количества информации: бит, байт и его приставки (килобайт, мегабайт, ..., кветтабайт), двоичные приставки (кибибайт, мебибайт), единицы в битах (мегабит), а также нибл, слово, нат, шеннон, хартли, трит и кубит. Каждая единица считается отдельным ответом (килобайт и кибибайт разные); сокращения (ГБ, GB) засчитываются вместе с полным названием. Единицы скорости (бод, бит/с), частоты (герц), пиксели и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "герц": "это единица частоты, а не информации",
+    "гц": "это единица частоты, а не информации",
+    "бод": "это единица скорости символов, а не объёма информации",
+    "бит в секунду": "это скорость передачи, а не единица объёма",
+    "мбит/с": "это скорость передачи, а не единица объёма",
+    "мегагерц": "это единица частоты, а не информации",
+    "пиксель": "это единица изображения, а не информации",
+    "вольт": "это единица напряжения, а не информации",
+    "ватт": "это единица мощности, а не информации"
+   },
+   "en": {
+    "text": "Name a unit of digital information",
+    "note": "Like byte or gigabyte",
+    "hint": "Count units of the amount of information: bit, byte and its prefixes (kilobyte, megabyte, ..., quettabyte), binary prefixes (kibibyte, mebibyte), units in bits (megabit), as well as nibble, word, nat, shannon, hartley, trit and qubit. Each unit is a separate answer (kilobyte and kibibyte differ); abbreviations (GB) count together with the full name. Speed units (baud, bit/s), frequency (hertz), pixels and general words do not count. Russian and English names count the same.",
+    "golden": "it is an information unit based on the base-10 logarithm, named after Ralph Hartley; it is also called a ban or a dit; one hartley is about 3.322 bits",
+    "rejectWhy": {
+     "hertz": "a unit of frequency, not of information",
+     "hz": "a unit of frequency, not of information",
+     "baud": "a symbol-rate unit, not an amount of information",
+     "bits per second": "a transfer rate, not a unit of amount",
+     "mbps": "a transfer rate, not a unit of amount",
+     "megahertz": "a unit of frequency, not of information",
+     "pixel": "an image unit, not an information unit",
+     "volt": "a unit of voltage, not of information",
+     "watt": "a unit of power, not of information"
+    }
+   }
+  }
+ ],
+ "common": []
+}
