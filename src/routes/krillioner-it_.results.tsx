@@ -61,6 +61,8 @@ function ResultsRoute(): ReactElement {
 
 export const Route = createFileRoute("/krillioner-it_/results")({
   component: ResultsRoute,
-  head: ({ match }) => ({ meta: itMeta(pageText(match.context.storedLang, RU_TEXT, EN_TEXT)) }),
+  head: ({ match }) => ({
+    meta: itMeta(pageText(match.context.storedLang, RU_TEXT, EN_TEXT), EN_TEXT),
+  }),
   validateSearch: searchSchema,
 });
