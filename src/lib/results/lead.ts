@@ -12,8 +12,11 @@ const TOP_TENTH = 0.1;
 /** Places up to this share of the table (50%) get «top N%»; lower places get praise only. */
 const TOP_HALF = 0.5;
 
-/** A share picture shows «top N%» below this share of the table (25%; owner's rule, 2026-12-22). */
-const PICTURE_TOP = 25;
+/** Places up to this one get «топ-3» on a share picture (owner's rule, 2026-12-31). */
+const PICTURE_PODIUM = 3;
+
+/** Percent steps of a share picture, best first: «топ-10%», «топ-25%», «топ-50%» (owner's rule, 2026-12-31). */
+const PICTURE_STEPS = [10, 25, 50] as const;
 
 const PERCENT = 100;
 
@@ -74,45 +77,61 @@ export interface Standing {
   topTenth: boolean;
   /** The place as a whole percent, or null when unknown. */
   topPercent: number | null;
+  /** The place itself, or null when unknown or the day was given up. */
+  place: number | null;
 }
 
 /**
  * The standing of a place in the table of the day.
  *
  * @param place - The player's place, or null when unknown.
- * @returns Lead, top 10% and percent.
+ * @returns Lead, top 10%, percent and place.
  */
 export function standingOf(place: Readonly<Place> | null): Standing {
-  return { leading: isLeading(place), topPercent: placePercent(place), topTenth: isTopTenth(place) };
+  return {
+    leading: isLeading(place),
+    place: place?.place ?? null,
+    topPercent: placePercent(place),
+    topTenth: isTopTenth(place),
+  };
 }
+
+/** Which words a share picture shows beside the game name: «топ-3», «топ-N%» or praise for everyone else. */
+export type PictureTier =
+  | { kind: "podium" }
+  | { kind: "percent"; percent: (typeof PICTURE_STEPS)[number] }
+  | { kind: "praise" };
 
 /** What a share picture shows beside the game name for a player who is not the leader. */
 export interface PictureRank {
-  /** The player's place as a whole percent of the table. */
-  percent: number;
+  /** The words. */
+  tier: PictureTier;
   /** Whether a crown goes above the words (the top 10%, the same players whose share text gets 👑). */
   crown: boolean;
 }
 
 /**
- * The «top N%» mark of a share picture: none for the leader (the cup stands there), a crown with the words for the
- * top 10%, the words alone below 25%, nothing lower.
+ * The mark of a share picture (owner's rule, 2026-12-31): none for the leader (the cup stands there); places 2 and 3
+ * «топ-3»; then the first of «топ-10%», «топ-25%», «топ-50%» the place falls into; everyone else «Отличная работа!».
+ * A crown goes above the words for the top 10%. Nothing when the place is unknown or the day was given up.
  *
  * @param standing - The player's standing in the table of the day.
  * @param standing.leading - Whether the player tops the table.
  * @param standing.topTenth - Whether the player is in the top 10%.
  * @param standing.topPercent - The place as a whole percent, or null when unknown.
+ * @param standing.place - The place itself, or null when unknown.
  * @returns The mark, or null.
  */
 export function pictureRank(standing: Readonly<Standing>): PictureRank | null {
-  const { leading, topTenth, topPercent: percent } = standing;
+  const { leading, place, topTenth, topPercent: percent } = standing;
   if (leading || percent === null) {
     return null;
   }
-  if (topTenth) {
-    return { crown: true, percent };
+  if (place !== null && place <= PICTURE_PODIUM) {
+    return { crown: topTenth, tier: { kind: "podium" } };
   }
-  return percent < PICTURE_TOP ? { crown: false, percent } : null;
+  const step = PICTURE_STEPS.find((top) => percent <= top);
+  return { crown: topTenth, tier: step === undefined ? { kind: "praise" } : { kind: "percent", percent: step } };
 }
 
 /**

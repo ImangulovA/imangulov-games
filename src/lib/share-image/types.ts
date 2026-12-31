@@ -23,7 +23,7 @@ export interface ShareFrame {
   leading: boolean;
   /** Words under the cup when leading. */
   leaderLabel: string;
-  /** «top N%» beside the game name for a high place that is not the lead, with or without a crown; set by ShareImage. */
+  /** «топ-3», «топ-N%» or praise beside the game name for a player who is not the lead, with or without a crown; set by ShareImage. */
   rank?: { crown: boolean; label: string };
 }
 

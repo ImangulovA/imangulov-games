@@ -70,6 +70,64 @@ export function fitFont(
 }
 
 /**
+ * Splits text at the space that makes its two halves the most even in width (in the current font).
+ *
+ * @param context - Canvas with the font set.
+ * @param text - Text with at least one space.
+ * @returns Two lines, or null when the text has no space.
+ */
+function splitEven(context: CanvasRenderingContext2D, text: string): [string, string] | null {
+  const words = text.split(" ");
+  let best: [string, string] | null = null;
+  let bestWidth = Number.POSITIVE_INFINITY;
+  for (let cut = 1; cut < words.length; cut += 1) {
+    const first = words.slice(0, cut).join(" ");
+    const second = words.slice(cut).join(" ");
+    const width = Math.max(context.measureText(first).width, context.measureText(second).width);
+    if (width < bestWidth) {
+      bestWidth = width;
+      best = [first, second];
+    }
+  }
+  return best;
+}
+
+/** Lines of fitted text and their font size. */
+export interface FittedLines {
+  /** One line, or two. */
+  lines: ReadonlyArray<string>;
+  /** Font size, px. */
+  size: number;
+}
+
+/**
+ * Fits text on one line from `max` down to `min`; text that does not fit even at `min` goes on two even lines, fitted
+ * from `twoMax` down to `twoMin` (both lines at one size). Leaves the font set.
+ *
+ * @param context - Canvas.
+ * @param text - Text to fit.
+ * @param spec - Font weight and family, sizes and the width to fit in.
+ * @returns The lines (one or two) and their font size.
+ */
+export function fitLines(
+  context: CanvasRenderingContext2D,
+  text: string,
+  spec: { weight: number; family: string; max: number; min: number; twoMax: number; twoMin: number; width: number },
+): FittedLines {
+  const size = fitFont(context, text, spec);
+  if (context.measureText(text).width <= spec.width) {
+    return { lines: [text], size };
+  }
+  const halves = splitEven(context, text);
+  if (halves === null) {
+    return { lines: [text], size };
+  }
+  const longer = halves.reduce((a, b) => (context.measureText(a).width >= context.measureText(b).width ? a : b));
+  const twoSize = fitFont(context, longer, { ...spec, max: spec.twoMax, min: spec.twoMin });
+  return { lines: halves, size: twoSize };
+}
+
+/**
  * Draws a winner's cup as shapes, so it looks the same on every system (no emoji font).
  *
  * @param context - Canvas.
@@ -199,14 +257,20 @@ export function drawFrame(
   context.textBaseline = "alphabetic";
   context.textAlign = "left";
   context.fillStyle = palette.text;
-  fitFont(context, frame.title, {
+  // A long name (Криллионер, its IT Edition) goes on two lines instead of running under the cup or the rank.
+  const title = fitLines(context, frame.title, {
     family,
     max: 80,
     min: 48,
+    twoMax: 56,
+    twoMin: 34,
     weight: 900,
     width: CONTENT - cupRoom,
   });
-  context.fillText(frame.title, PAD, 172);
+  title.lines.forEach((line, index) => {
+    const rise = (title.lines.length - 1 - index) * Math.round(title.size * 1.1);
+    context.fillText(line, PAD, 172 - rise);
+  });
   context.fillStyle = palette.muted;
   fitFont(context, frame.subtitle, {
     family,
@@ -233,8 +297,23 @@ export function drawFrame(
       fitFont(context, rank.label, { family, max: 36, min: 18, weight: 800, width: 190 });
       context.fillText(rank.label, cx, 236);
     } else {
-      fitFont(context, rank.label, { family, max: 56, min: 24, weight: 900, width: 190 });
-      context.fillText(rank.label, cx, 190);
+      // «Отличная работа!» is too wide for one line of the column: it goes on two.
+      const label = fitLines(context, rank.label, {
+        family,
+        max: 56,
+        min: 36,
+        twoMax: 40,
+        twoMin: 24,
+        weight: 900,
+        width: 190,
+      });
+      if (label.lines.length === 1) {
+        context.fillText(rank.label, cx, 190);
+      } else {
+        label.lines.forEach((line, index) => {
+          context.fillText(line, cx, 165 + index * Math.round(label.size * 1.15));
+        });
+      }
     }
   }
 

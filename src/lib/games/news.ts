@@ -42,6 +42,13 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-31",
+    games: [],
+    id: "share-picture-rank-steps",
+    text: "Картинка с результатом: длинное название игры больше не налезает на кубок, корону и отметку места (спасибо Андрею Г. за найденный баг). Отметка места теперь ступенями: топ-3, топ-10%, топ-25% или топ-50%, а всем остальным «Отличная работа!» (идея Егора К.).",
+    en: "Result picture: a long game name no longer runs into the cup, the crown or the place mark (thanks to Andrey G. for spotting the bug). The place mark now goes in steps: top 3, top 10%, top 25% or top 50%, and \"Great job!\" for everyone else (idea by Egor K.).",
+  },
+  {
+    date: "2026-12-31",
     games: ["krugozor"],
     id: "krugozor-thanks-mari-landmarks",
     text: "Спасибо Мари за помощь в калибровке зачёта задания «Достопримечательности» и последующих за ним.",

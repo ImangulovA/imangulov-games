@@ -95,25 +95,33 @@ describe("lead in the table of the day", () => {
 const rankOf = (place: number, players: number): ReturnType<typeof pictureRank> =>
   pictureRank(standingOf({ place, players }));
 
-describe("top N% on share pictures", () => {
+describe("standing marks on share pictures", () => {
   it("leaves the leader to the cup and marks nothing unknown", () => {
     expect(rankOf(1, 50)).toBeNull();
     expect(pictureRank(standingOf(null))).toBeNull();
     expect(pictureRank(standingOf({ place: null, players: 50 }))).toBeNull();
   });
 
-  it("crowns the top 10%, the same players whose text gets 👑", () => {
-    // 10/100 = 10% -> crown; 11/100 = 11% -> words only.
-    expect(rankOf(10, 100)).toEqual({ crown: true, percent: 10 });
-    expect(rankOf(2, 30)).toEqual({ crown: true, percent: 7 });
-    expect(rankOf(11, 100)).toEqual({ crown: false, percent: 11 });
+  it("writes «топ-3» for places 2 and 3, crowned only in the top 10%", () => {
+    // 3/40 = 7.5% -> crown; 2/5 = 40% -> no crown (the share text gets no 👑 either).
+    expect(rankOf(3, 40)).toEqual({ crown: true, tier: { kind: "podium" } });
+    expect(rankOf(2, 5)).toEqual({ crown: false, tier: { kind: "podium" } });
+    expect(rankOf(4, 40)).not.toEqual(expect.objectContaining({ tier: { kind: "podium" } }));
   });
 
-  it("shows the words below 25% and nothing from 25% down", () => {
-    // 24/100 = 24% -> «топ-24%»; 25/100 = 25% -> none; 3/10 = 30% -> none.
-    expect(rankOf(24, 100)).toEqual({ crown: false, percent: 24 });
-    expect(rankOf(25, 100)).toBeNull();
-    expect(rankOf(3, 10)).toBeNull();
+  it("rounds the place up to the first of 10%, 25%, 50%", () => {
+    // 10/100 = 10% -> top 10% crowned; 11/100 -> top 25%; 25/100 -> top 25%; 26/100 -> top 50%; 50/100 -> top 50%.
+    expect(rankOf(10, 100)).toEqual({ crown: true, tier: { kind: "percent", percent: 10 } });
+    expect(rankOf(11, 100)).toEqual({ crown: false, tier: { kind: "percent", percent: 25 } });
+    expect(rankOf(25, 100)).toEqual({ crown: false, tier: { kind: "percent", percent: 25 } });
+    expect(rankOf(26, 100)).toEqual({ crown: false, tier: { kind: "percent", percent: 50 } });
+    expect(rankOf(50, 100)).toEqual({ crown: false, tier: { kind: "percent", percent: 50 } });
+  });
+
+  it("praises everyone below the top half", () => {
+    // 51/100 = 51% -> praise; 4/4 = 100% -> praise.
+    expect(rankOf(51, 100)).toEqual({ crown: false, tier: { kind: "praise" } });
+    expect(rankOf(4, 4)).toEqual({ crown: false, tier: { kind: "praise" } });
   });
 
   it("writes the mark into the picture's frame in its language", () => {
@@ -134,12 +142,21 @@ describe("top N% on share pictures", () => {
     };
     expect(withRank(card, standingOf({ place: 3, players: 40 }), "ru").frame.rank).toEqual({
       crown: true,
-      label: "топ-8%",
+      label: "топ-3",
     });
-    expect(withRank(card, standingOf({ place: 8, players: 40 }), "en").frame.rank).toEqual({
+    expect(withRank(card, standingOf({ place: 4, players: 40 }), "en").frame.rank).toEqual({
+      crown: true,
+      label: "top 10%",
+    });
+    expect(withRank(card, standingOf({ place: 8, players: 40 }), "ru").frame.rank).toEqual({
       crown: false,
-      label: "top 20%",
+      label: "топ-25%",
     });
-    expect(withRank(card, standingOf({ place: 20, players: 40 }), "ru")).toBe(card);
+    expect(withRank(card, standingOf({ place: 30, players: 40 }), "ru").frame.rank).toEqual({
+      crown: false,
+      label: "Отличная работа!",
+    });
+    expect(withRank(card, standingOf({ place: 30, players: 40 }), "en").frame.rank?.label).toBe("Great job!");
+    expect(withRank(card, standingOf({ place: 1, players: 40 }), "ru")).toBe(card);
   });
 });

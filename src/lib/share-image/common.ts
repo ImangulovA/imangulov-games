@@ -3,7 +3,7 @@ import type { Anchor } from "@/lib/game/calendar";
 import { formatPlayTime } from "@/lib/game/timer";
 import { LIVE_SITE } from "@/lib/hub/games";
 import { pictureRank } from "@/lib/results/lead";
-import type { Standing } from "@/lib/results/lead";
+import type { PictureTier, Standing } from "@/lib/results/lead";
 
 import type { ShareCard } from "./types";
 
@@ -65,14 +65,21 @@ export function leaderLabel(lang: ShareLang): string {
 }
 
 /**
- * Words of the «top N%» mark of a picture.
+ * Words of the standing mark of a picture.
  *
- * @param percent - The place as a whole percent of the table.
+ * @param tier - Which words.
  * @param lang - Language of the picture.
- * @returns Text such as «топ-7%».
+ * @returns Text such as «топ-3», «топ-10%» or «Отличная работа!».
  */
-export function rankLabel(percent: number, lang: ShareLang): string {
-  return lang === "en" ? `top ${String(percent)}%` : `топ-${String(percent)}%`;
+export function rankLabel(tier: Readonly<PictureTier>, lang: ShareLang): string {
+  const en = lang === "en";
+  if (tier.kind === "podium") {
+    return en ? "top 3" : "топ-3";
+  }
+  if (tier.kind === "percent") {
+    return en ? `top ${String(tier.percent)}%` : `топ-${String(tier.percent)}%`;
+  }
+  return en ? "Great job!" : "Отличная работа!";
 }
 
 /**
@@ -86,8 +93,8 @@ export function joinNote(parts: ReadonlyArray<string>): string {
 }
 
 /**
- * Adds the «top N%» mark of the player's standing to a picture (crown for the top 10%, words alone below 25%,
- * nothing for the leader, whose cup the card already carries).
+ * Adds the standing mark of the player to a picture (see {@link pictureRank}: «топ-3», «топ-10/25/50%» or praise,
+ * a crown for the top 10%, nothing for the leader, whose cup the card already carries).
  *
  * @param card - The picture.
  * @param standing - The player's standing in the table of the day.
@@ -101,6 +108,6 @@ export function withRank(card: ShareCard, standing: Readonly<Standing>, lang: Sh
   }
   return {
     ...card,
-    frame: { ...card.frame, rank: { crown: rank.crown, label: rankLabel(rank.percent, lang) } },
+    frame: { ...card.frame, rank: { crown: rank.crown, label: rankLabel(rank.tier, lang) } },
   };
 }
