@@ -1,0 +1,4108 @@
+{
+ "day": 21,
+ "rare": [
+  {
+   "id": "i21r1",
+   "text": "Назовите фреймворк или библиотеку для JavaScript",
+   "note": "Для фронтенда или бэкенда",
+   "strip": [
+    "фреймворк",
+    "библиотека",
+    "фреймворк js",
+    "библиотека js",
+    "для javascript",
+    "framework",
+    "library",
+    "javascript framework",
+    "js framework",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "React",
+     "a": [
+      "реакт",
+      "react.js",
+      "реакт js"
+     ],
+     "s": 0.3,
+     "en": "React"
+    },
+    {
+     "c": "Vue.js",
+     "a": [
+      "vue",
+      "вью",
+      "вью js",
+      "vue js"
+     ],
+     "s": 0.098,
+     "en": "Vue.js"
+    },
+    {
+     "c": "Angular",
+     "a": [
+      "ангуляр",
+      "angular 2",
+      "angular2",
+      "ангулар"
+     ],
+     "s": 0.07,
+     "en": "Angular"
+    },
+    {
+     "c": "jQuery",
+     "a": [
+      "жквери",
+      "джейквери",
+      "джи квери",
+      "jquery ui",
+      "jqueriy",
+      "jqueryy"
+     ],
+     "s": 0.07,
+     "en": "jQuery"
+    },
+    {
+     "c": "Node.js",
+     "a": [
+      "node",
+      "нода",
+      "нод js",
+      "node js",
+      "нод"
+     ],
+     "s": 0.049,
+     "en": "Node.js"
+    },
+    {
+     "c": "Express",
+     "a": [
+      "express.js",
+      "экспресс",
+      "экспресс js"
+     ],
+     "s": 0.035,
+     "en": "Express"
+    },
+    {
+     "c": "Next.js",
+     "a": [
+      "next",
+      "нект",
+      "некст",
+      "некст js"
+     ],
+     "s": 0.028,
+     "en": "Next.js"
+    },
+    {
+     "c": "Svelte",
+     "a": [
+      "свелт",
+      "sveltekit",
+      "свелт кит"
+     ],
+     "s": 0.0175,
+     "en": "Svelte"
+    },
+    {
+     "c": "Nuxt",
+     "a": [
+      "nuxt.js",
+      "накст"
+     ],
+     "s": 0.0084,
+     "en": "Nuxt"
+    },
+    {
+     "c": "Redux",
+     "a": [
+      "редакс",
+      "redux toolkit"
+     ],
+     "s": 0.014,
+     "en": "Redux"
+    },
+    {
+     "c": "Lodash",
+     "a": [
+      "лодаш",
+      "lo-dash"
+     ],
+     "s": 0.014,
+     "en": "Lodash"
+    },
+    {
+     "c": "Axios",
+     "a": [
+      "аксиос"
+     ],
+     "s": 0.0084,
+     "en": "Axios"
+    },
+    {
+     "c": "AngularJS",
+     "a": [
+      "ангулярjs",
+      "angular 1"
+     ],
+     "s": 0.0175,
+     "en": "AngularJS"
+    },
+    {
+     "c": "Ember.js",
+     "a": [
+      "ember",
+      "эмбер"
+     ],
+     "s": 0.0056,
+     "en": "Ember.js"
+    },
+    {
+     "c": "Meteor",
+     "a": [
+      "meteor.js",
+      "метеор",
+      "метеор js"
+     ],
+     "s": 0.0056,
+     "en": "Meteor"
+    },
+    {
+     "c": "Preact",
+     "a": [
+      "препакт"
+     ],
+     "s": 0.0042,
+     "en": "Preact"
+    },
+    {
+     "c": "Solid.js",
+     "a": [
+      "solid",
+      "солид"
+     ],
+     "s": 0.0042,
+     "en": "Solid.js"
+    },
+    {
+     "c": "Alpine.js",
+     "a": [
+      "alpine",
+      "альпайн"
+     ],
+     "s": 0.0028,
+     "en": "Alpine.js"
+    },
+    {
+     "c": "Lit",
+     "a": [
+      "лит",
+      "lit-element",
+      "lithtml",
+      "lit-html"
+     ],
+     "s": 0.0021,
+     "en": "Lit"
+    },
+    {
+     "c": "Astro",
+     "a": [
+      "астро"
+     ],
+     "s": 0.0049,
+     "en": "Astro"
+    },
+    {
+     "c": "Remix",
+     "a": [
+      "ремикс"
+     ],
+     "s": 0.0049,
+     "en": "Remix"
+    },
+    {
+     "c": "Gatsby",
+     "a": [
+      "гэтсби",
+      "гатсби",
+      "gatsbiy",
+      "gatsbyy"
+     ],
+     "s": 0.0049,
+     "en": "Gatsby"
+    },
+    {
+     "c": "NestJS",
+     "a": [
+      "нест",
+      "нест js",
+      "nest"
+     ],
+     "s": 0.0105,
+     "en": "NestJS"
+    },
+    {
+     "c": "Koa",
+     "a": [
+      "коа",
+      "koa.js"
+     ],
+     "s": 0.0021,
+     "en": "Koa"
+    },
+    {
+     "c": "Fastify",
+     "a": [
+      "фастифай",
+      "fastifiy",
+      "fastifyy"
+     ],
+     "s": 0.0028,
+     "en": "Fastify"
+    },
+    {
+     "c": "Hapi",
+     "a": [
+      "хапи",
+      "hapi.js"
+     ],
+     "s": 0.0014,
+     "en": "Hapi"
+    },
+    {
+     "c": "Mithril",
+     "a": [
+      "митрил",
+      "mithril.js"
+     ],
+     "s": 0.00105,
+     "en": "Mithril"
+    },
+    {
+     "c": "Knockout",
+     "a": [
+      "knockout.js",
+      "нокаут"
+     ],
+     "s": 0.0028,
+     "en": "Knockout"
+    },
+    {
+     "c": "D3.js",
+     "a": [
+      "d3",
+      "д3"
+     ],
+     "s": 0.0105,
+     "en": "D3.js"
+    },
+    {
+     "c": "Three.js",
+     "a": [
+      "three",
+      "трии js",
+      "три js"
+     ],
+     "s": 0.0084,
+     "en": "Three.js"
+    },
+    {
+     "c": "Moment.js",
+     "a": [
+      "moment",
+      "момент"
+     ],
+     "s": 0.0084,
+     "en": "Moment.js"
+    },
+    {
+     "c": "Underscore.js",
+     "a": [
+      "underscore",
+      "андерскор"
+     ],
+     "s": 0.0042,
+     "en": "Underscore.js"
+    },
+    {
+     "c": "Backbone.js",
+     "a": [
+      "backbone",
+      "бэкбон",
+      "бекбон"
+     ],
+     "s": 0.00154,
+     "en": "Backbone.js"
+    },
+    {
+     "c": "Electron",
+     "a": [
+      "электрон"
+     ],
+     "s": 0.0084,
+     "en": "Electron"
+    },
+    {
+     "c": "React Native",
+     "a": [
+      "реакт нейтив",
+      "рн"
+     ],
+     "s": 0.014,
+     "en": "React Native"
+    },
+    {
+     "c": "Ionic",
+     "a": [
+      "айоник",
+      "ionic framework"
+     ],
+     "s": 0.0028,
+     "en": "Ionic"
+    },
+    {
+     "c": "Zepto",
+     "a": [
+      "зепто",
+      "zepto.js"
+     ],
+     "s": 0.00084,
+     "en": "Zepto"
+    },
+    {
+     "c": "Dojo",
+     "a": [
+      "дожо",
+      "dojo toolkit"
+     ],
+     "s": 0.00105,
+     "en": "Dojo"
+    },
+    {
+     "c": "MooTools",
+     "a": [
+      "мутулс",
+      "moo tools"
+     ],
+     "s": 0.00175,
+     "en": "MooTools"
+    },
+    {
+     "c": "Prototype.js",
+     "a": [
+      "prototype",
+      "прототип"
+     ],
+     "s": 0.0028,
+     "en": "Prototype.js"
+    },
+    {
+     "c": "YUI",
+     "a": [
+      "юи",
+      "yahoo user interface",
+      "yui library",
+      "iui"
+     ],
+     "s": 0.00084,
+     "en": "YUI"
+    },
+    {
+     "c": "Ext JS",
+     "a": [
+      "extjs",
+      "экст js",
+      "sencha ext js"
+     ],
+     "s": 0.00245,
+     "en": "Ext JS"
+    },
+    {
+     "c": "Polymer",
+     "a": [
+      "полимер",
+      "polymer.js"
+     ],
+     "s": 0.0021,
+     "en": "Polymer"
+    },
+    {
+     "c": "Stencil",
+     "a": [
+      "стенсил",
+      "stencil.js"
+     ],
+     "s": 0.00084,
+     "en": "Stencil"
+    },
+    {
+     "c": "Qwik",
+     "a": [
+      "квик"
+     ],
+     "s": 0.0007,
+     "en": "Qwik"
+    },
+    {
+     "c": "htmx",
+     "a": [
+      "эйчтиэмикс",
+      "hx"
+     ],
+     "s": 0.0035,
+     "en": "htmx"
+    },
+    {
+     "c": "Quasar",
+     "a": [
+      "квазар"
+     ],
+     "s": 0.00175,
+     "en": "Quasar"
+    },
+    {
+     "c": "RxJS",
+     "a": [
+      "рх js",
+      "reactive extensions"
+     ],
+     "s": 0.007,
+     "en": "RxJS"
+    },
+    {
+     "c": "MobX",
+     "a": [
+      "мобикс"
+     ],
+     "s": 0.0035,
+     "en": "MobX"
+    },
+    {
+     "c": "Zustand",
+     "a": [
+      "зустанд"
+     ],
+     "s": 0.0021,
+     "en": "Zustand"
+    },
+    {
+     "c": "Socket.IO",
+     "a": [
+      "сокет ио",
+      "socket io"
+     ],
+     "s": 0.0084,
+     "en": "Socket.IO"
+    },
+    {
+     "c": "Chart.js",
+     "a": [
+      "chart",
+      "чарт js"
+     ],
+     "s": 0.007,
+     "en": "Chart.js"
+    },
+    {
+     "c": "Cheerio",
+     "a": [
+      "чирио"
+     ],
+     "s": 0.0014,
+     "en": "Cheerio"
+    },
+    {
+     "c": "Puppeteer",
+     "a": [
+      "паппетир"
+     ],
+     "s": 0.0042,
+     "en": "Puppeteer"
+    },
+    {
+     "c": "Sails.js",
+     "a": [
+      "sails",
+      "сейлс"
+     ],
+     "s": 0.00105,
+     "en": "Sails.js"
+    },
+    {
+     "c": "AdonisJS",
+     "a": [
+      "adonis",
+      "адонис"
+     ],
+     "s": 0.00056,
+     "en": "AdonisJS"
+    },
+    {
+     "c": "Feathers",
+     "a": [
+      "feathers.js",
+      "фезерс"
+     ],
+     "s": 0.00056,
+     "en": "Feathers"
+    },
+    {
+     "c": "Strapi",
+     "a": [
+      "страпи"
+     ],
+     "s": 0.0021,
+     "en": "Strapi"
+    },
+    {
+     "c": "Apollo Client",
+     "a": [
+      "apollo",
+      "аполло"
+     ],
+     "s": 0.0028,
+     "en": "Apollo Client"
+    },
+    {
+     "c": "Day.js",
+     "a": [
+      "дэйджс"
+     ],
+     "s": 0.0028,
+     "en": "Day.js"
+    },
+    {
+     "c": "date-fns",
+     "a": [
+      "дейт фнс"
+     ],
+     "s": 0.0028,
+     "en": "date-fns"
+    },
+    {
+     "c": "Ramda",
+     "a": [
+      "рамда"
+     ],
+     "s": 0.0014,
+     "en": "Ramda"
+    },
+    {
+     "c": "Immer",
+     "a": [
+      "имер"
+     ],
+     "s": 0.00084,
+     "en": "Immer"
+    },
+    {
+     "c": "Marko",
+     "a": [
+      "марко"
+     ],
+     "s": 0.00021,
+     "en": "Marko"
+    },
+    {
+     "c": "Inferno",
+     "a": [
+      "инферно"
+     ],
+     "s": 0.00056,
+     "en": "Inferno"
+    },
+    {
+     "c": "Hyperapp",
+     "a": [
+      "хайперапп"
+     ],
+     "s": 0.00021,
+     "en": "Hyperapp"
+    }
+   ],
+   "reject": [
+    "javascript",
+    "typescript",
+    "webpack",
+    "npm",
+    "bootstrap",
+    "tailwind",
+    "django",
+    "фреймворк",
+    "framework"
+   ],
+   "golden": {
+    "c": "Backbone.js",
+    "why": "библиотеку создал Джереми Ашкенас, первый выпуск вышел 13 октября 2010 года, и он же известен как автор CoffeeScript и Underscore.js"
+   },
+   "judgeHint": "Засчитывать фреймворки и библиотеки для JavaScript, и для фронтенда, и для бэкенда: React, Vue, Angular, jQuery, Express, Next.js, Svelte, Lodash, D3, Backbone. Название с «.js» и без него (React и React.js) считается одним ответом. Сам язык (JavaScript, TypeScript), сборщики (Webpack), менеджеры пакетов, CSS-фреймворки и фреймворки для других языков не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "javascript": "это сам язык, а не фреймворк или библиотека",
+    "typescript": "это язык, а не фреймворк или библиотека",
+    "webpack": "это сборщик, а не фреймворк или библиотека",
+    "npm": "это менеджер пакетов, а не фреймворк",
+    "bootstrap": "это CSS-фреймворк, а не фреймворк для JavaScript",
+    "tailwind": "это CSS-фреймворк, а не фреймворк для JavaScript",
+    "django": "это фреймворк для Python, а не для JavaScript",
+    "фреймворк": "нужно назвать конкретный фреймворк или библиотеку"
+   },
+   "en": {
+    "text": "Name a JavaScript framework or library",
+    "note": "Front end or back end",
+    "hint": "Count JavaScript frameworks and libraries, both front end and back end: React, Vue, Angular, jQuery, Express, Next.js, Svelte, Lodash, D3, Backbone. A name with and without .js (React and React.js) is one answer. The language itself (JavaScript, TypeScript), bundlers (Webpack), package managers, CSS frameworks and frameworks for other languages do not count. Russian and English names count the same.",
+    "golden": "Jeremy Ashkenas created the library, the first release came out on 13 October 2010, and he is also known as the author of CoffeeScript and Underscore.js",
+    "rejectWhy": {
+     "javascript": "the language itself, not a framework or library",
+     "typescript": "a language, not a framework or library",
+     "webpack": "a bundler, not a framework or library",
+     "npm": "a package manager, not a framework",
+     "bootstrap": "a CSS framework, not a JavaScript one",
+     "tailwind": "a CSS framework, not a JavaScript one",
+     "django": "a Python framework, not a JavaScript one",
+     "framework": "name a specific framework or library"
+    }
+   }
+  },
+  {
+   "id": "i21r2",
+   "text": "Назовите метод HTTP-запроса",
+   "note": "Как GET; расширения вроде WebDAV тоже",
+   "strip": [
+    "метод",
+    "http метод",
+    "метод запроса",
+    "http-метод",
+    "method",
+    "http method",
+    "request method",
+    "verb",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "GET",
+     "a": [
+      "гет"
+     ],
+     "s": 0.3,
+     "en": "GET"
+    },
+    {
+     "c": "POST",
+     "a": [
+      "пост"
+     ],
+     "s": 0.175,
+     "en": "POST"
+    },
+    {
+     "c": "PUT",
+     "a": [
+      "пут"
+     ],
+     "s": 0.084,
+     "en": "PUT"
+    },
+    {
+     "c": "DELETE",
+     "a": [
+      "делит",
+      "делет"
+     ],
+     "s": 0.07,
+     "en": "DELETE"
+    },
+    {
+     "c": "PATCH",
+     "a": [
+      "патч"
+     ],
+     "s": 0.056,
+     "en": "PATCH"
+    },
+    {
+     "c": "HEAD",
+     "a": [
+      "хед"
+     ],
+     "s": 0.028,
+     "en": "HEAD"
+    },
+    {
+     "c": "OPTIONS",
+     "a": [
+      "оптионс"
+     ],
+     "s": 0.021,
+     "en": "OPTIONS"
+    },
+    {
+     "c": "CONNECT",
+     "a": [
+      "коннект"
+     ],
+     "s": 0.0084,
+     "en": "CONNECT"
+    },
+    {
+     "c": "TRACE",
+     "a": [
+      "трейс"
+     ],
+     "s": 0.0084,
+     "en": "TRACE"
+    },
+    {
+     "c": "PROPFIND",
+     "a": [
+      "профайнд",
+      "prop find"
+     ],
+     "s": 0.007,
+     "en": "PROPFIND"
+    },
+    {
+     "c": "PROPPATCH",
+     "a": [
+      "проппатч",
+      "prop patch"
+     ],
+     "s": 0.0042,
+     "en": "PROPPATCH"
+    },
+    {
+     "c": "MKCOL",
+     "a": [
+      "мкcol",
+      "мкколь",
+      "mk col"
+     ],
+     "s": 0.0042,
+     "en": "MKCOL"
+    },
+    {
+     "c": "COPY",
+     "a": [
+      "копи",
+      "copiy",
+      "copyy"
+     ],
+     "s": 0.0056,
+     "en": "COPY"
+    },
+    {
+     "c": "MOVE",
+     "a": [
+      "мув"
+     ],
+     "s": 0.0042,
+     "en": "MOVE"
+    },
+    {
+     "c": "LOCK",
+     "a": [
+      "лок"
+     ],
+     "s": 0.0035,
+     "en": "LOCK"
+    },
+    {
+     "c": "UNLOCK",
+     "a": [
+      "анлок"
+     ],
+     "s": 0.0028,
+     "en": "UNLOCK"
+    },
+    {
+     "c": "REPORT",
+     "a": [
+      "репорт"
+     ],
+     "s": 0.0014,
+     "en": "REPORT"
+    },
+    {
+     "c": "SEARCH",
+     "a": [
+      "серч"
+     ],
+     "s": 0.0028,
+     "en": "SEARCH"
+    },
+    {
+     "c": "QUERY",
+     "a": [
+      "квери",
+      "queriy",
+      "queryy"
+     ],
+     "s": 0.0021,
+     "en": "QUERY"
+    },
+    {
+     "c": "PURGE",
+     "a": [
+      "пердж"
+     ],
+     "s": 0.0021,
+     "en": "PURGE"
+    },
+    {
+     "c": "LINK",
+     "a": [
+      "линк"
+     ],
+     "s": 0.0021,
+     "en": "LINK"
+    },
+    {
+     "c": "UNLINK",
+     "a": [
+      "анлинк"
+     ],
+     "s": 0.0014,
+     "en": "UNLINK"
+    },
+    {
+     "c": "MKCALENDAR",
+     "a": [
+      "mk calendar",
+      "мкcalendar"
+     ],
+     "s": 0.00084,
+     "en": "MKCALENDAR"
+    },
+    {
+     "c": "MKACTIVITY",
+     "a": [
+      "mk activity",
+      "mkactivitiy",
+      "mkactivityy"
+     ],
+     "s": 0.00056,
+     "en": "MKACTIVITY"
+    },
+    {
+     "c": "CHECKOUT",
+     "a": [
+      "чекаут"
+     ],
+     "s": 0.00084,
+     "en": "CHECKOUT"
+    },
+    {
+     "c": "CHECKIN",
+     "a": [
+      "чекин"
+     ],
+     "s": 0.00056,
+     "en": "CHECKIN"
+    },
+    {
+     "c": "UNCHECKOUT",
+     "a": [
+      "анчекаут"
+     ],
+     "s": 0.00028,
+     "en": "UNCHECKOUT"
+    },
+    {
+     "c": "MERGE",
+     "a": [
+      "мерж"
+     ],
+     "s": 0.00105,
+     "en": "MERGE"
+    },
+    {
+     "c": "VERSION-CONTROL",
+     "a": [],
+     "s": 0.00056,
+     "en": "VERSION-CONTROL"
+    },
+    {
+     "c": "BASELINE-CONTROL",
+     "a": [],
+     "s": 0.00028,
+     "en": "BASELINE-CONTROL"
+    },
+    {
+     "c": "ORDERPATCH",
+     "a": [
+      "order patch"
+     ],
+     "s": 0.00028,
+     "en": "ORDERPATCH"
+    },
+    {
+     "c": "ACL",
+     "a": [
+      "акл"
+     ],
+     "s": 0.00084,
+     "en": "ACL"
+    },
+    {
+     "c": "BIND",
+     "a": [
+      "бинд"
+     ],
+     "s": 0.00056,
+     "en": "BIND"
+    },
+    {
+     "c": "UNBIND",
+     "a": [
+      "анбинд"
+     ],
+     "s": 0.00028,
+     "en": "UNBIND"
+    },
+    {
+     "c": "REBIND",
+     "a": [
+      "ребинд"
+     ],
+     "s": 0.00028,
+     "en": "REBIND"
+    },
+    {
+     "c": "LABEL",
+     "a": [
+      "лейбл"
+     ],
+     "s": 0.00028,
+     "en": "LABEL"
+    },
+    {
+     "c": "UPDATE",
+     "a": [
+      "апдейт"
+     ],
+     "s": 0.00084,
+     "en": "UPDATE"
+    },
+    {
+     "c": "MKWORKSPACE",
+     "a": [
+      "mk workspace"
+     ],
+     "s": 0.00021,
+     "en": "MKWORKSPACE"
+    },
+    {
+     "c": "SUBSCRIBE",
+     "a": [
+      "сабскрайб"
+     ],
+     "s": 0.00105,
+     "en": "SUBSCRIBE"
+    },
+    {
+     "c": "NOTIFY",
+     "a": [
+      "нотифай",
+      "notifiy",
+      "notifyy"
+     ],
+     "s": 0.00084,
+     "en": "NOTIFY"
+    },
+    {
+     "c": "M-SEARCH",
+     "a": [
+      "msearch"
+     ],
+     "s": 0.00028,
+     "en": "M-SEARCH"
+    },
+    {
+     "c": "BREW",
+     "a": [
+      "брю",
+      "brew coffee"
+     ],
+     "s": 0.00154,
+     "en": "BREW"
+    },
+    {
+     "c": "WHEN",
+     "a": [
+      "вен"
+     ],
+     "s": 0.00084,
+     "en": "WHEN"
+    }
+   ],
+   "reject": [
+    "rest",
+    "api",
+    "http",
+    "json",
+    "ajax",
+    "метод",
+    "fetch",
+    "method"
+   ],
+   "golden": {
+    "c": "BREW",
+    "why": "метод из шуточного протокола управления кофеварками HTCPCP (RFC 2324, опубликован 1 апреля 1998 года): он заставляет сервер заварить кофе"
+   },
+   "judgeHint": "Засчитывать методы HTTP-запросов, в том числе из расширений: GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS, а также WebDAV (PROPFIND, MKCOL, LOCK), DeltaV (CHECKOUT, MERGE), CalDAV (MKCALENDAR) и шуточный BREW из HTCPCP. Регистр не важен. Архитектурные стили (REST), форматы (JSON), протоколы и функции браузера (fetch) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "rest": "это архитектурный стиль, а не метод запроса",
+    "api": "это интерфейс, а не метод запроса",
+    "http": "это протокол, а не метод запроса",
+    "json": "это формат, а не метод запроса",
+    "ajax": "это технология, а не метод запроса",
+    "метод": "нужно назвать конкретный метод",
+    "fetch": "это функция браузера, а не метод HTTP"
+   },
+   "en": {
+    "text": "Name an HTTP request method",
+    "note": "Like GET; extensions like WebDAV count",
+    "hint": "Count HTTP request methods, including those from extensions: GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS, and also WebDAV (PROPFIND, MKCOL, LOCK), DeltaV (CHECKOUT, MERGE), CalDAV (MKCALENDAR) and the joke BREW from HTCPCP. Case does not matter. Architectural styles (REST), formats (JSON), protocols and browser functions (fetch) do not count. Russian and English names count the same.",
+    "golden": "a method from the joke Hyper Text Coffee Pot Control Protocol (RFC 2324, published on 1 April 1998): it makes the server brew coffee",
+    "rejectWhy": {
+     "rest": "an architectural style, not a request method",
+     "api": "an interface, not a request method",
+     "http": "a protocol, not a request method",
+     "json": "a format, not a request method",
+     "ajax": "a technology, not a request method",
+     "method": "name a specific method",
+     "fetch": "a browser function, not an HTTP method"
+    }
+   }
+  },
+  {
+   "id": "i21r3",
+   "text": "Назовите способ превратить текст в числа для машинного обучения",
+   "note": "Эмбеддинги, токенизаторы или кодировки, как word2vec",
+   "strip": [
+    "способ",
+    "метод",
+    "превратить текст в числа",
+    "векторизация",
+    "кодирование текста",
+    "way",
+    "method",
+    "text to numbers",
+    "vectorization",
+    "text encoding",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "word2vec",
+     "a": [
+      "ворд ту век",
+      "ворд2век",
+      "word to vec",
+      "w2v",
+      "вордтувек",
+      "word 2 vec"
+     ],
+     "s": 0.2,
+     "en": "word2vec"
+    },
+    {
+     "c": "TF-IDF",
+     "a": [
+      "тф идф",
+      "тфидф",
+      "tfidf",
+      "term frequency inverse document frequency"
+     ],
+     "s": 0.078,
+     "en": "TF-IDF"
+    },
+    {
+     "c": "Bag of words",
+     "a": [
+      "мешок слов",
+      "bow",
+      "мешок слов bow"
+     ],
+     "s": 0.06,
+     "en": "Bag of words"
+    },
+    {
+     "c": "One-hot encoding",
+     "a": [
+      "one hot",
+      "ван хот",
+      "унитарное кодирование",
+      "ohe",
+      "onehot"
+     ],
+     "s": 0.06,
+     "en": "One-hot encoding"
+    },
+    {
+     "c": "BERT",
+     "a": [
+      "берт",
+      "bert embeddings",
+      "bert эмбеддинги"
+     ],
+     "s": 0.042,
+     "en": "BERT"
+    },
+    {
+     "c": "Tokenization",
+     "a": [
+      "токенизация",
+      "токенизатор",
+      "токенайзер",
+      "tokenizer",
+      "токенайзинг",
+      "tokenizing"
+     ],
+     "s": 0.048,
+     "en": "Tokenization"
+    },
+    {
+     "c": "GloVe",
+     "a": [
+      "глав",
+      "glove embeddings"
+     ],
+     "s": 0.024,
+     "en": "GloVe"
+    },
+    {
+     "c": "fastText",
+     "a": [
+      "фасттекст",
+      "fast text"
+     ],
+     "s": 0.018,
+     "en": "fastText"
+    },
+    {
+     "c": "Embeddings",
+     "a": [
+      "эмбеддинги",
+      "эмбеддинг",
+      "embedding",
+      "векторные представления",
+      "векторизация слов",
+      "word embeddings",
+      "vector embeddings"
+     ],
+     "s": 0.03,
+     "en": "Embeddings"
+    },
+    {
+     "c": "BPE",
+     "a": [
+      "byte pair encoding",
+      "бпе",
+      "bpe токенизатор",
+      "байтпарное кодирование"
+     ],
+     "s": 0.012,
+     "en": "BPE"
+    },
+    {
+     "c": "WordPiece",
+     "a": [
+      "вордпис",
+      "word piece"
+     ],
+     "s": 0.0048,
+     "en": "WordPiece"
+    },
+    {
+     "c": "SentencePiece",
+     "a": [
+      "сентенспис",
+      "sentence piece"
+     ],
+     "s": 0.006,
+     "en": "SentencePiece"
+    },
+    {
+     "c": "Label encoding",
+     "a": [
+      "label encoder",
+      "кодирование меток",
+      "лейбл энкодинг"
+     ],
+     "s": 0.012,
+     "en": "Label encoding"
+    },
+    {
+     "c": "Ordinal encoding",
+     "a": [
+      "ordinal encoder",
+      "порядковое кодирование"
+     ],
+     "s": 0.0036,
+     "en": "Ordinal encoding"
+    },
+    {
+     "c": "ELMo",
+     "a": [
+      "элмо",
+      "elmo embeddings",
+      "elmo эмбеддинги"
+     ],
+     "s": 0.00132,
+     "en": "ELMo"
+    },
+    {
+     "c": "doc2vec",
+     "a": [
+      "док ту век",
+      "paragraph vector",
+      "paragraph vectors",
+      "doc to vec"
+     ],
+     "s": 0.006,
+     "en": "doc2vec"
+    },
+    {
+     "c": "LSA",
+     "a": [
+      "латентно-семантический анализ",
+      "lsi",
+      "lsa латентный",
+      "latent semantic analysis",
+      "latent semantic indexing"
+     ],
+     "s": 0.0048,
+     "en": "LSA"
+    },
+    {
+     "c": "Hashing trick",
+     "a": [
+      "hashing vectorizer",
+      "hash vectorizer",
+      "хэширование признаков",
+      "hashing",
+      "feature hashing"
+     ],
+     "s": 0.0036,
+     "en": "Hashing trick"
+    },
+    {
+     "c": "N-grams",
+     "a": [
+      "n-граммы",
+      "ngrams",
+      "нграммы",
+      "биграммы",
+      "bigrams"
+     ],
+     "s": 0.012,
+     "en": "N-grams"
+    },
+    {
+     "c": "Count Vectorizer",
+     "a": [
+      "countvectorizer",
+      "счетный векторайзер"
+     ],
+     "s": 0.006,
+     "en": "CountVectorizer"
+    },
+    {
+     "c": "Sentence-BERT",
+     "a": [
+      "sbert",
+      "сбёрт"
+     ],
+     "s": 0.0072,
+     "en": "Sentence-BERT"
+    },
+    {
+     "c": "OpenAI Embeddings",
+     "a": [
+      "text-embedding-ada-002",
+      "ada embeddings",
+      "text embedding ada",
+      "openai embedding"
+     ],
+     "s": 0.009,
+     "en": "OpenAI Embeddings"
+    },
+    {
+     "c": "Universal Sentence Encoder",
+     "a": [
+      "use",
+      "юниверсал сентенс энкодер"
+     ],
+     "s": 0.0024,
+     "en": "Universal Sentence Encoder"
+    },
+    {
+     "c": "tiktoken",
+     "a": [
+      "тиктокен",
+      "tik token"
+     ],
+     "s": 0.0042,
+     "en": "tiktoken"
+    },
+    {
+     "c": "Skip-gram",
+     "a": [
+      "скипграм",
+      "skipgram"
+     ],
+     "s": 0.0072,
+     "en": "Skip-gram"
+    },
+    {
+     "c": "CBOW",
+     "a": [
+      "cbow модель",
+      "continuous bag of words",
+      "цбоу"
+     ],
+     "s": 0.0048,
+     "en": "CBOW"
+    },
+    {
+     "c": "GPT",
+     "a": [
+      "gpt эмбеддинги",
+      "gpt embeddings",
+      "гпт"
+     ],
+     "s": 0.009,
+     "en": "GPT"
+    },
+    {
+     "c": "Unicode",
+     "a": [
+      "юникод",
+      "utf-8",
+      "utf8",
+      "utf"
+     ],
+     "s": 0.0072,
+     "en": "Unicode"
+    },
+    {
+     "c": "ASCII",
+     "a": [
+      "аски",
+      "аскии"
+     ],
+     "s": 0.009,
+     "en": "ASCII"
+    },
+    {
+     "c": "Target encoding",
+     "a": [
+      "mean encoding",
+      "таргет энкодинг",
+      "кодирование по среднему",
+      "target encoder"
+     ],
+     "s": 0.0024,
+     "en": "Target encoding"
+    },
+    {
+     "c": "PPMI",
+     "a": [
+      "positive pointwise mutual information"
+     ],
+     "s": 0.00072,
+     "en": "PPMI"
+    },
+    {
+     "c": "StarSpace",
+     "a": [
+      "старспейс",
+      "star space"
+     ],
+     "s": 0.00048,
+     "en": "StarSpace"
+    },
+    {
+     "c": "Flair embeddings",
+     "a": [
+      "flair",
+      "флейр"
+     ],
+     "s": 0.0009,
+     "en": "Flair embeddings"
+    },
+    {
+     "c": "InferSent",
+     "a": [
+      "инферсент",
+      "infer sent"
+     ],
+     "s": 0.00072,
+     "en": "InferSent"
+    },
+    {
+     "c": "SimCSE",
+     "a": [
+      "симсиэсе",
+      "sim cse"
+     ],
+     "s": 0.0009,
+     "en": "SimCSE"
+    },
+    {
+     "c": "E5",
+     "a": [
+      "e5 embeddings",
+      "e5 эмбеддинги"
+     ],
+     "s": 0.0018,
+     "en": "E5"
+    },
+    {
+     "c": "BGE",
+     "a": [
+      "bge embeddings",
+      "bge m3"
+     ],
+     "s": 0.0018,
+     "en": "BGE"
+    },
+    {
+     "c": "Cohere Embed",
+     "a": [
+      "cohere",
+      "коhere"
+     ],
+     "s": 0.0018,
+     "en": "Cohere Embed"
+    },
+    {
+     "c": "RuBERT",
+     "a": [
+      "рубер",
+      "ru bert",
+      "rubert от deeppavlov"
+     ],
+     "s": 0.0048,
+     "en": "RuBERT"
+    },
+    {
+     "c": "Navec",
+     "a": [
+      "навек",
+      "natasha navec"
+     ],
+     "s": 0.00072,
+     "en": "Navec"
+    },
+    {
+     "c": "CoVe",
+     "a": [
+      "contextualized word vectors"
+     ],
+     "s": 0.00018,
+     "en": "CoVe"
+    },
+    {
+     "c": "Byte-level BPE",
+     "a": [
+      "bbpe",
+      "байтовый bpe"
+     ],
+     "s": 0.0012,
+     "en": "Byte-level BPE"
+    },
+    {
+     "c": "Unigram tokenizer",
+     "a": [
+      "unigram lm",
+      "унииграм",
+      "unigram language model"
+     ],
+     "s": 0.0012,
+     "en": "Unigram tokenizer"
+    },
+    {
+     "c": "Character embeddings",
+     "a": [
+      "char embeddings",
+      "символьные эмбеддинги",
+      "char-level embeddings"
+     ],
+     "s": 0.0018,
+     "en": "Character embeddings"
+    },
+    {
+     "c": "Binary encoding",
+     "a": [
+      "бинарное кодирование",
+      "binary encoder",
+      "binariy encoding",
+      "binaryy encoding"
+     ],
+     "s": 0.0024,
+     "en": "Binary encoding"
+    },
+    {
+     "c": "Random indexing",
+     "a": [
+      "случайное индексирование"
+     ],
+     "s": 0.00018,
+     "en": "Random indexing"
+    },
+    {
+     "c": "Latent Dirichlet allocation",
+     "a": [
+      "lda",
+      "латентное размещение дирихле",
+      "лда"
+     ],
+     "s": 0.0048,
+     "en": "Latent Dirichlet allocation"
+    },
+    {
+     "c": "NMF",
+     "a": [
+      "неотрицательное матричное разложение",
+      "нмф",
+      "non-negative matrix factorization",
+      "nonnegative matrix factorization"
+     ],
+     "s": 0.0012,
+     "en": "NMF"
+    }
+   ],
+   "reject": [
+    "перевод",
+    "нейросеть",
+    "шифрование",
+    "base64",
+    "способ",
+    "translation",
+    "neural network",
+    "encryption",
+    "method"
+   ],
+   "golden": {
+    "c": "ELMo",
+    "why": "модель контекстных эмбеддингов (embeddings from language model) создали исследователи Института искусственного интеллекта Аллена, первый выпуск вышел в феврале 2018 года"
+   },
+   "judgeHint": "Засчитывать способы превратить текст в числа или векторы для машинного обучения: эмбеддинги (word2vec, GloVe, BERT), частотные признаки (TF-IDF, bag of words), кодирование (one-hot, label encoding), токенизаторы (BPE, SentencePiece) и кодировки символов (Unicode, ASCII). Модель и её эмбеддинги (BERT и BERT-эмбеддинги) считаются одним ответом. Шифрование, сжатие и перевод между языками не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "перевод": "нужно назвать способ превращения текста в числа",
+    "нейросеть": "это общий термин, а не способ кодирования текста",
+    "шифрование": "это защита данных, а не подготовка текста для обучения",
+    "base64": "это кодирование для передачи данных, а не для машинного обучения",
+    "способ": "нужно назвать конкретный способ"
+   },
+   "en": {
+    "text": "Name a way to turn text into numbers for machine learning",
+    "note": "Embeddings, tokenizers or encodings, like word2vec",
+    "hint": "Count ways to turn text into numbers or vectors for machine learning: embeddings (word2vec, GloVe, BERT), frequency features (TF-IDF, bag of words), encodings (one-hot, label encoding), tokenizers (BPE, SentencePiece) and character encodings (Unicode, ASCII). A model and its embeddings (BERT and BERT embeddings) are one answer. Encryption, compression and translation between languages do not count. Russian and English names count the same.",
+    "golden": "this contextual embedding model (embeddings from language model) was created by researchers at the Allen Institute for Artificial Intelligence and first released in February 2018",
+    "rejectWhy": {
+     "translation": "name a way to turn text into numbers",
+     "neural network": "a general term, not a text encoding method",
+     "encryption": "data protection, not text preparation for ML",
+     "base64": "an encoding for transfer, not for machine learning",
+     "method": "name a specific way"
+    }
+   }
+  },
+  {
+   "id": "i21r4",
+   "text": "Назовите продуктовую или бизнес-метрику",
+   "note": "Как DAU или retention",
+   "strip": [
+    "метрика",
+    "продуктовая метрика",
+    "бизнес метрика",
+    "бизнес-метрика",
+    "показатель",
+    "metric",
+    "product metric",
+    "business metric",
+    "kpi",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "DAU",
+     "a": [
+      "дау",
+      "daily active users",
+      "ежедневные пользователи",
+      "ежедневная аудитория"
+     ],
+     "s": 0.18,
+     "en": "DAU"
+    },
+    {
+     "c": "Retention",
+     "a": [
+      "ретеншн",
+      "удержание",
+      "retention rate",
+      "коэффициент удержания",
+      "ретеншен"
+     ],
+     "s": 0.077,
+     "en": "Retention"
+    },
+    {
+     "c": "MAU",
+     "a": [
+      "мау",
+      "monthly active users",
+      "месячная аудитория"
+     ],
+     "s": 0.055,
+     "en": "MAU"
+    },
+    {
+     "c": "Churn rate",
+     "a": [
+      "churn",
+      "чёрн",
+      "отток",
+      "отток клиентов",
+      "чурн",
+      "customer churn"
+     ],
+     "s": 0.044,
+     "en": "Churn rate"
+    },
+    {
+     "c": "Conversion rate",
+     "a": [
+      "конверсия",
+      "cr",
+      "conversion",
+      "коэффициент конверсии"
+     ],
+     "s": 0.0495,
+     "en": "Conversion rate"
+    },
+    {
+     "c": "LTV",
+     "a": [
+      "лтв",
+      "lifetime value",
+      "клиентская ценность",
+      "customer lifetime value",
+      "clv"
+     ],
+     "s": 0.0385,
+     "en": "LTV"
+    },
+    {
+     "c": "ARPU",
+     "a": [
+      "арпу",
+      "average revenue per user"
+     ],
+     "s": 0.0275,
+     "en": "ARPU"
+    },
+    {
+     "c": "CAC",
+     "a": [
+      "кац",
+      "customer acquisition cost",
+      "стоимость привлечения клиента"
+     ],
+     "s": 0.022,
+     "en": "CAC"
+    },
+    {
+     "c": "NPS",
+     "a": [
+      "нпс",
+      "net promoter score",
+      "индекс лояльности"
+     ],
+     "s": 0.0275,
+     "en": "NPS"
+    },
+    {
+     "c": "MRR",
+     "a": [
+      "мрр",
+      "monthly recurring revenue"
+     ],
+     "s": 0.0165,
+     "en": "MRR"
+    },
+    {
+     "c": "ARR",
+     "a": [
+      "арр",
+      "annual recurring revenue"
+     ],
+     "s": 0.0165,
+     "en": "ARR"
+    },
+    {
+     "c": "CTR",
+     "a": [
+      "кликабельность",
+      "click through rate"
+     ],
+     "s": 0.0165,
+     "en": "CTR"
+    },
+    {
+     "c": "Bounce rate",
+     "a": [
+      "bounce",
+      "показатель отказов",
+      "отказы",
+      "отскок"
+     ],
+     "s": 0.0138,
+     "en": "Bounce rate"
+    },
+    {
+     "c": "GMV",
+     "a": [
+      "гмв",
+      "gross merchandise value"
+     ],
+     "s": 0.0066,
+     "en": "GMV"
+    },
+    {
+     "c": "ROI",
+     "a": [
+      "ром",
+      "окупаемость инвестиций",
+      "возврат инвестиций",
+      "return on investment"
+     ],
+     "s": 0.0165,
+     "en": "ROI"
+    },
+    {
+     "c": "ARPPU",
+     "a": [
+      "арппу",
+      "average revenue per paying user"
+     ],
+     "s": 0.0055,
+     "en": "ARPPU"
+    },
+    {
+     "c": "CSAT",
+     "a": [
+      "удовлетворённость клиентов",
+      "customer satisfaction"
+     ],
+     "s": 0.0066,
+     "en": "CSAT"
+    },
+    {
+     "c": "WAU",
+     "a": [
+      "weekly active users",
+      "вау"
+     ],
+     "s": 0.00825,
+     "en": "WAU"
+    },
+    {
+     "c": "Average order value",
+     "a": [
+      "aov",
+      "средний чек",
+      "average check"
+     ],
+     "s": 0.011,
+     "en": "Average order value"
+    },
+    {
+     "c": "Revenue",
+     "a": [
+      "выручка",
+      "доход",
+      "income"
+     ],
+     "s": 0.0165,
+     "en": "Revenue"
+    },
+    {
+     "c": "Profit",
+     "a": [
+      "прибыль",
+      "margin",
+      "маржа",
+      "чистая прибыль",
+      "net profit"
+     ],
+     "s": 0.00825,
+     "en": "Profit"
+    },
+    {
+     "c": "EBITDA",
+     "a": [
+      "эбитда"
+     ],
+     "s": 0.0055,
+     "en": "EBITDA"
+    },
+    {
+     "c": "Payback period",
+     "a": [
+      "срок окупаемости",
+      "окупаемость"
+     ],
+     "s": 0.0033,
+     "en": "Payback period"
+    },
+    {
+     "c": "Burn rate",
+     "a": [
+      "burn",
+      "сжигание денег",
+      "бёрнрейт"
+     ],
+     "s": 0.00275,
+     "en": "Burn rate"
+    },
+    {
+     "c": "Runway",
+     "a": [
+      "ранвей"
+     ],
+     "s": 0.00165,
+     "en": "Runway"
+    },
+    {
+     "c": "Stickiness",
+     "a": [
+      "липкость",
+      "dau/mau",
+      "dau mau"
+     ],
+     "s": 0.0033,
+     "en": "Stickiness"
+    },
+    {
+     "c": "Activation rate",
+     "a": [
+      "активация",
+      "activation"
+     ],
+     "s": 0.0055,
+     "en": "Activation rate"
+    },
+    {
+     "c": "Time to value",
+     "a": [
+      "ttv",
+      "время до ценности"
+     ],
+     "s": 0.00066,
+     "en": "Time to value"
+    },
+    {
+     "c": "K-factor",
+     "a": [
+      "к-фактор",
+      "viral coefficient",
+      "виральность",
+      "вирусный коэффициент",
+      "virality"
+     ],
+     "s": 0.0033,
+     "en": "K-factor"
+    },
+    {
+     "c": "Cohort retention",
+     "a": [
+      "когортный анализ",
+      "когорты",
+      "cohort analysis"
+     ],
+     "s": 0.0044,
+     "en": "Cohort retention"
+    },
+    {
+     "c": "CPA",
+     "a": [
+      "cost per action",
+      "цена за действие"
+     ],
+     "s": 0.0033,
+     "en": "CPA"
+    },
+    {
+     "c": "CPC",
+     "a": [
+      "cost per click",
+      "цена за клик"
+     ],
+     "s": 0.0033,
+     "en": "CPC"
+    },
+    {
+     "c": "CPM",
+     "a": [
+      "cost per mille",
+      "цена за тысячу"
+     ],
+     "s": 0.0033,
+     "en": "CPM"
+    },
+    {
+     "c": "ROAS",
+     "a": [
+      "ройас",
+      "return on ad spend"
+     ],
+     "s": 0.0022,
+     "en": "ROAS"
+    },
+    {
+     "c": "CPI",
+     "a": [
+      "cost per install",
+      "цена за установку"
+     ],
+     "s": 0.0022,
+     "en": "CPI"
+    },
+    {
+     "c": "ACV",
+     "a": [
+      "annual contract value"
+     ],
+     "s": 0.000825,
+     "en": "ACV"
+    },
+    {
+     "c": "NRR",
+     "a": [
+      "net revenue retention"
+     ],
+     "s": 0.00165,
+     "en": "NRR"
+    },
+    {
+     "c": "GRR",
+     "a": [
+      "gross revenue retention"
+     ],
+     "s": 0.00066,
+     "en": "GRR"
+    },
+    {
+     "c": "ARPA",
+     "a": [
+      "average revenue per account"
+     ],
+     "s": 0.000825,
+     "en": "ARPA"
+    },
+    {
+     "c": "Rule of 40",
+     "a": [
+      "правило 40",
+      "rule of forty"
+     ],
+     "s": 0.00066,
+     "en": "Rule of 40"
+    },
+    {
+     "c": "North Star Metric",
+     "a": [
+      "north star",
+      "метрика северной звезды",
+      "полярная звезда"
+     ],
+     "s": 0.0044,
+     "en": "North Star Metric"
+    },
+    {
+     "c": "AARRR",
+     "a": [
+      "пиратские метрики",
+      "pirate metrics",
+      "ааррр",
+      "pirate funnel",
+      "ааrrr"
+     ],
+     "s": 0.00121,
+     "en": "AARRR"
+    },
+    {
+     "c": "HEART framework",
+     "a": [
+      "heart",
+      "хёрт",
+      "google heart"
+     ],
+     "s": 0.00066,
+     "en": "HEART framework"
+    },
+    {
+     "c": "Sean Ellis test",
+     "a": [
+      "тест шона эллиса",
+      "product market fit score",
+      "шон эллис"
+     ],
+     "s": 0.00044,
+     "en": "Sean Ellis test"
+    },
+    {
+     "c": "MQL",
+     "a": [
+      "marketing qualified lead"
+     ],
+     "s": 0.0022,
+     "en": "MQL"
+    },
+    {
+     "c": "SQL (sales)",
+     "a": [
+      "sales qualified lead",
+      "sql lead"
+     ],
+     "s": 0.00033,
+     "en": "SQL (sales)"
+    },
+    {
+     "c": "Session length",
+     "a": [
+      "длина сессии",
+      "время сессии",
+      "average session duration",
+      "session duration"
+     ],
+     "s": 0.0044,
+     "en": "Session length"
+    },
+    {
+     "c": "Page views",
+     "a": [
+      "просмотры страниц",
+      "pageviews",
+      "pv"
+     ],
+     "s": 0.0033,
+     "en": "Page views"
+    },
+    {
+     "c": "Customer effort score",
+     "a": [
+      "ces"
+     ],
+     "s": 0.00066,
+     "en": "Customer effort score"
+    },
+    {
+     "c": "Uptime",
+     "a": [
+      "аптайм"
+     ],
+     "s": 0.00165,
+     "en": "Uptime"
+    },
+    {
+     "c": "MTTR",
+     "a": [
+      "среднее время восстановления",
+      "mean time to repair",
+      "mean time to recovery"
+     ],
+     "s": 0.000825,
+     "en": "MTTR"
+    },
+    {
+     "c": "Cycle time",
+     "a": [
+      "время цикла",
+      "lead time",
+      "лид тайм"
+     ],
+     "s": 0.00165,
+     "en": "Cycle time"
+    },
+    {
+     "c": "Velocity",
+     "a": [
+      "велосити",
+      "скорость команды",
+      "team velocity",
+      "velocitiy",
+      "velocityy"
+     ],
+     "s": 0.00165,
+     "en": "Velocity"
+    },
+    {
+     "c": "LTV/CAC",
+     "a": [
+      "ltv cac"
+     ],
+     "s": 0.00275,
+     "en": "LTV/CAC"
+    }
+   ],
+   "reject": [
+    "метрика",
+    "kpi",
+    "okr",
+    "ab тест",
+    "sql",
+    "metric",
+    "ab test"
+   ],
+   "golden": {
+    "c": "AARRR",
+    "why": "в 2007 году Дэйв Макклюр на Ignite Seattle в докладе «Startup Metrics for Pirates» описал рамку из пяти метрик роста: привлечение, активация, удержание, рекомендации, доход, а сокращение AARRR звучит как пиратское «арр»"
+   },
+   "judgeHint": "Засчитывать продуктовые и бизнес-метрики: DAU, MAU, retention, churn, конверсию, LTV, ARPU, CAC, NPS, MRR, выручку, прибыль, а также фреймворки метрик (AARRR, HEART). Название метрики и её расшифровка (LTV и lifetime value) считаются одним ответом. Общие слова («метрика», KPI), системы целей (OKR) и методы экспериментов (A/B-тест) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "метрика": "нужно назвать конкретную метрику",
+    "kpi": "это общий термин для метрик, а не конкретная метрика",
+    "okr": "это система целей, а не метрика",
+    "ab тест": "это метод эксперимента, а не метрика",
+    "sql": "это язык запросов, а не метрика"
+   },
+   "en": {
+    "text": "Name a product or business metric",
+    "note": "Like DAU or retention",
+    "hint": "Count product and business metrics: DAU, MAU, retention, churn, conversion, LTV, ARPU, CAC, NPS, MRR, revenue, profit, and metric frameworks (AARRR, HEART). A metric and its spelled-out name (LTV and lifetime value) are one answer. General words (metric, KPI), goal systems (OKR) and experiment methods (A/B test) do not count. Russian and English names count the same.",
+    "golden": "in 2007 Dave McClure, in his Ignite Seattle talk Startup Metrics for Pirates, laid out a framework of five growth metrics: acquisition, activation, retention, referral and revenue, abbreviated AARRR, which sounds like a pirate's arr",
+    "rejectWhy": {
+     "metric": "name a specific metric",
+     "kpi": "a general term for metrics, not a specific metric",
+     "okr": "a goals framework, not a metric",
+     "ab test": "an experiment method, not a metric",
+     "sql": "a query language, not a metric"
+    }
+   }
+  },
+  {
+   "id": "i21r5",
+   "text": "Назовите платёжный или финтех-сервис",
+   "note": "Как PayPal или Revolut; любой страны",
+   "strip": [
+    "сервис",
+    "платёжный сервис",
+    "финтех",
+    "платежка",
+    "платёжная система",
+    "service",
+    "payment service",
+    "fintech",
+    "payment",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "PayPal",
+     "a": [
+      "пейпал",
+      "пэйпал",
+      "пейпл",
+      "pay pal"
+     ],
+     "s": 0.28,
+     "en": "PayPal"
+    },
+    {
+     "c": "Stripe",
+     "a": [
+      "страйп",
+      "стрип"
+     ],
+     "s": 0.055,
+     "en": "Stripe"
+    },
+    {
+     "c": "Revolut",
+     "a": [
+      "револют",
+      "ревoлют"
+     ],
+     "s": 0.055,
+     "en": "Revolut"
+    },
+    {
+     "c": "Apple Pay",
+     "a": [
+      "эппл пэй",
+      "эпл пей",
+      "apple wallet"
+     ],
+     "s": 0.033,
+     "en": "Apple Pay"
+    },
+    {
+     "c": "Google Pay",
+     "a": [
+      "гугл пей",
+      "gpay",
+      "g pay",
+      "google wallet"
+     ],
+     "s": 0.033,
+     "en": "Google Pay"
+    },
+    {
+     "c": "Visa",
+     "a": [
+      "виза"
+     ],
+     "s": 0.0165,
+     "en": "Visa"
+    },
+    {
+     "c": "Mastercard",
+     "a": [
+      "мастеркард",
+      "master card"
+     ],
+     "s": 0.0165,
+     "en": "Mastercard"
+    },
+    {
+     "c": "Сбербанк",
+     "a": [
+      "сбер",
+      "sber",
+      "sberbank",
+      "сбербанк онлайн",
+      "sberpay",
+      "сберпэй"
+     ],
+     "s": 0.044,
+     "en": "Sber"
+    },
+    {
+     "c": "Тинькофф",
+     "a": [
+      "tinkoff",
+      "т-банк",
+      "тинькофф банк",
+      "t-bank",
+      "tinkoff bank"
+     ],
+     "s": 0.0385,
+     "en": "Tinkoff"
+    },
+    {
+     "c": "ЮMoney",
+     "a": [
+      "юмани",
+      "яндекс деньги",
+      "яндекс.деньги",
+      "yoomoney",
+      "yandex money",
+      "юмoney",
+      "yandex.money",
+      "yumoney",
+      "iumoney",
+      "eomoney"
+     ],
+     "s": 0.0165,
+     "en": "YooMoney"
+    },
+    {
+     "c": "QIWI",
+     "a": [
+      "киви",
+      "киви кошелёк",
+      "qiwi wallet"
+     ],
+     "s": 0.0193,
+     "en": "QIWI"
+    },
+    {
+     "c": "WebMoney",
+     "a": [
+      "вебмани",
+      "web money"
+     ],
+     "s": 0.0165,
+     "en": "WebMoney"
+    },
+    {
+     "c": "Wise",
+     "a": [
+      "вайз",
+      "transferwise",
+      "трансфервайз"
+     ],
+     "s": 0.022,
+     "en": "Wise"
+    },
+    {
+     "c": "Monzo",
+     "a": [
+      "монзо"
+     ],
+     "s": 0.0138,
+     "en": "Monzo"
+    },
+    {
+     "c": "Payoneer",
+     "a": [
+      "пайонир",
+      "paeneer"
+     ],
+     "s": 0.0066,
+     "en": "Payoneer"
+    },
+    {
+     "c": "Square",
+     "a": [
+      "сквер",
+      "block",
+      "cash app",
+      "кэш апп",
+      "блок"
+     ],
+     "s": 0.0066,
+     "en": "Square"
+    },
+    {
+     "c": "Venmo",
+     "a": [
+      "вэнмо",
+      "венмо"
+     ],
+     "s": 0.00825,
+     "en": "Venmo"
+    },
+    {
+     "c": "Zelle",
+     "a": [
+      "зелле"
+     ],
+     "s": 0.0055,
+     "en": "Zelle"
+    },
+    {
+     "c": "Alipay",
+     "a": [
+      "алипей",
+      "ali pay"
+     ],
+     "s": 0.011,
+     "en": "Alipay"
+    },
+    {
+     "c": "WeChat Pay",
+     "a": [
+      "wechat",
+      "вичат пей",
+      "вичат",
+      "weixin pay"
+     ],
+     "s": 0.00825,
+     "en": "WeChat Pay"
+    },
+    {
+     "c": "Paytm",
+     "a": [
+      "пейтм"
+     ],
+     "s": 0.00385,
+     "en": "Paytm"
+    },
+    {
+     "c": "Klarna",
+     "a": [
+      "кларна"
+     ],
+     "s": 0.00825,
+     "en": "Klarna"
+    },
+    {
+     "c": "Affirm",
+     "a": [
+      "аффирм"
+     ],
+     "s": 0.0022,
+     "en": "Affirm"
+    },
+    {
+     "c": "N26",
+     "a": [
+      "н26",
+      "n 26"
+     ],
+     "s": 0.0066,
+     "en": "N26"
+    },
+    {
+     "c": "Starling",
+     "a": [
+      "старлинг",
+      "starling bank"
+     ],
+     "s": 0.0033,
+     "en": "Starling"
+    },
+    {
+     "c": "Chime",
+     "a": [
+      "чайм"
+     ],
+     "s": 0.0022,
+     "en": "Chime"
+    },
+    {
+     "c": "SoFi",
+     "a": [
+      "софи"
+     ],
+     "s": 0.00165,
+     "en": "SoFi"
+    },
+    {
+     "c": "Adyen",
+     "a": [
+      "адьен",
+      "адиен",
+      "aden"
+     ],
+     "s": 0.0044,
+     "en": "Adyen"
+    },
+    {
+     "c": "Checkout.com",
+     "a": [
+      "checkout",
+      "чекаут ком"
+     ],
+     "s": 0.00165,
+     "en": "Checkout.com"
+    },
+    {
+     "c": "Skrill",
+     "a": [
+      "скрил"
+     ],
+     "s": 0.0066,
+     "en": "Skrill"
+    },
+    {
+     "c": "Neteller",
+     "a": [
+      "нетеллер"
+     ],
+     "s": 0.0033,
+     "en": "Neteller"
+    },
+    {
+     "c": "Payeer",
+     "a": [
+      "пайер",
+      "paeer"
+     ],
+     "s": 0.0055,
+     "en": "Payeer"
+    },
+    {
+     "c": "Perfect Money",
+     "a": [
+      "перфект мани"
+     ],
+     "s": 0.0033,
+     "en": "Perfect Money"
+    },
+    {
+     "c": "Samsung Pay",
+     "a": [
+      "самсунг пей"
+     ],
+     "s": 0.00825,
+     "en": "Samsung Pay"
+    },
+    {
+     "c": "Amazon Pay",
+     "a": [
+      "амазон пей"
+     ],
+     "s": 0.0044,
+     "en": "Amazon Pay"
+    },
+    {
+     "c": "Razorpay",
+     "a": [
+      "рэзорпей"
+     ],
+     "s": 0.0022,
+     "en": "Razorpay"
+    },
+    {
+     "c": "PhonePe",
+     "a": [
+      "фонпе",
+      "phone pe"
+     ],
+     "s": 0.00275,
+     "en": "PhonePe"
+    },
+    {
+     "c": "M-Pesa",
+     "a": [
+      "мпеса",
+      "мпесa"
+     ],
+     "s": 0.0033,
+     "en": "M-Pesa"
+    },
+    {
+     "c": "Paysafecard",
+     "a": [
+      "пейсейфкард",
+      "paysafe",
+      "paysafe card"
+     ],
+     "s": 0.0022,
+     "en": "Paysafecard"
+    },
+    {
+     "c": "Sofort",
+     "a": [
+      "софорт"
+     ],
+     "s": 0.0011,
+     "en": "Sofort"
+    },
+    {
+     "c": "iDEAL",
+     "a": [
+      "айдил",
+      "ideal payment"
+     ],
+     "s": 0.00165,
+     "en": "iDEAL"
+    },
+    {
+     "c": "Bizum",
+     "a": [
+      "бизум"
+     ],
+     "s": 0.00066,
+     "en": "Bizum"
+    },
+    {
+     "c": "BLIK",
+     "a": [
+      "блик"
+     ],
+     "s": 0.00165,
+     "en": "BLIK"
+    },
+    {
+     "c": "Мир Пэй",
+     "a": [
+      "mir pay",
+      "мир pay",
+      "мир пей",
+      "мир",
+      "mir",
+      "mir pey"
+     ],
+     "s": 0.0066,
+     "en": "Mir Pay"
+    },
+    {
+     "c": "СБП",
+     "a": [
+      "sbp",
+      "система быстрых платежей",
+      "fast payment system",
+      "faster payments system sbp"
+     ],
+     "s": 0.0165,
+     "en": "Faster Payments System SBP"
+    },
+    {
+     "c": "ЮKassa",
+     "a": [
+      "юкасса",
+      "yookassa",
+      "яндекс касса",
+      "yandex kassa",
+      "yukassa",
+      "iukassa",
+      "eokassa"
+     ],
+     "s": 0.0066,
+     "en": "YooKassa"
+    },
+    {
+     "c": "CloudPayments",
+     "a": [
+      "клаудпейментс",
+      "cloud payments"
+     ],
+     "s": 0.0033,
+     "en": "CloudPayments"
+    },
+    {
+     "c": "Robokassa",
+     "a": [
+      "робокасса"
+     ],
+     "s": 0.00385,
+     "en": "Robokassa"
+    },
+    {
+     "c": "Kaspi",
+     "a": [
+      "каспи",
+      "kaspi.kz",
+      "каспи банк",
+      "kaspi bank"
+     ],
+     "s": 0.0044,
+     "en": "Kaspi"
+    },
+    {
+     "c": "Райффайзен",
+     "a": [
+      "raiffeisen",
+      "райффайзенбанк",
+      "райф",
+      "raiffeisenbank",
+      "rayffayzen"
+     ],
+     "s": 0.0044,
+     "en": "Raiffeisen"
+    },
+    {
+     "c": "Альфа-Банк",
+     "a": [
+      "alfa-bank",
+      "альфа"
+     ],
+     "s": 0.0165,
+     "en": "Alfa-Bank"
+    },
+    {
+     "c": "ВТБ",
+     "a": [
+      "vtb",
+      "втб банк",
+      "vtb bank"
+     ],
+     "s": 0.011,
+     "en": "VTB"
+    },
+    {
+     "c": "Точка",
+     "a": [
+      "tochka",
+      "точка банк",
+      "tochka bank"
+     ],
+     "s": 0.0033,
+     "en": "Tochka"
+    },
+    {
+     "c": "Ozon Bank",
+     "a": [
+      "озон банк",
+      "ozon pay"
+     ],
+     "s": 0.0033,
+     "en": "Ozon Bank"
+    },
+    {
+     "c": "Coinbase",
+     "a": [
+      "коинбейс"
+     ],
+     "s": 0.0055,
+     "en": "Coinbase"
+    },
+    {
+     "c": "Binance Pay",
+     "a": [
+      "binance",
+      "бинанс"
+     ],
+     "s": 0.0055,
+     "en": "Binance Pay"
+    },
+    {
+     "c": "DigiCash",
+     "a": [
+      "диджикэш",
+      "диджикеш",
+      "ecash",
+      "digicash ecash",
+      "dig cash",
+      "digi cash"
+     ],
+     "s": 0.00121,
+     "en": "DigiCash"
+    },
+    {
+     "c": "Dwolla",
+     "a": [
+      "дволла"
+     ],
+     "s": 0.00044,
+     "en": "Dwolla"
+    },
+    {
+     "c": "Braintree",
+     "a": [
+      "брейнтри"
+     ],
+     "s": 0.0022,
+     "en": "Braintree"
+    },
+    {
+     "c": "Authorize.net",
+     "a": [
+      "authorize net",
+      "авторайз нет"
+     ],
+     "s": 0.0011,
+     "en": "Authorize.net"
+    },
+    {
+     "c": "Worldpay",
+     "a": [
+      "ворлдпей",
+      "world pay"
+     ],
+     "s": 0.0011,
+     "en": "Worldpay"
+    },
+    {
+     "c": "Mollie",
+     "a": [
+      "молли"
+     ],
+     "s": 0.0011,
+     "en": "Mollie"
+    },
+    {
+     "c": "Bunq",
+     "a": [
+      "бунк"
+     ],
+     "s": 0.0011,
+     "en": "Bunq"
+    },
+    {
+     "c": "Nubank",
+     "a": [
+      "нубанк"
+     ],
+     "s": 0.0022,
+     "en": "Nubank"
+    },
+    {
+     "c": "Mercado Pago",
+     "a": [
+      "меркадо паго",
+      "mercado libre pay"
+     ],
+     "s": 0.0011,
+     "en": "Mercado Pago"
+    },
+    {
+     "c": "Pix",
+     "a": [
+      "пикс"
+     ],
+     "s": 0.00165,
+     "en": "Pix"
+    },
+    {
+     "c": "Paysera",
+     "a": [
+      "пейсера"
+     ],
+     "s": 0.00066,
+     "en": "Paysera"
+    },
+    {
+     "c": "Payza",
+     "a": [
+      "пейза"
+     ],
+     "s": 0.00022,
+     "en": "Payza"
+    },
+    {
+     "c": "CCBill",
+     "a": [
+      "сисибилл"
+     ],
+     "s": 0.00022,
+     "en": "CCBill"
+    }
+   ],
+   "reject": [
+    "банк",
+    "биткоин",
+    "bitcoin",
+    "наличные",
+    "kassa",
+    "платёжка",
+    "bank",
+    "btc",
+    "cash",
+    "payment"
+   ],
+   "golden": {
+    "c": "DigiCash",
+    "why": "компанию основал в 1989 году Дэвид Чом для электронных наличных eCash, а в 1998 году она обанкротилась"
+   },
+   "judgeHint": "Засчитывать платёжные и финтех-сервисы любой страны: PayPal, Stripe, Revolut, Wise, Apple Pay, Visa, Mastercard, Сбер, Тинькофф, ЮMoney, Alipay, а также закрытые сервисы (DigiCash). Банк и его платёжный сервис (Сбер и SberPay) считаются одним ответом. Общие слова («банк», «платёжка»), криптовалюты и наличные не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "банк": "нужно назвать конкретный сервис",
+    "биткоин": "это криптовалюта, а не платёжный сервис",
+    "bitcoin": "это криптовалюта, а не платёжный сервис",
+    "наличные": "это способ оплаты, а не сервис",
+    "kassa": "нужно назвать конкретный сервис",
+    "платёжка": "нужно назвать конкретный сервис"
+   },
+   "en": {
+    "text": "Name a payment or fintech service",
+    "note": "Like PayPal or Revolut; any country",
+    "hint": "Count payment and fintech services of any country: PayPal, Stripe, Revolut, Wise, Apple Pay, Visa, Mastercard, Sber, Tinkoff, YooMoney, Alipay, and discontinued services (DigiCash). A bank and its payment service (Sber and SberPay) are one answer. General words (bank, payment), cryptocurrencies and cash do not count. Russian and English names count the same.",
+    "golden": "David Chaum founded the company in 1989 to build the eCash electronic cash system, and it declared bankruptcy in 1998",
+    "rejectWhy": {
+     "bank": "name a specific service",
+     "bitcoin": "a cryptocurrency, not a payment service",
+     "btc": "a cryptocurrency, not a payment service",
+     "cash": "a way to pay, not a service",
+     "kassa": "name a specific service",
+     "payment": "name a specific service"
+    }
+   }
+  },
+  {
+   "id": "i21r6",
+   "text": "Назовите антивирус или продукт для кибербезопасности",
+   "note": "Как Касперский",
+   "strip": [
+    "продукт",
+    "антивирус",
+    "кибербезопасность",
+    "защита",
+    "продукт безопасности",
+    "product",
+    "antivirus",
+    "cybersecurity",
+    "security",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Kaspersky",
+     "a": [
+      "касперский",
+      "kaspersky antivirus",
+      "лаборатория касперского",
+      "kav",
+      "kaspersky lab",
+      "антивирус касперского",
+      "kasperskiy",
+      "kasperskyy"
+     ],
+     "s": 0.3,
+     "en": "Kaspersky"
+    },
+    {
+     "c": "Norton",
+     "a": [
+      "нортон",
+      "norton antivirus",
+      "norton 360",
+      "нортон антивирус"
+     ],
+     "s": 0.04,
+     "en": "Norton"
+    },
+    {
+     "c": "McAfee",
+     "a": [
+      "макафи",
+      "макафи антивирус",
+      "mcafee antivirus",
+      "мак афи"
+     ],
+     "s": 0.03,
+     "en": "McAfee"
+    },
+    {
+     "c": "Avast",
+     "a": [
+      "аваст",
+      "avast antivirus"
+     ],
+     "s": 0.035,
+     "en": "Avast"
+    },
+    {
+     "c": "AVG",
+     "a": [
+      "авг",
+      "avg antivirus"
+     ],
+     "s": 0.0125,
+     "en": "AVG"
+    },
+    {
+     "c": "Bitdefender",
+     "a": [
+      "битдефендер",
+      "bit defender"
+     ],
+     "s": 0.02,
+     "en": "Bitdefender"
+    },
+    {
+     "c": "ESET NOD32",
+     "a": [
+      "нод32",
+      "eset",
+      "нод 32",
+      "nod32",
+      "есет",
+      "эсет"
+     ],
+     "s": 0.05,
+     "en": "ESET NOD32"
+    },
+    {
+     "c": "Dr.Web",
+     "a": [
+      "доктор веб",
+      "dr web",
+      "доктор веб антивирус",
+      "dr.web antivirus"
+     ],
+     "s": 0.035,
+     "en": "Dr.Web"
+    },
+    {
+     "c": "Windows Defender",
+     "a": [
+      "microsoft defender",
+      "защитник windows",
+      "defender",
+      "дефендер",
+      "microsoft defender antivirus",
+      "windows security"
+     ],
+     "s": 0.025,
+     "en": "Windows Defender"
+    },
+    {
+     "c": "Malwarebytes",
+     "a": [
+      "малваребайтс",
+      "мальваребайтс",
+      "malwarebytes anti-malware"
+     ],
+     "s": 0.015,
+     "en": "Malwarebytes"
+    },
+    {
+     "c": "Avira",
+     "a": [
+      "авира",
+      "avira antivirus"
+     ],
+     "s": 0.0125,
+     "en": "Avira"
+    },
+    {
+     "c": "Sophos",
+     "a": [
+      "софос"
+     ],
+     "s": 0.004,
+     "en": "Sophos"
+    },
+    {
+     "c": "Trend Micro",
+     "a": [
+      "тренд микро",
+      "trendmicro"
+     ],
+     "s": 0.004,
+     "en": "Trend Micro"
+    },
+    {
+     "c": "Panda",
+     "a": [
+      "панда",
+      "panda antivirus",
+      "panda security",
+      "панда секьюрити"
+     ],
+     "s": 0.0075,
+     "en": "Panda Security"
+    },
+    {
+     "c": "F-Secure",
+     "a": [
+      "эф секьюр",
+      "fsecure"
+     ],
+     "s": 0.004,
+     "en": "F-Secure"
+    },
+    {
+     "c": "Comodo",
+     "a": [
+      "комодо",
+      "comodo antivirus",
+      "comodo firewall"
+     ],
+     "s": 0.004,
+     "en": "Comodo"
+    },
+    {
+     "c": "Symantec",
+     "a": [
+      "симантек",
+      "symantec endpoint protection"
+     ],
+     "s": 0.0075,
+     "en": "Symantec"
+    },
+    {
+     "c": "CrowdStrike",
+     "a": [
+      "краудстрайк",
+      "crowd strike",
+      "falcon",
+      "crowdstrike falcon"
+     ],
+     "s": 0.01,
+     "en": "CrowdStrike"
+    },
+    {
+     "c": "Palo Alto Networks",
+     "a": [
+      "palo alto",
+      "пало альто"
+     ],
+     "s": 0.0075,
+     "en": "Palo Alto Networks"
+    },
+    {
+     "c": "Fortinet",
+     "a": [
+      "фортинет",
+      "fortigate",
+      "фортигейт"
+     ],
+     "s": 0.006,
+     "en": "Fortinet"
+    },
+    {
+     "c": "Check Point",
+     "a": [
+      "чекпоинт",
+      "checkpoint"
+     ],
+     "s": 0.004,
+     "en": "Check Point"
+    },
+    {
+     "c": "Wireshark",
+     "a": [
+      "вайршарк"
+     ],
+     "s": 0.015,
+     "en": "Wireshark"
+    },
+    {
+     "c": "Nmap",
+     "a": [
+      "нмап",
+      "н-мап"
+     ],
+     "s": 0.0125,
+     "en": "Nmap"
+    },
+    {
+     "c": "Metasploit",
+     "a": [
+      "метасплойт"
+     ],
+     "s": 0.01,
+     "en": "Metasploit"
+    },
+    {
+     "c": "Burp Suite",
+     "a": [
+      "burp",
+      "бурп",
+      "burpsuite"
+     ],
+     "s": 0.0075,
+     "en": "Burp Suite"
+    },
+    {
+     "c": "Kali Linux",
+     "a": [
+      "кали",
+      "кали линукс",
+      "kali"
+     ],
+     "s": 0.01,
+     "en": "Kali Linux"
+    },
+    {
+     "c": "Nessus",
+     "a": [
+      "нессус"
+     ],
+     "s": 0.003,
+     "en": "Nessus"
+    },
+    {
+     "c": "Snort",
+     "a": [
+      "снорт"
+     ],
+     "s": 0.0025,
+     "en": "Snort"
+    },
+    {
+     "c": "Suricata",
+     "a": [
+      "сурикат",
+      "сурикатa"
+     ],
+     "s": 0.0015,
+     "en": "Suricata"
+    },
+    {
+     "c": "Splunk",
+     "a": [
+      "сплунк"
+     ],
+     "s": 0.004,
+     "en": "Splunk"
+    },
+    {
+     "c": "Wazuh",
+     "a": [
+      "вазух"
+     ],
+     "s": 0.001,
+     "en": "Wazuh"
+    },
+    {
+     "c": "ClamAV",
+     "a": [
+      "кламав",
+      "clam av",
+      "clam antivirus",
+      "clamwin"
+     ],
+     "s": 0.0011,
+     "en": "ClamAV"
+    },
+    {
+     "c": "Positive Technologies",
+     "a": [
+      "позитив текнолоджис",
+      "ptsecurity",
+      "max patrol",
+      "maxpatrol"
+     ],
+     "s": 0.006,
+     "en": "Positive Technologies"
+    },
+    {
+     "c": "Group-IB",
+     "a": [
+      "груп иб"
+     ],
+     "s": 0.004,
+     "en": "Group-IB"
+    },
+    {
+     "c": "Acronis",
+     "a": [
+      "акронис"
+     ],
+     "s": 0.006,
+     "en": "Acronis"
+    },
+    {
+     "c": "Cylance",
+     "a": [
+      "сайленс",
+      "cylance protect"
+     ],
+     "s": 0.001,
+     "en": "Cylance"
+    },
+    {
+     "c": "SentinelOne",
+     "a": [
+      "сентинел ван",
+      "sentinel one"
+     ],
+     "s": 0.002,
+     "en": "SentinelOne"
+    },
+    {
+     "c": "Carbon Black",
+     "a": [
+      "карбон блэк"
+     ],
+     "s": 0.001,
+     "en": "Carbon Black"
+    },
+    {
+     "c": "Webroot",
+     "a": [
+      "вебрут"
+     ],
+     "s": 0.0015,
+     "en": "Webroot"
+    },
+    {
+     "c": "ZoneAlarm",
+     "a": [
+      "зон аларм",
+      "zone alarm"
+     ],
+     "s": 0.004,
+     "en": "ZoneAlarm"
+    },
+    {
+     "c": "Outpost Firewall",
+     "a": [
+      "outpost",
+      "аутпост",
+      "outpost security suite"
+     ],
+     "s": 0.003,
+     "en": "Outpost Firewall"
+    },
+    {
+     "c": "Emsisoft",
+     "a": [
+      "эмсисофт"
+     ],
+     "s": 0.001,
+     "en": "Emsisoft"
+    },
+    {
+     "c": "Quick Heal",
+     "a": [
+      "квик хил"
+     ],
+     "s": 0.0006,
+     "en": "Quick Heal"
+    },
+    {
+     "c": "360 Total Security",
+     "a": [
+      "360 safe",
+      "qihoo 360",
+      "360",
+      "360 total securitiy",
+      "360 total securityy"
+     ],
+     "s": 0.003,
+     "en": "360 Total Security"
+    },
+    {
+     "c": "Ad-Aware",
+     "a": [
+      "adaware",
+      "эдавэр"
+     ],
+     "s": 0.00175,
+     "en": "Ad-Aware"
+    },
+    {
+     "c": "G Data",
+     "a": [
+      "джи дата",
+      "gdata"
+     ],
+     "s": 0.0015,
+     "en": "G Data"
+    },
+    {
+     "c": "Rapid7",
+     "a": [
+      "рапид7",
+      "rapid 7"
+     ],
+     "s": 0.0015,
+     "en": "Rapid7"
+    },
+    {
+     "c": "Qualys",
+     "a": [
+      "куолис"
+     ],
+     "s": 0.001,
+     "en": "Qualys"
+    },
+    {
+     "c": "Cisco Talos",
+     "a": [
+      "talos",
+      "талос"
+     ],
+     "s": 0.0015,
+     "en": "Cisco Talos"
+    },
+    {
+     "c": "Zscaler",
+     "a": [
+      "зискалер"
+     ],
+     "s": 0.0015,
+     "en": "Zscaler"
+    },
+    {
+     "c": "Cloudflare",
+     "a": [
+      "клаудфлэр"
+     ],
+     "s": 0.006,
+     "en": "Cloudflare"
+    },
+    {
+     "c": "Sandboxie",
+     "a": [
+      "сэндбокси"
+     ],
+     "s": 0.0006,
+     "en": "Sandboxie"
+    },
+    {
+     "c": "Ghidra",
+     "a": [
+      "гидра",
+      "гидра nsa"
+     ],
+     "s": 0.0015,
+     "en": "Ghidra"
+    },
+    {
+     "c": "Hashcat",
+     "a": [
+      "хэшкэт"
+     ],
+     "s": 0.0015,
+     "en": "Hashcat"
+    },
+    {
+     "c": "John the Ripper",
+     "a": [
+      "john",
+      "джон",
+      "джон потрошитель",
+      "jtr"
+     ],
+     "s": 0.0015,
+     "en": "John the Ripper"
+    },
+    {
+     "c": "Hydra",
+     "a": [
+      "гидра thc",
+      "thc hydra"
+     ],
+     "s": 0.0006,
+     "en": "THC Hydra"
+    },
+    {
+     "c": "Aircrack-ng",
+     "a": [
+      "aircrack",
+      "эйркрэк"
+     ],
+     "s": 0.0015,
+     "en": "Aircrack-ng"
+    },
+    {
+     "c": "OpenVAS",
+     "a": [
+      "опенвас"
+     ],
+     "s": 0.0006,
+     "en": "OpenVAS"
+    },
+    {
+     "c": "Immunet",
+     "a": [
+      "иммунет"
+     ],
+     "s": 0.00015,
+     "en": "Immunet"
+    },
+    {
+     "c": "Vba32",
+     "a": [
+      "вба32"
+     ],
+     "s": 0.0002,
+     "en": "Vba32"
+    },
+    {
+     "c": "Agnitum Outpost",
+     "a": [
+      "agnitum"
+     ],
+     "s": 0.0002,
+     "en": "Agnitum"
+    }
+   ],
+   "reject": [
+    "антивирус",
+    "vpn",
+    "firewall",
+    "брандмауэр",
+    "пароль",
+    "antivirus",
+    "brandmauer",
+    "password"
+   ],
+   "golden": {
+    "c": "ClamAV",
+    "why": "бесплатный антивирус с открытым кодом под GPLv2: первую версию 0.10 выпустил 8 мая 2002 года польский студент Томаш Койм, в 2007 году проект купила Sourcefire, а в 2013 году Cisco купила Sourcefire"
+   },
+   "judgeHint": "Засчитывать антивирусы и продукты для кибербезопасности: Kaspersky, Norton, Avast, ESET, Dr.Web, Windows Defender, а также сетевые и пентест-инструменты (Wireshark, Nmap, Metasploit), платформы защиты конечных точек (CrowdStrike) и бесплатные сканеры (ClamAV). Компания и её главный продукт считаются одним ответом. Общие слова («антивирус», VPN, firewall без названия) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "антивирус": "нужно назвать конкретный продукт",
+    "vpn": "это тип сервиса, а не конкретный продукт",
+    "firewall": "это тип защиты, а не конкретный продукт",
+    "брандмауэр": "это тип защиты, а не конкретный продукт",
+    "пароль": "это не продукт кибербезопасности"
+   },
+   "en": {
+    "text": "Name an antivirus or cybersecurity product",
+    "note": "Like Kaspersky",
+    "hint": "Count antivirus and cybersecurity products: Kaspersky, Norton, Avast, ESET, Dr.Web, Windows Defender, as well as network and pentest tools (Wireshark, Nmap, Metasploit), endpoint protection platforms (CrowdStrike) and free scanners (ClamAV). A company and its main product are one answer. General words (antivirus, VPN, firewall without a name) do not count. Russian and English names count the same.",
+    "golden": "a free open-source GPLv2 antivirus: Polish university student Tomasz Kojm released version 0.10 on 8 May 2002, Sourcefire acquired the project in 2007, and Cisco acquired Sourcefire in 2013",
+    "rejectWhy": {
+     "antivirus": "name a specific product",
+     "vpn": "a service type, not a specific product",
+     "firewall": "a protection type, not a specific product",
+     "brandmauer": "a protection type, not a specific product",
+     "password": "not a cybersecurity product"
+    }
+   }
+  },
+  {
+   "id": "i21r7",
+   "text": "Назовите супергероя или злодея, который гений техники",
+   "note": "Из комиксов, фильмов или мультфильмов, как Тони Старк",
+   "strip": [
+    "супергерой",
+    "злодей",
+    "гений",
+    "гений техники",
+    "персонаж",
+    "superhero",
+    "villain",
+    "genius",
+    "tech genius",
+    "character",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Тони Старк",
+     "a": [
+      "tony stark",
+      "железный человек",
+      "iron man",
+      "старк",
+      "айронмен",
+      "тони старк железный человек",
+      "stark",
+      "ironman",
+      "toni stark"
+     ],
+     "s": 0.348,
+     "en": "Tony Stark"
+    },
+    {
+     "c": "Рид Ричардс",
+     "a": [
+      "mr fantastic",
+      "reed richards",
+      "мистер фантастик",
+      "ричардс",
+      "mister fantastic",
+      "rid richards"
+     ],
+     "s": 0.0239,
+     "en": "Reed Richards"
+    },
+    {
+     "c": "Брюс Бэннер",
+     "a": [
+      "bruce banner",
+      "халк",
+      "hulk",
+      "беннер",
+      "брюс беннер",
+      "banner",
+      "bryus benner",
+      "brius benner"
+     ],
+     "s": 0.0239,
+     "en": "Bruce Banner"
+    },
+    {
+     "c": "Бэтмен",
+     "a": [
+      "batman",
+      "брюс уэйн",
+      "bruce wayne",
+      "бетмен",
+      "betmen"
+     ],
+     "s": 0.0716,
+     "en": "Batman"
+    },
+    {
+     "c": "Лекс Лютор",
+     "a": [
+      "lex luthor",
+      "лютор",
+      "лекс лутор",
+      "luthor",
+      "leks lyutor",
+      "leks liutor"
+     ],
+     "s": 0.0418,
+     "en": "Lex Luthor"
+    },
+    {
+     "c": "Доктор Дум",
+     "a": [
+      "doctor doom",
+      "victor von doom",
+      "виктор фон дум",
+      "dr doom",
+      "дум",
+      "doom",
+      "doktor dum"
+     ],
+     "s": 0.0239,
+     "en": "Doctor Doom"
+    },
+    {
+     "c": "Шури",
+     "a": [
+      "shuri",
+      "шури чёрная пантера",
+      "шури wakanda",
+      "shuri black panther"
+     ],
+     "s": 0.0149,
+     "en": "Shuri"
+    },
+    {
+     "c": "Хэнк Пим",
+     "a": [
+      "hank pym",
+      "пим",
+      "человек-муравей",
+      "ant-man",
+      "ант-мэн",
+      "pym",
+      "khenk pim",
+      "henk pim"
+     ],
+     "s": 0.00131,
+     "en": "Hank Pym"
+    },
+    {
+     "c": "Кью",
+     "a": [
+      "q bond",
+      "q из бонда",
+      "q джеймс бонд",
+      "майор бутройд",
+      "major boothroyd",
+      "q",
+      "kyu",
+      "kiu"
+     ],
+     "s": 0.0298,
+     "en": "Q (Bond)"
+    },
+    {
+     "c": "Док Браун",
+     "a": [
+      "doc brown",
+      "эммет браун",
+      "emmett brown",
+      "доктор браун",
+      "док",
+      "dr brown",
+      "doc",
+      "dok braun"
+     ],
+     "s": 0.0597,
+     "en": "Doc Brown"
+    },
+    {
+     "c": "Декстер",
+     "a": [
+      "dexter",
+      "декстер лаборатория",
+      "dexter's laboratory",
+      "лаборатория декстера",
+      "dexter laboratory",
+      "dekster"
+     ],
+     "s": 0.0239,
+     "en": "Dexter"
+    },
+    {
+     "c": "Феликс Смоак",
+     "a": [
+      "felicity smoak",
+      "фелисити смоук",
+      "фелисити",
+      "felicity",
+      "feliks smoak"
+     ],
+     "s": 0.00895,
+     "en": "Felicity Smoak"
+    },
+    {
+     "c": "Киборг",
+     "a": [
+      "cyborg",
+      "кибернетик",
+      "victor stone",
+      "виктор стоун",
+      "киборг dc",
+      "kiborg"
+     ],
+     "s": 0.0119,
+     "en": "Cyborg"
+    },
+    {
+     "c": "Мистер Террифик",
+     "a": [
+      "mr terrific",
+      "michael holt",
+      "майкл холт",
+      "mister terrific",
+      "mister terrifik"
+     ],
+     "s": 0.00119,
+     "en": "Mister Terrific"
+    },
+    {
+     "c": "Зверь",
+     "a": [
+      "beast",
+      "hank mccoy",
+      "хэнк маккой",
+      "зверь x-men",
+      "хэнк маккой зверь",
+      "zver"
+     ],
+     "s": 0.00716,
+     "en": "Beast"
+    },
+    {
+     "c": "Форж",
+     "a": [
+      "forge",
+      "форж x-men",
+      "forge x-men",
+      "forzh"
+     ],
+     "s": 0.00179,
+     "en": "Forge"
+    },
+    {
+     "c": "Циско Рамон",
+     "a": [
+      "cisco ramon",
+      "циско",
+      "cisco",
+      "вайб",
+      "vibe",
+      "tsisko ramon"
+     ],
+     "s": 0.00597,
+     "en": "Cisco Ramon"
+    },
+    {
+     "c": "Доктор Осьминог",
+     "a": [
+      "doctor octopus",
+      "otto octavius",
+      "отто октавиус",
+      "док ок",
+      "doc ock",
+      "доктор октавиус",
+      "doktor osminog"
+     ],
+     "s": 0.0179,
+     "en": "Doctor Octopus"
+    },
+    {
+     "c": "Доктор Эггман",
+     "a": [
+      "eggman",
+      "dr eggman",
+      "robotnik",
+      "роботник",
+      "доктор роботник",
+      "эггман",
+      "doctor eggman",
+      "doktor eggman"
+     ],
+     "s": 0.0239,
+     "en": "Doctor Eggman"
+    },
+    {
+     "c": "Рик Санчез",
+     "a": [
+      "rick sanchez",
+      "рик",
+      "рик и морти",
+      "rick",
+      "rick and morty",
+      "rik sanchez"
+     ],
+     "s": 0.0597,
+     "en": "Rick Sanchez"
+    },
+    {
+     "c": "Гаджет Хакренч",
+     "a": [
+      "gadget hackwrench",
+      "гаджет",
+      "гаджет чип и дейл",
+      "гаджет хакврэнч",
+      "gadget",
+      "gadzhet khakrench",
+      "gadzhet hakrench"
+     ],
+     "s": 0.0119,
+     "en": "Gadget Hackwrench"
+    },
+    {
+     "c": "Профессор Фарнсворт",
+     "a": [
+      "professor farnsworth",
+      "farnsworth",
+      "фарнсворт",
+      "профессор хьюберт фарнсворт",
+      "hubert farnsworth",
+      "professor farnsvort"
+     ],
+     "s": 0.0119,
+     "en": "Professor Farnsworth"
+    },
+    {
+     "c": "Питер Паркер",
+     "a": [
+      "peter parker",
+      "человек-паук",
+      "spider-man",
+      "spiderman",
+      "питер",
+      "piter parker"
+     ],
+     "s": 0.0239,
+     "en": "Peter Parker"
+    },
+    {
+     "c": "Барбара Гордон",
+     "a": [
+      "oracle",
+      "оракул",
+      "barbara gordon",
+      "барбара гордон оракул",
+      "batgirl"
+     ],
+     "s": 0.00358,
+     "en": "Barbara Gordon"
+    },
+    {
+     "c": "Рэй Палмер",
+     "a": [
+      "atom",
+      "атом",
+      "ray palmer",
+      "рэй палмер атом",
+      "the atom",
+      "rey palmer"
+     ],
+     "s": 0.00179,
+     "en": "Ray Palmer"
+    },
+    {
+     "c": "Тед Корд",
+     "a": [
+      "blue beetle",
+      "синий жук",
+      "ted kord",
+      "тед корд синий жук"
+     ],
+     "s": 0.00179,
+     "en": "Ted Kord"
+    },
+    {
+     "c": "Люциус Фокс",
+     "a": [
+      "lucius fox",
+      "фокс",
+      "fox",
+      "lyutsius foks",
+      "liutsius foks"
+     ],
+     "s": 0.00358,
+     "en": "Lucius Fox"
+    },
+    {
+     "c": "Рири Уильямс",
+     "a": [
+      "ironheart",
+      "железное сердце",
+      "riri williams",
+      "рири",
+      "ирон харт",
+      "riri",
+      "riri uilyams",
+      "riri uiliams"
+     ],
+     "s": 0.00179,
+     "en": "Riri Williams"
+    },
+    {
+     "c": "Синдром",
+     "a": [
+      "syndrome",
+      "бадди пайн",
+      "buddy pine",
+      "incredibles syndrome",
+      "buddy pine syndrome",
+      "sindrom"
+     ],
+     "s": 0.0149,
+     "en": "Syndrome"
+    },
+    {
+     "c": "Доктор Нефарио",
+     "a": [
+      "dr nefario",
+      "doctor nefario",
+      "нефарио",
+      "профессор нефарио",
+      "nefario",
+      "doktor nefario"
+     ],
+     "s": 0.00358,
+     "en": "Doctor Nefario"
+    },
+    {
+     "c": "Хайнц Дуфеншмирц",
+     "a": [
+      "doofenshmirtz",
+      "дуфеншмирц",
+      "dr doofenshmirtz",
+      "доктор дуфеншмирц",
+      "дуфенширц",
+      "heinz doofenshmirtz",
+      "khaynts dufenshmirts",
+      "haynts dufenshmirts"
+     ],
+     "s": 0.00716,
+     "en": "Heinz Doofenshmirtz"
+    },
+    {
+     "c": "Джимми Нейтрон",
+     "a": [
+      "jimmy neutron",
+      "нейтрон",
+      "джимми",
+      "neutron",
+      "dzhimmi neytron"
+     ],
+     "s": 0.00895,
+     "en": "Jimmy Neutron"
+    },
+    {
+     "c": "Профессор Юуглет",
+     "a": [
+      "professor utonium",
+      "utonium",
+      "юутоний",
+      "профессор ютоний",
+      "ютоний",
+      "professor yuuglet",
+      "professor iuuglet"
+     ],
+     "s": 0.00358,
+     "en": "Professor Utonium"
+    },
+    {
+     "c": "Доктор Венчер",
+     "a": [
+      "dr venture",
+      "venture",
+      "доктор венчур",
+      "венчур",
+      "doctor venture",
+      "rusty venture",
+      "doktor vencher"
+     ],
+     "s": 0.00119,
+     "en": "Doctor Venture"
+    },
+    {
+     "c": "Доктор Вайли",
+     "a": [
+      "dr wily",
+      "wily",
+      "доктор вили",
+      "вили",
+      "doctor wily",
+      "doktor vayli"
+     ],
+     "s": 0.00716,
+     "en": "Doctor Wily"
+    },
+    {
+     "c": "Доктор Лайт",
+     "a": [
+      "dr light",
+      "thomas light",
+      "doctor light",
+      "dr thomas light",
+      "doktor layt"
+     ],
+     "s": 0.00239,
+     "en": "Doctor Light"
+    },
+    {
+     "c": "Гайро Шестерёнкин",
+     "a": [
+      "gyro gearloose",
+      "умник",
+      "изобретатель умник",
+      "гиро",
+      "gearloose",
+      "gayro shesteryonkin",
+      "gayro shesterenkin"
+     ],
+     "s": 0.00597,
+     "en": "Gyro Gearloose"
+    },
+    {
+     "c": "Брэйниак",
+     "a": [
+      "brainiac",
+      "брейниак",
+      "brainiac dc",
+      "breyniak"
+     ],
+     "s": 0.00597,
+     "en": "Brainiac"
+    },
+    {
+     "c": "Игрушечник",
+     "a": [
+      "toyman",
+      "тоймен",
+      "toy man",
+      "igrushechnik"
+     ],
+     "s": 0.000597,
+     "en": "Toyman"
+    },
+    {
+     "c": "Эдна Мод",
+     "a": [
+      "edna mode",
+      "эдна",
+      "эдна мода",
+      "edna",
+      "edna mod"
+     ],
+     "s": 0.00716,
+     "en": "Edna Mode"
+    }
+   ],
+   "reject": [
+    "супергерой",
+    "злодей",
+    "гений",
+    "супермен",
+    "тор",
+    "илон маск",
+    "superhero",
+    "villain",
+    "genius",
+    "superman",
+    "thor",
+    "elon musk"
+   ],
+   "golden": {
+    "c": "Хэнк Пим",
+    "why": "впервые появился в Tales to Astonish #27 в январе 1962 года, стал одним из основателей Мстителей и создал злодея-робота Альтрона"
+   },
+   "judgeHint": "Засчитывать вымышленных персонажей, чей главный талант изобретательство или техника: Тони Старк, Рид Ричардс, Брюс Бэннер, Лекс Лютор, Шури, Q, Док Браун. Имя героя и его псевдоним (Тони Старк и Железный человек) считаются одним ответом. Персонажей с суперсилой без технического таланта (Супермен, Тор) и реальных людей не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "супергерой": "нужно назвать конкретного персонажа",
+    "злодей": "нужно назвать конкретного персонажа",
+    "гений": "нужно назвать конкретного персонажа",
+    "супермен": "это не гений техники, а персонаж с суперсилой",
+    "тор": "это не гений техники",
+    "илон маск": "это реальный человек, а не персонаж"
+   },
+   "en": {
+    "text": "Name a superhero or villain who is a tech genius",
+    "note": "Comics, films or cartoons, like Tony Stark",
+    "hint": "Count fictional characters whose main talent is invention or technology: Tony Stark, Reed Richards, Bruce Banner, Lex Luthor, Shuri, Q, Doc Brown. A character's name and alias (Tony Stark and Iron Man) are one answer. Characters with superpowers and no technical talent (Superman, Thor) and real people do not count. Russian and English names count the same.",
+    "golden": "debuted in Tales to Astonish #27 in January 1962, became a founding Avenger and created the robotic villain Ultron",
+    "rejectWhy": {
+     "superhero": "name a specific character",
+     "villain": "name a specific character",
+     "genius": "name a specific character",
+     "superman": "a super-strong hero, not a tech genius",
+     "thor": "not a tech genius",
+     "elon musk": "a real person, not a character"
+    }
+   }
+  }
+ ],
+ "common": []
+}

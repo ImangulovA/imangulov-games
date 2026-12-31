@@ -1,0 +1,4990 @@
+{
+ "day": 19,
+ "rare": [
+  {
+   "id": "i19r1",
+   "text": "Назовите ИИ-помощника для программирования",
+   "note": "Как GitHub Copilot",
+   "strip": [
+    "помощник",
+    "ии помощник",
+    "ии-помощник",
+    "ассистент",
+    "для программирования",
+    "ии",
+    "нейросеть",
+    "assistant",
+    "ai assistant",
+    "coding assistant",
+    "ai",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "GitHub Copilot",
+     "a": [
+      "copilot",
+      "копилот",
+      "гитхаб копилот",
+      "copilot chat"
+     ],
+     "s": 0.25,
+     "en": "GitHub Copilot"
+    },
+    {
+     "c": "Cursor",
+     "a": [
+      "курсор",
+      "cursor ide",
+      "cursor ai"
+     ],
+     "s": 0.122,
+     "en": "Cursor"
+    },
+    {
+     "c": "ChatGPT",
+     "a": [
+      "чатгпт",
+      "чат гпт",
+      "chat gpt",
+      "gpt",
+      "openai",
+      "гпт"
+     ],
+     "s": 0.101,
+     "en": "ChatGPT"
+    },
+    {
+     "c": "Claude Code",
+     "a": [
+      "клод код",
+      "claude",
+      "клод",
+      "claude ai",
+      "anthropic"
+     ],
+     "s": 0.072,
+     "en": "Claude Code"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "джемини",
+      "gemini ai",
+      "google gemini",
+      "bard",
+      "бард"
+     ],
+     "s": 0.0216,
+     "en": "Gemini"
+    },
+    {
+     "c": "Codex",
+     "a": [
+      "кодекс",
+      "openai codex",
+      "codex cli"
+     ],
+     "s": 0.0216,
+     "en": "Codex"
+    },
+    {
+     "c": "Windsurf",
+     "a": [
+      "виндсёрф",
+      "windsurf ide"
+     ],
+     "s": 0.018,
+     "en": "Windsurf"
+    },
+    {
+     "c": "Codeium",
+     "a": [
+      "кодиум",
+      "кодеиум"
+     ],
+     "s": 0.00864,
+     "en": "Codeium"
+    },
+    {
+     "c": "JetBrains AI Assistant",
+     "a": [
+      "ai assistant",
+      "jetbrains ai",
+      "джетбрейнс ai",
+      "ai assistant jetbrains"
+     ],
+     "s": 0.0108,
+     "en": "JetBrains AI Assistant"
+    },
+    {
+     "c": "Junie",
+     "a": [
+      "джуни",
+      "jetbrains junie"
+     ],
+     "s": 0.00432,
+     "en": "Junie"
+    },
+    {
+     "c": "Amazon Q Developer",
+     "a": [
+      "amazon q",
+      "q developer",
+      "амазон q",
+      "amazon codewhisperer",
+      "codewhisperer",
+      "кодвисперер"
+     ],
+     "s": 0.0144,
+     "en": "Amazon Q Developer"
+    },
+    {
+     "c": "Gemini Code Assist",
+     "a": [
+      "code assist",
+      "duet ai",
+      "google code assist"
+     ],
+     "s": 0.00432,
+     "en": "Gemini Code Assist"
+    },
+    {
+     "c": "Gemini CLI",
+     "a": [
+      "джемини cli"
+     ],
+     "s": 0.00432,
+     "en": "Gemini CLI"
+    },
+    {
+     "c": "Replit Agent",
+     "a": [
+      "replit",
+      "реплит",
+      "replit ghostwriter",
+      "ghostwriter",
+      "реплит агент"
+     ],
+     "s": 0.00864,
+     "en": "Replit Agent"
+    },
+    {
+     "c": "Sourcegraph Cody",
+     "a": [
+      "cody",
+      "коди",
+      "sourcegraph",
+      "sourcegraph codiy",
+      "sourcegraph codyy"
+     ],
+     "s": 0.0036,
+     "en": "Sourcegraph Cody"
+    },
+    {
+     "c": "Aider",
+     "a": [
+      "эйдер",
+      "aider chat"
+     ],
+     "s": 0.00504,
+     "en": "Aider"
+    },
+    {
+     "c": "Cline",
+     "a": [
+      "клайн"
+     ],
+     "s": 0.00432,
+     "en": "Cline"
+    },
+    {
+     "c": "Roo Code",
+     "a": [
+      "roo",
+      "ру код",
+      "roocode",
+      "roo cline"
+     ],
+     "s": 0.00288,
+     "en": "Roo Code"
+    },
+    {
+     "c": "Continue",
+     "a": [
+      "континью",
+      "continue dev",
+      "continue.dev"
+     ],
+     "s": 0.0036,
+     "en": "Continue"
+    },
+    {
+     "c": "Devin",
+     "a": [
+      "девин",
+      "cognition devin"
+     ],
+     "s": 0.00864,
+     "en": "Devin"
+    },
+    {
+     "c": "Bolt",
+     "a": [
+      "bolt.new",
+      "болт",
+      "bolt new"
+     ],
+     "s": 0.00432,
+     "en": "Bolt"
+    },
+    {
+     "c": "v0",
+     "a": [
+      "в0",
+      "v0 vercel",
+      "v0.dev",
+      "vercel v0"
+     ],
+     "s": 0.00504,
+     "en": "v0"
+    },
+    {
+     "c": "Lovable",
+     "a": [
+      "лавабл",
+      "ловабл",
+      "gpt engineer"
+     ],
+     "s": 0.00432,
+     "en": "Lovable"
+    },
+    {
+     "c": "Kiro",
+     "a": [
+      "киро",
+      "amazon kiro"
+     ],
+     "s": 0.00216,
+     "en": "Kiro"
+    },
+    {
+     "c": "Trae",
+     "a": [
+      "трэ",
+      "trae ide",
+      "tree ai"
+     ],
+     "s": 0.00288,
+     "en": "Trae"
+    },
+    {
+     "c": "Zed",
+     "a": [
+      "зед",
+      "zed ai",
+      "zed editor"
+     ],
+     "s": 0.00288,
+     "en": "Zed AI"
+    },
+    {
+     "c": "Supermaven",
+     "a": [
+      "супермавен",
+      "super maven"
+     ],
+     "s": 0.00144,
+     "en": "Supermaven"
+    },
+    {
+     "c": "Qodo",
+     "a": [
+      "кодо",
+      "codiumai",
+      "codium",
+      "qodo gen",
+      "quodo"
+     ],
+     "s": 0.00216,
+     "en": "Qodo"
+    },
+    {
+     "c": "DeepSeek",
+     "a": [
+      "дипсик",
+      "deepseek coder",
+      "дипсик кодер",
+      "deep seek"
+     ],
+     "s": 0.018,
+     "en": "DeepSeek"
+    },
+    {
+     "c": "Grok",
+     "a": [
+      "грок",
+      "xai grok"
+     ],
+     "s": 0.00576,
+     "en": "Grok"
+    },
+    {
+     "c": "Tabnine",
+     "a": [
+      "табнайн",
+      "табнин",
+      "tab nine",
+      "codota",
+      "кодота"
+     ],
+     "s": 0.00158,
+     "en": "Tabnine"
+    },
+    {
+     "c": "Blackbox AI",
+     "a": [
+      "blackbox",
+      "блэкбокс"
+     ],
+     "s": 0.00288,
+     "en": "Blackbox AI"
+    },
+    {
+     "c": "Phind",
+     "a": [
+      "финд"
+     ],
+     "s": 0.00216,
+     "en": "Phind"
+    },
+    {
+     "c": "GigaCode",
+     "a": [
+      "гигакод",
+      "sber gigacode",
+      "сбер гигакод",
+      "gigacode sber"
+     ],
+     "s": 0.00576,
+     "en": "GigaCode"
+    },
+    {
+     "c": "GigaChat",
+     "a": [
+      "гигачат",
+      "giga chat"
+     ],
+     "s": 0.0072,
+     "en": "GigaChat"
+    },
+    {
+     "c": "YandexGPT",
+     "a": [
+      "яндекс gpt",
+      "яндексгпт",
+      "яндекс гпт",
+      "алиса",
+      "yandex gpt",
+      "iandexgpt"
+     ],
+     "s": 0.00432,
+     "en": "YandexGPT"
+    },
+    {
+     "c": "Yandex Code Assistant",
+     "a": [
+      "яндекс код ассистент",
+      "yandex ai code assist",
+      "sourcecraft",
+      "yandex sourcecraft",
+      "яндекс sourcecraft",
+      "iandex code assistant"
+     ],
+     "s": 0.00216,
+     "en": "Yandex Code Assistant"
+    },
+    {
+     "c": "GitLab Duo",
+     "a": [
+      "duo",
+      "гитлаб дуо",
+      "gitlab duo chat"
+     ],
+     "s": 0.00288,
+     "en": "GitLab Duo"
+    },
+    {
+     "c": "Kite",
+     "a": [
+      "кайт",
+      "kite ai",
+      "kite autocomplete"
+     ],
+     "s": 0.00144,
+     "en": "Kite"
+    },
+    {
+     "c": "AlphaCode",
+     "a": [
+      "альфакод",
+      "alpha code",
+      "deepmind alphacode"
+     ],
+     "s": 0.00216,
+     "en": "AlphaCode"
+    },
+    {
+     "c": "Code Llama",
+     "a": [
+      "кодлама",
+      "codellama",
+      "code lama"
+     ],
+     "s": 0.0036,
+     "en": "Code Llama"
+    },
+    {
+     "c": "StarCoder",
+     "a": [
+      "старкодер",
+      "star coder",
+      "starcoder2",
+      "bigcode"
+     ],
+     "s": 0.00216,
+     "en": "StarCoder"
+    },
+    {
+     "c": "Qwen Coder",
+     "a": [
+      "qwen",
+      "квен",
+      "qwen code",
+      "квен кодер",
+      "qwen2.5 coder"
+     ],
+     "s": 0.00432,
+     "en": "Qwen Coder"
+    },
+    {
+     "c": "Codestral",
+     "a": [
+      "кодстрал",
+      "mistral codestral"
+     ],
+     "s": 0.00288,
+     "en": "Codestral"
+    },
+    {
+     "c": "Jules",
+     "a": [
+      "жюль",
+      "google jules",
+      "джулс"
+     ],
+     "s": 0.00216,
+     "en": "Jules"
+    },
+    {
+     "c": "Google Antigravity",
+     "a": [
+      "antigravity",
+      "антигравити",
+      "google antigravitiy",
+      "google antigravityy"
+     ],
+     "s": 0.00144,
+     "en": "Google Antigravity"
+    },
+    {
+     "c": "Firebase Studio",
+     "a": [
+      "project idx",
+      "idx"
+     ],
+     "s": 0.000864,
+     "en": "Firebase Studio"
+    },
+    {
+     "c": "OpenHands",
+     "a": [
+      "open hands",
+      "opendevin",
+      "open devin"
+     ],
+     "s": 0.00144,
+     "en": "OpenHands"
+    },
+    {
+     "c": "Goose",
+     "a": [
+      "гус",
+      "block goose",
+      "goose ai"
+     ],
+     "s": 0.00072,
+     "en": "Goose"
+    },
+    {
+     "c": "Amp",
+     "a": [
+      "амп",
+      "sourcegraph amp"
+     ],
+     "s": 0.00108,
+     "en": "Amp"
+    },
+    {
+     "c": "OpenCode",
+     "a": [
+      "опенкод",
+      "open code",
+      "opencode ai"
+     ],
+     "s": 0.00144,
+     "en": "OpenCode"
+    },
+    {
+     "c": "Warp",
+     "a": [
+      "варп",
+      "warp terminal",
+      "warp ai"
+     ],
+     "s": 0.00216,
+     "en": "Warp"
+    },
+    {
+     "c": "Augment Code",
+     "a": [
+      "augment",
+      "аугмент"
+     ],
+     "s": 0.00144,
+     "en": "Augment Code"
+    },
+    {
+     "c": "Copilot Workspace",
+     "a": [],
+     "s": 0.00072,
+     "en": "Copilot Workspace"
+    },
+    {
+     "c": "IntelliCode",
+     "a": [
+      "интелликод",
+      "visual studio intellicode"
+     ],
+     "s": 0.00216,
+     "en": "IntelliCode"
+    },
+    {
+     "c": "Sourcery",
+     "a": [
+      "сорсери",
+      "sourceriy",
+      "sourceryy"
+     ],
+     "s": 0.000576,
+     "en": "Sourcery"
+    },
+    {
+     "c": "Bito",
+     "a": [
+      "бито",
+      "bito ai"
+     ],
+     "s": 0.000864,
+     "en": "Bito"
+    },
+    {
+     "c": "Pieces",
+     "a": [
+      "пис",
+      "pieces for developers"
+     ],
+     "s": 0.000576,
+     "en": "Pieces"
+    },
+    {
+     "c": "CodeGPT",
+     "a": [
+      "кодгпт",
+      "code gpt"
+     ],
+     "s": 0.000864,
+     "en": "CodeGPT"
+    },
+    {
+     "c": "Sweep",
+     "a": [
+      "свип",
+      "sweep ai"
+     ],
+     "s": 0.000576,
+     "en": "Sweep"
+    },
+    {
+     "c": "Mutable AI",
+     "a": [
+      "mutable",
+      "мьютабл"
+     ],
+     "s": 0.000288,
+     "en": "Mutable AI"
+    },
+    {
+     "c": "Perplexity",
+     "a": [
+      "перплексити",
+      "perplexity ai",
+      "perplexitiy",
+      "perplexityy"
+     ],
+     "s": 0.0036,
+     "en": "Perplexity"
+    },
+    {
+     "c": "Microsoft Copilot",
+     "a": [
+      "bing chat",
+      "bing ai",
+      "copilot windows"
+     ],
+     "s": 0.00576,
+     "en": "Microsoft Copilot"
+    },
+    {
+     "c": "Llama",
+     "a": [
+      "лама",
+      "meta llama",
+      "llama 3"
+     ],
+     "s": 0.00288,
+     "en": "Llama"
+    },
+    {
+     "c": "Ollama",
+     "a": [
+      "оллама",
+      "олама"
+     ],
+     "s": 0.00216,
+     "en": "Ollama"
+    },
+    {
+     "c": "Mistral",
+     "a": [
+      "мистраль",
+      "mistral ai",
+      "le chat"
+     ],
+     "s": 0.00216,
+     "en": "Mistral"
+    }
+   ],
+   "reject": [
+    "ии",
+    "нейросеть",
+    "stackoverflow",
+    "google",
+    "visual studio",
+    "intellij",
+    "vscode",
+    "автодополнение",
+    "ai",
+    "neural network",
+    "stack overflow",
+    "vs code",
+    "autocomplete"
+   ],
+   "golden": {
+    "c": "Tabnine",
+    "why": "инструмент автодополнения кода на генеративном ИИ основали в 2013 году в Тель-Авиве Дрор Вайс и Эран Яхав под названием Codota, а Tabnine он стал только в мае 2021 года"
+   },
+   "judgeHint": "Засчитывать ИИ-помощников для программирования: плагины и редакторы со встроенным ИИ (Copilot, Cursor, Windsurf), консольные и автономные агенты (Claude Code, Codex, Aider, Devin), универсальные чат-боты, которыми пишут код (ChatGPT, Gemini, DeepSeek), и закрытые продукты (Kite, CodeWhisperer). Сам продукт и его старое название (CodeWhisperer и Amazon Q Developer, Codota и Tabnine) считаются одним ответом. Среды разработки без ИИ, поисковики и сайты вопросов и ответов не засчитывать. Названия компаний (OpenAI, Anthropic) засчитываются как их главный продукт для кода. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ии": "нужно назвать конкретного помощника",
+    "нейросеть": "нужно назвать конкретного помощника",
+    "stackoverflow": "это сайт вопросов и ответов, а не ИИ-помощник",
+    "google": "это поисковик, а не ИИ-помощник для кода",
+    "visual studio": "это среда разработки, а не ИИ-помощник",
+    "intellij": "это среда разработки, а не ИИ-помощник",
+    "vscode": "это редактор, а не ИИ-помощник",
+    "автодополнение": "нужно назвать конкретного помощника"
+   },
+   "en": {
+    "text": "Name an AI coding assistant",
+    "note": "Like GitHub Copilot",
+    "hint": "Count AI coding assistants: plugins and editors with built-in AI (Copilot, Cursor, Windsurf), command-line and autonomous agents (Claude Code, Codex, Aider, Devin), general chatbots people use to write code (ChatGPT, Gemini, DeepSeek) and discontinued products (Kite, CodeWhisperer). A product and its older name (CodeWhisperer and Amazon Q Developer, Codota and Tabnine) are one answer. IDEs without AI, search engines and Q&A sites do not count. Company names (OpenAI, Anthropic) count as their main coding product. Russian and English names count the same.",
+    "golden": "this generative-AI code completion tool was founded in Tel Aviv in 2013 by Dror Weiss and Eran Yahav under the name Codota, and became Tabnine only in May 2021",
+    "rejectWhy": {
+     "ai": "name a specific assistant",
+     "neural network": "name a specific assistant",
+     "stack overflow": "a Q&A site, not an AI assistant",
+     "google": "a search engine, not an AI coding assistant",
+     "visual studio": "an IDE, not an AI assistant",
+     "intellij": "an IDE, not an AI assistant",
+     "vs code": "an editor, not an AI assistant",
+     "autocomplete": "name a specific assistant"
+    }
+   }
+  },
+  {
+   "id": "i19r2",
+   "text": "Назовите метод регуляризации или другой способ бороться с переобучением",
+   "note": "Как dropout",
+   "strip": [
+    "метод",
+    "регуляризация",
+    "способ",
+    "способ бороться",
+    "техника",
+    "метод регуляризации",
+    "technique",
+    "method",
+    "regularization",
+    "way",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Dropout",
+     "a": [
+      "дропаут",
+      "дропаут слой",
+      "dropout layer",
+      "выбрасывание нейронов"
+     ],
+     "s": 0.2,
+     "en": "Dropout"
+    },
+    {
+     "c": "L2 regularization",
+     "a": [
+      "l2",
+      "l2 регуляризация",
+      "ridge",
+      "ridge regression",
+      "гребневая регрессия",
+      "регуляризация тихонова",
+      "tikhonov regularization",
+      "tikhonov"
+     ],
+     "s": 0.0868,
+     "en": "L2 regularization"
+    },
+    {
+     "c": "L1 regularization",
+     "a": [
+      "l1",
+      "l1 регуляризация",
+      "lasso",
+      "лассо",
+      "lasso regression"
+     ],
+     "s": 0.0744,
+     "en": "L1 regularization"
+    },
+    {
+     "c": "Early stopping",
+     "a": [
+      "ранняя остановка",
+      "раннее прекращение",
+      "early stop",
+      "earliy stopping",
+      "earlyy stopping"
+     ],
+     "s": 0.062,
+     "en": "Early stopping"
+    },
+    {
+     "c": "Data augmentation",
+     "a": [
+      "аугментация",
+      "аугментация данных",
+      "augmentation",
+      "дополнение данных"
+     ],
+     "s": 0.0496,
+     "en": "Data augmentation"
+    },
+    {
+     "c": "Weight decay",
+     "a": [
+      "затухание весов",
+      "вес decay"
+     ],
+     "s": 0.031,
+     "en": "Weight decay"
+    },
+    {
+     "c": "Batch normalization",
+     "a": [
+      "batch norm",
+      "батч нормализация",
+      "батчнорм",
+      "batchnorm",
+      "пакетная нормализация"
+     ],
+     "s": 0.0186,
+     "en": "Batch normalization"
+    },
+    {
+     "c": "More data",
+     "a": [
+      "больше данных",
+      "увеличить датасет",
+      "добавить данных",
+      "сбор данных",
+      "more training data",
+      "bigger dataset"
+     ],
+     "s": 0.0186,
+     "en": "More data"
+    },
+    {
+     "c": "Ensembling",
+     "a": [
+      "ансамбль",
+      "ансамблирование",
+      "ансамбли",
+      "bagging",
+      "беггинг",
+      "ensemble"
+     ],
+     "s": 0.0155,
+     "en": "Ensembling"
+    },
+    {
+     "c": "Pruning",
+     "a": [
+      "прунинг",
+      "обрезка",
+      "обрезание дерева",
+      "pruning tree",
+      "обрезка весов",
+      "tree pruning",
+      "weight pruning"
+     ],
+     "s": 0.0124,
+     "en": "Pruning"
+    },
+    {
+     "c": "Elastic net",
+     "a": [
+      "эластичная сеть",
+      "эластик нет",
+      "elasticnet"
+     ],
+     "s": 0.00136,
+     "en": "Elastic net"
+    },
+    {
+     "c": "Model simplification",
+     "a": [
+      "упростить модель",
+      "уменьшить модель",
+      "simpler model",
+      "меньше параметров",
+      "меньшая сложность",
+      "smaller model",
+      "fewer parameters"
+     ],
+     "s": 0.0186,
+     "en": "Simpler model"
+    },
+    {
+     "c": "Feature selection",
+     "a": [
+      "отбор признаков",
+      "выбор признаков",
+      "отбор фич"
+     ],
+     "s": 0.0124,
+     "en": "Feature selection"
+    },
+    {
+     "c": "Dimensionality reduction",
+     "a": [
+      "снижение размерности",
+      "pca",
+      "метод главных компонент",
+      "dimensionalitiy reduction",
+      "dimensionalityy reduction"
+     ],
+     "s": 0.00744,
+     "en": "Dimensionality reduction"
+    },
+    {
+     "c": "Label smoothing",
+     "a": [
+      "сглаживание меток"
+     ],
+     "s": 0.0031,
+     "en": "Label smoothing"
+    },
+    {
+     "c": "Mixup",
+     "a": [
+      "миксап",
+      "mix up"
+     ],
+     "s": 0.00248,
+     "en": "Mixup"
+    },
+    {
+     "c": "CutMix",
+     "a": [
+      "катмикс",
+      "cut mix"
+     ],
+     "s": 0.00124,
+     "en": "CutMix"
+    },
+    {
+     "c": "Cutout",
+     "a": [
+      "катаут",
+      "cut out"
+     ],
+     "s": 0.00124,
+     "en": "Cutout"
+    },
+    {
+     "c": "DropConnect",
+     "a": [
+      "дропконнект",
+      "drop connect"
+     ],
+     "s": 0.00186,
+     "en": "DropConnect"
+    },
+    {
+     "c": "Stochastic depth",
+     "a": [
+      "стохастическая глубина"
+     ],
+     "s": 0.00093,
+     "en": "Stochastic depth"
+    },
+    {
+     "c": "Noise injection",
+     "a": [
+      "добавление шума",
+      "шум",
+      "gaussian noise",
+      "гауссовский шум",
+      "input noise",
+      "adding noise"
+     ],
+     "s": 0.00744,
+     "en": "Noise injection"
+    },
+    {
+     "c": "Gradient noise",
+     "a": [
+      "шум градиента"
+     ],
+     "s": 0.000186,
+     "en": "Gradient noise"
+    },
+    {
+     "c": "Adversarial training",
+     "a": [
+      "состязательное обучение",
+      "adversarial"
+     ],
+     "s": 0.00248,
+     "en": "Adversarial training"
+    },
+    {
+     "c": "Max-norm",
+     "a": [
+      "максимальная норма",
+      "maxnorm"
+     ],
+     "s": 0.000744,
+     "en": "Max-norm"
+    },
+    {
+     "c": "Bayesian priors",
+     "a": [
+      "байесовские приоры",
+      "bayesian",
+      "априорное распределение",
+      "prior",
+      "приор",
+      "priors",
+      "baesian priors"
+     ],
+     "s": 0.00496,
+     "en": "Bayesian priors"
+    },
+    {
+     "c": "Parameter sharing",
+     "a": [
+      "разделение весов",
+      "weight sharing",
+      "sharing weights"
+     ],
+     "s": 0.0031,
+     "en": "Parameter sharing"
+    },
+    {
+     "c": "Reduce model capacity",
+     "a": [
+      "уменьшение ёмкости",
+      "меньше слоёв",
+      "меньше нейронов",
+      "fewer layers",
+      "fewer neurons",
+      "reduce model capacitiy",
+      "reduce model capacityy"
+     ],
+     "s": 0.00496,
+     "en": "Reduce model capacity"
+    },
+    {
+     "c": "DropBlock",
+     "a": [
+      "дропблок",
+      "drop block"
+     ],
+     "s": 0.000496,
+     "en": "DropBlock"
+    },
+    {
+     "c": "SpecAugment",
+     "a": [
+      "спекаугмент",
+      "spec augment"
+     ],
+     "s": 0.000496,
+     "en": "SpecAugment"
+    },
+    {
+     "c": "RandAugment",
+     "a": [
+      "рандаугмент",
+      "rand augment"
+     ],
+     "s": 0.000496,
+     "en": "RandAugment"
+    },
+    {
+     "c": "AutoAugment",
+     "a": [
+      "автоаугмент",
+      "auto augment"
+     ],
+     "s": 0.000496,
+     "en": "AutoAugment"
+    },
+    {
+     "c": "Shake-Shake",
+     "a": [
+      "шейк шейк"
+     ],
+     "s": 0.000248,
+     "en": "Shake-Shake"
+    },
+    {
+     "c": "ShakeDrop",
+     "a": [
+      "shake drop"
+     ],
+     "s": 0.000186,
+     "en": "ShakeDrop"
+    },
+    {
+     "c": "Manifold mixup",
+     "a": [
+      "manifold mix up"
+     ],
+     "s": 0.000248,
+     "en": "Manifold mixup"
+    },
+    {
+     "c": "Variational dropout",
+     "a": [
+      "вариационный дропаут"
+     ],
+     "s": 0.000372,
+     "en": "Variational dropout"
+    },
+    {
+     "c": "Spatial dropout",
+     "a": [
+      "spatialdropout"
+     ],
+     "s": 0.000496,
+     "en": "Spatial dropout"
+    },
+    {
+     "c": "Gaussian dropout",
+     "a": [
+      "гауссовский дропаут"
+     ],
+     "s": 0.000248,
+     "en": "Gaussian dropout"
+    },
+    {
+     "c": "Group lasso",
+     "a": [
+      "групповое лассо"
+     ],
+     "s": 0.000496,
+     "en": "Group lasso"
+    },
+    {
+     "c": "Fused lasso",
+     "a": [],
+     "s": 0.000186,
+     "en": "Fused lasso"
+    },
+    {
+     "c": "L0 regularization",
+     "a": [
+      "l0",
+      "l0 регуляризация"
+     ],
+     "s": 0.000496,
+     "en": "L0 regularization"
+    },
+    {
+     "c": "Total variation regularization",
+     "a": [
+      "tv регуляризация",
+      "регуляризация полной вариации",
+      "total variation",
+      "tv regularization"
+     ],
+     "s": 0.000372,
+     "en": "Total variation regularization"
+    },
+    {
+     "c": "Entropy regularization",
+     "a": [
+      "регуляризация энтропии",
+      "entropy bonus",
+      "entropiy regularization",
+      "entropyy regularization"
+     ],
+     "s": 0.000372,
+     "en": "Entropy regularization"
+    },
+    {
+     "c": "Orthogonal regularization",
+     "a": [
+      "ортогональная регуляризация"
+     ],
+     "s": 0.000248,
+     "en": "Orthogonal regularization"
+    },
+    {
+     "c": "Spectral normalization",
+     "a": [
+      "спектральная нормализация",
+      "spectral norm"
+     ],
+     "s": 0.000372,
+     "en": "Spectral normalization"
+    },
+    {
+     "c": "Weight tying",
+     "a": [
+      "привязка весов",
+      "tied weights"
+     ],
+     "s": 0.000248,
+     "en": "Weight tying"
+    },
+    {
+     "c": "Knowledge distillation",
+     "a": [
+      "дистилляция",
+      "дистилляция знаний",
+      "distillation"
+     ],
+     "s": 0.00186,
+     "en": "Knowledge distillation"
+    },
+    {
+     "c": "Multi-task learning",
+     "a": [
+      "multitask learning",
+      "многозадачное обучение"
+     ],
+     "s": 0.000744,
+     "en": "Multi-task learning"
+    },
+    {
+     "c": "Snapshot ensembles",
+     "a": [
+      "snapshot ensemble"
+     ],
+     "s": 0.000186,
+     "en": "Snapshot ensembles"
+    },
+    {
+     "c": "Регуляризация",
+     "a": [
+      "regularization",
+      "регуляризатор",
+      "регуляризация l2 l1",
+      "regularization term",
+      "regularizer",
+      "regulyarizatsiya",
+      "reguliarizatsiia"
+     ],
+     "s": 0.0248,
+     "en": "Regularization"
+    }
+   ],
+   "reject": [
+    "переобучение",
+    "overfit",
+    "adam",
+    "sgd",
+    "relu",
+    "gpu",
+    "увеличить эпохи",
+    "метод",
+    "overfitting",
+    "more epochs",
+    "method"
+   ],
+   "golden": {
+    "c": "Elastic net",
+    "why": "метод линейно объединяет штрафы L1 и L2 из лассо и гребневой регрессии, а предложили его в 2005 году Хуэй Цзоу и Тревор Хасти"
+   },
+   "judgeHint": "Засчитывать методы регуляризации и другие способы бороться с переобучением: штрафы на веса (L1, L2, Elastic Net), dropout и его варианты, ранняя остановка, аугментация данных, ансамбли, прунинг, упрощение модели, больше данных, нормализацию (batch norm, как регуляризирующий приём), отбор признаков, шум и сглаживание меток. Слово «регуляризация» само по себе засчитывать как общий ответ. Оптимизаторы, функции активации, оборудование, проблему переобучения и приёмы, которые его усиливают (больше эпох), не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "переобучение": "это сама проблема, а не способ с ней бороться",
+    "overfit": "это сама проблема, а не способ с ней бороться",
+    "adam": "это оптимизатор, а не способ бороться с переобучением",
+    "sgd": "это оптимизатор, а не способ бороться с переобучением",
+    "relu": "это функция активации, а не способ бороться с переобучением",
+    "gpu": "это оборудование, а не способ бороться с переобучением",
+    "увеличить эпохи": "больше эпох усиливает переобучение",
+    "метод": "нужно назвать конкретный метод"
+   },
+   "en": {
+    "text": "Name a regularization technique or another way to fight overfitting",
+    "note": "Like dropout",
+    "hint": "Count regularization techniques and other ways to fight overfitting: weight penalties (L1, L2, Elastic Net), dropout and its variants, early stopping, data augmentation, ensembles, pruning, model simplification, more data, normalisation (batch norm, as a regularising trick), feature selection, noise and label smoothing. The word regularization alone counts as the general answer. Optimizers, activation functions, hardware, the overfitting problem itself and things that make it worse (more epochs) do not count. Russian and English names count the same.",
+    "golden": "the method linearly combines the L1 and L2 penalties of lasso and ridge regression, and it was proposed in 2005 by Hui Zou and Trevor Hastie",
+    "rejectWhy": {
+     "overfitting": "the problem itself, not a way to fight it",
+     "overfit": "the problem itself, not a way to fight it",
+     "adam": "an optimizer, not a way to fight overfitting",
+     "sgd": "an optimizer, not a way to fight overfitting",
+     "relu": "an activation function, not a way to fight overfitting",
+     "gpu": "hardware, not a way to fight overfitting",
+     "more epochs": "more epochs make overfitting worse",
+     "method": "name a specific method"
+    }
+   }
+  },
+  {
+   "id": "i19r3",
+   "text": "Назовите термин из линейной алгебры",
+   "note": "Как собственный вектор или определитель",
+   "strip": [
+    "термин",
+    "линейная алгебра",
+    "из линейной алгебры",
+    "понятие",
+    "term",
+    "linear algebra",
+    "concept",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Eigenvector",
+     "a": [
+      "собственный вектор",
+      "eigenvectors",
+      "собственные векторы"
+     ],
+     "s": 0.25,
+     "en": "Eigenvector"
+    },
+    {
+     "c": "Eigenvalue",
+     "a": [
+      "собственное значение",
+      "eigenvalues",
+      "собственные значения",
+      "собственное число"
+     ],
+     "s": 0.09,
+     "en": "Eigenvalue"
+    },
+    {
+     "c": "Determinant",
+     "a": [
+      "определитель",
+      "детерминант",
+      "det"
+     ],
+     "s": 0.09,
+     "en": "Determinant"
+    },
+    {
+     "c": "Matrix",
+     "a": [
+      "матрица",
+      "матрицы",
+      "matrices"
+     ],
+     "s": 0.054,
+     "en": "Matrix"
+    },
+    {
+     "c": "Vector",
+     "a": [
+      "вектор",
+      "векторы",
+      "vectors"
+     ],
+     "s": 0.045,
+     "en": "Vector"
+    },
+    {
+     "c": "Rank",
+     "a": [
+      "ранг",
+      "ранг матрицы",
+      "rank of matrix",
+      "matrix rank"
+     ],
+     "s": 0.018,
+     "en": "Rank"
+    },
+    {
+     "c": "Transpose",
+     "a": [
+      "транспонирование",
+      "транспонированная матрица",
+      "транспонирование матрицы",
+      "transposed matrix",
+      "matrix transpose"
+     ],
+     "s": 0.018,
+     "en": "Transpose"
+    },
+    {
+     "c": "Inverse matrix",
+     "a": [
+      "обратная матрица",
+      "inverse",
+      "обратимая матрица",
+      "обращение матрицы",
+      "matrix inverse"
+     ],
+     "s": 0.018,
+     "en": "Inverse matrix"
+    },
+    {
+     "c": "Singular value decomposition",
+     "a": [
+      "svd",
+      "сингулярное разложение",
+      "сингулярное разложение матрицы"
+     ],
+     "s": 0.018,
+     "en": "Singular value decomposition"
+    },
+    {
+     "c": "Linear independence",
+     "a": [
+      "линейная независимость",
+      "линейно независимые",
+      "линейно независимые векторы",
+      "linearly independent"
+     ],
+     "s": 0.0158,
+     "en": "Linear independence"
+    },
+    {
+     "c": "Basis",
+     "a": [
+      "базис",
+      "базис пространства",
+      "basis vectors"
+     ],
+     "s": 0.018,
+     "en": "Basis"
+    },
+    {
+     "c": "Dot product",
+     "a": [
+      "скалярное произведение",
+      "dot",
+      "inner product",
+      "скалярное",
+      "scalar product"
+     ],
+     "s": 0.0135,
+     "en": "Dot product"
+    },
+    {
+     "c": "Cross product",
+     "a": [
+      "векторное произведение",
+      "cross",
+      "vector product"
+     ],
+     "s": 0.00675,
+     "en": "Cross product"
+    },
+    {
+     "c": "Trace",
+     "a": [
+      "след",
+      "след матрицы",
+      "trace of matrix",
+      "matrix trace"
+     ],
+     "s": 0.009,
+     "en": "Trace"
+    },
+    {
+     "c": "Identity matrix",
+     "a": [
+      "единичная матрица",
+      "identity",
+      "identitiy matrix",
+      "identityy matrix"
+     ],
+     "s": 0.0113,
+     "en": "Identity matrix"
+    },
+    {
+     "c": "Orthogonality",
+     "a": [
+      "ортогональность",
+      "ортогональный",
+      "orthogonal",
+      "ортогональные векторы",
+      "orthogonalitiy",
+      "orthogonalityy"
+     ],
+     "s": 0.0113,
+     "en": "Orthogonality"
+    },
+    {
+     "c": "Vector space",
+     "a": [
+      "векторное пространство",
+      "линейное пространство",
+      "linear space"
+     ],
+     "s": 0.0135,
+     "en": "Vector space"
+    },
+    {
+     "c": "Linear transformation",
+     "a": [
+      "линейное преобразование",
+      "линейный оператор",
+      "linear map",
+      "linear operator"
+     ],
+     "s": 0.0135,
+     "en": "Linear transformation"
+    },
+    {
+     "c": "Span",
+     "a": [
+      "линейная оболочка",
+      "спан",
+      "оболочка",
+      "linear span"
+     ],
+     "s": 0.0054,
+     "en": "Span"
+    },
+    {
+     "c": "Kernel",
+     "a": [
+      "ядро",
+      "ядро отображения",
+      "null space",
+      "нулевое пространство",
+      "нуль пространство"
+     ],
+     "s": 0.00675,
+     "en": "Kernel"
+    },
+    {
+     "c": "Norm",
+     "a": [
+      "норма",
+      "норма вектора",
+      "нормы",
+      "vector norm"
+     ],
+     "s": 0.009,
+     "en": "Norm"
+    },
+    {
+     "c": "Gaussian elimination",
+     "a": [
+      "метод гаусса",
+      "гаусс",
+      "элиминация гаусса",
+      "метод исключения гаусса",
+      "gauss method",
+      "gauss"
+     ],
+     "s": 0.009,
+     "en": "Gaussian elimination"
+    },
+    {
+     "c": "LU decomposition",
+     "a": [
+      "lu разложение",
+      "lu",
+      "lu factorization"
+     ],
+     "s": 0.00675,
+     "en": "LU decomposition"
+    },
+    {
+     "c": "QR decomposition",
+     "a": [
+      "qr разложение",
+      "qr",
+      "qr factorization"
+     ],
+     "s": 0.0054,
+     "en": "QR decomposition"
+    },
+    {
+     "c": "Cholesky decomposition",
+     "a": [
+      "разложение холецкого",
+      "холецкий",
+      "cholesky",
+      "cholesky factorization",
+      "choleskiy decomposition",
+      "choleskyy decomposition"
+     ],
+     "s": 0.0036,
+     "en": "Cholesky decomposition"
+    },
+    {
+     "c": "Diagonalization",
+     "a": [
+      "диагонализация",
+      "диагональная матрица",
+      "diagonal matrix"
+     ],
+     "s": 0.00675,
+     "en": "Diagonalization"
+    },
+    {
+     "c": "Gram-Schmidt process",
+     "a": [
+      "грам шмидт",
+      "процесс грама шмидта",
+      "ортогонализация грама шмидта",
+      "gram schmidt",
+      "грама-шмидта"
+     ],
+     "s": 0.0036,
+     "en": "Gram-Schmidt process"
+    },
+    {
+     "c": "Symmetric matrix",
+     "a": [
+      "симметричная матрица"
+     ],
+     "s": 0.00675,
+     "en": "Symmetric matrix"
+    },
+    {
+     "c": "Positive definite matrix",
+     "a": [
+      "положительно определённая матрица",
+      "positive definite"
+     ],
+     "s": 0.0036,
+     "en": "Positive definite matrix"
+    },
+    {
+     "c": "Orthogonal matrix",
+     "a": [
+      "ортогональная матрица"
+     ],
+     "s": 0.0036,
+     "en": "Orthogonal matrix"
+    },
+    {
+     "c": "Unitary matrix",
+     "a": [
+      "унитарная матрица",
+      "unitariy matrix",
+      "unitaryy matrix"
+     ],
+     "s": 0.00135,
+     "en": "Unitary matrix"
+    },
+    {
+     "c": "Hermitian matrix",
+     "a": [
+      "эрмитова матрица",
+      "эрмитов",
+      "hermitian"
+     ],
+     "s": 0.00135,
+     "en": "Hermitian matrix"
+    },
+    {
+     "c": "Jordan normal form",
+     "a": [
+      "жорданова форма",
+      "жорданова нормальная форма",
+      "jordan form",
+      "жорданова клетка",
+      "jordan canonical form"
+     ],
+     "s": 0.00225,
+     "en": "Jordan normal form"
+    },
+    {
+     "c": "Characteristic polynomial",
+     "a": [
+      "характеристический многочлен",
+      "характеристический полином"
+     ],
+     "s": 0.0045,
+     "en": "Characteristic polynomial"
+    },
+    {
+     "c": "Cayley-Hamilton theorem",
+     "a": [
+      "теорема гамильтона кэли",
+      "теорема кэли гамильтона",
+      "cayley hamilton",
+      "кэли-гамильтон"
+     ],
+     "s": 0.00135,
+     "en": "Cayley-Hamilton theorem"
+    },
+    {
+     "c": "Rank-nullity theorem",
+     "a": [
+      "теорема о ранге и дефекте",
+      "rank nullity",
+      "rank-nullitiy theorem",
+      "rank-nullityy theorem"
+     ],
+     "s": 0.000675,
+     "en": "Rank-nullity theorem"
+    },
+    {
+     "c": "Projection",
+     "a": [
+      "проекция",
+      "проектор",
+      "ортогональная проекция",
+      "projector",
+      "orthogonal projection"
+     ],
+     "s": 0.0054,
+     "en": "Projection"
+    },
+    {
+     "c": "Least squares",
+     "a": [
+      "метод наименьших квадратов",
+      "мнк",
+      "наименьшие квадраты",
+      "ols",
+      "ordinary least squares"
+     ],
+     "s": 0.00675,
+     "en": "Least squares"
+    },
+    {
+     "c": "Tensor",
+     "a": [
+      "тензор",
+      "тензоры",
+      "tensors"
+     ],
+     "s": 0.009,
+     "en": "Tensor"
+    },
+    {
+     "c": "Subspace",
+     "a": [
+      "подпространство"
+     ],
+     "s": 0.0054,
+     "en": "Subspace"
+    },
+    {
+     "c": "Row echelon form",
+     "a": [
+      "ступенчатый вид",
+      "ступенчатая матрица",
+      "echelon form",
+      "rref"
+     ],
+     "s": 0.00225,
+     "en": "Row echelon form"
+    },
+    {
+     "c": "Cramer's rule",
+     "a": [
+      "правило крамера",
+      "метод крамера",
+      "крамер",
+      "cramer",
+      "cramer rule"
+     ],
+     "s": 0.0045,
+     "en": "Cramer's rule"
+    },
+    {
+     "c": "Cofactor",
+     "a": [
+      "алгебраическое дополнение",
+      "кофактор",
+      "cofactors"
+     ],
+     "s": 0.00225,
+     "en": "Cofactor"
+    },
+    {
+     "c": "Minor",
+     "a": [
+      "минор",
+      "миноры",
+      "minors"
+     ],
+     "s": 0.00225,
+     "en": "Minor"
+    },
+    {
+     "c": "Adjugate",
+     "a": [
+      "присоединённая матрица",
+      "союзная матрица",
+      "adjoint matrix",
+      "classical adjoint"
+     ],
+     "s": 0.00135,
+     "en": "Adjugate"
+    },
+    {
+     "c": "Condition number",
+     "a": [
+      "число обусловленности",
+      "обусловленность"
+     ],
+     "s": 0.0018,
+     "en": "Condition number"
+    },
+    {
+     "c": "Spectral theorem",
+     "a": [
+      "спектральная теорема",
+      "спектральное разложение",
+      "spectral decomposition"
+     ],
+     "s": 0.00135,
+     "en": "Spectral theorem"
+    },
+    {
+     "c": "Eigendecomposition",
+     "a": [
+      "спектральное разложение матрицы",
+      "собственное разложение",
+      "eigen decomposition"
+     ],
+     "s": 0.00135,
+     "en": "Eigendecomposition"
+    },
+    {
+     "c": "Hadamard product",
+     "a": [
+      "произведение адамара",
+      "адамарово произведение",
+      "поэлементное произведение",
+      "hadamard",
+      "elementwise product",
+      "element-wise product"
+     ],
+     "s": 0.00135,
+     "en": "Hadamard product"
+    },
+    {
+     "c": "Kronecker product",
+     "a": [
+      "произведение кронекера",
+      "кронекерово произведение",
+      "kronecker"
+     ],
+     "s": 0.0009,
+     "en": "Kronecker product"
+    },
+    {
+     "c": "Gram matrix",
+     "a": [
+      "матрица грама",
+      "грамиан",
+      "gramian"
+     ],
+     "s": 0.0009,
+     "en": "Gram matrix"
+    },
+    {
+     "c": "Toeplitz matrix",
+     "a": [
+      "матрица теплица",
+      "теплицева матрица"
+     ],
+     "s": 0.00054,
+     "en": "Toeplitz matrix"
+    },
+    {
+     "c": "Vandermonde matrix",
+     "a": [
+      "матрица вандермонда",
+      "вандермонд",
+      "vandermonde"
+     ],
+     "s": 0.00054,
+     "en": "Vandermonde matrix"
+    },
+    {
+     "c": "Circulant matrix",
+     "a": [
+      "циркулянт",
+      "циркулянтная матрица",
+      "circulant"
+     ],
+     "s": 0.00036,
+     "en": "Circulant matrix"
+    },
+    {
+     "c": "Householder transformation",
+     "a": [
+      "преобразование хаусхолдера",
+      "отражение хаусхолдера",
+      "householder",
+      "householder reflection"
+     ],
+     "s": 0.00036,
+     "en": "Householder transformation"
+    },
+    {
+     "c": "Givens rotation",
+     "a": [
+      "вращение гивенса",
+      "поворот гивенса",
+      "givens"
+     ],
+     "s": 0.00036,
+     "en": "Givens rotation"
+    },
+    {
+     "c": "Schur complement",
+     "a": [
+      "дополнение шура",
+      "schur"
+     ],
+     "s": 0.00027,
+     "en": "Schur complement"
+    },
+    {
+     "c": "Moore-Penrose pseudoinverse",
+     "a": [
+      "псевдообратная матрица",
+      "псевдообратная",
+      "pseudoinverse",
+      "pseudo inverse",
+      "мура пенроуза",
+      "moore penrose",
+      "обратная мура пенроуза",
+      "псевдоинверсия"
+     ],
+     "s": 0.00099,
+     "en": "Moore-Penrose pseudoinverse"
+    },
+    {
+     "c": "Sparse matrix",
+     "a": [
+      "разреженная матрица"
+     ],
+     "s": 0.0045,
+     "en": "Sparse matrix"
+    },
+    {
+     "c": "Linear combination",
+     "a": [
+      "линейная комбинация"
+     ],
+     "s": 0.009,
+     "en": "Linear combination"
+    },
+    {
+     "c": "Linear equation system",
+     "a": [
+      "система линейных уравнений",
+      "слау",
+      "линейные уравнения",
+      "system of linear equations",
+      "linear equations",
+      "linear system"
+     ],
+     "s": 0.009,
+     "en": "System of linear equations"
+    },
+    {
+     "c": "Affine transformation",
+     "a": [
+      "аффинное преобразование",
+      "аффинное",
+      "affine"
+     ],
+     "s": 0.0027,
+     "en": "Affine transformation"
+    },
+    {
+     "c": "Quadratic form",
+     "a": [
+      "квадратичная форма"
+     ],
+     "s": 0.0027,
+     "en": "Quadratic form"
+    },
+    {
+     "c": "Bilinear form",
+     "a": [
+      "билинейная форма"
+     ],
+     "s": 0.00135,
+     "en": "Bilinear form"
+    },
+    {
+     "c": "Dual space",
+     "a": [
+      "сопряжённое пространство",
+      "двойственное пространство"
+     ],
+     "s": 0.0009,
+     "en": "Dual space"
+    },
+    {
+     "c": "Orthonormal basis",
+     "a": [
+      "ортонормированный базис",
+      "ортонормальный базис",
+      "orthonormal"
+     ],
+     "s": 0.0045,
+     "en": "Orthonormal basis"
+    },
+    {
+     "c": "Singular values",
+     "a": [
+      "сингулярные числа",
+      "сингулярные значения"
+     ],
+     "s": 0.0027,
+     "en": "Singular values"
+    },
+    {
+     "c": "Scalar",
+     "a": [
+      "скаляр",
+      "скаляры",
+      "scalars"
+     ],
+     "s": 0.009,
+     "en": "Scalar"
+    },
+    {
+     "c": "Block matrix",
+     "a": [
+      "блочная матрица"
+     ],
+     "s": 0.00135,
+     "en": "Block matrix"
+    },
+    {
+     "c": "Matrix multiplication",
+     "a": [
+      "умножение матриц",
+      "произведение матриц"
+     ],
+     "s": 0.009,
+     "en": "Matrix multiplication"
+    },
+    {
+     "c": "Matrix exponential",
+     "a": [
+      "матричная экспонента"
+     ],
+     "s": 0.00135,
+     "en": "Matrix exponential"
+    },
+    {
+     "c": "Nilpotent matrix",
+     "a": [
+      "нильпотентная матрица",
+      "нильпотентный",
+      "nilpotent"
+     ],
+     "s": 0.00036,
+     "en": "Nilpotent matrix"
+    },
+    {
+     "c": "Idempotent matrix",
+     "a": [
+      "идемпотентная матрица",
+      "идемпотентный",
+      "idempotent"
+     ],
+     "s": 0.00027,
+     "en": "Idempotent matrix"
+    }
+   ],
+   "reject": [
+    "алгебра",
+    "линейная алгебра",
+    "производная",
+    "интеграл",
+    "градиент",
+    "предел",
+    "логарифм",
+    "algebra",
+    "linear algebra",
+    "derivative",
+    "integral",
+    "gradient",
+    "limit",
+    "logarithm"
+   ],
+   "golden": {
+    "c": "Moore-Penrose pseudoinverse",
+    "why": "псевдообратную матрицу независимо описали Э. Г. Мур в 1920 году, Арне Бьерхаммар в 1951 и Роджер Пенроуз в 1955, а ещё раньше, в 1903 году, Эрик Ивар Фредгольм ввёл псевдообратный оператор для интегральных операторов"
+   },
+   "judgeHint": "Засчитывать термины, теоремы, операции и разложения из линейной алгебры (собственный вектор, определитель, ранг, SVD, метод Гаусса, теорема Кэли-Гамильтона, матрица Теплица). Единственное и множественное число считаются одним ответом. Термины матанализа (производная, градиент, интеграл), общие слова («алгебра») и школьную алгебру не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "алгебра": "нужен конкретный термин из линейной алгебры",
+    "линейная алгебра": "нужен конкретный термин",
+    "производная": "это термин матанализа, а не линейной алгебры",
+    "интеграл": "это термин матанализа, а не линейной алгебры",
+    "градиент": "это термин матанализа, а не линейной алгебры",
+    "предел": "это термин матанализа, а не линейной алгебры",
+    "логарифм": "это термин школьной алгебры, а не линейной"
+   },
+   "en": {
+    "text": "Name a term from linear algebra",
+    "note": "Like eigenvector or determinant",
+    "hint": "Count terms, theorems, operations and decompositions from linear algebra (eigenvector, determinant, rank, SVD, Gaussian elimination, Cayley-Hamilton theorem, Toeplitz matrix). Singular and plural are one answer. Calculus terms (derivative, gradient, integral), general words (algebra) and school algebra do not count. Russian and English names count the same.",
+    "golden": "the pseudoinverse was independently described by E. H. Moore in 1920, Arne Bjerhammar in 1951 and Roger Penrose in 1955, and even earlier, in 1903, Erik Ivar Fredholm introduced a pseudoinverse for integral operators",
+    "rejectWhy": {
+     "algebra": "a specific linear algebra term is needed",
+     "linear algebra": "a specific term is needed",
+     "derivative": "a calculus term, not a linear algebra one",
+     "integral": "a calculus term, not a linear algebra one",
+     "gradient": "a calculus term, not a linear algebra one",
+     "limit": "a calculus term, not a linear algebra one",
+     "logarithm": "a school algebra term, not a linear algebra one"
+    }
+   }
+  },
+  {
+   "id": "i19r4",
+   "text": "Назовите функцию или команду, которая выводит текст на экран",
+   "note": "Любой язык, как print или console.log",
+   "strip": [
+    "функция",
+    "команда",
+    "вывод",
+    "функция вывода",
+    "команда вывода",
+    "function",
+    "command",
+    "output",
+    "print function",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "print",
+     "a": [
+      "принт",
+      "print python",
+      "python print"
+     ],
+     "s": 0.3,
+     "en": "print"
+    },
+    {
+     "c": "console.log",
+     "a": [
+      "консоль лог",
+      "console log",
+      "консолелог"
+     ],
+     "s": 0.132,
+     "en": "console.log"
+    },
+    {
+     "c": "printf",
+     "a": [
+      "принтф",
+      "принтэф"
+     ],
+     "s": 0.072,
+     "en": "printf"
+    },
+    {
+     "c": "echo",
+     "a": [
+      "эхо",
+      "echo php",
+      "эко"
+     ],
+     "s": 0.042,
+     "en": "echo"
+    },
+    {
+     "c": "System.out.println",
+     "a": [
+      "sout",
+      "system out println",
+      "system.out.print",
+      "sysout",
+      "system.out.printf"
+     ],
+     "s": 0.03,
+     "en": "System.out.println"
+    },
+    {
+     "c": "cout",
+     "a": [
+      "си аут",
+      "c out",
+      "std::cout",
+      "std cout"
+     ],
+     "s": 0.024,
+     "en": "cout"
+    },
+    {
+     "c": "puts",
+     "a": [
+      "путс"
+     ],
+     "s": 0.012,
+     "en": "puts"
+    },
+    {
+     "c": "println",
+     "a": [
+      "принтлн"
+     ],
+     "s": 0.009,
+     "en": "println"
+    },
+    {
+     "c": "Console.WriteLine",
+     "a": [
+      "writeline",
+      "console writeline",
+      "консоль райтлайн"
+     ],
+     "s": 0.012,
+     "en": "Console.WriteLine"
+    },
+    {
+     "c": "fmt.Println",
+     "a": [
+      "fmt println",
+      "fmt.printf"
+     ],
+     "s": 0.009,
+     "en": "fmt.Println"
+    },
+    {
+     "c": "Write-Host",
+     "a": [
+      "write output"
+     ],
+     "s": 0.0036,
+     "en": "Write-Host"
+    },
+    {
+     "c": "writeln",
+     "a": [
+      "write",
+      "райтлн"
+     ],
+     "s": 0.0072,
+     "en": "writeln"
+    },
+    {
+     "c": "var_dump",
+     "a": [
+      "вардамп"
+     ],
+     "s": 0.0048,
+     "en": "var_dump"
+    },
+    {
+     "c": "print_r",
+     "a": [
+      "принт р"
+     ],
+     "s": 0.0036,
+     "en": "print_r"
+    },
+    {
+     "c": "document.write",
+     "a": [
+      "документ райт",
+      "document write"
+     ],
+     "s": 0.0072,
+     "en": "document.write"
+    },
+    {
+     "c": "say",
+     "a": [
+      "сей",
+      "say raku",
+      "say perl"
+     ],
+     "s": 0.0024,
+     "en": "say"
+    },
+    {
+     "c": "disp",
+     "a": [
+      "дисп",
+      "disp matlab"
+     ],
+     "s": 0.0024,
+     "en": "disp"
+    },
+    {
+     "c": "cat",
+     "a": [
+      "кат",
+      "cat r"
+     ],
+     "s": 0.0015,
+     "en": "cat (R)"
+    },
+    {
+     "c": "message",
+     "a": [
+      "мессадж",
+      "message r"
+     ],
+     "s": 0.0012,
+     "en": "message (R)"
+    },
+    {
+     "c": "p",
+     "a": [
+      "пи",
+      "p ruby"
+     ],
+     "s": 0.0018,
+     "en": "p (Ruby)"
+    },
+    {
+     "c": "pp",
+     "a": [
+      "pretty print",
+      "pprint",
+      "pprint.pprint"
+     ],
+     "s": 0.0018,
+     "en": "pprint"
+    },
+    {
+     "c": "fputs",
+     "a": [
+      "фпутс"
+     ],
+     "s": 0.0018,
+     "en": "fputs"
+    },
+    {
+     "c": "putchar",
+     "a": [
+      "путчар"
+     ],
+     "s": 0.0018,
+     "en": "putchar"
+    },
+    {
+     "c": "fwrite",
+     "a": [
+      "фврайт"
+     ],
+     "s": 0.0012,
+     "en": "fwrite"
+    },
+    {
+     "c": "fprintf",
+     "a": [
+      "фпринтф"
+     ],
+     "s": 0.0024,
+     "en": "fprintf"
+    },
+    {
+     "c": "eprintln",
+     "a": [
+      "епринтлн"
+     ],
+     "s": 0.0012,
+     "en": "eprintln"
+    },
+    {
+     "c": "dbg!",
+     "a": [
+      "дбг"
+     ],
+     "s": 0.0009,
+     "en": "dbg!"
+    },
+    {
+     "c": "Debug.Log",
+     "a": [
+      "debug log",
+      "дебаг лог",
+      "unity debug.log"
+     ],
+     "s": 0.0048,
+     "en": "Debug.Log"
+    },
+    {
+     "c": "Serial.println",
+     "a": [
+      "serial print",
+      "serial.print"
+     ],
+     "s": 0.0042,
+     "en": "Serial.println"
+    },
+    {
+     "c": "Log.d",
+     "a": [
+      "log d",
+      "android log",
+      "log.d android"
+     ],
+     "s": 0.0018,
+     "en": "Log.d"
+    },
+    {
+     "c": "NSLog",
+     "a": [
+      "нслог",
+      "ns log"
+     ],
+     "s": 0.0018,
+     "en": "NSLog"
+    },
+    {
+     "c": "console.error",
+     "a": [
+      "console error",
+      "консоль эррор"
+     ],
+     "s": 0.0024,
+     "en": "console.error"
+    },
+    {
+     "c": "console.table",
+     "a": [
+      "console table"
+     ],
+     "s": 0.0009,
+     "en": "console.table"
+    },
+    {
+     "c": "console.info",
+     "a": [
+      "console info"
+     ],
+     "s": 0.00072,
+     "en": "console.info"
+    },
+    {
+     "c": "Debug.Print",
+     "a": [
+      "debug print",
+      "debug.print vb"
+     ],
+     "s": 0.0012,
+     "en": "Debug.Print"
+    },
+    {
+     "c": "Debug.WriteLine",
+     "a": [
+      "debug writeline",
+      "debug.write"
+     ],
+     "s": 0.0012,
+     "en": "Debug.WriteLine"
+    },
+    {
+     "c": "DISPLAY COBOL",
+     "a": [
+      "cobol display",
+      "display"
+     ],
+     "s": 0.0012,
+     "en": "DISPLAY (COBOL)"
+    },
+    {
+     "c": "WRITE Fortran",
+     "a": [
+      "fortran write",
+      "print fortran"
+     ],
+     "s": 0.0012,
+     "en": "WRITE (Fortran)"
+    },
+    {
+     "c": "format",
+     "a": [
+      "format lisp",
+      "формат lisp",
+      "format t"
+     ],
+     "s": 0.0012,
+     "en": "format (Lisp)"
+    },
+    {
+     "c": "princ",
+     "a": [
+      "принц lisp",
+      "princ lisp"
+     ],
+     "s": 0.00048,
+     "en": "princ"
+    },
+    {
+     "c": "display Scheme",
+     "a": [],
+     "s": 0.0012,
+     "en": "display (Scheme)"
+    },
+    {
+     "c": "IO.puts",
+     "a": [
+      "io puts",
+      "elixir puts"
+     ],
+     "s": 0.0018,
+     "en": "IO.puts"
+    },
+    {
+     "c": "putStrLn",
+     "a": [
+      "путстрлн",
+      "putstr"
+     ],
+     "s": 0.0024,
+     "en": "putStrLn"
+    },
+    {
+     "c": "print_endline",
+     "a": [
+      "ocaml print"
+     ],
+     "s": 0.00048,
+     "en": "print_endline"
+    },
+    {
+     "c": "Printf.printf",
+     "a": [
+      "printf ocaml",
+      "ocaml printf"
+     ],
+     "s": 0.00048,
+     "en": "Printf.printf"
+    },
+    {
+     "c": "io.write",
+     "a": [
+      "io write",
+      "io.write lua"
+     ],
+     "s": 0.0012,
+     "en": "io.write"
+    },
+    {
+     "c": "println (Kotlin)",
+     "a": [
+      "kotlin println"
+     ],
+     "s": 0.0024,
+     "en": "println (Kotlin)"
+    },
+    {
+     "c": "Console.Write",
+     "a": [
+      "console write"
+     ],
+     "s": 0.0024,
+     "en": "Console.Write"
+    },
+    {
+     "c": "std::println",
+     "a": [
+      "std println",
+      "println c++"
+     ],
+     "s": 0.0006,
+     "en": "std::println"
+    },
+    {
+     "c": "std::print",
+     "a": [
+      "std print",
+      "print c++"
+     ],
+     "s": 0.00072,
+     "en": "std::print"
+    },
+    {
+     "c": "trace",
+     "a": [
+      "трейс",
+      "trace actionscript",
+      "actionscript trace"
+     ],
+     "s": 0.0009,
+     "en": "trace (ActionScript)"
+    },
+    {
+     "c": "Print Mathematica",
+     "a": [
+      "mathematica print"
+     ],
+     "s": 0.00048,
+     "en": "Print Mathematica"
+    },
+    {
+     "c": "printk",
+     "a": [
+      "принтк",
+      "printk linux"
+     ],
+     "s": 0.00132,
+     "en": "printk"
+    },
+    {
+     "c": "Write-Information",
+     "a": [],
+     "s": 0.00024,
+     "en": "Write-Information"
+    },
+    {
+     "c": "logger.info",
+     "a": [
+      "logger info",
+      "logging.info",
+      "log.info"
+     ],
+     "s": 0.0036,
+     "en": "logger.info"
+    },
+    {
+     "c": "type",
+     "a": [
+      "type dos",
+      "dos type"
+     ],
+     "s": 0.0006,
+     "en": "type (DOS)"
+    },
+    {
+     "c": "Print Using",
+     "a": [
+      "printusing"
+     ],
+     "s": 0.00024,
+     "en": "PRINT USING"
+    }
+   ],
+   "reject": [
+    "input",
+    "scanf",
+    "cin",
+    "read",
+    "return",
+    "функция",
+    "команда",
+    "function",
+    "command"
+   ],
+   "golden": {
+    "c": "printk",
+    "why": "это printf-подобная функция ядра Linux для форматирования и записи сообщений в журнал ядра: обычный printf в ядре недоступен, поэтому ядро получило собственный вывод"
+   },
+   "judgeHint": "Засчитывать функции, макросы, операторы и команды любого языка или оболочки, которые выводят текст на экран или в консоль: print, printf, cout, echo, System.out.println, console.log, puts, Write-Host. Варианты одного языка (print и println в Kotlin, Write-Host и Write-Output) считаются разными ответами, если названия разные. Функции с «()» и без считаются одним ответом. Ввод (scanf, cin), возврат значения и логирование в файл без вывода на экран не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "input": "это ввод, а не вывод",
+    "scanf": "это ввод, а не вывод",
+    "cin": "это ввод, а не вывод",
+    "read": "это ввод, а не вывод",
+    "return": "это возврат значения, а не вывод на экран",
+    "функция": "нужно назвать конкретную функцию или команду",
+    "команда": "нужно назвать конкретную функцию или команду"
+   },
+   "en": {
+    "text": "Name a function or command that prints text to the screen",
+    "note": "Any language, like print or console.log",
+    "hint": "Count functions, macros, statements and commands of any language or shell that print text to the screen or console: print, printf, cout, echo, System.out.println, console.log, puts, Write-Host. Variants with different names (print and println in Kotlin, Write-Host and Write-Output) are different answers. A name with and without () is one answer. Input (scanf, cin), returning a value and logging to a file without screen output do not count. Russian and English names count the same.",
+    "golden": "this printf-like function of the Linux kernel formats and writes kernel log entries; the usual printf is not available inside the kernel, which is why the kernel has its own output function",
+    "rejectWhy": {
+     "input": "that is input, not output",
+     "scanf": "that is input, not output",
+     "cin": "that is input, not output",
+     "read": "that is input, not output",
+     "return": "returns a value, does not print to the screen",
+     "function": "name a specific function or command",
+     "command": "name a specific function or command"
+    }
+   }
+  },
+  {
+   "id": "i19r5",
+   "text": "Назовите облачного провайдера",
+   "note": "Как AWS; любой страны",
+   "strip": [
+    "провайдер",
+    "облачный провайдер",
+    "облако",
+    "облачный",
+    "provider",
+    "cloud provider",
+    "cloud",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "AWS",
+     "a": [
+      "amazon web services",
+      "амазон веб сервисы",
+      "амазон",
+      "аws",
+      "aws amazon",
+      "амазон облако",
+      "amazon",
+      "amazon cloud"
+     ],
+     "s": 0.3,
+     "en": "AWS"
+    },
+    {
+     "c": "Microsoft Azure",
+     "a": [
+      "azure",
+      "азур",
+      "azure microsoft",
+      "ажур"
+     ],
+     "s": 0.0935,
+     "en": "Microsoft Azure"
+    },
+    {
+     "c": "Google Cloud",
+     "a": [
+      "gcp",
+      "google cloud platform",
+      "гугл клауд",
+      "гугл облако",
+      "google cloud services",
+      "gcloud"
+     ],
+     "s": 0.0825,
+     "en": "Google Cloud"
+    },
+    {
+     "c": "Yandex Cloud",
+     "a": [
+      "яндекс облако",
+      "яндекс клауд",
+      "yandex cloud services",
+      "yandex.cloud",
+      "yandex",
+      "iandex cloud"
+     ],
+     "s": 0.055,
+     "en": "Yandex Cloud"
+    },
+    {
+     "c": "DigitalOcean",
+     "a": [
+      "дигитал оушен",
+      "digital ocean",
+      "дигиталокеан",
+      "do"
+     ],
+     "s": 0.0165,
+     "en": "DigitalOcean"
+    },
+    {
+     "c": "Cloudflare",
+     "a": [
+      "клаудфлэр",
+      "клаудфлер",
+      "cloudflare workers"
+     ],
+     "s": 0.0165,
+     "en": "Cloudflare"
+    },
+    {
+     "c": "Oracle Cloud",
+     "a": [
+      "oci",
+      "оракл клауд",
+      "oracle cloud infrastructure",
+      "оракл облако"
+     ],
+     "s": 0.0138,
+     "en": "Oracle Cloud"
+    },
+    {
+     "c": "IBM Cloud",
+     "a": [
+      "ibm",
+      "айбиэм клауд",
+      "ibm bluemix",
+      "bluemix",
+      "softlayer"
+     ],
+     "s": 0.0066,
+     "en": "IBM Cloud"
+    },
+    {
+     "c": "Alibaba Cloud",
+     "a": [
+      "aliyun",
+      "алибаба",
+      "алибаба клауд",
+      "alibaba",
+      "алибаба облако"
+     ],
+     "s": 0.0138,
+     "en": "Alibaba Cloud"
+    },
+    {
+     "c": "Tencent Cloud",
+     "a": [
+      "tencent",
+      "тенсент",
+      "тенсент клауд"
+     ],
+     "s": 0.0044,
+     "en": "Tencent Cloud"
+    },
+    {
+     "c": "Huawei Cloud",
+     "a": [
+      "huawei",
+      "хуавей",
+      "хуавей клауд"
+     ],
+     "s": 0.0044,
+     "en": "Huawei Cloud"
+    },
+    {
+     "c": "VK Cloud",
+     "a": [
+      "вк клауд",
+      "mail.ru cloud solutions",
+      "mcs",
+      "вк облако",
+      "mail ru cloud solutions"
+     ],
+     "s": 0.011,
+     "en": "VK Cloud"
+    },
+    {
+     "c": "Selectel",
+     "a": [
+      "селектел"
+     ],
+     "s": 0.0193,
+     "en": "Selectel"
+    },
+    {
+     "c": "Timeweb Cloud",
+     "a": [
+      "таймвеб",
+      "timeweb",
+      "таймвеб клауд",
+      "таймвеб облако"
+     ],
+     "s": 0.011,
+     "en": "Timeweb Cloud"
+    },
+    {
+     "c": "Cloud.ru",
+     "a": [
+      "клауд ру",
+      "sbercloud",
+      "сберклауд",
+      "сбер клауд",
+      "evolution cloud",
+      "cloud ru",
+      "sber cloud"
+     ],
+     "s": 0.011,
+     "en": "Cloud.ru"
+    },
+    {
+     "c": "MTS Cloud",
+     "a": [
+      "мтс клауд",
+      "mws",
+      "мтс облако",
+      "cloud mts",
+      "mts"
+     ],
+     "s": 0.0033,
+     "en": "MTS Cloud"
+    },
+    {
+     "c": "Linode",
+     "a": [
+      "линод",
+      "akamai linode",
+      "akamai cloud"
+     ],
+     "s": 0.0066,
+     "en": "Linode"
+    },
+    {
+     "c": "Vultr",
+     "a": [
+      "вултр",
+      "вулчр"
+     ],
+     "s": 0.0066,
+     "en": "Vultr"
+    },
+    {
+     "c": "Hetzner",
+     "a": [
+      "хетцнер",
+      "хецнер",
+      "hetzner cloud",
+      "хетзнер"
+     ],
+     "s": 0.022,
+     "en": "Hetzner"
+    },
+    {
+     "c": "OVHcloud",
+     "a": [
+      "ovh",
+      "овх",
+      "оvh",
+      "ovh cloud"
+     ],
+     "s": 0.011,
+     "en": "OVHcloud"
+    },
+    {
+     "c": "Scaleway",
+     "a": [
+      "скейлвей",
+      "online.net"
+     ],
+     "s": 0.0033,
+     "en": "Scaleway"
+    },
+    {
+     "c": "UpCloud",
+     "a": [
+      "апклауд",
+      "up cloud"
+     ],
+     "s": 0.0011,
+     "en": "UpCloud"
+    },
+    {
+     "c": "Heroku",
+     "a": [
+      "хероку"
+     ],
+     "s": 0.0138,
+     "en": "Heroku"
+    },
+    {
+     "c": "Rackspace",
+     "a": [
+      "рэкспейс",
+      "рекспейс"
+     ],
+     "s": 0.0033,
+     "en": "Rackspace"
+    },
+    {
+     "c": "Fly.io",
+     "a": [
+      "fly io",
+      "флай ио",
+      "fliy.io",
+      "flyy.io"
+     ],
+     "s": 0.0055,
+     "en": "Fly.io"
+    },
+    {
+     "c": "Render",
+     "a": [
+      "рендер",
+      "render.com"
+     ],
+     "s": 0.0033,
+     "en": "Render"
+    },
+    {
+     "c": "Vercel",
+     "a": [
+      "версел",
+      "zeit",
+      "now zeit"
+     ],
+     "s": 0.011,
+     "en": "Vercel"
+    },
+    {
+     "c": "Netlify",
+     "a": [
+      "нетлифай",
+      "нетлифи",
+      "netlifiy",
+      "netlifyy"
+     ],
+     "s": 0.0066,
+     "en": "Netlify"
+    },
+    {
+     "c": "Railway",
+     "a": [
+      "рейлвей",
+      "railway.app"
+     ],
+     "s": 0.0033,
+     "en": "Railway"
+    },
+    {
+     "c": "Backblaze",
+     "a": [
+      "backblaze b2",
+      "бэкблейз"
+     ],
+     "s": 0.0022,
+     "en": "Backblaze"
+    },
+    {
+     "c": "Wasabi",
+     "a": [
+      "васаби",
+      "wasabi cloud"
+     ],
+     "s": 0.0011,
+     "en": "Wasabi"
+    },
+    {
+     "c": "Equinix Metal",
+     "a": [
+      "packet",
+      "equinix",
+      "пакет"
+     ],
+     "s": 0.00055,
+     "en": "Equinix Metal"
+    },
+    {
+     "c": "Contabo",
+     "a": [
+      "контабо"
+     ],
+     "s": 0.0022,
+     "en": "Contabo"
+    },
+    {
+     "c": "Kamatera",
+     "a": [
+      "каматера"
+     ],
+     "s": 0.00044,
+     "en": "Kamatera"
+    },
+    {
+     "c": "Leaseweb",
+     "a": [
+      "лизвеб",
+      "lease web"
+     ],
+     "s": 0.0011,
+     "en": "Leaseweb"
+    },
+    {
+     "c": "IONOS",
+     "a": [
+      "ионос",
+      "1&1",
+      "1and1",
+      "1 and 1"
+     ],
+     "s": 0.0022,
+     "en": "IONOS"
+    },
+    {
+     "c": "Exoscale",
+     "a": [
+      "эксоскейл"
+     ],
+     "s": 0.00033,
+     "en": "Exoscale"
+    },
+    {
+     "c": "Open Telekom Cloud",
+     "a": [
+      "otc",
+      "телеком облако",
+      "deutsche telekom cloud"
+     ],
+     "s": 0.00044,
+     "en": "Open Telekom Cloud"
+    },
+    {
+     "c": "CloudSigma",
+     "a": [
+      "клаудсигма"
+     ],
+     "s": 0.00022,
+     "en": "CloudSigma"
+    },
+    {
+     "c": "Civo",
+     "a": [
+      "сиво"
+     ],
+     "s": 0.00044,
+     "en": "Civo"
+    },
+    {
+     "c": "Koyeb",
+     "a": [
+      "койеб",
+      "koeb"
+     ],
+     "s": 0.00022,
+     "en": "Koyeb"
+    },
+    {
+     "c": "CoreWeave",
+     "a": [
+      "корвив",
+      "core weave"
+     ],
+     "s": 0.00165,
+     "en": "CoreWeave"
+    },
+    {
+     "c": "RunPod",
+     "a": [
+      "ранпод",
+      "run pod"
+     ],
+     "s": 0.0011,
+     "en": "RunPod"
+    },
+    {
+     "c": "Naver Cloud",
+     "a": [
+      "naver",
+      "навер"
+     ],
+     "s": 0.0011,
+     "en": "Naver Cloud"
+    },
+    {
+     "c": "NHN Cloud",
+     "a": [
+      "nhn",
+      "эн эйч эн"
+     ],
+     "s": 0.00044,
+     "en": "NHN Cloud"
+    },
+    {
+     "c": "Baidu AI Cloud",
+     "a": [
+      "baidu",
+      "байду",
+      "baidu cloud"
+     ],
+     "s": 0.0022,
+     "en": "Baidu AI Cloud"
+    },
+    {
+     "c": "JD Cloud",
+     "a": [
+      "jd",
+      "jd.com cloud"
+     ],
+     "s": 0.00055,
+     "en": "JD Cloud"
+    },
+    {
+     "c": "Kingsoft Cloud",
+     "a": [
+      "kingsoft",
+      "кингсофт"
+     ],
+     "s": 0.00044,
+     "en": "Kingsoft Cloud"
+    },
+    {
+     "c": "Sakura Internet",
+     "a": [
+      "sakura",
+      "сакура",
+      "sakura cloud"
+     ],
+     "s": 0.00044,
+     "en": "Sakura Internet"
+    },
+    {
+     "c": "Gcore",
+     "a": [
+      "gcore labs",
+      "джикор"
+     ],
+     "s": 0.00066,
+     "en": "Gcore"
+    },
+    {
+     "c": "Beget",
+     "a": [
+      "бегет"
+     ],
+     "s": 0.0044,
+     "en": "Beget"
+    },
+    {
+     "c": "Reg.ru",
+     "a": [
+      "reg.ru cloud",
+      "регру",
+      "рег ру",
+      "reg ru"
+     ],
+     "s": 0.0066,
+     "en": "Reg.ru"
+    },
+    {
+     "c": "Ростелеком Облако",
+     "a": [
+      "rostelecom cloud",
+      "ростелеком",
+      "rt cloud",
+      "rostelecom",
+      "rostelekom oblako"
+     ],
+     "s": 0.0011,
+     "en": "Rostelecom Cloud"
+    },
+    {
+     "c": "Aruba Cloud",
+     "a": [
+      "aruba",
+      "аруба"
+     ],
+     "s": 0.00033,
+     "en": "Aruba Cloud"
+    },
+    {
+     "c": "Joyent",
+     "a": [
+      "джойент",
+      "samsung cloud",
+      "triton",
+      "joent"
+     ],
+     "s": 0.00121,
+     "en": "Joyent"
+    },
+    {
+     "c": "Engine Yard",
+     "a": [
+      "энджин ярд",
+      "engineyard",
+      "engine iard"
+     ],
+     "s": 0.00033,
+     "en": "Engine Yard"
+    },
+    {
+     "c": "Lambda Labs",
+     "a": [
+      "lambda cloud",
+      "лямбда лабс"
+     ],
+     "s": 0.0011,
+     "en": "Lambda Labs"
+    }
+   ],
+   "reject": [
+    "облако",
+    "hosting",
+    "kubernetes",
+    "docker",
+    "terraform",
+    "github",
+    "icloud",
+    "google drive",
+    "cloud"
+   ],
+   "golden": {
+    "c": "Joyent",
+    "why": "Samsung купила её 15 июня 2016 года, публичное облако Triton закрыли в ноябре 2019 года, а сейчас Joyent внутреннее подразделение Samsung и облачных услуг больше не продаёт"
+   },
+   "judgeHint": "Засчитывать компании, которые сдают в аренду облачную инфраструктуру или платформу: AWS, Azure, Google Cloud, Yandex Cloud, DigitalOcean, Hetzner, облака из России, Китая и других стран, а также PaaS-хостинги (Heroku, Vercel) и бывшие провайдеры (Joyent, Rackspace). Название компании и название её облака считаются одним ответом. Инструменты (Kubernetes, Docker, Terraform), личные хранилища файлов (Google Drive, iCloud) и хостинг кода (GitHub) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "облако": "нужно назвать конкретного провайдера",
+    "hosting": "нужно назвать конкретного облачного провайдера",
+    "kubernetes": "это платформа оркестрации, а не облачный провайдер",
+    "docker": "это инструмент контейнеризации, а не облачный провайдер",
+    "terraform": "это инструмент описания инфраструктуры, а не облачный провайдер",
+    "github": "это хостинг кода, а не облачный провайдер",
+    "icloud": "это личное хранилище Apple, а не облачный провайдер для разработки",
+    "google drive": "это хранилище файлов, а не облачный провайдер"
+   },
+   "en": {
+    "text": "Name a cloud provider",
+    "note": "Like AWS; any country",
+    "hint": "Count companies that rent out cloud infrastructure or a platform: AWS, Azure, Google Cloud, Yandex Cloud, DigitalOcean, Hetzner, clouds from Russia, China and other countries, as well as PaaS hosts (Heroku, Vercel) and former providers (Joyent, Rackspace). A company name and the name of its cloud are one answer. Tools (Kubernetes, Docker, Terraform), personal file storage (Google Drive, iCloud) and code hosting (GitHub) do not count. Russian and English names count the same.",
+    "golden": "Samsung acquired it on 15 June 2016, its Triton public cloud closed in November 2019, and today Joyent is an internal organisation of Samsung that no longer sells cloud services",
+    "rejectWhy": {
+     "cloud": "name a specific provider",
+     "hosting": "name a specific cloud provider",
+     "kubernetes": "an orchestration platform, not a cloud provider",
+     "docker": "a containerisation tool, not a cloud provider",
+     "terraform": "an infrastructure-as-code tool, not a cloud provider",
+     "github": "code hosting, not a cloud provider",
+     "icloud": "Apple personal storage, not a cloud provider for development",
+     "google drive": "file storage, not a cloud provider"
+    }
+   }
+  },
+  {
+   "id": "i19r6",
+   "text": "Назовите одноплатный компьютер или микроконтроллер",
+   "note": "Как Raspberry Pi или Arduino",
+   "strip": [
+    "плата",
+    "одноплатный компьютер",
+    "микроконтроллер",
+    "одноплатник",
+    "мк",
+    "компьютер",
+    "board",
+    "single board computer",
+    "microcontroller",
+    "sbc",
+    "mcu",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Raspberry Pi",
+     "a": [
+      "распберри пи",
+      "распберри",
+      "малина",
+      "rpi",
+      "raspberry",
+      "распберри пай",
+      "raspberry pi 4",
+      "raspberry pi 5",
+      "pi",
+      "raspberriy pi",
+      "raspberryy pi"
+     ],
+     "s": 0.3,
+     "en": "Raspberry Pi"
+    },
+    {
+     "c": "Arduino",
+     "a": [
+      "ардуино",
+      "ардуина",
+      "arduino uno",
+      "ардуино уно",
+      "arduino nano",
+      "arduino mega",
+      "arduino due"
+     ],
+     "s": 0.14,
+     "en": "Arduino"
+    },
+    {
+     "c": "ESP32",
+     "a": [
+      "есп32",
+      "esp 32",
+      "есп 32"
+     ],
+     "s": 0.05,
+     "en": "ESP32"
+    },
+    {
+     "c": "ESP8266",
+     "a": [
+      "есп8266",
+      "esp 8266",
+      "esp-01",
+      "есп 8266",
+      "nodemcu",
+      "нодмсу"
+     ],
+     "s": 0.025,
+     "en": "ESP8266"
+    },
+    {
+     "c": "Raspberry Pi Pico",
+     "a": [
+      "pico",
+      "пико",
+      "rp2040",
+      "rp2350",
+      "raspberry pico",
+      "pi pico",
+      "pico w",
+      "raspberriy pi pico",
+      "raspberryy pi pico"
+     ],
+     "s": 0.0225,
+     "en": "Raspberry Pi Pico"
+    },
+    {
+     "c": "STM32",
+     "a": [
+      "стм32",
+      "stm 32",
+      "stm",
+      "stm32 nucleo",
+      "nucleo",
+      "блю пилл",
+      "blue pill",
+      "bluepill"
+     ],
+     "s": 0.03,
+     "en": "STM32"
+    },
+    {
+     "c": "BeagleBone",
+     "a": [
+      "beaglebone black",
+      "бигл бон",
+      "beagleboard",
+      "бигл борд",
+      "бигл",
+      "beagle bone"
+     ],
+     "s": 0.0075,
+     "en": "BeagleBone"
+    },
+    {
+     "c": "Orange Pi",
+     "a": [
+      "оранж пи",
+      "оранжевый пи",
+      "orange pi zero"
+     ],
+     "s": 0.006,
+     "en": "Orange Pi"
+    },
+    {
+     "c": "Banana Pi",
+     "a": [
+      "банана пи",
+      "banana pi m1",
+      "bananapi"
+     ],
+     "s": 0.004,
+     "en": "Banana Pi"
+    },
+    {
+     "c": "NVIDIA Jetson",
+     "a": [
+      "jetson",
+      "джетсон",
+      "jetson nano",
+      "nvidia jetson nano",
+      "jetson orin"
+     ],
+     "s": 0.015,
+     "en": "NVIDIA Jetson"
+    },
+    {
+     "c": "micro:bit",
+     "a": [
+      "микробит",
+      "bbc micro:bit",
+      "micro bit"
+     ],
+     "s": 0.01,
+     "en": "micro:bit"
+    },
+    {
+     "c": "Teensy",
+     "a": [
+      "тинси",
+      "teensy 4.0",
+      "teensy 3.2",
+      "teensiy",
+      "teensyy"
+     ],
+     "s": 0.006,
+     "en": "Teensy"
+    },
+    {
+     "c": "ATmega328",
+     "a": [
+      "atmega328p",
+      "атмега",
+      "atmega",
+      "атмега328",
+      "atmega 328"
+     ],
+     "s": 0.0075,
+     "en": "ATmega328"
+    },
+    {
+     "c": "ATtiny",
+     "a": [
+      "аттини",
+      "attiny85",
+      "attiny13",
+      "attiny45",
+      "attiniy",
+      "attinyy"
+     ],
+     "s": 0.004,
+     "en": "ATtiny"
+    },
+    {
+     "c": "PIC",
+     "a": [
+      "пик",
+      "pic16f84",
+      "microchip pic",
+      "pic микроконтроллер",
+      "pic16",
+      "pic18"
+     ],
+     "s": 0.006,
+     "en": "PIC"
+    },
+    {
+     "c": "Odroid",
+     "a": [
+      "одроид",
+      "odroid xu4",
+      "odroid c2",
+      "odroid-c4"
+     ],
+     "s": 0.002,
+     "en": "Odroid"
+    },
+    {
+     "c": "Pine64",
+     "a": [
+      "пайн64",
+      "pinebook",
+      "rockpro64",
+      "pine a64",
+      "pine64 pinephone"
+     ],
+     "s": 0.0015,
+     "en": "Pine64"
+    },
+    {
+     "c": "Rock Pi",
+     "a": [
+      "рок пи",
+      "rock5",
+      "rock 5",
+      "rock pi 4"
+     ],
+     "s": 0.002,
+     "en": "Rock Pi"
+    },
+    {
+     "c": "Radxa",
+     "a": [
+      "радха",
+      "radxa zero"
+     ],
+     "s": 0.001,
+     "en": "Radxa"
+    },
+    {
+     "c": "Khadas",
+     "a": [
+      "кхадас",
+      "khadas vim",
+      "hadas"
+     ],
+     "s": 0.001,
+     "en": "Khadas"
+    },
+    {
+     "c": "Libre Computer",
+     "a": [
+      "libre computer le potato",
+      "le potato",
+      "потато",
+      "aml-s905x-cc",
+      "libre"
+     ],
+     "s": 0.00075,
+     "en": "Libre Computer"
+    },
+    {
+     "c": "Intel Galileo",
+     "a": [
+      "галилео",
+      "intel galileo gen 2",
+      "galileo",
+      "galileo gen 2"
+     ],
+     "s": 0.0015,
+     "en": "Intel Galileo"
+    },
+    {
+     "c": "Intel Edison",
+     "a": [
+      "эдисон",
+      "edison"
+     ],
+     "s": 0.0015,
+     "en": "Intel Edison"
+    },
+    {
+     "c": "Particle Photon",
+     "a": [
+      "photon",
+      "photon particle",
+      "particle",
+      "particle argon"
+     ],
+     "s": 0.0015,
+     "en": "Particle Photon"
+    },
+    {
+     "c": "Adafruit Feather",
+     "a": [
+      "feather",
+      "адафрут",
+      "feather m0",
+      "adafruit"
+     ],
+     "s": 0.0015,
+     "en": "Adafruit Feather"
+    },
+    {
+     "c": "Digispark",
+     "a": [
+      "диджиспарк",
+      "digispark attiny85"
+     ],
+     "s": 0.0015,
+     "en": "Digispark"
+    },
+    {
+     "c": "Cubieboard",
+     "a": [
+      "кубиборд",
+      "cubietruck",
+      "кубитрак"
+     ],
+     "s": 0.001,
+     "en": "Cubieboard"
+    },
+    {
+     "c": "pcDuino",
+     "a": [
+      "пкдуино",
+      "pc duino"
+     ],
+     "s": 0.0006,
+     "en": "pcDuino"
+    },
+    {
+     "c": "UDOO",
+     "a": [
+      "удуо",
+      "udoo quad",
+      "udoo x86"
+     ],
+     "s": 0.0006,
+     "en": "UDOO"
+    },
+    {
+     "c": "Asus Tinker Board",
+     "a": [
+      "tinker board",
+      "tinkerboard",
+      "asus tinker",
+      "тинкер борд"
+     ],
+     "s": 0.00125,
+     "en": "Asus Tinker Board"
+    },
+    {
+     "c": "LattePanda",
+     "a": [
+      "латте панда",
+      "lattepanda delta",
+      "lattepanda alpha",
+      "latte panda"
+     ],
+     "s": 0.00125,
+     "en": "LattePanda"
+    },
+    {
+     "c": "Onion Omega",
+     "a": [
+      "omega2",
+      "onion omega2",
+      "омега",
+      "omega 2"
+     ],
+     "s": 0.0004,
+     "en": "Onion Omega"
+    },
+    {
+     "c": "Wemos D1",
+     "a": [
+      "wemos",
+      "вемос",
+      "d1 mini",
+      "wemos d1 mini"
+     ],
+     "s": 0.004,
+     "en": "Wemos D1"
+    },
+    {
+     "c": "MSP430",
+     "a": [
+      "мсп430",
+      "ti msp430",
+      "msp430 launchpad",
+      "launchpad",
+      "msp 430"
+     ],
+     "s": 0.003,
+     "en": "MSP430"
+    },
+    {
+     "c": "Cortex-M",
+     "a": [
+      "кортекс м",
+      "cortex-m0",
+      "cortex-m3",
+      "cortex-m4",
+      "arm cortex-m"
+     ],
+     "s": 0.006,
+     "en": "Cortex-M"
+    },
+    {
+     "c": "nRF52",
+     "a": [
+      "nrf52840",
+      "нрф52",
+      "nrf52832",
+      "nordic nrf52",
+      "nrf",
+      "nrf51",
+      "nordic"
+     ],
+     "s": 0.006,
+     "en": "nRF52"
+    },
+    {
+     "c": "Pycom",
+     "a": [
+      "пайком",
+      "lopy",
+      "pycom lopy",
+      "fipy"
+     ],
+     "s": 0.0004,
+     "en": "Pycom"
+    },
+    {
+     "c": "Seeeduino",
+     "a": [
+      "сидуино",
+      "seeed",
+      "seeeduino xiao",
+      "xiao",
+      "seeed studio xiao"
+     ],
+     "s": 0.002,
+     "en": "Seeeduino"
+    },
+    {
+     "c": "Netduino",
+     "a": [
+      "нетдуино"
+     ],
+     "s": 0.0006,
+     "en": "Netduino"
+    },
+    {
+     "c": "Parallax Propeller",
+     "a": [
+      "propeller",
+      "пропеллер",
+      "parallax",
+      "parallax propeller p8x32"
+     ],
+     "s": 0.001,
+     "en": "Parallax Propeller"
+    },
+    {
+     "c": "BASIC Stamp",
+     "a": [
+      "бейсик стамп",
+      "parallax basic stamp",
+      "stamp"
+     ],
+     "s": 0.001,
+     "en": "BASIC Stamp"
+    },
+    {
+     "c": "8051",
+     "a": [
+      "8051 микроконтроллер",
+      "intel 8051",
+      "mcs-51",
+      "ас 8051"
+     ],
+     "s": 0.0075,
+     "en": "8051"
+    },
+    {
+     "c": "AVR",
+     "a": [
+      "авр",
+      "atmel avr",
+      "avr микроконтроллер",
+      "avr mcu"
+     ],
+     "s": 0.0011,
+     "en": "AVR"
+    },
+    {
+     "c": "Espruino",
+     "a": [
+      "еспрюино",
+      "espruino pico"
+     ],
+     "s": 0.0003,
+     "en": "Espruino"
+    },
+    {
+     "c": "TI LaunchPad",
+     "a": [
+      "texas instruments launchpad",
+      "tm4c123",
+      "tiva c",
+      "tiva",
+      "стеллярис",
+      "stellaris"
+     ],
+     "s": 0.001,
+     "en": "TI LaunchPad"
+    },
+    {
+     "c": "Arduino Leonardo",
+     "a": [
+      "леонардо",
+      "arduino pro micro",
+      "pro micro"
+     ],
+     "s": 0.002,
+     "en": "Arduino Leonardo"
+    },
+    {
+     "c": "Raspberry Pi Zero",
+     "a": [
+      "pi zero",
+      "zero w",
+      "пи зеро",
+      "pi zero w",
+      "pi zero 2",
+      "raspberriy pi zero",
+      "raspberryy pi zero"
+     ],
+     "s": 0.004,
+     "en": "Raspberry Pi Zero"
+    },
+    {
+     "c": "OLinuXino",
+     "a": [
+      "олинуксино",
+      "olimex",
+      "a20-olinuxino"
+     ],
+     "s": 0.00075,
+     "en": "OLinuXino"
+    },
+    {
+     "c": "Parallella",
+     "a": [
+      "параллелла",
+      "adapteva parallella",
+      "epiphany"
+     ],
+     "s": 0.0004,
+     "en": "Parallella"
+    },
+    {
+     "c": "Lichee Pi",
+     "a": [
+      "licheepi",
+      "личи пи",
+      "sipeed lichee",
+      "lichee pi zero",
+      "licheepi nano"
+     ],
+     "s": 0.0006,
+     "en": "Lichee Pi"
+    },
+    {
+     "c": "Milk-V",
+     "a": [
+      "милк в",
+      "milkv duo",
+      "milk-v duo",
+      "milk-v mars"
+     ],
+     "s": 0.00075,
+     "en": "Milk-V"
+    },
+    {
+     "c": "Sipeed Maix",
+     "a": [
+      "maix",
+      "maixduino",
+      "k210",
+      "kendryte k210",
+      "sipeed"
+     ],
+     "s": 0.0006,
+     "en": "Sipeed Maix"
+    },
+    {
+     "c": "Arduino Nano 33",
+     "a": [
+      "nano 33 ble",
+      "nano 33 iot",
+      "nano 33"
+     ],
+     "s": 0.001,
+     "en": "Arduino Nano 33"
+    },
+    {
+     "c": "Arduino Portenta",
+     "a": [
+      "portenta",
+      "портента",
+      "portenta h7"
+     ],
+     "s": 0.0004,
+     "en": "Arduino Portenta"
+    },
+    {
+     "c": "VisionFive",
+     "a": [
+      "visionfive 2",
+      "starfive",
+      "visionfive2",
+      "starfive visionfive"
+     ],
+     "s": 0.0004,
+     "en": "VisionFive"
+    },
+    {
+     "c": "Zilog Z8",
+     "a": [
+      "z8",
+      "зилог",
+      "zilog z8 encore"
+     ],
+     "s": 0.00015,
+     "en": "Zilog Z8"
+    },
+    {
+     "c": "Renesas RX",
+     "a": [
+      "renesas",
+      "ренесас",
+      "rx microcontroller",
+      "rl78",
+      "renesas rl78"
+     ],
+     "s": 0.001,
+     "en": "Renesas RX"
+    },
+    {
+     "c": "Cypress PSoC",
+     "a": [
+      "psoc",
+      "псок",
+      "psoc 4",
+      "psoc 5"
+     ],
+     "s": 0.0015,
+     "en": "Cypress PSoC"
+    },
+    {
+     "c": "Microchip SAMD21",
+     "a": [
+      "samd21",
+      "самд21",
+      "atsamd21",
+      "arduino zero",
+      "samd51"
+     ],
+     "s": 0.0015,
+     "en": "Microchip SAMD21"
+    },
+    {
+     "c": "HiFive1",
+     "a": [
+      "hifive",
+      "хайфайв",
+      "sifive hifive",
+      "hifive unleashed",
+      "sifive"
+     ],
+     "s": 0.0006,
+     "en": "HiFive1"
+    },
+    {
+     "c": "Pine Ox64",
+     "a": [
+      "ox64"
+     ],
+     "s": 0.0002,
+     "en": "Pine Ox64"
+    }
+   ],
+   "reject": [
+    "пк",
+    "ноутбук",
+    "смартфон",
+    "intel",
+    "fpga",
+    "плата",
+    "микроконтроллер",
+    "одноплатник",
+    "pc",
+    "laptop",
+    "smartphone",
+    "board",
+    "microcontroller",
+    "sbc"
+   ],
+   "golden": {
+    "c": "AVR",
+    "why": "архитектуру придумали два студента Норвежского института технологии, Альф-Эгиль Боген и Вегард Воллан; Atmel говорит, что AVR ничего не означает, но принято считать, что это Alf and Vegard's RISC processor"
+   },
+   "judgeHint": "Засчитывать одноплатные компьютеры и микроконтроллеры (чипы и платы на них): Raspberry Pi, Arduino, ESP32, STM32, BeagleBone, Jetson, ATmega, PIC, 8051. Конкретные модели платы (Arduino Uno, Raspberry Pi 4) считаются тем же ответом, что и семейство, если для них нет отдельного названия в списке. Названия производителей, FPGA, обычные ПК и смартфоны не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "пк": "это обычный компьютер, а не одноплатный компьютер или микроконтроллер",
+    "ноутбук": "это обычный компьютер, а не одноплатный компьютер или микроконтроллер",
+    "смартфон": "это не одноплатный компьютер и не микроконтроллер",
+    "intel": "это производитель, а не плата или микроконтроллер",
+    "fpga": "это программируемая логика, а не микроконтроллер",
+    "плата": "нужно назвать конкретную плату",
+    "микроконтроллер": "нужно назвать конкретный микроконтроллер или плату",
+    "одноплатник": "нужно назвать конкретную плату"
+   },
+   "en": {
+    "text": "Name a single-board computer or microcontroller",
+    "note": "Like Raspberry Pi or Arduino",
+    "hint": "Count single-board computers and microcontrollers (chips and boards built on them): Raspberry Pi, Arduino, ESP32, STM32, BeagleBone, Jetson, ATmega, PIC, 8051. Specific models (Arduino Uno, Raspberry Pi 4) count as the same answer as their family unless the list gives them a separate name. Manufacturer names, FPGAs, ordinary PCs and smartphones do not count. Russian and English names count the same.",
+    "golden": "the architecture was conceived by two students of the Norwegian Institute of Technology, Alf-Egil Bogen and Vegard Wollan; Atmel says AVR stands for nothing in particular, but it is commonly accepted to mean Alf and Vegard's RISC processor",
+    "rejectWhy": {
+     "pc": "an ordinary computer, not a single-board computer or microcontroller",
+     "laptop": "an ordinary computer, not a single-board computer or microcontroller",
+     "smartphone": "neither a single-board computer nor a microcontroller",
+     "intel": "a maker, not a board or microcontroller",
+     "fpga": "programmable logic, not a microcontroller",
+     "board": "name a specific board",
+     "microcontroller": "name a specific microcontroller or board",
+     "sbc": "name a specific board"
+    }
+   }
+  },
+  {
+   "id": "i19r7",
+   "text": "Назовите известный интернет-мем",
+   "note": "Мем с названием, как рикролл",
+   "strip": [
+    "мем",
+    "интернет мем",
+    "интернет-мем",
+    "известный мем",
+    "meme",
+    "internet meme",
+    "famous meme",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Rickroll",
+     "a": [
+      "рикролл",
+      "рик ролл",
+      "never gonna give you up",
+      "рикролить",
+      "рикролинг",
+      "rick roll",
+      "rickrolling",
+      "рик эстли",
+      "rick astley"
+     ],
+     "s": 0.28,
+     "en": "Rickroll"
+    },
+    {
+     "c": "Doge",
+     "a": [
+      "доге",
+      "додж",
+      "much wow",
+      "такой вау",
+      "шиба ину",
+      "shiba inu",
+      "wow such doge",
+      "such wow"
+     ],
+     "s": 0.0504,
+     "en": "Doge"
+    },
+    {
+     "c": "Nyan Cat",
+     "a": [
+      "нян кэт",
+      "нян кет",
+      "нян кот",
+      "poptart cat",
+      "nyan",
+      "радужный кот",
+      "кот с радугой",
+      "nian cat"
+     ],
+     "s": 0.042,
+     "en": "Nyan Cat"
+    },
+    {
+     "c": "Trollface",
+     "a": [
+      "троллфейс",
+      "problem",
+      "проблемы",
+      "troll face"
+     ],
+     "s": 0.0294,
+     "en": "Trollface"
+    },
+    {
+     "c": "Pepe the Frog",
+     "a": [
+      "пепе",
+      "пепе лягушка",
+      "жаба пепе",
+      "pepe",
+      "лягушонок пепе",
+      "sad frog",
+      "feels bad man"
+     ],
+     "s": 0.0294,
+     "en": "Pepe the Frog"
+    },
+    {
+     "c": "Distracted Boyfriend",
+     "a": [
+      "неверный парень",
+      "парень оглядывается",
+      "парень смотрит на другую",
+      "distracted boyfriend meme",
+      "парень и девушка"
+     ],
+     "s": 0.021,
+     "en": "Distracted Boyfriend"
+    },
+    {
+     "c": "Grumpy Cat",
+     "a": [
+      "сердитый кот",
+      "грампи кэт",
+      "grumpy",
+      "угрюмый кот",
+      "tardar sauce",
+      "grumpiy cat",
+      "grumpyy cat"
+     ],
+     "s": 0.0168,
+     "en": "Grumpy Cat"
+    },
+    {
+     "c": "Success Kid",
+     "a": [
+      "успешный малыш",
+      "малыш с кулаком",
+      "мальчик с песком",
+      "i hate sandcastles",
+      "sandcastle kid"
+     ],
+     "s": 0.0063,
+     "en": "Success Kid"
+    },
+    {
+     "c": "Bad Luck Brian",
+     "a": [
+      "брайан неудачник",
+      "неудачник брайан",
+      "blb"
+     ],
+     "s": 0.0063,
+     "en": "Bad Luck Brian"
+    },
+    {
+     "c": "Harambe",
+     "a": [
+      "харамбе",
+      "гориллa",
+      "горилла харамбе",
+      "dicks out for harambe"
+     ],
+     "s": 0.0105,
+     "en": "Harambe"
+    },
+    {
+     "c": "Keyboard Cat",
+     "a": [
+      "кот за клавиатурой",
+      "клавиатурный кот",
+      "fatso"
+     ],
+     "s": 0.0063,
+     "en": "Keyboard Cat"
+    },
+    {
+     "c": "Charlie bit my finger",
+     "a": [
+      "чарли укусил за палец",
+      "charlie bit me",
+      "charlie bit miy finger",
+      "charlie bit myy finger"
+     ],
+     "s": 0.0084,
+     "en": "Charlie bit my finger"
+    },
+    {
+     "c": "Dancing Baby",
+     "a": [
+      "танцующий младенец",
+      "baby cha cha",
+      "ооога чака",
+      "oogachaka",
+      "dancing babiy",
+      "dancing babyy"
+     ],
+     "s": 0.00336,
+     "en": "Dancing Baby"
+    },
+    {
+     "c": "Hampster Dance",
+     "a": [
+      "hamster dance",
+      "хомяк танцует",
+      "танцующие хомяки",
+      "танец хомяков",
+      "hampsterdance",
+      "hampton hampster"
+     ],
+     "s": 0.000924,
+     "en": "Hampster Dance"
+    },
+    {
+     "c": "All your base are belong to us",
+     "a": [
+      "all your base",
+      "ayb",
+      "все ваши базы принадлежат нам",
+      "all eur base are belong to us"
+     ],
+     "s": 0.0168,
+     "en": "All your base are belong to us"
+    },
+    {
+     "c": "Lolcat",
+     "a": [
+      "лолкэт",
+      "lolcats",
+      "i can has cheezburger",
+      "i can haz cheezburger",
+      "лолкэты"
+     ],
+     "s": 0.0063,
+     "en": "Lolcat"
+    },
+    {
+     "c": "Chuck Norris facts",
+     "a": [
+      "чак норрис",
+      "факты о чаке норрисе",
+      "chuck norris",
+      "чак норрис факты",
+      "чак норис"
+     ],
+     "s": 0.0168,
+     "en": "Chuck Norris facts"
+    },
+    {
+     "c": "Leeroy Jenkins",
+     "a": [
+      "лирой дженкинс",
+      "лерой дженкинс",
+      "leroy jenkins",
+      "лирой"
+     ],
+     "s": 0.0147,
+     "en": "Leeroy Jenkins"
+    },
+    {
+     "c": "Rage comics",
+     "a": [
+      "рейдж комикс",
+      "rage guy",
+      "фуу",
+      "комиксы ярости",
+      "rage comic"
+     ],
+     "s": 0.00504,
+     "en": "Rage comics"
+    },
+    {
+     "c": "Forever Alone",
+     "a": [
+      "навсегда один",
+      "форевер элоун"
+     ],
+     "s": 0.00504,
+     "en": "Forever Alone"
+    },
+    {
+     "c": "Philosoraptor",
+     "a": [
+      "философ раптор",
+      "философский динозавр"
+     ],
+     "s": 0.00168,
+     "en": "Philosoraptor"
+    },
+    {
+     "c": "Y U NO",
+     "a": [
+      "y u no guy",
+      "why you no",
+      "почему ты не"
+     ],
+     "s": 0.0042,
+     "en": "Y U NO"
+    },
+    {
+     "c": "Scumbag Steve",
+     "a": [
+      "скамбэг стив",
+      "стив подонок",
+      "scumbag"
+     ],
+     "s": 0.00252,
+     "en": "Scumbag Steve"
+    },
+    {
+     "c": "Good Guy Greg",
+     "a": [
+      "хороший парень грег",
+      "гуд гай грег"
+     ],
+     "s": 0.00168,
+     "en": "Good Guy Greg"
+    },
+    {
+     "c": "Overly Attached Girlfriend",
+     "a": [
+      "чрезмерно привязанная девушка",
+      "подруга-преследовательница",
+      "oag",
+      "creepy girlfriend",
+      "overliy attached girlfriend",
+      "overlyy attached girlfriend"
+     ],
+     "s": 0.0042,
+     "en": "Overly Attached Girlfriend"
+    },
+    {
+     "c": "Ermahgerd",
+     "a": [
+      "эрмагерд",
+      "ermagerd",
+      "ermahgerd berks"
+     ],
+     "s": 0.00168,
+     "en": "Ermahgerd"
+    },
+    {
+     "c": "Planking",
+     "a": [
+      "планкинг"
+     ],
+     "s": 0.00126,
+     "en": "Planking"
+    },
+    {
+     "c": "Harlem Shake",
+     "a": [
+      "гарлем шейк",
+      "харлем шейк"
+     ],
+     "s": 0.0084,
+     "en": "Harlem Shake"
+    },
+    {
+     "c": "Ice Bucket Challenge",
+     "a": [
+      "ice bucket",
+      "ведро воды",
+      "обливание ледяной водой",
+      "айс бакет челлендж",
+      "ведро со льдом"
+     ],
+     "s": 0.0105,
+     "en": "Ice Bucket Challenge"
+    },
+    {
+     "c": "Salt Bae",
+     "a": [
+      "солт бэй",
+      "солт бей",
+      "турецкий повар",
+      "nusret"
+     ],
+     "s": 0.0063,
+     "en": "Salt Bae"
+    },
+    {
+     "c": "Woman Yelling at a Cat",
+     "a": [
+      "женщина кричит на кота",
+      "кот за столом",
+      "кот и женщина",
+      "woman yelling at cat",
+      "кот за столом с салатом",
+      "smudge the cat",
+      "woman elling at a cat"
+     ],
+     "s": 0.0126,
+     "en": "Woman Yelling at a Cat"
+    },
+    {
+     "c": "Drake Hotline Bling",
+     "a": [
+      "дрейк",
+      "drake meme",
+      "дрейк мем",
+      "drake",
+      "дрейк одобряет",
+      "drake approves"
+     ],
+     "s": 0.0168,
+     "en": "Drake Hotline Bling"
+    },
+    {
+     "c": "Two Buttons",
+     "a": [
+      "две кнопки",
+      "two buttons meme",
+      "потеющий парень",
+      "daily struggle"
+     ],
+     "s": 0.0042,
+     "en": "Two Buttons"
+    },
+    {
+     "c": "Change My Mind",
+     "a": [
+      "переубедите меня",
+      "стивен краудер",
+      "steven crowder",
+      "change miy mind",
+      "change myy mind"
+     ],
+     "s": 0.0063,
+     "en": "Change My Mind"
+    },
+    {
+     "c": "This Is Fine",
+     "a": [
+      "всё нормально",
+      "собака в огне",
+      "собака в горящей комнате",
+      "это нормально",
+      "dog in fire",
+      "fine dog"
+     ],
+     "s": 0.0294,
+     "en": "This Is Fine"
+    },
+    {
+     "c": "Surprised Pikachu",
+     "a": [
+      "удивлённый пикачу",
+      "шокированный пикачу",
+      "shocked pikachu"
+     ],
+     "s": 0.0147,
+     "en": "Surprised Pikachu"
+    },
+    {
+     "c": "Stonks",
+     "a": [
+      "стонкс",
+      "stonks meme",
+      "не стоит",
+      "stonks guy"
+     ],
+     "s": 0.0084,
+     "en": "Stonks"
+    },
+    {
+     "c": "Wojak",
+     "a": [
+      "воджак",
+      "вояк",
+      "wojack",
+      "бумер",
+      "doomer",
+      "фил",
+      "feels guy"
+     ],
+     "s": 0.0105,
+     "en": "Wojak"
+    },
+    {
+     "c": "Gigachad",
+     "a": [
+      "гигачад",
+      "giga chad",
+      "чад",
+      "chad"
+     ],
+     "s": 0.0126,
+     "en": "Gigachad"
+    },
+    {
+     "c": "Big Chungus",
+     "a": [
+      "чунгус",
+      "биг чунгус",
+      "chungus"
+     ],
+     "s": 0.0042,
+     "en": "Big Chungus"
+    },
+    {
+     "c": "Ugandan Knuckles",
+     "a": [
+      "уганда наклз",
+      "угандийский наклз",
+      "do you know the way",
+      "знаешь дорогу",
+      "do you know da wae"
+     ],
+     "s": 0.00252,
+     "en": "Ugandan Knuckles"
+    },
+    {
+     "c": "Bongo Cat",
+     "a": [
+      "бонго кэт",
+      "бонго кот"
+     ],
+     "s": 0.00336,
+     "en": "Bongo Cat"
+    },
+    {
+     "c": "Crying Jordan",
+     "a": [
+      "плачущий джордан",
+      "джордан плачет",
+      "crying michael jordan"
+     ],
+     "s": 0.00252,
+     "en": "Crying Jordan"
+    },
+    {
+     "c": "Kermit Sipping Tea",
+     "a": [
+      "кермит",
+      "but that's none of my business",
+      "лягушонок кермит чай",
+      "kermit tea",
+      "kermit"
+     ],
+     "s": 0.0042,
+     "en": "But That's None of My Business"
+    },
+    {
+     "c": "Expanding Brain",
+     "a": [
+      "растущий мозг",
+      "мозг расширяется",
+      "galaxy brain",
+      "галактический мозг"
+     ],
+     "s": 0.00504,
+     "en": "Expanding Brain"
+    },
+    {
+     "c": "Disaster Girl",
+     "a": [
+      "девочка и пожар",
+      "девочка на фоне пожара",
+      "злая девочка"
+     ],
+     "s": 0.00504,
+     "en": "Disaster Girl"
+    },
+    {
+     "c": "Condescending Wonka",
+     "a": [
+      "снисходительный вонка",
+      "вилли вонка",
+      "wonka",
+      "creepy wonka"
+     ],
+     "s": 0.00252,
+     "en": "Condescending Wonka"
+    },
+    {
+     "c": "Roll Safe",
+     "a": [
+      "ролл сейф",
+      "умный парень на кровати",
+      "роллсейф",
+      "think about it"
+     ],
+     "s": 0.00252,
+     "en": "Roll Safe"
+    },
+    {
+     "c": "Ancient Aliens Guy",
+     "a": [
+      "древние пришельцы",
+      "ancient aliens",
+      "джорджо цоукалос",
+      "giorgio tsoukalos"
+     ],
+     "s": 0.00336,
+     "en": "Ancient Aliens Guy"
+    },
+    {
+     "c": "Mocking SpongeBob",
+     "a": [
+      "издевающийся губка боб",
+      "губка боб курица",
+      "спанч боб",
+      "spongebob",
+      "spongebob meme",
+      "mocking spongebob meme"
+     ],
+     "s": 0.00504,
+     "en": "Mocking SpongeBob"
+    },
+    {
+     "c": "Leonardo DiCaprio Pointing",
+     "a": [
+      "ди каприо показывает",
+      "ди каприо с бокалом",
+      "ди каприо тычет",
+      "dicaprio pointing",
+      "django dicaprio pointing"
+     ],
+     "s": 0.00504,
+     "en": "Leonardo DiCaprio Pointing"
+    },
+    {
+     "c": "Is This a Pigeon",
+     "a": [
+      "это голубь",
+      "бабочка и голубь",
+      "is this a pigeon meme",
+      "pigeon meme",
+      "butterfly meme"
+     ],
+     "s": 0.00336,
+     "en": "Is This a Pigeon"
+    },
+    {
+     "c": "Hide the Pain Harold",
+     "a": [
+      "гарольд скрывающий боль",
+      "гарольд",
+      "harold",
+      "pain harold"
+     ],
+     "s": 0.0105,
+     "en": "Hide the Pain Harold"
+    },
+    {
+     "c": "First World Problems",
+     "a": [
+      "проблемы первого мира",
+      "fwp"
+     ],
+     "s": 0.00168,
+     "en": "First World Problems"
+    },
+    {
+     "c": "Spider-Man Pointing at Spider-Man",
+     "a": [
+      "человек паук указывает на человека паука",
+      "spider man pointing",
+      "два человека паука",
+      "spiderman meme",
+      "spiderman pointing"
+     ],
+     "s": 0.0084,
+     "en": "Spider-Man Pointing at Spider-Man"
+    },
+    {
+     "c": "Numa Numa",
+     "a": [
+      "нума нума",
+      "dragostea din tei",
+      "драгостя дин тей",
+      "o-zone",
+      "numa numa dance"
+     ],
+     "s": 0.00504,
+     "en": "Numa Numa"
+    },
+    {
+     "c": "Badger Badger Badger",
+     "a": [
+      "бейджер бейджер",
+      "badger badger",
+      "барсуки",
+      "барсук барсук барсук",
+      "mushroom mushroom",
+      "badgers"
+     ],
+     "s": 0.00126,
+     "en": "Badger Badger Badger"
+    },
+    {
+     "c": "Star Wars Kid",
+     "a": [
+      "мальчик джедай",
+      "парень со световым мечом",
+      "джедай мальчик",
+      "ghyslain raza"
+     ],
+     "s": 0.00504,
+     "en": "Star Wars Kid"
+    },
+    {
+     "c": "Leave Britney Alone",
+     "a": [
+      "оставьте бритни в покое",
+      "оставьте бритни"
+     ],
+     "s": 0.00252,
+     "en": "Leave Britney Alone"
+    },
+    {
+     "c": "Double Rainbow",
+     "a": [
+      "двойная радуга",
+      "what does it mean",
+      "double rainbow guy"
+     ],
+     "s": 0.00504,
+     "en": "Double Rainbow"
+    },
+    {
+     "c": "Dramatic Chipmunk",
+     "a": [
+      "драматический бурундук",
+      "dramatic look",
+      "драматический суслик",
+      "суслик",
+      "dramatic gopher",
+      "dramatic prairie dog"
+     ],
+     "s": 0.00504,
+     "en": "Dramatic Chipmunk"
+    },
+    {
+     "c": "Epic Sax Guy",
+     "a": [
+      "эпичный саксофонист",
+      "сакс гай",
+      "sergey stepanov",
+      "эпик сакс гай",
+      "epic sax",
+      "sax guy"
+     ],
+     "s": 0.00336,
+     "en": "Epic Sax Guy"
+    },
+    {
+     "c": "Peanut Butter Jelly Time",
+     "a": [
+      "банан танцует",
+      "танцующий банан",
+      "банан",
+      "dancing banana",
+      "peanut butter jelliy time",
+      "peanut butter jellyy time"
+     ],
+     "s": 0.00252,
+     "en": "Peanut Butter Jelly Time"
+    },
+    {
+     "c": "Charlie the Unicorn",
+     "a": [
+      "чарли единорог",
+      "чарли и единорог",
+      "candy mountain"
+     ],
+     "s": 0.00252,
+     "en": "Charlie the Unicorn"
+    },
+    {
+     "c": "Zalgo",
+     "a": [
+      "залго",
+      "zalgo text",
+      "зальго"
+     ],
+     "s": 0.00126,
+     "en": "Zalgo"
+    },
+    {
+     "c": "Превед медвед",
+     "a": [
+      "превед",
+      "медвед",
+      "привет медвед",
+      "олбанский",
+      "preved medved",
+      "preved"
+     ],
+     "s": 0.0126,
+     "en": "Preved Medved"
+    },
+    {
+     "c": "Упячка",
+     "a": [
+      "упячка.ру",
+      "upyachka",
+      "upiachka"
+     ],
+     "s": 0.00252,
+     "en": "Upyachka"
+    },
+    {
+     "c": "Bernie Mittens",
+     "a": [
+      "берни с варежками",
+      "bernie sanders mittens",
+      "berni mittens",
+      "bernie sanders meme",
+      "берни сандерс"
+     ],
+     "s": 0.00504,
+     "en": "Bernie Mittens"
+    },
+    {
+     "c": "Tuxedo Winnie the Pooh",
+     "a": [
+      "винни пух во фраке",
+      "фраковый винни",
+      "винни пух",
+      "винни пух мем",
+      "tuxedo pooh",
+      "winnie the pooh meme"
+     ],
+     "s": 0.00504,
+     "en": "Tuxedo Winnie the Pooh"
+    },
+    {
+     "c": "Arthur's Fist",
+     "a": [
+      "кулак артура",
+      "сжатый кулак артура",
+      "arthur fist",
+      "кулак",
+      "arthur clenched fist"
+     ],
+     "s": 0.00336,
+     "en": "Arthur's Fist"
+    },
+    {
+     "c": "Boardroom Suggestion",
+     "a": [
+      "предложение на совещании",
+      "окно совещания",
+      "boardroom meeting suggestion"
+     ],
+     "s": 0.00063,
+     "en": "Boardroom Suggestion"
+    },
+    {
+     "c": "Kappa",
+     "a": [
+      "каппа",
+      "kappa emote",
+      "kappa twitch"
+     ],
+     "s": 0.00168,
+     "en": "Kappa"
+    },
+    {
+     "c": "Cheems",
+     "a": [
+      "чимс",
+      "бонк",
+      "bonk",
+      "купи собаке"
+     ],
+     "s": 0.00252,
+     "en": "Cheems"
+    },
+    {
+     "c": "Shrek is love",
+     "a": [
+      "шрек это любовь",
+      "shrek is life",
+      "шрек это жизнь",
+      "шрек",
+      "shrek"
+     ],
+     "s": 0.00252,
+     "en": "Shrek is love"
+    },
+    {
+     "c": "Trololo",
+     "a": [
+      "трололо мем",
+      "трололо песня",
+      "trololo song",
+      "eduard khil",
+      "эдуард хиль",
+      "мистер трололо",
+      "mr trololo"
+     ],
+     "s": 0.0063,
+     "en": "Trololo"
+    }
+   ],
+   "reject": [
+    "мем",
+    "прикол",
+    "лол",
+    "ржака",
+    "tiktok",
+    "youtube",
+    "котик",
+    "meme",
+    "joke",
+    "lol",
+    "lmao",
+    "cat"
+   ],
+   "golden": {
+    "c": "Hampster Dance",
+    "why": "страницу сделала в августе 1997 года на GeoCities канадская студентка Дейдра Лакарт: она поспорила с сестрой и лучшей подругой, у кого на сайте будет больше посетителей, а название отсылало к её хомяку Хэмптону"
+   },
+   "judgeHint": "Засчитывать мемы с устоявшимся названием: изображения, видео, фразы, танцы и челленджи (рикролл, Doge, Nyan Cat, Distracted Boyfriend, Harlem Shake, Превед медвед). Название мема и имя героя мема (Pepe и Pepe the Frog, Harold и Hide the Pain Harold) считаются одним ответом. Общие слова («мем», «прикол»), платформы (TikTok), интернет-слова без мема («лол») и просто «кот» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "мем": "нужно назвать конкретный мем",
+    "прикол": "нужно назвать конкретный мем",
+    "лол": "это междометие, а не мем с названием",
+    "ржака": "нужно назвать конкретный мем",
+    "tiktok": "это соцсеть, а не мем",
+    "youtube": "это платформа, а не мем",
+    "котик": "нужен мем с названием, а не просто кот"
+   },
+   "en": {
+    "text": "Name a famous internet meme",
+    "note": "A named meme, like Rickroll",
+    "hint": "Count memes with an established name: images, videos, phrases, dances and challenges (Rickroll, Doge, Nyan Cat, Distracted Boyfriend, Harlem Shake, Preved Medved). A meme name and the name of its hero (Pepe and Pepe the Frog, Harold and Hide the Pain Harold) are one answer. General words (meme, joke), platforms (TikTok), internet words without a meme (lol) and just cat do not count. Russian and English names count the same.",
+    "golden": "a Canadian student, Deidre LaCarte, made the page on GeoCities in August 1997 after a bet with her sister and best friend over who could get the most web traffic; the name nodded to her pet hamster, Hampton",
+    "rejectWhy": {
+     "meme": "name a specific meme",
+     "joke": "name a specific meme",
+     "lol": "an interjection, not a named meme",
+     "lmao": "name a specific meme",
+     "tiktok": "a social network, not a meme",
+     "youtube": "a platform, not a meme",
+     "cat": "a named meme is needed, not just a cat"
+    }
+   }
+  }
+ ],
+ "common": []
+}

@@ -1,0 +1,5438 @@
+{
+ "day": 22,
+ "rare": [
+  {
+   "id": "i22r1",
+   "text": "Назовите облачное хранилище или файлообменник",
+   "note": "Как Dropbox; любой эпохи",
+   "strip": [
+    "сервис",
+    "облако",
+    "облачное хранилище",
+    "хранилище",
+    "файлообменник",
+    "файлообменный сервис",
+    "service",
+    "cloud",
+    "cloud storage",
+    "storage",
+    "file sharing",
+    "file sharing service",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Google Drive",
+     "a": [
+      "гугл диск",
+      "гугл драйв",
+      "google диск",
+      "gdrive",
+      "g drive",
+      "диск гугл",
+      "google disk"
+     ],
+     "s": 0.22,
+     "en": "Google Drive"
+    },
+    {
+     "c": "Dropbox",
+     "a": [
+      "дропбокс",
+      "дропбох",
+      "drop box"
+     ],
+     "s": 0.156,
+     "en": "Dropbox"
+    },
+    {
+     "c": "Яндекс Диск",
+     "a": [
+      "yandex disk",
+      "яндекс.диск",
+      "ya disk",
+      "yandex.disk",
+      "yandeks disk",
+      "iandeks disk",
+      "iandex disk"
+     ],
+     "s": 0.11,
+     "en": "Yandex Disk"
+    },
+    {
+     "c": "OneDrive",
+     "a": [
+      "вандрайв",
+      "one drive",
+      "ван драйв",
+      "onedrive microsoft",
+      "skydrive",
+      "microsoft onedrive"
+     ],
+     "s": 0.0732,
+     "en": "OneDrive"
+    },
+    {
+     "c": "iCloud",
+     "a": [
+      "айклауд",
+      "icloud drive",
+      "айклаут",
+      "i cloud"
+     ],
+     "s": 0.0549,
+     "en": "iCloud"
+    },
+    {
+     "c": "Mega",
+     "a": [
+      "mega.nz",
+      "мега",
+      "mega nz"
+     ],
+     "s": 0.032,
+     "en": "Mega"
+    },
+    {
+     "c": "Облако Mail.ru",
+     "a": [
+      "mail.ru cloud",
+      "облако майл ру",
+      "облако мейл",
+      "cloud mail.ru",
+      "mail ru cloud",
+      "oblako mail.ru"
+     ],
+     "s": 0.0274,
+     "en": "Mail.ru Cloud"
+    },
+    {
+     "c": "Amazon S3",
+     "a": [
+      "s3",
+      "амазон с3",
+      "aws s3",
+      "simple storage service"
+     ],
+     "s": 0.0229,
+     "en": "Amazon S3"
+    },
+    {
+     "c": "WeTransfer",
+     "a": [
+      "вутрансфер",
+      "we transfer",
+      "вэтрансфер"
+     ],
+     "s": 0.0183,
+     "en": "WeTransfer"
+    },
+    {
+     "c": "Box",
+     "a": [
+      "бокс",
+      "box.com"
+     ],
+     "s": 0.0137,
+     "en": "Box"
+    },
+    {
+     "c": "Mediafire",
+     "a": [
+      "медиафайр",
+      "media fire"
+     ],
+     "s": 0.011,
+     "en": "MediaFire"
+    },
+    {
+     "c": "Rapidshare",
+     "a": [
+      "рапидшара",
+      "rapid share"
+     ],
+     "s": 0.011,
+     "en": "RapidShare"
+    },
+    {
+     "c": "Megaupload",
+     "a": [
+      "мегааплоад",
+      "мега аплоад",
+      "mega upload"
+     ],
+     "s": 0.011,
+     "en": "Megaupload"
+    },
+    {
+     "c": "Torrent",
+     "a": [
+      "торрент",
+      "торренты",
+      "bittorrent",
+      "битторрент",
+      "torrents"
+     ],
+     "s": 0.011,
+     "en": "BitTorrent"
+    },
+    {
+     "c": "Яндекс Облако",
+     "a": [
+      "yandex cloud",
+      "yandex object storage",
+      "яндекс cloud",
+      "yandeks oblako",
+      "iandeks oblako",
+      "iandex cloud"
+     ],
+     "s": 0.00732,
+     "en": "Yandex Cloud"
+    },
+    {
+     "c": "pCloud",
+     "a": [
+      "пклауд",
+      "пи клауд",
+      "p cloud"
+     ],
+     "s": 0.00732,
+     "en": "pCloud"
+    },
+    {
+     "c": "Sync.com",
+     "a": [
+      "синк",
+      "sync",
+      "sync com"
+     ],
+     "s": 0.00549,
+     "en": "Sync.com"
+    },
+    {
+     "c": "Nextcloud",
+     "a": [
+      "некстклауд",
+      "некст клауд",
+      "next cloud"
+     ],
+     "s": 0.00915,
+     "en": "Nextcloud"
+    },
+    {
+     "c": "ownCloud",
+     "a": [
+      "оунклауд",
+      "овнклауд",
+      "own cloud"
+     ],
+     "s": 0.00549,
+     "en": "ownCloud"
+    },
+    {
+     "c": "Google Cloud Storage",
+     "a": [
+      "gcs",
+      "гугл клауд сторадж",
+      "google cloud storage bucket"
+     ],
+     "s": 0.00732,
+     "en": "Google Cloud Storage"
+    },
+    {
+     "c": "Azure Blob Storage",
+     "a": [
+      "azure blob",
+      "блоб storage",
+      "azure storage",
+      "азур блоб"
+     ],
+     "s": 0.00549,
+     "en": "Azure Blob Storage"
+    },
+    {
+     "c": "Backblaze",
+     "a": [
+      "бэкблейз",
+      "backblaze b2",
+      "b2"
+     ],
+     "s": 0.00549,
+     "en": "Backblaze"
+    },
+    {
+     "c": "Tresorit",
+     "a": [
+      "трезорит"
+     ],
+     "s": 0.00274,
+     "en": "Tresorit"
+    },
+    {
+     "c": "SpiderOak",
+     "a": [
+      "спайдеролк",
+      "spider oak"
+     ],
+     "s": 0.00274,
+     "en": "SpiderOak"
+    },
+    {
+     "c": "Syncthing",
+     "a": [
+      "синкзинг",
+      "синкзин"
+     ],
+     "s": 0.00457,
+     "en": "Syncthing"
+    },
+    {
+     "c": "Resilio Sync",
+     "a": [
+      "resilio",
+      "btsync",
+      "bittorrent sync",
+      "ресилио"
+     ],
+     "s": 0.00274,
+     "en": "Resilio Sync"
+    },
+    {
+     "c": "Seafile",
+     "a": [
+      "сифайл"
+     ],
+     "s": 0.00183,
+     "en": "Seafile"
+    },
+    {
+     "c": "Filen",
+     "a": [
+      "филен"
+     ],
+     "s": 0.000732,
+     "en": "Filen"
+    },
+    {
+     "c": "Proton Drive",
+     "a": [
+      "протон драйв",
+      "protondrive",
+      "proton"
+     ],
+     "s": 0.00549,
+     "en": "Proton Drive"
+    },
+    {
+     "c": "MEGAsync",
+     "a": [
+      "мегасинк",
+      "mega sync"
+     ],
+     "s": 0.0011,
+     "en": "MEGAsync"
+    },
+    {
+     "c": "Файлы Mail.ru",
+     "a": [
+      "files.mail.ru",
+      "файлообменник mail.ru",
+      "files mail ru",
+      "fayly mail.ru",
+      "fayliy mail.ru",
+      "faylyy mail.ru"
+     ],
+     "s": 0.00137,
+     "en": "Files.mail.ru"
+    },
+    {
+     "c": "Turbobit",
+     "a": [
+      "турбобит",
+      "turbo bit"
+     ],
+     "s": 0.00457,
+     "en": "Turbobit"
+    },
+    {
+     "c": "Depositfiles",
+     "a": [
+      "депозитфайлс",
+      "deposit files",
+      "депозит"
+     ],
+     "s": 0.00549,
+     "en": "DepositFiles"
+    },
+    {
+     "c": "Letitbit",
+     "a": [
+      "летитбит",
+      "let it bit"
+     ],
+     "s": 0.00274,
+     "en": "Letitbit"
+    },
+    {
+     "c": "Narod.ru",
+     "a": [
+      "народ.ру",
+      "народ ру",
+      "narod",
+      "народ",
+      "narod ru"
+     ],
+     "s": 0.00457,
+     "en": "Narod.ru"
+    },
+    {
+     "c": "Ifolder",
+     "a": [
+      "ифолдер",
+      "ifolder.ru",
+      "i folder"
+     ],
+     "s": 0.00366,
+     "en": "iFolder"
+    },
+    {
+     "c": "Zalil.ru",
+     "a": [
+      "залил.ру",
+      "залил ру",
+      "zalil",
+      "zalil ru"
+     ],
+     "s": 0.00137,
+     "en": "Zalil.ru"
+    },
+    {
+     "c": "Uploaded",
+     "a": [
+      "аплоадед",
+      "uploaded.to",
+      "uploaded.net"
+     ],
+     "s": 0.00366,
+     "en": "Uploaded"
+    },
+    {
+     "c": "4shared",
+     "a": [
+      "4 шаред",
+      "фор шаред",
+      "4 shared"
+     ],
+     "s": 0.00549,
+     "en": "4shared"
+    },
+    {
+     "c": "Hotfile",
+     "a": [
+      "хотфайл",
+      "hot file"
+     ],
+     "s": 0.00274,
+     "en": "Hotfile"
+    },
+    {
+     "c": "Fileserve",
+     "a": [
+      "файлсервер",
+      "file serve"
+     ],
+     "s": 0.00137,
+     "en": "FileServe"
+    },
+    {
+     "c": "Filesonic",
+     "a": [
+      "филсоник",
+      "file sonic"
+     ],
+     "s": 0.0011,
+     "en": "FileSonic"
+    },
+    {
+     "c": "Sendspace",
+     "a": [
+      "сендспейс",
+      "send space"
+     ],
+     "s": 0.00274,
+     "en": "SendSpace"
+    },
+    {
+     "c": "Dropmefiles",
+     "a": [
+      "дропмифайлс",
+      "dropmefiles.com",
+      "drop me files"
+     ],
+     "s": 0.00137,
+     "en": "DropMeFiles"
+    },
+    {
+     "c": "Файлы.рф",
+     "a": [
+      "filesharing rf",
+      "файловый обмен",
+      "files.rf",
+      "fayly.rf",
+      "fayliy.rf",
+      "faylyy.rf"
+     ],
+     "s": 0.000549,
+     "en": "files.rf"
+    },
+    {
+     "c": "Transfer.sh",
+     "a": [
+      "трансфер ш"
+     ],
+     "s": 0.00137,
+     "en": "transfer.sh"
+    },
+    {
+     "c": "Firefox Send",
+     "a": [
+      "ff send",
+      "firefox send service"
+     ],
+     "s": 0.00137,
+     "en": "Firefox Send"
+    },
+    {
+     "c": "Smash",
+     "a": [
+      "smash.com",
+      "смэш",
+      "fromsmash"
+     ],
+     "s": 0.000549,
+     "en": "Smash"
+    },
+    {
+     "c": "Hightail",
+     "a": [
+      "yousendit",
+      "юсендит",
+      "you send it"
+     ],
+     "s": 0.00183,
+     "en": "Hightail"
+    },
+    {
+     "c": "Sugarsync",
+     "a": [
+      "шугарсинк",
+      "sugar sync"
+     ],
+     "s": 0.00183,
+     "en": "SugarSync"
+    },
+    {
+     "c": "Carbonite",
+     "a": [
+      "карбонайт"
+     ],
+     "s": 0.00137,
+     "en": "Carbonite"
+    },
+    {
+     "c": "Idrive",
+     "a": [
+      "айдрайв",
+      "i drive",
+      "idrive cloud"
+     ],
+     "s": 0.00183,
+     "en": "IDrive"
+    },
+    {
+     "c": "Livedrive",
+     "a": [
+      "лайвдрайв",
+      "live drive"
+     ],
+     "s": 0.000732,
+     "en": "Livedrive"
+    },
+    {
+     "c": "Egnyte",
+     "a": [
+      "эгнайт"
+     ],
+     "s": 0.0011,
+     "en": "Egnyte"
+    },
+    {
+     "c": "Citrix ShareFile",
+     "a": [
+      "sharefile",
+      "шарфайл"
+     ],
+     "s": 0.0011,
+     "en": "Citrix ShareFile"
+    },
+    {
+     "c": "Wuala",
+     "a": [
+      "вуала"
+     ],
+     "s": 0.000732,
+     "en": "Wuala"
+    },
+    {
+     "c": "Ubuntu One",
+     "a": [
+      "убунту уан",
+      "ubuntu 1",
+      "убунту one"
+     ],
+     "s": 0.0011,
+     "en": "Ubuntu One"
+    },
+    {
+     "c": "Amazon Drive",
+     "a": [
+      "amazon cloud drive",
+      "амазон драйв",
+      "amazon photos"
+     ],
+     "s": 0.00183,
+     "en": "Amazon Drive"
+    },
+    {
+     "c": "Samsung Cloud",
+     "a": [
+      "самсунг клауд"
+     ],
+     "s": 0.00274,
+     "en": "Samsung Cloud"
+    },
+    {
+     "c": "Huawei Cloud",
+     "a": [
+      "huawei drive",
+      "хуавей клауд"
+     ],
+     "s": 0.00183,
+     "en": "Huawei Cloud"
+    },
+    {
+     "c": "Baidu Netdisk",
+     "a": [
+      "baidu pan",
+      "baidu cloud",
+      "байду диск"
+     ],
+     "s": 0.00183,
+     "en": "Baidu Netdisk"
+    },
+    {
+     "c": "Aliyun Drive",
+     "a": [
+      "alipan",
+      "aliyundrive",
+      "алиюнь",
+      "aliiun drive"
+     ],
+     "s": 0.000549,
+     "en": "Aliyun Drive"
+    },
+    {
+     "c": "MS SharePoint",
+     "a": [
+      "sharepoint",
+      "шарпоинт",
+      "share point"
+     ],
+     "s": 0.011,
+     "en": "SharePoint"
+    },
+    {
+     "c": "GitHub",
+     "a": [
+      "гитхаб"
+     ],
+     "s": 0.00274,
+     "en": "GitHub"
+    },
+    {
+     "c": "Cloudflare R2",
+     "a": [
+      "r2",
+      "клаудфлер r2"
+     ],
+     "s": 0.000915,
+     "en": "Cloudflare R2"
+    },
+    {
+     "c": "Wasabi",
+     "a": [
+      "васаби"
+     ],
+     "s": 0.000915,
+     "en": "Wasabi"
+    },
+    {
+     "c": "DigitalOcean Spaces",
+     "a": [
+      "digitalocean space",
+      "do spaces"
+     ],
+     "s": 0.0011,
+     "en": "DigitalOcean Spaces"
+    },
+    {
+     "c": "Storj",
+     "a": [
+      "сторж",
+      "storj dcs"
+     ],
+     "s": 0.000549,
+     "en": "Storj"
+    }
+   ],
+   "reject": [
+    "ftp",
+    "флешка",
+    "telegram",
+    "whatsapp",
+    "email",
+    "github pages",
+    "облако",
+    "хранилище",
+    "usb stick",
+    "cloud",
+    "storage"
+   ],
+   "golden": {
+    "c": "Ubuntu One",
+    "why": "облачное хранилище Canonical запустили в мае 2009 года, а в апреле 2014 года компания объявила, что хранилище и синхронизацию закроют, и от сервиса остался только единый вход"
+   },
+   "judgeHint": "Засчитывать облачные хранилища и файлообменники любой эпохи и страны: личные (Google Drive, Dropbox, Яндекс Диск), корпоративные и объектные (Amazon S3, Azure Blob Storage), бесплатные файлообменники прошлого (RapidShare, Megaupload, Narod.ru) и закрытые сервисы. Один сервис под разными названиями (SkyDrive и OneDrive) считается одним ответом. Протоколы (FTP), мессенджеры, почта и физические носители не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ftp": "это протокол передачи файлов, а не сервис",
+    "флешка": "это физический накопитель, а не облако",
+    "telegram": "это мессенджер, а не хранилище",
+    "whatsapp": "это мессенджер, а не хранилище",
+    "email": "это почта, а не хранилище",
+    "github pages": "это хостинг сайтов, а не файловое хранилище",
+    "облако": "нужно назвать конкретный сервис",
+    "хранилище": "нужно назвать конкретный сервис"
+   },
+   "en": {
+    "text": "Name a cloud storage or file sharing service",
+    "note": "Like Dropbox; any era",
+    "hint": "Count cloud storage and file sharing services of any era and country: personal (Google Drive, Dropbox, Yandex Disk), corporate and object storage (Amazon S3, Azure Blob Storage), free file hosts of the past (RapidShare, Megaupload, Narod.ru) and closed services. One service under several names (SkyDrive and OneDrive) is one answer. Protocols (FTP), messengers, e-mail and physical media do not count. Russian and English names count the same.",
+    "golden": "Canonical launched this cloud storage in May 2009, and in April 2014 announced that storage and sync would be shut down, leaving only the single sign-on",
+    "rejectWhy": {
+     "ftp": "a file transfer protocol, not a service",
+     "usb stick": "a physical drive, not a cloud service",
+     "telegram": "a messenger, not a storage service",
+     "whatsapp": "a messenger, not a storage service",
+     "email": "e-mail, not a storage service",
+     "github pages": "website hosting, not file storage",
+     "cloud": "name a specific service",
+     "storage": "name a specific service"
+    }
+   }
+  },
+  {
+   "id": "i22r2",
+   "text": "Назовите венчурный фонд или стартап-акселератор",
+   "note": "Как Y Combinator",
+   "strip": [
+    "фонд",
+    "венчурный фонд",
+    "акселератор",
+    "стартап-акселератор",
+    "венчурный",
+    "инвестор",
+    "fund",
+    "firm",
+    "venture capital",
+    "venture capital firm",
+    "accelerator",
+    "startup accelerator",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Y Combinator",
+     "a": [
+      "ycombinator",
+      "yc",
+      "ай комбинатор",
+      "уай комбинатор",
+      "ю комбинатор",
+      "комбинатор"
+     ],
+     "s": 0.281,
+     "en": "Y Combinator"
+    },
+    {
+     "c": "Sequoia Capital",
+     "a": [
+      "sequoia",
+      "секвойя",
+      "сикуойя",
+      "секвойя капитал"
+     ],
+     "s": 0.0843,
+     "en": "Sequoia Capital"
+    },
+    {
+     "c": "Andreessen Horowitz",
+     "a": [
+      "a16z",
+      "андрессен горовиц",
+      "andreessen",
+      "a 16 z",
+      "a16",
+      "горовиц",
+      "андриссен",
+      "a and h"
+     ],
+     "s": 0.0749,
+     "en": "Andreessen Horowitz"
+    },
+    {
+     "c": "Techstars",
+     "a": [
+      "текстарс",
+      "тех старс",
+      "techstars accelerator",
+      "tech stars"
+     ],
+     "s": 0.0562,
+     "en": "Techstars"
+    },
+    {
+     "c": "500 Startups",
+     "a": [
+      "500 global",
+      "500 стартапс",
+      "500 startup",
+      "500"
+     ],
+     "s": 0.0375,
+     "en": "500 Startups"
+    },
+    {
+     "c": "Accel",
+     "a": [
+      "акцел",
+      "accel partners"
+     ],
+     "s": 0.0234,
+     "en": "Accel"
+    },
+    {
+     "c": "Index Ventures",
+     "a": [
+      "индекс венчурс",
+      "index"
+     ],
+     "s": 0.0141,
+     "en": "Index Ventures"
+    },
+    {
+     "c": "Kleiner Perkins",
+     "a": [
+      "клайнер перкинс",
+      "kleiner",
+      "kpcb",
+      "клейнер перкинс"
+     ],
+     "s": 0.0281,
+     "en": "Kleiner Perkins"
+    },
+    {
+     "c": "Benchmark",
+     "a": [
+      "бенчмарк",
+      "benchmark capital"
+     ],
+     "s": 0.0187,
+     "en": "Benchmark"
+    },
+    {
+     "c": "Greylock",
+     "a": [
+      "грейлок",
+      "greylock partners"
+     ],
+     "s": 0.0112,
+     "en": "Greylock"
+    },
+    {
+     "c": "Lightspeed",
+     "a": [
+      "лайтспид",
+      "lightspeed venture partners",
+      "lightspeed ventures"
+     ],
+     "s": 0.0112,
+     "en": "Lightspeed"
+    },
+    {
+     "c": "Founders Fund",
+     "a": [
+      "фаундерс фонд",
+      "founders"
+     ],
+     "s": 0.0234,
+     "en": "Founders Fund"
+    },
+    {
+     "c": "SoftBank Vision Fund",
+     "a": [
+      "softbank",
+      "софтбанк",
+      "vision fund",
+      "софтбанк вижн фонд"
+     ],
+     "s": 0.0281,
+     "en": "SoftBank Vision Fund"
+    },
+    {
+     "c": "Tiger Global",
+     "a": [
+      "тайгер глобал",
+      "tiger"
+     ],
+     "s": 0.0187,
+     "en": "Tiger Global"
+    },
+    {
+     "c": "General Catalyst",
+     "a": [
+      "дженерал каталист",
+      "general catalyst partners"
+     ],
+     "s": 0.00937,
+     "en": "General Catalyst"
+    },
+    {
+     "c": "Insight Partners",
+     "a": [
+      "инсайт партнерс",
+      "insight"
+     ],
+     "s": 0.00749,
+     "en": "Insight Partners"
+    },
+    {
+     "c": "NEA",
+     "a": [
+      "new enterprise associates",
+      "нэа"
+     ],
+     "s": 0.00562,
+     "en": "NEA"
+    },
+    {
+     "c": "Bessemer Venture Partners",
+     "a": [
+      "bessemer",
+      "бессемер",
+      "bvp"
+     ],
+     "s": 0.00937,
+     "en": "Bessemer Venture Partners"
+    },
+    {
+     "c": "Khosla Ventures",
+     "a": [
+      "khosla",
+      "хосла",
+      "косла",
+      "hosla ventures"
+     ],
+     "s": 0.00937,
+     "en": "Khosla Ventures"
+    },
+    {
+     "c": "Union Square Ventures",
+     "a": [
+      "usv",
+      "юнион сквер"
+     ],
+     "s": 0.00937,
+     "en": "Union Square Ventures"
+    },
+    {
+     "c": "First Round Capital",
+     "a": [
+      "first round",
+      "ферст раунд"
+     ],
+     "s": 0.00749,
+     "en": "First Round Capital"
+    },
+    {
+     "c": "Coatue",
+     "a": [
+      "коэтью",
+      "коату"
+     ],
+     "s": 0.00749,
+     "en": "Coatue"
+    },
+    {
+     "c": "Battery Ventures",
+     "a": [
+      "battery",
+      "бэтери",
+      "batteriy ventures",
+      "batteryy ventures"
+     ],
+     "s": 0.00468,
+     "en": "Battery Ventures"
+    },
+    {
+     "c": "IVP",
+     "a": [
+      "institutional venture partners"
+     ],
+     "s": 0.00281,
+     "en": "IVP"
+    },
+    {
+     "c": "Lux Capital",
+     "a": [
+      "lux",
+      "люкс капитал"
+     ],
+     "s": 0.00375,
+     "en": "Lux Capital"
+    },
+    {
+     "c": "Thrive Capital",
+     "a": [
+      "thrive",
+      "трайв"
+     ],
+     "s": 0.00937,
+     "en": "Thrive Capital"
+    },
+    {
+     "c": "Redpoint",
+     "a": [
+      "редпойнт",
+      "redpoint ventures"
+     ],
+     "s": 0.00562,
+     "en": "Redpoint"
+    },
+    {
+     "c": "Balderton",
+     "a": [
+      "болдертон",
+      "balderton capital"
+     ],
+     "s": 0.00375,
+     "en": "Balderton"
+    },
+    {
+     "c": "Atomico",
+     "a": [
+      "атомико"
+     ],
+     "s": 0.00562,
+     "en": "Atomico"
+    },
+    {
+     "c": "Northzone",
+     "a": [
+      "нортзон"
+     ],
+     "s": 0.00187,
+     "en": "Northzone"
+    },
+    {
+     "c": "Creandum",
+     "a": [
+      "креандум"
+     ],
+     "s": 0.00187,
+     "en": "Creandum"
+    },
+    {
+     "c": "Antler",
+     "a": [
+      "антлер"
+     ],
+     "s": 0.00937,
+     "en": "Antler"
+    },
+    {
+     "c": "Entrepreneur First",
+     "a": [
+      "ef",
+      "ентрепренер ферст"
+     ],
+     "s": 0.00562,
+     "en": "Entrepreneur First"
+    },
+    {
+     "c": "Seedcamp",
+     "a": [
+      "сидкемп",
+      "seed camp"
+     ],
+     "s": 0.00562,
+     "en": "Seedcamp"
+    },
+    {
+     "c": "Station F",
+     "a": [
+      "стейшн ф"
+     ],
+     "s": 0.00749,
+     "en": "Station F"
+    },
+    {
+     "c": "Startupbootcamp",
+     "a": [
+      "стартапбутемп",
+      "startup bootcamp"
+     ],
+     "s": 0.00281,
+     "en": "Startupbootcamp"
+    },
+    {
+     "c": "Alchemist Accelerator",
+     "a": [
+      "alchemist",
+      "алхимик"
+     ],
+     "s": 0.00375,
+     "en": "Alchemist Accelerator"
+    },
+    {
+     "c": "Plug and Play",
+     "a": [
+      "plug and play tech center",
+      "pnp",
+      "плаг энд плей",
+      "plug & play"
+     ],
+     "s": 0.00187,
+     "en": "Plug and Play"
+    },
+    {
+     "c": "Dreamit",
+     "a": [
+      "дримит"
+     ],
+     "s": 0.000937,
+     "en": "Dreamit"
+    },
+    {
+     "c": "Capital Factory",
+     "a": [
+      "капитал фактори",
+      "capital factoriy",
+      "capital factoryy"
+     ],
+     "s": 0.000937,
+     "en": "Capital Factory"
+    },
+    {
+     "c": "Rocket Internet",
+     "a": [
+      "рокет интернет",
+      "rocket"
+     ],
+     "s": 0.00749,
+     "en": "Rocket Internet"
+    },
+    {
+     "c": "Betaworks",
+     "a": [
+      "бетаворкс",
+      "beta works"
+     ],
+     "s": 0.00281,
+     "en": "Betaworks"
+    },
+    {
+     "c": "Imagine K12",
+     "a": [
+      "imagine k 12",
+      "имэджин k12"
+     ],
+     "s": 0.000562,
+     "en": "Imagine K12"
+    },
+    {
+     "c": "AngelPad",
+     "a": [
+      "энджелпэд",
+      "angel pad"
+     ],
+     "s": 0.00187,
+     "en": "AngelPad"
+    },
+    {
+     "c": "Mucker",
+     "a": [
+      "макер"
+     ],
+     "s": 0.000749,
+     "en": "Mucker"
+    },
+    {
+     "c": "SOSV",
+     "a": [
+      "сосв"
+     ],
+     "s": 0.00187,
+     "en": "SOSV"
+    },
+    {
+     "c": "HAX",
+     "a": [
+      "хакс"
+     ],
+     "s": 0.00281,
+     "en": "HAX"
+    },
+    {
+     "c": "Surge",
+     "a": [
+      "сардж",
+      "surge sequoia",
+      "sequoia surge"
+     ],
+     "s": 0.00141,
+     "en": "Surge"
+    },
+    {
+     "c": "Sequoia Capital India",
+     "a": [
+      "peak xv",
+      "peak xv partners",
+      "пик xv",
+      "sequoia india"
+     ],
+     "s": 0.00112,
+     "en": "Peak XV Partners"
+    },
+    {
+     "c": "Matrix Partners",
+     "a": [
+      "матрикс партнерс",
+      "matrix"
+     ],
+     "s": 0.00281,
+     "en": "Matrix Partners"
+    },
+    {
+     "c": "Mayfield",
+     "a": [
+      "мейфилд",
+      "mayfield fund"
+     ],
+     "s": 0.00141,
+     "en": "Mayfield"
+    },
+    {
+     "c": "Draper Fisher Jurvetson",
+     "a": [
+      "dfj",
+      "драпер",
+      "дрейпер",
+      "draper"
+     ],
+     "s": 0.00281,
+     "en": "Draper Fisher Jurvetson"
+    },
+    {
+     "c": "Draper University",
+     "a": [
+      "драпер юниверсити",
+      "draper universitiy",
+      "draper universityy"
+     ],
+     "s": 0.00112,
+     "en": "Draper University"
+    },
+    {
+     "c": "Bain Capital Ventures",
+     "a": [
+      "bain capital",
+      "бэйн"
+     ],
+     "s": 0.00281,
+     "en": "Bain Capital Ventures"
+    },
+    {
+     "c": "Jungle Ventures",
+     "a": [
+      "джангл венчурс",
+      "jungle"
+     ],
+     "s": 0.000562,
+     "en": "Jungle Ventures"
+    },
+    {
+     "c": "Fidelity",
+     "a": [
+      "фиделити",
+      "fidelitiy",
+      "fidelityy"
+     ],
+     "s": 0.00187,
+     "en": "Fidelity"
+    },
+    {
+     "c": "Венчурный фонд Фонд развития интернет-инициатив",
+     "a": [
+      "фрии",
+      "frii",
+      "фонд развития интернет инициатив",
+      "internet initiatives development fund",
+      "iidf",
+      "venchurny fond fond razvitiya internet-initsiativ",
+      "venchurny fond fond razvitiia internet-initsiativ",
+      "venchurniy fond fond razvitiya internet-initsiativ",
+      "venchurnyy fond fond razvitiya internet-initsiativ"
+     ],
+     "s": 0.0112,
+     "en": "Internet Initiatives Development Fund"
+    },
+    {
+     "c": "Фонд Бортника",
+     "a": [
+      "фонд содействия инновациям",
+      "бортника",
+      "fasie",
+      "фсии",
+      "bortnik fund",
+      "foundation for assistance to small innovative enterprises",
+      "fond bortnika"
+     ],
+     "s": 0.00562,
+     "en": "Bortnik Fund"
+    },
+    {
+     "c": "Сколково",
+     "a": [
+      "skolkovo",
+      "сколково фонд",
+      "фонд сколково",
+      "инновационный центр сколково",
+      "skolkovo foundation"
+     ],
+     "s": 0.0112,
+     "en": "Skolkovo"
+    },
+    {
+     "c": "Starta Ventures",
+     "a": [
+      "старта венчурс",
+      "starta"
+     ],
+     "s": 0.00112,
+     "en": "Starta Ventures"
+    },
+    {
+     "c": "Runa Capital",
+     "a": [
+      "рuna",
+      "руна капитал",
+      "runa"
+     ],
+     "s": 0.00281,
+     "en": "Runa Capital"
+    },
+    {
+     "c": "Almaz Capital",
+     "a": [
+      "алмаз капитал",
+      "almaz",
+      "алмаз"
+     ],
+     "s": 0.00187,
+     "en": "Almaz Capital"
+    },
+    {
+     "c": "Digital Future",
+     "a": [
+      "диджитал фьюче",
+      "digital future ventures"
+     ],
+     "s": 0.000562,
+     "en": "Digital Future"
+    },
+    {
+     "c": "Target Global",
+     "a": [
+      "таргет глобал",
+      "target"
+     ],
+     "s": 0.00187,
+     "en": "Target Global"
+    },
+    {
+     "c": "Sistema VC",
+     "a": [
+      "система вс",
+      "система венчур",
+      "sistema"
+     ],
+     "s": 0.00187,
+     "en": "Sistema VC"
+    },
+    {
+     "c": "Mail.ru Group Ventures",
+     "a": [
+      "ру венчурс",
+      "vk ventures",
+      "mail.ru ventures"
+     ],
+     "s": 0.000749,
+     "en": "VK Ventures"
+    },
+    {
+     "c": "Flint Capital",
+     "a": [
+      "флинт капитал",
+      "flint"
+     ],
+     "s": 0.000562,
+     "en": "Flint Capital"
+    },
+    {
+     "c": "Phystech Ventures",
+     "a": [
+      "физтех венчурс",
+      "phystech"
+     ],
+     "s": 0.000749,
+     "en": "Phystech Ventures"
+    },
+    {
+     "c": "Венчурные инвестиции МТС",
+     "a": [
+      "mts startup hub",
+      "мтс стартап хаб",
+      "mts venture",
+      "venchurnyye investitsii mts",
+      "venchurnye investitsii mts"
+     ],
+     "s": 0.000562,
+     "en": "MTS Startup Hub"
+    },
+    {
+     "c": "Sberbank Ventures",
+     "a": [
+      "sber ventures",
+      "сбер венчурс"
+     ],
+     "s": 0.000749,
+     "en": "Sber Ventures"
+    }
+   ],
+   "reject": [
+    "shark tank",
+    "dragons den",
+    "kickstarter",
+    "patreon",
+    "crunchbase",
+    "angellist",
+    "венчур",
+    "фонд",
+    "venture",
+    "fund"
+   ],
+   "golden": {
+    "c": "Plug and Play",
+    "why": "фонд начинался с офисного здания в Пало-Алто, а в числе его первых жильцов, в которых он вложился, были Google и PayPal"
+   },
+   "judgeHint": "Засчитывать венчурные фонды и акселераторы любой страны, нынешние и прошлые, в том числе корпоративные (SoftBank Vision Fund, Сбер, МТС) и государственные (Сколково, Фонд Бортника). Разные фонды одной управляющей компании (Sequoia Capital и Peak XV) считаются разными, если у них разные названия. Телешоу, краудфандинг, базы данных и платформы для инвесторов не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "shark tank": "это телешоу, а не фонд",
+    "dragons den": "это телешоу, а не фонд",
+    "kickstarter": "это краудфандинг, а не фонд или акселератор",
+    "patreon": "это платформа для донатов, а не фонд",
+    "crunchbase": "это база данных о компаниях, а не фонд",
+    "angellist": "это платформа для инвесторов, а не фонд",
+    "венчур": "нужно назвать конкретный фонд или акселератор",
+    "фонд": "нужно назвать конкретный фонд или акселератор"
+   },
+   "en": {
+    "text": "Name a venture capital firm or startup accelerator",
+    "note": "Like Y Combinator",
+    "hint": "Count venture capital firms and accelerators of any country, current and past, including corporate (SoftBank Vision Fund, Sber, MTS) and state ones (Skolkovo, Bortnik Fund). Different funds of one management firm (Sequoia Capital and Peak XV) count separately if they have different names. TV shows, crowdfunding, databases and investor platforms do not count. Russian and English names count the same.",
+    "golden": "it began as an office building in Palo Alto, and among the early tenants it invested in were Google and PayPal",
+    "rejectWhy": {
+     "shark tank": "a TV show, not a fund",
+     "dragon's den": "a TV show, not a fund",
+     "kickstarter": "crowdfunding, not a fund or an accelerator",
+     "patreon": "a donation platform, not a fund",
+     "crunchbase": "a company database, not a fund",
+     "angellist": "an investor platform, not a fund",
+     "venture": "name a specific fund or accelerator",
+     "fund": "name a specific fund or accelerator"
+    }
+   }
+  },
+  {
+   "id": "i22r3",
+   "text": "Назовите проблему, которая бывает при обучении или использовании ML-модели",
+   "note": "Как переобучение",
+   "strip": [
+    "проблема",
+    "проблема модели",
+    "проблема ml",
+    "проблема обучения",
+    "problem",
+    "issue",
+    "ml problem",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Overfitting",
+     "a": [
+      "переобучение",
+      "оверфиттинг",
+      "оверфитинг",
+      "переобучение модели",
+      "переобучился",
+      "over fitting",
+      "overfit"
+     ],
+     "s": 0.249,
+     "en": "Overfitting"
+    },
+    {
+     "c": "Underfitting",
+     "a": [
+      "недообучение",
+      "андерфиттинг",
+      "андерфитинг",
+      "недообучение модели",
+      "under fitting",
+      "underfit"
+     ],
+     "s": 0.0828,
+     "en": "Underfitting"
+    },
+    {
+     "c": "Vanishing gradient",
+     "a": [
+      "затухающий градиент",
+      "исчезающий градиент",
+      "затухание градиента",
+      "затухающие градиенты",
+      "vanishing gradients"
+     ],
+     "s": 0.058,
+     "en": "Vanishing gradient"
+    },
+    {
+     "c": "Exploding gradient",
+     "a": [
+      "взрывающийся градиент",
+      "взрыв градиента",
+      "взрывной градиент",
+      "exploding gradients",
+      "взрывающиеся градиенты"
+     ],
+     "s": 0.0331,
+     "en": "Exploding gradient"
+    },
+    {
+     "c": "Data leakage",
+     "a": [
+      "утечка данных",
+      "лик данных",
+      "target leakage",
+      "утечка таргета",
+      "data leak",
+      "leakage"
+     ],
+     "s": 0.0497,
+     "en": "Data leakage"
+    },
+    {
+     "c": "Class imbalance",
+     "a": [
+      "дисбаланс классов",
+      "несбалансированные классы",
+      "imbalanced data",
+      "несбалансированность",
+      "дисбаланс",
+      "imbalance"
+     ],
+     "s": 0.0331,
+     "en": "Class imbalance"
+    },
+    {
+     "c": "Bias",
+     "a": [
+      "смещение",
+      "байас",
+      "предвзятость",
+      "предвзятость модели",
+      "bias in data",
+      "model bias",
+      "algorithmic bias"
+     ],
+     "s": 0.0331,
+     "en": "Bias"
+    },
+    {
+     "c": "Hallucination",
+     "a": [
+      "галлюцинации",
+      "галлюцинация",
+      "hallucinations",
+      "галлюцинирование"
+     ],
+     "s": 0.0497,
+     "en": "Hallucination"
+    },
+    {
+     "c": "Concept drift",
+     "a": [
+      "дрейф концепции",
+      "дрифт",
+      "концептуальный дрейф",
+      "drift"
+     ],
+     "s": 0.0124,
+     "en": "Concept drift"
+    },
+    {
+     "c": "Data drift",
+     "a": [
+      "дрейф данных",
+      "дрифт данных",
+      "data shift"
+     ],
+     "s": 0.0166,
+     "en": "Data drift"
+    },
+    {
+     "c": "Distribution shift",
+     "a": [
+      "сдвиг распределения",
+      "covariate shift",
+      "ковариатный сдвиг",
+      "domain shift"
+     ],
+     "s": 0.00994,
+     "en": "Distribution shift"
+    },
+    {
+     "c": "Catastrophic forgetting",
+     "a": [
+      "катастрофическое забывание",
+      "забывание",
+      "catastrophic interference",
+      "forgetting"
+     ],
+     "s": 0.00166,
+     "en": "Catastrophic forgetting"
+    },
+    {
+     "c": "Mode collapse",
+     "a": [
+      "коллапс мод",
+      "схлопывание мод",
+      "коллапс режимов",
+      "mode collapse gan",
+      "collapse"
+     ],
+     "s": 0.00828,
+     "en": "Mode collapse"
+    },
+    {
+     "c": "Dying ReLU",
+     "a": [
+      "умирающий relu",
+      "умирающая relu",
+      "мёртвый relu",
+      "dead relu",
+      "мертвые нейроны",
+      "dead neurons"
+     ],
+     "s": 0.00497,
+     "en": "Dying ReLU"
+    },
+    {
+     "c": "Curse of dimensionality",
+     "a": [
+      "проклятие размерности",
+      "проклятье размерности",
+      "dimensionality curse",
+      "curse of dimensionalitiy",
+      "curse of dimensionalityy"
+     ],
+     "s": 0.0166,
+     "en": "Curse of dimensionality"
+    },
+    {
+     "c": "Adversarial examples",
+     "a": [
+      "состязательные примеры",
+      "adversarial атаки",
+      "adversarial attack",
+      "враждебные примеры",
+      "adversarial",
+      "adversarial attacks"
+     ],
+     "s": 0.00994,
+     "en": "Adversarial examples"
+    },
+    {
+     "c": "Prompt injection",
+     "a": [
+      "промпт инъекция",
+      "инъекция промпта",
+      "prompt injections"
+     ],
+     "s": 0.00994,
+     "en": "Prompt injection"
+    },
+    {
+     "c": "Jailbreak",
+     "a": [
+      "джейлбрейк",
+      "jailbreaking",
+      "взлом модели"
+     ],
+     "s": 0.00497,
+     "en": "Jailbreak"
+    },
+    {
+     "c": "Training-serving skew",
+     "a": [
+      "перекос обучения и применения",
+      "train serve skew"
+     ],
+     "s": 0.00166,
+     "en": "Training-serving skew"
+    },
+    {
+     "c": "Label noise",
+     "a": [
+      "шум в разметке",
+      "зашумлённые метки",
+      "шум меток",
+      "noisy labels",
+      "шумные метки"
+     ],
+     "s": 0.00828,
+     "en": "Label noise"
+    },
+    {
+     "c": "Sampling bias",
+     "a": [
+      "смещение выборки",
+      "selection bias",
+      "смещённая выборка"
+     ],
+     "s": 0.00828,
+     "en": "Sampling bias"
+    },
+    {
+     "c": "Survivorship bias",
+     "a": [
+      "ошибка выжившего",
+      "систематическая ошибка выжившего"
+     ],
+     "s": 0.00331,
+     "en": "Survivorship bias"
+    },
+    {
+     "c": "Simpson's paradox",
+     "a": [
+      "парадокс симпсона"
+     ],
+     "s": 0.00331,
+     "en": "Simpson's paradox"
+    },
+    {
+     "c": "Multicollinearity",
+     "a": [
+      "мультиколлинеарность",
+      "коллинеарность",
+      "мультиколлинеарность признаков",
+      "collinearity",
+      "multicollinearitiy",
+      "multicollinearityy"
+     ],
+     "s": 0.00828,
+     "en": "Multicollinearity"
+    },
+    {
+     "c": "Outliers",
+     "a": [
+      "выбросы",
+      "аномальные значения",
+      "outlier"
+     ],
+     "s": 0.0124,
+     "en": "Outliers"
+    },
+    {
+     "c": "Missing values",
+     "a": [
+      "пропуски",
+      "пропущенные значения",
+      "пропуски в данных",
+      "nan",
+      "missing data",
+      "nans"
+     ],
+     "s": 0.0124,
+     "en": "Missing values"
+    },
+    {
+     "c": "Local minima",
+     "a": [
+      "локальные минимумы",
+      "локальный минимум",
+      "застревание в локальном минимуме",
+      "local minimum"
+     ],
+     "s": 0.0166,
+     "en": "Local minima"
+    },
+    {
+     "c": "Saddle point",
+     "a": [
+      "седловая точка",
+      "седловые точки",
+      "saddle points"
+     ],
+     "s": 0.00249,
+     "en": "Saddle point"
+    },
+    {
+     "c": "Posterior collapse",
+     "a": [
+      "коллапс апостериорного распределения",
+      "posterior collapse vae"
+     ],
+     "s": 0.000994,
+     "en": "Posterior collapse"
+    },
+    {
+     "c": "Reward hacking",
+     "a": [
+      "взлом награды",
+      "reward hack",
+      "специфицирование награды",
+      "specification gaming"
+     ],
+     "s": 0.00497,
+     "en": "Reward hacking"
+    },
+    {
+     "c": "Sycophancy",
+     "a": [
+      "подхалимство",
+      "угодничество",
+      "сикофантия",
+      "sycophanciy",
+      "sycophancyy"
+     ],
+     "s": 0.00249,
+     "en": "Sycophancy"
+    },
+    {
+     "c": "Context window overflow",
+     "a": [
+      "переполнение контекста",
+      "превышение контекстного окна",
+      "context overflow"
+     ],
+     "s": 0.00331,
+     "en": "Context window overflow"
+    },
+    {
+     "c": "Lost in the middle",
+     "a": [
+      "потеря в середине контекста",
+      "lost in middle"
+     ],
+     "s": 0.000828,
+     "en": "Lost in the middle"
+    },
+    {
+     "c": "Model collapse",
+     "a": [
+      "коллапс модели",
+      "деградация на синтетических данных",
+      "model autophagy"
+     ],
+     "s": 0.00249,
+     "en": "Model collapse"
+    },
+    {
+     "c": "Data poisoning",
+     "a": [
+      "отравление данных",
+      "poisoning",
+      "data poison"
+     ],
+     "s": 0.00331,
+     "en": "Data poisoning"
+    },
+    {
+     "c": "Backdoor attack",
+     "a": [
+      "бэкдор",
+      "backdoor",
+      "бэкдор в модели"
+     ],
+     "s": 0.00166,
+     "en": "Backdoor attack"
+    },
+    {
+     "c": "Membership inference",
+     "a": [
+      "атака на членство",
+      "membership inference attack"
+     ],
+     "s": 0.000663,
+     "en": "Membership inference"
+    },
+    {
+     "c": "Model inversion",
+     "a": [
+      "инверсия модели",
+      "model inversion attack"
+     ],
+     "s": 0.000663,
+     "en": "Model inversion"
+    },
+    {
+     "c": "Training instability",
+     "a": [
+      "нестабильность обучения",
+      "нестабильное обучение",
+      "расходимость обучения",
+      "divergence",
+      "training instabilitiy",
+      "training instabilityy"
+     ],
+     "s": 0.00663,
+     "en": "Training instability"
+    },
+    {
+     "c": "Loss spikes",
+     "a": [
+      "всплески loss",
+      "скачки лосса",
+      "loss spike"
+     ],
+     "s": 0.000994,
+     "en": "Loss spikes"
+    },
+    {
+     "c": "NaN loss",
+     "a": [
+      "nan в loss",
+      "лосс nan",
+      "loss nan",
+      "nan in loss"
+     ],
+     "s": 0.00497,
+     "en": "NaN loss"
+    },
+    {
+     "c": "Slow convergence",
+     "a": [
+      "медленная сходимость",
+      "долгая сходимость",
+      "convergence"
+     ],
+     "s": 0.00828,
+     "en": "Slow convergence"
+    },
+    {
+     "c": "Non-convergence",
+     "a": [
+      "несходимость",
+      "не сходится",
+      "модель не сходится",
+      "does not converge",
+      "nonconvergence"
+     ],
+     "s": 0.00663,
+     "en": "Non-convergence"
+    },
+    {
+     "c": "Memory leak",
+     "a": [
+      "утечка памяти",
+      "out of memory",
+      "oom",
+      "нехватка памяти",
+      "cuda out of memory",
+      "memoriy leak",
+      "memoryy leak"
+     ],
+     "s": 0.00994,
+     "en": "Out of memory"
+    },
+    {
+     "c": "Shortcut learning",
+     "a": [
+      "обучение на шорткатах",
+      "shortcut",
+      "shortcuts"
+     ],
+     "s": 0.00166,
+     "en": "Shortcut learning"
+    },
+    {
+     "c": "Clever Hans effect",
+     "a": [
+      "эффект умного ганса",
+      "clever hans",
+      "умный ганс"
+     ],
+     "s": 0.000663,
+     "en": "Clever Hans effect"
+    },
+    {
+     "c": "Spurious correlation",
+     "a": [
+      "ложная корреляция",
+      "ложные корреляции",
+      "spurious correlations"
+     ],
+     "s": 0.00994,
+     "en": "Spurious correlation"
+    },
+    {
+     "c": "Goodhart's law",
+     "a": [
+      "закон гудхарта",
+      "гудхарт",
+      "goodhart"
+     ],
+     "s": 0.00166,
+     "en": "Goodhart's law"
+    },
+    {
+     "c": "Cold start",
+     "a": [
+      "холодный старт",
+      "cold start problem",
+      "проблема холодного старта"
+     ],
+     "s": 0.00828,
+     "en": "Cold start"
+    },
+    {
+     "c": "Feedback loop",
+     "a": [
+      "петля обратной связи",
+      "feedback loops",
+      "обратная связь"
+     ],
+     "s": 0.00663,
+     "en": "Feedback loop"
+    },
+    {
+     "c": "Fairness",
+     "a": [
+      "несправедливость модели",
+      "дискриминация",
+      "дискриминация моделью",
+      "unfairness",
+      "discrimination"
+     ],
+     "s": 0.00994,
+     "en": "Unfairness"
+    },
+    {
+     "c": "Interpretability",
+     "a": [
+      "неинтерпретируемость",
+      "чёрный ящик",
+      "black box",
+      "интерпретируемость",
+      "uninterpretability",
+      "interpretabilitiy",
+      "interpretabilityy"
+     ],
+     "s": 0.0124,
+     "en": "Black box"
+    },
+    {
+     "c": "Data scarcity",
+     "a": [
+      "нехватка данных",
+      "мало данных",
+      "недостаток данных",
+      "lack of data",
+      "not enough data",
+      "data scarcitiy",
+      "data scarcityy"
+     ],
+     "s": 0.0124,
+     "en": "Data scarcity"
+    },
+    {
+     "c": "Noisy data",
+     "a": [
+      "шумные данные",
+      "шум в данных",
+      "шум",
+      "noise",
+      "data noise",
+      "noisiy data",
+      "noisyy data"
+     ],
+     "s": 0.00994,
+     "en": "Noisy data"
+    },
+    {
+     "c": "Gradient noise",
+     "a": [
+      "шум градиента"
+     ],
+     "s": 0.000497,
+     "en": "Gradient noise"
+    },
+    {
+     "c": "Ill-conditioning",
+     "a": [
+      "плохая обусловленность",
+      "плохо обусловленная матрица",
+      "ill conditioned"
+     ],
+     "s": 0.000994,
+     "en": "Ill-conditioning"
+    },
+    {
+     "c": "Numerical instability",
+     "a": [
+      "численная нестабильность",
+      "численная неустойчивость",
+      "переполнение",
+      "overflow",
+      "underflow",
+      "numerical instabilitiy",
+      "numerical instabilityy"
+     ],
+     "s": 0.00331,
+     "en": "Numerical instability"
+    },
+    {
+     "c": "Quantization error",
+     "a": [
+      "ошибка квантования",
+      "потеря точности при квантовании"
+     ],
+     "s": 0.000994,
+     "en": "Quantization error"
+    },
+    {
+     "c": "Latency",
+     "a": [
+      "задержка",
+      "высокая задержка",
+      "латентность",
+      "high latency",
+      "latenciy",
+      "latencyy"
+     ],
+     "s": 0.0124,
+     "en": "Latency"
+    },
+    {
+     "c": "Hardware failure",
+     "a": [
+      "сбой gpu",
+      "сбой железа",
+      "gpu failure"
+     ],
+     "s": 0.000663,
+     "en": "GPU failure"
+    },
+    {
+     "c": "Stale model",
+     "a": [
+      "устаревание модели",
+      "устаревшая модель",
+      "model decay",
+      "model staleness"
+     ],
+     "s": 0.00331,
+     "en": "Model decay"
+    },
+    {
+     "c": "Sparse rewards",
+     "a": [
+      "разреженные награды",
+      "sparse reward",
+      "разреженная награда"
+     ],
+     "s": 0.000828,
+     "en": "Sparse rewards"
+    },
+    {
+     "c": "Exploration-exploitation dilemma",
+     "a": [
+      "исследование и эксплуатация",
+      "exploration exploitation",
+      "дилемма исследование-эксплуатация",
+      "exploration exploitation tradeoff"
+     ],
+     "s": 0.000994,
+     "en": "Exploration-exploitation dilemma"
+    },
+    {
+     "c": "Bias-variance tradeoff",
+     "a": [
+      "компромисс смещения и дисперсии",
+      "bias-variance",
+      "смещение и разброс",
+      "bias variance dilemma"
+     ],
+     "s": 0.0124,
+     "en": "Bias-variance tradeoff"
+    },
+    {
+     "c": "Tokenization errors",
+     "a": [
+      "ошибки токенизации",
+      "проблемы токенизации",
+      "tokenization issues"
+     ],
+     "s": 0.000663,
+     "en": "Tokenization errors"
+    }
+   ],
+   "reject": [
+    "backpropagation",
+    "ошибка",
+    "баг",
+    "accuracy",
+    "точность",
+    "regularization",
+    "dropout",
+    "early stopping",
+    "проблема",
+    "error",
+    "bug",
+    "precision",
+    "problem"
+   ],
+   "golden": {
+    "c": "Catastrophic forgetting",
+    "why": "сеть резко и почти полностью забывает прежние знания, когда учится новому; на эту проблему в 1989 году обратили внимание Макклоски и Коэн"
+   },
+   "judgeHint": "Засчитывать проблемы, которые возникают при обучении, оценке и применении ML-моделей: переобучение и недообучение, проблемы градиентов, утечки и смещения данных, дрейф, атаки на модели, проблемы больших языковых моделей (галлюцинации), нехватку ресурсов. Названия способов лечения (dropout, регуляризация), метрик (accuracy) и методов (backpropagation) не засчитывать. Одна проблема под разными названиями (data leak и утечка данных) считается одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "backpropagation": "это метод обучения, а не проблема",
+    "ошибка": "нужно назвать конкретную проблему",
+    "баг": "нужно назвать конкретную проблему",
+    "accuracy": "это метрика, а не проблема",
+    "точность": "это метрика, а не проблема",
+    "regularization": "это способ борьбы с проблемой, а не проблема",
+    "dropout": "это способ борьбы с проблемой, а не проблема",
+    "early stopping": "это способ борьбы с проблемой, а не проблема",
+    "проблема": "нужно назвать конкретную проблему"
+   },
+   "en": {
+    "text": "Name a problem that can go wrong when training or using an ML model",
+    "note": "Like overfitting",
+    "hint": "Count problems that arise when training, evaluating and using ML models: overfitting and underfitting, gradient problems, data leaks and biases, drift, attacks on models, problems of large language models (hallucination), lack of resources. Names of remedies (dropout, regularisation), metrics (accuracy) and methods (backpropagation) do not count. One problem under several names (data leak and leakage) is one answer. Russian and English names count the same.",
+    "golden": "the network abruptly forgets what it learned before when it learns something new; McCloskey and Cohen brought attention to it in 1989",
+    "rejectWhy": {
+     "backpropagation": "a training method, not a problem",
+     "error": "name a specific problem",
+     "bug": "name a specific problem",
+     "accuracy": "a metric, not a problem",
+     "precision": "a metric, not a problem",
+     "regularization": "a remedy, not a problem",
+     "dropout": "a remedy, not a problem",
+     "early stopping": "a remedy, not a problem",
+     "problem": "name a specific problem"
+    }
+   }
+  },
+  {
+   "id": "i22r4",
+   "text": "Назовите приём конструирования признаков (feature engineering)",
+   "note": "Как one-hot encoding",
+   "strip": [
+    "приём",
+    "прием",
+    "метод",
+    "техника",
+    "кодирование признаков",
+    "конструирование признаков",
+    "feature engineering",
+    "technique",
+    "method",
+    "feature",
+    "features",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "One-hot encoding",
+     "a": [
+      "one hot",
+      "ван хот",
+      "ванхот",
+      "ohe",
+      "ван хот энкодинг",
+      "дамми",
+      "dummy variables",
+      "get_dummies",
+      "dummy encoding"
+     ],
+     "s": 0.191,
+     "en": "One-hot encoding"
+    },
+    {
+     "c": "Label encoding",
+     "a": [
+      "лейбл энкодинг",
+      "label encoder",
+      "кодирование меток",
+      "лейбл кодирование",
+      "порядковое кодирование"
+     ],
+     "s": 0.0765,
+     "en": "Label encoding"
+    },
+    {
+     "c": "Normalization",
+     "a": [
+      "нормализация",
+      "нормирование",
+      "min max scaling",
+      "minmax",
+      "min-max",
+      "минмакс",
+      "mимакс скейлер"
+     ],
+     "s": 0.0612,
+     "en": "Normalization"
+    },
+    {
+     "c": "Standardization",
+     "a": [
+      "стандартизация",
+      "standard scaler",
+      "z-score",
+      "zscore",
+      "стандартное масштабирование"
+     ],
+     "s": 0.0612,
+     "en": "Standardization"
+    },
+    {
+     "c": "Target encoding",
+     "a": [
+      "таргет энкодинг",
+      "mean encoding",
+      "кодирование по таргету",
+      "кодирование средним",
+      "target mean encoding"
+     ],
+     "s": 0.0306,
+     "en": "Target encoding"
+    },
+    {
+     "c": "Binning",
+     "a": [
+      "биннинг",
+      "бинирование",
+      "дискретизация",
+      "квантование",
+      "bucketing",
+      "discretization"
+     ],
+     "s": 0.0306,
+     "en": "Binning"
+    },
+    {
+     "c": "Polynomial features",
+     "a": [
+      "полиномиальные признаки",
+      "полиномы",
+      "polynomial",
+      "полиномиальные",
+      "polynomial expansion"
+     ],
+     "s": 0.0306,
+     "en": "Polynomial features"
+    },
+    {
+     "c": "Log transform",
+     "a": [
+      "логарифмирование",
+      "логарифм",
+      "log transformation",
+      "логарифмическое преобразование",
+      "log",
+      "logarithm"
+     ],
+     "s": 0.0306,
+     "en": "Log transform"
+    },
+    {
+     "c": "Feature scaling",
+     "a": [
+      "масштабирование признаков",
+      "скейлинг",
+      "scaling",
+      "масштабирование"
+     ],
+     "s": 0.023,
+     "en": "Feature scaling"
+    },
+    {
+     "c": "PCA",
+     "a": [
+      "метод главных компонент",
+      "главные компоненты",
+      "пса",
+      "principal component analysis"
+     ],
+     "s": 0.023,
+     "en": "PCA"
+    },
+    {
+     "c": "TF-IDF",
+     "a": [
+      "тф идф",
+      "tfidf"
+     ],
+     "s": 0.023,
+     "en": "TF-IDF"
+    },
+    {
+     "c": "Bag of words",
+     "a": [
+      "мешок слов",
+      "bow"
+     ],
+     "s": 0.0153,
+     "en": "Bag of words"
+    },
+    {
+     "c": "Word embeddings",
+     "a": [
+      "эмбеддинги",
+      "embeddings",
+      "word2vec",
+      "эмбеддинг",
+      "embedding"
+     ],
+     "s": 0.023,
+     "en": "Embeddings"
+    },
+    {
+     "c": "Frequency encoding",
+     "a": [
+      "частотное кодирование",
+      "count encoding",
+      "кодирование частотой",
+      "frequenciy encoding",
+      "frequencyy encoding"
+     ],
+     "s": 0.00918,
+     "en": "Frequency encoding"
+    },
+    {
+     "c": "Interaction features",
+     "a": [
+      "признаки взаимодействия",
+      "взаимодействия признаков",
+      "feature crossing",
+      "feature cross",
+      "кросс признаки",
+      "перемножение признаков"
+     ],
+     "s": 0.0115,
+     "en": "Interaction features"
+    },
+    {
+     "c": "Lag features",
+     "a": [
+      "лаговые признаки",
+      "лаги",
+      "lags",
+      "lag",
+      "лаг"
+     ],
+     "s": 0.0153,
+     "en": "Lag features"
+    },
+    {
+     "c": "Rolling statistics",
+     "a": [
+      "скользящее среднее",
+      "rolling mean",
+      "rolling window",
+      "скользящее окно",
+      "moving average"
+     ],
+     "s": 0.0115,
+     "en": "Rolling statistics"
+    },
+    {
+     "c": "Date feature extraction",
+     "a": [
+      "признаки из даты",
+      "день недели",
+      "выделение признаков из даты",
+      "datetime features",
+      "date features"
+     ],
+     "s": 0.00918,
+     "en": "Date feature extraction"
+    },
+    {
+     "c": "Cyclical encoding",
+     "a": [
+      "циклическое кодирование",
+      "sin cos encoding",
+      "синус косинус",
+      "sin/cos",
+      "cyclic encoding"
+     ],
+     "s": 0.00459,
+     "en": "Cyclical encoding"
+    },
+    {
+     "c": "Imputation",
+     "a": [
+      "импутация",
+      "заполнение пропусков",
+      "заполнение средним",
+      "mean imputation",
+      "impute"
+     ],
+     "s": 0.023,
+     "en": "Imputation"
+    },
+    {
+     "c": "Feature selection",
+     "a": [
+      "отбор признаков",
+      "выбор признаков",
+      "селекция признаков",
+      "selection"
+     ],
+     "s": 0.0115,
+     "en": "Feature selection"
+    },
+    {
+     "c": "Outlier removal",
+     "a": [
+      "удаление выбросов",
+      "обрезка выбросов",
+      "clipping",
+      "клиппинг",
+      "winsorization",
+      "outlier clipping"
+     ],
+     "s": 0.00765,
+     "en": "Outlier clipping"
+    },
+    {
+     "c": "Robust scaling",
+     "a": [
+      "robust scaler",
+      "робастное масштабирование"
+     ],
+     "s": 0.00459,
+     "en": "Robust scaling"
+    },
+    {
+     "c": "Box-Cox transformation",
+     "a": [
+      "бокс кокс",
+      "box cox",
+      "преобразование бокса кокса",
+      "бокса-кокса",
+      "boxcox"
+     ],
+     "s": 0.00153,
+     "en": "Box-Cox transformation"
+    },
+    {
+     "c": "Yeo-Johnson transformation",
+     "a": [
+      "йео джонсон",
+      "yeo johnson",
+      "преобразование йео-джонсона",
+      "eo-johnson transformation"
+     ],
+     "s": 0.00115,
+     "en": "Yeo-Johnson transformation"
+    },
+    {
+     "c": "Quantile transformation",
+     "a": [
+      "квантильное преобразование",
+      "quantile transformer"
+     ],
+     "s": 0.0023,
+     "en": "Quantile transformation"
+    },
+    {
+     "c": "Feature hashing",
+     "a": [
+      "hashing trick",
+      "хэширование признаков",
+      "хеширование признаков",
+      "hash trick",
+      "hashing vectorizer"
+     ],
+     "s": 0.00306,
+     "en": "Feature hashing"
+    },
+    {
+     "c": "Weight of evidence",
+     "a": [
+      "woe",
+      "вес доказательства",
+      "weight of evidence woe"
+     ],
+     "s": 0.000918,
+     "en": "Weight of evidence"
+    },
+    {
+     "c": "Ordinal encoding",
+     "a": [
+      "порядковое кодирование признаков",
+      "ordinal encoder",
+      "ординальное кодирование"
+     ],
+     "s": 0.0115,
+     "en": "Ordinal encoding"
+    },
+    {
+     "c": "Binary encoding",
+     "a": [
+      "бинарное кодирование",
+      "binary encoder",
+      "binariy encoding",
+      "binaryy encoding"
+     ],
+     "s": 0.00612,
+     "en": "Binary encoding"
+    },
+    {
+     "c": "Leave-one-out encoding",
+     "a": [
+      "loo encoding",
+      "leave one out"
+     ],
+     "s": 0.000918,
+     "en": "Leave-one-out encoding"
+    },
+    {
+     "c": "Helmert coding",
+     "a": [
+      "кодирование хелмерта",
+      "helmert encoding"
+     ],
+     "s": 0.000459,
+     "en": "Helmert coding"
+    },
+    {
+     "c": "Feature extraction",
+     "a": [
+      "извлечение признаков",
+      "выделение признаков",
+      "экстракция признаков",
+      "extraction"
+     ],
+     "s": 0.0115,
+     "en": "Feature extraction"
+    },
+    {
+     "c": "Dimensionality reduction",
+     "a": [
+      "снижение размерности",
+      "уменьшение размерности",
+      "reduction",
+      "dimensionalitiy reduction",
+      "dimensionalityy reduction"
+     ],
+     "s": 0.0115,
+     "en": "Dimensionality reduction"
+    },
+    {
+     "c": "t-SNE",
+     "a": [
+      "tsne",
+      "т-сне",
+      "тсне"
+     ],
+     "s": 0.00459,
+     "en": "t-SNE"
+    },
+    {
+     "c": "UMAP",
+     "a": [
+      "юмап",
+      "умап"
+     ],
+     "s": 0.00306,
+     "en": "UMAP"
+    },
+    {
+     "c": "Autoencoder",
+     "a": [
+      "автоэнкодер",
+      "автокодировщик",
+      "auto encoder"
+     ],
+     "s": 0.00459,
+     "en": "Autoencoder"
+    },
+    {
+     "c": "Clustering features",
+     "a": [
+      "кластеризация",
+      "кластерные признаки",
+      "kmeans признаки",
+      "cluster labels",
+      "cluster features",
+      "clustering"
+     ],
+     "s": 0.00459,
+     "en": "Cluster features"
+    },
+    {
+     "c": "Aggregation",
+     "a": [
+      "агрегация",
+      "агрегированные признаки",
+      "groupby",
+      "group by",
+      "агрегаты",
+      "aggregate features"
+     ],
+     "s": 0.0153,
+     "en": "Aggregation"
+    },
+    {
+     "c": "Ratios",
+     "a": [
+      "отношения признаков",
+      "доли",
+      "ratio",
+      "отношение",
+      "ratio features"
+     ],
+     "s": 0.00765,
+     "en": "Ratio features"
+    },
+    {
+     "c": "Differencing",
+     "a": [
+      "разности",
+      "дифференцирование",
+      "diff",
+      "разностные признаки",
+      "differences"
+     ],
+     "s": 0.00459,
+     "en": "Differencing"
+    },
+    {
+     "c": "Fourier transform",
+     "a": [
+      "преобразование фурье",
+      "фурье",
+      "fft",
+      "бпф",
+      "fourier"
+     ],
+     "s": 0.00459,
+     "en": "Fourier transform"
+    },
+    {
+     "c": "Wavelet transform",
+     "a": [
+      "вейвлеты",
+      "вейвлет преобразование",
+      "wavelet",
+      "wavelets"
+     ],
+     "s": 0.0023,
+     "en": "Wavelet transform"
+    },
+    {
+     "c": "N-grams",
+     "a": [
+      "n-граммы",
+      "нграммы",
+      "ngram",
+      "ngrams"
+     ],
+     "s": 0.00918,
+     "en": "N-grams"
+    },
+    {
+     "c": "Stemming",
+     "a": [
+      "стемминг",
+      "стемминг слов",
+      "stemmer"
+     ],
+     "s": 0.00918,
+     "en": "Stemming"
+    },
+    {
+     "c": "Lemmatization",
+     "a": [
+      "лемматизация",
+      "лемматизатор",
+      "lemmatizer"
+     ],
+     "s": 0.0115,
+     "en": "Lemmatization"
+    },
+    {
+     "c": "Tokenization",
+     "a": [
+      "токенизация",
+      "токенизатор",
+      "tokenizer"
+     ],
+     "s": 0.0153,
+     "en": "Tokenization"
+    },
+    {
+     "c": "Stop words removal",
+     "a": [
+      "удаление стоп-слов",
+      "стоп слова",
+      "stopwords",
+      "stop words"
+     ],
+     "s": 0.00918,
+     "en": "Stop words removal"
+    },
+    {
+     "c": "Part-of-speech tags",
+     "a": [
+      "pos tagging",
+      "разметка частей речи",
+      "pos теги",
+      "pos"
+     ],
+     "s": 0.0023,
+     "en": "Part-of-speech tags"
+    },
+    {
+     "c": "Image augmentation",
+     "a": [
+      "аугментация",
+      "аугментации",
+      "augmentation",
+      "аугментация данных",
+      "data augmentation"
+     ],
+     "s": 0.0153,
+     "en": "Data augmentation"
+    },
+    {
+     "c": "Histogram of oriented gradients",
+     "a": [
+      "hog",
+      "хог",
+      "гистограмма градиентов"
+     ],
+     "s": 0.000918,
+     "en": "Histogram of oriented gradients"
+    },
+    {
+     "c": "SIFT",
+     "a": [
+      "сифт",
+      "scale invariant feature transform"
+     ],
+     "s": 0.00115,
+     "en": "SIFT"
+    },
+    {
+     "c": "Mel-frequency cepstral coefficients",
+     "a": [
+      "mfcc",
+      "мфкк",
+      "мел кепстральные коэффициенты",
+      "mel-frequenciy cepstral coefficients",
+      "mel-frequencyy cepstral coefficients"
+     ],
+     "s": 0.000918,
+     "en": "MFCC"
+    },
+    {
+     "c": "Spectrogram",
+     "a": [
+      "спектрограмма",
+      "спектрограммы"
+     ],
+     "s": 0.00306,
+     "en": "Spectrogram"
+    },
+    {
+     "c": "Geohash",
+     "a": [
+      "геохэш",
+      "геохеш",
+      "geo hash"
+     ],
+     "s": 0.000612,
+     "en": "Geohash"
+    },
+    {
+     "c": "Haversine distance",
+     "a": [
+      "расстояние хаверсина",
+      "haversine",
+      "хаверсин"
+     ],
+     "s": 0.000918,
+     "en": "Haversine distance"
+    },
+    {
+     "c": "Zero-variance removal",
+     "a": [
+      "удаление константных признаков",
+      "constant features removal",
+      "variance threshold"
+     ],
+     "s": 0.00153,
+     "en": "Variance threshold"
+    },
+    {
+     "c": "Rank transformation",
+     "a": [
+      "ранговое преобразование",
+      "ранги",
+      "rank",
+      "ранжирование",
+      "ranking"
+     ],
+     "s": 0.00306,
+     "en": "Rank transformation"
+    },
+    {
+     "c": "Power transform",
+     "a": [
+      "степенное преобразование",
+      "power transformer"
+     ],
+     "s": 0.0023,
+     "en": "Power transform"
+    },
+    {
+     "c": "Square root transform",
+     "a": [
+      "корень",
+      "квадратный корень",
+      "sqrt",
+      "square root"
+     ],
+     "s": 0.00306,
+     "en": "Square root transform"
+    },
+    {
+     "c": "Reciprocal transform",
+     "a": [
+      "обратное значение",
+      "reciprocal"
+     ],
+     "s": 0.000612,
+     "en": "Reciprocal transform"
+    },
+    {
+     "c": "Missing indicator",
+     "a": [
+      "признак пропуска",
+      "индикатор пропуска",
+      "missing flag",
+      "флаг пропуска"
+     ],
+     "s": 0.00459,
+     "en": "Missing indicator"
+    },
+    {
+     "c": "SMOTE",
+     "a": [
+      "смот",
+      "синтетическая передискретизация"
+     ],
+     "s": 0.00306,
+     "en": "SMOTE"
+    },
+    {
+     "c": "Text length features",
+     "a": [
+      "длина текста",
+      "text length",
+      "количество слов",
+      "word count"
+     ],
+     "s": 0.0023,
+     "en": "Text length"
+    }
+   ],
+   "reject": [
+    "feature engineering",
+    "конструирование признаков",
+    "gradient descent",
+    "relu",
+    "overfitting",
+    "random forest",
+    "приём",
+    "кодирование",
+    "technique",
+    "encoding"
+   ],
+   "golden": {
+    "c": "Box-Cox transformation",
+    "why": "преобразование предложили статистики Джордж Бокс и Дэвид Кокс в 1964 году, а называется оно по их фамилиям"
+   },
+   "judgeHint": "Засчитывать приёмы подготовки и создания признаков для моделей: кодирование категорий, масштабирование, преобразования (логарифм, Box-Cox), агрегации, лаговые и оконные признаки, снижение размерности, приёмы для текста, изображений и звука. Метод считается тем же, если отличается только название (one-hot и дамми-переменные). Названия моделей, функций активации, проблем и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "feature engineering": "это название самой области, а не приём",
+    "конструирование признаков": "это название самой области, а не приём",
+    "gradient descent": "это оптимизация, а не работа с признаками",
+    "relu": "это функция активации, а не работа с признаками",
+    "overfitting": "это проблема, а не приём",
+    "random forest": "это модель, а не работа с признаками",
+    "приём": "нужно назвать конкретный приём",
+    "кодирование": "нужно назвать конкретный вид кодирования"
+   },
+   "en": {
+    "text": "Name a feature engineering technique",
+    "note": "Like one-hot encoding",
+    "hint": "Count techniques of preparing and creating features for models: category encoding, scaling, transformations (log, Box-Cox), aggregations, lag and window features, dimensionality reduction, techniques for text, images and audio. The same method under a different name (one-hot and dummy variables) is one answer. Names of models, activation functions, problems and general words do not count. Russian and English names count the same.",
+    "golden": "it was proposed by the statisticians George Box and David Cox in 1964 and is named after them",
+    "rejectWhy": {
+     "feature engineering": "the name of the field itself, not a technique",
+     "gradient descent": "optimization, not feature work",
+     "relu": "an activation function, not feature work",
+     "overfitting": "a problem, not a technique",
+     "random forest": "a model, not feature work",
+     "technique": "name a specific technique",
+     "encoding": "name a specific kind of encoding"
+    }
+   }
+  },
+  {
+   "id": "i22r5",
+   "text": "Назовите книгу о программировании, информатике или анализе данных",
+   "note": "Название или привычное прозвище, как «Чистый код»",
+   "strip": [
+    "книга",
+    "книга о программировании",
+    "учебник",
+    "книга по программированию",
+    "book",
+    "textbook",
+    "book about programming",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Clean Code",
+     "a": [
+      "чистый код",
+      "клин код",
+      "clean code роберт мартин",
+      "чистый код мартин",
+      "clean code martin"
+     ],
+     "s": 0.19,
+     "en": "Clean Code"
+    },
+    {
+     "c": "The Pragmatic Programmer",
+     "a": [
+      "pragmatic programmer",
+      "программист-прагматик",
+      "прагматичный программист"
+     ],
+     "s": 0.0543,
+     "en": "The Pragmatic Programmer"
+    },
+    {
+     "c": "Design Patterns",
+     "a": [
+      "паттерны проектирования",
+      "банда четырёх",
+      "gang of four",
+      "gof",
+      "приёмы объектно-ориентированного проектирования",
+      "design patterns gof",
+      "design patterns elements of reusable object-oriented software"
+     ],
+     "s": 0.0543,
+     "en": "Design Patterns"
+    },
+    {
+     "c": "Code Complete",
+     "a": [
+      "совершенный код",
+      "код комплит",
+      "code complete макконнелл",
+      "code complete 2"
+     ],
+     "s": 0.038,
+     "en": "Code Complete"
+    },
+    {
+     "c": "Introduction to Algorithms",
+     "a": [
+      "кормен",
+      "алгоритмы построение и анализ",
+      "clrs",
+      "введение в алгоритмы",
+      "cormen",
+      "алгоритмы кормен"
+     ],
+     "s": 0.038,
+     "en": "Introduction to Algorithms"
+    },
+    {
+     "c": "The Art of Computer Programming",
+     "a": [
+      "искусство программирования",
+      "кнут",
+      "taocp",
+      "the art of computer programming knuth",
+      "кнут искусство программирования",
+      "knuth"
+     ],
+     "s": 0.0326,
+     "en": "The Art of Computer Programming"
+    },
+    {
+     "c": "Structure and Interpretation of Computer Programs",
+     "a": [
+      "sicp",
+      "структура и интерпретация компьютерных программ",
+      "сикп",
+      "wizard book",
+      "книга волшебника"
+     ],
+     "s": 0.019,
+     "en": "Structure and Interpretation of Computer Programs"
+    },
+    {
+     "c": "The Mythical Man-Month",
+     "a": [
+      "мифический человеко-месяц",
+      "mythical man month",
+      "человеко-месяц"
+     ],
+     "s": 0.0217,
+     "en": "The Mythical Man-Month"
+    },
+    {
+     "c": "Refactoring",
+     "a": [
+      "рефакторинг",
+      "рефакторинг фаулер",
+      "refactoring fowler"
+     ],
+     "s": 0.0163,
+     "en": "Refactoring"
+    },
+    {
+     "c": "Head First Design Patterns",
+     "a": [
+      "head first",
+      "хэд фёрст",
+      "хед фёрст паттерны",
+      "head first паттерны"
+     ],
+     "s": 0.0109,
+     "en": "Head First Design Patterns"
+    },
+    {
+     "c": "Python Crash Course",
+     "a": [
+      "питон ускоренный курс",
+      "python crash course matthes"
+     ],
+     "s": 0.00543,
+     "en": "Python Crash Course"
+    },
+    {
+     "c": "Fluent Python",
+     "a": [
+      "питон fluent",
+      "python fluent",
+      "python. к вершинам мастерства",
+      "python to the heights of mastery"
+     ],
+     "s": 0.0136,
+     "en": "Fluent Python"
+    },
+    {
+     "c": "Automate the Boring Stuff with Python",
+     "a": [
+      "automate the boring stuff",
+      "автоматизация рутины",
+      "automate boring stuff",
+      "автоматизация рутинных задач"
+     ],
+     "s": 0.0136,
+     "en": "Automate the Boring Stuff with Python"
+    },
+    {
+     "c": "The C Programming Language",
+     "a": [
+      "k&r",
+      "язык программирования c",
+      "язык си",
+      "кернигана и ритчи",
+      "керниган ритчи",
+      "книга кернигана и ритчи",
+      "k and r",
+      "kernighan and ritchie"
+     ],
+     "s": 0.0217,
+     "en": "The C Programming Language"
+    },
+    {
+     "c": "Effective Java",
+     "a": [
+      "эффективная java",
+      "эффективное программирование на java",
+      "effective java блох",
+      "блох",
+      "effective java bloch"
+     ],
+     "s": 0.0109,
+     "en": "Effective Java"
+    },
+    {
+     "c": "Eloquent JavaScript",
+     "a": [
+      "красноречивый javascript",
+      "eloquent js"
+     ],
+     "s": 0.00652,
+     "en": "Eloquent JavaScript"
+    },
+    {
+     "c": "You Don't Know JS",
+     "a": [
+      "ydkjs",
+      "вы не знаете js",
+      "eu don't know js"
+     ],
+     "s": 0.00652,
+     "en": "You Don't Know JS"
+    },
+    {
+     "c": "JavaScript: The Good Parts",
+     "a": [
+      "javascript хорошие части",
+      "good parts",
+      "javascript сильные стороны",
+      "the good parts"
+     ],
+     "s": 0.00652,
+     "en": "JavaScript: The Good Parts"
+    },
+    {
+     "c": "Hands-On Machine Learning",
+     "a": [
+      "геррон",
+      "scikit-learn keras tensorflow",
+      "hands-on ml",
+      "hands-on machine learning with scikit-learn, keras, and tensorflow",
+      "geron"
+     ],
+     "s": 0.0136,
+     "en": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"
+    },
+    {
+     "c": "The Elements of Statistical Learning",
+     "a": [
+      "esl",
+      "elements of statistical learning",
+      "основы статистического обучения",
+      "хасти"
+     ],
+     "s": 0.0109,
+     "en": "The Elements of Statistical Learning"
+    },
+    {
+     "c": "Pattern Recognition and Machine Learning",
+     "a": [
+      "prml",
+      "бишоп",
+      "bishop"
+     ],
+     "s": 0.00652,
+     "en": "Pattern Recognition and Machine Learning"
+    },
+    {
+     "c": "Deep Learning",
+     "a": [
+      "глубокое обучение гудфеллоу",
+      "deep learning goodfellow",
+      "гудфеллоу",
+      "deep learning book",
+      "goodfellow"
+     ],
+     "s": 0.0163,
+     "en": "Deep Learning"
+    },
+    {
+     "c": "Python for Data Analysis",
+     "a": [
+      "python для анализа данных",
+      "маккинни",
+      "mckinney",
+      "питон для анализа данных"
+     ],
+     "s": 0.0136,
+     "en": "Python for Data Analysis"
+    },
+    {
+     "c": "Designing Data-Intensive Applications",
+     "a": [
+      "ddia",
+      "высоконагруженные приложения",
+      "kleppmann",
+      "клеппман"
+     ],
+     "s": 0.019,
+     "en": "Designing Data-Intensive Applications"
+    },
+    {
+     "c": "Grokking Algorithms",
+     "a": [
+      "грокаем алгоритмы",
+      "grokking algorithms бхаргава",
+      "grokking"
+     ],
+     "s": 0.0245,
+     "en": "Grokking Algorithms"
+    },
+    {
+     "c": "Cracking the Coding Interview",
+     "a": [
+      "ctci",
+      "cracking coding interview"
+     ],
+     "s": 0.0109,
+     "en": "Cracking the Coding Interview"
+    },
+    {
+     "c": "Algorithms",
+     "a": [
+      "алгоритмы седжвик",
+      "седжвик",
+      "sedgewick",
+      "algorithms (sedgewick)"
+     ],
+     "s": 0.00543,
+     "en": "Algorithms (Sedgewick)"
+    },
+    {
+     "c": "Algorithm Design Manual",
+     "a": [
+      "the algorithm design manual",
+      "скиена",
+      "skiena"
+     ],
+     "s": 0.00435,
+     "en": "The Algorithm Design Manual"
+    },
+    {
+     "c": "Compilers: Principles, Techniques, and Tools",
+     "a": [
+      "книга дракона",
+      "dragon book",
+      "драконья книга",
+      "компиляторы принципы технологии инструментарий"
+     ],
+     "s": 0.0136,
+     "en": "Compilers: Principles, Techniques, and Tools"
+    },
+    {
+     "c": "Modern Operating Systems",
+     "a": [
+      "современные операционные системы",
+      "таненбаум",
+      "tanenbaum",
+      "modern operating systems tanenbaum"
+     ],
+     "s": 0.0109,
+     "en": "Modern Operating Systems"
+    },
+    {
+     "c": "Computer Networks",
+     "a": [
+      "компьютерные сети",
+      "таненбаум сети",
+      "computer networks tanenbaum",
+      "tanenbaum networks"
+     ],
+     "s": 0.00543,
+     "en": "Computer Networks"
+    },
+    {
+     "c": "Computer Systems: A Programmer's Perspective",
+     "a": [
+      "csapp",
+      "системы программиста"
+     ],
+     "s": 0.00435,
+     "en": "Computer Systems: A Programmer's Perspective"
+    },
+    {
+     "c": "Code: The Hidden Language of Computer Hardware and Software",
+     "a": [
+      "code petzold",
+      "петцольд",
+      "код тайный язык информатики",
+      "petzold"
+     ],
+     "s": 0.00815,
+     "en": "Code: The Hidden Language of Computer Hardware and Software"
+    },
+    {
+     "c": "Gödel, Escher, Bach",
+     "a": [
+      "гёдель эшер бах",
+      "geb",
+      "godel escher bach",
+      "эшер бах"
+     ],
+     "s": 0.0109,
+     "en": "Gödel, Escher, Bach"
+    },
+    {
+     "c": "Domain-Driven Design",
+     "a": [
+      "предметно-ориентированное проектирование",
+      "ddd",
+      "эванс",
+      "дди",
+      "evans"
+     ],
+     "s": 0.0109,
+     "en": "Domain-Driven Design"
+    },
+    {
+     "c": "Patterns of Enterprise Application Architecture",
+     "a": [
+      "peaa",
+      "архитектура корпоративных программных приложений",
+      "фаулер паттерны"
+     ],
+     "s": 0.00326,
+     "en": "Patterns of Enterprise Application Architecture"
+    },
+    {
+     "c": "Clean Architecture",
+     "a": [
+      "чистая архитектура",
+      "clean architecture мартин",
+      "clean architecture martin"
+     ],
+     "s": 0.0217,
+     "en": "Clean Architecture"
+    },
+    {
+     "c": "The Clean Coder",
+     "a": [
+      "чистый программист",
+      "clean coder"
+     ],
+     "s": 0.00435,
+     "en": "The Clean Coder"
+    },
+    {
+     "c": "Working Effectively with Legacy Code",
+     "a": [
+      "legacy code",
+      "работа с унаследованным кодом",
+      "эффективная работа с унаследованным кодом",
+      "фезерс",
+      "working effectiveliy with legaciy code",
+      "working effectivelyy with legacyy code"
+     ],
+     "s": 0.00543,
+     "en": "Working Effectively with Legacy Code"
+    },
+    {
+     "c": "Test Driven Development: By Example",
+     "a": [
+      "tdd бек",
+      "разработка через тестирование",
+      "tdd by example",
+      "kent beck tdd",
+      "tdd",
+      "test driven development: biy example",
+      "test driven development: byy example"
+     ],
+     "s": 0.00652,
+     "en": "Test-Driven Development: By Example"
+    },
+    {
+     "c": "The Phoenix Project",
+     "a": [
+      "проект феникс",
+      "феникс проект",
+      "phoenix project"
+     ],
+     "s": 0.00652,
+     "en": "The Phoenix Project"
+    },
+    {
+     "c": "Site Reliability Engineering",
+     "a": [
+      "sre book",
+      "sre",
+      "книга sre",
+      "google sre",
+      "site reliabilitiy engineering",
+      "site reliabilityy engineering"
+     ],
+     "s": 0.00652,
+     "en": "Site Reliability Engineering"
+    },
+    {
+     "c": "The DevOps Handbook",
+     "a": [
+      "devops handbook",
+      "руководство по devops"
+     ],
+     "s": 0.00326,
+     "en": "The DevOps Handbook"
+    },
+    {
+     "c": "Release It!",
+     "a": [
+      "выпускайте это"
+     ],
+     "s": 0.00217,
+     "en": "Release It!"
+    },
+    {
+     "c": "Peopleware",
+     "a": [
+      "пиплвер",
+      "человеческий фактор",
+      "peopleware демарко",
+      "demarco"
+     ],
+     "s": 0.00652,
+     "en": "Peopleware"
+    },
+    {
+     "c": "Hackers & Painters",
+     "a": [
+      "хакеры и художники",
+      "hackers and painters",
+      "грэм"
+     ],
+     "s": 0.00543,
+     "en": "Hackers & Painters"
+    },
+    {
+     "c": "The Soul of a New Machine",
+     "a": [
+      "душа новой машины",
+      "soul of a new machine",
+      "soul of new machine"
+     ],
+     "s": 0.00109,
+     "en": "The Soul of a New Machine"
+    },
+    {
+     "c": "Hacker's Delight",
+     "a": [
+      "восторг хакера",
+      "delight",
+      "хакерс делайт"
+     ],
+     "s": 0.00217,
+     "en": "Hacker's Delight"
+    },
+    {
+     "c": "Programming Pearls",
+     "a": [
+      "жемчужины программирования",
+      "programming pearls bentley",
+      "бентли",
+      "bentley"
+     ],
+     "s": 0.00543,
+     "en": "Programming Pearls"
+    },
+    {
+     "c": "The Unix Programming Environment",
+     "a": [
+      "unix programming environment",
+      "программирование среда unix",
+      "среда программирования unix"
+     ],
+     "s": 0.00217,
+     "en": "The Unix Programming Environment"
+    },
+    {
+     "c": "The Practice of Programming",
+     "a": [
+      "practice of programming",
+      "практика программирования"
+     ],
+     "s": 0.00217,
+     "en": "The Practice of Programming"
+    },
+    {
+     "c": "The Art of Unix Programming",
+     "a": [
+      "искусство программирования для unix",
+      "art of unix programming",
+      "рэймонд",
+      "raymond"
+     ],
+     "s": 0.00326,
+     "en": "The Art of Unix Programming"
+    },
+    {
+     "c": "The Cathedral and the Bazaar",
+     "a": [
+      "собор и базар",
+      "cathedral and bazaar",
+      "кафедральный собор и базар"
+     ],
+     "s": 0.00652,
+     "en": "The Cathedral and the Bazaar"
+    },
+    {
+     "c": "Learn You a Haskell for Great Good!",
+     "a": [
+      "learn you a haskell",
+      "изучай haskell во имя добра",
+      "haskell во имя добра",
+      "lyah",
+      "learn eu a haskell for great good!"
+     ],
+     "s": 0.00217,
+     "en": "Learn You a Haskell for Great Good!"
+    },
+    {
+     "c": "Real World Haskell",
+     "a": [],
+     "s": 0.000543,
+     "en": "Real World Haskell"
+    },
+    {
+     "c": "Land of Lisp",
+     "a": [
+      "земля lisp"
+     ],
+     "s": 0.000815,
+     "en": "Land of Lisp"
+    },
+    {
+     "c": "The Little Schemer",
+     "a": [
+      "little schemer",
+      "маленький интриган"
+     ],
+     "s": 0.00163,
+     "en": "The Little Schemer"
+    },
+    {
+     "c": "Programming in Lua",
+     "a": [
+      "программирование на lua",
+      "pil"
+     ],
+     "s": 0.000815,
+     "en": "Programming in Lua"
+    },
+    {
+     "c": "Programming Rust",
+     "a": [
+      "программирование на rust",
+      "programming rust blandy"
+     ],
+     "s": 0.00217,
+     "en": "Programming Rust"
+    },
+    {
+     "c": "The Rust Programming Language",
+     "a": [
+      "rust book",
+      "the book",
+      "книга rust",
+      "язык программирования rust"
+     ],
+     "s": 0.00543,
+     "en": "The Rust Programming Language"
+    },
+    {
+     "c": "The Go Programming Language",
+     "a": [
+      "язык программирования go",
+      "gopl",
+      "книга go",
+      "donovan kernighan"
+     ],
+     "s": 0.00326,
+     "en": "The Go Programming Language"
+    },
+    {
+     "c": "Learn Python the Hard Way",
+     "a": [
+      "изучай python сложным путём",
+      "lpthw"
+     ],
+     "s": 0.00543,
+     "en": "Learn Python the Hard Way"
+    },
+    {
+     "c": "Think Python",
+     "a": [
+      "думай как python",
+      "как думать как компьютерщик",
+      "how to think like a computer scientist"
+     ],
+     "s": 0.00326,
+     "en": "Think Python"
+    },
+    {
+     "c": "Introduction to Statistical Learning",
+     "a": [
+      "islr",
+      "isl",
+      "введение в статистическое обучение",
+      "statistical learning",
+      "an introduction to statistical learning"
+     ],
+     "s": 0.00815,
+     "en": "An Introduction to Statistical Learning"
+    },
+    {
+     "c": "R for Data Science",
+     "a": [
+      "r4ds",
+      "r для data science"
+     ],
+     "s": 0.00435,
+     "en": "R for Data Science"
+    },
+    {
+     "c": "Storytelling with Data",
+     "a": [
+      "сторителлинг с данными",
+      "рассказывай историю с данными"
+     ],
+     "s": 0.00217,
+     "en": "Storytelling with Data"
+    },
+    {
+     "c": "The Visual Display of Quantitative Information",
+     "a": [
+      "visual display of quantitative information",
+      "тафти",
+      "tufte",
+      "визуальное представление количественной информации"
+     ],
+     "s": 0.00217,
+     "en": "The Visual Display of Quantitative Information"
+    },
+    {
+     "c": "How to Lie with Statistics",
+     "a": [
+      "как лгать при помощи статистики",
+      "хафф",
+      "как лгать статистикой",
+      "huff"
+     ],
+     "s": 0.00652,
+     "en": "How to Lie with Statistics"
+    },
+    {
+     "c": "The Data Warehouse Toolkit",
+     "a": [
+      "data warehouse toolkit",
+      "кимбалл",
+      "kimball"
+     ],
+     "s": 0.00326,
+     "en": "The Data Warehouse Toolkit"
+    },
+    {
+     "c": "Fundamentals of Data Engineering",
+     "a": [
+      "основы data engineering",
+      "fundamentals of data engineering reis",
+      "reis housley"
+     ],
+     "s": 0.00435,
+     "en": "Fundamentals of Data Engineering"
+    },
+    {
+     "c": "Database System Concepts",
+     "a": [
+      "концепции систем баз данных",
+      "silberschatz"
+     ],
+     "s": 0.00217,
+     "en": "Database System Concepts"
+    },
+    {
+     "c": "SQL Antipatterns",
+     "a": [
+      "антипаттерны sql",
+      "sql антипаттерны",
+      "sql anti patterns"
+     ],
+     "s": 0.00163,
+     "en": "SQL Antipatterns"
+    },
+    {
+     "c": "High Performance MySQL",
+     "a": [
+      "высокопроизводительный mysql"
+     ],
+     "s": 0.00136,
+     "en": "High Performance MySQL"
+    },
+    {
+     "c": "Artificial Intelligence: A Modern Approach",
+     "a": [
+      "aima",
+      "искусственный интеллект современный подход",
+      "russell norvig",
+      "рассел норвиг",
+      "расселл норвиг",
+      "russell and norvig"
+     ],
+     "s": 0.0163,
+     "en": "Artificial Intelligence: A Modern Approach"
+    },
+    {
+     "c": "Reinforcement Learning: An Introduction",
+     "a": [
+      "sutton barto",
+      "саттон барто",
+      "обучение с подкреплением",
+      "rl introduction",
+      "sutton and barto"
+     ],
+     "s": 0.00435,
+     "en": "Reinforcement Learning: An Introduction"
+    },
+    {
+     "c": "Machine Learning Yearning",
+     "a": [
+      "ng yearning",
+      "yearning",
+      "machine learning earning"
+     ],
+     "s": 0.000652,
+     "en": "Machine Learning Yearning"
+    },
+    {
+     "c": "Bayesian Methods for Hackers",
+     "a": [
+      "байесовские методы для хакеров",
+      "baesian methods for hackers"
+     ],
+     "s": 0.00109,
+     "en": "Bayesian Methods for Hackers"
+    },
+    {
+     "c": "Perceptrons",
+     "a": [
+      "персептроны",
+      "perceptrons minsky",
+      "минский папер",
+      "minsky papert"
+     ],
+     "s": 0.000652,
+     "en": "Perceptrons"
+    },
+    {
+     "c": "The Master Algorithm",
+     "a": [
+      "мастер-алгоритм",
+      "master algorithm",
+      "доминго"
+     ],
+     "s": 0.000815,
+     "en": "The Master Algorithm"
+    },
+    {
+     "c": "Superintelligence",
+     "a": [
+      "суперинтеллект",
+      "superintelligence bostrom"
+     ],
+     "s": 0.000435,
+     "en": "Superintelligence"
+    }
+   ],
+   "reject": [
+    "harry potter",
+    "документация",
+    "stack overflow",
+    "w3schools",
+    "книга",
+    "учебник",
+    "the lean startup",
+    "sapiens",
+    "documentation",
+    "book",
+    "textbook"
+   ],
+   "golden": {
+    "c": "Perceptrons",
+    "why": "книгу Марвина Минского и Сеймура Пейперта 1969 года часто считают причиной того, что в 1970-х и начале 1980-х исследования нейросетей пошли на спад"
+   },
+   "judgeHint": "Засчитывать книги о программировании, информатике, инженерии ПО, базах данных, машинном обучении и анализе данных, по названию или по общепринятому прозвищу (Книга дракона, K&R, SICP, Банда четырёх). Русское и оригинальное название одной книги считаются одним ответом. Книги других тем (бизнес, история, фантастика) и общие слова не засчитывать. Книги разных авторов с одинаковым названием не различаются. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "harry potter": "это не книга о программировании, информатике или данных",
+    "документация": "нужна книга с названием",
+    "stack overflow": "это сайт вопросов и ответов, а не книга",
+    "w3schools": "это сайт, а не книга",
+    "книга": "нужно назвать конкретную книгу",
+    "учебник": "нужно назвать конкретную книгу",
+    "the lean startup": "это книга о бизнесе, а не о программировании",
+    "sapiens": "это книга по истории, а не о программировании"
+   },
+   "en": {
+    "text": "Name a book about programming, computer science or data science",
+    "note": "Title or common nickname, like Clean Code",
+    "hint": "Count books about programming, computer science, software engineering, databases, machine learning and data analysis, by title or by common nickname (Dragon Book, K&R, SICP, Gang of Four). The Russian and the original title of one book are one answer. Books on other topics (business, history, fiction) and general words do not count. Books by different authors with the same title are not told apart. Russian and English names count the same.",
+    "golden": "this 1969 book by Marvin Minsky and Seymour Papert is often thought to have caused a decline in neural net research in the 1970s and early 1980s",
+    "rejectWhy": {
+     "harry potter": "not a book about programming, computer science or data",
+     "documentation": "a titled book is needed",
+     "stack overflow": "a Q&A site, not a book",
+     "w3schools": "a website, not a book",
+     "book": "name a specific book",
+     "textbook": "name a specific book",
+     "the lean startup": "a business book, not about programming",
+     "sapiens": "a history book, not about programming"
+    }
+   }
+  },
+  {
+   "id": "i22r6",
+   "text": "Назовите бренд или линейку ноутбуков",
+   "note": "Как ThinkPad",
+   "strip": [
+    "ноутбук",
+    "бренд",
+    "линейка",
+    "линейка ноутбуков",
+    "серия",
+    "laptop",
+    "brand",
+    "line",
+    "model line",
+    "series",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "MacBook",
+     "a": [
+      "макбук",
+      "макбук про",
+      "macbook pro",
+      "macbook air",
+      "макбук эйр",
+      "apple macbook",
+      "mac book",
+      "макбук air"
+     ],
+     "s": 0.171,
+     "en": "MacBook"
+    },
+    {
+     "c": "ThinkPad",
+     "a": [
+      "thinkpad lenovo",
+      "синкпад",
+      "тинкпад",
+      "синк пад",
+      "think pad",
+      "lenovo thinkpad",
+      "ibm thinkpad"
+     ],
+     "s": 0.0958,
+     "en": "ThinkPad"
+    },
+    {
+     "c": "Dell XPS",
+     "a": [
+      "xps",
+      "дэл xps",
+      "делл xps",
+      "xps 13",
+      "dell xps 13"
+     ],
+     "s": 0.0411,
+     "en": "Dell XPS"
+    },
+    {
+     "c": "Asus ROG",
+     "a": [
+      "rog",
+      "асус рог",
+      "republic of gamers",
+      "rog strix",
+      "asus rog strix",
+      "асус rog"
+     ],
+     "s": 0.0342,
+     "en": "ASUS ROG"
+    },
+    {
+     "c": "Lenovo Legion",
+     "a": [
+      "legion",
+      "леново легион",
+      "легион"
+     ],
+     "s": 0.0274,
+     "en": "Lenovo Legion"
+    },
+    {
+     "c": "HP Pavilion",
+     "a": [
+      "pavilion",
+      "павилион",
+      "hp павильон"
+     ],
+     "s": 0.0171,
+     "en": "HP Pavilion"
+    },
+    {
+     "c": "HP Spectre",
+     "a": [
+      "spectre",
+      "спектр",
+      "hp spectre x360",
+      "spectre x360"
+     ],
+     "s": 0.00821,
+     "en": "HP Spectre"
+    },
+    {
+     "c": "HP EliteBook",
+     "a": [
+      "elitebook",
+      "элитбук",
+      "элит бук"
+     ],
+     "s": 0.0137,
+     "en": "HP EliteBook"
+    },
+    {
+     "c": "HP ProBook",
+     "a": [
+      "probook",
+      "пробук"
+     ],
+     "s": 0.00821,
+     "en": "HP ProBook"
+    },
+    {
+     "c": "Dell Latitude",
+     "a": [
+      "latitude",
+      "латитьюд",
+      "латитюд"
+     ],
+     "s": 0.0205,
+     "en": "Dell Latitude"
+    },
+    {
+     "c": "Dell Inspiron",
+     "a": [
+      "inspiron",
+      "инспирон"
+     ],
+     "s": 0.0171,
+     "en": "Dell Inspiron"
+    },
+    {
+     "c": "Dell Alienware",
+     "a": [
+      "alienware",
+      "элиенвэар",
+      "алиенвар",
+      "элиен вар"
+     ],
+     "s": 0.0171,
+     "en": "Alienware"
+    },
+    {
+     "c": "Acer Aspire",
+     "a": [
+      "aspire",
+      "аспайр",
+      "асер аспайр"
+     ],
+     "s": 0.0171,
+     "en": "Acer Aspire"
+    },
+    {
+     "c": "Acer Predator",
+     "a": [
+      "predator",
+      "предатор"
+     ],
+     "s": 0.0103,
+     "en": "Acer Predator"
+    },
+    {
+     "c": "Acer Swift",
+     "a": [
+      "swift",
+      "свифт"
+     ],
+     "s": 0.00411,
+     "en": "Acer Swift"
+    },
+    {
+     "c": "Acer Nitro",
+     "a": [
+      "nitro",
+      "нитро"
+     ],
+     "s": 0.00548,
+     "en": "Acer Nitro"
+    },
+    {
+     "c": "Asus ZenBook",
+     "a": [
+      "zenbook",
+      "дзенбук",
+      "зенбук",
+      "zen book"
+     ],
+     "s": 0.0205,
+     "en": "ASUS ZenBook"
+    },
+    {
+     "c": "Asus VivoBook",
+     "a": [
+      "vivobook",
+      "вивобук",
+      "виво бук",
+      "vivo book"
+     ],
+     "s": 0.0171,
+     "en": "ASUS VivoBook"
+    },
+    {
+     "c": "Asus TUF",
+     "a": [
+      "tuf gaming",
+      "tuf",
+      "туф",
+      "asus tuf gaming"
+     ],
+     "s": 0.0171,
+     "en": "ASUS TUF Gaming"
+    },
+    {
+     "c": "Lenovo IdeaPad",
+     "a": [
+      "ideapad",
+      "айдиапад",
+      "идеапад",
+      "айдеапад"
+     ],
+     "s": 0.0274,
+     "en": "Lenovo IdeaPad"
+    },
+    {
+     "c": "Lenovo Yoga",
+     "a": [
+      "yoga",
+      "йога",
+      "леново йога",
+      "lenovo ega"
+     ],
+     "s": 0.0205,
+     "en": "Lenovo Yoga"
+    },
+    {
+     "c": "Lenovo ThinkBook",
+     "a": [
+      "thinkbook",
+      "синкбук",
+      "тинкбук",
+      "think book"
+     ],
+     "s": 0.00411,
+     "en": "Lenovo ThinkBook"
+    },
+    {
+     "c": "Lenovo V15",
+     "a": [
+      "v15"
+     ],
+     "s": 0.00103,
+     "en": "Lenovo V15"
+    },
+    {
+     "c": "Microsoft Surface",
+     "a": [
+      "surface",
+      "сёрфейс",
+      "surface laptop",
+      "surface book",
+      "microsoft surface laptop"
+     ],
+     "s": 0.0205,
+     "en": "Microsoft Surface"
+    },
+    {
+     "c": "MSI",
+     "a": [
+      "эмэсай",
+      "мси",
+      "msi gaming",
+      "msi stealth",
+      "msi katana",
+      "msi titan"
+     ],
+     "s": 0.0274,
+     "en": "MSI"
+    },
+    {
+     "c": "Razer Blade",
+     "a": [
+      "razer",
+      "блейд",
+      "рейзер блейд",
+      "razer blade 15"
+     ],
+     "s": 0.0171,
+     "en": "Razer Blade"
+    },
+    {
+     "c": "Huawei MateBook",
+     "a": [
+      "matebook",
+      "матебук",
+      "хуавей матебук",
+      "mate book"
+     ],
+     "s": 0.0137,
+     "en": "Huawei MateBook"
+    },
+    {
+     "c": "Honor MagicBook",
+     "a": [
+      "magicbook",
+      "мэджикбук"
+     ],
+     "s": 0.0103,
+     "en": "Honor MagicBook"
+    },
+    {
+     "c": "Xiaomi Mi Notebook",
+     "a": [
+      "redmibook",
+      "mi notebook",
+      "сяоми ноутбук",
+      "xiaomi notebook",
+      "redmi book",
+      "xiaomi redmibook"
+     ],
+     "s": 0.0103,
+     "en": "Xiaomi Mi Notebook"
+    },
+    {
+     "c": "Samsung Galaxy Book",
+     "a": [
+      "galaxy book",
+      "галакси бук",
+      "самсунг галакси бук",
+      "samsung galaxiy book",
+      "samsung galaxyy book"
+     ],
+     "s": 0.00821,
+     "en": "Samsung Galaxy Book"
+    },
+    {
+     "c": "Samsung Notebook",
+     "a": [
+      "самсунг ноутбук",
+      "samsung np"
+     ],
+     "s": 0.00411,
+     "en": "Samsung Notebook"
+    },
+    {
+     "c": "LG Gram",
+     "a": [
+      "gram",
+      "грам",
+      "lg грам"
+     ],
+     "s": 0.00821,
+     "en": "LG Gram"
+    },
+    {
+     "c": "Toshiba Satellite",
+     "a": [
+      "satellite",
+      "сателлит",
+      "тошиба сателлит",
+      "toshiba"
+     ],
+     "s": 0.0137,
+     "en": "Toshiba Satellite"
+    },
+    {
+     "c": "Sony VAIO",
+     "a": [
+      "vaio",
+      "вайо",
+      "сони вайо",
+      "soniy vaio",
+      "sonyy vaio"
+     ],
+     "s": 0.0171,
+     "en": "Sony VAIO"
+    },
+    {
+     "c": "Fujitsu Lifebook",
+     "a": [
+      "lifebook",
+      "лайфбук",
+      "fujitsu"
+     ],
+     "s": 0.00411,
+     "en": "Fujitsu Lifebook"
+    },
+    {
+     "c": "Panasonic Toughbook",
+     "a": [
+      "toughbook",
+      "тафбук",
+      "panasonic"
+     ],
+     "s": 0.00411,
+     "en": "Panasonic Toughbook"
+    },
+    {
+     "c": "Dell Precision",
+     "a": [
+      "precision",
+      "прецижн"
+     ],
+     "s": 0.00274,
+     "en": "Dell Precision"
+    },
+    {
+     "c": "HP ZBook",
+     "a": [
+      "zbook",
+      "збук"
+     ],
+     "s": 0.00548,
+     "en": "HP ZBook"
+    },
+    {
+     "c": "HP Omen",
+     "a": [
+      "omen",
+      "омен"
+     ],
+     "s": 0.0103,
+     "en": "HP Omen"
+    },
+    {
+     "c": "HP Victus",
+     "a": [
+      "victus",
+      "виктус"
+     ],
+     "s": 0.00274,
+     "en": "HP Victus"
+    },
+    {
+     "c": "HP Envy",
+     "a": [
+      "envy",
+      "энви",
+      "hp enviy",
+      "hp envyy"
+     ],
+     "s": 0.00548,
+     "en": "HP Envy"
+    },
+    {
+     "c": "HP Stream",
+     "a": [
+      "стрим",
+      "stream"
+     ],
+     "s": 0.000684,
+     "en": "HP Stream"
+    },
+    {
+     "c": "Chromebook",
+     "a": [
+      "хромбук",
+      "chrome book",
+      "google chromebook",
+      "chromebook pixel"
+     ],
+     "s": 0.0342,
+     "en": "Chromebook"
+    },
+    {
+     "c": "Pixelbook",
+     "a": [
+      "пиксельбук",
+      "pixel book",
+      "google pixelbook"
+     ],
+     "s": 0.00274,
+     "en": "Pixelbook"
+    },
+    {
+     "c": "Framework Laptop",
+     "a": [
+      "framework",
+      "фреймворк",
+      "framework 13"
+     ],
+     "s": 0.00548,
+     "en": "Framework Laptop"
+    },
+    {
+     "c": "System76",
+     "a": [
+      "system 76",
+      "сис76",
+      "lemur pro",
+      "oryx pro"
+     ],
+     "s": 0.00205,
+     "en": "System76"
+    },
+    {
+     "c": "Purism Librem",
+     "a": [
+      "librem",
+      "ибрем",
+      "purism",
+      "librem 14"
+     ],
+     "s": 0.000684,
+     "en": "Purism Librem"
+    },
+    {
+     "c": "Tuxedo",
+     "a": [
+      "tuxedo computers",
+      "туксидо",
+      "tuxedo infinitybook"
+     ],
+     "s": 0.000684,
+     "en": "Tuxedo Computers"
+    },
+    {
+     "c": "Slimbook",
+     "a": [
+      "слимбук"
+     ],
+     "s": 0.000411,
+     "en": "Slimbook"
+    },
+    {
+     "c": "Gigabyte Aorus",
+     "a": [
+      "aorus",
+      "аорус",
+      "gigabyte aero",
+      "aero",
+      "gigabyte"
+     ],
+     "s": 0.00821,
+     "en": "Gigabyte Aorus"
+    },
+    {
+     "c": "Machenike",
+     "a": [
+      "маченик"
+     ],
+     "s": 0.00137,
+     "en": "Machenike"
+    },
+    {
+     "c": "Hasee",
+     "a": [
+      "хасе"
+     ],
+     "s": 0.000411,
+     "en": "Hasee"
+    },
+    {
+     "c": "Thunderobot",
+     "a": [
+      "тандерробот",
+      "thunder robot"
+     ],
+     "s": 0.000548,
+     "en": "Thunderobot"
+    },
+    {
+     "c": "Tecno Megabook",
+     "a": [
+      "megabook",
+      "мегабук",
+      "tecno"
+     ],
+     "s": 0.00205,
+     "en": "Tecno Megabook"
+    },
+    {
+     "c": "Infinix Inbook",
+     "a": [
+      "inbook",
+      "инбук",
+      "infinix"
+     ],
+     "s": 0.00205,
+     "en": "Infinix Inbook"
+    },
+    {
+     "c": "Chuwi",
+     "a": [
+      "чуви",
+      "chuwi herobook",
+      "herobook"
+     ],
+     "s": 0.00274,
+     "en": "Chuwi"
+    },
+    {
+     "c": "Prestigio SmartBook",
+     "a": [
+      "smartbook",
+      "смартбук",
+      "prestigio"
+     ],
+     "s": 0.00274,
+     "en": "Prestigio SmartBook"
+    },
+    {
+     "c": "DEXP",
+     "a": [
+      "дексп"
+     ],
+     "s": 0.00411,
+     "en": "DEXP"
+    },
+    {
+     "c": "Digma",
+     "a": [
+      "дигма",
+      "digma citi"
+     ],
+     "s": 0.00274,
+     "en": "Digma"
+    },
+    {
+     "c": "Irbis",
+     "a": [
+      "ирбис"
+     ],
+     "s": 0.00137,
+     "en": "Irbis"
+    },
+    {
+     "c": "Aquarius",
+     "a": [
+      "аквариус",
+      "aquarius cmp"
+     ],
+     "s": 0.00274,
+     "en": "Aquarius"
+    },
+    {
+     "c": "iRU",
+     "a": [
+      "ири",
+      "айру"
+     ],
+     "s": 0.00205,
+     "en": "iRU"
+    },
+    {
+     "c": "Гравитон",
+     "a": [
+      "graviton",
+      "гравитон н15"
+     ],
+     "s": 0.000684,
+     "en": "Graviton"
+    },
+    {
+     "c": "Realme Book",
+     "a": [
+      "риалми бук",
+      "реалми бук",
+      "realme"
+     ],
+     "s": 0.00137,
+     "en": "Realme Book"
+    },
+    {
+     "c": "Gateway",
+     "a": [
+      "гейтвей",
+      "gateway laptop"
+     ],
+     "s": 0.00274,
+     "en": "Gateway"
+    },
+    {
+     "c": "Packard Bell",
+     "a": [
+      "паккард белл",
+      "пакард белл"
+     ],
+     "s": 0.00205,
+     "en": "Packard Bell"
+    },
+    {
+     "c": "eMachines",
+     "a": [
+      "имашинс",
+      "e machines"
+     ],
+     "s": 0.00103,
+     "en": "eMachines"
+    },
+    {
+     "c": "Medion",
+     "a": [
+      "медион"
+     ],
+     "s": 0.00205,
+     "en": "Medion"
+    },
+    {
+     "c": "Compaq Presario",
+     "a": [
+      "presario",
+      "компак презарио",
+      "compaq",
+      "компак"
+     ],
+     "s": 0.00548,
+     "en": "Compaq Presario"
+    },
+    {
+     "c": "Apple PowerBook",
+     "a": [
+      "powerbook",
+      "пауэрбук",
+      "павербук",
+      "power book"
+     ],
+     "s": 0.00821,
+     "en": "Apple PowerBook"
+    },
+    {
+     "c": "Apple iBook",
+     "a": [
+      "ibook",
+      "айбук",
+      "i book"
+     ],
+     "s": 0.00548,
+     "en": "Apple iBook"
+    },
+    {
+     "c": "Toshiba Portege",
+     "a": [
+      "portege",
+      "портеж",
+      "портеже"
+     ],
+     "s": 0.00137,
+     "en": "Toshiba Portege"
+    },
+    {
+     "c": "Toshiba Tecra",
+     "a": [
+      "tecra",
+      "текра"
+     ],
+     "s": 0.00103,
+     "en": "Toshiba Tecra"
+    },
+    {
+     "c": "Osborne 1",
+     "a": [
+      "osborne",
+      "осборн",
+      "osborne 1 portable"
+     ],
+     "s": 0.000821,
+     "en": "Osborne 1"
+    },
+    {
+     "c": "GRiD Compass",
+     "a": [
+      "грид компас",
+      "gridcase",
+      "grid"
+     ],
+     "s": 0.000548,
+     "en": "GRiD Compass"
+    },
+    {
+     "c": "Psion",
+     "a": [
+      "псион",
+      "psion netbook"
+     ],
+     "s": 0.000821,
+     "en": "Psion"
+    },
+    {
+     "c": "Asus Eee PC",
+     "a": [
+      "eee pc",
+      "eeepc",
+      "ии пс",
+      "эй пи"
+     ],
+     "s": 0.0103,
+     "en": "ASUS Eee PC"
+    },
+    {
+     "c": "Netbook",
+     "a": [
+      "нетбук",
+      "нетбуки",
+      "netbooks"
+     ],
+     "s": 0.00411,
+     "en": "Netbook"
+    }
+   ],
+   "reject": [
+    "iphone",
+    "ipad",
+    "pc",
+    "ноутбук",
+    "компьютер",
+    "imac",
+    "mac mini",
+    "steam deck",
+    "laptop",
+    "computer"
+   ],
+   "golden": {
+    "c": "GRiD Compass",
+    "why": "ноутбук 1982 года с раскладным корпусом, первым среди портативных компьютеров, использовали на борту космических шаттлов NASA в начале 1980-х"
+   },
+   "judgeHint": "Засчитывать бренды и линейки ноутбуков любой эпохи (MacBook, ThinkPad, Toshiba Satellite, GRiD Compass), в том числе игровые, школьные и нетбуки. Бренд производителя (MSI, Toshiba, Razer) засчитывается, если компания известна ноутбуками. Конкретные варианты линейки (MacBook Air и MacBook Pro) засчитываются как MacBook. Телефоны, планшеты, моноблоки и настольные компьютеры не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "iphone": "это телефон, а не ноутбук",
+    "ipad": "это планшет, а не ноутбук",
+    "pc": "это общее слово, нужен бренд или линейка",
+    "ноутбук": "нужно назвать бренд или линейку",
+    "компьютер": "нужно назвать бренд или линейку",
+    "imac": "это моноблок, а не ноутбук",
+    "mac mini": "это настольный компьютер, а не ноутбук",
+    "steam deck": "это портативная консоль, а не ноутбук"
+   },
+   "en": {
+    "text": "Name a laptop brand or model line",
+    "note": "Like ThinkPad",
+    "hint": "Count laptop brands and model lines of any era (MacBook, ThinkPad, Toshiba Satellite, GRiD Compass), including gaming, school and netbooks. A manufacturer brand (MSI, Toshiba, Razer) counts if the company is known for laptops. Specific variants of a line (MacBook Air and MacBook Pro) count as MacBook. Phones, tablets, all-in-one and desktop computers do not count. Russian and English names count the same.",
+    "golden": "this 1982 laptop with the first clamshell design in a portable computer was used by NASA on the Space Shuttle in the early 1980s",
+    "rejectWhy": {
+     "iphone": "a phone, not a laptop",
+     "ipad": "a tablet, not a laptop",
+     "pc": "name a brand or a line",
+     "laptop": "name a brand or a line",
+     "computer": "name a brand or a line",
+     "imac": "an all-in-one desktop, not a laptop",
+     "mac mini": "a desktop, not a laptop",
+     "steam deck": "a handheld console, not a laptop"
+    }
+   }
+  },
+  {
+   "id": "i22r7",
+   "text": "Назовите продукт или бренд, название которого начинается со строчной i",
+   "note": "Как iPhone",
+   "strip": [
+    "продукт",
+    "бренд",
+    "название",
+    "продукт apple",
+    "от apple",
+    "product",
+    "brand",
+    "name",
+    "apple product",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "iPhone",
+     "a": [
+      "айфон",
+      "i phone",
+      "айфоны"
+     ],
+     "s": 0.365,
+     "en": "iPhone"
+    },
+    {
+     "c": "iPad",
+     "a": [
+      "айпад",
+      "i pad",
+      "айпэд"
+     ],
+     "s": 0.11,
+     "en": "iPad"
+    },
+    {
+     "c": "iPod",
+     "a": [
+      "айпод",
+      "i pod"
+     ],
+     "s": 0.0914,
+     "en": "iPod"
+    },
+    {
+     "c": "iMac",
+     "a": [
+      "имак",
+      "аймак",
+      "i mac",
+      "imac apple"
+     ],
+     "s": 0.064,
+     "en": "iMac"
+    },
+    {
+     "c": "iTunes",
+     "a": [
+      "айтюнс",
+      "итюнс",
+      "айтюнз",
+      "i tunes"
+     ],
+     "s": 0.0548,
+     "en": "iTunes"
+    },
+    {
+     "c": "iCloud",
+     "a": [
+      "айклауд",
+      "i cloud"
+     ],
+     "s": 0.0457,
+     "en": "iCloud"
+    },
+    {
+     "c": "iOS",
+     "a": [
+      "айос",
+      "i os"
+     ],
+     "s": 0.0365,
+     "en": "iOS"
+    },
+    {
+     "c": "iBook",
+     "a": [
+      "айбук",
+      "ibooks"
+     ],
+     "s": 0.011,
+     "en": "iBook"
+    },
+    {
+     "c": "iMessage",
+     "a": [
+      "айместдж",
+      "имесседж",
+      "i message",
+      "айсообщение"
+     ],
+     "s": 0.0228,
+     "en": "iMessage"
+    },
+    {
+     "c": "iWork",
+     "a": [
+      "айворк",
+      "i work"
+     ],
+     "s": 0.00548,
+     "en": "iWork"
+    },
+    {
+     "c": "iLife",
+     "a": [
+      "айлайф",
+      "i life"
+     ],
+     "s": 0.00365,
+     "en": "iLife"
+    },
+    {
+     "c": "iMovie",
+     "a": [
+      "аймуви",
+      "i movie"
+     ],
+     "s": 0.011,
+     "en": "iMovie"
+    },
+    {
+     "c": "iPhoto",
+     "a": [
+      "айфото",
+      "i photo"
+     ],
+     "s": 0.00731,
+     "en": "iPhoto"
+    },
+    {
+     "c": "iTerm",
+     "a": [
+      "айтерм",
+      "итерм",
+      "iterm2",
+      "i term"
+     ],
+     "s": 0.00731,
+     "en": "iTerm"
+    },
+    {
+     "c": "iRobot",
+     "a": [
+      "айробот",
+      "роомба",
+      "roomba",
+      "i robot"
+     ],
+     "s": 0.0183,
+     "en": "iRobot"
+    },
+    {
+     "c": "iWatch",
+     "a": [
+      "айвотч",
+      "i watch"
+     ],
+     "s": 0.00731,
+     "en": "iWatch"
+    },
+    {
+     "c": "iHerb",
+     "a": [
+      "айхерб",
+      "i herb"
+     ],
+     "s": 0.00548,
+     "en": "iHerb"
+    },
+    {
+     "c": "iFixit",
+     "a": [
+      "айфиксит",
+      "i fixit"
+     ],
+     "s": 0.00365,
+     "en": "iFixit"
+    },
+    {
+     "c": "iHeartRadio",
+     "a": [
+      "айхартрадио",
+      "i heart radio"
+     ],
+     "s": 0.00183,
+     "en": "iHeartRadio"
+    },
+    {
+     "c": "iQOO",
+     "a": [
+      "айкью"
+     ],
+     "s": 0.00183,
+     "en": "iQOO"
+    },
+    {
+     "c": "iRiver",
+     "a": [
+      "айривер"
+     ],
+     "s": 0.00183,
+     "en": "iRiver"
+    },
+    {
+     "c": "iPaq",
+     "a": [
+      "айпак"
+     ],
+     "s": 0.00274,
+     "en": "iPAQ"
+    },
+    {
+     "c": "iBuyPower",
+     "a": [
+      "айбайпауэр"
+     ],
+     "s": 0.0011,
+     "en": "iBuyPower"
+    },
+    {
+     "c": "iAPX 432",
+     "a": [
+      "iapx",
+      "iapx432",
+      "айапикс"
+     ],
+     "s": 0.000731,
+     "en": "iAPX 432"
+    },
+    {
+     "c": "iPlayer",
+     "a": [
+      "bbc iplayer",
+      "айплеер",
+      "iplaer"
+     ],
+     "s": 0.00137,
+     "en": "iPlayer"
+    },
+    {
+     "c": "iMode",
+     "a": [
+      "i-mode",
+      "имод",
+      "ай-мод"
+     ],
+     "s": 0.0011,
+     "en": "i-mode"
+    },
+    {
+     "c": "iSight",
+     "a": [
+      "айсайт",
+      "i sight"
+     ],
+     "s": 0.00183,
+     "en": "iSight"
+    },
+    {
+     "c": "iTunes Store",
+     "a": [
+      "айтюнс стор"
+     ],
+     "s": 0.00548,
+     "en": "iTunes Store"
+    },
+    {
+     "c": "iAd",
+     "a": [
+      "айэд"
+     ],
+     "s": 0.000731,
+     "en": "iAd"
+    },
+    {
+     "c": "iBeacon",
+     "a": [
+      "айбикон"
+     ],
+     "s": 0.0011,
+     "en": "iBeacon"
+    },
+    {
+     "c": "iPadOS",
+     "a": [
+      "айпадос"
+     ],
+     "s": 0.00365,
+     "en": "iPadOS"
+    },
+    {
+     "c": "iDVD",
+     "a": [
+      "айдивиди"
+     ],
+     "s": 0.000731,
+     "en": "iDVD"
+    },
+    {
+     "c": "iWeb",
+     "a": [
+      "айвеб"
+     ],
+     "s": 0.000731,
+     "en": "iWeb"
+    },
+    {
+     "c": "iChat",
+     "a": [
+      "айчат"
+     ],
+     "s": 0.00228,
+     "en": "iChat"
+    },
+    {
+     "c": "iSync",
+     "a": [
+      "айсинк"
+     ],
+     "s": 0.000548,
+     "en": "iSync"
+    },
+    {
+     "c": "iCal",
+     "a": [
+      "айкал",
+      "i cal"
+     ],
+     "s": 0.00137,
+     "en": "iCal"
+    },
+    {
+     "c": "iDisk",
+     "a": [
+      "айдиск"
+     ],
+     "s": 0.000731,
+     "en": "iDisk"
+    },
+    {
+     "c": "iTools",
+     "a": [
+      "айтулс"
+     ],
+     "s": 0.0011,
+     "en": "iTools"
+    },
+    {
+     "c": "iA Writer",
+     "a": [
+      "ай эй райтер"
+     ],
+     "s": 0.000548,
+     "en": "iA Writer"
+    },
+    {
+     "c": "iCarly",
+     "a": [
+      "айкарли",
+      "icarliy",
+      "icarlyy"
+     ],
+     "s": 0.00137,
+     "en": "iCarly"
+    },
+    {
+     "c": "iZotope",
+     "a": [
+      "айзотоп"
+     ],
+     "s": 0.000548,
+     "en": "iZotope"
+    },
+    {
+     "c": "iStock",
+     "a": [
+      "истокс",
+      "айсток",
+      "istock photo"
+     ],
+     "s": 0.0011,
+     "en": "iStock"
+    },
+    {
+     "c": "iFunny",
+     "a": [
+      "айфанни",
+      "ifunniy",
+      "ifunnyy"
+     ],
+     "s": 0.00137,
+     "en": "iFunny"
+    },
+    {
+     "c": "iPay",
+     "a": [
+      "айпэй"
+     ],
+     "s": 0.000731,
+     "en": "iPay"
+    },
+    {
+     "c": "iFood",
+     "a": [
+      "айфуд"
+     ],
+     "s": 0.000548,
+     "en": "iFood"
+    },
+    {
+     "c": "iQiyi",
+     "a": [
+      "айцыи"
+     ],
+     "s": 0.000731,
+     "en": "iQiyi"
+    },
+    {
+     "c": "iFlytek",
+     "a": [
+      "айфлайтек"
+     ],
+     "s": 0.000548,
+     "en": "iFlytek"
+    },
+    {
+     "c": "iDrive",
+     "a": [
+      "айдрайв bmw",
+      "bmw idrive",
+      "idrive bmw"
+     ],
+     "s": 0.00365,
+     "en": "iDrive"
+    },
+    {
+     "c": "iGoogle",
+     "a": [
+      "игугл",
+      "айгугл",
+      "i google"
+     ],
+     "s": 0.00274,
+     "en": "iGoogle"
+    },
+    {
+     "c": "iPlanet",
+     "a": [
+      "айпланет",
+      "i planet"
+     ],
+     "s": 0.0011,
+     "en": "iPlanet"
+    },
+    {
+     "c": "iRacing",
+     "a": [
+      "айрейсинг",
+      "i racing"
+     ],
+     "s": 0.00183,
+     "en": "iRacing"
+    },
+    {
+     "c": "iNaturalist",
+     "a": [
+      "айнатуралист"
+     ],
+     "s": 0.000731,
+     "en": "iNaturalist"
+    },
+    {
+     "c": "iMesh",
+     "a": [
+      "аймеш",
+      "i mesh"
+     ],
+     "s": 0.000731,
+     "en": "iMesh"
+    },
+    {
+     "c": "iQOS",
+     "a": [
+      "айкос",
+      "айкьюос"
+     ],
+     "s": 0.0011,
+     "en": "IQOS"
+    },
+    {
+     "c": "iCab",
+     "a": [
+      "айкаб"
+     ],
+     "s": 0.000548,
+     "en": "iCab"
+    },
+    {
+     "c": "iHome",
+     "a": [
+      "айхоум",
+      "i home"
+     ],
+     "s": 0.0011,
+     "en": "iHome"
+    },
+    {
+     "c": "iFit",
+     "a": [
+      "айфит"
+     ],
+     "s": 0.000548,
+     "en": "iFit"
+    },
+    {
+     "c": "iStat Menus",
+     "a": [
+      "istat",
+      "истат",
+      "айстат"
+     ],
+     "s": 0.000548,
+     "en": "iStat Menus"
+    },
+    {
+     "c": "iPage",
+     "a": [
+      "айпейдж"
+     ],
+     "s": 0.000548,
+     "en": "iPage"
+    },
+    {
+     "c": "iDEAL",
+     "a": [
+      "айдил"
+     ],
+     "s": 0.000731,
+     "en": "iDEAL"
+    },
+    {
+     "c": "iZettle",
+     "a": [
+      "айзеттл"
+     ],
+     "s": 0.000731,
+     "en": "iZettle"
+    },
+    {
+     "c": "iBall",
+     "a": [
+      "айбол",
+      "i ball"
+     ],
+     "s": 0.000548,
+     "en": "iBall"
+    },
+    {
+     "c": "iPod Hi-Fi",
+     "a": [
+      "ipod hifi",
+      "айпод хайфай"
+     ],
+     "s": 0.000548,
+     "en": "iPod Hi-Fi"
+    },
+    {
+     "c": "iHealth",
+     "a": [
+      "айхелс"
+     ],
+     "s": 0.000731,
+     "en": "iHealth"
+    },
+    {
+     "c": "iAnywhere",
+     "a": [
+      "айэниуэр"
+     ],
+     "s": 0.000548,
+     "en": "iAnywhere"
+    }
+   ],
+   "reject": [
+    "apple",
+    "macbook",
+    "android",
+    "windows",
+    "продукт",
+    "product"
+   ],
+   "golden": {
+    "c": "iAPX 432",
+    "why": "это первый 32-разрядный процессор Intel, представленный в 1981 году; он оказался коммерческим провалом, и его сняли с производства в 1986 году"
+   },
+   "judgeHint": "Засчитывать продукты, сервисы и бренды, официальное название которых пишется со строчной i в начале (iPhone, iRobot, iTunes, iFixit), в том числе не от Apple и закрытые. Разные модели одной линейки (iPhone 4, iPhone X, iPad Mini) засчитываются как основной продукт линейки (iPhone, iPad), а iPhone, iPad и iPod считаются разными ответами. Названия без строчной i (Instagram, IBM, IKEA) и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "apple": "нужно название продукта с буквой i, а не компания",
+    "macbook": "название начинается не с i",
+    "android": "название не начинается с i",
+    "windows": "название не начинается с i",
+    "продукт": "нужно назвать конкретный продукт"
+   },
+   "en": {
+    "text": "Name a product or brand whose name starts with a lowercase i",
+    "note": "Like iPhone",
+    "hint": "Count products, services and brands whose official name is written with a lowercase i at the start (iPhone, iRobot, iTunes, iFixit), including non-Apple and discontinued ones. Different models of one line (iPhone 4, iPhone X, iPad Mini) count as the main product of the line (iPhone, iPad), while iPhone, iPad and iPod are different answers. Names without a lowercase i (Instagram, IBM, IKEA) and general words do not count. Russian and English names count the same.",
+    "golden": "Intel's first 32-bit processor design, introduced in 1981; it was a commercial failure and was discontinued in 1986",
+    "rejectWhy": {
+     "apple": "name a product that starts with i, not the company",
+     "macbook": "the name does not start with i",
+     "android": "the name does not start with i",
+     "windows": "the name does not start with i",
+     "product": "name a specific product"
+    }
+   }
+  }
+ ],
+ "common": []
+}

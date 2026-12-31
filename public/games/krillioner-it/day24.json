@@ -1,0 +1,5711 @@
+{
+ "day": 24,
+ "rare": [
+  {
+   "id": "i24r1",
+   "text": "Назовите компьютерную или видеоигру, вышедшую до 2000 года",
+   "note": "Любая платформа, как Tetris",
+   "strip": [
+    "игра",
+    "компьютерная игра",
+    "видеоигра",
+    "игра до 2000",
+    "game",
+    "video game",
+    "computer game",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Tetris",
+     "a": [
+      "тетрис",
+      "тетрис гейм бой",
+      "tetris game boy"
+     ],
+     "s": 0.305,
+     "en": "Tetris"
+    },
+    {
+     "c": "Doom",
+     "a": [
+      "дум",
+      "doom 1993",
+      "doom 2",
+      "дум 2"
+     ],
+     "s": 0.0275,
+     "en": "Doom"
+    },
+    {
+     "c": "Super Mario Bros.",
+     "a": [
+      "марио",
+      "super mario",
+      "супер марио",
+      "mario",
+      "супер марио брос",
+      "денди марио"
+     ],
+     "s": 0.0244,
+     "en": "Super Mario Bros."
+    },
+    {
+     "c": "Pac-Man",
+     "a": [
+      "пакман",
+      "пэкмэн",
+      "pacman",
+      "пак ман"
+     ],
+     "s": 0.0183,
+     "en": "Pac-Man"
+    },
+    {
+     "c": "Pong",
+     "a": [
+      "понг"
+     ],
+     "s": 0.0122,
+     "en": "Pong"
+    },
+    {
+     "c": "Space Invaders",
+     "a": [
+      "спейс инвейдерс",
+      "космические захватчики",
+      "space invader"
+     ],
+     "s": 0.00915,
+     "en": "Space Invaders"
+    },
+    {
+     "c": "The Legend of Zelda",
+     "a": [
+      "zelda",
+      "зельда",
+      "легенда о зельде",
+      "the legend of zelda a link to the past",
+      "ocarina of time",
+      "окарина оф тайм"
+     ],
+     "s": 0.00763,
+     "en": "The Legend of Zelda"
+    },
+    {
+     "c": "Sonic the Hedgehog",
+     "a": [
+      "sonic",
+      "соник",
+      "ёж соник",
+      "sonic the hedgehog 2"
+     ],
+     "s": 0.0122,
+     "en": "Sonic the Hedgehog"
+    },
+    {
+     "c": "Prince of Persia",
+     "a": [
+      "принц персии",
+      "prince of persia 1989",
+      "принц персии 1989"
+     ],
+     "s": 0.00915,
+     "en": "Prince of Persia"
+    },
+    {
+     "c": "Civilization",
+     "a": [
+      "цивилизация",
+      "civ",
+      "sid meier's civilization",
+      "цива",
+      "civ 1",
+      "civilization 2",
+      "civ 2"
+     ],
+     "s": 0.0107,
+     "en": "Civilization"
+    },
+    {
+     "c": "SimCity",
+     "a": [
+      "симсити",
+      "sim city",
+      "sim сити",
+      "simcitiy",
+      "simcityy"
+     ],
+     "s": 0.00763,
+     "en": "SimCity"
+    },
+    {
+     "c": "Quake",
+     "a": [
+      "квейк",
+      "квак",
+      "quake 1",
+      "quake 3",
+      "quake iii arena",
+      "quake 2"
+     ],
+     "s": 0.0107,
+     "en": "Quake"
+    },
+    {
+     "c": "Half-Life",
+     "a": [
+      "халф лайф",
+      "хл",
+      "half-life 1"
+     ],
+     "s": 0.0122,
+     "en": "Half-Life"
+    },
+    {
+     "c": "Warcraft",
+     "a": [
+      "варкрафт",
+      "warcraft 2",
+      "warcraft ii",
+      "warcraft orcs and humans"
+     ],
+     "s": 0.00915,
+     "en": "Warcraft"
+    },
+    {
+     "c": "StarCraft",
+     "a": [
+      "старкрафт",
+      "стар крафт",
+      "star craft",
+      "starcraft brood war",
+      "brood war",
+      "старкрафт броод вар"
+     ],
+     "s": 0.0122,
+     "en": "StarCraft"
+    },
+    {
+     "c": "Diablo",
+     "a": [
+      "диабло",
+      "diablo 1",
+      "diablo 2",
+      "диабло 2",
+      "diablo ii"
+     ],
+     "s": 0.00915,
+     "en": "Diablo"
+    },
+    {
+     "c": "Wolfenstein 3D",
+     "a": [
+      "вольфенштайн 3d",
+      "вольфенштейн",
+      "wolfenstein",
+      "wolf 3d"
+     ],
+     "s": 0.00915,
+     "en": "Wolfenstein 3D"
+    },
+    {
+     "c": "Duke Nukem 3D",
+     "a": [
+      "дюк нюкем",
+      "duke nukem",
+      "дюк нукем 3d",
+      "duke 3d"
+     ],
+     "s": 0.00763,
+     "en": "Duke Nukem 3D"
+    },
+    {
+     "c": "Lemmings",
+     "a": [
+      "леммингс",
+      "лемминги",
+      "lemming"
+     ],
+     "s": 0.0061,
+     "en": "Lemmings"
+    },
+    {
+     "c": "Worms",
+     "a": [
+      "вормс",
+      "worms armageddon",
+      "червяки",
+      "worms world party"
+     ],
+     "s": 0.0061,
+     "en": "Worms"
+    },
+    {
+     "c": "Age of Empires",
+     "a": [
+      "эпоха империй",
+      "age of empires 2",
+      "aoe",
+      "aoe2",
+      "age of empires ii",
+      "эйдж оф эмпайрс"
+     ],
+     "s": 0.00915,
+     "en": "Age of Empires"
+    },
+    {
+     "c": "Command & Conquer",
+     "a": [
+      "command and conquer",
+      "c&c",
+      "кэнд",
+      "red alert",
+      "ред алерт",
+      "команд энд конкер"
+     ],
+     "s": 0.00915,
+     "en": "Command & Conquer"
+    },
+    {
+     "c": "Dune II",
+     "a": [
+      "дюна 2",
+      "dune 2",
+      "дюна ii"
+     ],
+     "s": 0.0061,
+     "en": "Dune II"
+    },
+    {
+     "c": "Myst",
+     "a": [
+      "мист"
+     ],
+     "s": 0.00458,
+     "en": "Myst"
+    },
+    {
+     "c": "Monkey Island",
+     "a": [
+      "the secret of monkey island",
+      "секрет острова обезьян",
+      "monkey island 2",
+      "остров обезьян"
+     ],
+     "s": 0.0061,
+     "en": "The Secret of Monkey Island"
+    },
+    {
+     "c": "Tomb Raider",
+     "a": [
+      "томб райдер",
+      "лара крофт",
+      "tomb raider 1996",
+      "расхитительница гробниц"
+     ],
+     "s": 0.00763,
+     "en": "Tomb Raider"
+    },
+    {
+     "c": "Final Fantasy VII",
+     "a": [
+      "final fantasy 7",
+      "ff7",
+      "финал фентези 7",
+      "final fantasy",
+      "финал фэнтези",
+      "ff 7",
+      "final fantasiy vii",
+      "final fantasyy vii"
+     ],
+     "s": 0.00915,
+     "en": "Final Fantasy VII"
+    },
+    {
+     "c": "Metal Gear Solid",
+     "a": [
+      "metal gear",
+      "мгс",
+      "метал гир",
+      "metal gear solid 1",
+      "мэтал гир солид",
+      "mgs"
+     ],
+     "s": 0.0061,
+     "en": "Metal Gear Solid"
+    },
+    {
+     "c": "Grand Theft Auto",
+     "a": [
+      "гта",
+      "gta",
+      "gta 2",
+      "gta 1",
+      "гта 1",
+      "grand theft auto 2",
+      "gta ii"
+     ],
+     "s": 0.00763,
+     "en": "Grand Theft Auto"
+    },
+    {
+     "c": "Resident Evil",
+     "a": [
+      "обитель зла",
+      "resident evil 2",
+      "biohazard",
+      "resident evil 1",
+      "резидент эвил"
+     ],
+     "s": 0.00763,
+     "en": "Resident Evil"
+    },
+    {
+     "c": "Unreal Tournament",
+     "a": [
+      "unreal",
+      "анриал турнамент",
+      "ut99",
+      "unreal tournament 99",
+      "анриал"
+     ],
+     "s": 0.00458,
+     "en": "Unreal Tournament"
+    },
+    {
+     "c": "Heroes of Might and Magic",
+     "a": [
+      "герои меча и магии",
+      "heroes 3",
+      "герои 3",
+      "герои меча и магии 3",
+      "hommm",
+      "homm3",
+      "heroes of might and magic 3",
+      "homm"
+     ],
+     "s": 0.0137,
+     "en": "Heroes of Might and Magic"
+    },
+    {
+     "c": "Fallout",
+     "a": [
+      "фолаут",
+      "фоллаут",
+      "fallout 2",
+      "fallout 1",
+      "фоллаут 2"
+     ],
+     "s": 0.00915,
+     "en": "Fallout"
+    },
+    {
+     "c": "Baldur's Gate",
+     "a": [
+      "балдурс гейт",
+      "врата балдура",
+      "baldur's gate 2"
+     ],
+     "s": 0.0061,
+     "en": "Baldur's Gate"
+    },
+    {
+     "c": "Arkanoid",
+     "a": [
+      "арканоид"
+     ],
+     "s": 0.00366,
+     "en": "Arkanoid"
+    },
+    {
+     "c": "Oregon Trail",
+     "a": [
+      "орегонская тропа",
+      "oregon trail game",
+      "the oregon trail"
+     ],
+     "s": 0.00305,
+     "en": "The Oregon Trail"
+    },
+    {
+     "c": "Zork",
+     "a": [
+      "зорк",
+      "zork 1"
+     ],
+     "s": 0.00244,
+     "en": "Zork"
+    },
+    {
+     "c": "Colossal Cave Adventure",
+     "a": [
+      "colossal cave",
+      "колоссальная пещера",
+      "advent"
+     ],
+     "s": 0.00122,
+     "en": "Colossal Cave Adventure"
+    },
+    {
+     "c": "Spacewar!",
+     "a": [
+      "спейсвар",
+      "космическая война"
+     ],
+     "s": 0.000915,
+     "en": "Spacewar!"
+    },
+    {
+     "c": "Tennis for Two",
+     "a": [
+      "теннис для двоих",
+      "tennis for 2"
+     ],
+     "s": 0.000366,
+     "en": "Tennis for Two"
+    },
+    {
+     "c": "Pitfall!",
+     "a": [
+      "питфолл"
+     ],
+     "s": 0.00244,
+     "en": "Pitfall!"
+    },
+    {
+     "c": "Space Quest",
+     "a": [
+      "спейс квест",
+      "space quest 4"
+     ],
+     "s": 0.00244,
+     "en": "Space Quest"
+    },
+    {
+     "c": "King's Quest",
+     "a": [
+      "кингс квест"
+     ],
+     "s": 0.00305,
+     "en": "King's Quest"
+    },
+    {
+     "c": "Leisure Suit Larry",
+     "a": [
+      "ларри",
+      "лэрри",
+      "leisure suit larry in the land of the lounge lizards",
+      "larry",
+      "leisure suit larriy",
+      "leisure suit larryy"
+     ],
+     "s": 0.00244,
+     "en": "Leisure Suit Larry"
+    },
+    {
+     "c": "Maniac Mansion",
+     "a": [
+      "маньяк мэншн",
+      "maniac mansion game",
+      "особняк маньяка"
+     ],
+     "s": 0.00244,
+     "en": "Maniac Mansion"
+    },
+    {
+     "c": "Day of the Tentacle",
+     "a": [
+      "день щупальца",
+      "day of tentacle"
+     ],
+     "s": 0.00305,
+     "en": "Day of the Tentacle"
+    },
+    {
+     "c": "Full Throttle",
+     "a": [
+      "фулл троттл",
+      "full throttle lucasarts"
+     ],
+     "s": 0.00183,
+     "en": "Full Throttle"
+    },
+    {
+     "c": "Syndicate",
+     "a": [
+      "синдикат",
+      "syndicate 1993"
+     ],
+     "s": 0.00244,
+     "en": "Syndicate"
+    },
+    {
+     "c": "Carmageddon",
+     "a": [
+      "кармагеддон"
+     ],
+     "s": 0.00366,
+     "en": "Carmageddon"
+    },
+    {
+     "c": "Need for Speed",
+     "a": [
+      "нфс",
+      "нид фор спид",
+      "need for speed 3",
+      "nfs",
+      "need for speed hot pursuit",
+      "nfs 3"
+     ],
+     "s": 0.00915,
+     "en": "Need for Speed"
+    },
+    {
+     "c": "Wipeout",
+     "a": [
+      "випаут",
+      "wipeout 1995",
+      "wip3out"
+     ],
+     "s": 0.00183,
+     "en": "Wipeout"
+    },
+    {
+     "c": "Gran Turismo",
+     "a": [
+      "гран туризмо",
+      "gt1",
+      "гт",
+      "gran turismo 2"
+     ],
+     "s": 0.00458,
+     "en": "Gran Turismo"
+    },
+    {
+     "c": "Crash Bandicoot",
+     "a": [
+      "крэш бандикут",
+      "краш бандикут",
+      "crash"
+     ],
+     "s": 0.00458,
+     "en": "Crash Bandicoot"
+    },
+    {
+     "c": "Spyro the Dragon",
+     "a": [
+      "спайро",
+      "спиро",
+      "spyro"
+     ],
+     "s": 0.00366,
+     "en": "Spyro the Dragon"
+    },
+    {
+     "c": "Kirby's Dream Land",
+     "a": [
+      "kirby",
+      "кирби",
+      "kirbiy's dream land",
+      "kirbyy's dream land"
+     ],
+     "s": 0.00183,
+     "en": "Kirby's Dream Land"
+    },
+    {
+     "c": "Metroid",
+     "a": [
+      "метроид",
+      "метройд",
+      "super metroid"
+     ],
+     "s": 0.00366,
+     "en": "Metroid"
+    },
+    {
+     "c": "Castlevania",
+     "a": [
+      "кастлвания",
+      "castlevania symphony of the night",
+      "кастельвания"
+     ],
+     "s": 0.00458,
+     "en": "Castlevania"
+    },
+    {
+     "c": "Mega Man",
+     "a": [
+      "мегамен",
+      "мега мен",
+      "rockman",
+      "mega man 2",
+      "рокмэн"
+     ],
+     "s": 0.00366,
+     "en": "Mega Man"
+    },
+    {
+     "c": "Contra",
+     "a": [
+      "контра",
+      "contra nes",
+      "probotector"
+     ],
+     "s": 0.00915,
+     "en": "Contra"
+    },
+    {
+     "c": "Battletoads",
+     "a": [
+      "батлтоадс",
+      "battle toads",
+      "боевые жабы"
+     ],
+     "s": 0.00244,
+     "en": "Battletoads"
+    },
+    {
+     "c": "Donkey Kong",
+     "a": [
+      "донки конг",
+      "дон кинг конг",
+      "donkey kong country"
+     ],
+     "s": 0.0061,
+     "en": "Donkey Kong"
+    },
+    {
+     "c": "Asteroids",
+     "a": [
+      "астероидс",
+      "астероиды"
+     ],
+     "s": 0.00458,
+     "en": "Asteroids"
+    },
+    {
+     "c": "Galaga",
+     "a": [
+      "галага",
+      "galaxian",
+      "галаксиан"
+     ],
+     "s": 0.00183,
+     "en": "Galaga"
+    },
+    {
+     "c": "Frogger",
+     "a": [
+      "фроггер"
+     ],
+     "s": 0.00183,
+     "en": "Frogger"
+    },
+    {
+     "c": "Q*bert",
+     "a": [
+      "кьюберт",
+      "q bert"
+     ],
+     "s": 0.00122,
+     "en": "Q*bert"
+    },
+    {
+     "c": "Defender",
+     "a": [
+      "дефендер",
+      "defender williams"
+     ],
+     "s": 0.00122,
+     "en": "Defender (Williams)"
+    },
+    {
+     "c": "Missile Command",
+     "a": [
+      "миссил командер",
+      "missile command game"
+     ],
+     "s": 0.00122,
+     "en": "Missile Command"
+    },
+    {
+     "c": "Breakout",
+     "a": [
+      "брейкаут",
+      "atari breakout"
+     ],
+     "s": 0.00305,
+     "en": "Breakout"
+    },
+    {
+     "c": "Rogue",
+     "a": [
+      "роуг",
+      "rogue 1980",
+      "рогалик",
+      "rogue game"
+     ],
+     "s": 0.00366,
+     "en": "Rogue"
+    },
+    {
+     "c": "NetHack",
+     "a": [
+      "нетхак",
+      "нет хак",
+      "nethack game"
+     ],
+     "s": 0.00183,
+     "en": "NetHack"
+    },
+    {
+     "c": "Elite",
+     "a": [
+      "элит",
+      "elite game",
+      "elite 1984"
+     ],
+     "s": 0.00305,
+     "en": "Elite"
+    },
+    {
+     "c": "Ultima",
+     "a": [
+      "ультима",
+      "ultima online",
+      "ultima vii",
+      "ultima 7"
+     ],
+     "s": 0.00305,
+     "en": "Ultima"
+    },
+    {
+     "c": "Wizardry",
+     "a": [
+      "визардри",
+      "wizardry 1981",
+      "wizardriy",
+      "wizardryy"
+     ],
+     "s": 0.00122,
+     "en": "Wizardry"
+    },
+    {
+     "c": "Dungeon Master",
+     "a": [
+      "данжен мастер",
+      "dungeon master game"
+     ],
+     "s": 0.00183,
+     "en": "Dungeon Master"
+    },
+    {
+     "c": "Populous",
+     "a": [
+      "популус",
+      "populous 1989"
+     ],
+     "s": 0.00244,
+     "en": "Populous"
+    },
+    {
+     "c": "Theme Park",
+     "a": [
+      "тема парк",
+      "theme park bullfrog",
+      "theme park 1994"
+     ],
+     "s": 0.00183,
+     "en": "Theme Park"
+    },
+    {
+     "c": "Dungeon Keeper",
+     "a": [
+      "данжен кипер",
+      "dungeon keeper 1997"
+     ],
+     "s": 0.00366,
+     "en": "Dungeon Keeper"
+    },
+    {
+     "c": "The Settlers",
+     "a": [
+      "сеттлерс",
+      "поселенцы",
+      "settlers",
+      "the settlers 2"
+     ],
+     "s": 0.00244,
+     "en": "The Settlers"
+    },
+    {
+     "c": "Transport Tycoon",
+     "a": [
+      "транспорт тайкун",
+      "transport tycoon deluxe",
+      "ttd"
+     ],
+     "s": 0.00366,
+     "en": "Transport Tycoon"
+    },
+    {
+     "c": "Railroad Tycoon",
+     "a": [
+      "рейлроад тайкун",
+      "railroad tycoon 1990"
+     ],
+     "s": 0.00122,
+     "en": "Railroad Tycoon"
+    },
+    {
+     "c": "Master of Orion",
+     "a": [
+      "мастер оф орион",
+      "мастер орион",
+      "moo",
+      "master of orion 2",
+      "moo2"
+     ],
+     "s": 0.00366,
+     "en": "Master of Orion"
+    },
+    {
+     "c": "X-COM",
+     "a": [
+      "xcom",
+      "х-ком",
+      "ufo enemy unknown",
+      "x-com ufo defense",
+      "ufo",
+      "xcom enemy unknown"
+     ],
+     "s": 0.0061,
+     "en": "X-COM"
+    },
+    {
+     "c": "Alone in the Dark",
+     "a": [
+      "алон ин зе дарк",
+      "alone in dark",
+      "один в темноте"
+     ],
+     "s": 0.00244,
+     "en": "Alone in the Dark"
+    },
+    {
+     "c": "Descent",
+     "a": [
+      "десент",
+      "descent 2"
+     ],
+     "s": 0.00122,
+     "en": "Descent"
+    },
+    {
+     "c": "System Shock",
+     "a": [
+      "систем шок",
+      "system shock 2",
+      "систем шок 2"
+     ],
+     "s": 0.00305,
+     "en": "System Shock"
+    },
+    {
+     "c": "Thief",
+     "a": [
+      "вор",
+      "thief the dark project",
+      "thief the dark project 1998",
+      "тиф"
+     ],
+     "s": 0.00244,
+     "en": "Thief: The Dark Project"
+    },
+    {
+     "c": "Minesweeper",
+     "a": [
+      "сапёр",
+      "minesweeper windows",
+      "майнсвипер"
+     ],
+     "s": 0.0122,
+     "en": "Minesweeper"
+    },
+    {
+     "c": "Solitaire",
+     "a": [
+      "пасьянс",
+      "косынка",
+      "windows solitaire",
+      "solitaire windows",
+      "клондайк",
+      "klondike"
+     ],
+     "s": 0.00915,
+     "en": "Solitaire"
+    },
+    {
+     "c": "FreeCell",
+     "a": [
+      "фрикелл",
+      "freecell windows"
+     ],
+     "s": 0.00244,
+     "en": "FreeCell"
+    },
+    {
+     "c": "Space Cadet Pinball",
+     "a": [
+      "3d pinball",
+      "3d pinball space cadet",
+      "пинбол",
+      "pinball windows",
+      "space cadet",
+      "3d pinball for windows - space cadet"
+     ],
+     "s": 0.0061,
+     "en": "3D Pinball for Windows - Space Cadet"
+    },
+    {
+     "c": "GoldenEye 007",
+     "a": [
+      "goldeneye",
+      "голдеneye",
+      "голденай 007",
+      "золотой глаз",
+      "goldenee 007"
+     ],
+     "s": 0.00366,
+     "en": "GoldenEye 007"
+    },
+    {
+     "c": "Super Mario 64",
+     "a": [
+      "марио 64",
+      "mario 64",
+      "super mario sixty four"
+     ],
+     "s": 0.0061,
+     "en": "Super Mario 64"
+    },
+    {
+     "c": "Mario Kart",
+     "a": [
+      "марио карт",
+      "mario kart 64",
+      "super mario kart"
+     ],
+     "s": 0.0061,
+     "en": "Mario Kart"
+    },
+    {
+     "c": "Pokemon Red and Blue",
+     "a": [
+      "pokemon",
+      "покемон",
+      "покемоны",
+      "pokemon red",
+      "pokemon blue",
+      "pokemon red/blue",
+      "pokémon",
+      "pokémon red and blue",
+      "покемоны красная и синяя"
+     ],
+     "s": 0.0137,
+     "en": "Pokemon Red and Blue"
+    },
+    {
+     "c": "Street Fighter II",
+     "a": [
+      "street fighter",
+      "стрит файтер",
+      "street fighter 2",
+      "стритфайтер",
+      "sf2"
+     ],
+     "s": 0.0107,
+     "en": "Street Fighter II"
+    },
+    {
+     "c": "Mortal Kombat",
+     "a": [
+      "мортал комбат",
+      "mk",
+      "мк",
+      "mortal kombat 2",
+      "мортал комбат 2"
+     ],
+     "s": 0.0153,
+     "en": "Mortal Kombat"
+    },
+    {
+     "c": "Chrono Trigger",
+     "a": [
+      "хроно триггер",
+      "chrono cross",
+      "хроно кросс"
+     ],
+     "s": 0.00244,
+     "en": "Chrono Trigger"
+    },
+    {
+     "c": "Secret of Mana",
+     "a": [
+      "секрет оф мана"
+     ],
+     "s": 0.000915,
+     "en": "Secret of Mana"
+    },
+    {
+     "c": "EarthBound",
+     "a": [
+      "мазер 2",
+      "mother 2"
+     ],
+     "s": 0.00122,
+     "en": "EarthBound"
+    },
+    {
+     "c": "Banjo-Kazooie",
+     "a": [
+      "банджо казуи"
+     ],
+     "s": 0.00183,
+     "en": "Banjo-Kazooie"
+    },
+    {
+     "c": "Star Fox",
+     "a": [
+      "старфокс",
+      "star fox 64",
+      "лис",
+      "star fox snes"
+     ],
+     "s": 0.00183,
+     "en": "Star Fox"
+    },
+    {
+     "c": "Lode Runner",
+     "a": [
+      "лод раннер",
+      "lode runner game"
+     ],
+     "s": 0.00122,
+     "en": "Lode Runner"
+    },
+    {
+     "c": "Digger",
+     "a": [
+      "диггер",
+      "digger 1983",
+      "digger game"
+     ],
+     "s": 0.00122,
+     "en": "Digger"
+    },
+    {
+     "c": "Boulder Dash",
+     "a": [
+      "боулдер даш",
+      "boulder dash game"
+     ],
+     "s": 0.00122,
+     "en": "Boulder Dash"
+    },
+    {
+     "c": "Ну, погоди!",
+     "a": [
+      "nu pogodi",
+      "электроника ну погоди",
+      "волк и яйца",
+      "nu pogodi electronika",
+      "nu, pogodi! (elektronika)",
+      "wolf and eggs"
+     ],
+     "s": 0.0061,
+     "en": "Nu, pogodi! (Elektronika)"
+    },
+    {
+     "c": "Вангеры",
+     "a": [
+      "vangers",
+      "вангеры игра",
+      "vangers one for the road",
+      "vangery",
+      "vangeriy",
+      "vangeryy"
+     ],
+     "s": 0.00305,
+     "en": "Vangers"
+    },
+    {
+     "c": "Аллоды",
+     "a": [
+      "allods",
+      "allods the seal of mystery",
+      "аллоды печать тайны",
+      "allods 1",
+      "rage of mages",
+      "allody",
+      "allodiy",
+      "allodyy"
+     ],
+     "s": 0.00366,
+     "en": "Rage of Mages"
+    },
+    {
+     "c": "Петька и Василий Иванович",
+     "a": [
+      "petka",
+      "петька",
+      "petka and vasiliy ivanovich",
+      "петька и вич",
+      "василий иванович",
+      "petka and vasily ivanovich",
+      "petka i vasily ivanovich",
+      "petka i vasiliy ivanovich",
+      "petka i vasilyy ivanovich"
+     ],
+     "s": 0.00366,
+     "en": "Petka and Vasily Ivanovich"
+    },
+    {
+     "c": "Паркан",
+     "a": [
+      "parkan",
+      "паркан железная стратегия",
+      "parkan iron strategy"
+     ],
+     "s": 0.00122,
+     "en": "Parkan: Iron Strategy"
+    },
+    {
+     "c": "Sid Meier's Pirates!",
+     "a": [
+      "pirates",
+      "пираты сида мейера",
+      "пираты",
+      "пираты сида майера"
+     ],
+     "s": 0.00366,
+     "en": "Sid Meier's Pirates!"
+    },
+    {
+     "c": "Commander Keen",
+     "a": [
+      "командир кин",
+      "commander keen 4",
+      "keen"
+     ],
+     "s": 0.00183,
+     "en": "Commander Keen"
+    },
+    {
+     "c": "Pinball Fantasies",
+     "a": [
+      "пинбол фэнтези",
+      "pinball dreams",
+      "pinball illusions"
+     ],
+     "s": 0.00061,
+     "en": "Pinball Fantasies"
+    },
+    {
+     "c": "Scorched Earth",
+     "a": [
+      "скорчед эрс",
+      "scorched earth game",
+      "танки"
+     ],
+     "s": 0.000915,
+     "en": "Scorched Earth"
+    },
+    {
+     "c": "Gorillas",
+     "a": [
+      "gorillas qbasic",
+      "гориллы",
+      "gorilla.bas",
+      "gorillas.bas"
+     ],
+     "s": 0.00122,
+     "en": "Gorillas (QBasic)"
+    },
+    {
+     "c": "Nibbles",
+     "a": [
+      "nibbles qbasic",
+      "змейка qbasic",
+      "nibbles.bas"
+     ],
+     "s": 0.00061,
+     "en": "Nibbles (QBasic)"
+    },
+    {
+     "c": "Snake",
+     "a": [
+      "змейка",
+      "змея",
+      "snake nokia",
+      "nokia snake",
+      "змейка нокиа"
+     ],
+     "s": 0.0122,
+     "en": "Snake"
+    },
+    {
+     "c": "Zaxxon",
+     "a": [
+      "заксон"
+     ],
+     "s": 0.000305,
+     "en": "Zaxxon"
+    },
+    {
+     "c": "Dig Dug",
+     "a": [
+      "диг даг",
+      "digdug"
+     ],
+     "s": 0.00122,
+     "en": "Dig Dug"
+    },
+    {
+     "c": "Joust",
+     "a": [
+      "джоуст"
+     ],
+     "s": 0.000458,
+     "en": "Joust"
+    },
+    {
+     "c": "Tempest",
+     "a": [
+      "темпест"
+     ],
+     "s": 0.000458,
+     "en": "Tempest"
+    },
+    {
+     "c": "Battlezone",
+     "a": [
+      "батлзон"
+     ],
+     "s": 0.00061,
+     "en": "Battlezone"
+    },
+    {
+     "c": "Pole Position",
+     "a": [
+      "поул позишн",
+      "pole position namco"
+     ],
+     "s": 0.00122,
+     "en": "Pole Position"
+    },
+    {
+     "c": "Adventure",
+     "a": [
+      "adventure atari",
+      "атари адвенчур",
+      "adventure (atari 2600)",
+      "atari adventure"
+     ],
+     "s": 0.000366,
+     "en": "Adventure (Atari 2600)"
+    },
+    {
+     "c": "E.T. the Extra-Terrestrial",
+     "a": [
+      "e.t. atari",
+      "et 2600",
+      "e.t.",
+      "et игра",
+      "e.t. the extra terrestrial atari",
+      "e.t. the extra-terrestrial (atari 2600)"
+     ],
+     "s": 0.00183,
+     "en": "E.T. the Extra-Terrestrial (Atari 2600)"
+    }
+   ],
+   "reject": [
+    "minecraft",
+    "the sims",
+    "counter-strike",
+    "warcraft 3",
+    "gta 5",
+    "fortnite",
+    "игра",
+    "dota",
+    "warcraft iii",
+    "game",
+    "dota 2"
+   ],
+   "golden": {
+    "c": "Tennis for Two",
+    "why": "физик Уильям Хигинботам сделал её для открытого дня Брукхейвенской национальной лаборатории и впервые показал 18 октября 1958 года: картинка шла на осциллограф, а играли двумя алюминиевыми контроллерами"
+   },
+   "judgeHint": "Засчитывать компьютерные и видеоигры любой платформы (аркады, приставки, ПК, карманные), впервые вышедшие до 1 января 2000 года, в том числе учебные и научные (Tennis for Two, Spacewar!). Продолжения тоже считаются, если вышли до 2000 года; серия без номера (Mario, Zelda, Doom) считается её первой игрой. Игры, вышедшие в 2000 году и позже, и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "minecraft": "вышла в 2009 году, не до 2000",
+    "the sims": "вышла в 2000 году, не до 2000",
+    "counter-strike": "полная версия вышла в 2000 году, не до 2000",
+    "warcraft 3": "вышла в 2002 году, не до 2000",
+    "gta 5": "вышла в 2013 году, не до 2000",
+    "fortnite": "вышла в 2017 году, не до 2000",
+    "игра": "нужно назвать конкретную игру",
+    "dota": "вышла в 2003 году как мод и в 2013 как игра, не до 2000"
+   },
+   "en": {
+    "text": "Name a computer or video game released before 2000",
+    "note": "Any platform, like Tetris",
+    "hint": "Count computer and video games of any platform (arcade, console, PC, handheld) first released before 1 January 2000, including educational and scientific ones (Tennis for Two, Spacewar!). Sequels count if released before 2000; a series name without a number (Mario, Zelda, Doom) counts as its first game. Games released in 2000 or later and general words do not count. Russian and English names count the same.",
+    "golden": "physicist William Higinbotham made it for the open day of Brookhaven National Laboratory and first showed it on 18 October 1958: the picture was on an oscilloscope and players used two custom aluminum controllers",
+    "rejectWhy": {
+     "minecraft": "released in 2009, not before 2000",
+     "the sims": "released in 2000, not before 2000",
+     "counter strike": "the full release was in 2000, not before 2000",
+     "warcraft iii": "released in 2002, not before 2000",
+     "gta 5": "released in 2013, not before 2000",
+     "fortnite": "released in 2017, not before 2000",
+     "game": "name a specific game",
+     "dota 2": "released in 2003 as a mod, not before 2000"
+    }
+   }
+  },
+  {
+   "id": "i24r2",
+   "text": "Назовите термин вида «как услуга» (as a service)",
+   "note": "Сокращение или полное название, как SaaS",
+   "strip": [
+    "как услуга",
+    "как сервис",
+    "услуга",
+    "сервис",
+    "as a service",
+    "aas",
+    "service",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "SaaS",
+     "a": [
+      "софтвер эз э сервис",
+      "программное обеспечение как услуга",
+      "сас",
+      "software as a service",
+      "по как услуга",
+      "софт как услуга",
+      "по как сервис"
+     ],
+     "s": 0.392,
+     "en": "SaaS"
+    },
+    {
+     "c": "IaaS",
+     "a": [
+      "инфраструктура как услуга",
+      "иас",
+      "infrastructure as a service",
+      "айас",
+      "инфраструктура как сервис"
+     ],
+     "s": 0.148,
+     "en": "IaaS"
+    },
+    {
+     "c": "PaaS",
+     "a": [
+      "платформа как услуга",
+      "пас",
+      "platform as a service",
+      "платформа как сервис"
+     ],
+     "s": 0.131,
+     "en": "PaaS"
+    },
+    {
+     "c": "FaaS",
+     "a": [
+      "функция как услуга",
+      "function as a service",
+      "фас",
+      "функции как сервис"
+     ],
+     "s": 0.0349,
+     "en": "FaaS"
+    },
+    {
+     "c": "DaaS",
+     "a": [
+      "desktop as a service",
+      "data as a service",
+      "рабочий стол как услуга",
+      "данные как услуга",
+      "даас",
+      "десктоп как сервис"
+     ],
+     "s": 0.0262,
+     "en": "DaaS"
+    },
+    {
+     "c": "BaaS",
+     "a": [
+      "backend as a service",
+      "backend как услуга",
+      "бэкенд как сервис",
+      "бас",
+      "бэкенд как услуга",
+      "blockchain as a service",
+      "блокчейн как услуга",
+      "mobile backend as a service",
+      "mbaas"
+     ],
+     "s": 0.0262,
+     "en": "BaaS"
+    },
+    {
+     "c": "CaaS",
+     "a": [
+      "container as a service",
+      "контейнеры как услуга",
+      "контейнер как сервис",
+      "communications as a service"
+     ],
+     "s": 0.0105,
+     "en": "CaaS"
+    },
+    {
+     "c": "XaaS",
+     "a": [
+      "everything as a service",
+      "anything as a service",
+      "всё как услуга",
+      "икс аас",
+      "икс как услуга"
+     ],
+     "s": 0.0105,
+     "en": "XaaS"
+    },
+    {
+     "c": "MLaaS",
+     "a": [
+      "machine learning as a service",
+      "мл как услуга",
+      "машинное обучение как услуга",
+      "ml as a service"
+     ],
+     "s": 0.00697,
+     "en": "MLaaS"
+    },
+    {
+     "c": "AIaaS",
+     "a": [
+      "ai as a service",
+      "ии как услуга",
+      "искусственный интеллект как услуга"
+     ],
+     "s": 0.0105,
+     "en": "AIaaS"
+    },
+    {
+     "c": "DBaaS",
+     "a": [
+      "database as a service",
+      "база данных как услуга",
+      "субд как услуга",
+      "базы данных как сервис"
+     ],
+     "s": 0.0131,
+     "en": "DBaaS"
+    },
+    {
+     "c": "STaaS",
+     "a": [
+      "storage as a service",
+      "хранилище как услуга",
+      "хранилище как сервис"
+     ],
+     "s": 0.00523,
+     "en": "STaaS"
+    },
+    {
+     "c": "NaaS",
+     "a": [
+      "network as a service",
+      "сеть как услуга",
+      "сеть как сервис"
+     ],
+     "s": 0.00697,
+     "en": "NaaS"
+    },
+    {
+     "c": "DRaaS",
+     "a": [
+      "disaster recovery as a service",
+      "dr as a service",
+      "восстановление после сбоев как услуга"
+     ],
+     "s": 0.00523,
+     "en": "DRaaS"
+    },
+    {
+     "c": "SECaaS",
+     "a": [
+      "security as a service",
+      "безопасность как услуга",
+      "безопасность как сервис"
+     ],
+     "s": 0.00697,
+     "en": "SECaaS"
+    },
+    {
+     "c": "IDaaS",
+     "a": [
+      "identity as a service",
+      "идентификация как услуга",
+      "identity as a service idaas"
+     ],
+     "s": 0.00523,
+     "en": "IDaaS"
+    },
+    {
+     "c": "MaaS",
+     "a": [
+      "mobility as a service",
+      "мобильность как услуга",
+      "metal as a service",
+      "model as a service",
+      "model as service"
+     ],
+     "s": 0.0105,
+     "en": "MaaS"
+    },
+    {
+     "c": "HaaS",
+     "a": [
+      "hardware as a service",
+      "железо как услуга",
+      "оборудование как услуга"
+     ],
+     "s": 0.00523,
+     "en": "HaaS"
+    },
+    {
+     "c": "BPaaS",
+     "a": [
+      "business process as a service",
+      "бизнес процесс как услуга"
+     ],
+     "s": 0.00262,
+     "en": "BPaaS"
+    },
+    {
+     "c": "CCaaS",
+     "a": [
+      "contact center as a service",
+      "колл центр как услуга"
+     ],
+     "s": 0.00262,
+     "en": "CCaaS"
+    },
+    {
+     "c": "UCaaS",
+     "a": [
+      "unified communications as a service",
+      "унифицированные коммуникации как услуга"
+     ],
+     "s": 0.00262,
+     "en": "UCaaS"
+    },
+    {
+     "c": "TaaS",
+     "a": [
+      "testing as a service",
+      "тестирование как услуга",
+      "test as a service"
+     ],
+     "s": 0.00349,
+     "en": "TaaS"
+    },
+    {
+     "c": "Ransomware as a service",
+     "a": [
+      "программа вымогатель как услуга",
+      "вымогатель как услуга",
+      "raas",
+      "раас"
+     ],
+     "s": 0.00174,
+     "en": "Ransomware as a service"
+    },
+    {
+     "c": "Analytics as a service",
+     "a": [
+      "аналитика как услуга",
+      "aaas"
+     ],
+     "s": 0.00262,
+     "en": "Analytics as a service"
+    },
+    {
+     "c": "BIaaS",
+     "a": [
+      "business intelligence as a service",
+      "bi как услуга"
+     ],
+     "s": 0.00174,
+     "en": "BIaaS"
+    },
+    {
+     "c": "Monitoring as a service",
+     "a": [
+      "мониторинг как услуга",
+      "mon as a service",
+      "moaas"
+     ],
+     "s": 0.00262,
+     "en": "Monitoring as a service"
+    },
+    {
+     "c": "Logging as a service",
+     "a": [
+      "логи как услуга",
+      "laas",
+      "logging as service"
+     ],
+     "s": 0.00105,
+     "en": "Logging as a service"
+    },
+    {
+     "c": "Compliance as a service",
+     "a": [
+      "соответствие как услуга",
+      "compaas"
+     ],
+     "s": 0.000523,
+     "en": "Compliance as a service"
+    },
+    {
+     "c": "Cybercrime as a service",
+     "a": [
+      "crime as a service",
+      "преступление как услуга",
+      "caas crime",
+      "cybercrime as service"
+     ],
+     "s": 0.00131,
+     "en": "Cybercrime as a service"
+    },
+    {
+     "c": "Malware as a service",
+     "a": [
+      "вирус как услуга",
+      "maas malware"
+     ],
+     "s": 0.00174,
+     "en": "Malware as a service"
+    },
+    {
+     "c": "Phishing as a service",
+     "a": [
+      "фишинг как услуга",
+      "phaas"
+     ],
+     "s": 0.00105,
+     "en": "Phishing as a service"
+    },
+    {
+     "c": "DDoS as a service",
+     "a": [
+      "ддос как услуга",
+      "booter",
+      "стрессер",
+      "stresser",
+      "ddosaas"
+     ],
+     "s": 0.00174,
+     "en": "DDoS as a service"
+    },
+    {
+     "c": "Penetration testing as a service",
+     "a": [
+      "ptaas",
+      "pentest as a service",
+      "пентест как услуга",
+      "pentesting as a service"
+     ],
+     "s": 0.00174,
+     "en": "Penetration testing as a service"
+    },
+    {
+     "c": "Vulnerability management as a service",
+     "a": [
+      "vmaas",
+      "vulnerabilitiy management as a service",
+      "vulnerabilityy management as a service"
+     ],
+     "s": 0.000523,
+     "en": "Vulnerability management as a service"
+    },
+    {
+     "c": "EDR as a service",
+     "a": [
+      "mdr",
+      "managed detection and response",
+      "edraas"
+     ],
+     "s": 0.000697,
+     "en": "Managed detection and response"
+    },
+    {
+     "c": "SOC as a service",
+     "a": [
+      "socaas",
+      "soc как услуга"
+     ],
+     "s": 0.00105,
+     "en": "SOC as a service"
+    },
+    {
+     "c": "GPU as a service",
+     "a": [
+      "gpuaas",
+      "gpu как услуга",
+      "gpu cloud"
+     ],
+     "s": 0.00523,
+     "en": "GPU as a service"
+    },
+    {
+     "c": "Compute as a service",
+     "a": [
+      "вычисления как услуга",
+      "comp as a service",
+      "computeaas",
+      "cpuaas"
+     ],
+     "s": 0.00174,
+     "en": "Compute as a service"
+    },
+    {
+     "c": "Learning as a service",
+     "a": [
+      "обучение как услуга",
+      "laas learning",
+      "education as a service",
+      "edtech as a service"
+     ],
+     "s": 0.00174,
+     "en": "Learning as a service"
+    },
+    {
+     "c": "Gaming as a service",
+     "a": [
+      "gaas",
+      "гейминг как услуга",
+      "game as a service",
+      "игры как услуга",
+      "games as a service"
+     ],
+     "s": 0.0105,
+     "en": "Games as a service"
+    },
+    {
+     "c": "Content as a service",
+     "a": [
+      "контент как услуга",
+      "caas content"
+     ],
+     "s": 0.00174,
+     "en": "Content as a service"
+    },
+    {
+     "c": "Voice as a service",
+     "a": [
+      "голос как услуга",
+      "vaas"
+     ],
+     "s": 0.00105,
+     "en": "Voice as a service"
+    },
+    {
+     "c": "Video as a service",
+     "a": [
+      "видео как услуга",
+      "vidaas"
+     ],
+     "s": 0.00105,
+     "en": "Video as a service"
+    },
+    {
+     "c": "Email as a service",
+     "a": [
+      "почта как услуга",
+      "emaas"
+     ],
+     "s": 0.00105,
+     "en": "Email as a service"
+    },
+    {
+     "c": "Print as a service",
+     "a": [
+      "печать как услуга",
+      "paas print",
+      "managed print services",
+      "mps"
+     ],
+     "s": 0.00174,
+     "en": "Print as a service"
+    },
+    {
+     "c": "Space as a service",
+     "a": [
+      "spaas",
+      "космос как услуга"
+     ],
+     "s": 0.00105,
+     "en": "Space as a service"
+    },
+    {
+     "c": "Insurance as a service",
+     "a": [
+      "insurtech as a service",
+      "iaas insurance"
+     ],
+     "s": 0.000523,
+     "en": "Insurance as a service"
+    },
+    {
+     "c": "Bank as a service",
+     "a": [
+      "baas bank",
+      "banking as a service",
+      "банк как услуга",
+      "банкинг как услуга"
+     ],
+     "s": 0.00523,
+     "en": "Banking as a service"
+    },
+    {
+     "c": "Fraud as a service",
+     "a": [
+      "фрод как услуга",
+      "fraudaas"
+     ],
+     "s": 0.000697,
+     "en": "Fraud as a service"
+    },
+    {
+     "c": "Dev environment as a service",
+     "a": [
+      "среда разработки как услуга",
+      "deaas"
+     ],
+     "s": 0.000697,
+     "en": "Dev environment as a service"
+    },
+    {
+     "c": "IDE as a service",
+     "a": [
+      "cloud ide",
+      "облачная ide",
+      "ideaas"
+     ],
+     "s": 0.000523,
+     "en": "IDE as a service"
+    },
+    {
+     "c": "Coding as a service",
+     "a": [
+      "программирование как услуга",
+      "codaas"
+     ],
+     "s": 0.000872,
+     "en": "Coding as a service"
+    },
+    {
+     "c": "Backup as a service",
+     "a": [
+      "бэкап как услуга",
+      "baas backup",
+      "резервное копирование как услуга",
+      "bkaas"
+     ],
+     "s": 0.00697,
+     "en": "Backup as a service"
+    },
+    {
+     "c": "Workspace as a service",
+     "a": [
+      "рабочее место как услуга",
+      "wsaas"
+     ],
+     "s": 0.00105,
+     "en": "Workspace as a service"
+    }
+   ],
+   "reject": [
+    "iac",
+    "infrastructure as code",
+    "saas платформа",
+    "облако",
+    "aas",
+    "услуга",
+    "devops",
+    "api",
+    "cloud",
+    "service"
+   ],
+   "golden": {
+    "c": "Ransomware as a service",
+    "why": "это бизнес-модель киберпреступников: разработчик вымогателя сдаёт его другим хакерам, и обычная схема делит доход так: 20 процентов разработчику и 80 процентов тому, кто заражает"
+   },
+   "judgeHint": "Засчитывать термины вида «X как услуга» (X as a Service), сокращённые (SaaS, FaaS) или полностью (Software as a Service), в том числе из безопасности и преступного мира (Ransomware as a service). Термины с одинаковым сокращением и разным смыслом (DaaS как рабочий стол и как данные; BaaS как бэкенд и как блокчейн) считаются одним ответом. IaC («как код») и другие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "iac": "это «инфраструктура как код», а не «как услуга»",
+    "infrastructure as code": "это «инфраструктура как код», а не «как услуга»",
+    "saas платформа": "нужен сам термин, а не описание",
+    "облако": "нужен конкретный термин «как услуга»",
+    "aas": "нужен конкретный термин «как услуга»",
+    "услуга": "нужен конкретный термин «как услуга»",
+    "devops": "это подход к разработке, а не «как услуга»",
+    "api": "это интерфейс, а не «как услуга»"
+   },
+   "en": {
+    "text": "Name an \"as a service\" term",
+    "note": "The acronym or full form, like SaaS",
+    "hint": "Count terms of the form X as a Service, as acronyms (SaaS, FaaS) or in full (Software as a Service), including security and crime ones (Ransomware as a service). Terms with the same acronym and different meaning (DaaS as desktop and as data; BaaS as backend and as blockchain) are one answer. IaC (as code) and other words do not count. Russian and English names count the same.",
+    "golden": "this is a cybercrime business model in which a ransomware developer sells access to other hackers, and a common split gives the developer 20 percent and the affiliate 80 percent",
+    "rejectWhy": {
+     "infrastructure as code": "infrastructure as code, not as a service",
+     "saas платформа": "a term is needed, not a description",
+     "cloud": "a specific as-a-service term is needed",
+     "aas": "a specific as-a-service term is needed",
+     "service": "a specific as-a-service term is needed",
+     "devops": "an approach to development, not an as-a-service term",
+     "api": "an interface, not an as-a-service term"
+    }
+   }
+  },
+  {
+   "id": "i24r3",
+   "text": "Назовите знаменитую научную статью по ИИ или машинному обучению",
+   "note": "Название или привычное имя, как Attention Is All You Need",
+   "strip": [
+    "статья",
+    "научная статья",
+    "paper",
+    "работа",
+    "публикация",
+    "article",
+    "research paper",
+    "publication",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Attention Is All You Need",
+     "a": [
+      "аттеншн",
+      "трансформер",
+      "transformer",
+      "внимание это все что вам нужно",
+      "attention all you need",
+      "vaswani",
+      "attention is all eu need"
+     ],
+     "s": 0.258,
+     "en": "Attention Is All You Need"
+    },
+    {
+     "c": "ImageNet Classification with Deep Convolutional Neural Networks",
+     "a": [
+      "alexnet",
+      "алекснет",
+      "imagenet classification",
+      "alex net",
+      "krizhevsky"
+     ],
+     "s": 0.0323,
+     "en": "ImageNet Classification with Deep Convolutional Neural Networks"
+    },
+    {
+     "c": "Deep Residual Learning for Image Recognition",
+     "a": [
+      "resnet",
+      "ресnet",
+      "ресет",
+      "residual learning",
+      "deep residual learning",
+      "resnet paper"
+     ],
+     "s": 0.0323,
+     "en": "Deep Residual Learning for Image Recognition"
+    },
+    {
+     "c": "Generative Adversarial Networks",
+     "a": [
+      "gan",
+      "ган",
+      "ганы",
+      "goodfellow gan",
+      "генеративно-состязательные сети",
+      "gans"
+     ],
+     "s": 0.0258,
+     "en": "Generative Adversarial Networks"
+    },
+    {
+     "c": "BERT: Pre-training of Deep Bidirectional Transformers",
+     "a": [
+      "bert",
+      "берт",
+      "bert paper"
+     ],
+     "s": 0.0323,
+     "en": "BERT: Pre-training of Deep Bidirectional Transformers"
+    },
+    {
+     "c": "Language Models are Few-Shot Learners",
+     "a": [
+      "gpt-3",
+      "gpt3",
+      "гпт-3",
+      "few shot learners",
+      "gpt-3 paper"
+     ],
+     "s": 0.0258,
+     "en": "Language Models are Few-Shot Learners"
+    },
+    {
+     "c": "Adam: A Method for Stochastic Optimization",
+     "a": [
+      "adam",
+      "адам",
+      "adam paper",
+      "adam optimizer"
+     ],
+     "s": 0.0161,
+     "en": "Adam: A Method for Stochastic Optimization"
+    },
+    {
+     "c": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+     "a": [
+      "dropout",
+      "дропаут",
+      "dropout paper"
+     ],
+     "s": 0.0129,
+     "en": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+    },
+    {
+     "c": "Batch Normalization",
+     "a": [
+      "batchnorm",
+      "батч нормализация",
+      "batch norm",
+      "batch normalization paper"
+     ],
+     "s": 0.0129,
+     "en": "Batch Normalization"
+    },
+    {
+     "c": "Playing Atari with Deep Reinforcement Learning",
+     "a": [
+      "atari dqn",
+      "dqn",
+      "дкн",
+      "deep q network",
+      "playing atari"
+     ],
+     "s": 0.0161,
+     "en": "Playing Atari with Deep Reinforcement Learning"
+    },
+    {
+     "c": "Human-level control through deep reinforcement learning",
+     "a": [
+      "human level control",
+      "dqn nature",
+      "deepmind dqn"
+     ],
+     "s": 0.00516,
+     "en": "Human-level control through deep reinforcement learning"
+    },
+    {
+     "c": "Mastering the game of Go with deep neural networks and tree search",
+     "a": [
+      "alphago",
+      "альфаго",
+      "alpha go",
+      "mastering the game of go"
+     ],
+     "s": 0.0194,
+     "en": "Mastering the game of Go with deep neural networks and tree search"
+    },
+    {
+     "c": "Mastering Chess and Shogi by Self-Play",
+     "a": [
+      "alphazero",
+      "альфазеро",
+      "alpha zero",
+      "mastering chess and shogi biy self-play",
+      "mastering chess and shogi byy self-play"
+     ],
+     "s": 0.00387,
+     "en": "Mastering Chess and Shogi by Self-Play"
+    },
+    {
+     "c": "Highly accurate protein structure prediction with AlphaFold",
+     "a": [
+      "alphafold",
+      "альфафолд",
+      "alpha fold",
+      "highliy accurate protein structure prediction with alphafold",
+      "highlyy accurate protein structure prediction with alphafold"
+     ],
+     "s": 0.0129,
+     "en": "Highly accurate protein structure prediction with AlphaFold"
+    },
+    {
+     "c": "Efficient Estimation of Word Representations in Vector Space",
+     "a": [
+      "word2vec",
+      "ворд ту век",
+      "word to vec",
+      "w2v"
+     ],
+     "s": 0.0258,
+     "en": "Efficient Estimation of Word Representations in Vector Space"
+    },
+    {
+     "c": "GloVe: Global Vectors for Word Representation",
+     "a": [
+      "glove",
+      "глов",
+      "глав"
+     ],
+     "s": 0.00387,
+     "en": "GloVe: Global Vectors for Word Representation"
+    },
+    {
+     "c": "Long Short-Term Memory",
+     "a": [
+      "lstm",
+      "лстм",
+      "хохрайтер",
+      "hochreiter",
+      "long short-term memoriy",
+      "long short-term memoryy"
+     ],
+     "s": 0.0161,
+     "en": "Long Short-Term Memory"
+    },
+    {
+     "c": "Sequence to Sequence Learning with Neural Networks",
+     "a": [
+      "seq2seq",
+      "сек ту сек",
+      "seq to seq"
+     ],
+     "s": 0.00774,
+     "en": "Sequence to Sequence Learning with Neural Networks"
+    },
+    {
+     "c": "Neural Machine Translation by Jointly Learning to Align and Translate",
+     "a": [
+      "bahdanau attention",
+      "bahdanau",
+      "багданау",
+      "багданау внимание",
+      "jointly learning to align and translate",
+      "neural machine translation biy jointliy learning to align and translate",
+      "neural machine translation byy jointlyy learning to align and translate"
+     ],
+     "s": 0.00516,
+     "en": "Neural Machine Translation by Jointly Learning to Align and Translate"
+    },
+    {
+     "c": "Auto-Encoding Variational Bayes",
+     "a": [
+      "vae",
+      "вае",
+      "variational autoencoder",
+      "вариационный автоэнкодер",
+      "kingma",
+      "auto-encoding variational baes"
+     ],
+     "s": 0.00774,
+     "en": "Auto-Encoding Variational Bayes"
+    },
+    {
+     "c": "Denoising Diffusion Probabilistic Models",
+     "a": [
+      "ddpm",
+      "диффузия",
+      "diffusion models",
+      "ddpm paper",
+      "diffusion"
+     ],
+     "s": 0.00774,
+     "en": "Denoising Diffusion Probabilistic Models"
+    },
+    {
+     "c": "High-Resolution Image Synthesis with Latent Diffusion Models",
+     "a": [
+      "stable diffusion",
+      "latent diffusion",
+      "stable diffusion paper",
+      "ldm"
+     ],
+     "s": 0.00774,
+     "en": "High-Resolution Image Synthesis with Latent Diffusion Models"
+    },
+    {
+     "c": "Learning Transferable Visual Models From Natural Language Supervision",
+     "a": [
+      "clip",
+      "клип",
+      "openai clip"
+     ],
+     "s": 0.00774,
+     "en": "Learning Transferable Visual Models From Natural Language Supervision"
+    },
+    {
+     "c": "An Image is Worth 16x16 Words",
+     "a": [
+      "vit",
+      "вит",
+      "vision transformer",
+      "vit paper"
+     ],
+     "s": 0.00774,
+     "en": "An Image is Worth 16x16 Words"
+    },
+    {
+     "c": "Scaling Laws for Neural Language Models",
+     "a": [
+      "scaling laws",
+      "законы масштабирования",
+      "kaplan"
+     ],
+     "s": 0.00774,
+     "en": "Scaling Laws for Neural Language Models"
+    },
+    {
+     "c": "Training Compute-Optimal Large Language Models",
+     "a": [
+      "chinchilla",
+      "чинчилла",
+      "chinchilla paper"
+     ],
+     "s": 0.00516,
+     "en": "Training Compute-Optimal Large Language Models"
+    },
+    {
+     "c": "LLaMA: Open and Efficient Foundation Language Models",
+     "a": [
+      "llama",
+      "лама",
+      "llama paper"
+     ],
+     "s": 0.00968,
+     "en": "LLaMA: Open and Efficient Foundation Language Models"
+    },
+    {
+     "c": "Training language models to follow instructions with human feedback",
+     "a": [
+      "instructgpt",
+      "rlhf",
+      "rlhf paper",
+      "инструкт гпт"
+     ],
+     "s": 0.00774,
+     "en": "Training language models to follow instructions with human feedback"
+    },
+    {
+     "c": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+     "a": [
+      "chain of thought",
+      "cot",
+      "цепочка рассуждений"
+     ],
+     "s": 0.00774,
+     "en": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+    },
+    {
+     "c": "Constitutional AI: Harmlessness from AI Feedback",
+     "a": [
+      "constitutional ai",
+      "конституционный ии"
+     ],
+     "s": 0.00194,
+     "en": "Constitutional AI: Harmlessness from AI Feedback"
+    },
+    {
+     "c": "LoRA: Low-Rank Adaptation of Large Language Models",
+     "a": [
+      "lora",
+      "лора",
+      "low-rank adaptation"
+     ],
+     "s": 0.00774,
+     "en": "LoRA: Low-Rank Adaptation of Large Language Models"
+    },
+    {
+     "c": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+     "a": [
+      "mixture of experts",
+      "moe",
+      "sparsely gated moe",
+      "outrageously large neural networks: the sparsely-gated mixture-of-experts laer",
+      "outrageousliy large neural networks: the sparseliy-gated mixture-of-experts layer",
+      "outrageouslyy large neural networks: the sparselyy-gated mixture-of-experts layer"
+     ],
+     "s": 0.00194,
+     "en": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer"
+    },
+    {
+     "c": "You Only Look Once: Unified, Real-Time Object Detection",
+     "a": [
+      "yolo",
+      "йоло",
+      "you only look once",
+      "eu only look once: unified, real-time object detection",
+      "you onliy look once: unified, real-time object detection",
+      "you onlyy look once: unified, real-time object detection"
+     ],
+     "s": 0.0129,
+     "en": "You Only Look Once: Unified, Real-Time Object Detection"
+    },
+    {
+     "c": "Faster R-CNN",
+     "a": [
+      "faster rcnn",
+      "фастер ркнн",
+      "r-cnn",
+      "rcnn"
+     ],
+     "s": 0.00516,
+     "en": "Faster R-CNN"
+    },
+    {
+     "c": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+     "a": [
+      "u-net",
+      "unet",
+      "юнет",
+      "у-нет"
+     ],
+     "s": 0.00968,
+     "en": "U-Net: Convolutional Networks for Biomedical Image Segmentation"
+    },
+    {
+     "c": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+     "a": [
+      "vgg",
+      "vgg16",
+      "vgg net",
+      "вгг",
+      "veriy deep convolutional networks for large-scale image recognition",
+      "veryy deep convolutional networks for large-scale image recognition"
+     ],
+     "s": 0.00774,
+     "en": "Very Deep Convolutional Networks for Large-Scale Image Recognition"
+    },
+    {
+     "c": "Going Deeper with Convolutions",
+     "a": [
+      "inception",
+      "googlenet",
+      "inception v1",
+      "гуглнет",
+      "инсепшн"
+     ],
+     "s": 0.00774,
+     "en": "Going Deeper with Convolutions"
+    },
+    {
+     "c": "Densely Connected Convolutional Networks",
+     "a": [
+      "densenet",
+      "денснет",
+      "denseliy connected convolutional networks",
+      "denselyy connected convolutional networks"
+     ],
+     "s": 0.00194,
+     "en": "Densely Connected Convolutional Networks"
+    },
+    {
+     "c": "Gradient-Based Learning Applied to Document Recognition",
+     "a": [
+      "lenet",
+      "ленет",
+      "lenet-5",
+      "lecun lenet"
+     ],
+     "s": 0.00968,
+     "en": "Gradient-Based Learning Applied to Document Recognition"
+    },
+    {
+     "c": "Deep learning",
+     "a": [
+      "deep learning nature",
+      "глубокое обучение lecun bengio hinton",
+      "deep learning lecun",
+      "deep learning review",
+      "deep learning nature 2015",
+      "deep learning (lecun, bengio, hinton)"
+     ],
+     "s": 0.00774,
+     "en": "Deep learning (LeCun, Bengio, Hinton)"
+    },
+    {
+     "c": "Learning representations by back-propagating errors",
+     "a": [
+      "backpropagation",
+      "обратное распространение ошибки",
+      "backprop",
+      "rumelhart hinton williams",
+      "rumelhart",
+      "backprop paper",
+      "learning representations biy back-propagating errors",
+      "learning representations byy back-propagating errors"
+     ],
+     "s": 0.0194,
+     "en": "Learning representations by back-propagating errors"
+    },
+    {
+     "c": "Computing Machinery and Intelligence",
+     "a": [
+      "тест тьюринга",
+      "turing test",
+      "turing test paper",
+      "can machines think",
+      "imitation game",
+      "имитационная игра",
+      "computing machinery and intelligence turing",
+      "computing machineriy and intelligence",
+      "computing machineryy and intelligence"
+     ],
+     "s": 0.0387,
+     "en": "Computing Machinery and Intelligence"
+    },
+    {
+     "c": "The Perceptron",
+     "a": [
+      "perceptron",
+      "перцептрон",
+      "rosenblatt",
+      "розенблатт",
+      "the perceptron a probabilistic model"
+     ],
+     "s": 0.00774,
+     "en": "The Perceptron: A Probabilistic Model"
+    },
+    {
+     "c": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+     "a": [
+      "mcculloch pitts",
+      "мак каллок питтс",
+      "mcculloch and pitts",
+      "нейрон макколлока питтса",
+      "мкколлок питтс",
+      "a logical calculus of the ideas immanent in nervous activitiy",
+      "a logical calculus of the ideas immanent in nervous activityy"
+     ],
+     "s": 0.00129,
+     "en": "A Logical Calculus of the Ideas Immanent in Nervous Activity"
+    },
+    {
+     "c": "A Fast Learning Algorithm for Deep Belief Nets",
+     "a": [
+      "deep belief nets",
+      "dbn",
+      "сети глубокого доверия",
+      "hinton dbn"
+     ],
+     "s": 0.00194,
+     "en": "A Fast Learning Algorithm for Deep Belief Nets"
+    },
+    {
+     "c": "Reducing the Dimensionality of Data with Neural Networks",
+     "a": [
+      "hinton autoencoder",
+      "reducing dimensionality",
+      "hinton salakhutdinov",
+      "reducing the dimensionalitiy of data with neural networks",
+      "reducing the dimensionalityy of data with neural networks"
+     ],
+     "s": 0.00194,
+     "en": "Reducing the Dimensionality of Data with Neural Networks"
+    },
+    {
+     "c": "Neural Turing Machines",
+     "a": [
+      "neural turing machine",
+      "нейронная машина тьюринга",
+      "ntm"
+     ],
+     "s": 0.00258,
+     "en": "Neural Turing Machines"
+    },
+    {
+     "c": "Proximal Policy Optimization Algorithms",
+     "a": [
+      "ppo",
+      "ппо",
+      "proximal policy optimization",
+      "proximal policiy optimization algorithms",
+      "proximal policyy optimization algorithms"
+     ],
+     "s": 0.00774,
+     "en": "Proximal Policy Optimization Algorithms"
+    },
+    {
+     "c": "Asynchronous Methods for Deep Reinforcement Learning",
+     "a": [
+      "a3c",
+      "а3с",
+      "asynchronous methods"
+     ],
+     "s": 0.00129,
+     "en": "Asynchronous Methods for Deep Reinforcement Learning"
+    },
+    {
+     "c": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+     "a": [
+      "dartmouth proposal",
+      "дартмутское предложение",
+      "дартмутская конференция",
+      "dartmouth workshop",
+      "dartmouth"
+     ],
+     "s": 0.00774,
+     "en": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence"
+    },
+    {
+     "c": "Minds, Brains, and Programs",
+     "a": [
+      "chinese room",
+      "китайская комната",
+      "searle",
+      "сёрл",
+      "минды мозги и программы"
+     ],
+     "s": 0.00968,
+     "en": "Minds, Brains, and Programs"
+    },
+    {
+     "c": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+     "a": [
+      "efficientnet",
+      "эффективнет"
+     ],
+     "s": 0.00387,
+     "en": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks"
+    },
+    {
+     "c": "Swin Transformer",
+     "a": [
+      "swin",
+      "свин трансформер"
+     ],
+     "s": 0.00258,
+     "en": "Swin Transformer"
+    },
+    {
+     "c": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+     "a": [
+      "t5",
+      "т5",
+      "t5 paper"
+     ],
+     "s": 0.00387,
+     "en": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+    },
+    {
+     "c": "Language Models are Unsupervised Multitask Learners",
+     "a": [
+      "gpt-2",
+      "gpt2",
+      "гпт-2"
+     ],
+     "s": 0.00774,
+     "en": "Language Models are Unsupervised Multitask Learners"
+    },
+    {
+     "c": "Improving Language Understanding by Generative Pre-Training",
+     "a": [
+      "gpt-1",
+      "gpt1",
+      "гпт-1",
+      "generative pre-training",
+      "improving language understanding biy generative pre-training",
+      "improving language understanding byy generative pre-training"
+     ],
+     "s": 0.00387,
+     "en": "Improving Language Understanding by Generative Pre-Training"
+    },
+    {
+     "c": "Deep Contextualized Word Representations",
+     "a": [
+      "elmo",
+      "эльмо",
+      "deep contextualized"
+     ],
+     "s": 0.00387,
+     "en": "Deep Contextualized Word Representations"
+    },
+    {
+     "c": "Flamingo: a Visual Language Model for Few-Shot Learning",
+     "a": [
+      "flamingo",
+      "фламинго"
+     ],
+     "s": 0.000645,
+     "en": "Flamingo: a Visual Language Model for Few-Shot Learning"
+    },
+    {
+     "c": "Segment Anything",
+     "a": [
+      "sam",
+      "segment anything model",
+      "sam meta"
+     ],
+     "s": 0.00516,
+     "en": "Segment Anything"
+    },
+    {
+     "c": "Zero-Shot Text-to-Image Generation",
+     "a": [
+      "dall-e",
+      "dalle",
+      "далли",
+      "dall-e paper"
+     ],
+     "s": 0.00516,
+     "en": "Zero-Shot Text-to-Image Generation"
+    },
+    {
+     "c": "Robust Speech Recognition via Large-Scale Weak Supervision",
+     "a": [
+      "whisper",
+      "виспер",
+      "whisper paper"
+     ],
+     "s": 0.00387,
+     "en": "Robust Speech Recognition via Large-Scale Weak Supervision"
+    },
+    {
+     "c": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+     "a": [
+      "toolformer",
+      "тулформер"
+     ],
+     "s": 0.000645,
+     "en": "Toolformer: Language Models Can Teach Themselves to Use Tools"
+    },
+    {
+     "c": "ReAct: Synergizing Reasoning and Acting in Language Models",
+     "a": [
+      "react",
+      "react prompting",
+      "реакт агент"
+     ],
+     "s": 0.00194,
+     "en": "ReAct: Synergizing Reasoning and Acting in Language Models"
+    },
+    {
+     "c": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+     "a": [
+      "rag",
+      "раг",
+      "retrieval augmented generation",
+      "rag paper"
+     ],
+     "s": 0.00774,
+     "en": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+    },
+    {
+     "c": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+     "a": [
+      "mamba",
+      "мамба",
+      "ssm mamba"
+     ],
+     "s": 0.00387,
+     "en": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+    },
+    {
+     "c": "Sparks of Artificial General Intelligence",
+     "a": [
+      "sparks of agi",
+      "искры agi",
+      "sparks of agi paper"
+     ],
+     "s": 0.00258,
+     "en": "Sparks of Artificial General Intelligence"
+    },
+    {
+     "c": "On the Dangers of Stochastic Parrots",
+     "a": [
+      "stochastic parrots",
+      "стохастические попугаи",
+      "bender",
+      "бендер"
+     ],
+     "s": 0.00516,
+     "en": "On the Dangers of Stochastic Parrots"
+    },
+    {
+     "c": "Concrete Problems in AI Safety",
+     "a": [
+      "concrete problems",
+      "concrete problems in ai safetiy",
+      "concrete problems in ai safetyy"
+     ],
+     "s": 0.00129,
+     "en": "Concrete Problems in AI Safety"
+    },
+    {
+     "c": "Explaining and Harnessing Adversarial Examples",
+     "a": [
+      "adversarial examples",
+      "fgsm",
+      "состязательные примеры",
+      "explaining and harnessing"
+     ],
+     "s": 0.00258,
+     "en": "Explaining and Harnessing Adversarial Examples"
+    },
+    {
+     "c": "Intriguing properties of neural networks",
+     "a": [
+      "intriguing properties",
+      "szegedy"
+     ],
+     "s": 0.00129,
+     "en": "Intriguing properties of neural networks"
+    },
+    {
+     "c": "XGBoost: A Scalable Tree Boosting System",
+     "a": [
+      "xgboost",
+      "иксджибуст",
+      "xg boost",
+      "xgboost paper"
+     ],
+     "s": 0.00774,
+     "en": "XGBoost: A Scalable Tree Boosting System"
+    },
+    {
+     "c": "Random Forests",
+     "a": [
+      "random forest",
+      "случайный лес",
+      "breiman",
+      "бреймана",
+      "random forests breiman"
+     ],
+     "s": 0.00774,
+     "en": "Random Forests"
+    },
+    {
+     "c": "Support-Vector Networks",
+     "a": [
+      "svm",
+      "метод опорных векторов",
+      "cortes vapnik",
+      "вапник"
+     ],
+     "s": 0.00516,
+     "en": "Support-Vector Networks"
+    },
+    {
+     "c": "Greedy Function Approximation: A Gradient Boosting Machine",
+     "a": [
+      "gradient boosting",
+      "градиентный бустинг",
+      "friedman",
+      "фридман",
+      "greediy function approximation: a gradient boosting machine",
+      "greedyy function approximation: a gradient boosting machine"
+     ],
+     "s": 0.00387,
+     "en": "Greedy Function Approximation: A Gradient Boosting Machine"
+    },
+    {
+     "c": "A Decision-Theoretic Generalization of On-Line Learning",
+     "a": [
+      "adaboost",
+      "адабуст",
+      "freund schapire",
+      "ада буст"
+     ],
+     "s": 0.00258,
+     "en": "A Decision-Theoretic Generalization of On-Line Learning"
+    },
+    {
+     "c": "Neural Architecture Search with Reinforcement Learning",
+     "a": [
+      "nas",
+      "neural architecture search",
+      "поиск нейросетевых архитектур",
+      "zoph le"
+     ],
+     "s": 0.00129,
+     "en": "Neural Architecture Search with Reinforcement Learning"
+    },
+    {
+     "c": "Learning to learn by gradient descent by gradient descent",
+     "a": [
+      "learning to learn",
+      "l2l",
+      "learning to learn by gradient descent",
+      "learning to learn biy gradient descent biy gradient descent",
+      "learning to learn byy gradient descent byy gradient descent"
+     ],
+     "s": 0.000645,
+     "en": "Learning to learn by gradient descent by gradient descent"
+    },
+    {
+     "c": "Deep Speech: Scaling up end-to-end speech recognition",
+     "a": [
+      "deep speech",
+      "дип спич"
+     ],
+     "s": 0.00129,
+     "en": "Deep Speech: Scaling up end-to-end speech recognition"
+    },
+    {
+     "c": "WaveNet: A Generative Model for Raw Audio",
+     "a": [
+      "wavenet",
+      "вейвнет",
+      "вейвнэт"
+     ],
+     "s": 0.00258,
+     "en": "WaveNet: A Generative Model for Raw Audio"
+    },
+    {
+     "c": "Neural Style Transfer",
+     "a": [
+      "a neural algorithm of artistic style",
+      "style transfer",
+      "перенос стиля",
+      "neural style"
+     ],
+     "s": 0.00258,
+     "en": "A Neural Algorithm of Artistic Style"
+    },
+    {
+     "c": "Distilling the Knowledge in a Neural Network",
+     "a": [
+      "distillation",
+      "дистилляция",
+      "knowledge distillation",
+      "hinton distillation",
+      "distilling knowledge"
+     ],
+     "s": 0.00516,
+     "en": "Distilling the Knowledge in a Neural Network"
+    },
+    {
+     "c": "Layer Normalization",
+     "a": [
+      "layernorm",
+      "лейер норм",
+      "layer norm",
+      "laer normalization"
+     ],
+     "s": 0.00258,
+     "en": "Layer Normalization"
+    },
+    {
+     "c": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+     "a": [
+      "relu paper",
+      "relu",
+      "nair hinton"
+     ],
+     "s": 0.000645,
+     "en": "Rectified Linear Units Improve Restricted Boltzmann Machines"
+    },
+    {
+     "c": "Understanding the difficulty of training deep feedforward neural networks",
+     "a": [
+      "xavier initialization",
+      "glorot",
+      "инициализация ксавье",
+      "xavier init",
+      "understanding the difficultiy of training deep feedforward neural networks",
+      "understanding the difficultyy of training deep feedforward neural networks"
+     ],
+     "s": 0.00129,
+     "en": "Understanding the difficulty of training deep feedforward neural networks"
+    },
+    {
+     "c": "Delving Deep into Rectifiers",
+     "a": [
+      "he initialization",
+      "kaiming init",
+      "kaiming initialization",
+      "he init",
+      "kaiming"
+     ],
+     "s": 0.00129,
+     "en": "Delving Deep into Rectifiers"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "gpt-4",
+    "transformers",
+    "статья",
+    "arxiv",
+    "tensorflow",
+    "gpt4",
+    "paper"
+   ],
+   "golden": {
+    "c": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+    "why": "статья Уоррена Мак-Каллока и Уолтера Питтса 1943 года: в ней они пытались показать, что программу машины Тьюринга можно реализовать в конечной сети формальных нейронов"
+   },
+   "judgeHint": "Засчитывать научные статьи по ИИ и машинному обучению, по названию или по общепринятому имени (Transformer, ResNet, GAN, тест Тьюринга). Статья и модель с тем же именем (BERT, GPT-3, AlexNet) считаются одним ответом. Продукты (ChatGPT), библиотеки (TensorFlow), сайты (arXiv), книги и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это продукт, а не статья",
+    "gpt-4": "это модель, а не статья; у GPT-4 есть технический отчёт, а название статьи нужно точное",
+    "transformers": "это библиотека Hugging Face, а не статья",
+    "статья": "нужно назвать конкретную статью",
+    "arxiv": "это сайт препринтов, а не статья",
+    "tensorflow": "это библиотека, а не статья"
+   },
+   "en": {
+    "text": "Name a famous AI or machine learning research paper",
+    "note": "Title or common name, like Attention Is All You Need",
+    "hint": "Count research papers on AI and machine learning, by title or by common name (Transformer, ResNet, GAN, the Turing test). A paper and the model of the same name (BERT, GPT-3, AlexNet) are one answer. Products (ChatGPT), libraries (TensorFlow), sites (arXiv), books and general words do not count. Russian and English names count the same.",
+    "golden": "the 1943 paper by Warren McCulloch and Walter Pitts: in it they attempted to show that a Turing machine program could be implemented in a finite network of formal neurons",
+    "rejectWhy": {
+     "chatgpt": "a product, not a paper",
+     "gpt4": "a model, not a paper",
+     "transformers": "a Hugging Face library, not a paper",
+     "paper": "name a specific paper",
+     "arxiv": "a preprint site, not a paper",
+     "tensorflow": "a library, not a paper"
+    }
+   }
+  },
+  {
+   "id": "i24r4",
+   "text": "Назовите программу или язык для статистики",
+   "note": "Как R или SPSS",
+   "strip": [
+    "программа",
+    "язык",
+    "язык для статистики",
+    "программа для статистики",
+    "статистика",
+    "пакет",
+    "software",
+    "program",
+    "language",
+    "statistics software",
+    "statistics",
+    "package",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "R",
+     "a": [
+      "эр",
+      "язык r",
+      "r language",
+      "r lang",
+      "r studio",
+      "rstudio",
+      "р",
+      "r project"
+     ],
+     "s": 0.25,
+     "en": "R"
+    },
+    {
+     "c": "Python",
+     "a": [
+      "питон",
+      "пайтон",
+      "python pandas",
+      "пандас",
+      "pandas",
+      "питон pandas"
+     ],
+     "s": 0.125,
+     "en": "Python"
+    },
+    {
+     "c": "SPSS",
+     "a": [
+      "спсс",
+      "ibm spss",
+      "эс пи эс эс",
+      "спсс статистика",
+      "spss statistics",
+      "ibm spss statistics"
+     ],
+     "s": 0.1,
+     "en": "SPSS"
+    },
+    {
+     "c": "Excel",
+     "a": [
+      "эксель",
+      "эксел",
+      "ms excel",
+      "microsoft excel",
+      "ексель"
+     ],
+     "s": 0.0834,
+     "en": "Excel"
+    },
+    {
+     "c": "SAS",
+     "a": [
+      "сас",
+      "sas institute",
+      "sas base",
+      "sas программа"
+     ],
+     "s": 0.0417,
+     "en": "SAS"
+    },
+    {
+     "c": "Stata",
+     "a": [
+      "стата",
+      "стэта",
+      "stata statistics"
+     ],
+     "s": 0.0417,
+     "en": "Stata"
+    },
+    {
+     "c": "MATLAB",
+     "a": [
+      "матлаб",
+      "мэтлэб",
+      "matlab statistics toolbox",
+      "матлаб статистика"
+     ],
+     "s": 0.0334,
+     "en": "MATLAB"
+    },
+    {
+     "c": "Statistica",
+     "a": [
+      "статистика statsoft",
+      "statsoft statistica",
+      "statistica statsoft",
+      "statistica 10",
+      "статистика программа"
+     ],
+     "s": 0.0334,
+     "en": "Statistica"
+    },
+    {
+     "c": "JASP",
+     "a": [
+      "джаспер",
+      "джэсп",
+      "jasp stats"
+     ],
+     "s": 0.0167,
+     "en": "JASP"
+    },
+    {
+     "c": "jamovi",
+     "a": [
+      "джамови",
+      "jamovi stats",
+      "джаmovi"
+     ],
+     "s": 0.01,
+     "en": "jamovi"
+    },
+    {
+     "c": "JMP",
+     "a": [
+      "джамп",
+      "jmp sas",
+      "jmp statistical discovery"
+     ],
+     "s": 0.00834,
+     "en": "JMP"
+    },
+    {
+     "c": "Minitab",
+     "a": [
+      "минитаб",
+      "мини таб",
+      "minitab statistical software"
+     ],
+     "s": 0.00167,
+     "en": "Minitab"
+    },
+    {
+     "c": "EViews",
+     "a": [
+      "эвьюс",
+      "e views",
+      "eviews econometrics"
+     ],
+     "s": 0.01,
+     "en": "EViews"
+    },
+    {
+     "c": "GraphPad Prism",
+     "a": [
+      "graphpad",
+      "prism",
+      "граф пэд призм",
+      "prism graphpad",
+      "призм"
+     ],
+     "s": 0.01,
+     "en": "GraphPad Prism"
+    },
+    {
+     "c": "Gretl",
+     "a": [
+      "гретл",
+      "gretl econometrics"
+     ],
+     "s": 0.005,
+     "en": "Gretl"
+    },
+    {
+     "c": "PSPP",
+     "a": [
+      "пспп",
+      "gnu pspp"
+     ],
+     "s": 0.00334,
+     "en": "PSPP"
+    },
+    {
+     "c": "Julia",
+     "a": [
+      "джулия",
+      "julia lang",
+      "julia language",
+      "julia stats"
+     ],
+     "s": 0.01,
+     "en": "Julia"
+    },
+    {
+     "c": "Mathematica",
+     "a": [
+      "математика",
+      "wolfram mathematica",
+      "wolfram",
+      "вольфрам",
+      "математика wolfram"
+     ],
+     "s": 0.01,
+     "en": "Mathematica"
+    },
+    {
+     "c": "Octave",
+     "a": [
+      "октав",
+      "gnu octave",
+      "октава"
+     ],
+     "s": 0.005,
+     "en": "GNU Octave"
+    },
+    {
+     "c": "Origin",
+     "a": [
+      "origin pro",
+      "originpro",
+      "ориджин",
+      "ориджин про"
+     ],
+     "s": 0.005,
+     "en": "OriginPro"
+    },
+    {
+     "c": "SigmaPlot",
+     "a": [
+      "сигмаплот",
+      "sigma plot"
+     ],
+     "s": 0.0025,
+     "en": "SigmaPlot"
+    },
+    {
+     "c": "Statgraphics",
+     "a": [
+      "статграфикс",
+      "stat graphics"
+     ],
+     "s": 0.0025,
+     "en": "Statgraphics"
+    },
+    {
+     "c": "SYSTAT",
+     "a": [
+      "систат",
+      "sys stat"
+     ],
+     "s": 0.00167,
+     "en": "SYSTAT"
+    },
+    {
+     "c": "NCSS",
+     "a": [
+      "нцсс",
+      "ncss statistical software"
+     ],
+     "s": 0.00125,
+     "en": "NCSS"
+    },
+    {
+     "c": "BMDP",
+     "a": [
+      "бмдп",
+      "biomedical data package"
+     ],
+     "s": 0.000834,
+     "en": "BMDP"
+    },
+    {
+     "c": "GenStat",
+     "a": [
+      "генстат",
+      "gen stat"
+     ],
+     "s": 0.000834,
+     "en": "GenStat"
+    },
+    {
+     "c": "MedCalc",
+     "a": [
+      "медкалк",
+      "med calc"
+     ],
+     "s": 0.0025,
+     "en": "MedCalc"
+    },
+    {
+     "c": "XLSTAT",
+     "a": [
+      "иксэлстат",
+      "xl stat",
+      "xlstat excel"
+     ],
+     "s": 0.00167,
+     "en": "XLSTAT"
+    },
+    {
+     "c": "Stan",
+     "a": [
+      "стан",
+      "stan bayesian",
+      "rstan",
+      "pystan"
+     ],
+     "s": 0.005,
+     "en": "Stan"
+    },
+    {
+     "c": "JAGS",
+     "a": [
+      "джагс",
+      "just another gibbs sampler"
+     ],
+     "s": 0.0025,
+     "en": "JAGS"
+    },
+    {
+     "c": "WinBUGS",
+     "a": [
+      "винбагс",
+      "win bugs",
+      "openbugs",
+      "bugs",
+      "багс"
+     ],
+     "s": 0.00167,
+     "en": "WinBUGS"
+    },
+    {
+     "c": "PyMC",
+     "a": [
+      "пай эм си",
+      "pymc3",
+      "pymc4",
+      "pymc5",
+      "пимси"
+     ],
+     "s": 0.00334,
+     "en": "PyMC"
+    },
+    {
+     "c": "S-PLUS",
+     "a": [
+      "splus",
+      "эс плюс",
+      "s-plus tibco"
+     ],
+     "s": 0.00334,
+     "en": "S-PLUS"
+    },
+    {
+     "c": "S",
+     "a": [
+      "язык s",
+      "s language",
+      "bell labs s",
+      "s lang"
+     ],
+     "s": 0.001,
+     "en": "S"
+    },
+    {
+     "c": "Mplus",
+     "a": [
+      "эмплас",
+      "m plus",
+      "mplus muthen"
+     ],
+     "s": 0.00167,
+     "en": "Mplus"
+    },
+    {
+     "c": "LISREL",
+     "a": [
+      "лисрел",
+      "lis rel"
+     ],
+     "s": 0.001,
+     "en": "LISREL"
+    },
+    {
+     "c": "AMOS",
+     "a": [
+      "амос",
+      "ibm amos",
+      "spss amos"
+     ],
+     "s": 0.00334,
+     "en": "AMOS"
+    },
+    {
+     "c": "Orange",
+     "a": [
+      "оранж",
+      "orange data mining",
+      "orange3",
+      "orange canvas"
+     ],
+     "s": 0.00334,
+     "en": "Orange"
+    },
+    {
+     "c": "RapidMiner",
+     "a": [
+      "рапидмайнер",
+      "rapid miner"
+     ],
+     "s": 0.00334,
+     "en": "RapidMiner"
+    },
+    {
+     "c": "KNIME",
+     "a": [
+      "кнайм",
+      "найм",
+      "knime analytics"
+     ],
+     "s": 0.00334,
+     "en": "KNIME"
+    },
+    {
+     "c": "Weka",
+     "a": [
+      "века",
+      "weka machine learning"
+     ],
+     "s": 0.00334,
+     "en": "Weka"
+    },
+    {
+     "c": "SOFA Statistics",
+     "a": [
+      "sofa",
+      "софа статистика",
+      "sofa stats"
+     ],
+     "s": 0.0005,
+     "en": "SOFA Statistics"
+    },
+    {
+     "c": "Epi Info",
+     "a": [
+      "эпи инфо",
+      "epiinfo"
+     ],
+     "s": 0.001,
+     "en": "Epi Info"
+    },
+    {
+     "c": "OpenEpi",
+     "a": [
+      "опен эпи",
+      "open epi"
+     ],
+     "s": 0.000667,
+     "en": "OpenEpi"
+    },
+    {
+     "c": "Design-Expert",
+     "a": [
+      "стат эйз",
+      "stat-ease"
+     ],
+     "s": 0.000667,
+     "en": "Design-Expert"
+    },
+    {
+     "c": "RATS",
+     "a": [
+      "rats estima",
+      "рэтс",
+      "regression analysis of time series"
+     ],
+     "s": 0.000667,
+     "en": "RATS"
+    },
+    {
+     "c": "GAUSS",
+     "a": [
+      "гаусс",
+      "gauss aptech",
+      "gauss programming"
+     ],
+     "s": 0.00167,
+     "en": "GAUSS"
+    },
+    {
+     "c": "Ox",
+     "a": [
+      "окс",
+      "ox oxmetrics",
+      "oxmetrics",
+      "ox metrics"
+     ],
+     "s": 0.000667,
+     "en": "OxMetrics"
+    },
+    {
+     "c": "LIMDEP",
+     "a": [
+      "лимдеп",
+      "nlogit"
+     ],
+     "s": 0.000834,
+     "en": "LIMDEP"
+    },
+    {
+     "c": "SHAZAM",
+     "a": [
+      "шазам econometrics",
+      "shazam software"
+     ],
+     "s": 0.0005,
+     "en": "SHAZAM"
+    },
+    {
+     "c": "Mathcad",
+     "a": [
+      "маткад",
+      "math cad"
+     ],
+     "s": 0.0025,
+     "en": "Mathcad"
+    },
+    {
+     "c": "Maple",
+     "a": [
+      "мэйпл",
+      "мейпл",
+      "maple soft"
+     ],
+     "s": 0.0025,
+     "en": "Maple"
+    },
+    {
+     "c": "Statsmodels",
+     "a": [
+      "статсмоделс",
+      "stats models"
+     ],
+     "s": 0.00334,
+     "en": "statsmodels"
+    },
+    {
+     "c": "SciPy",
+     "a": [
+      "сайпай",
+      "сайпи",
+      "sci py",
+      "scipiy",
+      "scipyy"
+     ],
+     "s": 0.01,
+     "en": "SciPy"
+    },
+    {
+     "c": "NumPy",
+     "a": [
+      "нампай",
+      "num py",
+      "numpy stats",
+      "numpiy",
+      "numpyy"
+     ],
+     "s": 0.00834,
+     "en": "NumPy"
+    },
+    {
+     "c": "Seaborn",
+     "a": [
+      "сиборн",
+      "seaborn stats"
+     ],
+     "s": 0.0025,
+     "en": "Seaborn"
+    },
+    {
+     "c": "scikit-learn",
+     "a": [
+      "sklearn",
+      "сайкит лёрн"
+     ],
+     "s": 0.01,
+     "en": "scikit-learn"
+    },
+    {
+     "c": "Tableau",
+     "a": [
+      "табло",
+      "tableau software"
+     ],
+     "s": 0.00334,
+     "en": "Tableau"
+    },
+    {
+     "c": "Power BI",
+     "a": [
+      "пауэр би ай",
+      "power bi desktop",
+      "повер би ай",
+      "powerbi"
+     ],
+     "s": 0.00334,
+     "en": "Power BI"
+    },
+    {
+     "c": "LibreOffice Calc",
+     "a": [
+      "libreoffice",
+      "либре офис",
+      "calc",
+      "либреофис",
+      "openoffice calc"
+     ],
+     "s": 0.005,
+     "en": "LibreOffice Calc"
+    },
+    {
+     "c": "Google Sheets",
+     "a": [
+      "гугл таблицы",
+      "google таблицы",
+      "g sheets",
+      "гугл шитс",
+      "gsheets"
+     ],
+     "s": 0.005,
+     "en": "Google Sheets"
+    },
+    {
+     "c": "SQL",
+     "a": [
+      "эс кью эль",
+      "sql queries",
+      "sql сиквел"
+     ],
+     "s": 0.00334,
+     "en": "SQL"
+    },
+    {
+     "c": "Lisp-Stat",
+     "a": [
+      "lispstat",
+      "лисп стат",
+      "xlisp-stat"
+     ],
+     "s": 0.0005,
+     "en": "Lisp-Stat"
+    },
+    {
+     "c": "DataDesk",
+     "a": [
+      "data desk",
+      "датадеск"
+     ],
+     "s": 0.0005,
+     "en": "Data Desk"
+    },
+    {
+     "c": "StatView",
+     "a": [
+      "статвью",
+      "stat view"
+     ],
+     "s": 0.000667,
+     "en": "StatView"
+    },
+    {
+     "c": "JuliaStats",
+     "a": [
+      "джулия статс"
+     ],
+     "s": 0.000667,
+     "en": "JuliaStats"
+    },
+    {
+     "c": "Past",
+     "a": [
+      "paleontological statistics",
+      "past paleontological"
+     ],
+     "s": 0.000667,
+     "en": "PAST"
+    },
+    {
+     "c": "Statistix",
+     "a": [
+      "статистикс",
+      "statistix analytical software"
+     ],
+     "s": 0.000834,
+     "en": "Statistix"
+    },
+    {
+     "c": "IBM SPSS Modeler",
+     "a": [
+      "spss modeler",
+      "клементин",
+      "clementine",
+      "спсс моделер"
+     ],
+     "s": 0.0025,
+     "en": "SPSS Modeler"
+    },
+    {
+     "c": "Wolfram Alpha",
+     "a": [
+      "wolframalpha",
+      "вольфрам альфа"
+     ],
+     "s": 0.00334,
+     "en": "Wolfram Alpha"
+    }
+   ],
+   "reject": [
+    "статистика",
+    "калькулятор",
+    "word",
+    "powerpoint",
+    "photoshop",
+    "c++",
+    "java",
+    "javascript",
+    "statistics",
+    "calculator"
+   ],
+   "golden": {
+    "c": "Minitab",
+    "why": "программу в 1972 году написали исследователи Университета штата Пенсильвания Барбара Райан, Томас Райан-младший и Брайан Джойнер, чтобы преподавать статистику студентам"
+   },
+   "judgeHint": "Засчитывать программы, пакеты и языки, которые применяют для статистики и анализа данных: специальные (R, SPSS, SAS, Stata, Minitab, JASP), универсальные (Python, MATLAB, Excel) и библиотеки (SciPy, statsmodels). Pandas считается Python; SciPy, NumPy и statsmodels считаются отдельными ответами. Языки общего назначения без статистического применения (C++, Java), текстовые редакторы и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "статистика": "нужна конкретная программа или язык",
+    "калькулятор": "нужна конкретная программа или язык",
+    "word": "это текстовый редактор, а не программа для статистики",
+    "powerpoint": "это презентации, а не статистика",
+    "photoshop": "это графический редактор, а не статистика",
+    "c++": "это язык общего назначения, а не язык для статистики",
+    "java": "это язык общего назначения, а не язык для статистики",
+    "javascript": "это язык общего назначения, а не язык для статистики"
+   },
+   "en": {
+    "text": "Name software or a language for statistics",
+    "note": "Like R or SPSS",
+    "hint": "Count programs, packages and languages used for statistics and data analysis: dedicated (R, SPSS, SAS, Stata, Minitab, JASP), general (Python, MATLAB, Excel) and libraries (SciPy, statsmodels). Pandas counts as Python; SciPy, NumPy and statsmodels are separate answers. General-purpose languages without statistical use (C++, Java), word processors and general words do not count. Russian and English names count the same.",
+    "golden": "researchers Barbara Ryan, Thomas Ryan Jr. and Brian Joiner developed it at Pennsylvania State University and released it in 1972",
+    "rejectWhy": {
+     "statistics": "a specific program or language is needed",
+     "calculator": "a specific program or language is needed",
+     "word": "a word processor, not statistics software",
+     "powerpoint": "presentations, not statistics software",
+     "photoshop": "a graphics editor, not statistics software",
+     "c++": "a general-purpose language, not a statistics language",
+     "java": "a general-purpose language, not a statistics language",
+     "javascript": "a general-purpose language, not a statistics language"
+    }
+   }
+  },
+  {
+   "id": "i24r5",
+   "text": "Назовите ключевое слово Python",
+   "note": "Зарезервированные слова, как def",
+   "strip": [
+    "ключевое слово",
+    "слово",
+    "зарезервированное слово",
+    "оператор",
+    "команда",
+    "keyword",
+    "reserved word",
+    "word",
+    "statement",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "def",
+     "a": [
+      "дэф",
+      "деф",
+      "def keyword",
+      "define",
+      "определение функции"
+     ],
+     "s": 0.313,
+     "en": "def"
+    },
+    {
+     "c": "if",
+     "a": [
+      "иф",
+      "если",
+      "if keyword"
+     ],
+     "s": 0.0886,
+     "en": "if"
+    },
+    {
+     "c": "for",
+     "a": [
+      "фор",
+      "для",
+      "цикл for",
+      "for keyword",
+      "for loop"
+     ],
+     "s": 0.0626,
+     "en": "for"
+    },
+    {
+     "c": "while",
+     "a": [
+      "вайл",
+      "пока",
+      "цикл while",
+      "while keyword",
+      "while loop"
+     ],
+     "s": 0.0417,
+     "en": "while"
+    },
+    {
+     "c": "class",
+     "a": [
+      "класс",
+      "клас",
+      "class keyword"
+     ],
+     "s": 0.0417,
+     "en": "class"
+    },
+    {
+     "c": "import",
+     "a": [
+      "импорт",
+      "импортировать",
+      "import keyword"
+     ],
+     "s": 0.0365,
+     "en": "import"
+    },
+    {
+     "c": "return",
+     "a": [
+      "ретурн",
+      "вернуть",
+      "возврат",
+      "return keyword"
+     ],
+     "s": 0.0365,
+     "en": "return"
+    },
+    {
+     "c": "else",
+     "a": [
+      "элс",
+      "иначе",
+      "else keyword"
+     ],
+     "s": 0.0209,
+     "en": "else"
+    },
+    {
+     "c": "elif",
+     "a": [
+      "элиф",
+      "иначе если",
+      "else if",
+      "elif keyword"
+     ],
+     "s": 0.0156,
+     "en": "elif"
+    },
+    {
+     "c": "try",
+     "a": [
+      "трай",
+      "попробовать",
+      "try keyword",
+      "triy",
+      "tryy"
+     ],
+     "s": 0.0156,
+     "en": "try"
+    },
+    {
+     "c": "except",
+     "a": [
+      "эксепт",
+      "исключение",
+      "except keyword"
+     ],
+     "s": 0.013,
+     "en": "except"
+    },
+    {
+     "c": "finally",
+     "a": [
+      "финали",
+      "наконец",
+      "finally keyword",
+      "finalliy",
+      "finallyy"
+     ],
+     "s": 0.00626,
+     "en": "finally"
+    },
+    {
+     "c": "raise",
+     "a": [
+      "рейз",
+      "выбросить",
+      "raise keyword"
+     ],
+     "s": 0.00782,
+     "en": "raise"
+    },
+    {
+     "c": "with",
+     "a": [
+      "виз",
+      "with keyword",
+      "с"
+     ],
+     "s": 0.0104,
+     "en": "with"
+    },
+    {
+     "c": "as",
+     "a": [
+      "эз",
+      "как",
+      "as keyword"
+     ],
+     "s": 0.0104,
+     "en": "as"
+    },
+    {
+     "c": "from",
+     "a": [
+      "фром",
+      "from keyword",
+      "из"
+     ],
+     "s": 0.0104,
+     "en": "from"
+    },
+    {
+     "c": "pass",
+     "a": [
+      "пасс",
+      "пас",
+      "pass keyword"
+     ],
+     "s": 0.013,
+     "en": "pass"
+    },
+    {
+     "c": "break",
+     "a": [
+      "брейк",
+      "прервать",
+      "break keyword"
+     ],
+     "s": 0.013,
+     "en": "break"
+    },
+    {
+     "c": "continue",
+     "a": [
+      "континью",
+      "продолжить",
+      "continue keyword"
+     ],
+     "s": 0.0104,
+     "en": "continue"
+    },
+    {
+     "c": "lambda",
+     "a": [
+      "лямбда",
+      "ламбда",
+      "lambda keyword"
+     ],
+     "s": 0.0156,
+     "en": "lambda"
+    },
+    {
+     "c": "yield",
+     "a": [
+      "йилд",
+      "иелд",
+      "yield keyword",
+      "ёлд"
+     ],
+     "s": 0.00782,
+     "en": "yield"
+    },
+    {
+     "c": "True",
+     "a": [
+      "тру",
+      "истина",
+      "true keyword",
+      "true value"
+     ],
+     "s": 0.0156,
+     "en": "True"
+    },
+    {
+     "c": "False",
+     "a": [
+      "фолс",
+      "ложь",
+      "false keyword",
+      "false value"
+     ],
+     "s": 0.0156,
+     "en": "False"
+    },
+    {
+     "c": "None",
+     "a": [
+      "нан",
+      "ничего",
+      "none keyword",
+      "none value",
+      "нан значение",
+      "none type"
+     ],
+     "s": 0.013,
+     "en": "None"
+    },
+    {
+     "c": "and",
+     "a": [
+      "энд",
+      "и",
+      "and keyword",
+      "логическое и"
+     ],
+     "s": 0.013,
+     "en": "and"
+    },
+    {
+     "c": "or",
+     "a": [
+      "ор",
+      "или",
+      "or keyword",
+      "логическое или"
+     ],
+     "s": 0.013,
+     "en": "or"
+    },
+    {
+     "c": "not",
+     "a": [
+      "нот",
+      "не",
+      "not keyword",
+      "логическое не"
+     ],
+     "s": 0.013,
+     "en": "not"
+    },
+    {
+     "c": "in",
+     "a": [
+      "ин",
+      "в",
+      "in keyword"
+     ],
+     "s": 0.013,
+     "en": "in"
+    },
+    {
+     "c": "is",
+     "a": [
+      "является",
+      "is keyword"
+     ],
+     "s": 0.0104,
+     "en": "is"
+    },
+    {
+     "c": "del",
+     "a": [
+      "дел",
+      "удалить",
+      "del keyword"
+     ],
+     "s": 0.00626,
+     "en": "del"
+    },
+    {
+     "c": "global",
+     "a": [
+      "глобал",
+      "глобальный",
+      "global keyword"
+     ],
+     "s": 0.00626,
+     "en": "global"
+    },
+    {
+     "c": "nonlocal",
+     "a": [
+      "нонлокал",
+      "нон локал",
+      "не локальный",
+      "nonlocal keyword",
+      "non local",
+      "nonlocal python"
+     ],
+     "s": 0.00104,
+     "en": "nonlocal"
+    },
+    {
+     "c": "assert",
+     "a": [
+      "ассерт",
+      "утверждение",
+      "assert keyword"
+     ],
+     "s": 0.00626,
+     "en": "assert"
+    },
+    {
+     "c": "async",
+     "a": [
+      "асинк",
+      "ейсинк",
+      "async keyword",
+      "асинхронный"
+     ],
+     "s": 0.00626,
+     "en": "async"
+    },
+    {
+     "c": "await",
+     "a": [
+      "эвейт",
+      "авейт",
+      "await keyword",
+      "ждать"
+     ],
+     "s": 0.00626,
+     "en": "await"
+    }
+   ],
+   "reject": [
+    "print",
+    "exec",
+    "len",
+    "range",
+    "self",
+    "match",
+    "case",
+    "switch",
+    "null",
+    "ключевое слово",
+    "keyword"
+   ],
+   "golden": {
+    "c": "nonlocal",
+    "why": "это слово появилось только в Python 3.0: оно позволяет вложенной функции менять переменную внешней функции, а не создавать свою"
+   },
+   "judgeHint": "Засчитывать зарезервированные слова Python 3: их 35 (False, None, True, and, as, assert, async, await, break, class, continue, def, del, elif, else, except, finally, for, from, global, if, import, in, is, lambda, nonlocal, not, or, pass, raise, return, try, while, with, yield). Мягкие ключевые слова (match, case, type, _), встроенные функции (print, len), слова Python 2 (exec) и слова других языков (switch, null) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "print": "в Python 3 это функция, а не ключевое слово",
+    "exec": "в Python 3 это функция, а не ключевое слово",
+    "len": "это встроенная функция, а не ключевое слово",
+    "range": "это встроенный тип, а не ключевое слово",
+    "self": "это обычное имя первого аргумента, а не ключевое слово",
+    "match": "это мягкое ключевое слово, его можно использовать как имя",
+    "case": "это мягкое ключевое слово, его можно использовать как имя",
+    "switch": "в Python нет такого слова",
+    "null": "в Python нет такого слова, есть None",
+    "ключевое слово": "нужно назвать конкретное слово"
+   },
+   "en": {
+    "text": "Name a Python keyword",
+    "note": "Reserved words, like def",
+    "hint": "Count the reserved words of Python 3: there are 35 (False, None, True, and, as, assert, async, await, break, class, continue, def, del, elif, else, except, finally, for, from, global, if, import, in, is, lambda, nonlocal, not, or, pass, raise, return, try, while, with, yield). Soft keywords (match, case, type, _), built-in functions (print, len), Python 2 words (exec) and words of other languages (switch, null) do not count. Russian and English names count the same.",
+    "golden": "this word appeared only in Python 3.0: it lets a nested function change a variable of the enclosing function instead of creating its own",
+    "rejectWhy": {
+     "print": "a function in Python 3, not a keyword",
+     "exec": "a function in Python 3, not a keyword",
+     "len": "a built-in function, not a keyword",
+     "range": "a built-in type, not a keyword",
+     "self": "an ordinary name of the first argument, not a keyword",
+     "match": "a soft keyword, it can still be used as a name",
+     "case": "a soft keyword, it can still be used as a name",
+     "switch": "Python has no such word",
+     "null": "Python has no such word",
+     "keyword": "name a specific word"
+    }
+   }
+  },
+  {
+   "id": "i24r6",
+   "text": "Назовите IT-компанию, которой больше нет",
+   "note": "Закрылась, обанкротилась или полностью поглощена, как Sun Microsystems",
+   "strip": [
+    "компания",
+    "ит-компания",
+    "it-компания",
+    "корпорация",
+    "фирма",
+    "company",
+    "tech company",
+    "corporation",
+    "firm",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Sun Microsystems",
+     "a": [
+      "сан майкрософтс",
+      "сан микросистемс",
+      "сан",
+      "sun",
+      "сан микросистемы"
+     ],
+     "s": 0.281,
+     "en": "Sun Microsystems"
+    },
+    {
+     "c": "Netscape",
+     "a": [
+      "нетскейп",
+      "netscape communications",
+      "нетскейп коммуникейшнс"
+     ],
+     "s": 0.0702,
+     "en": "Netscape"
+    },
+    {
+     "c": "Digital Equipment Corporation",
+     "a": [
+      "dec",
+      "дец",
+      "digital equipment",
+      "диджитал эквипмент",
+      "дек"
+     ],
+     "s": 0.0421,
+     "en": "Digital Equipment Corporation"
+    },
+    {
+     "c": "Compaq",
+     "a": [
+      "компак",
+      "компаq"
+     ],
+     "s": 0.0421,
+     "en": "Compaq"
+    },
+    {
+     "c": "Commodore",
+     "a": [
+      "коммодор",
+      "commodore international"
+     ],
+     "s": 0.0421,
+     "en": "Commodore"
+    },
+    {
+     "c": "Silicon Graphics",
+     "a": [
+      "sgi",
+      "сгай",
+      "силикон графикс",
+      "silicon graphics international"
+     ],
+     "s": 0.0281,
+     "en": "Silicon Graphics"
+    },
+    {
+     "c": "Novell",
+     "a": [
+      "новелл",
+      "нoвелл"
+     ],
+     "s": 0.0281,
+     "en": "Novell"
+    },
+    {
+     "c": "Borland",
+     "a": [
+      "борланд",
+      "borland software"
+     ],
+     "s": 0.0281,
+     "en": "Borland"
+    },
+    {
+     "c": "Lotus Development",
+     "a": [
+      "lotus",
+      "лотус",
+      "lotus software"
+     ],
+     "s": 0.014,
+     "en": "Lotus Development"
+    },
+    {
+     "c": "Wang Laboratories",
+     "a": [
+      "wang",
+      "ванг"
+     ],
+     "s": 0.00842,
+     "en": "Wang Laboratories"
+    },
+    {
+     "c": "Control Data Corporation",
+     "a": [
+      "cdc",
+      "control data",
+      "цдц"
+     ],
+     "s": 0.00702,
+     "en": "Control Data Corporation"
+    },
+    {
+     "c": "Cray Research",
+     "a": [
+      "cray",
+      "крей",
+      "крэй"
+     ],
+     "s": 0.0105,
+     "en": "Cray Research"
+    },
+    {
+     "c": "Thinking Machines",
+     "a": [
+      "thinking machines corporation",
+      "синкинг машинс"
+     ],
+     "s": 0.00281,
+     "en": "Thinking Machines Corporation"
+    },
+    {
+     "c": "3dfx",
+     "a": [
+      "3dfx interactive",
+      "3дфх",
+      "3dfx interactive voodoo"
+     ],
+     "s": 0.014,
+     "en": "3dfx Interactive"
+    },
+    {
+     "c": "Cyrix",
+     "a": [
+      "сайрикс",
+      "сирикс"
+     ],
+     "s": 0.00561,
+     "en": "Cyrix"
+    },
+    {
+     "c": "Transmeta",
+     "a": [
+      "трансмета"
+     ],
+     "s": 0.00421,
+     "en": "Transmeta"
+    },
+    {
+     "c": "AltaVista",
+     "a": [
+      "альтависта",
+      "alta vista"
+     ],
+     "s": 0.021,
+     "en": "AltaVista"
+    },
+    {
+     "c": "Lycos",
+     "a": [
+      "лайкос"
+     ],
+     "s": 0.00842,
+     "en": "Lycos"
+    },
+    {
+     "c": "Excite",
+     "a": [
+      "эксайт"
+     ],
+     "s": 0.00842,
+     "en": "Excite"
+    },
+    {
+     "c": "Napster",
+     "a": [
+      "напстер"
+     ],
+     "s": 0.014,
+     "en": "Napster"
+    },
+    {
+     "c": "GeoCities",
+     "a": [
+      "геосити",
+      "джиосити",
+      "geo cities"
+     ],
+     "s": 0.021,
+     "en": "GeoCities"
+    },
+    {
+     "c": "Friendster",
+     "a": [
+      "френдстер"
+     ],
+     "s": 0.00842,
+     "en": "Friendster"
+    },
+    {
+     "c": "Orkut",
+     "a": [
+      "оркут"
+     ],
+     "s": 0.00842,
+     "en": "Orkut"
+    },
+    {
+     "c": "Vine",
+     "a": [
+      "вайн",
+      "vine app"
+     ],
+     "s": 0.00842,
+     "en": "Vine"
+    },
+    {
+     "c": "MySpace",
+     "a": [
+      "майспейс",
+      "my space"
+     ],
+     "s": 0.014,
+     "en": "Myspace"
+    },
+    {
+     "c": "CompuServe",
+     "a": [
+      "компьюсерв",
+      "compu serve"
+     ],
+     "s": 0.00842,
+     "en": "CompuServe"
+    },
+    {
+     "c": "Prodigy",
+     "a": [
+      "продиджи",
+      "prodigiy",
+      "prodigyy"
+     ],
+     "s": 0.00421,
+     "en": "Prodigy"
+    },
+    {
+     "c": "Nortel",
+     "a": [
+      "нортел",
+      "nortel networks"
+     ],
+     "s": 0.014,
+     "en": "Nortel"
+    },
+    {
+     "c": "Lucent",
+     "a": [
+      "лусент",
+      "lucent technologies"
+     ],
+     "s": 0.00702,
+     "en": "Lucent Technologies"
+    },
+    {
+     "c": "Motorola Mobility",
+     "a": [
+      "моторола мобилити",
+      "motorola",
+      "motorola mobilitiy",
+      "motorola mobilityy"
+     ],
+     "s": 0.00702,
+     "en": "Motorola Mobility"
+    },
+    {
+     "c": "Sony Ericsson",
+     "a": [
+      "сони эрикссон",
+      "сони эриксон",
+      "sonyericsson",
+      "soniy ericsson",
+      "sonyy ericsson"
+     ],
+     "s": 0.00842,
+     "en": "Sony Ericsson"
+    },
+    {
+     "c": "Siemens Mobile",
+     "a": [
+      "siemens",
+      "сименс мобайл"
+     ],
+     "s": 0.00281,
+     "en": "Siemens Mobile"
+    },
+    {
+     "c": "BenQ Mobile",
+     "a": [
+      "бенку мобайл",
+      "benq"
+     ],
+     "s": 0.000842,
+     "en": "BenQ Mobile"
+    },
+    {
+     "c": "Be Inc.",
+     "a": [
+      "be",
+      "би инк",
+      "бе инк",
+      "beos",
+      "би-ос"
+     ],
+     "s": 0.0014,
+     "en": "Be Inc."
+    },
+    {
+     "c": "NeXT",
+     "a": [
+      "некст",
+      "next computer",
+      "next inc"
+     ],
+     "s": 0.0105,
+     "en": "NeXT"
+    },
+    {
+     "c": "General Magic",
+     "a": [
+      "дженерал мэджик",
+      "general magic inc"
+     ],
+     "s": 0.0021,
+     "en": "General Magic"
+    },
+    {
+     "c": "Symbolics",
+     "a": [
+      "симболикс"
+     ],
+     "s": 0.0021,
+     "en": "Symbolics"
+    },
+    {
+     "c": "Ashton-Tate",
+     "a": [
+      "эштон-тейт"
+     ],
+     "s": 0.00281,
+     "en": "Ashton-Tate"
+    },
+    {
+     "c": "Digital Research",
+     "a": [
+      "диджитал рисерч",
+      "digital research inc",
+      "dri"
+     ],
+     "s": 0.00842,
+     "en": "Digital Research"
+    },
+    {
+     "c": "WordPerfect Corporation",
+     "a": [
+      "wordperfect",
+      "ворд перфект",
+      "вордперфект"
+     ],
+     "s": 0.00842,
+     "en": "WordPerfect Corporation"
+    },
+    {
+     "c": "Netcom",
+     "a": [
+      "нетком"
+     ],
+     "s": 0.000842,
+     "en": "Netcom"
+    },
+    {
+     "c": "Gateway Computers",
+     "a": [
+      "gateway",
+      "гейтвей"
+     ],
+     "s": 0.00421,
+     "en": "Gateway"
+    },
+    {
+     "c": "Packard Bell",
+     "a": [
+      "паккард белл"
+     ],
+     "s": 0.0021,
+     "en": "Packard Bell"
+    },
+    {
+     "c": "Sinclair Research",
+     "a": [
+      "sinclair",
+      "синклер",
+      "sinclair computers"
+     ],
+     "s": 0.014,
+     "en": "Sinclair Research"
+    },
+    {
+     "c": "Acorn Computers",
+     "a": [
+      "acorn",
+      "эйкорн",
+      "акорн"
+     ],
+     "s": 0.00842,
+     "en": "Acorn Computers"
+    },
+    {
+     "c": "Amstrad",
+     "a": [
+      "амстрад"
+     ],
+     "s": 0.00561,
+     "en": "Amstrad"
+    },
+    {
+     "c": "Kaypro",
+     "a": [
+      "кейпро"
+     ],
+     "s": 0.000842,
+     "en": "Kaypro"
+    },
+    {
+     "c": "Osborne Computer Corporation",
+     "a": [
+      "osborne",
+      "осборн"
+     ],
+     "s": 0.0021,
+     "en": "Osborne Computer Corporation"
+    },
+    {
+     "c": "Tandy",
+     "a": [
+      "тэнди",
+      "tandy corporation",
+      "radioshack",
+      "tandiy",
+      "tandyy"
+     ],
+     "s": 0.00421,
+     "en": "Tandy"
+    },
+    {
+     "c": "Sierra Online",
+     "a": [
+      "sierra",
+      "сьерра",
+      "sierra on-line"
+     ],
+     "s": 0.00421,
+     "en": "Sierra On-Line"
+    },
+    {
+     "c": "Looking Glass Studios",
+     "a": [
+      "looking glass",
+      "лукинг гласс"
+     ],
+     "s": 0.0014,
+     "en": "Looking Glass Studios"
+    },
+    {
+     "c": "Westwood Studios",
+     "a": [
+      "westwood",
+      "вествуд"
+     ],
+     "s": 0.00561,
+     "en": "Westwood Studios"
+    },
+    {
+     "c": "Bullfrog",
+     "a": [
+      "буллфрог",
+      "bullfrog productions"
+     ],
+     "s": 0.00421,
+     "en": "Bullfrog Productions"
+    },
+    {
+     "c": "MicroProse",
+     "a": [
+      "микропроуз"
+     ],
+     "s": 0.00421,
+     "en": "MicroProse"
+    },
+    {
+     "c": "Ion Storm",
+     "a": [
+      "айон сторм"
+     ],
+     "s": 0.0021,
+     "en": "Ion Storm"
+    },
+    {
+     "c": "3D Realms",
+     "a": [
+      "3д реалмс"
+     ],
+     "s": 0.0014,
+     "en": "3D Realms"
+    },
+    {
+     "c": "Black Isle Studios",
+     "a": [
+      "black isle",
+      "блэк айл"
+     ],
+     "s": 0.0014,
+     "en": "Black Isle Studios"
+    },
+    {
+     "c": "Mandrake Software",
+     "a": [
+      "mandrake",
+      "mandriva",
+      "мандрейк",
+      "мандрива"
+     ],
+     "s": 0.0021,
+     "en": "Mandriva"
+    },
+    {
+     "c": "Caldera",
+     "a": [
+      "калдера",
+      "caldera systems",
+      "sco group",
+      "sco"
+     ],
+     "s": 0.0021,
+     "en": "Caldera Systems"
+    },
+    {
+     "c": "Corel",
+     "a": [
+      "корел"
+     ],
+     "s": 0.000842,
+     "en": "Corel"
+    },
+    {
+     "c": "MySQL AB",
+     "a": [
+      "майэсквэл аб",
+      "mysql"
+     ],
+     "s": 0.00421,
+     "en": "MySQL AB"
+    },
+    {
+     "c": "Sybase",
+     "a": [
+      "сайбейс",
+      "сибейс"
+     ],
+     "s": 0.00421,
+     "en": "Sybase"
+    },
+    {
+     "c": "Informix",
+     "a": [
+      "информикс"
+     ],
+     "s": 0.00561,
+     "en": "Informix"
+    },
+    {
+     "c": "Ingres",
+     "a": [
+      "ингрес"
+     ],
+     "s": 0.00105,
+     "en": "Ingres"
+    },
+    {
+     "c": "PeopleSoft",
+     "a": [
+      "пиплсофт"
+     ],
+     "s": 0.00561,
+     "en": "PeopleSoft"
+    },
+    {
+     "c": "Siebel Systems",
+     "a": [
+      "siebel",
+      "сибель"
+     ],
+     "s": 0.00281,
+     "en": "Siebel Systems"
+    },
+    {
+     "c": "BEA Systems",
+     "a": [
+      "bea",
+      "bea weblogic"
+     ],
+     "s": 0.00281,
+     "en": "BEA Systems"
+    },
+    {
+     "c": "Lernout & Hauspie",
+     "a": [
+      "l&h"
+     ],
+     "s": 0.000421,
+     "en": "Lernout & Hauspie"
+    },
+    {
+     "c": "Pets.com",
+     "a": [
+      "петс ком"
+     ],
+     "s": 0.000561,
+     "en": "Pets.com"
+    },
+    {
+     "c": "Webvan",
+     "a": [
+      "вебван"
+     ],
+     "s": 0.000842,
+     "en": "Webvan"
+    },
+    {
+     "c": "Boo.com",
+     "a": [
+      "boo",
+      "бу ком"
+     ],
+     "s": 0.000561,
+     "en": "Boo.com"
+    },
+    {
+     "c": "eToys",
+     "a": [
+      "итойс"
+     ],
+     "s": 0.000561,
+     "en": "eToys"
+    }
+   ],
+   "reject": [
+    "google",
+    "microsoft",
+    "apple",
+    "ibm",
+    "intel",
+    "yahoo",
+    "компания",
+    "company"
+   ],
+   "golden": {
+    "c": "Be Inc.",
+    "why": "создала операционную систему BeOS; 16 августа 2001 года объявили, что Palm купит компанию всего за 11 миллионов долларов"
+   },
+   "judgeHint": "Засчитывать IT-компании, которых больше нет как самостоятельных: закрылись, обанкротились или целиком поглощены и исчезли как компания (Sun Microsystems, Netscape, Compaq, DEC, 3dfx, Be Inc.). Сервисы и продукты, у которых нет отдельной компании (Vine, GeoCities), засчитывать по названию. Компании, которые работают (Google, Microsoft, Yahoo), и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google": "эта компания работает",
+    "microsoft": "эта компания работает",
+    "apple": "эта компания работает",
+    "ibm": "эта компания работает",
+    "intel": "эта компания работает",
+    "yahoo": "эта компания работает",
+    "компания": "нужно назвать конкретную компанию"
+   },
+   "en": {
+    "text": "Name a tech company that no longer exists",
+    "note": "Closed, bankrupt or fully absorbed, like Sun Microsystems",
+    "hint": "Count tech companies that no longer exist as independent ones: closed, bankrupt or fully absorbed and gone as a company (Sun Microsystems, Netscape, Compaq, DEC, 3dfx, Be Inc.). Services and products without a separate company (Vine, GeoCities) count by name. Companies that still operate (Google, Microsoft, Yahoo) and general words do not count. Russian and English names count the same.",
+    "golden": "the company that created the BeOS operating system; on 16 August 2001 it was announced that Palm would acquire it for just 11 million dollars",
+    "rejectWhy": {
+     "google": "this company still exists",
+     "microsoft": "this company still exists",
+     "apple": "this company still exists",
+     "ibm": "this company still exists",
+     "intel": "this company still exists",
+     "yahoo": "this company still exists",
+     "company": "name a specific company"
+    }
+   }
+  },
+  {
+   "id": "i24r7",
+   "text": "Назовите бренд игровых мышей, клавиатур или гарнитур",
+   "note": "Как Logitech или Razer",
+   "strip": [
+    "бренд",
+    "игровой бренд",
+    "производитель",
+    "периферия",
+    "компания",
+    "brand",
+    "gaming brand",
+    "maker",
+    "manufacturer",
+    "peripherals",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Logitech",
+     "a": [
+      "лоджитек",
+      "логитек",
+      "логитэч",
+      "лоджитэк",
+      "logitech g",
+      "logi"
+     ],
+     "s": 0.227,
+     "en": "Logitech"
+    },
+    {
+     "c": "Razer",
+     "a": [
+      "рейзер",
+      "разер",
+      "рэйзер",
+      "razer inc"
+     ],
+     "s": 0.152,
+     "en": "Razer"
+    },
+    {
+     "c": "SteelSeries",
+     "a": [
+      "стилсириз",
+      "стилсерис",
+      "стил сириз",
+      "steel series"
+     ],
+     "s": 0.0606,
+     "en": "SteelSeries"
+    },
+    {
+     "c": "Corsair",
+     "a": [
+      "корсар",
+      "корсейр",
+      "corsair gaming"
+     ],
+     "s": 0.0606,
+     "en": "Corsair"
+    },
+    {
+     "c": "HyperX",
+     "a": [
+      "хайперх",
+      "гиперх",
+      "hyper x",
+      "хаппер икс"
+     ],
+     "s": 0.053,
+     "en": "HyperX"
+    },
+    {
+     "c": "A4Tech",
+     "a": [
+      "а4тек",
+      "a4 tech",
+      "a4tech bloody",
+      "bloody",
+      "блади"
+     ],
+     "s": 0.0303,
+     "en": "A4Tech"
+    },
+    {
+     "c": "Redragon",
+     "a": [
+      "редрагон",
+      "red dragon",
+      "ред драгон"
+     ],
+     "s": 0.0265,
+     "en": "Redragon"
+    },
+    {
+     "c": "Cooler Master",
+     "a": [
+      "кулер мастер",
+      "coolermaster",
+      "cm storm"
+     ],
+     "s": 0.0152,
+     "en": "Cooler Master"
+    },
+    {
+     "c": "Roccat",
+     "a": [
+      "роккат",
+      "рокат",
+      "roccat gaming"
+     ],
+     "s": 0.0189,
+     "en": "Roccat"
+    },
+    {
+     "c": "Zowie",
+     "a": [
+      "зови",
+      "zowie benq",
+      "benq zowie"
+     ],
+     "s": 0.00909,
+     "en": "Zowie"
+    },
+    {
+     "c": "Glorious",
+     "a": [
+      "глориус",
+      "glorious pc gaming race",
+      "glorious gaming"
+     ],
+     "s": 0.0114,
+     "en": "Glorious"
+    },
+    {
+     "c": "Ducky",
+     "a": [
+      "дакки",
+      "ducky channel",
+      "duckiy",
+      "duckyy"
+     ],
+     "s": 0.00606,
+     "en": "Ducky"
+    },
+    {
+     "c": "Keychron",
+     "a": [
+      "кейхрон",
+      "кейкрон"
+     ],
+     "s": 0.0114,
+     "en": "Keychron"
+    },
+    {
+     "c": "ASUS ROG",
+     "a": [
+      "rog",
+      "асус рог",
+      "asus",
+      "асус",
+      "republic of gamers"
+     ],
+     "s": 0.0303,
+     "en": "ASUS ROG"
+    },
+    {
+     "c": "MSI",
+     "a": [
+      "эмэсай",
+      "мси",
+      "msi gaming"
+     ],
+     "s": 0.0152,
+     "en": "MSI"
+    },
+    {
+     "c": "HP Omen",
+     "a": [
+      "omen",
+      "омен"
+     ],
+     "s": 0.00606,
+     "en": "HP Omen"
+    },
+    {
+     "c": "Turtle Beach",
+     "a": [
+      "тертл бич",
+      "turtle beach gaming",
+      "черепаха",
+      "turtlebeach"
+     ],
+     "s": 0.0189,
+     "en": "Turtle Beach"
+    },
+    {
+     "c": "ASTRO Gaming",
+     "a": [
+      "astro",
+      "астро"
+     ],
+     "s": 0.00909,
+     "en": "ASTRO Gaming"
+    },
+    {
+     "c": "JBL Quantum",
+     "a": [
+      "jbl",
+      "джейбиэл",
+      "jbl quantum series"
+     ],
+     "s": 0.00909,
+     "en": "JBL Quantum"
+    },
+    {
+     "c": "Cougar",
+     "a": [
+      "кугар",
+      "cougar gaming"
+     ],
+     "s": 0.00606,
+     "en": "Cougar"
+    },
+    {
+     "c": "Mad Catz",
+     "a": [
+      "мэд кэтз",
+      "мэд катс",
+      "madcatz",
+      "mad катс"
+     ],
+     "s": 0.00152,
+     "en": "Mad Catz"
+    },
+    {
+     "c": "Sharkoon",
+     "a": [
+      "шаркун",
+      "шаркон"
+     ],
+     "s": 0.00303,
+     "en": "Sharkoon"
+    },
+    {
+     "c": "Trust Gaming",
+     "a": [
+      "trust",
+      "траст",
+      "trust gxt",
+      "gxt"
+     ],
+     "s": 0.00758,
+     "en": "Trust Gaming"
+    },
+    {
+     "c": "Genesis",
+     "a": [
+      "дженезис",
+      "genesis natec",
+      "natec genesis"
+     ],
+     "s": 0.00227,
+     "en": "Genesis (Natec)"
+    },
+    {
+     "c": "Hama uRage",
+     "a": [
+      "hama",
+      "хама",
+      "urage",
+      "ураж"
+     ],
+     "s": 0.00152,
+     "en": "Hama uRage"
+    },
+    {
+     "c": "Thermaltake",
+     "a": [
+      "термалтейк",
+      "tt esports",
+      "tt эспортс",
+      "thermaltake tt esports"
+     ],
+     "s": 0.00606,
+     "en": "Thermaltake"
+    },
+    {
+     "c": "Gigabyte Aorus",
+     "a": [
+      "aorus",
+      "аорус",
+      "gigabyte",
+      "гигабайт"
+     ],
+     "s": 0.00909,
+     "en": "Gigabyte Aorus"
+    },
+    {
+     "c": "Ozone",
+     "a": [
+      "озон гейминг",
+      "ozone gaming"
+     ],
+     "s": 0.000909,
+     "en": "Ozone Gaming"
+    },
+    {
+     "c": "Xtrfy",
+     "a": [
+      "экстрафай",
+      "xtrfy gaming",
+      "xtrfiy",
+      "xtrfyy"
+     ],
+     "s": 0.000909,
+     "en": "Xtrfy"
+    },
+    {
+     "c": "Endgame Gear",
+     "a": [
+      "эндгейм гир",
+      "endgame gear xm1",
+      "endgame"
+     ],
+     "s": 0.000909,
+     "en": "Endgame Gear"
+    },
+    {
+     "c": "Finalmouse",
+     "a": [
+      "файнлмаус",
+      "final mouse"
+     ],
+     "s": 0.00189,
+     "en": "Finalmouse"
+    },
+    {
+     "c": "Pulsar",
+     "a": [
+      "пульсар",
+      "pulsar gaming gears",
+      "pulsar gaming"
+     ],
+     "s": 0.00227,
+     "en": "Pulsar Gaming Gears"
+    },
+    {
+     "c": "Lamzu",
+     "a": [
+      "ламзу"
+     ],
+     "s": 0.000606,
+     "en": "Lamzu"
+    },
+    {
+     "c": "Wooting",
+     "a": [
+      "вутинг"
+     ],
+     "s": 0.00227,
+     "en": "Wooting"
+    },
+    {
+     "c": "Varmilo",
+     "a": [
+      "вармило"
+     ],
+     "s": 0.00152,
+     "en": "Varmilo"
+    },
+    {
+     "c": "Leopold",
+     "a": [
+      "леопольд",
+      "leopold keyboard"
+     ],
+     "s": 0.00114,
+     "en": "Leopold"
+    },
+    {
+     "c": "Filco",
+     "a": [
+      "филко"
+     ],
+     "s": 0.00114,
+     "en": "Filco"
+    },
+    {
+     "c": "Cherry",
+     "a": [
+      "черри",
+      "cherry mx",
+      "cherry keyboards",
+      "cherriy",
+      "cherryy"
+     ],
+     "s": 0.00758,
+     "en": "Cherry"
+    },
+    {
+     "c": "Das Keyboard",
+     "a": [
+      "дас кейборд",
+      "das keyboard gaming"
+     ],
+     "s": 0.00152,
+     "en": "Das Keyboard"
+    },
+    {
+     "c": "Royal Kludge",
+     "a": [
+      "роял клудж",
+      "rk",
+      "royal kludge rk",
+      "roial kludge"
+     ],
+     "s": 0.00606,
+     "en": "Royal Kludge"
+    },
+    {
+     "c": "Akko",
+     "a": [
+      "акко"
+     ],
+     "s": 0.00606,
+     "en": "Akko"
+    },
+    {
+     "c": "Epomaker",
+     "a": [
+      "эпомейкер"
+     ],
+     "s": 0.00227,
+     "en": "Epomaker"
+    },
+    {
+     "c": "NZXT",
+     "a": [
+      "эн зи икс ти",
+      "нзхт",
+      "nzxt gaming"
+     ],
+     "s": 0.00303,
+     "en": "NZXT"
+    },
+    {
+     "c": "Alienware",
+     "a": [
+      "эйлиенвэр",
+      "алиенвар",
+      "dell alienware"
+     ],
+     "s": 0.0114,
+     "en": "Alienware"
+    },
+    {
+     "c": "Mionix",
+     "a": [
+      "мионикс"
+     ],
+     "s": 0.000909,
+     "en": "Mionix"
+    },
+    {
+     "c": "Func",
+     "a": [
+      "функ",
+      "func gaming"
+     ],
+     "s": 0.000606,
+     "en": "Func"
+    },
+    {
+     "c": "Tesoro",
+     "a": [
+      "тесоро"
+     ],
+     "s": 0.00152,
+     "en": "Tesoro"
+    },
+    {
+     "c": "Qpad",
+     "a": [
+      "кьюпад"
+     ],
+     "s": 0.000606,
+     "en": "Qpad"
+    },
+    {
+     "c": "Plantronics RIG",
+     "a": [
+      "rig",
+      "ригa",
+      "plantronics",
+      "плантроникс"
+     ],
+     "s": 0.00227,
+     "en": "Plantronics RIG"
+    },
+    {
+     "c": "Creative",
+     "a": [
+      "креатив",
+      "creative sound blaster",
+      "sound blaster",
+      "саунд бластер",
+      "creative sound blasterx"
+     ],
+     "s": 0.00455,
+     "en": "Creative Sound BlasterX"
+    },
+    {
+     "c": "Audio-Technica",
+     "a": [
+      "аудио текника",
+      "ath"
+     ],
+     "s": 0.00303,
+     "en": "Audio-Technica"
+    },
+    {
+     "c": "Sennheiser",
+     "a": [
+      "зенхайзер",
+      "сенхайзер",
+      "sennheiser gaming",
+      "gsp"
+     ],
+     "s": 0.00909,
+     "en": "Sennheiser"
+    },
+    {
+     "c": "Sades",
+     "a": [
+      "сейдс",
+      "sades gaming"
+     ],
+     "s": 0.00227,
+     "en": "Sades"
+    },
+    {
+     "c": "Defender",
+     "a": [
+      "дефендер",
+      "defender gaming"
+     ],
+     "s": 0.00303,
+     "en": "Defender"
+    },
+    {
+     "c": "Oklick",
+     "a": [
+      "окклик",
+      "оклик"
+     ],
+     "s": 0.00303,
+     "en": "Oklick"
+    },
+    {
+     "c": "Gembird",
+     "a": [
+      "гембирд"
+     ],
+     "s": 0.00152,
+     "en": "Gembird"
+    },
+    {
+     "c": "Havit",
+     "a": [
+      "хавит"
+     ],
+     "s": 0.00227,
+     "en": "Havit"
+    },
+    {
+     "c": "Rapoo",
+     "a": [
+      "рапу",
+      "рапо"
+     ],
+     "s": 0.00303,
+     "en": "Rapoo"
+    },
+    {
+     "c": "Marvo",
+     "a": [
+      "марво"
+     ],
+     "s": 0.00152,
+     "en": "Marvo"
+    },
+    {
+     "c": "Fantech",
+     "a": [
+      "фантек"
+     ],
+     "s": 0.00152,
+     "en": "Fantech"
+    },
+    {
+     "c": "Xiaomi Gaming",
+     "a": [
+      "xiaomi",
+      "сяоми",
+      "mi gaming",
+      "black shark"
+     ],
+     "s": 0.00227,
+     "en": "Xiaomi Gaming"
+    },
+    {
+     "c": "Dareu",
+     "a": [
+      "дару"
+     ],
+     "s": 0.000758,
+     "en": "Dareu"
+    },
+    {
+     "c": "Ajazz",
+     "a": [
+      "аджазз"
+     ],
+     "s": 0.000758,
+     "en": "Ajazz"
+    },
+    {
+     "c": "Zalman",
+     "a": [
+      "залман"
+     ],
+     "s": 0.00227,
+     "en": "Zalman"
+    },
+    {
+     "c": "Genius",
+     "a": [
+      "дженис",
+      "genius gaming",
+      "genius gx"
+     ],
+     "s": 0.00303,
+     "en": "Genius"
+    },
+    {
+     "c": "Microsoft",
+     "a": [
+      "майкрософт",
+      "microsoft sidewinder",
+      "sidewinder",
+      "сайдвиндер"
+     ],
+     "s": 0.00758,
+     "en": "Microsoft Sidewinder"
+    },
+    {
+     "c": "Saitek",
+     "a": [
+      "сайтек"
+     ],
+     "s": 0.00303,
+     "en": "Saitek"
+    },
+    {
+     "c": "Thrustmaster",
+     "a": [
+      "трастмастер"
+     ],
+     "s": 0.00455,
+     "en": "Thrustmaster"
+    },
+    {
+     "c": "Fanatec",
+     "a": [
+      "фанатек"
+     ],
+     "s": 0.00152,
+     "en": "Fanatec"
+    },
+    {
+     "c": "Anne Pro",
+     "a": [
+      "анна про",
+      "obins",
+      "obins anne pro"
+     ],
+     "s": 0.00152,
+     "en": "Anne Pro"
+    },
+    {
+     "c": "Nacon",
+     "a": [
+      "нэкон"
+     ],
+     "s": 0.00114,
+     "en": "Nacon"
+    },
+    {
+     "c": "PowerA",
+     "a": [
+      "пауэра"
+     ],
+     "s": 0.000758,
+     "en": "PowerA"
+    },
+    {
+     "c": "Hori",
+     "a": [
+      "хори"
+     ],
+     "s": 0.000758,
+     "en": "Hori"
+    }
+   ],
+   "reject": [
+    "apple",
+    "dell",
+    "nvidia",
+    "intel",
+    "sony",
+    "мышь",
+    "клавиатура",
+    "наушники",
+    "playstation",
+    "mouse",
+    "keyboard",
+    "headset"
+   ],
+   "golden": {
+    "c": "Mad Catz",
+    "why": "компания прекратила работу 30 марта 2017 года и подала на банкротство, а в январе 2018 года бренд возродила гонконгская фирма Mad Catz Global"
+   },
+   "judgeHint": "Засчитывать бренды и производителей игровых мышей, клавиатур и гарнитур любой страны, нынешние и закрытые (Mad Catz): специализированные (Razer, SteelSeries, Logitech G) и общие, у которых есть игровая линия (ASUS ROG, MSI, Sennheiser). Сам игровой компьютерный бренд без периферии, производителей видеокарт и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "apple": "это не игровой бренд мышей, клавиатур или гарнитур",
+    "dell": "это бренд компьютеров, а не игровой периферии",
+    "nvidia": "это производитель видеокарт, а не мышей, клавиатур или гарнитур",
+    "intel": "это производитель процессоров, а не периферии",
+    "sony": "нужен бренд игровых мышей, клавиатур или гарнитур, а не консоль",
+    "мышь": "нужен бренд, а не вид устройства",
+    "клавиатура": "нужен бренд, а не вид устройства",
+    "наушники": "нужен бренд, а не вид устройства"
+   },
+   "en": {
+    "text": "Name a brand of gaming mice, keyboards or headsets",
+    "note": "Like Logitech or Razer",
+    "hint": "Count brands and makers of gaming mice, keyboards and headsets from any country, current and closed (Mad Catz): specialised (Razer, SteelSeries, Logitech G) and general ones with a gaming line (ASUS ROG, MSI, Sennheiser). Computer brands without peripherals, graphics card makers and general words do not count. Russian and English names count the same.",
+    "golden": "the company ceased operations on 30 March 2017 and filed for bankruptcy, and in January 2018 a Hong Kong firm, Mad Catz Global, relaunched the brand",
+    "rejectWhy": {
+     "apple": "not a gaming brand of mice, keyboards or headsets",
+     "dell": "a computer brand, not a gaming peripherals brand",
+     "nvidia": "a graphics card maker, not mice, keyboards or headsets",
+     "intel": "a processor maker, not a peripherals brand",
+     "playstation": "a gaming mouse, keyboard or headset brand is needed, not a console",
+     "mouse": "a brand is needed, not a device type",
+     "keyboard": "a brand is needed, not a device type",
+     "headset": "a brand is needed, not a device type"
+    }
+   }
+  }
+ ],
+ "common": []
+}

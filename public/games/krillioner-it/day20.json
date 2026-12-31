@@ -1,0 +1,4230 @@
+{
+ "day": 20,
+ "rare": [
+  {
+   "id": "i20r1",
+   "text": "Назовите программу для электронных таблиц",
+   "note": "Любой эпохи, как Excel",
+   "strip": [
+    "программа",
+    "таблицы",
+    "электронные таблицы",
+    "электронная таблица",
+    "табличный процессор",
+    "program",
+    "spreadsheet",
+    "spreadsheets",
+    "software",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Microsoft Excel",
+     "a": [
+      "excel",
+      "эксель",
+      "эксэль",
+      "ексель",
+      "мс эксель",
+      "ms excel",
+      "excel online"
+     ],
+     "s": 0.55,
+     "en": "Microsoft Excel"
+    },
+    {
+     "c": "Google Sheets",
+     "a": [
+      "гугл таблицы",
+      "google таблицы",
+      "гугл шитс",
+      "google spreadsheets",
+      "гугл таблица",
+      "google sheet"
+     ],
+     "s": 0.124,
+     "en": "Google Sheets"
+    },
+    {
+     "c": "LibreOffice Calc",
+     "a": [
+      "либреофис калк",
+      "calc",
+      "либре офис",
+      "libreoffice",
+      "либреофис"
+     ],
+     "s": 0.0372,
+     "en": "LibreOffice Calc"
+    },
+    {
+     "c": "Apple Numbers",
+     "a": [
+      "numbers",
+      "намберс",
+      "нумберс",
+      "эппл намберс"
+     ],
+     "s": 0.0217,
+     "en": "Apple Numbers"
+    },
+    {
+     "c": "Lotus 1-2-3",
+     "a": [
+      "lotus 123",
+      "лотус 123",
+      "лотус 1-2-3",
+      "lotus",
+      "лотус"
+     ],
+     "s": 0.0186,
+     "en": "Lotus 1-2-3"
+    },
+    {
+     "c": "VisiCalc",
+     "a": [
+      "визикалк",
+      "визи калк",
+      "visi calc"
+     ],
+     "s": 0.0155,
+     "en": "VisiCalc"
+    },
+    {
+     "c": "Quattro Pro",
+     "a": [
+      "кватро про",
+      "quattro",
+      "борланд кватро",
+      "кватро",
+      "borland quattro pro"
+     ],
+     "s": 0.00496,
+     "en": "Quattro Pro"
+    },
+    {
+     "c": "OpenOffice Calc",
+     "a": [
+      "openoffice",
+      "опенофис",
+      "опен офис",
+      "open office"
+     ],
+     "s": 0.0155,
+     "en": "OpenOffice Calc"
+    },
+    {
+     "c": "Microsoft Works",
+     "a": [
+      "майкрософт воркс",
+      "ms works",
+      "works"
+     ],
+     "s": 0.00248,
+     "en": "Microsoft Works"
+    },
+    {
+     "c": "Gnumeric",
+     "a": [
+      "гнумерик"
+     ],
+     "s": 0.00434,
+     "en": "Gnumeric"
+    },
+    {
+     "c": "Zoho Sheet",
+     "a": [
+      "зохо шит",
+      "zoho таблицы",
+      "zoho sheets",
+      "зохо",
+      "zoho"
+     ],
+     "s": 0.00372,
+     "en": "Zoho Sheet"
+    },
+    {
+     "c": "Airtable",
+     "a": [
+      "эйртейбл",
+      "эйртабл"
+     ],
+     "s": 0.00744,
+     "en": "Airtable"
+    },
+    {
+     "c": "Smartsheet",
+     "a": [
+      "смартшит",
+      "smart sheet"
+     ],
+     "s": 0.00248,
+     "en": "Smartsheet"
+    },
+    {
+     "c": "WPS Spreadsheets",
+     "a": [
+      "wps office",
+      "wps таблицы",
+      "wps"
+     ],
+     "s": 0.00744,
+     "en": "WPS Spreadsheets"
+    },
+    {
+     "c": "МойОфис Таблица",
+     "a": [
+      "мой офис таблица",
+      "мойофис",
+      "myoffice",
+      "мой офис",
+      "myoffice spreadsheet",
+      "my office",
+      "moyofis tablitsa",
+      "moefis tablitsa",
+      "meffice spreadsheet"
+     ],
+     "s": 0.00744,
+     "en": "MyOffice Spreadsheet"
+    },
+    {
+     "c": "Р7-Офис",
+     "a": [
+      "r7 office",
+      "р7",
+      "r7",
+      "r7-ofis"
+     ],
+     "s": 0.00372,
+     "en": "R7-Office"
+    },
+    {
+     "c": "OnlyOffice",
+     "a": [
+      "онлиофис",
+      "only office",
+      "онли офис",
+      "onleffice"
+     ],
+     "s": 0.00744,
+     "en": "OnlyOffice"
+    },
+    {
+     "c": "SuperCalc",
+     "a": [
+      "суперкалк",
+      "super calc"
+     ],
+     "s": 0.00186,
+     "en": "SuperCalc"
+    },
+    {
+     "c": "Multiplan",
+     "a": [
+      "мультиплан",
+      "microsoft multiplan"
+     ],
+     "s": 0.00217,
+     "en": "Multiplan"
+    },
+    {
+     "c": "AppleWorks",
+     "a": [
+      "эпплворкс",
+      "apple works",
+      "клариворкс",
+      "clarisworks"
+     ],
+     "s": 0.00124,
+     "en": "AppleWorks"
+    },
+    {
+     "c": "Lotus Symphony",
+     "a": [
+      "симфони",
+      "лотус симфони",
+      "ibm lotus symphony",
+      "lotus symphoniy",
+      "lotus symphonyy"
+     ],
+     "s": 0.00217,
+     "en": "Lotus Symphony"
+    },
+    {
+     "c": "Lotus Improv",
+     "a": [
+      "лотус импров",
+      "импров",
+      "improv"
+     ],
+     "s": 0.00136,
+     "en": "Lotus Improv"
+    },
+    {
+     "c": "Framework",
+     "a": [
+      "ashton-tate framework",
+      "framework iii",
+      "framework (ashton-tate)"
+     ],
+     "s": 0.000496,
+     "en": "Framework (Ashton-Tate)"
+    },
+    {
+     "c": "Resolver One",
+     "a": [
+      "резолвер уан",
+      "resolver"
+     ],
+     "s": 0.000372,
+     "en": "Resolver One"
+    },
+    {
+     "c": "EtherCalc",
+     "a": [
+      "этеркалк",
+      "ether calc"
+     ],
+     "s": 0.00093,
+     "en": "EtherCalc"
+    },
+    {
+     "c": "Grist",
+     "a": [
+      "грист",
+      "grist spreadsheet"
+     ],
+     "s": 0.000744,
+     "en": "Grist"
+    },
+    {
+     "c": "Quip",
+     "a": [
+      "квип",
+      "salesforce quip"
+     ],
+     "s": 0.00062,
+     "en": "Quip"
+    },
+    {
+     "c": "Calligra Sheets",
+     "a": [
+      "kspread",
+      "кспред",
+      "калигра шитс",
+      "calligra"
+     ],
+     "s": 0.000744,
+     "en": "Calligra Sheets"
+    },
+    {
+     "c": "Pyspread",
+     "a": [
+      "пайспред"
+     ],
+     "s": 0.000248,
+     "en": "Pyspread"
+    },
+    {
+     "c": "StarOffice Calc",
+     "a": [
+      "starcalc",
+      "стар офис",
+      "staroffice"
+     ],
+     "s": 0.00155,
+     "en": "StarOffice Calc"
+    },
+    {
+     "c": "SoftMaker PlanMaker",
+     "a": [
+      "planmaker",
+      "планмейкер",
+      "softmaker office",
+      "softmaker"
+     ],
+     "s": 0.00155,
+     "en": "SoftMaker PlanMaker"
+    },
+    {
+     "c": "TK Solver",
+     "a": [
+      "tk!solver",
+      "тк солвер"
+     ],
+     "s": 0.000372,
+     "en": "TK Solver"
+    },
+    {
+     "c": "Notion Database",
+     "a": [
+      "notion",
+      "ноушен",
+      "ноушн",
+      "notion table"
+     ],
+     "s": 0.0062,
+     "en": "Notion Database"
+    },
+    {
+     "c": "Coda",
+     "a": [
+      "кода",
+      "coda.io"
+     ],
+     "s": 0.00186,
+     "en": "Coda"
+    },
+    {
+     "c": "Collabora Online Calc",
+     "a": [
+      "collabora",
+      "коллабора"
+     ],
+     "s": 0.000496,
+     "en": "Collabora Online Calc"
+    },
+    {
+     "c": "Яндекс Таблицы",
+     "a": [
+      "яндекс.таблицы",
+      "yandex таблицы",
+      "yandex tables",
+      "yandex spreadsheet",
+      "yandeks tablitsy",
+      "iandeks tablitsy",
+      "iandex tables",
+      "yandeks tablitsiy",
+      "yandeks tablitsyy"
+     ],
+     "s": 0.00372,
+     "en": "Yandex Tables"
+    },
+    {
+     "c": "Rows",
+     "a": [
+      "роус",
+      "rows.com"
+     ],
+     "s": 0.000744,
+     "en": "Rows"
+    },
+    {
+     "c": "Excel Mobile",
+     "a": [
+      "эксель мобайл",
+      "microsoft excel mobile"
+     ],
+     "s": 0.00124,
+     "en": "Excel Mobile"
+    }
+   ],
+   "reject": [
+    "word",
+    "access",
+    "powerpoint",
+    "1с",
+    "sql",
+    "таблица",
+    "офис",
+    "1c",
+    "table",
+    "office"
+   ],
+   "golden": {
+    "c": "Lotus Improv",
+    "why": "эту программу для электронных таблиц Lotus Development выпустила в 1991 году сначала для NeXTSTEP, позже для Windows 3.1, и формулы в ней хранились отдельно от ячеек; продукт давно снят с производства"
+   },
+   "judgeHint": "Засчитывать программы и сервисы для электронных таблиц любой эпохи: Excel, Google Таблицы, LibreOffice Calc, Numbers, Lotus 1-2-3, VisiCalc, Quattro Pro, а также российские аналоги (МойОфис, Р7-Офис). Название набора офисных программ (LibreOffice, OpenOffice, WPS) считается ответом про их табличный редактор. Текстовые редакторы, презентации, базы данных (Access) и языки запросов не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "word": "это текстовый редактор, а не программа для таблиц",
+    "access": "это база данных, а не электронная таблица",
+    "powerpoint": "это программа для презентаций, а не для таблиц",
+    "1с": "это система учёта, а не программа для таблиц",
+    "sql": "это язык запросов, а не программа для таблиц",
+    "таблица": "нужно назвать конкретную программу",
+    "офис": "нужно назвать конкретную программу для таблиц"
+   },
+   "en": {
+    "text": "Name a spreadsheet program",
+    "note": "Any era, like Excel",
+    "hint": "Count spreadsheet programs and services of any era: Excel, Google Sheets, LibreOffice Calc, Numbers, Lotus 1-2-3, VisiCalc, Quattro Pro, and Russian alternatives (MyOffice, R7-Office). The name of an office suite (LibreOffice, OpenOffice, WPS) counts as its spreadsheet editor. Word processors, presentation tools, databases (Access) and query languages do not count. Russian and English names count the same.",
+    "golden": "Lotus Development released this spreadsheet in 1991, first for NeXTSTEP and later for Windows 3.1, and it kept formulas outside the cells; the product is long discontinued",
+    "rejectWhy": {
+     "word": "a word processor, not a spreadsheet program",
+     "access": "a database, not a spreadsheet",
+     "powerpoint": "a presentation program, not a spreadsheet",
+     "1c": "an accounting system, not a spreadsheet program",
+     "sql": "a query language, not a spreadsheet program",
+     "table": "name a specific program",
+     "office": "name a specific spreadsheet program"
+    }
+   }
+  },
+  {
+   "id": "i20r2",
+   "text": "Назовите термин или модель из анализа временных рядов",
+   "note": "Как ARIMA или сезонность",
+   "strip": [
+    "термин",
+    "модель",
+    "анализ временных рядов",
+    "временные ряды",
+    "term",
+    "time series analysis",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "ARIMA",
+     "a": [
+      "арима",
+      "arima модель",
+      "arima(p",
+      "d",
+      "q)",
+      "arima model"
+     ],
+     "s": 0.206,
+     "en": "ARIMA"
+    },
+    {
+     "c": "Seasonality",
+     "a": [
+      "сезонность",
+      "сезонные колебания",
+      "сезонная составляющая",
+      "seasonal component",
+      "seasonal",
+      "seasonalitiy",
+      "seasonalityy"
+     ],
+     "s": 0.126,
+     "en": "Seasonality"
+    },
+    {
+     "c": "Trend",
+     "a": [
+      "тренд",
+      "трендовая составляющая",
+      "trend component"
+     ],
+     "s": 0.0843,
+     "en": "Trend"
+    },
+    {
+     "c": "Stationarity",
+     "a": [
+      "стационарность",
+      "стационарный ряд",
+      "стационарный процесс",
+      "stationary",
+      "stationary series",
+      "stationaritiy",
+      "stationarityy"
+     ],
+     "s": 0.0562,
+     "en": "Stationarity"
+    },
+    {
+     "c": "Autocorrelation",
+     "a": [
+      "автокорреляция",
+      "acf",
+      "автокорреляционная функция",
+      "autocorrelation function"
+     ],
+     "s": 0.0421,
+     "en": "Autocorrelation"
+    },
+    {
+     "c": "Moving average",
+     "a": [
+      "скользящее среднее",
+      "ma модель",
+      "sma",
+      "ma model"
+     ],
+     "s": 0.0351,
+     "en": "Moving average"
+    },
+    {
+     "c": "Exponential smoothing",
+     "a": [
+      "экспоненциальное сглаживание",
+      "ets",
+      "ema",
+      "exponential moving average"
+     ],
+     "s": 0.0351,
+     "en": "Exponential smoothing"
+    },
+    {
+     "c": "SARIMA",
+     "a": [
+      "сарима",
+      "sarimax",
+      "sarima модель",
+      "sarima model"
+     ],
+     "s": 0.0176,
+     "en": "SARIMA"
+    },
+    {
+     "c": "Prophet",
+     "a": [
+      "пророк",
+      "facebook prophet",
+      "фейсбук пророк",
+      "meta prophet"
+     ],
+     "s": 0.0211,
+     "en": "Prophet"
+    },
+    {
+     "c": "LSTM",
+     "a": [
+      "лстм",
+      "lstm сеть",
+      "lstm нейросеть",
+      "long short-term memory",
+      "lstm network"
+     ],
+     "s": 0.0176,
+     "en": "LSTM"
+    },
+    {
+     "c": "Holt-Winters",
+     "a": [
+      "хольт винтерс",
+      "хольта винтерса",
+      "метод хольта винтерса"
+     ],
+     "s": 0.014,
+     "en": "Holt-Winters"
+    },
+    {
+     "c": "Lag",
+     "a": [
+      "лаг",
+      "запаздывание",
+      "лаги",
+      "lags"
+     ],
+     "s": 0.0176,
+     "en": "Lag"
+    },
+    {
+     "c": "Differencing",
+     "a": [
+      "дифференцирование",
+      "разность ряда",
+      "разностный оператор",
+      "difference",
+      "first difference"
+     ],
+     "s": 0.014,
+     "en": "Differencing"
+    },
+    {
+     "c": "Autoregression",
+     "a": [
+      "авторегрессия",
+      "ar",
+      "ar модель",
+      "авторегрессионная модель",
+      "autoregressive model",
+      "ar model",
+      "autoregressive"
+     ],
+     "s": 0.0211,
+     "en": "Autoregression"
+    },
+    {
+     "c": "White noise",
+     "a": [
+      "белый шум"
+     ],
+     "s": 0.014,
+     "en": "White noise"
+    },
+    {
+     "c": "Random walk",
+     "a": [
+      "случайное блуждание",
+      "random walk with drift",
+      "блуждание"
+     ],
+     "s": 0.0105,
+     "en": "Random walk"
+    },
+    {
+     "c": "PACF",
+     "a": [
+      "пакф",
+      "частная автокорреляция",
+      "partial autocorrelation",
+      "partial autocorrelation function"
+     ],
+     "s": 0.00843,
+     "en": "PACF"
+    },
+    {
+     "c": "GARCH",
+     "a": [
+      "гарч",
+      "arch",
+      "арч",
+      "arch/garch",
+      "garch модель",
+      "garch model"
+     ],
+     "s": 0.00843,
+     "en": "GARCH"
+    },
+    {
+     "c": "Kalman filter",
+     "a": [
+      "фильтр калмана",
+      "калман",
+      "kalman",
+      "фильтр кальмана",
+      "kalman filtering"
+     ],
+     "s": 0.0105,
+     "en": "Kalman filter"
+    },
+    {
+     "c": "Decomposition",
+     "a": [
+      "декомпозиция",
+      "декомпозиция ряда",
+      "stl",
+      "stl декомпозиция",
+      "seasonal decomposition",
+      "stl decomposition",
+      "time series decomposition"
+     ],
+     "s": 0.0105,
+     "en": "Decomposition"
+    },
+    {
+     "c": "VAR",
+     "a": [
+      "var модель",
+      "векторная авторегрессия",
+      "вар",
+      "vector autoregression",
+      "var model"
+     ],
+     "s": 0.00702,
+     "en": "VAR"
+    },
+    {
+     "c": "Dickey-Fuller test",
+     "a": [
+      "тест дики фуллера",
+      "критерий дики фуллера",
+      "adf",
+      "adf test",
+      "тест дикки фуллера",
+      "dickey fuller",
+      "augmented dickey-fuller"
+     ],
+     "s": 0.00843,
+     "en": "Dickey-Fuller test"
+    },
+    {
+     "c": "Cointegration",
+     "a": [
+      "коинтеграция",
+      "тест йохансена",
+      "johansen test"
+     ],
+     "s": 0.00562,
+     "en": "Cointegration"
+    },
+    {
+     "c": "Granger causality",
+     "a": [
+      "причинность по грейнджеру",
+      "тест грейнджера",
+      "granger",
+      "грейнджер",
+      "granger test",
+      "granger causalitiy",
+      "granger causalityy"
+     ],
+     "s": 0.00492,
+     "en": "Granger causality"
+    },
+    {
+     "c": "Box-Jenkins",
+     "a": [
+      "бокс дженкинс",
+      "метод бокса дженкинса",
+      "box-jenkins method"
+     ],
+     "s": 0.00843,
+     "en": "Box-Jenkins"
+    },
+    {
+     "c": "ARMA",
+     "a": [
+      "арма",
+      "arma модель",
+      "arma model"
+     ],
+     "s": 0.00843,
+     "en": "ARMA"
+    },
+    {
+     "c": "Residuals",
+     "a": [
+      "остатки",
+      "остатки модели",
+      "residual"
+     ],
+     "s": 0.00702,
+     "en": "Residuals"
+    },
+    {
+     "c": "Forecast",
+     "a": [
+      "прогноз",
+      "прогнозирование",
+      "forecasting",
+      "prediction"
+     ],
+     "s": 0.0211,
+     "en": "Forecast"
+    },
+    {
+     "c": "Rolling window",
+     "a": [
+      "скользящее окно",
+      "rolling"
+     ],
+     "s": 0.00843,
+     "en": "Rolling window"
+    },
+    {
+     "c": "Fourier transform",
+     "a": [
+      "преобразование фурье",
+      "фурье",
+      "fft",
+      "фурье анализ",
+      "быстрое преобразование фурье",
+      "fourier",
+      "fast fourier transform"
+     ],
+     "s": 0.00843,
+     "en": "Fourier transform"
+    },
+    {
+     "c": "Wavelet transform",
+     "a": [
+      "вейвлет",
+      "вейвлеты",
+      "вейвлет преобразование",
+      "wavelet",
+      "wavelets"
+     ],
+     "s": 0.00421,
+     "en": "Wavelet transform"
+    },
+    {
+     "c": "Ljung-Box test",
+     "a": [
+      "тест льюнга бокса",
+      "льюнг бокс",
+      "ljung box",
+      "q тест",
+      "q-test"
+     ],
+     "s": 0.00421,
+     "en": "Ljung-Box test"
+    },
+    {
+     "c": "State space model",
+     "a": [
+      "модель пространства состояний",
+      "state space"
+     ],
+     "s": 0.00351,
+     "en": "State space model"
+    },
+    {
+     "c": "Cross-correlation",
+     "a": [
+      "кросс корреляция",
+      "взаимная корреляция"
+     ],
+     "s": 0.00351,
+     "en": "Cross-correlation"
+    },
+    {
+     "c": "ARIMAX",
+     "a": [
+      "арима с экзогенными переменными",
+      "arimax модель",
+      "arimax model"
+     ],
+     "s": 0.00351,
+     "en": "ARIMAX"
+    },
+    {
+     "c": "Heteroscedasticity",
+     "a": [
+      "гетероскедастичность",
+      "heteroskedasticity",
+      "heteroscedasticitiy",
+      "heteroscedasticityy"
+     ],
+     "s": 0.00421,
+     "en": "Heteroscedasticity"
+    },
+    {
+     "c": "Change point",
+     "a": [
+      "точка изменения",
+      "change point detection",
+      "changepoint"
+     ],
+     "s": 0.00281,
+     "en": "Change point"
+    },
+    {
+     "c": "Dynamic time warping",
+     "a": [
+      "dtw",
+      "динамическое выравнивание",
+      "динамическая трансформация времени"
+     ],
+     "s": 0.00281,
+     "en": "Dynamic time warping"
+    },
+    {
+     "c": "Anomaly detection",
+     "a": [
+      "обнаружение аномалий",
+      "детекция аномалий",
+      "аномалия",
+      "выбросы",
+      "anomalies",
+      "outlier detection",
+      "anomaliy detection",
+      "anomalyy detection"
+     ],
+     "s": 0.0105,
+     "en": "Anomaly detection"
+    },
+    {
+     "c": "TBATS",
+     "a": [
+      "тбатс"
+     ],
+     "s": 0.0014,
+     "en": "TBATS"
+    },
+    {
+     "c": "Theta method",
+     "a": [
+      "тета метод",
+      "метод тета",
+      "theta"
+     ],
+     "s": 0.000702,
+     "en": "Theta method"
+    },
+    {
+     "c": "Croston's method",
+     "a": [
+      "метод кростона",
+      "кростон",
+      "croston",
+      "croston method"
+     ],
+     "s": 0.000702,
+     "en": "Croston's method"
+    },
+    {
+     "c": "Hodrick-Prescott filter",
+     "a": [
+      "фильтр ходрика прескотта",
+      "hp filter",
+      "hp фильтр",
+      "ходрик прескотт",
+      "hodrick prescott"
+     ],
+     "s": 0.0014,
+     "en": "Hodrick-Prescott filter"
+    },
+    {
+     "c": "Periodogram",
+     "a": [
+      "периодограмма"
+     ],
+     "s": 0.0014,
+     "en": "Periodogram"
+    },
+    {
+     "c": "Spectral density",
+     "a": [
+      "спектральная плотность",
+      "power spectrum",
+      "spectral densitiy",
+      "spectral densityy"
+     ],
+     "s": 0.0014,
+     "en": "Spectral density"
+    },
+    {
+     "c": "Hidden Markov model",
+     "a": [
+      "скрытая марковская модель",
+      "hmm",
+      "скрытые марковские модели"
+     ],
+     "s": 0.00281,
+     "en": "Hidden Markov model"
+    },
+    {
+     "c": "N-BEATS",
+     "a": [
+      "н-битс",
+      "nbeats"
+     ],
+     "s": 0.000843,
+     "en": "N-BEATS"
+    },
+    {
+     "c": "Temporal Fusion Transformer",
+     "a": [
+      "tft",
+      "темпорал фьюжн трансформер"
+     ],
+     "s": 0.000843,
+     "en": "Temporal Fusion Transformer"
+    },
+    {
+     "c": "Fractional differencing",
+     "a": [
+      "дробное дифференцирование",
+      "fractional integration",
+      "arfima"
+     ],
+     "s": 0.000562,
+     "en": "Fractional differencing"
+    },
+    {
+     "c": "Long memory",
+     "a": [
+      "долгая память",
+      "длинная память",
+      "long range dependence",
+      "long memoriy",
+      "long memoryy"
+     ],
+     "s": 0.0014,
+     "en": "Long memory"
+    },
+    {
+     "c": "Hurst exponent",
+     "a": [
+      "показатель херста",
+      "экспонента херста",
+      "херст",
+      "hurst",
+      "коэффициент херста",
+      "hurst coefficient"
+     ],
+     "s": 0.00155,
+     "en": "Hurst exponent"
+    },
+    {
+     "c": "Naive forecast",
+     "a": [
+      "наивный прогноз",
+      "наивный метод",
+      "naive",
+      "сезонный наивный",
+      "seasonal naive"
+     ],
+     "s": 0.00421,
+     "en": "Naive forecast"
+    },
+    {
+     "c": "MAPE",
+     "a": [
+      "мапе",
+      "средняя абсолютная процентная ошибка",
+      "mean absolute percentage error"
+     ],
+     "s": 0.00281,
+     "en": "MAPE"
+    },
+    {
+     "c": "Volatility clustering",
+     "a": [
+      "кластеризация волатильности",
+      "volatilitiy clustering",
+      "volatilityy clustering"
+     ],
+     "s": 0.0014,
+     "en": "Volatility clustering"
+    },
+    {
+     "c": "Walk-forward validation",
+     "a": [
+      "кросс валидация временных рядов",
+      "walk forward",
+      "time series cross-validation"
+     ],
+     "s": 0.000843,
+     "en": "Walk-forward validation"
+    },
+    {
+     "c": "Singular spectrum analysis",
+     "a": [
+      "ssa",
+      "анализ сингулярного спектра",
+      "гусеница",
+      "метод гусеница"
+     ],
+     "s": 0.000562,
+     "en": "Singular spectrum analysis"
+    },
+    {
+     "c": "Empirical mode decomposition",
+     "a": [
+      "emd",
+      "эмпирическая модовая декомпозиция"
+     ],
+     "s": 0.000421,
+     "en": "Empirical mode decomposition"
+    },
+    {
+     "c": "Resampling",
+     "a": [
+      "ресемплинг",
+      "ресэмплинг",
+      "resample"
+     ],
+     "s": 0.00281,
+     "en": "Resampling"
+    },
+    {
+     "c": "Interpolation",
+     "a": [
+      "интерполяция",
+      "заполнение пропусков",
+      "imputation"
+     ],
+     "s": 0.00421,
+     "en": "Interpolation"
+    }
+   ],
+   "reject": [
+    "временной ряд",
+    "pandas",
+    "линейная регрессия",
+    "кластеризация",
+    "анализ",
+    "модель",
+    "time series",
+    "linear regression",
+    "clustering",
+    "analysis",
+    "model"
+   ],
+   "golden": {
+    "c": "Hurst exponent",
+    "why": "показатель назван в честь британского гидролога Гарольда Эдвина Херста (1880-1978), который изучал Нил и ёмкость водохранилищ, и измеряет долгую память временного ряда"
+   },
+   "judgeHint": "Засчитывать термины, модели, тесты, метрики и методы анализа и прогнозирования временных рядов: ARIMA, сезонность, тренд, стационарность, Prophet, LSTM, тест Дики-Фуллера, показатель Херста. Название метода и его сокращение (STL и декомпозиция STL) считаются одним ответом. Общие слова («модель», «анализ»), сам «временной ряд» и методы без связи с временными рядами (линейная регрессия, кластеризация) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "временной ряд": "это сам объект анализа, а не термин или модель",
+    "pandas": "это библиотека, а не термин или модель",
+    "линейная регрессия": "это не термин и не модель анализа временных рядов",
+    "кластеризация": "это не термин анализа временных рядов",
+    "анализ": "нужно назвать конкретный термин или модель",
+    "модель": "нужно назвать конкретный термин или модель"
+   },
+   "en": {
+    "text": "Name a term or model from time series analysis",
+    "note": "Like ARIMA or seasonality",
+    "hint": "Count terms, models, tests, metrics and methods of time series analysis and forecasting: ARIMA, seasonality, trend, stationarity, Prophet, LSTM, the Dickey-Fuller test, the Hurst exponent. A method and its abbreviation (STL and STL decomposition) are one answer. General words (model, analysis), the phrase time series itself and methods with no time series link (linear regression, clustering) do not count. Russian and English names count the same.",
+    "golden": "the exponent is named after the British hydrologist Harold Edwin Hurst (1880-1978), who studied the Nile and reservoir capacity, and it measures the long-term memory of a time series",
+    "rejectWhy": {
+     "time series": "the subject itself, not a term or a model",
+     "pandas": "a library, not a term or a model",
+     "linear regression": "not a time series term or model",
+     "clustering": "not a time series term",
+     "analysis": "name a specific term or model",
+     "model": "name a specific term or model"
+    }
+   }
+  },
+  {
+   "id": "i20r3",
+   "text": "Назовите компанию или проект беспилотных автомобилей",
+   "note": "Роботакси, грузовики или автопилот, как Waymo",
+   "strip": [
+    "компания",
+    "проект",
+    "беспилотные автомобили",
+    "беспилотный автомобиль",
+    "company",
+    "project",
+    "self driving",
+    "self-driving",
+    "autonomous",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Waymo",
+     "a": [
+      "вэймо",
+      "веймо",
+      "google self-driving car",
+      "google car",
+      "гугл кар"
+     ],
+     "s": 0.35,
+     "en": "Waymo"
+    },
+    {
+     "c": "Tesla Autopilot",
+     "a": [
+      "тесла",
+      "tesla",
+      "автопилот",
+      "автопилот тесла",
+      "tesla fsd",
+      "fsd",
+      "full self-driving",
+      "тесла автопилот",
+      "autopilot"
+     ],
+     "s": 0.21,
+     "en": "Tesla Autopilot"
+    },
+    {
+     "c": "Cruise",
+     "a": [
+      "круиз",
+      "gm cruise",
+      "cruise automation"
+     ],
+     "s": 0.042,
+     "en": "Cruise"
+    },
+    {
+     "c": "Uber ATG",
+     "a": [
+      "uber",
+      "убер",
+      "uber advanced technologies group",
+      "uber self-driving"
+     ],
+     "s": 0.0245,
+     "en": "Uber ATG"
+    },
+    {
+     "c": "Яндекс Беспилотники",
+     "a": [
+      "яндекс беспилотник",
+      "yandex self-driving",
+      "yandex sdc",
+      "яндекс",
+      "yandex",
+      "яндекс.беспилотник",
+      "яндекс робокар",
+      "yandex robotaxi",
+      "yandeks bespilotniki",
+      "iandeks bespilotniki",
+      "iandex self-driving"
+     ],
+     "s": 0.035,
+     "en": "Yandex Self-Driving"
+    },
+    {
+     "c": "Baidu Apollo",
+     "a": [
+      "apollo",
+      "аполлон",
+      "baidu",
+      "байду",
+      "apollo go"
+     ],
+     "s": 0.0245,
+     "en": "Baidu Apollo"
+    },
+    {
+     "c": "Mobileye",
+     "a": [
+      "мобильай",
+      "mobil eye",
+      "intel mobileye",
+      "mobilee"
+     ],
+     "s": 0.0105,
+     "en": "Mobileye"
+    },
+    {
+     "c": "Zoox",
+     "a": [
+      "зокс",
+      "зукс",
+      "amazon zoox"
+     ],
+     "s": 0.0084,
+     "en": "Zoox"
+    },
+    {
+     "c": "Aurora",
+     "a": [
+      "аврора",
+      "aurora innovation"
+     ],
+     "s": 0.0084,
+     "en": "Aurora"
+    },
+    {
+     "c": "Pony.ai",
+     "a": [
+      "пони аи",
+      "pony ai",
+      "pony",
+      "poniy.ai",
+      "ponyy.ai"
+     ],
+     "s": 0.0084,
+     "en": "Pony.ai"
+    },
+    {
+     "c": "WeRide",
+     "a": [
+      "вирайд",
+      "we ride"
+     ],
+     "s": 0.0056,
+     "en": "WeRide"
+    },
+    {
+     "c": "Argo AI",
+     "a": [
+      "арго",
+      "арго аи",
+      "argo",
+      "ford argo"
+     ],
+     "s": 0.007,
+     "en": "Argo AI"
+    },
+    {
+     "c": "Nuro",
+     "a": [
+      "нуро"
+     ],
+     "s": 0.0042,
+     "en": "Nuro"
+    },
+    {
+     "c": "Comma.ai",
+     "a": [
+      "openpilot",
+      "комма",
+      "комма аи",
+      "comma ai",
+      "comma"
+     ],
+     "s": 0.0084,
+     "en": "Comma.ai"
+    },
+    {
+     "c": "Motional",
+     "a": [
+      "моушнал",
+      "hyundai motional"
+     ],
+     "s": 0.0035,
+     "en": "Motional"
+    },
+    {
+     "c": "NVIDIA Drive",
+     "a": [
+      "нвидиа драйв",
+      "drive px",
+      "nvidia",
+      "nvidia drive px"
+     ],
+     "s": 0.0084,
+     "en": "NVIDIA Drive"
+    },
+    {
+     "c": "Aptiv",
+     "a": [
+      "аптив",
+      "delphi",
+      "nutonomy",
+      "нутономи"
+     ],
+     "s": 0.0042,
+     "en": "Aptiv"
+    },
+    {
+     "c": "May Mobility",
+     "a": [
+      "мэй мобилити",
+      "may mobilitiy",
+      "may mobilityy"
+     ],
+     "s": 0.00245,
+     "en": "May Mobility"
+    },
+    {
+     "c": "TuSimple",
+     "a": [
+      "тусимпл",
+      "tu simple"
+     ],
+     "s": 0.0042,
+     "en": "TuSimple"
+    },
+    {
+     "c": "Embark Trucks",
+     "a": [
+      "embark",
+      "эмбарк"
+     ],
+     "s": 0.0021,
+     "en": "Embark Trucks"
+    },
+    {
+     "c": "Waabi",
+     "a": [
+      "вааби"
+     ],
+     "s": 0.0014,
+     "en": "Waabi"
+    },
+    {
+     "c": "Wayve",
+     "a": [
+      "вейв",
+      "wayve ai"
+     ],
+     "s": 0.0035,
+     "en": "Wayve"
+    },
+    {
+     "c": "Kodiak Robotics",
+     "a": [
+      "kodiak",
+      "кодиак"
+     ],
+     "s": 0.0021,
+     "en": "Kodiak Robotics"
+    },
+    {
+     "c": "Plus.ai",
+     "a": [
+      "plus",
+      "плюс аи"
+     ],
+     "s": 0.0014,
+     "en": "Plus.ai"
+    },
+    {
+     "c": "Einride",
+     "a": [
+      "эйнрайд"
+     ],
+     "s": 0.00105,
+     "en": "Einride"
+    },
+    {
+     "c": "Starsky Robotics",
+     "a": [
+      "старски роботикс",
+      "starsky",
+      "starskiy robotics",
+      "starskyy robotics"
+     ],
+     "s": 0.0014,
+     "en": "Starsky Robotics"
+    },
+    {
+     "c": "Otto",
+     "a": [
+      "отто",
+      "otto trucks"
+     ],
+     "s": 0.00245,
+     "en": "Otto"
+    },
+    {
+     "c": "Drive.ai",
+     "a": [
+      "драйв аи",
+      "drive ai"
+     ],
+     "s": 0.0021,
+     "en": "Drive.ai"
+    },
+    {
+     "c": "Lyft Level 5",
+     "a": [
+      "lyft",
+      "лифт",
+      "lyft level five"
+     ],
+     "s": 0.0028,
+     "en": "Lyft Level 5"
+    },
+    {
+     "c": "Apple Project Titan",
+     "a": [
+      "project titan",
+      "titan",
+      "apple car",
+      "эппл кар",
+      "apple titan",
+      "проект титан"
+     ],
+     "s": 0.0084,
+     "en": "Apple Project Titan"
+    },
+    {
+     "c": "Mercedes Drive Pilot",
+     "a": [
+      "drive pilot",
+      "мерседес драйв пилот"
+     ],
+     "s": 0.0042,
+     "en": "Mercedes Drive Pilot"
+    },
+    {
+     "c": "GM Super Cruise",
+     "a": [
+      "super cruise",
+      "супер круиз"
+     ],
+     "s": 0.0042,
+     "en": "GM Super Cruise"
+    },
+    {
+     "c": "Ford BlueCruise",
+     "a": [
+      "bluecruise",
+      "блюкруиз",
+      "blue cruise"
+     ],
+     "s": 0.0028,
+     "en": "Ford BlueCruise"
+    },
+    {
+     "c": "Volvo Pilot Assist",
+     "a": [
+      "pilot assist"
+     ],
+     "s": 0.0021,
+     "en": "Volvo Pilot Assist"
+    },
+    {
+     "c": "Huawei ADS",
+     "a": [
+      "huawei",
+      "хуавей",
+      "huawei adsc"
+     ],
+     "s": 0.0042,
+     "en": "Huawei ADS"
+    },
+    {
+     "c": "XPeng XNGP",
+     "a": [
+      "xpeng",
+      "экспенг",
+      "xpilot",
+      "xngp"
+     ],
+     "s": 0.0035,
+     "en": "XPeng XNGP"
+    },
+    {
+     "c": "NIO Pilot",
+     "a": [
+      "nio",
+      "нио",
+      "navigate on pilot"
+     ],
+     "s": 0.0028,
+     "en": "NIO Pilot"
+    },
+    {
+     "c": "Momenta",
+     "a": [
+      "momenta ai"
+     ],
+     "s": 0.0014,
+     "en": "Momenta"
+    },
+    {
+     "c": "AutoX",
+     "a": [
+      "аутоикс",
+      "auto x"
+     ],
+     "s": 0.0014,
+     "en": "AutoX"
+    },
+    {
+     "c": "DeepRoute.ai",
+     "a": [
+      "deeproute",
+      "дипрут"
+     ],
+     "s": 0.0007,
+     "en": "DeepRoute.ai"
+    },
+    {
+     "c": "Oxbotica",
+     "a": [
+      "оксботика"
+     ],
+     "s": 0.0007,
+     "en": "Oxbotica"
+    },
+    {
+     "c": "Cognitive Pilot",
+     "a": [
+      "когнитив пилот",
+      "cognitive technologies",
+      "когнитив",
+      "cognitive"
+     ],
+     "s": 0.0056,
+     "en": "Cognitive Pilot"
+    },
+    {
+     "c": "SberAutoTech",
+     "a": [
+      "сбер беспилотник",
+      "сберавтотех",
+      "sber self driving",
+      "sber autotech",
+      "sber"
+     ],
+     "s": 0.0028,
+     "en": "SberAutoTech"
+    },
+    {
+     "c": "KAMAZ autonomous",
+     "a": [
+      "камаз беспилотный",
+      "kamaz autonomous truck"
+     ],
+     "s": 0.0028,
+     "en": "KAMAZ autonomous"
+    },
+    {
+     "c": "Stanley",
+     "a": [
+      "стэнли",
+      "стенли",
+      "stanford stanley",
+      "stanford racing team"
+     ],
+     "s": 0.00154,
+     "en": "Stanley"
+    },
+    {
+     "c": "Boss",
+     "a": [
+      "босс",
+      "carnegie mellon boss",
+      "tartan racing",
+      "tartan",
+      "boss (tartan racing)"
+     ],
+     "s": 0.00084,
+     "en": "Boss (Tartan Racing)"
+    },
+    {
+     "c": "Navlab",
+     "a": [
+      "навлаб",
+      "carnegie mellon navlab"
+     ],
+     "s": 0.00056,
+     "en": "Navlab"
+    },
+    {
+     "c": "VaMP",
+     "a": [
+      "вамп",
+      "vamors",
+      "mercedes vamp"
+     ],
+     "s": 0.00042,
+     "en": "VaMP"
+    },
+    {
+     "c": "Prometheus Project",
+     "a": [
+      "eureka prometheus",
+      "проект прометей",
+      "prometheus (eureka)",
+      "prometheus"
+     ],
+     "s": 0.00028,
+     "en": "Prometheus (EUREKA)"
+    },
+    {
+     "c": "Junior",
+     "a": [
+      "юниор",
+      "stanford junior",
+      "junior (stanford)"
+     ],
+     "s": 0.00042,
+     "en": "Junior (Stanford)"
+    },
+    {
+     "c": "Zenseact",
+     "a": [
+      "зенсекст"
+     ],
+     "s": 0.00028,
+     "en": "Zenseact"
+    },
+    {
+     "c": "Bosch",
+     "a": [
+      "бош",
+      "bosch autonomous"
+     ],
+     "s": 0.0014,
+     "en": "Bosch"
+    }
+   ],
+   "reject": [
+    "автомобиль",
+    "беспилотник",
+    "lidar",
+    "радар",
+    "car",
+    "drone",
+    "radar"
+   ],
+   "golden": {
+    "c": "Stanley",
+    "why": "это модифицированный Volkswagen Touareg Стэнфордской гоночной команды под руководством Себастьяна Труна: в 2005 году он выиграл DARPA Grand Challenge и получил приз в 2 миллиона долларов"
+   },
+   "judgeHint": "Засчитывать компании и проекты беспилотных автомобилей: роботакси (Waymo, Cruise, Яндекс), грузовики (Aurora, TuSimple), системы помощи водителю (Tesla Autopilot, Super Cruise), исследовательские машины (Stanley, Boss, Navlab) и поставщиков автономных систем (Mobileye, NVIDIA Drive). Компания и её главный продукт считаются одним ответом. Автопроизводителей без отдельного названия самоуправляемой системы и датчики (лидар) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "автомобиль": "нужно назвать конкретную компанию или проект",
+    "беспилотник": "нужно назвать конкретную компанию или проект",
+    "lidar": "это датчик, а не компания беспилотных автомобилей",
+    "радар": "это датчик, а не компания беспилотных автомобилей"
+   },
+   "en": {
+    "text": "Name a self-driving car company or project",
+    "note": "Robotaxis, trucks or driver assistance, like Waymo",
+    "hint": "Count self-driving car companies and projects: robotaxis (Waymo, Cruise, Yandex), trucks (Aurora, TuSimple), driver-assistance systems (Tesla Autopilot, Super Cruise), research vehicles (Stanley, Boss, Navlab) and suppliers of autonomous systems (Mobileye, NVIDIA Drive). A company and its main product are one answer. Automakers without a separately named self-driving system and sensors (lidar) do not count. Russian and English names count the same.",
+    "golden": "a modified Volkswagen Touareg of the Stanford Racing Team led by Sebastian Thrun; in 2005 it won the DARPA Grand Challenge and the 2 million dollar prize",
+    "rejectWhy": {
+     "car": "name a specific company or project",
+     "drone": "name a specific company or project",
+     "lidar": "a sensor, not a self-driving company",
+     "radar": "a sensor, not a self-driving company"
+    }
+   }
+  },
+  {
+   "id": "i20r4",
+   "text": "Назовите создателя языка программирования",
+   "note": "Хватит фамилии, как ван Россум",
+   "strip": [
+    "создатель",
+    "создатель языка",
+    "автор языка",
+    "автор",
+    "разработчик языка",
+    "creator",
+    "author",
+    "inventor",
+    "language creator",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Гвидо ван Россум",
+     "a": [
+      "ван россум",
+      "van rossum",
+      "guido van rossum",
+      "гвидо",
+      "guido",
+      "gvido van rossum"
+     ],
+     "s": 0.3,
+     "en": "Guido van Rossum"
+    },
+    {
+     "c": "Деннис Ритчи",
+     "a": [
+      "ритчи",
+      "ritchie",
+      "dennis ritchie",
+      "ричи",
+      "деннис ричи",
+      "dennis ritchi"
+     ],
+     "s": 0.09,
+     "en": "Dennis Ritchie"
+    },
+    {
+     "c": "Бьёрн Страуструп",
+     "a": [
+      "страуструп",
+      "stroustrup",
+      "bjarne stroustrup",
+      "бьярн страуструп",
+      "бьярне страуструп",
+      "byorn straustrup",
+      "bern straustrup"
+     ],
+     "s": 0.072,
+     "en": "Bjarne Stroustrup"
+    },
+    {
+     "c": "Брендан Эйх",
+     "a": [
+      "эйх",
+      "eich",
+      "brendan eich",
+      "брэндан эйх",
+      "brendan eykh",
+      "brendan eyh"
+     ],
+     "s": 0.036,
+     "en": "Brendan Eich"
+    },
+    {
+     "c": "Джеймс Гослинг",
+     "a": [
+      "гослинг",
+      "gosling",
+      "james gosling",
+      "dzheyms gosling"
+     ],
+     "s": 0.027,
+     "en": "James Gosling"
+    },
+    {
+     "c": "Андерс Хейлсберг",
+     "a": [
+      "хейлсберг",
+      "hejlsberg",
+      "anders hejlsberg",
+      "андерс хейльсберг",
+      "anders kheylsberg",
+      "anders heylsberg"
+     ],
+     "s": 0.024,
+     "en": "Anders Hejlsberg"
+    },
+    {
+     "c": "Ларри Уолл",
+     "a": [
+      "уолл",
+      "larry wall",
+      "ларри вол",
+      "wall",
+      "larri uoll"
+     ],
+     "s": 0.021,
+     "en": "Larry Wall"
+    },
+    {
+     "c": "Юкихиро Мацумото",
+     "a": [
+      "мацумото",
+      "matz",
+      "matsumoto",
+      "yukihiro matsumoto",
+      "мац",
+      "yukikhiro matsumoto",
+      "iukihiro matsumoto"
+     ],
+     "s": 0.021,
+     "en": "Yukihiro Matsumoto"
+    },
+    {
+     "c": "Никлаус Вирт",
+     "a": [
+      "вирт",
+      "wirth",
+      "niklaus wirth",
+      "niklaus virt"
+     ],
+     "s": 0.018,
+     "en": "Niklaus Wirth"
+    },
+    {
+     "c": "Кен Томпсон",
+     "a": [
+      "томпсон",
+      "thompson",
+      "ken thompson",
+      "ken tompson"
+     ],
+     "s": 0.009,
+     "en": "Ken Thompson"
+    },
+    {
+     "c": "Роб Пайк",
+     "a": [
+      "пайк",
+      "rob pike",
+      "pike",
+      "rob payk"
+     ],
+     "s": 0.006,
+     "en": "Rob Pike"
+    },
+    {
+     "c": "Расмус Лердорф",
+     "a": [
+      "лердорф",
+      "lerdorf",
+      "rasmus lerdorf"
+     ],
+     "s": 0.012,
+     "en": "Rasmus Lerdorf"
+    },
+    {
+     "c": "Грейдон Хоар",
+     "a": [
+      "хоар",
+      "graydon hoare",
+      "hoare",
+      "грэйдон хоар",
+      "greydon khoar",
+      "greydon hoar"
+     ],
+     "s": 0.0072,
+     "en": "Graydon Hoare"
+    },
+    {
+     "c": "Джон Бэкус",
+     "a": [
+      "бэкус",
+      "backus",
+      "john backus",
+      "бекус",
+      "dzhon bekus"
+     ],
+     "s": 0.009,
+     "en": "John Backus"
+    },
+    {
+     "c": "Грейс Хоппер",
+     "a": [
+      "хоппер",
+      "hopper",
+      "grace hopper",
+      "greys khopper",
+      "greys hopper"
+     ],
+     "s": 0.0072,
+     "en": "Grace Hopper"
+    },
+    {
+     "c": "Алан Кэй",
+     "a": [
+      "кэй",
+      "alan kay",
+      "кей",
+      "kay",
+      "alan key"
+     ],
+     "s": 0.0072,
+     "en": "Alan Kay"
+    },
+    {
+     "c": "Крис Латтнер",
+     "a": [
+      "латтнер",
+      "lattner",
+      "chris lattner",
+      "kris lattner"
+     ],
+     "s": 0.0072,
+     "en": "Chris Lattner"
+    },
+    {
+     "c": "Мартин Одерски",
+     "a": [
+      "одерски",
+      "odersky",
+      "martin odersky",
+      "martin oderski"
+     ],
+     "s": 0.0072,
+     "en": "Martin Odersky"
+    },
+    {
+     "c": "Рич Хикки",
+     "a": [
+      "хикки",
+      "rich hickey",
+      "hickey",
+      "rich khikki",
+      "rich hikki"
+     ],
+     "s": 0.0042,
+     "en": "Rich Hickey"
+    },
+    {
+     "c": "Джо Армстронг",
+     "a": [
+      "армстронг",
+      "joe armstrong",
+      "armstrong",
+      "dzho armstrong"
+     ],
+     "s": 0.0042,
+     "en": "Joe Armstrong"
+    },
+    {
+     "c": "Хосе Валим",
+     "a": [
+      "валим",
+      "jose valim",
+      "valim",
+      "жозе валим",
+      "josé valim",
+      "khose valim",
+      "hose valim"
+     ],
+     "s": 0.0036,
+     "en": "José Valim"
+    },
+    {
+     "c": "Джон Маккарти",
+     "a": [
+      "маккарти",
+      "mccarthy",
+      "john mccarthy",
+      "dzhon makkarti"
+     ],
+     "s": 0.012,
+     "en": "John McCarthy"
+    },
+    {
+     "c": "Кеннет Айверсон",
+     "a": [
+      "айверсон",
+      "iverson",
+      "kenneth iverson",
+      "kennet ayverson"
+     ],
+     "s": 0.0024,
+     "en": "Kenneth Iverson"
+    },
+    {
+     "c": "Брайан Керниган",
+     "a": [
+      "керниган",
+      "kernighan",
+      "brian kernighan",
+      "brayan kernigan",
+      "braian kernigan"
+     ],
+     "s": 0.009,
+     "en": "Brian Kernighan"
+    },
+    {
+     "c": "Жан Ишбиа",
+     "a": [
+      "ишбиа",
+      "ichbiah",
+      "jean ichbiah",
+      "жан ичбиа",
+      "ишбия",
+      "zhan ishbia"
+     ],
+     "s": 0.00132,
+     "en": "Jean Ichbiah"
+    },
+    {
+     "c": "Чарльз Мур",
+     "a": [
+      "мур",
+      "charles moore",
+      "chuck moore",
+      "чак мур",
+      "moore",
+      "charlz mur"
+     ],
+     "s": 0.0018,
+     "en": "Charles Moore"
+    },
+    {
+     "c": "Ален Колмероэ",
+     "a": [
+      "колмероэ",
+      "colmerauer",
+      "alain colmerauer",
+      "alen kolmeroe"
+     ],
+     "s": 0.0024,
+     "en": "Alain Colmerauer"
+    },
+    {
+     "c": "Сеймур Пейперт",
+     "a": [
+      "пейперт",
+      "papert",
+      "seymour papert",
+      "seymur peypert"
+     ],
+     "s": 0.0012,
+     "en": "Seymour Papert"
+    },
+    {
+     "c": "Кристен Нюгор",
+     "a": [
+      "нюгор",
+      "nygaard",
+      "kristen nygaard",
+      "kristen nyugor",
+      "kristen niugor"
+     ],
+     "s": 0.0021,
+     "en": "Kristen Nygaard"
+    },
+    {
+     "c": "Оле-Юхан Даль",
+     "a": [
+      "даль",
+      "dahl",
+      "ole-johan dahl",
+      "ole-yukhan dal",
+      "ole-iuhan dal"
+     ],
+     "s": 0.0021,
+     "en": "Ole-Johan Dahl"
+    },
+    {
+     "c": "Бертран Мейер",
+     "a": [
+      "мейер",
+      "meyer",
+      "bertrand meyer",
+      "bertran meyer",
+      "bertran meer",
+      "bertrand meer"
+     ],
+     "s": 0.0021,
+     "en": "Bertrand Meyer"
+    },
+    {
+     "c": "Робин Милнер",
+     "a": [
+      "милнер",
+      "milner",
+      "robin milner"
+     ],
+     "s": 0.0015,
+     "en": "Robin Milner"
+    },
+    {
+     "c": "Джереми Ашкенас",
+     "a": [
+      "ашкенас",
+      "ashkenas",
+      "jeremy ashkenas",
+      "dzheremi ashkenas"
+     ],
+     "s": 0.0012,
+     "en": "Jeremy Ashkenas"
+    },
+    {
+     "c": "Андрей Ершов",
+     "a": [
+      "ершов",
+      "ershov",
+      "andrey ershov",
+      "andrey yershov"
+     ],
+     "s": 0.0036,
+     "en": "Andrey Ershov"
+    },
+    {
+     "c": "Андрей Бреслав",
+     "a": [
+      "бреслав",
+      "breslav",
+      "andrey breslav"
+     ],
+     "s": 0.0048,
+     "en": "Andrey Breslav"
+    },
+    {
+     "c": "Джин Саммет",
+     "a": [
+      "саммет",
+      "sammet",
+      "jean sammet",
+      "dzhin sammet"
+     ],
+     "s": 0.0024,
+     "en": "Jean Sammet"
+    },
+    {
+     "c": "Питер Наур",
+     "a": [
+      "наур",
+      "naur",
+      "peter naur",
+      "piter naur"
+     ],
+     "s": 0.0021,
+     "en": "Peter Naur"
+    },
+    {
+     "c": "Дональд Чемберлин",
+     "a": [
+      "чемберлин",
+      "chamberlin",
+      "donald chamberlin",
+      "donald chemberlin"
+     ],
+     "s": 0.0015,
+     "en": "Donald Chamberlin"
+    },
+    {
+     "c": "Роберто Иерусалимски",
+     "a": [
+      "иерусалимски",
+      "ierusalimschy",
+      "roberto ierusalimschy",
+      "roberto iyerusalimski",
+      "roberto ierusalimski"
+     ],
+     "s": 0.0036,
+     "en": "Roberto Ierusalimschy"
+    },
+    {
+     "c": "Росс Ихака",
+     "a": [
+      "ихака",
+      "ihaka",
+      "ross ihaka",
+      "ross ikhaka"
+     ],
+     "s": 0.0021,
+     "en": "Ross Ihaka"
+    },
+    {
+     "c": "Роберт Джентльмен",
+     "a": [
+      "джентльмен",
+      "gentleman",
+      "robert gentleman",
+      "robert dzhentlmen"
+     ],
+     "s": 0.0009,
+     "en": "Robert Gentleman"
+    },
+    {
+     "c": "Эндрю Келли",
+     "a": [
+      "andrew kelley",
+      "келли",
+      "kelley",
+      "endryu kelli",
+      "endriu kelli"
+     ],
+     "s": 0.0018,
+     "en": "Andrew Kelley"
+    },
+    {
+     "c": "Эван Чаплицки",
+     "a": [
+      "чаплицки",
+      "czaplicki",
+      "evan czaplicki",
+      "evan chaplitski"
+     ],
+     "s": 0.0012,
+     "en": "Evan Czaplicki"
+    },
+    {
+     "c": "Джефф Безансон",
+     "a": [
+      "безансон",
+      "bezanson",
+      "jeff bezanson",
+      "dzheff bezanson"
+     ],
+     "s": 0.0018,
+     "en": "Jeff Bezanson"
+    },
+    {
+     "c": "Андреас Румпф",
+     "a": [
+      "румпф",
+      "rumpf",
+      "andreas rumpf"
+     ],
+     "s": 0.0009,
+     "en": "Andreas Rumpf"
+    },
+    {
+     "c": "Урбан Мюллер",
+     "a": [
+      "мюллер",
+      "urban muller",
+      "urban müller",
+      "urban myuller",
+      "urban miuller"
+     ],
+     "s": 0.0012,
+     "en": "Urban Müller"
+    },
+    {
+     "c": "Брайан Фокс",
+     "a": [
+      "brian fox",
+      "fox",
+      "brayan foks",
+      "braian foks"
+     ],
+     "s": 0.0009,
+     "en": "Brian Fox"
+    },
+    {
+     "c": "Гэвин Вуд",
+     "a": [
+      "gavin wood",
+      "wood",
+      "gevin vud"
+     ],
+     "s": 0.0021,
+     "en": "Gavin Wood"
+    },
+    {
+     "c": "Ларс Бак",
+     "a": [
+      "lars bak",
+      "bak"
+     ],
+     "s": 0.0012,
+     "en": "Lars Bak"
+    },
+    {
+     "c": "Саймон Пейтон Джонс",
+     "a": [
+      "пейтон джонс",
+      "peyton jones",
+      "simon peyton jones",
+      "saymon peyton dzhons"
+     ],
+     "s": 0.0024,
+     "en": "Simon Peyton Jones"
+    },
+    {
+     "c": "Джон Кемени",
+     "a": [
+      "кемени",
+      "kemeny",
+      "john kemeny",
+      "dzhon kemeni"
+     ],
+     "s": 0.0021,
+     "en": "John Kemeny"
+    },
+    {
+     "c": "Томас Куртц",
+     "a": [
+      "куртц",
+      "kurtz",
+      "thomas kurtz",
+      "tomas kurtts"
+     ],
+     "s": 0.0018,
+     "en": "Thomas Kurtz"
+    },
+    {
+     "c": "Роберт Гриземер",
+     "a": [
+      "гризмер",
+      "griesemer",
+      "robert griesemer",
+      "robert grizemer"
+     ],
+     "s": 0.0012,
+     "en": "Robert Griesemer"
+    },
+    {
+     "c": "Альфред Ахо",
+     "a": [
+      "ахо",
+      "aho",
+      "alfred aho",
+      "alfred akho"
+     ],
+     "s": 0.0012,
+     "en": "Alfred Aho"
+    }
+   ],
+   "reject": [
+    "создатель",
+    "разработчик",
+    "гугл",
+    "microsoft",
+    "python",
+    "java",
+    "creator",
+    "developer",
+    "google"
+   ],
+   "golden": {
+    "c": "Жан Ишбиа",
+    "why": "французский информатик возглавлял проектирование Ada с 1977 по 1983 год: проект сначала назывался Green и стал Ada после того, как его выбрали в 1978 году"
+   },
+   "judgeHint": "Засчитывать людей, которые создали или возглавили разработку языка программирования; хватит фамилии. Создателя засчитывать и по русской, и по английской записи имени (ван Россум, van Rossum). Соавторов (Томпсон и Пайк для Go, Ахо и Керниган для AWK) засчитывать каждого отдельным ответом. Компании, названия языков и авторов только операционных систем или библиотек не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "создатель": "нужно назвать конкретного человека",
+    "разработчик": "нужно назвать конкретного человека",
+    "гугл": "это компания, а не создатель языка",
+    "microsoft": "это компания, а не создатель языка",
+    "python": "это язык, а не его создатель",
+    "java": "это язык, а не его создатель"
+   },
+   "en": {
+    "text": "Name the creator of a programming language",
+    "note": "Surname is enough, like van Rossum",
+    "hint": "Count people who created or led the design of a programming language; a surname is enough. Both the Russian and English spelling of a name count (ван Россум, van Rossum). Co-creators (Thompson and Pike for Go, Aho and Kernighan for AWK) are separate answers. Companies, language names and authors of only operating systems or libraries do not count. Russian and English names count the same.",
+    "golden": "the French computer scientist led the design of Ada from 1977 to 1983; the design was first called Green and became Ada after it was selected in 1978",
+    "rejectWhy": {
+     "creator": "name a specific person",
+     "developer": "name a specific person",
+     "google": "a company, not a language creator",
+     "microsoft": "a company, not a language creator",
+     "python": "a language, not its creator",
+     "java": "a language, not its creator"
+    }
+   }
+  },
+  {
+   "id": "i20r5",
+   "text": "Назовите японскую IT- или электронную компанию",
+   "note": "Игровые тоже, как Sony",
+   "strip": [
+    "компания",
+    "японская компания",
+    "японская it компания",
+    "японская электроника",
+    "company",
+    "japanese company",
+    "japanese",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Sony",
+     "a": [
+      "сони",
+      "sony corporation",
+      "soniy",
+      "sonyy"
+     ],
+     "s": 0.3,
+     "en": "Sony"
+    },
+    {
+     "c": "Nintendo",
+     "a": [
+      "нинтендо",
+      "нинтэндо"
+     ],
+     "s": 0.066,
+     "en": "Nintendo"
+    },
+    {
+     "c": "Toshiba",
+     "a": [
+      "тошиба"
+     ],
+     "s": 0.0385,
+     "en": "Toshiba"
+    },
+    {
+     "c": "Panasonic",
+     "a": [
+      "панасоник",
+      "matsushita",
+      "мацусита"
+     ],
+     "s": 0.0275,
+     "en": "Panasonic"
+    },
+    {
+     "c": "Hitachi",
+     "a": [
+      "хитачи",
+      "хитати"
+     ],
+     "s": 0.0248,
+     "en": "Hitachi"
+    },
+    {
+     "c": "Fujitsu",
+     "a": [
+      "фудзицу",
+      "фуджицу"
+     ],
+     "s": 0.022,
+     "en": "Fujitsu"
+    },
+    {
+     "c": "NEC",
+     "a": [
+      "нек",
+      "nippon electric company"
+     ],
+     "s": 0.0165,
+     "en": "NEC"
+    },
+    {
+     "c": "Sharp",
+     "a": [
+      "шарп"
+     ],
+     "s": 0.0165,
+     "en": "Sharp"
+    },
+    {
+     "c": "Canon",
+     "a": [
+      "кэнон",
+      "канон"
+     ],
+     "s": 0.0165,
+     "en": "Canon"
+    },
+    {
+     "c": "Nikon",
+     "a": [
+      "никон"
+     ],
+     "s": 0.0066,
+     "en": "Nikon"
+    },
+    {
+     "c": "Sega",
+     "a": [
+      "сега"
+     ],
+     "s": 0.0193,
+     "en": "Sega"
+    },
+    {
+     "c": "Capcom",
+     "a": [
+      "капком"
+     ],
+     "s": 0.0066,
+     "en": "Capcom"
+    },
+    {
+     "c": "Konami",
+     "a": [
+      "конами"
+     ],
+     "s": 0.00825,
+     "en": "Konami"
+    },
+    {
+     "c": "Bandai Namco",
+     "a": [
+      "namco",
+      "намко",
+      "bandai",
+      "бандай",
+      "бандай намко"
+     ],
+     "s": 0.00825,
+     "en": "Bandai Namco"
+    },
+    {
+     "c": "Square Enix",
+     "a": [
+      "сквер эникс",
+      "squaresoft",
+      "square"
+     ],
+     "s": 0.00825,
+     "en": "Square Enix"
+    },
+    {
+     "c": "Rakuten",
+     "a": [
+      "ракутен"
+     ],
+     "s": 0.0066,
+     "en": "Rakuten"
+    },
+    {
+     "c": "SoftBank",
+     "a": [
+      "софтбанк",
+      "софт банк",
+      "soft bank"
+     ],
+     "s": 0.00825,
+     "en": "SoftBank"
+    },
+    {
+     "c": "NTT",
+     "a": [
+      "нтт",
+      "nippon telegraph and telephone"
+     ],
+     "s": 0.0055,
+     "en": "NTT"
+    },
+    {
+     "c": "Casio",
+     "a": [
+      "касио"
+     ],
+     "s": 0.00825,
+     "en": "Casio"
+    },
+    {
+     "c": "Seiko",
+     "a": [
+      "сейко"
+     ],
+     "s": 0.0033,
+     "en": "Seiko"
+    },
+    {
+     "c": "Epson",
+     "a": [
+      "эпсон",
+      "seiko epson"
+     ],
+     "s": 0.0055,
+     "en": "Epson"
+    },
+    {
+     "c": "Ricoh",
+     "a": [
+      "рико"
+     ],
+     "s": 0.0033,
+     "en": "Ricoh"
+    },
+    {
+     "c": "Kyocera",
+     "a": [
+      "киосера",
+      "kecera"
+     ],
+     "s": 0.0033,
+     "en": "Kyocera"
+    },
+    {
+     "c": "Murata",
+     "a": [
+      "мурата"
+     ],
+     "s": 0.0022,
+     "en": "Murata"
+    },
+    {
+     "c": "Denso",
+     "a": [
+      "денсо"
+     ],
+     "s": 0.0022,
+     "en": "Denso"
+    },
+    {
+     "c": "Olympus",
+     "a": [
+      "олимпус"
+     ],
+     "s": 0.0044,
+     "en": "Olympus"
+    },
+    {
+     "c": "Fujifilm",
+     "a": [
+      "фуджифильм",
+      "фуджи",
+      "fuji",
+      "fuji film"
+     ],
+     "s": 0.0055,
+     "en": "Fujifilm"
+    },
+    {
+     "c": "Pioneer",
+     "a": [
+      "пионер"
+     ],
+     "s": 0.0033,
+     "en": "Pioneer"
+    },
+    {
+     "c": "Yamaha",
+     "a": [
+      "ямаха",
+      "iamaha"
+     ],
+     "s": 0.0055,
+     "en": "Yamaha"
+    },
+    {
+     "c": "Roland",
+     "a": [
+      "роланд"
+     ],
+     "s": 0.00275,
+     "en": "Roland"
+    },
+    {
+     "c": "Korg",
+     "a": [
+      "корг"
+     ],
+     "s": 0.00165,
+     "en": "Korg"
+    },
+    {
+     "c": "JVC",
+     "a": [
+      "джейвиси",
+      "jvc kenwood"
+     ],
+     "s": 0.0033,
+     "en": "JVC"
+    },
+    {
+     "c": "Kenwood",
+     "a": [
+      "кенвуд"
+     ],
+     "s": 0.00165,
+     "en": "Kenwood"
+    },
+    {
+     "c": "Mitsubishi Electric",
+     "a": [
+      "mitsubishi",
+      "мицубиси",
+      "мицубиши"
+     ],
+     "s": 0.0066,
+     "en": "Mitsubishi Electric"
+    },
+    {
+     "c": "Renesas",
+     "a": [
+      "ренесас",
+      "renesas electronics"
+     ],
+     "s": 0.00165,
+     "en": "Renesas"
+    },
+    {
+     "c": "Kioxia",
+     "a": [
+      "киоксия",
+      "toshiba memory"
+     ],
+     "s": 0.0011,
+     "en": "Kioxia"
+    },
+    {
+     "c": "Tokyo Electron",
+     "a": [
+      "токио электрон",
+      "toke electron"
+     ],
+     "s": 0.00066,
+     "en": "Tokyo Electron"
+    },
+    {
+     "c": "Omron",
+     "a": [
+      "омрон"
+     ],
+     "s": 0.00165,
+     "en": "Omron"
+    },
+    {
+     "c": "Brother",
+     "a": [
+      "бразер",
+      "brother industries"
+     ],
+     "s": 0.00275,
+     "en": "Brother"
+    },
+    {
+     "c": "Hudson Soft",
+     "a": [
+      "хадсон софт",
+      "хадсон",
+      "hudson"
+     ],
+     "s": 0.0011,
+     "en": "Hudson Soft"
+    },
+    {
+     "c": "SNK",
+     "a": [
+      "снк"
+     ],
+     "s": 0.00275,
+     "en": "SNK"
+    },
+    {
+     "c": "Taito",
+     "a": [
+      "таито",
+      "taito corporation"
+     ],
+     "s": 0.00121,
+     "en": "Taito"
+    },
+    {
+     "c": "Cygames",
+     "a": [
+      "сайгеймс"
+     ],
+     "s": 0.000825,
+     "en": "Cygames"
+    },
+    {
+     "c": "LINE",
+     "a": [
+      "лайн",
+      "line corporation"
+     ],
+     "s": 0.0066,
+     "en": "LINE"
+    },
+    {
+     "c": "Mercari",
+     "a": [
+      "меркари"
+     ],
+     "s": 0.0011,
+     "en": "Mercari"
+    },
+    {
+     "c": "Preferred Networks",
+     "a": [
+      "pfn",
+      "префд нетворкс"
+     ],
+     "s": 0.00066,
+     "en": "Preferred Networks"
+    },
+    {
+     "c": "DeNA",
+     "a": [
+      "дена"
+     ],
+     "s": 0.0011,
+     "en": "DeNA"
+    },
+    {
+     "c": "Yahoo Japan",
+     "a": [
+      "яху япония",
+      "iahoo japan"
+     ],
+     "s": 0.0033,
+     "en": "Yahoo Japan"
+    },
+    {
+     "c": "Fanuc",
+     "a": [
+      "фанук"
+     ],
+     "s": 0.00275,
+     "en": "Fanuc"
+    },
+    {
+     "c": "Yaskawa",
+     "a": [
+      "яскава",
+      "iaskawa"
+     ],
+     "s": 0.00066,
+     "en": "Yaskawa"
+    },
+    {
+     "c": "Keyence",
+     "a": [
+      "кейенс",
+      "keence"
+     ],
+     "s": 0.00138,
+     "en": "Keyence"
+    },
+    {
+     "c": "TDK",
+     "a": [
+      "тдк"
+     ],
+     "s": 0.00165,
+     "en": "TDK"
+    },
+    {
+     "c": "Rohm",
+     "a": [
+      "ром"
+     ],
+     "s": 0.00066,
+     "en": "Rohm"
+    },
+    {
+     "c": "Elpida",
+     "a": [
+      "эльпида",
+      "elpida memory"
+     ],
+     "s": 0.00044,
+     "en": "Elpida"
+    },
+    {
+     "c": "Enix",
+     "a": [
+      "эникс"
+     ],
+     "s": 0.00066,
+     "en": "Enix"
+    },
+    {
+     "c": "Irem",
+     "a": [
+      "айрем"
+     ],
+     "s": 0.00044,
+     "en": "Irem"
+    },
+    {
+     "c": "Data East",
+     "a": [
+      "дата ист"
+     ],
+     "s": 0.00044,
+     "en": "Data East"
+    },
+    {
+     "c": "Jaleco",
+     "a": [
+      "джалеко"
+     ],
+     "s": 0.00033,
+     "en": "Jaleco"
+    },
+    {
+     "c": "Tomy",
+     "a": [
+      "томи",
+      "takara tomy",
+      "такара томи",
+      "takara",
+      "tomiy",
+      "tomyy"
+     ],
+     "s": 0.00165,
+     "en": "Tomy"
+    },
+    {
+     "c": "Game Freak",
+     "a": [
+      "гейм фрик"
+     ],
+     "s": 0.00165,
+     "en": "Game Freak"
+    },
+    {
+     "c": "FromSoftware",
+     "a": [
+      "фромсофтвер",
+      "from software",
+      "фром софтвер"
+     ],
+     "s": 0.0055,
+     "en": "FromSoftware"
+    },
+    {
+     "c": "PlatinumGames",
+     "a": [
+      "platinum games",
+      "платинум геймс"
+     ],
+     "s": 0.0011,
+     "en": "PlatinumGames"
+    },
+    {
+     "c": "Atlus",
+     "a": [
+      "атлус"
+     ],
+     "s": 0.00165,
+     "en": "Atlus"
+    },
+    {
+     "c": "Koei Tecmo",
+     "a": [
+      "tecmo",
+      "текмо",
+      "koei",
+      "коэй"
+     ],
+     "s": 0.00275,
+     "en": "Koei Tecmo"
+    },
+    {
+     "c": "Sanyo",
+     "a": [
+      "санио",
+      "санйо",
+      "sane"
+     ],
+     "s": 0.0055,
+     "en": "Sanyo"
+    },
+    {
+     "c": "Kawai",
+     "a": [
+      "кавай"
+     ],
+     "s": 0.00055,
+     "en": "Kawai"
+    },
+    {
+     "c": "Alps Alpine",
+     "a": [
+      "alps",
+      "альпс"
+     ],
+     "s": 0.00044,
+     "en": "Alps Alpine"
+    },
+    {
+     "c": "Sumitomo Electric",
+     "a": [
+      "sumitomo",
+      "сумитомо"
+     ],
+     "s": 0.00033,
+     "en": "Sumitomo Electric"
+    },
+    {
+     "c": "Mitsumi",
+     "a": [
+      "мицуми"
+     ],
+     "s": 0.000165,
+     "en": "Mitsumi"
+    }
+   ],
+   "reject": [
+    "samsung",
+    "lg",
+    "huawei",
+    "xiaomi",
+    "apple",
+    "japan",
+    "компания",
+    "company"
+   ],
+   "golden": {
+    "c": "Taito",
+    "why": "компания основана в Японии в 1953 году Майклом Коганом, её название 太東 складывается из слов «Тихий океан» и «Дальний Восток», а в 1978 году она выпустила Space Invaders"
+   },
+   "judgeHint": "Засчитывать японские компании, занятые электроникой, IT, играми, оборудованием и интернет-сервисами: Sony, Nintendo, Toshiba, Hitachi, Fujitsu, Sega, Rakuten, Canon. Компании, которые сменили имя (Matsushita и Panasonic), считаются одним ответом. Корейские, китайские и американские компании не засчитывать, даже если у них есть японское подразделение. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "samsung": "это корейская компания, а не японская",
+    "lg": "это корейская компания, а не японская",
+    "huawei": "это китайская компания, а не японская",
+    "xiaomi": "это китайская компания, а не японская",
+    "apple": "это американская компания, а не японская",
+    "japan": "нужно назвать конкретную компанию",
+    "компания": "нужно назвать конкретную компанию"
+   },
+   "en": {
+    "text": "Name a Japanese tech or electronics company",
+    "note": "Game companies count too, like Sony",
+    "hint": "Count Japanese companies in electronics, IT, games, hardware and internet services: Sony, Nintendo, Toshiba, Hitachi, Fujitsu, Sega, Rakuten, Canon. Companies that changed their name (Matsushita and Panasonic) are one answer. Korean, Chinese and American companies do not count, even with a Japanese subsidiary. Russian and English names count the same.",
+    "golden": "the company was founded in Japan in 1953 by Michael Kogan, its name 太東 combines the words for the Pacific Ocean and the Far East, and in 1978 it released Space Invaders",
+    "rejectWhy": {
+     "samsung": "a Korean company, not a Japanese one",
+     "lg": "a Korean company, not a Japanese one",
+     "huawei": "a Chinese company, not a Japanese one",
+     "xiaomi": "a Chinese company, not a Japanese one",
+     "apple": "an American company, not a Japanese one",
+     "japan": "name a specific company",
+     "company": "name a specific company"
+    }
+   }
+  },
+  {
+   "id": "i20r6",
+   "text": "Назовите гаджет, который смартфоны почти вытеснили",
+   "note": "Тип устройства, как пейджер",
+   "strip": [
+    "гаджет",
+    "устройство",
+    "вытеснил смартфон",
+    "вытесненный гаджет",
+    "gadget",
+    "device",
+    "replaced by smartphone",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Пейджер",
+     "a": [
+      "pager",
+      "beeper",
+      "бипер",
+      "пейджинговая связь",
+      "pagers",
+      "peydzher"
+     ],
+     "s": 0.18,
+     "en": "Pager"
+    },
+    {
+     "c": "MP3-плеер",
+     "a": [
+      "mp3 player",
+      "mp3",
+      "плеер",
+      "ipod",
+      "айпод",
+      "аудиоплеер",
+      "mp3 players",
+      "portable media player",
+      "mp3-pleyer",
+      "mp3-pleer",
+      "mp3 plaer"
+     ],
+     "s": 0.09,
+     "en": "MP3 player"
+    },
+    {
+     "c": "КПК",
+     "a": [
+      "pda",
+      "наладонник",
+      "карманный компьютер",
+      "palm",
+      "палм",
+      "pocket pc",
+      "personal digital assistant",
+      "palm pilot",
+      "kpk"
+     ],
+     "s": 0.06,
+     "en": "PDA"
+    },
+    {
+     "c": "Цифровой фотоаппарат",
+     "a": [
+      "фотоаппарат",
+      "мыльница",
+      "цифровая камера",
+      "digital camera",
+      "компактная камера",
+      "point and shoot",
+      "фотик",
+      "compact camera",
+      "camera",
+      "tsifrovoy fotoapparat"
+     ],
+     "s": 0.06,
+     "en": "Digital camera"
+    },
+    {
+     "c": "Видеокамера",
+     "a": [
+      "camcorder",
+      "кассетная видеокамера",
+      "кинокамера",
+      "handycam",
+      "video camera",
+      "videokamera"
+     ],
+     "s": 0.03,
+     "en": "Camcorder"
+    },
+    {
+     "c": "GPS-навигатор",
+     "a": [
+      "gps",
+      "навигатор",
+      "garmin",
+      "гармин",
+      "автонавигатор",
+      "tomtom",
+      "gps navigator",
+      "satnav",
+      "gps device"
+     ],
+     "s": 0.048,
+     "en": "GPS navigator"
+    },
+    {
+     "c": "Калькулятор",
+     "a": [
+      "calculator",
+      "карманный калькулятор",
+      "pocket calculator",
+      "kalkulyator",
+      "kalkuliator"
+     ],
+     "s": 0.03,
+     "en": "Calculator"
+    },
+    {
+     "c": "Будильник",
+     "a": [
+      "alarm clock",
+      "часы будильник",
+      "alarm",
+      "budilnik"
+     ],
+     "s": 0.024,
+     "en": "Alarm clock"
+    },
+    {
+     "c": "Фонарик",
+     "a": [
+      "flashlight",
+      "карманный фонарик",
+      "torch",
+      "фонарь",
+      "fonarik"
+     ],
+     "s": 0.015,
+     "en": "Flashlight"
+    },
+    {
+     "c": "Диктофон",
+     "a": [
+      "voice recorder",
+      "dictaphone",
+      "voice memo",
+      "diktofon"
+     ],
+     "s": 0.024,
+     "en": "Voice recorder"
+    },
+    {
+     "c": "Портативная консоль",
+     "a": [
+      "psp",
+      "game boy",
+      "геймбой",
+      "nintendo ds",
+      "портативная игровая консоль",
+      "handheld console",
+      "gameboy",
+      "handheld game console",
+      "portativnaya konsol",
+      "portativnaia konsol"
+     ],
+     "s": 0.015,
+     "en": "Handheld game console"
+    },
+    {
+     "c": "Walkman",
+     "a": [
+      "вокмен",
+      "кассетный плеер",
+      "cassette player",
+      "кассетник",
+      "portable cassette player"
+     ],
+     "s": 0.024,
+     "en": "Walkman"
+    },
+    {
+     "c": "CD-плеер",
+     "a": [
+      "cd player",
+      "дискмен",
+      "discman",
+      "portable cd player",
+      "cd-pleyer",
+      "cd-pleer",
+      "cd plaer"
+     ],
+     "s": 0.024,
+     "en": "CD player"
+    },
+    {
+     "c": "Компас",
+     "a": [
+      "compass",
+      "магнитный компас",
+      "kompas"
+     ],
+     "s": 0.0072,
+     "en": "Compass"
+    },
+    {
+     "c": "Наручные часы",
+     "a": [
+      "часы",
+      "wristwatch",
+      "watch",
+      "ручные часы",
+      "watches",
+      "naruchnyye chasy",
+      "naruchnye chasy",
+      "naruchnyye chasiy",
+      "naruchnyye chasyy"
+     ],
+     "s": 0.012,
+     "en": "Wristwatch"
+    },
+    {
+     "c": "Радиоприёмник",
+     "a": [
+      "радио",
+      "radio",
+      "транзисторный приёмник",
+      "portable radio",
+      "transistor radio",
+      "radiopriyomnik",
+      "radiopriemnik"
+     ],
+     "s": 0.012,
+     "en": "Radio"
+    },
+    {
+     "c": "Стационарный телефон",
+     "a": [
+      "городской телефон",
+      "домашний телефон",
+      "landline",
+      "проводной телефон",
+      "landline phone",
+      "home phone",
+      "statsionarny telefon",
+      "statsionarniy telefon",
+      "statsionarnyy telefon"
+     ],
+     "s": 0.0072,
+     "en": "Landline phone"
+    },
+    {
+     "c": "Кнопочный телефон",
+     "a": [
+      "dumb phone",
+      "раскладушка",
+      "flip phone",
+      "нокиа",
+      "nokia",
+      "кнопочник",
+      "feature phone",
+      "button phone",
+      "knopochny telefon",
+      "knopochniy telefon",
+      "knopochnyy telefon"
+     ],
+     "s": 0.0072,
+     "en": "Feature phone"
+    },
+    {
+     "c": "Сканер",
+     "a": [
+      "scanner",
+      "портативный сканер",
+      "portable scanner",
+      "skaner"
+     ],
+     "s": 0.0048,
+     "en": "Scanner"
+    },
+    {
+     "c": "Факс",
+     "a": [
+      "fax",
+      "факсимильный аппарат",
+      "fax machine",
+      "faks"
+     ],
+     "s": 0.0072,
+     "en": "Fax machine"
+    },
+    {
+     "c": "Автоответчик",
+     "a": [
+      "answering machine",
+      "телефонный автоответчик",
+      "avtootvetchik"
+     ],
+     "s": 0.0036,
+     "en": "Answering machine"
+    },
+    {
+     "c": "Тамагочи",
+     "a": [
+      "tamagotchi",
+      "тамагоч",
+      "электронный питомец",
+      "digital pet",
+      "virtual pet",
+      "tamagochi"
+     ],
+     "s": 0.0072,
+     "en": "Tamagotchi"
+    },
+    {
+     "c": "BlackBerry",
+     "a": [
+      "блэкберри",
+      "блекберри",
+      "black berry",
+      "blackberriy",
+      "blackberryy"
+     ],
+     "s": 0.0072,
+     "en": "BlackBerry"
+    },
+    {
+     "c": "Нетбук",
+     "a": [
+      "netbook",
+      "мини ноутбук",
+      "netbuk"
+     ],
+     "s": 0.0072,
+     "en": "Netbook"
+    },
+    {
+     "c": "Портативный DVD-плеер",
+     "a": [
+      "portable dvd player",
+      "dvd плеер",
+      "dvd player",
+      "двд плеер",
+      "portativny dvd-pleyer",
+      "portativny dvd-pleer",
+      "portable dvd plaer",
+      "portativniy dvd-pleyer",
+      "portativnyy dvd-pleyer"
+     ],
+     "s": 0.006,
+     "en": "Portable DVD player"
+    },
+    {
+     "c": "MiniDisc",
+     "a": [
+      "минидиск",
+      "mini disc",
+      "minidisc player",
+      "md плеер"
+     ],
+     "s": 0.0048,
+     "en": "MiniDisc"
+    },
+    {
+     "c": "Polaroid",
+     "a": [
+      "полароид",
+      "моментальная камера",
+      "instant camera",
+      "поляроид"
+     ],
+     "s": 0.0072,
+     "en": "Polaroid"
+    },
+    {
+     "c": "Электронный переводчик",
+     "a": [
+      "электронный словарь",
+      "electronic dictionary",
+      "разговорник",
+      "electronic translator",
+      "elektronny perevodchik",
+      "elektronniy perevodchik",
+      "elektronnyy perevodchik"
+     ],
+     "s": 0.0036,
+     "en": "Electronic translator"
+    },
+    {
+     "c": "Электронная книга",
+     "a": [
+      "e-reader",
+      "kindle",
+      "ридер",
+      "e-book reader",
+      "электронная читалка",
+      "читалка",
+      "ereader",
+      "elektronnaya kniga",
+      "elektronnaia kniga"
+     ],
+     "s": 0.006,
+     "en": "E-reader"
+    },
+    {
+     "c": "Электронный органайзер",
+     "a": [
+      "органайзер",
+      "personal organizer",
+      "filofax",
+      "electronic organizer",
+      "organizer",
+      "elektronny organayzer",
+      "elektronniy organayzer",
+      "elektronnyy organayzer"
+     ],
+     "s": 0.0048,
+     "en": "Electronic organizer"
+    },
+    {
+     "c": "Zune",
+     "a": [
+      "зун",
+      "microsoft zune"
+     ],
+     "s": 0.0018,
+     "en": "Zune"
+    },
+    {
+     "c": "Flip Video",
+     "a": [
+      "flip",
+      "флип",
+      "flip mino",
+      "flip video camera",
+      "flip камера",
+      "flip camcorder",
+      "pure digital",
+      "flip camera"
+     ],
+     "s": 0.00132,
+     "en": "Flip Video"
+    },
+    {
+     "c": "Карманное ТВ",
+     "a": [
+      "pocket tv",
+      "портативный телевизор",
+      "карманный телевизор",
+      "portable tv",
+      "handheld tv",
+      "karmannoye tv",
+      "karmannoe tv"
+     ],
+     "s": 0.0024,
+     "en": "Pocket TV"
+    },
+    {
+     "c": "Радар-детектор",
+     "a": [
+      "radar detector",
+      "антирадар",
+      "speed trap detector",
+      "anti-radar",
+      "radar-detektor"
+     ],
+     "s": 0.0024,
+     "en": "Radar detector"
+    },
+    {
+     "c": "Bluetooth-гарнитура",
+     "a": [
+      "bluetooth headset",
+      "гарнитура",
+      "блютуз гарнитура",
+      "headset",
+      "bluetooth-garnitura"
+     ],
+     "s": 0.0036,
+     "en": "Bluetooth headset"
+    },
+    {
+     "c": "Пульт ДУ",
+     "a": [
+      "пульт",
+      "remote control",
+      "универсальный пульт",
+      "universal remote",
+      "pult du"
+     ],
+     "s": 0.0036,
+     "en": "Remote control"
+    },
+    {
+     "c": "Бумажная карта",
+     "a": [
+      "карта",
+      "road atlas",
+      "atlas",
+      "атлас дорог",
+      "атлас",
+      "paper map",
+      "map",
+      "bumazhnaya karta",
+      "bumazhnaia karta"
+     ],
+     "s": 0.006,
+     "en": "Paper map"
+    },
+    {
+     "c": "Записная книжка",
+     "a": [
+      "блокнот",
+      "записная книга",
+      "notepad",
+      "телефонная книга",
+      "address book",
+      "phone book",
+      "zapisnaya knizhka",
+      "zapisnaia knizhka"
+     ],
+     "s": 0.0036,
+     "en": "Address book"
+    },
+    {
+     "c": "Видеомагнитофон",
+     "a": [
+      "vcr",
+      "видик",
+      "видеоплеер",
+      "vhs плеер",
+      "video cassette recorder",
+      "videocassette recorder",
+      "vhs player",
+      "videomagnitofon"
+     ],
+     "s": 0.0036,
+     "en": "VCR"
+    },
+    {
+     "c": "Шагомер",
+     "a": [
+      "pedometer",
+      "shagomer"
+     ],
+     "s": 0.0024,
+     "en": "Pedometer"
+    },
+    {
+     "c": "Таймер",
+     "a": [
+      "timer",
+      "секундомер",
+      "stopwatch",
+      "taymer"
+     ],
+     "s": 0.0024,
+     "en": "Timer"
+    },
+    {
+     "c": "Таксофон",
+     "a": [
+      "phone card",
+      "payphone",
+      "телефонная будка",
+      "телефонная карта",
+      "pay phone",
+      "phone booth",
+      "taksofon"
+     ],
+     "s": 0.0036,
+     "en": "Payphone"
+    },
+    {
+     "c": "Портативная рация",
+     "a": [
+      "рация",
+      "walkie talkie",
+      "воки токи",
+      "two-way radio",
+      "portativnaya ratsiya",
+      "portativnaia ratsiia"
+     ],
+     "s": 0.003,
+     "en": "Walkie-talkie"
+    },
+    {
+     "c": "Лазерная указка",
+     "a": [
+      "laser pointer",
+      "указка",
+      "pointer",
+      "lazernaya ukazka",
+      "lazernaia ukazka"
+     ],
+     "s": 0.00072,
+     "en": "Laser pointer"
+    },
+    {
+     "c": "Дальномер",
+     "a": [
+      "rangefinder",
+      "лазерный дальномер",
+      "range finder",
+      "dalnomer"
+     ],
+     "s": 0.00048,
+     "en": "Rangefinder"
+    },
+    {
+     "c": "Светомер",
+     "a": [
+      "light meter",
+      "экспонометр",
+      "exposure meter",
+      "svetomer"
+     ],
+     "s": 0.00048,
+     "en": "Light meter"
+    },
+    {
+     "c": "Цифровые часы",
+     "a": [
+      "casio watch",
+      "касио часы",
+      "электронные часы",
+      "digital watch",
+      "tsifrovyye chasy",
+      "tsifrovye chasy",
+      "tsifrovyye chasiy",
+      "tsifrovyye chasyy"
+     ],
+     "s": 0.0012,
+     "en": "Digital watch"
+    },
+    {
+     "c": "Калькулятор-часы",
+     "a": [
+      "calculator watch",
+      "часы калькулятор",
+      "kalkulyator-chasy",
+      "kalkuliator-chasy",
+      "kalkulyator-chasiy",
+      "kalkulyator-chasyy"
+     ],
+     "s": 0.00036,
+     "en": "Calculator watch"
+    }
+   ],
+   "reject": [
+    "телефон",
+    "смартфон",
+    "iphone",
+    "планшет",
+    "гаджет",
+    "устройство",
+    "phone",
+    "smartphone",
+    "tablet",
+    "gadget",
+    "device"
+   ],
+   "golden": {
+    "c": "Flip Video",
+    "why": "карманная видеокамера Pure Digital Technologies: 21 мая 2009 года Cisco купила компанию за 590 миллионов долларов акциями, а 12 апреля 2011 года закрыла линейку"
+   },
+   "judgeHint": "Засчитывать тип устройства, функцию которого смартфон взял на себя: пейджер, MP3-плеер, КПК, цифровой фотоаппарат, GPS-навигатор, калькулятор, будильник, диктофон. Конкретная марка и тип устройства (iPod и MP3-плеер, Kindle и электронная книга) считаются одним ответом. Сам смартфон, планшет и устройства, которые смартфон не вытеснил, не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "телефон": "смартфон сам и есть эта замена, нужен вытесненный гаджет",
+    "смартфон": "смартфон сам и есть эта замена, нужен вытесненный гаджет",
+    "iphone": "смартфон сам и есть эта замена, нужен вытесненный гаджет",
+    "планшет": "планшеты не вытеснены смартфонами",
+    "гаджет": "нужно назвать конкретный тип устройства",
+    "устройство": "нужно назвать конкретный тип устройства"
+   },
+   "en": {
+    "text": "Name a gadget that smartphones have mostly replaced",
+    "note": "A kind of device, like a pager",
+    "hint": "Count a kind of device whose function the smartphone took over: pager, MP3 player, PDA, digital camera, GPS navigator, calculator, alarm clock, voice recorder. A brand and its device type (iPod and MP3 player, Kindle and e-reader) are one answer. The smartphone itself, tablets and devices that smartphones have not replaced do not count. Russian and English names count the same.",
+    "golden": "the pocket camcorder line of Pure Digital Technologies: Cisco bought the company on 21 May 2009 for 590 million dollars in stock and closed the line on 12 April 2011",
+    "rejectWhy": {
+     "phone": "the smartphone is the replacement itself; name the displaced gadget",
+     "smartphone": "the smartphone is the replacement itself; name the displaced gadget",
+     "iphone": "the smartphone is the replacement itself; name the displaced gadget",
+     "tablet": "tablets are not displaced by smartphones",
+     "gadget": "name a specific type of device",
+     "device": "name a specific type of device"
+    }
+   }
+  },
+  {
+   "id": "i20r7",
+   "text": "Назовите чит-код из видеоигры",
+   "note": "Настоящий код, как IDDQD",
+   "strip": [
+    "чит",
+    "чит код",
+    "чит-код",
+    "читы",
+    "код из игры",
+    "cheat",
+    "cheat code",
+    "code",
+    "cheats",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "IDDQD",
+     "a": [
+      "иддкд",
+      "iddqd doom",
+      "doom god mode"
+     ],
+     "s": 0.18,
+     "en": "IDDQD"
+    },
+    {
+     "c": "Konami Code",
+     "a": [
+      "konami",
+      "конами код",
+      "код конами",
+      "up up down down left right left right b a",
+      "вверх вверх вниз вниз влево вправо влево вправо b a",
+      "30 жизней",
+      "up up down down",
+      "30 lives",
+      "contra code"
+     ],
+     "s": 0.08,
+     "en": "Konami Code"
+    },
+    {
+     "c": "HESOYAM",
+     "a": [
+      "хесоям",
+      "hesoyam gta",
+      "gta sa hesoyam",
+      "hesoiam"
+     ],
+     "s": 0.035,
+     "en": "HESOYAM"
+    },
+    {
+     "c": "IDKFA",
+     "a": [
+      "идкфа",
+      "idkfa doom"
+     ],
+     "s": 0.025,
+     "en": "IDKFA"
+    },
+    {
+     "c": "Motherlode",
+     "a": [
+      "мазерлод",
+      "motherlode sims",
+      "mother lode"
+     ],
+     "s": 0.02,
+     "en": "Motherlode"
+    },
+    {
+     "c": "Rosebud",
+     "a": [
+      "розбад",
+      "rosebud sims"
+     ],
+     "s": 0.015,
+     "en": "Rosebud"
+    },
+    {
+     "c": "Power Overwhelming",
+     "a": [
+      "power overwhelming starcraft",
+      "повер оверволминг"
+     ],
+     "s": 0.0125,
+     "en": "Power Overwhelming"
+    },
+    {
+     "c": "Show Me the Money",
+     "a": [
+      "show me the money starcraft",
+      "шоу ми зе мани"
+     ],
+     "s": 0.0125,
+     "en": "Show Me the Money"
+    },
+    {
+     "c": "Black Sheep Wall",
+     "a": [
+      "black sheep wall starcraft",
+      "блэк шип вол"
+     ],
+     "s": 0.0075,
+     "en": "Black Sheep Wall"
+    },
+    {
+     "c": "Operation CWAL",
+     "a": [
+      "оперейшн квал",
+      "cwal"
+     ],
+     "s": 0.006,
+     "en": "Operation CWAL"
+    },
+    {
+     "c": "Whosyourdaddy",
+     "a": [
+      "who's your daddy",
+      "whosyourdaddy warcraft",
+      "whoseurdaddy",
+      "whosyourdaddiy",
+      "whosyourdaddyy"
+     ],
+     "s": 0.01,
+     "en": "Whosyourdaddy"
+    },
+    {
+     "c": "Iseedeadpeople",
+     "a": [
+      "i see dead people",
+      "iseedeadpeople warcraft"
+     ],
+     "s": 0.006,
+     "en": "Iseedeadpeople"
+    },
+    {
+     "c": "There is no cow level",
+     "a": [
+      "no cow level",
+      "cow level",
+      "нет коровьего уровня"
+     ],
+     "s": 0.006,
+     "en": "There is no cow level"
+    },
+    {
+     "c": "Greedisgood",
+     "a": [
+      "greed is good",
+      "greedisgood warcraft"
+     ],
+     "s": 0.006,
+     "en": "Greedisgood"
+    },
+    {
+     "c": "Noclip",
+     "a": [
+      "ноклип",
+      "no clip",
+      "idclip",
+      "идклип"
+     ],
+     "s": 0.02,
+     "en": "noclip"
+    },
+    {
+     "c": "God mode",
+     "a": [
+      "год",
+      "годмод",
+      "godmode",
+      "бессмертие",
+      "режим бога",
+      "god"
+     ],
+     "s": 0.015,
+     "en": "God mode"
+    },
+    {
+     "c": "Impulse 101",
+     "a": [
+      "импульс 101",
+      "half-life impulse 101"
+     ],
+     "s": 0.006,
+     "en": "Impulse 101"
+    },
+    {
+     "c": "sv_cheats 1",
+     "a": [
+      "sv_cheats"
+     ],
+     "s": 0.006,
+     "en": "sv_cheats 1"
+    },
+    {
+     "c": "tgm",
+     "a": [
+      "tgm skyrim",
+      "тгм",
+      "toggle god mode",
+      "tgm fallout"
+     ],
+     "s": 0.006,
+     "en": "tgm"
+    },
+    {
+     "c": "tcl",
+     "a": [
+      "toggle collision",
+      "tcl skyrim",
+      "tcl fallout"
+     ],
+     "s": 0.002,
+     "en": "tcl"
+    },
+    {
+     "c": "player.additem",
+     "a": [
+      "additem",
+      "player additem",
+      "additem 0000000f",
+      "plaer.additem"
+     ],
+     "s": 0.004,
+     "en": "player.additem"
+    },
+    {
+     "c": "Rock On",
+     "a": [
+      "rock on aoe"
+     ],
+     "s": 0.0015,
+     "en": "Rock On"
+    },
+    {
+     "c": "Coinage",
+     "a": [
+      "коиндж",
+      "coinage aoe"
+     ],
+     "s": 0.0015,
+     "en": "Coinage"
+    },
+    {
+     "c": "Big Daddy",
+     "a": [
+      "биг дэдди",
+      "big daddy aoe",
+      "big daddiy",
+      "big daddyy"
+     ],
+     "s": 0.0015,
+     "en": "Big Daddy"
+    },
+    {
+     "c": "Aegis",
+     "a": [
+      "aegis aoe",
+      "aegis age of empires"
+     ],
+     "s": 0.0004,
+     "en": "Aegis"
+    },
+    {
+     "c": "ABACABB",
+     "a": [
+      "abacabb mortal kombat",
+      "мортал комбат код",
+      "mortal kombat blood code"
+     ],
+     "s": 0.005,
+     "en": "ABACABB"
+    },
+    {
+     "c": "Level Select",
+     "a": [
+      "выбор уровня",
+      "sonic level select"
+     ],
+     "s": 0.003,
+     "en": "Level Select"
+    },
+    {
+     "c": "ASPIRINE",
+     "a": [
+      "аспирин",
+      "aspirine gta"
+     ],
+     "s": 0.0015,
+     "en": "ASPIRINE"
+    },
+    {
+     "c": "PANZER",
+     "a": [
+      "панцер",
+      "gta panzer"
+     ],
+     "s": 0.002,
+     "en": "PANZER"
+    },
+    {
+     "c": "PRECIOUSPROTECTION",
+     "a": [
+      "precious protection"
+     ],
+     "s": 0.0004,
+     "en": "PRECIOUSPROTECTION"
+    },
+    {
+     "c": "BIGBANG",
+     "a": [
+      "big bang gta"
+     ],
+     "s": 0.0003,
+     "en": "BIGBANG"
+    },
+    {
+     "c": "THUGSTOOLS",
+     "a": [
+      "thugs tools",
+      "тугс тулс"
+     ],
+     "s": 0.0015,
+     "en": "THUGSTOOLS"
+    },
+    {
+     "c": "PROFESSIONALTOOLS",
+     "a": [
+      "professional tools",
+      "профешнл тулс"
+     ],
+     "s": 0.002,
+     "en": "PROFESSIONALTOOLS"
+    },
+    {
+     "c": "NUTTERTOOLS",
+     "a": [
+      "nutter tools"
+     ],
+     "s": 0.0004,
+     "en": "NUTTERTOOLS"
+    },
+    {
+     "c": "LEAVEMEALONE",
+     "a": [
+      "leave me alone",
+      "ливми элон"
+     ],
+     "s": 0.0006,
+     "en": "LEAVEMEALONE"
+    },
+    {
+     "c": "UUDDLRLRBAS",
+     "a": [
+      "uudd lrlr bas",
+      "incredibles cheat",
+      "the incredibles cheat"
+     ],
+     "s": 0.0011,
+     "en": "UUDDLRLRBAS"
+    },
+    {
+     "c": "IDSPISPOPD",
+     "a": [
+      "идсписпопд",
+      "idspispopd doom",
+      "noclip doom"
+     ],
+     "s": 0.001,
+     "en": "IDSPISPOPD"
+    },
+    {
+     "c": "IDDT",
+     "a": [
+      "иддт",
+      "doom map cheat"
+     ],
+     "s": 0.001,
+     "en": "IDDT"
+    },
+    {
+     "c": "IDCLEV",
+     "a": [
+      "идклев",
+      "doom level warp",
+      "idclev doom",
+      "level warp doom"
+     ],
+     "s": 0.001,
+     "en": "IDCLEV"
+    }
+   ],
+   "reject": [
+    "читы",
+    "чит",
+    "код",
+    "aimbot",
+    "wallhack",
+    "cheat engine",
+    "cheats",
+    "cheat",
+    "code"
+   ],
+   "golden": {
+    "c": "UUDDLRLRBAS",
+    "why": "в игре The Incredibles, если ввести эту последовательность на клавиатуре читов, восстанавливается 25 процентов здоровья без ограничения числа использований; это вариант Konami Code, созданного Кадзухисой Хасимото для NES-версии Gradius"
+   },
+   "judgeHint": "Засчитывать настоящие чит-коды, консольные команды и последовательности нажатий, которые существуют в играх: IDDQD, Konami Code, HESOYAM, Motherlode, Power Overwhelming. Код и его запись на русском («конами код») или в виде нажатий считаются одним ответом. Общие слова («чит», «код»), внешние программы-читы (Cheat Engine, aimbot) и выдуманные комбинации не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "читы": "нужен конкретный код",
+    "чит": "нужен конкретный код",
+    "код": "нужен конкретный код",
+    "aimbot": "это чит-программа, а не чит-код из игры",
+    "wallhack": "это чит-программа, а не чит-код из игры",
+    "cheat engine": "это внешняя программа, а не чит-код из игры"
+   },
+   "en": {
+    "text": "Name a video game cheat code",
+    "note": "A real code, like IDDQD",
+    "hint": "Count real cheat codes, console commands and button sequences that exist in games: IDDQD, Konami Code, HESOYAM, Motherlode, Power Overwhelming. A code and its Russian spelling or its button sequence count as one answer. General words (cheat, code), external cheat tools (Cheat Engine, aimbot) and invented combinations do not count. Russian and English names count the same.",
+    "golden": "in the game The Incredibles, typing this sequence on the cheats keyboard restores 25 percent health with unlimited uses; it is a variant of the Konami Code, created by Kazuhisa Hashimoto for the NES port of Gradius",
+    "rejectWhy": {
+     "cheats": "a specific code is needed",
+     "cheat": "a specific code is needed",
+     "code": "a specific code is needed",
+     "aimbot": "a cheating program, not an in-game cheat code",
+     "wallhack": "a cheating program, not an in-game cheat code",
+     "cheat engine": "an external tool, not an in-game cheat code"
+    }
+   }
+  }
+ ],
+ "common": []
+}

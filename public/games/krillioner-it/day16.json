@@ -1,0 +1,5079 @@
+{
+ "day": 16,
+ "rare": [
+  {
+   "id": "i16r1",
+   "text": "Назовите приложение такси или доставки еды",
+   "note": "Любой страны, как Uber",
+   "strip": [
+    "приложение",
+    "сервис",
+    "такси",
+    "доставка",
+    "доставка еды",
+    "app",
+    "service",
+    "taxi",
+    "delivery",
+    "food delivery",
+    "ride-hailing",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Uber",
+     "a": [
+      "убер"
+     ],
+     "s": 0.25,
+     "en": "Uber"
+    },
+    {
+     "c": "Яндекс Go",
+     "a": [
+      "yandex go",
+      "яндекс такси",
+      "yandex taxi",
+      "такси яндекс",
+      "яндекс го",
+      "яндекс.такси",
+      "yandeks go",
+      "iandeks go"
+     ],
+     "s": 0.106,
+     "en": "Яндекс Go"
+    },
+    {
+     "c": "Bolt",
+     "a": [
+      "болт",
+      "taxify",
+      "такси болт"
+     ],
+     "s": 0.0758,
+     "en": "Bolt"
+    },
+    {
+     "c": "Яндекс Еда",
+     "a": [
+      "yandex eats",
+      "yandex food",
+      "яндекс.еда",
+      "yandeks yeda",
+      "iandeks eda"
+     ],
+     "s": 0.0758,
+     "en": "Яндекс Еда"
+    },
+    {
+     "c": "Delivery Club",
+     "a": [
+      "деливери клаб",
+      "деливери",
+      "деливери клуб",
+      "deliveriy club",
+      "deliveryy club"
+     ],
+     "s": 0.0531,
+     "en": "Delivery Club"
+    },
+    {
+     "c": "Uber Eats",
+     "a": [
+      "убер итс",
+      "убер еда",
+      "ubereats"
+     ],
+     "s": 0.0379,
+     "en": "Uber Eats"
+    },
+    {
+     "c": "DoorDash",
+     "a": [
+      "дордэш",
+      "дорддэш"
+     ],
+     "s": 0.0265,
+     "en": "DoorDash"
+    },
+    {
+     "c": "Glovo",
+     "a": [
+      "глово"
+     ],
+     "s": 0.019,
+     "en": "Glovo"
+    },
+    {
+     "c": "Wolt",
+     "a": [
+      "волт"
+     ],
+     "s": 0.0228,
+     "en": "Wolt"
+    },
+    {
+     "c": "Lyft",
+     "a": [
+      "лифт"
+     ],
+     "s": 0.0228,
+     "en": "Lyft"
+    },
+    {
+     "c": "inDrive",
+     "a": [
+      "indriver",
+      "индрайв",
+      "индрайвер"
+     ],
+     "s": 0.0228,
+     "en": "inDrive"
+    },
+    {
+     "c": "Maxim",
+     "a": [
+      "максим",
+      "такси максим"
+     ],
+     "s": 0.019,
+     "en": "Maxim"
+    },
+    {
+     "c": "Grubhub",
+     "a": [
+      "грабхаб"
+     ],
+     "s": 0.0152,
+     "en": "Grubhub"
+    },
+    {
+     "c": "Deliveroo",
+     "a": [
+      "деливеру"
+     ],
+     "s": 0.0152,
+     "en": "Deliveroo"
+    },
+    {
+     "c": "Just Eat",
+     "a": [
+      "justeat",
+      "джаст ит"
+     ],
+     "s": 0.0091,
+     "en": "Just Eat"
+    },
+    {
+     "c": "Самокат",
+     "a": [
+      "samokat"
+     ],
+     "s": 0.0152,
+     "en": "Самокат"
+    },
+    {
+     "c": "Яндекс Лавка",
+     "a": [
+      "yandex lavka",
+      "лавка",
+      "yandeks lavka",
+      "iandeks lavka"
+     ],
+     "s": 0.00607,
+     "en": "Яндекс Лавка"
+    },
+    {
+     "c": "Didi",
+     "a": [
+      "диди",
+      "didi chuxing"
+     ],
+     "s": 0.0114,
+     "en": "Didi"
+    },
+    {
+     "c": "Grab",
+     "a": [
+      "граб"
+     ],
+     "s": 0.0091,
+     "en": "Grab"
+    },
+    {
+     "c": "Gojek",
+     "a": [
+      "годжек"
+     ],
+     "s": 0.00379,
+     "en": "Gojek"
+    },
+    {
+     "c": "Ola",
+     "a": [
+      "ола"
+     ],
+     "s": 0.00455,
+     "en": "Ola"
+    },
+    {
+     "c": "Foodpanda",
+     "a": [
+      "фудпанда"
+     ],
+     "s": 0.00607,
+     "en": "Foodpanda"
+    },
+    {
+     "c": "Zomato",
+     "a": [
+      "зомато"
+     ],
+     "s": 0.00607,
+     "en": "Zomato"
+    },
+    {
+     "c": "Swiggy",
+     "a": [
+      "свигги",
+      "swiggiy",
+      "swiggyy"
+     ],
+     "s": 0.00455,
+     "en": "Swiggy"
+    },
+    {
+     "c": "Cabify",
+     "a": [
+      "кабифай",
+      "cabifiy",
+      "cabifyy"
+     ],
+     "s": 0.00303,
+     "en": "Cabify"
+    },
+    {
+     "c": "FREE NOW",
+     "a": [
+      "mytaxi",
+      "фри нау",
+      "майтакси"
+     ],
+     "s": 0.00379,
+     "en": "FREE NOW"
+    },
+    {
+     "c": "Gett",
+     "a": [
+      "гетт"
+     ],
+     "s": 0.0114,
+     "en": "Gett"
+    },
+    {
+     "c": "Ситимобил",
+     "a": [
+      "citymobil",
+      "ситимобайл",
+      "sitimobil"
+     ],
+     "s": 0.00758,
+     "en": "Ситимобил"
+    },
+    {
+     "c": "Везёт",
+     "a": [
+      "vezet",
+      "vezyot"
+     ],
+     "s": 0.00303,
+     "en": "Везёт"
+    },
+    {
+     "c": "Таксовичкоф",
+     "a": [
+      "taxovichkof",
+      "taksovichkof"
+     ],
+     "s": 0.00228,
+     "en": "Таксовичкоф"
+    },
+    {
+     "c": "Wheely",
+     "a": [
+      "вили",
+      "wheeliy",
+      "wheelyy"
+     ],
+     "s": 0.00228,
+     "en": "Wheely"
+    },
+    {
+     "c": "Postmates",
+     "a": [
+      "постмейтс"
+     ],
+     "s": 0.00228,
+     "en": "Postmates"
+    },
+    {
+     "c": "Instacart",
+     "a": [
+      "инстакарт"
+     ],
+     "s": 0.00228,
+     "en": "Instacart"
+    },
+    {
+     "c": "Seamless",
+     "a": [],
+     "s": 0.00152,
+     "en": "Seamless"
+    },
+    {
+     "c": "Caviar",
+     "a": [],
+     "s": 0.000607,
+     "en": "Caviar"
+    },
+    {
+     "c": "Menulog",
+     "a": [],
+     "s": 0.000758,
+     "en": "Menulog"
+    },
+    {
+     "c": "Talabat",
+     "a": [],
+     "s": 0.000758,
+     "en": "Talabat"
+    },
+    {
+     "c": "Rappi",
+     "a": [
+      "рапи"
+     ],
+     "s": 0.00152,
+     "en": "Rappi"
+    },
+    {
+     "c": "iFood",
+     "a": [],
+     "s": 0.00152,
+     "en": "iFood"
+    },
+    {
+     "c": "PedidosYa",
+     "a": [
+      "pedidos ya",
+      "pedidosia"
+     ],
+     "s": 0.000758,
+     "en": "PedidosYa"
+    },
+    {
+     "c": "Uklon",
+     "a": [
+      "уклон"
+     ],
+     "s": 0.00607,
+     "en": "Uklon"
+    },
+    {
+     "c": "Bolt Food",
+     "a": [
+      "болт фуд"
+     ],
+     "s": 0.00455,
+     "en": "Bolt Food"
+    },
+    {
+     "c": "Careem",
+     "a": [
+      "карим"
+     ],
+     "s": 0.00152,
+     "en": "Careem"
+    },
+    {
+     "c": "Beat",
+     "a": [],
+     "s": 0.000607,
+     "en": "Beat"
+    },
+    {
+     "c": "Heetch",
+     "a": [],
+     "s": 0.000455,
+     "en": "Heetch"
+    },
+    {
+     "c": "Hailo",
+     "a": [],
+     "s": 0.000455,
+     "en": "Hailo"
+    },
+    {
+     "c": "Sidecar",
+     "a": [],
+     "s": 0.000455,
+     "en": "Sidecar"
+    },
+    {
+     "c": "Via",
+     "a": [],
+     "s": 0.000379,
+     "en": "Via"
+    },
+    {
+     "c": "Kapten",
+     "a": [],
+     "s": 0.000379,
+     "en": "Kapten"
+    },
+    {
+     "c": "Jumia Food",
+     "a": [],
+     "s": 0.000607,
+     "en": "Jumia Food"
+    },
+    {
+     "c": "Addison Lee",
+     "a": [],
+     "s": 0.000455,
+     "en": "Addison Lee"
+    },
+    {
+     "c": "Chowdeck",
+     "a": [],
+     "s": 0.000379,
+     "en": "Chowdeck"
+    },
+    {
+     "c": "Swvl",
+     "a": [],
+     "s": 0.000607,
+     "en": "Swvl"
+    }
+   ],
+   "reject": [
+    "airbnb",
+    "blablacar",
+    "kfc",
+    "mcdonalds",
+    "google maps",
+    "такси",
+    "доставка",
+    "taxi",
+    "delivery"
+   ],
+   "golden": {
+    "c": "Careem",
+    "why": "этот сервис вызова такси из Дубая в январе 2020 года купил Uber за 3,1 миллиарда долларов"
+   },
+   "judgeHint": "Засчитывать приложения и сервисы вызова такси и доставки еды любой страны, в том числе закрытые и объединённые (Beat, Seamless). Uber и Uber Eats считаются разными ответами, Яндекс Go и Яндекс Такси считаются одним. Сервисы жилья, попутчиков, сети ресторанов и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "airbnb": "это сервис жилья, а не такси или доставка",
+    "blablacar": "это сервис попутчиков, а не такси или доставка",
+    "kfc": "это сеть ресторанов, а не приложение такси или доставки",
+    "mcdonalds": "это сеть ресторанов, а не приложение такси или доставки",
+    "google maps": "это карты, а не такси или доставка",
+    "такси": "нужно назвать конкретное приложение",
+    "доставка": "нужно назвать конкретное приложение"
+   },
+   "en": {
+    "text": "Name a ride-hailing or food delivery app",
+    "note": "Any country, like Uber",
+    "hint": "Count apps and services for ordering a taxi or food delivery from any country, including closed and merged ones (Beat, Seamless). Uber and Uber Eats are different answers, Yandex Go and Yandex Taxi are one. Lodging services, carpooling, restaurant chains and general words do not count. Russian and English names count the same.",
+    "golden": "this ride-hailing service from Dubai was acquired by Uber in January 2020 for 3.1 billion dollars",
+    "rejectWhy": {
+     "airbnb": "a lodging service, not a ride or delivery app",
+     "blablacar": "a carpooling service, not a ride or delivery app",
+     "kfc": "a restaurant chain, not a ride or delivery app",
+     "mcdonalds": "a restaurant chain, not a ride or delivery app",
+     "google maps": "maps, not a ride or delivery app",
+     "taxi": "name a specific app",
+     "delivery": "name a specific app"
+    }
+   }
+  },
+  {
+   "id": "i16r2",
+   "text": "Назовите сервис Amazon Web Services (AWS)",
+   "note": "Как S3 или Lambda",
+   "strip": [
+    "сервис",
+    "сервис aws",
+    "aws",
+    "amazon",
+    "service",
+    "aws service",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "S3",
+     "a": [
+      "simple storage service",
+      "amazon s3",
+      "aws s3",
+      "с3"
+     ],
+     "s": 0.25,
+     "en": "S3"
+    },
+    {
+     "c": "EC2",
+     "a": [
+      "elastic compute cloud",
+      "amazon ec2",
+      "aws ec2",
+      "ec 2"
+     ],
+     "s": 0.106,
+     "en": "EC2"
+    },
+    {
+     "c": "Lambda",
+     "a": [
+      "aws lambda",
+      "ламбда",
+      "лямбда"
+     ],
+     "s": 0.0639,
+     "en": "Lambda"
+    },
+    {
+     "c": "RDS",
+     "a": [
+      "relational database service",
+      "amazon rds"
+     ],
+     "s": 0.0373,
+     "en": "RDS"
+    },
+    {
+     "c": "DynamoDB",
+     "a": [
+      "dynamo db",
+      "dynamo",
+      "динамо"
+     ],
+     "s": 0.0373,
+     "en": "DynamoDB"
+    },
+    {
+     "c": "CloudFront",
+     "a": [
+      "cloud front",
+      "клаудфронт"
+     ],
+     "s": 0.016,
+     "en": "CloudFront"
+    },
+    {
+     "c": "CloudWatch",
+     "a": [
+      "cloud watch",
+      "клаудвотч"
+     ],
+     "s": 0.016,
+     "en": "CloudWatch"
+    },
+    {
+     "c": "IAM",
+     "a": [
+      "identity and access management"
+     ],
+     "s": 0.0213,
+     "en": "IAM"
+    },
+    {
+     "c": "VPC",
+     "a": [
+      "virtual private cloud"
+     ],
+     "s": 0.016,
+     "en": "VPC"
+    },
+    {
+     "c": "Route 53",
+     "a": [
+      "route53",
+      "роут 53"
+     ],
+     "s": 0.0133,
+     "en": "Route 53"
+    },
+    {
+     "c": "SQS",
+     "a": [
+      "simple queue service",
+      "amazon sqs"
+     ],
+     "s": 0.016,
+     "en": "SQS"
+    },
+    {
+     "c": "SNS",
+     "a": [
+      "simple notification service",
+      "amazon sns"
+     ],
+     "s": 0.0133,
+     "en": "SNS"
+    },
+    {
+     "c": "EKS",
+     "a": [
+      "elastic kubernetes service"
+     ],
+     "s": 0.0106,
+     "en": "EKS"
+    },
+    {
+     "c": "ECS",
+     "a": [
+      "elastic container service"
+     ],
+     "s": 0.0133,
+     "en": "ECS"
+    },
+    {
+     "c": "Fargate",
+     "a": [
+      "фаргейт"
+     ],
+     "s": 0.00639,
+     "en": "Fargate"
+    },
+    {
+     "c": "Redshift",
+     "a": [
+      "редшифт"
+     ],
+     "s": 0.016,
+     "en": "Redshift"
+    },
+    {
+     "c": "Athena",
+     "a": [
+      "афина",
+      "атена"
+     ],
+     "s": 0.0106,
+     "en": "Athena"
+    },
+    {
+     "c": "Glue",
+     "a": [],
+     "s": 0.0106,
+     "en": "Glue"
+    },
+    {
+     "c": "Kinesis",
+     "a": [
+      "кинезис"
+     ],
+     "s": 0.00798,
+     "en": "Kinesis"
+    },
+    {
+     "c": "EMR",
+     "a": [
+      "elastic mapreduce"
+     ],
+     "s": 0.00639,
+     "en": "EMR"
+    },
+    {
+     "c": "SageMaker",
+     "a": [
+      "sage maker",
+      "сейджмейкер"
+     ],
+     "s": 0.016,
+     "en": "SageMaker"
+    },
+    {
+     "c": "Bedrock",
+     "a": [],
+     "s": 0.00798,
+     "en": "Bedrock"
+    },
+    {
+     "c": "CloudFormation",
+     "a": [
+      "cloud formation"
+     ],
+     "s": 0.0106,
+     "en": "CloudFormation"
+    },
+    {
+     "c": "Elastic Beanstalk",
+     "a": [
+      "beanstalk"
+     ],
+     "s": 0.00532,
+     "en": "Elastic Beanstalk"
+    },
+    {
+     "c": "API Gateway",
+     "a": [
+      "api gw"
+     ],
+     "s": 0.00798,
+     "en": "API Gateway"
+    },
+    {
+     "c": "Cognito",
+     "a": [],
+     "s": 0.00532,
+     "en": "Cognito"
+    },
+    {
+     "c": "ElastiCache",
+     "a": [
+      "elasti cache"
+     ],
+     "s": 0.00639,
+     "en": "ElastiCache"
+    },
+    {
+     "c": "Aurora",
+     "a": [
+      "аврора"
+     ],
+     "s": 0.0106,
+     "en": "Aurora"
+    },
+    {
+     "c": "Step Functions",
+     "a": [
+      "stepfunctions"
+     ],
+     "s": 0.00532,
+     "en": "Step Functions"
+    },
+    {
+     "c": "EventBridge",
+     "a": [
+      "event bridge",
+      "cloudwatch events"
+     ],
+     "s": 0.00426,
+     "en": "EventBridge"
+    },
+    {
+     "c": "CloudTrail",
+     "a": [
+      "cloud trail"
+     ],
+     "s": 0.00426,
+     "en": "CloudTrail"
+    },
+    {
+     "c": "KMS",
+     "a": [
+      "key management service"
+     ],
+     "s": 0.00319,
+     "en": "KMS"
+    },
+    {
+     "c": "Secrets Manager",
+     "a": [
+      "secretsmanager"
+     ],
+     "s": 0.00266,
+     "en": "Secrets Manager"
+    },
+    {
+     "c": "Systems Manager",
+     "a": [
+      "ssm"
+     ],
+     "s": 0.00213,
+     "en": "Systems Manager"
+    },
+    {
+     "c": "CodeBuild",
+     "a": [
+      "code build"
+     ],
+     "s": 0.00213,
+     "en": "CodeBuild"
+    },
+    {
+     "c": "CodePipeline",
+     "a": [
+      "code pipeline"
+     ],
+     "s": 0.00213,
+     "en": "CodePipeline"
+    },
+    {
+     "c": "CodeDeploy",
+     "a": [
+      "code deploy"
+     ],
+     "s": 0.0016,
+     "en": "CodeDeploy"
+    },
+    {
+     "c": "CodeCommit",
+     "a": [
+      "code commit"
+     ],
+     "s": 0.0016,
+     "en": "CodeCommit"
+    },
+    {
+     "c": "Amplify",
+     "a": [
+      "amplifiy",
+      "amplifyy"
+     ],
+     "s": 0.00319,
+     "en": "Amplify"
+    },
+    {
+     "c": "AppSync",
+     "a": [
+      "app sync"
+     ],
+     "s": 0.0016,
+     "en": "AppSync"
+    },
+    {
+     "c": "Lightsail",
+     "a": [],
+     "s": 0.00319,
+     "en": "Lightsail"
+    },
+    {
+     "c": "Glacier",
+     "a": [
+      "глейшер"
+     ],
+     "s": 0.00532,
+     "en": "Glacier"
+    },
+    {
+     "c": "EBS",
+     "a": [
+      "elastic block store"
+     ],
+     "s": 0.00639,
+     "en": "EBS"
+    },
+    {
+     "c": "EFS",
+     "a": [
+      "elastic file system"
+     ],
+     "s": 0.00426,
+     "en": "EFS"
+    },
+    {
+     "c": "FSx",
+     "a": [],
+     "s": 0.00106,
+     "en": "FSx"
+    },
+    {
+     "c": "Snowball",
+     "a": [],
+     "s": 0.0016,
+     "en": "Snowball"
+    },
+    {
+     "c": "Snowmobile",
+     "a": [],
+     "s": 0.00106,
+     "en": "Snowmobile"
+    },
+    {
+     "c": "Storage Gateway",
+     "a": [],
+     "s": 0.00106,
+     "en": "Storage Gateway"
+    },
+    {
+     "c": "Direct Connect",
+     "a": [],
+     "s": 0.00213,
+     "en": "Direct Connect"
+    },
+    {
+     "c": "Transit Gateway",
+     "a": [],
+     "s": 0.00106,
+     "en": "Transit Gateway"
+    },
+    {
+     "c": "ELB",
+     "a": [
+      "elastic load balancing",
+      "load balancer",
+      "alb",
+      "nlb"
+     ],
+     "s": 0.00532,
+     "en": "ELB"
+    },
+    {
+     "c": "Auto Scaling",
+     "a": [
+      "autoscaling"
+     ],
+     "s": 0.00319,
+     "en": "Auto Scaling"
+    },
+    {
+     "c": "WAF",
+     "a": [
+      "web application firewall"
+     ],
+     "s": 0.00319,
+     "en": "WAF"
+    },
+    {
+     "c": "Shield",
+     "a": [],
+     "s": 0.0016,
+     "en": "Shield"
+    },
+    {
+     "c": "GuardDuty",
+     "a": [
+      "guard duty",
+      "guarddutiy",
+      "guarddutyy"
+     ],
+     "s": 0.00213,
+     "en": "GuardDuty"
+    },
+    {
+     "c": "Inspector",
+     "a": [],
+     "s": 0.00106,
+     "en": "Inspector"
+    },
+    {
+     "c": "Macie",
+     "a": [],
+     "s": 0.000532,
+     "en": "Macie"
+    },
+    {
+     "c": "AWS Config",
+     "a": [
+      "config"
+     ],
+     "s": 0.00106,
+     "en": "AWS Config"
+    },
+    {
+     "c": "Organizations",
+     "a": [],
+     "s": 0.00106,
+     "en": "Organizations"
+    },
+    {
+     "c": "Trusted Advisor",
+     "a": [],
+     "s": 0.00106,
+     "en": "Trusted Advisor"
+    },
+    {
+     "c": "Rekognition",
+     "a": [
+      "рекогниш"
+     ],
+     "s": 0.00532,
+     "en": "Rekognition"
+    },
+    {
+     "c": "Textract",
+     "a": [],
+     "s": 0.00213,
+     "en": "Textract"
+    },
+    {
+     "c": "Comprehend",
+     "a": [],
+     "s": 0.00213,
+     "en": "Comprehend"
+    },
+    {
+     "c": "Polly",
+     "a": [
+      "полли",
+      "polliy",
+      "pollyy"
+     ],
+     "s": 0.00213,
+     "en": "Polly"
+    },
+    {
+     "c": "Transcribe",
+     "a": [],
+     "s": 0.00213,
+     "en": "Transcribe"
+    },
+    {
+     "c": "Translate",
+     "a": [],
+     "s": 0.0016,
+     "en": "Translate"
+    },
+    {
+     "c": "Lex",
+     "a": [],
+     "s": 0.0016,
+     "en": "Lex"
+    },
+    {
+     "c": "Kendra",
+     "a": [],
+     "s": 0.000532,
+     "en": "Kendra"
+    },
+    {
+     "c": "Personalize",
+     "a": [],
+     "s": 0.00106,
+     "en": "Personalize"
+    },
+    {
+     "c": "Forecast",
+     "a": [],
+     "s": 0.000532,
+     "en": "Forecast"
+    },
+    {
+     "c": "DeepRacer",
+     "a": [
+      "deep racer"
+     ],
+     "s": 0.00106,
+     "en": "DeepRacer"
+    },
+    {
+     "c": "Mechanical Turk",
+     "a": [
+      "mturk",
+      "amazon mechanical turk",
+      "механический турок"
+     ],
+     "s": 0.00106,
+     "en": "Mechanical Turk"
+    },
+    {
+     "c": "SimpleDB",
+     "a": [
+      "simple db"
+     ],
+     "s": 0.000426,
+     "en": "SimpleDB"
+    },
+    {
+     "c": "QLDB",
+     "a": [
+      "quantum ledger database"
+     ],
+     "s": 0.000426,
+     "en": "QLDB"
+    },
+    {
+     "c": "Neptune",
+     "a": [
+      "нептун"
+     ],
+     "s": 0.00106,
+     "en": "Neptune"
+    },
+    {
+     "c": "DocumentDB",
+     "a": [
+      "document db"
+     ],
+     "s": 0.00106,
+     "en": "DocumentDB"
+    },
+    {
+     "c": "Timestream",
+     "a": [],
+     "s": 0.000532,
+     "en": "Timestream"
+    },
+    {
+     "c": "Keyspaces",
+     "a": [],
+     "s": 0.000426,
+     "en": "Keyspaces"
+    },
+    {
+     "c": "MemoryDB",
+     "a": [
+      "memory db"
+     ],
+     "s": 0.000426,
+     "en": "MemoryDB"
+    },
+    {
+     "c": "QuickSight",
+     "a": [
+      "quick sight"
+     ],
+     "s": 0.00213,
+     "en": "QuickSight"
+    },
+    {
+     "c": "Data Pipeline",
+     "a": [],
+     "s": 0.000532,
+     "en": "Data Pipeline"
+    },
+    {
+     "c": "Lake Formation",
+     "a": [],
+     "s": 0.000532,
+     "en": "Lake Formation"
+    },
+    {
+     "c": "AWS Batch",
+     "a": [
+      "batch"
+     ],
+     "s": 0.00213,
+     "en": "AWS Batch"
+    },
+    {
+     "c": "Outposts",
+     "a": [],
+     "s": 0.00106,
+     "en": "Outposts"
+    },
+    {
+     "c": "Ground Station",
+     "a": [],
+     "s": 0.000426,
+     "en": "Ground Station"
+    },
+    {
+     "c": "RoboMaker",
+     "a": [],
+     "s": 0.000426,
+     "en": "RoboMaker"
+    },
+    {
+     "c": "IoT Core",
+     "a": [
+      "aws iot"
+     ],
+     "s": 0.00319,
+     "en": "IoT Core"
+    },
+    {
+     "c": "Greengrass",
+     "a": [],
+     "s": 0.00106,
+     "en": "Greengrass"
+    },
+    {
+     "c": "Amazon Connect",
+     "a": [
+      "connect"
+     ],
+     "s": 0.0016,
+     "en": "Amazon Connect"
+    },
+    {
+     "c": "Chime",
+     "a": [],
+     "s": 0.00106,
+     "en": "Chime"
+    },
+    {
+     "c": "WorkSpaces",
+     "a": [],
+     "s": 0.0016,
+     "en": "WorkSpaces"
+    },
+    {
+     "c": "AppStream",
+     "a": [
+      "app stream"
+     ],
+     "s": 0.000639,
+     "en": "AppStream"
+    },
+    {
+     "c": "WorkDocs",
+     "a": [],
+     "s": 0.000426,
+     "en": "WorkDocs"
+    },
+    {
+     "c": "SES",
+     "a": [
+      "simple email service"
+     ],
+     "s": 0.00639,
+     "en": "SES"
+    },
+    {
+     "c": "Pinpoint",
+     "a": [],
+     "s": 0.000532,
+     "en": "Pinpoint"
+    },
+    {
+     "c": "Amazon MQ",
+     "a": [
+      "mq"
+     ],
+     "s": 0.00106,
+     "en": "Amazon MQ"
+    },
+    {
+     "c": "MSK",
+     "a": [
+      "managed streaming for kafka"
+     ],
+     "s": 0.0016,
+     "en": "MSK"
+    },
+    {
+     "c": "X-Ray",
+     "a": [
+      "xray"
+     ],
+     "s": 0.00106,
+     "en": "X-Ray"
+    },
+    {
+     "c": "Elastic Transcoder",
+     "a": [],
+     "s": 0.000532,
+     "en": "Elastic Transcoder"
+    },
+    {
+     "c": "MediaConvert",
+     "a": [],
+     "s": 0.000532,
+     "en": "MediaConvert"
+    },
+    {
+     "c": "Cloud9",
+     "a": [
+      "cloud 9"
+     ],
+     "s": 0.00106,
+     "en": "Cloud9"
+    },
+    {
+     "c": "CDK",
+     "a": [
+      "cloud development kit"
+     ],
+     "s": 0.00213,
+     "en": "CDK"
+    },
+    {
+     "c": "SAM",
+     "a": [
+      "serverless application model"
+     ],
+     "s": 0.00106,
+     "en": "SAM"
+    },
+    {
+     "c": "Braket",
+     "a": [],
+     "s": 0.000426,
+     "en": "Braket"
+    },
+    {
+     "c": "GameLift",
+     "a": [
+      "game lift"
+     ],
+     "s": 0.000532,
+     "en": "GameLift"
+    },
+    {
+     "c": "Panorama",
+     "a": [],
+     "s": 0.000266,
+     "en": "Panorama"
+    }
+   ],
+   "reject": [
+    "azure",
+    "gcp",
+    "firebase",
+    "heroku",
+    "docker",
+    "kubernetes",
+    "terraform",
+    "cloudflare",
+    "aws",
+    "сервис",
+    "google cloud",
+    "amazon web services",
+    "service"
+   ],
+   "golden": {
+    "c": "Mechanical Turk",
+    "why": "платформа микрозадач для людей запущена в 2005 году, а название взято у шахматного автомата XVIII века «Механический турок»"
+   },
+   "judgeHint": "Засчитывать сервисы AWS: вычисления, хранение, базы данных, сети, безопасность, аналитику, машинное обучение и инструменты разработки. Полное и короткое названия (Elastic Compute Cloud и EC2) считаются одним ответом, а Aurora и RDS считаются разными. Сервисы других облаков (Azure, Google Cloud), сторонние продукты и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "azure": "это облако Microsoft, а не сервис AWS",
+    "gcp": "это облако Google, а не сервис AWS",
+    "firebase": "это сервис Google, а не AWS",
+    "heroku": "это другая платформа, а не сервис AWS",
+    "docker": "это не сервис AWS",
+    "kubernetes": "это проект, а не сервис AWS; сервис AWS называется EKS",
+    "terraform": "это не сервис AWS",
+    "cloudflare": "это другая компания, а не сервис AWS",
+    "aws": "нужен конкретный сервис",
+    "сервис": "нужен конкретный сервис"
+   },
+   "en": {
+    "text": "Name an Amazon Web Services (AWS) service",
+    "note": "Like S3 or Lambda",
+    "hint": "Count AWS services: compute, storage, databases, networking, security, analytics, machine learning and developer tools. A full and a short name (Elastic Compute Cloud and EC2) are one answer, while Aurora and RDS are different. Services of other clouds (Azure, Google Cloud), third-party products and general words do not count. Russian and English names count the same.",
+    "golden": "this marketplace of human micro-tasks launched in 2005 and is named after the 18th-century chess-playing automaton known as the Mechanical Turk",
+    "rejectWhy": {
+     "azure": "a Microsoft cloud, not an AWS service",
+     "google cloud": "a Google cloud, not an AWS service",
+     "firebase": "a Google service, not AWS",
+     "heroku": "another platform, not an AWS service",
+     "docker": "not an AWS service",
+     "kubernetes": "a project, not an AWS service; the AWS service is called EKS",
+     "terraform": "not an AWS service",
+     "cloudflare": "another company, not an AWS service",
+     "amazon web services": "a specific service is needed",
+     "service": "a specific service is needed"
+    }
+   }
+  },
+  {
+   "id": "i16r3",
+   "text": "Назовите гиперпараметр модели машинного обучения",
+   "note": "Как скорость обучения (learning rate)",
+   "strip": [
+    "гиперпараметр",
+    "параметр",
+    "параметр модели",
+    "hyperparameter",
+    "parameter",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Learning rate",
+     "a": [
+      "lr",
+      "скорость обучения",
+      "шаг обучения",
+      "eta",
+      "learning rate decay",
+      "коэффициент обучения"
+     ],
+     "s": 0.25,
+     "en": "Learning rate"
+    },
+    {
+     "c": "Batch size",
+     "a": [
+      "размер батча",
+      "размер пакета",
+      "batch",
+      "батч"
+     ],
+     "s": 0.132,
+     "en": "Batch size"
+    },
+    {
+     "c": "Epochs",
+     "a": [
+      "number of epochs",
+      "количество эпох",
+      "число эпох",
+      "эпохи",
+      "epoch"
+     ],
+     "s": 0.0933,
+     "en": "Epochs"
+    },
+    {
+     "c": "Dropout rate",
+     "a": [
+      "dropout",
+      "дропаут",
+      "дропаут рейт",
+      "вероятность дропаута"
+     ],
+     "s": 0.0389,
+     "en": "Dropout rate"
+    },
+    {
+     "c": "Number of layers",
+     "a": [
+      "depth",
+      "глубина сети",
+      "количество слоёв",
+      "слои",
+      "layers",
+      "number of laers"
+     ],
+     "s": 0.035,
+     "en": "Number of layers"
+    },
+    {
+     "c": "Number of neurons",
+     "a": [
+      "hidden units",
+      "hidden size",
+      "число нейронов",
+      "количество нейронов",
+      "нейроны",
+      "ширина слоя"
+     ],
+     "s": 0.0311,
+     "en": "Number of neurons"
+    },
+    {
+     "c": "Regularization strength",
+     "a": [
+      "regularization",
+      "регуляризация",
+      "lambda",
+      "alpha",
+      "l2",
+      "l1",
+      "коэффициент регуляризации"
+     ],
+     "s": 0.0311,
+     "en": "Regularization strength"
+    },
+    {
+     "c": "Weight decay",
+     "a": [
+      "затухание весов"
+     ],
+     "s": 0.0233,
+     "en": "Weight decay"
+    },
+    {
+     "c": "Momentum",
+     "a": [
+      "момент",
+      "импульс"
+     ],
+     "s": 0.0156,
+     "en": "Momentum"
+    },
+    {
+     "c": "Activation function",
+     "a": [
+      "функция активации"
+     ],
+     "s": 0.00933,
+     "en": "Activation function"
+    },
+    {
+     "c": "Optimizer",
+     "a": [
+      "оптимизатор"
+     ],
+     "s": 0.00933,
+     "en": "Optimizer"
+    },
+    {
+     "c": "Kernel",
+     "a": [
+      "ядро",
+      "svm kernel",
+      "тип ядра"
+     ],
+     "s": 0.00467,
+     "en": "Kernel"
+    },
+    {
+     "c": "C",
+     "a": [
+      "c параметр",
+      "параметр c",
+      "svm c",
+      "c parameter"
+     ],
+     "s": 0.00778,
+     "en": "C"
+    },
+    {
+     "c": "Gamma",
+     "a": [
+      "гамма"
+     ],
+     "s": 0.00622,
+     "en": "Gamma"
+    },
+    {
+     "c": "Number of trees",
+     "a": [
+      "n_estimators",
+      "число деревьев",
+      "количество деревьев"
+     ],
+     "s": 0.0156,
+     "en": "Number of trees"
+    },
+    {
+     "c": "Max depth",
+     "a": [
+      "максимальная глубина"
+     ],
+     "s": 0.0194,
+     "en": "Max depth"
+    },
+    {
+     "c": "Min samples split",
+     "a": [],
+     "s": 0.00311,
+     "en": "Min samples split"
+    },
+    {
+     "c": "Min samples leaf",
+     "a": [],
+     "s": 0.00311,
+     "en": "Min samples leaf"
+    },
+    {
+     "c": "Max features",
+     "a": [],
+     "s": 0.00311,
+     "en": "Max features"
+    },
+    {
+     "c": "Number of neighbors",
+     "a": [
+      "k",
+      "k in knn",
+      "число соседей",
+      "количество соседей",
+      "n_neighbors"
+     ],
+     "s": 0.0233,
+     "en": "Number of neighbors"
+    },
+    {
+     "c": "Number of clusters",
+     "a": [
+      "n_clusters",
+      "число кластеров",
+      "количество кластеров"
+     ],
+     "s": 0.0156,
+     "en": "Number of clusters"
+    },
+    {
+     "c": "Learning rate schedule",
+     "a": [
+      "lr schedule",
+      "scheduler",
+      "планировщик скорости обучения"
+     ],
+     "s": 0.00467,
+     "en": "Learning rate schedule"
+    },
+    {
+     "c": "Warmup steps",
+     "a": [
+      "warmup",
+      "learning rate warmup",
+      "прогрев"
+     ],
+     "s": 0.00233,
+     "en": "Warmup steps"
+    },
+    {
+     "c": "Beta",
+     "a": [
+      "beta1",
+      "beta2",
+      "адам бета"
+     ],
+     "s": 0.00311,
+     "en": "Beta"
+    },
+    {
+     "c": "Epsilon",
+     "a": [
+      "adam epsilon"
+     ],
+     "s": 0.00311,
+     "en": "Epsilon"
+    },
+    {
+     "c": "Temperature",
+     "a": [
+      "температура"
+     ],
+     "s": 0.0117,
+     "en": "Temperature"
+    },
+    {
+     "c": "Top-k",
+     "a": [
+      "топ-k"
+     ],
+     "s": 0.00311,
+     "en": "Top-k"
+    },
+    {
+     "c": "Top-p",
+     "a": [
+      "nucleus"
+     ],
+     "s": 0.00311,
+     "en": "Top-p"
+    },
+    {
+     "c": "Context length",
+     "a": [
+      "context window",
+      "context size",
+      "длина контекста"
+     ],
+     "s": 0.00233,
+     "en": "Context length"
+    },
+    {
+     "c": "Embedding dimension",
+     "a": [
+      "embedding size",
+      "размерность эмбеддингов",
+      "размерность эмбеддинга"
+     ],
+     "s": 0.00467,
+     "en": "Embedding dimension"
+    },
+    {
+     "c": "Number of heads",
+     "a": [
+      "attention heads",
+      "число голов",
+      "количество голов"
+     ],
+     "s": 0.00311,
+     "en": "Number of heads"
+    },
+    {
+     "c": "Kernel size",
+     "a": [
+      "размер ядра",
+      "filter size"
+     ],
+     "s": 0.00467,
+     "en": "Kernel size"
+    },
+    {
+     "c": "Stride",
+     "a": [
+      "шаг свёртки",
+      "страйд"
+     ],
+     "s": 0.00467,
+     "en": "Stride"
+    },
+    {
+     "c": "Padding",
+     "a": [
+      "паддинг"
+     ],
+     "s": 0.00311,
+     "en": "Padding"
+    },
+    {
+     "c": "Pooling size",
+     "a": [
+      "pool size"
+     ],
+     "s": 0.00156,
+     "en": "Pooling size"
+    },
+    {
+     "c": "Number of filters",
+     "a": [
+      "filters",
+      "количество фильтров"
+     ],
+     "s": 0.00233,
+     "en": "Number of filters"
+    },
+    {
+     "c": "Gradient clipping",
+     "a": [
+      "clip norm",
+      "клиппинг градиента"
+     ],
+     "s": 0.00311,
+     "en": "Gradient clipping"
+    },
+    {
+     "c": "Label smoothing",
+     "a": [],
+     "s": 0.00156,
+     "en": "Label smoothing"
+    },
+    {
+     "c": "Patience",
+     "a": [
+      "early stopping patience",
+      "early stopping"
+     ],
+     "s": 0.00311,
+     "en": "Patience"
+    },
+    {
+     "c": "Random seed",
+     "a": [
+      "seed",
+      "random state",
+      "сид"
+     ],
+     "s": 0.00778,
+     "en": "Random seed"
+    },
+    {
+     "c": "Loss function",
+     "a": [
+      "функция потерь"
+     ],
+     "s": 0.00778,
+     "en": "Loss function"
+    },
+    {
+     "c": "Weight initialization",
+     "a": [
+      "initialization",
+      "инициализация весов",
+      "init"
+     ],
+     "s": 0.00389,
+     "en": "Weight initialization"
+    },
+    {
+     "c": "Perplexity",
+     "a": [
+      "перплексия",
+      "t-sne perplexity",
+      "perplexitiy",
+      "perplexityy"
+     ],
+     "s": 0.00117,
+     "en": "Perplexity"
+    },
+    {
+     "c": "Number of components",
+     "a": [
+      "n_components",
+      "количество компонент"
+     ],
+     "s": 0.00311,
+     "en": "Number of components"
+    },
+    {
+     "c": "Min child weight",
+     "a": [],
+     "s": 0.00156,
+     "en": "Min child weight"
+    },
+    {
+     "c": "Subsample",
+     "a": [
+      "subsampling"
+     ],
+     "s": 0.00311,
+     "en": "Subsample"
+    },
+    {
+     "c": "Colsample bytree",
+     "a": [],
+     "s": 0.00156,
+     "en": "Colsample bytree"
+    },
+    {
+     "c": "Discount factor",
+     "a": [
+      "discount",
+      "gamma rl"
+     ],
+     "s": 0.00311,
+     "en": "Discount factor"
+    },
+    {
+     "c": "Exploration rate",
+     "a": [
+      "epsilon greedy",
+      "exploration"
+     ],
+     "s": 0.00233,
+     "en": "Exploration rate"
+    },
+    {
+     "c": "Replay buffer size",
+     "a": [],
+     "s": 0.000778,
+     "en": "Replay buffer size"
+    },
+    {
+     "c": "Target update frequency",
+     "a": [
+      "target update frequenciy",
+      "target update frequencyy"
+     ],
+     "s": 0.000622,
+     "en": "Target update frequency"
+    },
+    {
+     "c": "Entropy coefficient",
+     "a": [
+      "entropiy coefficient",
+      "entropyy coefficient"
+     ],
+     "s": 0.000622,
+     "en": "Entropy coefficient"
+    },
+    {
+     "c": "Clip range",
+     "a": [
+      "ppo clip"
+     ],
+     "s": 0.000622,
+     "en": "Clip range"
+    },
+    {
+     "c": "GAE lambda",
+     "a": [
+      "gae"
+     ],
+     "s": 0.000467,
+     "en": "GAE lambda"
+    },
+    {
+     "c": "Number of iterations",
+     "a": [
+      "max_iter",
+      "iterations"
+     ],
+     "s": 0.00778,
+     "en": "Number of iterations"
+    },
+    {
+     "c": "Tolerance",
+     "a": [
+      "tol"
+     ],
+     "s": 0.00233,
+     "en": "Tolerance"
+    },
+    {
+     "c": "Batch norm momentum",
+     "a": [],
+     "s": 0.000778,
+     "en": "Batch norm momentum"
+    },
+    {
+     "c": "Beam width",
+     "a": [
+      "beam size",
+      "beam search width"
+     ],
+     "s": 0.00233,
+     "en": "Beam width"
+    },
+    {
+     "c": "Length penalty",
+     "a": [
+      "length penaltiy",
+      "length penaltyy"
+     ],
+     "s": 0.000622,
+     "en": "Length penalty"
+    },
+    {
+     "c": "Repetition penalty",
+     "a": [
+      "repetition penaltiy",
+      "repetition penaltyy"
+     ],
+     "s": 0.00156,
+     "en": "Repetition penalty"
+    },
+    {
+     "c": "Max tokens",
+     "a": [
+      "max length",
+      "max new tokens"
+     ],
+     "s": 0.00311,
+     "en": "Max tokens"
+    },
+    {
+     "c": "Bandwidth",
+     "a": [],
+     "s": 0.00156,
+     "en": "Bandwidth"
+    },
+    {
+     "c": "Contamination",
+     "a": [],
+     "s": 0.000622,
+     "en": "Contamination"
+    },
+    {
+     "c": "Eps",
+     "a": [
+      "dbscan eps",
+      "radius"
+     ],
+     "s": 0.00156,
+     "en": "Eps"
+    },
+    {
+     "c": "Min samples",
+     "a": [],
+     "s": 0.00233,
+     "en": "Min samples"
+    },
+    {
+     "c": "Dimension reduction components",
+     "a": [],
+     "s": 0.000389,
+     "en": "Dimension reduction components"
+    }
+   ],
+   "reject": [
+    "weights",
+    "bias",
+    "accuracy",
+    "loss",
+    "gradient",
+    "гиперпараметр",
+    "параметр",
+    "weight",
+    "hyperparameter",
+    "parameter"
+   ],
+   "golden": {
+    "c": "Perplexity",
+    "why": "эту настройку задают вручную в алгоритме t-SNE, она показывает эффективное число соседей у точки, а типичные значения лежат между 5 и 50"
+   },
+   "judgeHint": "Засчитывать гиперпараметры, которые задают до обучения: скорость обучения, размер батча, число эпох, глубина и ширина сети, регуляризация, параметры деревьев, ядер, генерации текста и обучения с подкреплением. Один гиперпараметр под разными названиями (lr и learning rate) считается одним ответом. Обучаемые параметры (веса, смещение), метрики и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "weights": "это параметры модели, которые обучаются, а не гиперпараметр",
+    "bias": "это обучаемый параметр, а не гиперпараметр",
+    "accuracy": "это метрика, а не гиперпараметр",
+    "loss": "это значение потерь, а не гиперпараметр",
+    "gradient": "это вычисляемая величина, а не гиперпараметр",
+    "гиперпараметр": "нужно назвать конкретный",
+    "параметр": "нужно назвать конкретный гиперпараметр"
+   },
+   "en": {
+    "text": "Name a hyperparameter of a machine learning model",
+    "note": "Like learning rate",
+    "hint": "Count hyperparameters that are set before training: learning rate, batch size, number of epochs, network depth and width, regularization, parameters of trees, kernels, text generation and reinforcement learning. One hyperparameter under several names (lr and learning rate) is one answer. Learned parameters (weights, bias), metrics and general words do not count. Russian and English names count the same.",
+    "golden": "this setting is chosen by hand in the t-SNE algorithm, it reflects the effective number of neighbours of a point, and typical values lie between 5 and 50",
+    "rejectWhy": {
+     "weight": "learned model parameters, not a hyperparameter",
+     "bias": "a learned parameter, not a hyperparameter",
+     "accuracy": "a metric, not a hyperparameter",
+     "loss": "a loss value, not a hyperparameter",
+     "gradient": "a computed value, not a hyperparameter",
+     "hyperparameter": "name a specific one",
+     "parameter": "name a specific hyperparameter"
+    }
+   }
+  },
+  {
+   "id": "i16r4",
+   "text": "Назовите термин из A/B-тестирования или проверки гипотез",
+   "note": "Как p-value; не название критерия",
+   "strip": [
+    "термин",
+    "понятие",
+    "term",
+    "concept",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "p-value",
+     "a": [
+      "pvalue",
+      "п-значение",
+      "пи-значение",
+      "p-значение",
+      "пи value"
+     ],
+     "s": 0.25,
+     "en": "p-value"
+    },
+    {
+     "c": "Statistical significance",
+     "a": [
+      "significance",
+      "значимость",
+      "статистическая значимость",
+      "статзначимость"
+     ],
+     "s": 0.0741,
+     "en": "Statistical significance"
+    },
+    {
+     "c": "Confidence interval",
+     "a": [
+      "ci",
+      "доверительный интервал"
+     ],
+     "s": 0.0618,
+     "en": "Confidence interval"
+    },
+    {
+     "c": "Null hypothesis",
+     "a": [
+      "h0",
+      "нулевая гипотеза",
+      "h_0"
+     ],
+     "s": 0.0494,
+     "en": "Null hypothesis"
+    },
+    {
+     "c": "Alternative hypothesis",
+     "a": [
+      "h1",
+      "альтернативная гипотеза",
+      "h_1"
+     ],
+     "s": 0.0247,
+     "en": "Alternative hypothesis"
+    },
+    {
+     "c": "Type I error",
+     "a": [
+      "type 1 error",
+      "ошибка первого рода",
+      "false positive",
+      "ложноположительный"
+     ],
+     "s": 0.0247,
+     "en": "Type I error"
+    },
+    {
+     "c": "Type II error",
+     "a": [
+      "type 2 error",
+      "ошибка второго рода",
+      "false negative",
+      "ложноотрицательный"
+     ],
+     "s": 0.0216,
+     "en": "Type II error"
+    },
+    {
+     "c": "Statistical power",
+     "a": [
+      "power",
+      "мощность",
+      "статистическая мощность",
+      "мощность теста"
+     ],
+     "s": 0.0309,
+     "en": "Statistical power"
+    },
+    {
+     "c": "Sample size",
+     "a": [
+      "размер выборки",
+      "объем выборки"
+     ],
+     "s": 0.0309,
+     "en": "Sample size"
+    },
+    {
+     "c": "Effect size",
+     "a": [
+      "размер эффекта",
+      "cohen's d"
+     ],
+     "s": 0.0185,
+     "en": "Effect size"
+    },
+    {
+     "c": "Minimum detectable effect",
+     "a": [
+      "mde",
+      "минимальный детектируемый эффект",
+      "минимально детектируемый эффект"
+     ],
+     "s": 0.0185,
+     "en": "Minimum detectable effect"
+    },
+    {
+     "c": "Control group",
+     "a": [
+      "контрольная группа",
+      "control"
+     ],
+     "s": 0.0247,
+     "en": "Control group"
+    },
+    {
+     "c": "Treatment group",
+     "a": [
+      "тестовая группа",
+      "test group",
+      "treatment",
+      "variant group"
+     ],
+     "s": 0.0185,
+     "en": "Treatment group"
+    },
+    {
+     "c": "Conversion rate",
+     "a": [
+      "cr",
+      "конверсия",
+      "conversion"
+     ],
+     "s": 0.0247,
+     "en": "Conversion rate"
+    },
+    {
+     "c": "Significance level",
+     "a": [
+      "alpha",
+      "альфа",
+      "уровень значимости"
+     ],
+     "s": 0.0247,
+     "en": "Significance level"
+    },
+    {
+     "c": "Confidence level",
+     "a": [
+      "уровень доверия"
+     ],
+     "s": 0.00741,
+     "en": "Confidence level"
+    },
+    {
+     "c": "Standard deviation",
+     "a": [
+      "std",
+      "стандартное отклонение"
+     ],
+     "s": 0.0124,
+     "en": "Standard deviation"
+    },
+    {
+     "c": "Variance",
+     "a": [
+      "дисперсия"
+     ],
+     "s": 0.00926,
+     "en": "Variance"
+    },
+    {
+     "c": "Standard error",
+     "a": [
+      "se",
+      "стандартная ошибка"
+     ],
+     "s": 0.0124,
+     "en": "Standard error"
+    },
+    {
+     "c": "Randomization",
+     "a": [
+      "рандомизация"
+     ],
+     "s": 0.00926,
+     "en": "Randomization"
+    },
+    {
+     "c": "Bonferroni correction",
+     "a": [
+      "bonferroni",
+      "поправка бонферрони",
+      "бонферрони"
+     ],
+     "s": 0.00741,
+     "en": "Bonferroni correction"
+    },
+    {
+     "c": "Multiple comparisons problem",
+     "a": [
+      "multiple testing",
+      "multiple comparisons",
+      "множественные сравнения",
+      "множественная проверка гипотез"
+     ],
+     "s": 0.00741,
+     "en": "Multiple comparisons problem"
+    },
+    {
+     "c": "False discovery rate",
+     "a": [
+      "fdr",
+      "false discoveriy rate",
+      "false discoveryy rate"
+     ],
+     "s": 0.00371,
+     "en": "False discovery rate"
+    },
+    {
+     "c": "Peeking",
+     "a": [
+      "peeking problem",
+      "подглядывание"
+     ],
+     "s": 0.00247,
+     "en": "Peeking"
+    },
+    {
+     "c": "Novelty effect",
+     "a": [
+      "эффект новизны",
+      "noveltiy effect",
+      "noveltyy effect"
+     ],
+     "s": 0.00309,
+     "en": "Novelty effect"
+    },
+    {
+     "c": "Sample ratio mismatch",
+     "a": [
+      "srm"
+     ],
+     "s": 0.00247,
+     "en": "Sample ratio mismatch"
+    },
+    {
+     "c": "A/A test",
+     "a": [
+      "a a test",
+      "аа тест"
+     ],
+     "s": 0.00618,
+     "en": "A/A test"
+    },
+    {
+     "c": "Lift",
+     "a": [
+      "аплифт"
+     ],
+     "s": 0.00618,
+     "en": "Lift"
+    },
+    {
+     "c": "CUPED",
+     "a": [
+      "купед"
+     ],
+     "s": 0.00371,
+     "en": "CUPED"
+    },
+    {
+     "c": "Uplift",
+     "a": [
+      "uplift modeling"
+     ],
+     "s": 0.00247,
+     "en": "Uplift"
+    },
+    {
+     "c": "Stratification",
+     "a": [
+      "стратификация"
+     ],
+     "s": 0.00247,
+     "en": "Stratification"
+    },
+    {
+     "c": "Bootstrap",
+     "a": [
+      "бутстрэп",
+      "бутстрап"
+     ],
+     "s": 0.00371,
+     "en": "Bootstrap"
+    },
+    {
+     "c": "Z-score",
+     "a": [
+      "z-значение"
+     ],
+     "s": 0.00371,
+     "en": "Z-score"
+    },
+    {
+     "c": "Degrees of freedom",
+     "a": [
+      "df",
+      "степени свободы"
+     ],
+     "s": 0.00247,
+     "en": "Degrees of freedom"
+    },
+    {
+     "c": "One-tailed test",
+     "a": [
+      "one-sided",
+      "односторонний"
+     ],
+     "s": 0.00247,
+     "en": "One-tailed test"
+    },
+    {
+     "c": "Two-tailed test",
+     "a": [
+      "two-sided",
+      "двусторонний"
+     ],
+     "s": 0.00247,
+     "en": "Two-tailed test"
+    },
+    {
+     "c": "Prior",
+     "a": [
+      "априорное распределение",
+      "prior distribution"
+     ],
+     "s": 0.00124,
+     "en": "Prior"
+    },
+    {
+     "c": "Posterior",
+     "a": [
+      "апостериорное распределение",
+      "posterior distribution"
+     ],
+     "s": 0.00124,
+     "en": "Posterior"
+    },
+    {
+     "c": "Credible interval",
+     "a": [],
+     "s": 0.00124,
+     "en": "Credible interval"
+    },
+    {
+     "c": "Bayes factor",
+     "a": [
+      "baes factor"
+     ],
+     "s": 0.000618,
+     "en": "Bayes factor"
+    },
+    {
+     "c": "Expected loss",
+     "a": [],
+     "s": 0.000494,
+     "en": "Expected loss"
+    },
+    {
+     "c": "Sequential testing",
+     "a": [],
+     "s": 0.00247,
+     "en": "Sequential testing"
+    },
+    {
+     "c": "Multi-armed bandit",
+     "a": [
+      "mab",
+      "бандит",
+      "многорукий бандит"
+     ],
+     "s": 0.00247,
+     "en": "Multi-armed bandit"
+    },
+    {
+     "c": "Holdout group",
+     "a": [
+      "holdout",
+      "hold-out"
+     ],
+     "s": 0.00185,
+     "en": "Holdout group"
+    },
+    {
+     "c": "Guardrail metric",
+     "a": [
+      "guardrail",
+      "guardrail metrics"
+     ],
+     "s": 0.00185,
+     "en": "Guardrail metric"
+    },
+    {
+     "c": "North star metric",
+     "a": [
+      "north star"
+     ],
+     "s": 0.00124,
+     "en": "North star metric"
+    },
+    {
+     "c": "Primary metric",
+     "a": [
+      "основная метрика",
+      "primariy metric",
+      "primaryy metric"
+     ],
+     "s": 0.00247,
+     "en": "Primary metric"
+    },
+    {
+     "c": "Hypothesis",
+     "a": [
+      "гипотеза"
+     ],
+     "s": 0.0185,
+     "en": "Hypothesis"
+    },
+    {
+     "c": "Variant",
+     "a": [
+      "вариант"
+     ],
+     "s": 0.0124,
+     "en": "Variant"
+    },
+    {
+     "c": "Baseline",
+     "a": [],
+     "s": 0.00741,
+     "en": "Baseline"
+    },
+    {
+     "c": "Test duration",
+     "a": [
+      "длительность теста"
+     ],
+     "s": 0.00309,
+     "en": "Test duration"
+    },
+    {
+     "c": "Traffic split",
+     "a": [
+      "split",
+      "сплит"
+     ],
+     "s": 0.00247,
+     "en": "Traffic split"
+    },
+    {
+     "c": "Interaction effect",
+     "a": [],
+     "s": 0.000618,
+     "en": "Interaction effect"
+    },
+    {
+     "c": "Simpson's paradox",
+     "a": [
+      "simpson paradox",
+      "парадокс симпсона"
+     ],
+     "s": 0.00124,
+     "en": "Simpson's paradox"
+    },
+    {
+     "c": "Winner's curse",
+     "a": [],
+     "s": 0.000618,
+     "en": "Winner's curse"
+    },
+    {
+     "c": "Regression to the mean",
+     "a": [
+      "регрессия к среднему"
+     ],
+     "s": 0.00124,
+     "en": "Regression to the mean"
+    },
+    {
+     "c": "Heterogeneous treatment effect",
+     "a": [
+      "hte"
+     ],
+     "s": 0.000741,
+     "en": "Heterogeneous treatment effect"
+    },
+    {
+     "c": "Delta method",
+     "a": [
+      "дельта-метод",
+      "delta-метод"
+     ],
+     "s": 0.000618,
+     "en": "Delta method"
+    },
+    {
+     "c": "Pooled variance",
+     "a": [],
+     "s": 0.000494,
+     "en": "Pooled variance"
+    },
+    {
+     "c": "Critical value",
+     "a": [
+      "критическое значение"
+     ],
+     "s": 0.00371,
+     "en": "Critical value"
+    },
+    {
+     "c": "Rejection region",
+     "a": [
+      "critical region",
+      "критическая область"
+     ],
+     "s": 0.00124,
+     "en": "Rejection region"
+    },
+    {
+     "c": "Test statistic",
+     "a": [
+      "статистика критерия"
+     ],
+     "s": 0.00309,
+     "en": "Test statistic"
+    },
+    {
+     "c": "P-hacking",
+     "a": [
+      "p-хакинг"
+     ],
+     "s": 0.00618,
+     "en": "P-hacking"
+    },
+    {
+     "c": "HARKing",
+     "a": [],
+     "s": 0.000494,
+     "en": "HARKing"
+    },
+    {
+     "c": "Family-wise error rate",
+     "a": [
+      "fwer",
+      "familiy-wise error rate",
+      "familyy-wise error rate"
+     ],
+     "s": 0.00185,
+     "en": "Family-wise error rate"
+    },
+    {
+     "c": "Holm-Bonferroni",
+     "a": [
+      "holm"
+     ],
+     "s": 0.000741,
+     "en": "Holm-Bonferroni"
+    },
+    {
+     "c": "Benjamini-Hochberg",
+     "a": [
+      "бенджамини-хохберг"
+     ],
+     "s": 0.00185,
+     "en": "Benjamini-Hochberg"
+    },
+    {
+     "c": "Sidak correction",
+     "a": [
+      "šidák correction"
+     ],
+     "s": 0.000371,
+     "en": "Sidak correction"
+    },
+    {
+     "c": "Intention to treat",
+     "a": [
+      "itt"
+     ],
+     "s": 0.000494,
+     "en": "Intention to treat"
+    },
+    {
+     "c": "Randomization unit",
+     "a": [],
+     "s": 0.000618,
+     "en": "Randomization unit"
+    },
+    {
+     "c": "SUTVA",
+     "a": [],
+     "s": 0.000371,
+     "en": "SUTVA"
+    },
+    {
+     "c": "Network effects",
+     "a": [
+      "interference"
+     ],
+     "s": 0.000618,
+     "en": "Network effects"
+    },
+    {
+     "c": "Cannibalization",
+     "a": [
+      "каннибализация"
+     ],
+     "s": 0.000494,
+     "en": "Cannibalization"
+    },
+    {
+     "c": "Ramp-up",
+     "a": [],
+     "s": 0.000494,
+     "en": "Ramp-up"
+    }
+   ],
+   "reject": [
+    "t-test",
+    "chi-square",
+    "anova",
+    "mann-whitney",
+    "z-test",
+    "kolmogorov-smirnov",
+    "a/b test",
+    "термин",
+    "term"
+   ],
+   "golden": {
+    "c": "Simpson's paradox",
+    "why": "эффект впервые описал Эдвард Симпсон в 1951 году, но похожее замечали ещё Карл Пирсон в 1899-м и Юдни Юл в 1903-м: тренд в группах может исчезнуть или развернуться в сумме"
+   },
+   "judgeHint": "Засчитывать термины из A/B-тестирования и статистической проверки гипотез (p-value, доверительный интервал, мощность, MDE, CUPED, поправка Бонферрони). Названия самих критериев (t-тест, хи-квадрат, ANOVA), сам A/B-тест и общие слова не засчитывать. Термины на русском и английском засчитываются одинаково. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "t-test": "это название критерия, а не термин",
+    "chi-square": "это название критерия, а не термин",
+    "anova": "это название метода, а не термин",
+    "mann-whitney": "это название критерия, а не термин",
+    "z-test": "это название критерия, а не термин",
+    "kolmogorov-smirnov": "это название критерия, а не термин",
+    "a/b test": "это сам метод, а не термин из него",
+    "термин": "нужно назвать конкретный термин"
+   },
+   "en": {
+    "text": "Name a term from A/B testing or hypothesis testing",
+    "note": "Like p-value; not a test name",
+    "hint": "Count terms from A/B testing and statistical hypothesis testing (p-value, confidence interval, power, MDE, CUPED, Bonferroni correction). Names of the tests themselves (t-test, chi-square, ANOVA), the A/B test itself and general words do not count. Terms in Russian and English count the same. Russian and English names count the same.",
+    "golden": "Edward Simpson first described the effect in 1951, but Karl Pearson in 1899 and Udny Yule in 1903 had noticed similar effects: a trend inside groups can vanish or reverse in the total",
+    "rejectWhy": {
+     "t test": "the name of a test, not a term",
+     "chi square": "the name of a test, not a term",
+     "anova": "the name of a method, not a term",
+     "mann whitney": "the name of a test, not a term",
+     "z test": "the name of a test, not a term",
+     "kolmogorov smirnov": "the name of a test, not a term",
+     "ab test": "the method itself, not a term from it",
+     "term": "name a specific term"
+    }
+   }
+  },
+  {
+   "id": "i16r5",
+   "text": "Назовите свойство CSS",
+   "note": "Как color или margin",
+   "strip": [
+    "свойство",
+    "css",
+    "свойство css",
+    "property",
+    "css property",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "color",
+     "a": [
+      "цвет"
+     ],
+     "s": 0.2,
+     "en": "color"
+    },
+    {
+     "c": "margin",
+     "a": [
+      "маржин",
+      "внешний отступ",
+      "внешние отступы"
+     ],
+     "s": 0.0776,
+     "en": "margin"
+    },
+    {
+     "c": "padding",
+     "a": [
+      "паддинг",
+      "внутренний отступ",
+      "внутренние отступы"
+     ],
+     "s": 0.0639,
+     "en": "padding"
+    },
+    {
+     "c": "display",
+     "a": [
+      "дисплей"
+     ],
+     "s": 0.0457,
+     "en": "display"
+    },
+    {
+     "c": "background",
+     "a": [
+      "фон",
+      "бэкграунд"
+     ],
+     "s": 0.0365,
+     "en": "background"
+    },
+    {
+     "c": "width",
+     "a": [
+      "ширина"
+     ],
+     "s": 0.032,
+     "en": "width"
+    },
+    {
+     "c": "height",
+     "a": [
+      "высота"
+     ],
+     "s": 0.0274,
+     "en": "height"
+    },
+    {
+     "c": "font-size",
+     "a": [
+      "размер шрифта"
+     ],
+     "s": 0.0274,
+     "en": "font-size"
+    },
+    {
+     "c": "border",
+     "a": [
+      "бордер",
+      "рамка"
+     ],
+     "s": 0.0274,
+     "en": "border"
+    },
+    {
+     "c": "position",
+     "a": [
+      "позиция"
+     ],
+     "s": 0.0228,
+     "en": "position"
+    },
+    {
+     "c": "flex",
+     "a": [
+      "флекс"
+     ],
+     "s": 0.0183,
+     "en": "flex"
+    },
+    {
+     "c": "float",
+     "a": [
+      "флоат"
+     ],
+     "s": 0.0183,
+     "en": "float"
+    },
+    {
+     "c": "font-family",
+     "a": [
+      "шрифт",
+      "font-familiy",
+      "font-familyy"
+     ],
+     "s": 0.0137,
+     "en": "font-family"
+    },
+    {
+     "c": "text-align",
+     "a": [
+      "выравнивание текста"
+     ],
+     "s": 0.0183,
+     "en": "text-align"
+    },
+    {
+     "c": "z-index",
+     "a": [
+      "зэд индекс"
+     ],
+     "s": 0.0137,
+     "en": "z-index"
+    },
+    {
+     "c": "opacity",
+     "a": [
+      "прозрачность",
+      "опасити",
+      "opacitiy",
+      "opacityy"
+     ],
+     "s": 0.0114,
+     "en": "opacity"
+    },
+    {
+     "c": "overflow",
+     "a": [
+      "оверфлоу"
+     ],
+     "s": 0.0114,
+     "en": "overflow"
+    },
+    {
+     "c": "grid",
+     "a": [
+      "грид"
+     ],
+     "s": 0.0114,
+     "en": "grid"
+    },
+    {
+     "c": "transform",
+     "a": [
+      "трансформ"
+     ],
+     "s": 0.00913,
+     "en": "transform"
+    },
+    {
+     "c": "transition",
+     "a": [
+      "транзишн",
+      "переход"
+     ],
+     "s": 0.00913,
+     "en": "transition"
+    },
+    {
+     "c": "cursor",
+     "a": [
+      "курсор"
+     ],
+     "s": 0.00685,
+     "en": "cursor"
+    },
+    {
+     "c": "background-color",
+     "a": [
+      "цвет фона"
+     ],
+     "s": 0.0183,
+     "en": "background-color"
+    },
+    {
+     "c": "font-weight",
+     "a": [],
+     "s": 0.00913,
+     "en": "font-weight"
+    },
+    {
+     "c": "line-height",
+     "a": [
+      "межстрочный интервал"
+     ],
+     "s": 0.00685,
+     "en": "line-height"
+    },
+    {
+     "c": "box-shadow",
+     "a": [
+      "тень"
+     ],
+     "s": 0.00913,
+     "en": "box-shadow"
+    },
+    {
+     "c": "border-radius",
+     "a": [
+      "скругление"
+     ],
+     "s": 0.0114,
+     "en": "border-radius"
+    },
+    {
+     "c": "animation",
+     "a": [
+      "анимация"
+     ],
+     "s": 0.00548,
+     "en": "animation"
+    },
+    {
+     "c": "content",
+     "a": [],
+     "s": 0.00274,
+     "en": "content"
+    },
+    {
+     "c": "visibility",
+     "a": [
+      "visibilitiy",
+      "visibilityy"
+     ],
+     "s": 0.00457,
+     "en": "visibility"
+    },
+    {
+     "c": "justify-content",
+     "a": [
+      "justifiy-content",
+      "justifyy-content"
+     ],
+     "s": 0.00548,
+     "en": "justify-content"
+    },
+    {
+     "c": "align-items",
+     "a": [],
+     "s": 0.00548,
+     "en": "align-items"
+    },
+    {
+     "c": "flex-direction",
+     "a": [],
+     "s": 0.00457,
+     "en": "flex-direction"
+    },
+    {
+     "c": "gap",
+     "a": [],
+     "s": 0.00365,
+     "en": "gap"
+    },
+    {
+     "c": "top",
+     "a": [],
+     "s": 0.00365,
+     "en": "top"
+    },
+    {
+     "c": "left",
+     "a": [],
+     "s": 0.00365,
+     "en": "left"
+    },
+    {
+     "c": "right",
+     "a": [],
+     "s": 0.00274,
+     "en": "right"
+    },
+    {
+     "c": "bottom",
+     "a": [],
+     "s": 0.00274,
+     "en": "bottom"
+    },
+    {
+     "c": "max-width",
+     "a": [],
+     "s": 0.00457,
+     "en": "max-width"
+    },
+    {
+     "c": "min-height",
+     "a": [],
+     "s": 0.00365,
+     "en": "min-height"
+    },
+    {
+     "c": "box-sizing",
+     "a": [],
+     "s": 0.00457,
+     "en": "box-sizing"
+    },
+    {
+     "c": "text-decoration",
+     "a": [],
+     "s": 0.00457,
+     "en": "text-decoration"
+    },
+    {
+     "c": "letter-spacing",
+     "a": [],
+     "s": 0.00274,
+     "en": "letter-spacing"
+    },
+    {
+     "c": "white-space",
+     "a": [],
+     "s": 0.00228,
+     "en": "white-space"
+    },
+    {
+     "c": "word-break",
+     "a": [],
+     "s": 0.00183,
+     "en": "word-break"
+    },
+    {
+     "c": "text-transform",
+     "a": [],
+     "s": 0.00274,
+     "en": "text-transform"
+    },
+    {
+     "c": "list-style",
+     "a": [],
+     "s": 0.00274,
+     "en": "list-style"
+    },
+    {
+     "c": "outline",
+     "a": [],
+     "s": 0.00228,
+     "en": "outline"
+    },
+    {
+     "c": "filter",
+     "a": [],
+     "s": 0.00274,
+     "en": "filter"
+    },
+    {
+     "c": "backdrop-filter",
+     "a": [],
+     "s": 0.00183,
+     "en": "backdrop-filter"
+    },
+    {
+     "c": "clip-path",
+     "a": [],
+     "s": 0.00183,
+     "en": "clip-path"
+    },
+    {
+     "c": "mix-blend-mode",
+     "a": [],
+     "s": 0.00137,
+     "en": "mix-blend-mode"
+    },
+    {
+     "c": "object-fit",
+     "a": [],
+     "s": 0.00228,
+     "en": "object-fit"
+    },
+    {
+     "c": "aspect-ratio",
+     "a": [],
+     "s": 0.00183,
+     "en": "aspect-ratio"
+    },
+    {
+     "c": "pointer-events",
+     "a": [],
+     "s": 0.00183,
+     "en": "pointer-events"
+    },
+    {
+     "c": "user-select",
+     "a": [],
+     "s": 0.00137,
+     "en": "user-select"
+    },
+    {
+     "c": "resize",
+     "a": [],
+     "s": 0.000913,
+     "en": "resize"
+    },
+    {
+     "c": "appearance",
+     "a": [],
+     "s": 0.000913,
+     "en": "appearance"
+    },
+    {
+     "c": "will-change",
+     "a": [],
+     "s": 0.000913,
+     "en": "will-change"
+    },
+    {
+     "c": "scroll-behavior",
+     "a": [],
+     "s": 0.00137,
+     "en": "scroll-behavior"
+    },
+    {
+     "c": "scroll-snap-type",
+     "a": [],
+     "s": 0.000548,
+     "en": "scroll-snap-type"
+    },
+    {
+     "c": "grid-template-columns",
+     "a": [],
+     "s": 0.00365,
+     "en": "grid-template-columns"
+    },
+    {
+     "c": "grid-area",
+     "a": [],
+     "s": 0.00137,
+     "en": "grid-area"
+    },
+    {
+     "c": "order",
+     "a": [],
+     "s": 0.00137,
+     "en": "order"
+    },
+    {
+     "c": "flex-wrap",
+     "a": [],
+     "s": 0.00183,
+     "en": "flex-wrap"
+    },
+    {
+     "c": "flex-grow",
+     "a": [],
+     "s": 0.00183,
+     "en": "flex-grow"
+    },
+    {
+     "c": "flex-shrink",
+     "a": [],
+     "s": 0.000685,
+     "en": "flex-shrink"
+    },
+    {
+     "c": "flex-basis",
+     "a": [],
+     "s": 0.000913,
+     "en": "flex-basis"
+    },
+    {
+     "c": "align-self",
+     "a": [],
+     "s": 0.000913,
+     "en": "align-self"
+    },
+    {
+     "c": "place-items",
+     "a": [],
+     "s": 0.000685,
+     "en": "place-items"
+    },
+    {
+     "c": "writing-mode",
+     "a": [],
+     "s": 0.000548,
+     "en": "writing-mode"
+    },
+    {
+     "c": "direction",
+     "a": [],
+     "s": 0.000913,
+     "en": "direction"
+    },
+    {
+     "c": "unicode-bidi",
+     "a": [],
+     "s": 0.000274,
+     "en": "unicode-bidi"
+    },
+    {
+     "c": "text-shadow",
+     "a": [],
+     "s": 0.00365,
+     "en": "text-shadow"
+    },
+    {
+     "c": "text-overflow",
+     "a": [],
+     "s": 0.00228,
+     "en": "text-overflow"
+    },
+    {
+     "c": "text-indent",
+     "a": [],
+     "s": 0.000913,
+     "en": "text-indent"
+    },
+    {
+     "c": "vertical-align",
+     "a": [],
+     "s": 0.00365,
+     "en": "vertical-align"
+    },
+    {
+     "c": "border-collapse",
+     "a": [],
+     "s": 0.000913,
+     "en": "border-collapse"
+    },
+    {
+     "c": "caption-side",
+     "a": [],
+     "s": 0.000228,
+     "en": "caption-side"
+    },
+    {
+     "c": "table-layout",
+     "a": [
+      "table-laeut"
+     ],
+     "s": 0.000457,
+     "en": "table-layout"
+    },
+    {
+     "c": "empty-cells",
+     "a": [
+      "emptiy-cells",
+      "emptyy-cells"
+     ],
+     "s": 0.000228,
+     "en": "empty-cells"
+    },
+    {
+     "c": "quotes",
+     "a": [],
+     "s": 0.000365,
+     "en": "quotes"
+    },
+    {
+     "c": "counter-increment",
+     "a": [],
+     "s": 0.000457,
+     "en": "counter-increment"
+    },
+    {
+     "c": "counter-reset",
+     "a": [],
+     "s": 0.000457,
+     "en": "counter-reset"
+    },
+    {
+     "c": "orphans",
+     "a": [],
+     "s": 0.000274,
+     "en": "orphans"
+    },
+    {
+     "c": "widows",
+     "a": [],
+     "s": 0.000274,
+     "en": "widows"
+    },
+    {
+     "c": "page-break-after",
+     "a": [],
+     "s": 0.000365,
+     "en": "page-break-after"
+    },
+    {
+     "c": "azimuth",
+     "a": [],
+     "s": 0.000183,
+     "en": "azimuth"
+    },
+    {
+     "c": "speak",
+     "a": [],
+     "s": 0.000183,
+     "en": "speak"
+    },
+    {
+     "c": "zoom",
+     "a": [
+      "зум"
+     ],
+     "s": 0.000913,
+     "en": "zoom"
+    },
+    {
+     "c": "font-variant",
+     "a": [],
+     "s": 0.000548,
+     "en": "font-variant"
+    },
+    {
+     "c": "font-style",
+     "a": [],
+     "s": 0.00457,
+     "en": "font-style"
+    },
+    {
+     "c": "font-stretch",
+     "a": [],
+     "s": 0.000548,
+     "en": "font-stretch"
+    },
+    {
+     "c": "caret-color",
+     "a": [],
+     "s": 0.000913,
+     "en": "caret-color"
+    },
+    {
+     "c": "accent-color",
+     "a": [],
+     "s": 0.000685,
+     "en": "accent-color"
+    },
+    {
+     "c": "tab-size",
+     "a": [],
+     "s": 0.000365,
+     "en": "tab-size"
+    },
+    {
+     "c": "hyphens",
+     "a": [],
+     "s": 0.000548,
+     "en": "hyphens"
+    },
+    {
+     "c": "all",
+     "a": [],
+     "s": 0.000548,
+     "en": "all"
+    },
+    {
+     "c": "isolation",
+     "a": [],
+     "s": 0.000365,
+     "en": "isolation"
+    },
+    {
+     "c": "contain",
+     "a": [],
+     "s": 0.000365,
+     "en": "contain"
+    },
+    {
+     "c": "perspective",
+     "a": [],
+     "s": 0.00137,
+     "en": "perspective"
+    },
+    {
+     "c": "backface-visibility",
+     "a": [
+      "backface-visibilitiy",
+      "backface-visibilityy"
+     ],
+     "s": 0.000457,
+     "en": "backface-visibility"
+    },
+    {
+     "c": "inset",
+     "a": [],
+     "s": 0.000913,
+     "en": "inset"
+    },
+    {
+     "c": "margin-block",
+     "a": [],
+     "s": 0.000457,
+     "en": "margin-block"
+    },
+    {
+     "c": "overscroll-behavior",
+     "a": [],
+     "s": 0.000457,
+     "en": "overscroll-behavior"
+    },
+    {
+     "c": "touch-action",
+     "a": [],
+     "s": 0.000457,
+     "en": "touch-action"
+    },
+    {
+     "c": "clear",
+     "a": [],
+     "s": 0.00228,
+     "en": "clear"
+    }
+   ],
+   "reject": [
+    "hover",
+    "flexbox",
+    "@media",
+    "class",
+    "href",
+    "свойство",
+    "property"
+   ],
+   "golden": {
+    "c": "zoom",
+    "why": "это свойство масштабирует элемент и при этом влияет на раскладку страницы, тогда как transform: scale() не сдвигает соседние элементы"
+   },
+   "judgeHint": "Засчитывать свойства CSS, в том числе устаревшие и нестандартные (zoom, azimuth). Написание через дефис и через пробел считается одинаковым (font-size и font size). Псевдоклассы, правила (@media), атрибуты HTML, названия модулей (Flexbox) и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "hover": "это псевдокласс, а не свойство",
+    "flexbox": "это модуль раскладки, а не отдельное свойство",
+    "@media": "это правило, а не свойство",
+    "class": "это атрибут HTML, а не свойство CSS",
+    "href": "это атрибут HTML, а не свойство CSS",
+    "свойство": "нужно назвать конкретное свойство"
+   },
+   "en": {
+    "text": "Name a CSS property",
+    "note": "Like color or margin",
+    "hint": "Count CSS properties, including obsolete and non-standard ones (zoom, azimuth). Spelling with a hyphen or with a space is the same (font-size and font size). Pseudo-classes, rules (@media), HTML attributes, module names (Flexbox) and general words do not count. Russian and English names count the same.",
+    "golden": "this property scales an element and affects the page layout, whereas transform: scale() does not move other elements",
+    "rejectWhy": {
+     "hover": "a pseudo-class, not a property",
+     "flexbox": "a layout module, not a single property",
+     "media": "a rule, not a property",
+     "class": "an HTML attribute, not a CSS property",
+     "href": "an HTML attribute, not a CSS property",
+     "property": "name a specific property"
+    }
+   }
+  },
+  {
+   "id": "i16r6",
+   "text": "Назовите модель мобильного телефона, вышедшую до 2010 года",
+   "note": "Конкретная модель, как Nokia 3310",
+   "strip": [
+    "телефон",
+    "модель",
+    "мобильный телефон",
+    "phone",
+    "model",
+    "mobile phone",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Nokia 3310",
+     "a": [
+      "3310",
+      "нокиа 3310",
+      "нокия 3310"
+     ],
+     "s": 0.25,
+     "en": "Nokia 3310"
+    },
+    {
+     "c": "iPhone 2G",
+     "a": [
+      "iphone",
+      "iphone 1",
+      "iphone first generation",
+      "original iphone",
+      "первый айфон",
+      "айфон",
+      "iphone 2007"
+     ],
+     "s": 0.076,
+     "en": "iPhone 2G"
+    },
+    {
+     "c": "Nokia 1100",
+     "a": [
+      "1100",
+      "нокиа 1100",
+      "нокия 1100"
+     ],
+     "s": 0.0684,
+     "en": "Nokia 1100"
+    },
+    {
+     "c": "Motorola RAZR V3",
+     "a": [
+      "razr",
+      "v3",
+      "motorola razr",
+      "моторола razr",
+      "моторола рейзр",
+      "motorola v3",
+      "рейзр"
+     ],
+     "s": 0.0532,
+     "en": "Motorola RAZR V3"
+    },
+    {
+     "c": "Nokia N95",
+     "a": [
+      "n95",
+      "нокиа n95"
+     ],
+     "s": 0.038,
+     "en": "Nokia N95"
+    },
+    {
+     "c": "Nokia 3210",
+     "a": [
+      "3210"
+     ],
+     "s": 0.0228,
+     "en": "Nokia 3210"
+    },
+    {
+     "c": "Nokia 8210",
+     "a": [
+      "8210"
+     ],
+     "s": 0.019,
+     "en": "Nokia 8210"
+    },
+    {
+     "c": "Nokia 5110",
+     "a": [
+      "5110"
+     ],
+     "s": 0.0152,
+     "en": "Nokia 5110"
+    },
+    {
+     "c": "Nokia 6310",
+     "a": [
+      "6310",
+      "nokia 6310i",
+      "6310i"
+     ],
+     "s": 0.0152,
+     "en": "Nokia 6310"
+    },
+    {
+     "c": "Nokia 6600",
+     "a": [
+      "6600"
+     ],
+     "s": 0.0114,
+     "en": "Nokia 6600"
+    },
+    {
+     "c": "Nokia N73",
+     "a": [
+      "n73"
+     ],
+     "s": 0.0076,
+     "en": "Nokia N73"
+    },
+    {
+     "c": "Nokia N70",
+     "a": [
+      "n70"
+     ],
+     "s": 0.00608,
+     "en": "Nokia N70"
+    },
+    {
+     "c": "Nokia N-Gage",
+     "a": [
+      "ngage",
+      "n gage",
+      "nokia ngage"
+     ],
+     "s": 0.00912,
+     "en": "Nokia N-Gage"
+    },
+    {
+     "c": "Nokia 7110",
+     "a": [
+      "7110"
+     ],
+     "s": 0.00228,
+     "en": "Nokia 7110"
+    },
+    {
+     "c": "Nokia 8110",
+     "a": [
+      "8110",
+      "banana phone",
+      "банан"
+     ],
+     "s": 0.00912,
+     "en": "Nokia 8110"
+    },
+    {
+     "c": "Nokia 9000 Communicator",
+     "a": [
+      "9000",
+      "nokia communicator",
+      "nokia 9000"
+     ],
+     "s": 0.00456,
+     "en": "Nokia 9000 Communicator"
+    },
+    {
+     "c": "Nokia 2110",
+     "a": [
+      "2110"
+     ],
+     "s": 0.00152,
+     "en": "Nokia 2110"
+    },
+    {
+     "c": "Nokia 1600",
+     "a": [
+      "1600"
+     ],
+     "s": 0.0038,
+     "en": "Nokia 1600"
+    },
+    {
+     "c": "Nokia 6230",
+     "a": [
+      "6230",
+      "nokia 6230i"
+     ],
+     "s": 0.00608,
+     "en": "Nokia 6230"
+    },
+    {
+     "c": "Nokia E71",
+     "a": [
+      "e71"
+     ],
+     "s": 0.00608,
+     "en": "Nokia E71"
+    },
+    {
+     "c": "Nokia 5800 XpressMusic",
+     "a": [
+      "5800",
+      "nokia 5800"
+     ],
+     "s": 0.0076,
+     "en": "Nokia 5800 XpressMusic"
+    },
+    {
+     "c": "Nokia N900",
+     "a": [
+      "n900"
+     ],
+     "s": 0.00456,
+     "en": "Nokia N900"
+    },
+    {
+     "c": "Nokia 6100",
+     "a": [
+      "6100"
+     ],
+     "s": 0.00456,
+     "en": "Nokia 6100"
+    },
+    {
+     "c": "Nokia 7650",
+     "a": [
+      "7650"
+     ],
+     "s": 0.00152,
+     "en": "Nokia 7650"
+    },
+    {
+     "c": "Nokia 3510i",
+     "a": [
+      "3510i",
+      "3510"
+     ],
+     "s": 0.00304,
+     "en": "Nokia 3510i"
+    },
+    {
+     "c": "Nokia 3410",
+     "a": [
+      "3410"
+     ],
+     "s": 0.00304,
+     "en": "Nokia 3410"
+    },
+    {
+     "c": "Nokia 1110",
+     "a": [
+      "1110"
+     ],
+     "s": 0.00456,
+     "en": "Nokia 1110"
+    },
+    {
+     "c": "Nokia 6110",
+     "a": [
+      "6110"
+     ],
+     "s": 0.00304,
+     "en": "Nokia 6110"
+    },
+    {
+     "c": "Nokia 2600",
+     "a": [
+      "2600"
+     ],
+     "s": 0.00228,
+     "en": "Nokia 2600"
+    },
+    {
+     "c": "Nokia 1011",
+     "a": [
+      "1011"
+     ],
+     "s": 0.00076,
+     "en": "Nokia 1011"
+    },
+    {
+     "c": "Nokia 6300",
+     "a": [
+      "6300"
+     ],
+     "s": 0.00456,
+     "en": "Nokia 6300"
+    },
+    {
+     "c": "Nokia 8800",
+     "a": [
+      "8800"
+     ],
+     "s": 0.00228,
+     "en": "Nokia 8800"
+    },
+    {
+     "c": "Nokia 6500 Classic",
+     "a": [
+      "6500"
+     ],
+     "s": 0.00228,
+     "en": "Nokia 6500 Classic"
+    },
+    {
+     "c": "Nokia N97",
+     "a": [
+      "n97"
+     ],
+     "s": 0.00304,
+     "en": "Nokia N97"
+    },
+    {
+     "c": "Nokia N96",
+     "a": [
+      "n96"
+     ],
+     "s": 0.00228,
+     "en": "Nokia N96"
+    },
+    {
+     "c": "Nokia 5310 XpressMusic",
+     "a": [
+      "5310"
+     ],
+     "s": 0.00304,
+     "en": "Nokia 5310 XpressMusic"
+    },
+    {
+     "c": "Nokia 6280",
+     "a": [
+      "6280"
+     ],
+     "s": 0.00152,
+     "en": "Nokia 6280"
+    },
+    {
+     "c": "Nokia 7210",
+     "a": [
+      "7210"
+     ],
+     "s": 0.00152,
+     "en": "Nokia 7210"
+    },
+    {
+     "c": "Nokia 9210 Communicator",
+     "a": [
+      "9210"
+     ],
+     "s": 0.00152,
+     "en": "Nokia 9210 Communicator"
+    },
+    {
+     "c": "iPhone 3G",
+     "a": [
+      "iphone 3"
+     ],
+     "s": 0.0304,
+     "en": "iPhone 3G"
+    },
+    {
+     "c": "iPhone 3GS",
+     "a": [
+      "3gs",
+      "iphone 3 gs"
+     ],
+     "s": 0.0228,
+     "en": "iPhone 3GS"
+    },
+    {
+     "c": "Siemens S65",
+     "a": [
+      "s65"
+     ],
+     "s": 0.0076,
+     "en": "Siemens S65"
+    },
+    {
+     "c": "Siemens C35",
+     "a": [
+      "c35"
+     ],
+     "s": 0.00228,
+     "en": "Siemens C35"
+    },
+    {
+     "c": "Siemens A52",
+     "a": [
+      "a52"
+     ],
+     "s": 0.00228,
+     "en": "Siemens A52"
+    },
+    {
+     "c": "Siemens ME45",
+     "a": [
+      "me45"
+     ],
+     "s": 0.00152,
+     "en": "Siemens ME45"
+    },
+    {
+     "c": "Siemens S10",
+     "a": [
+      "s10"
+     ],
+     "s": 0.000608,
+     "en": "Siemens S10"
+    },
+    {
+     "c": "Siemens SL45",
+     "a": [
+      "sl45"
+     ],
+     "s": 0.00076,
+     "en": "Siemens SL45"
+    },
+    {
+     "c": "Sony Ericsson K750i",
+     "a": [
+      "k750i",
+      "k750",
+      "soniy ericsson k750i",
+      "sonyy ericsson k750i"
+     ],
+     "s": 0.0152,
+     "en": "Sony Ericsson K750i"
+    },
+    {
+     "c": "Sony Ericsson W800i",
+     "a": [
+      "w800i",
+      "w800",
+      "soniy ericsson w800i",
+      "sonyy ericsson w800i"
+     ],
+     "s": 0.0114,
+     "en": "Sony Ericsson W800i"
+    },
+    {
+     "c": "Sony Ericsson T610",
+     "a": [
+      "t610",
+      "soniy ericsson t610",
+      "sonyy ericsson t610"
+     ],
+     "s": 0.00304,
+     "en": "Sony Ericsson T610"
+    },
+    {
+     "c": "Sony Ericsson T68i",
+     "a": [
+      "t68i",
+      "t68",
+      "soniy ericsson t68i",
+      "sonyy ericsson t68i"
+     ],
+     "s": 0.00304,
+     "en": "Sony Ericsson T68i"
+    },
+    {
+     "c": "Sony Ericsson K800i",
+     "a": [
+      "k800i",
+      "k800",
+      "soniy ericsson k800i",
+      "sonyy ericsson k800i"
+     ],
+     "s": 0.0076,
+     "en": "Sony Ericsson K800i"
+    },
+    {
+     "c": "Sony Ericsson W810i",
+     "a": [
+      "w810i",
+      "w810",
+      "soniy ericsson w810i",
+      "sonyy ericsson w810i"
+     ],
+     "s": 0.0038,
+     "en": "Sony Ericsson W810i"
+    },
+    {
+     "c": "Sony Ericsson P990i",
+     "a": [
+      "p990i",
+      "p990",
+      "soniy ericsson p990i",
+      "sonyy ericsson p990i"
+     ],
+     "s": 0.00228,
+     "en": "Sony Ericsson P990i"
+    },
+    {
+     "c": "Sony Ericsson P910i",
+     "a": [
+      "p910i",
+      "p910",
+      "soniy ericsson p910i",
+      "sonyy ericsson p910i"
+     ],
+     "s": 0.00228,
+     "en": "Sony Ericsson P910i"
+    },
+    {
+     "c": "Sony Ericsson T630",
+     "a": [
+      "t630",
+      "soniy ericsson t630",
+      "sonyy ericsson t630"
+     ],
+     "s": 0.00114,
+     "en": "Sony Ericsson T630"
+    },
+    {
+     "c": "Sony Ericsson T39",
+     "a": [
+      "t39",
+      "soniy ericsson t39",
+      "sonyy ericsson t39"
+     ],
+     "s": 0.000608,
+     "en": "Sony Ericsson T39"
+    },
+    {
+     "c": "Sony Ericsson Xperia X1",
+     "a": [
+      "xperia x1",
+      "soniy ericsson xperia x1",
+      "sonyy ericsson xperia x1"
+     ],
+     "s": 0.00228,
+     "en": "Sony Ericsson Xperia X1"
+    },
+    {
+     "c": "Motorola DynaTAC 8000X",
+     "a": [
+      "dynatac",
+      "motorola dynatac",
+      "dynatac 8000x",
+      "кирпич"
+     ],
+     "s": 0.0152,
+     "en": "Motorola DynaTAC 8000X"
+    },
+    {
+     "c": "Motorola StarTAC",
+     "a": [
+      "startac",
+      "стартак"
+     ],
+     "s": 0.0114,
+     "en": "Motorola StarTAC"
+    },
+    {
+     "c": "Motorola MicroTAC",
+     "a": [
+      "microtac"
+     ],
+     "s": 0.00228,
+     "en": "Motorola MicroTAC"
+    },
+    {
+     "c": "Motorola PEBL",
+     "a": [
+      "pebl"
+     ],
+     "s": 0.00152,
+     "en": "Motorola PEBL"
+    },
+    {
+     "c": "Motorola ROKR E1",
+     "a": [
+      "rokr",
+      "rokr e1"
+     ],
+     "s": 0.00114,
+     "en": "Motorola ROKR E1"
+    },
+    {
+     "c": "Motorola Droid",
+     "a": [
+      "droid",
+      "моторола дроид"
+     ],
+     "s": 0.00304,
+     "en": "Motorola Droid"
+    },
+    {
+     "c": "BlackBerry 850",
+     "a": [
+      "blackberriy 850",
+      "blackberryy 850"
+     ],
+     "s": 0.00152,
+     "en": "BlackBerry 850"
+    },
+    {
+     "c": "BlackBerry Pearl",
+     "a": [
+      "pearl",
+      "blackberry pearl 8100",
+      "8100",
+      "blackberriy pearl",
+      "blackberryy pearl"
+     ],
+     "s": 0.00304,
+     "en": "BlackBerry Pearl"
+    },
+    {
+     "c": "BlackBerry Bold 9000",
+     "a": [
+      "bold 9000",
+      "blackberry bold",
+      "blackberriy bold 9000",
+      "blackberryy bold 9000"
+     ],
+     "s": 0.0038,
+     "en": "BlackBerry Bold 9000"
+    },
+    {
+     "c": "BlackBerry Curve 8300",
+     "a": [
+      "curve 8300",
+      "blackberry curve",
+      "blackberriy curve 8300",
+      "blackberryy curve 8300"
+     ],
+     "s": 0.00304,
+     "en": "BlackBerry Curve 8300"
+    },
+    {
+     "c": "BlackBerry Storm",
+     "a": [
+      "storm",
+      "blackberriy storm",
+      "blackberryy storm"
+     ],
+     "s": 0.00152,
+     "en": "BlackBerry Storm"
+    },
+    {
+     "c": "Palm Treo 650",
+     "a": [
+      "treo 650",
+      "palm treo",
+      "treo"
+     ],
+     "s": 0.00228,
+     "en": "Palm Treo 650"
+    },
+    {
+     "c": "Palm Pre",
+     "a": [
+      "pre"
+     ],
+     "s": 0.00304,
+     "en": "Palm Pre"
+    },
+    {
+     "c": "Palm Centro",
+     "a": [
+      "centro"
+     ],
+     "s": 0.00076,
+     "en": "Palm Centro"
+    },
+    {
+     "c": "HTC Dream",
+     "a": [
+      "t-mobile g1",
+      "g1",
+      "htc g1"
+     ],
+     "s": 0.0076,
+     "en": "HTC Dream"
+    },
+    {
+     "c": "HTC Hero",
+     "a": [],
+     "s": 0.00228,
+     "en": "HTC Hero"
+    },
+    {
+     "c": "HTC Magic",
+     "a": [],
+     "s": 0.00076,
+     "en": "HTC Magic"
+    },
+    {
+     "c": "HTC Touch Diamond",
+     "a": [
+      "touch diamond"
+     ],
+     "s": 0.00228,
+     "en": "HTC Touch Diamond"
+    },
+    {
+     "c": "HTC Touch",
+     "a": [],
+     "s": 0.00152,
+     "en": "HTC Touch"
+    },
+    {
+     "c": "Samsung SGH-D800",
+     "a": [
+      "d800",
+      "sgh d800"
+     ],
+     "s": 0.00152,
+     "en": "Samsung SGH-D800"
+    },
+    {
+     "c": "Samsung SGH-E250",
+     "a": [
+      "e250",
+      "sgh e250"
+     ],
+     "s": 0.00304,
+     "en": "Samsung SGH-E250"
+    },
+    {
+     "c": "Samsung Galaxy i7500",
+     "a": [
+      "galaxy i7500",
+      "i7500",
+      "первый galaxy",
+      "samsung galaxiy i7500",
+      "samsung galaxyy i7500"
+     ],
+     "s": 0.00152,
+     "en": "Samsung Galaxy i7500"
+    },
+    {
+     "c": "Samsung Omnia",
+     "a": [
+      "omnia"
+     ],
+     "s": 0.00228,
+     "en": "Samsung Omnia"
+    },
+    {
+     "c": "Samsung Star",
+     "a": [],
+     "s": 0.00152,
+     "en": "Samsung Star"
+    },
+    {
+     "c": "LG Chocolate",
+     "a": [
+      "lg vx8500",
+      "chocolate"
+     ],
+     "s": 0.00152,
+     "en": "LG Chocolate"
+    },
+    {
+     "c": "LG Prada",
+     "a": [
+      "prada phone",
+      "lg ke850"
+     ],
+     "s": 0.00304,
+     "en": "LG Prada"
+    },
+    {
+     "c": "LG KG800",
+     "a": [
+      "kg800"
+     ],
+     "s": 0.000912,
+     "en": "LG KG800"
+    },
+    {
+     "c": "LG Shine",
+     "a": [
+      "lg ke970"
+     ],
+     "s": 0.000608,
+     "en": "LG Shine"
+    },
+    {
+     "c": "IBM Simon",
+     "a": [
+      "ibm simon personal communicator",
+      "simon"
+     ],
+     "s": 0.00114,
+     "en": "IBM Simon"
+    },
+    {
+     "c": "Ericsson R380",
+     "a": [
+      "r380"
+     ],
+     "s": 0.00076,
+     "en": "Ericsson R380"
+    },
+    {
+     "c": "Ericsson T28",
+     "a": [
+      "t28"
+     ],
+     "s": 0.00114,
+     "en": "Ericsson T28"
+    },
+    {
+     "c": "T-Mobile Sidekick",
+     "a": [
+      "sidekick",
+      "danger hiptop",
+      "hiptop"
+     ],
+     "s": 0.00304,
+     "en": "T-Mobile Sidekick"
+    },
+    {
+     "c": "Philips Xenium",
+     "a": [
+      "xenium"
+     ],
+     "s": 0.00152,
+     "en": "Philips Xenium"
+    },
+    {
+     "c": "Vertu Signature",
+     "a": [
+      "vertu"
+     ],
+     "s": 0.00152,
+     "en": "Vertu Signature"
+    },
+    {
+     "c": "Benefon Esc",
+     "a": [
+      "benefon"
+     ],
+     "s": 0.000456,
+     "en": "Benefon Esc"
+    },
+    {
+     "c": "Alcatel One Touch Easy",
+     "a": [
+      "one touch easy",
+      "alcatel one touch easiy",
+      "alcatel one touch easyy"
+     ],
+     "s": 0.00152,
+     "en": "Alcatel One Touch Easy"
+    },
+    {
+     "c": "Sagem MY X-5",
+     "a": [
+      "my x5",
+      "sagem miy x-5",
+      "sagem myy x-5"
+     ],
+     "s": 0.000608,
+     "en": "Sagem MY X-5"
+    },
+    {
+     "c": "Sendo X",
+     "a": [],
+     "s": 0.000608,
+     "en": "Sendo X"
+    }
+   ],
+   "reject": [
+    "iphone 4",
+    "iphone 5",
+    "galaxy s",
+    "nokia lumia",
+    "htc desire",
+    "nokia n8",
+    "pixel",
+    "nokia",
+    "телефон",
+    "phone"
+   ],
+   "golden": {
+    "c": "IBM Simon",
+    "why": "этот аппарат с сенсорным экраном показали в 1992 году, а продавали с августа 1994 года по цене 899 долларов; его задним числом называют первым настоящим смартфоном"
+   },
+   "judgeHint": "Засчитывать конкретные модели мобильных телефонов и смартфонов, выпущенные до 2010 года (Nokia 3310, первый iPhone, Motorola RAZR V3, BlackBerry Bold). Достаточно номера модели (3310). Просто «iPhone» засчитывается как первый iPhone, а iPhone 3G и 3GS считаются отдельными моделями. Модели 2010 года и позже, бренд без модели и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "iphone 4": "эта модель вышла в 2010 году, не раньше",
+    "iphone 5": "эта модель вышла после 2010 года",
+    "galaxy s": "эта модель вышла в 2010 году",
+    "nokia lumia": "эта линейка вышла после 2010 года",
+    "htc desire": "эта модель вышла в 2010 году",
+    "nokia n8": "эта модель вышла в 2010 году",
+    "pixel": "эта линейка вышла после 2010 года",
+    "nokia": "нужна конкретная модель",
+    "телефон": "нужна конкретная модель"
+   },
+   "en": {
+    "text": "Name a mobile phone model released before 2010",
+    "note": "A specific model, like Nokia 3310",
+    "hint": "Count specific mobile phone and smartphone models released before 2010 (Nokia 3310, the first iPhone, Motorola RAZR V3, BlackBerry Bold). The model number alone (3310) is enough. Plain iPhone counts as the first iPhone, while iPhone 3G and 3GS are separate models. Models from 2010 or later, a brand without a model and general words do not count. Russian and English names count the same.",
+    "golden": "this touchscreen device was shown in 1992 and sold from August 1994 at 899 dollars; it is retrospectively called the first true smartphone",
+    "rejectWhy": {
+     "iphone 4": "this model came out in 2010, not before",
+     "iphone 5": "this model came out after 2010",
+     "galaxy s": "this model came out in 2010",
+     "nokia lumia": "this line came out after 2010",
+     "htc desire": "this model came out in 2010",
+     "nokia n8": "this model came out in 2010",
+     "pixel": "this line came out after 2010",
+     "nokia": "a specific model is needed",
+     "phone": "a specific model is needed"
+    }
+   }
+  },
+  {
+   "id": "i16r7",
+   "text": "Назовите известного хакера или хакерскую группировку",
+   "note": "Настоящих людей или группы, по любую сторону закона",
+   "strip": [
+    "хакер",
+    "хакерская группировка",
+    "группировка",
+    "группа",
+    "hacker",
+    "hacker group",
+    "group",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Kevin Mitnick",
+     "a": [
+      "митник",
+      "кевин митник",
+      "mitnick"
+     ],
+     "s": 0.25,
+     "en": "Kevin Mitnick"
+    },
+    {
+     "c": "Anonymous",
+     "a": [
+      "анонимус",
+      "анонимы",
+      "анонимусы"
+     ],
+     "s": 0.15,
+     "en": "Anonymous"
+    },
+    {
+     "c": "LulzSec",
+     "a": [
+      "lulz security",
+      "лулзсек"
+     ],
+     "s": 0.025,
+     "en": "LulzSec"
+    },
+    {
+     "c": "Lazarus Group",
+     "a": [
+      "lazarus",
+      "лазарус",
+      "лазарь"
+     ],
+     "s": 0.03,
+     "en": "Lazarus Group"
+    },
+    {
+     "c": "Fancy Bear",
+     "a": [
+      "apt28",
+      "фэнси беар",
+      "фанси беар",
+      "sofacy",
+      "fanciy bear",
+      "fancyy bear"
+     ],
+     "s": 0.025,
+     "en": "Fancy Bear"
+    },
+    {
+     "c": "Cozy Bear",
+     "a": [
+      "apt29",
+      "кози беар",
+      "the dukes",
+      "coziy bear",
+      "cozyy bear"
+     ],
+     "s": 0.015,
+     "en": "Cozy Bear"
+    },
+    {
+     "c": "Julian Assange",
+     "a": [
+      "ассанж",
+      "джулиан ассанж",
+      "assange"
+     ],
+     "s": 0.02,
+     "en": "Julian Assange"
+    },
+    {
+     "c": "Lizard Squad",
+     "a": [
+      "лизард сквад"
+     ],
+     "s": 0.012,
+     "en": "Lizard Squad"
+    },
+    {
+     "c": "Sandworm",
+     "a": [
+      "сэндворм",
+      "sandworm team"
+     ],
+     "s": 0.012,
+     "en": "Sandworm"
+    },
+    {
+     "c": "Shadow Brokers",
+     "a": [
+      "the shadow brokers",
+      "шэдоу брокерс"
+     ],
+     "s": 0.01,
+     "en": "Shadow Brokers"
+    },
+    {
+     "c": "Aaron Swartz",
+     "a": [
+      "аарон шварц",
+      "шварц"
+     ],
+     "s": 0.01,
+     "en": "Aaron Swartz"
+    },
+    {
+     "c": "Adrian Lamo",
+     "a": [
+      "адриан ламо",
+      "ламо"
+     ],
+     "s": 0.01,
+     "en": "Adrian Lamo"
+    },
+    {
+     "c": "Gary McKinnon",
+     "a": [
+      "гари маккиннон",
+      "маккиннон",
+      "solo",
+      "gariy mckinnon",
+      "garyy mckinnon"
+     ],
+     "s": 0.012,
+     "en": "Gary McKinnon"
+    },
+    {
+     "c": "Kevin Poulsen",
+     "a": [
+      "кевин поулсен",
+      "поулсен",
+      "dark dante"
+     ],
+     "s": 0.002,
+     "en": "Kevin Poulsen"
+    },
+    {
+     "c": "Albert Gonzalez",
+     "a": [
+      "альберт гонсалес"
+     ],
+     "s": 0.003,
+     "en": "Albert Gonzalez"
+    },
+    {
+     "c": "Jonathan James",
+     "a": [
+      "c0mrade",
+      "джонатан джеймс"
+     ],
+     "s": 0.003,
+     "en": "Jonathan James"
+    },
+    {
+     "c": "Robert Tappan Morris",
+     "a": [
+      "морис",
+      "роберт моррис",
+      "robert morris",
+      "моррис"
+     ],
+     "s": 0.012,
+     "en": "Robert Tappan Morris"
+    },
+    {
+     "c": "Vladimir Levin",
+     "a": [
+      "владимир левин",
+      "левин"
+     ],
+     "s": 0.008,
+     "en": "Vladimir Levin"
+    },
+    {
+     "c": "Kim Dotcom",
+     "a": [
+      "ким дотком",
+      "дотком"
+     ],
+     "s": 0.006,
+     "en": "Kim Dotcom"
+    },
+    {
+     "c": "George Hotz",
+     "a": [
+      "geohot",
+      "джордж хотц",
+      "хотц",
+      "джорджхотц"
+     ],
+     "s": 0.012,
+     "en": "George Hotz"
+    },
+    {
+     "c": "Mudge",
+     "a": [
+      "peiter zatko",
+      "мадж"
+     ],
+     "s": 0.002,
+     "en": "Mudge"
+    },
+    {
+     "c": "Dan Kaminsky",
+     "a": [
+      "дэн камински",
+      "dan kaminskiy",
+      "dan kaminskyy"
+     ],
+     "s": 0.004,
+     "en": "Dan Kaminsky"
+    },
+    {
+     "c": "Charlie Miller",
+     "a": [
+      "чарли миллер"
+     ],
+     "s": 0.002,
+     "en": "Charlie Miller"
+    },
+    {
+     "c": "Tsutomu Shimomura",
+     "a": [
+      "симомура"
+     ],
+     "s": 0.004,
+     "en": "Tsutomu Shimomura"
+    },
+    {
+     "c": "Marcus Hutchins",
+     "a": [
+      "malwaretech",
+      "маркус хатчинс"
+     ],
+     "s": 0.006,
+     "en": "Marcus Hutchins"
+    },
+    {
+     "c": "Mafiaboy",
+     "a": [
+      "michael calce",
+      "майкл калс",
+      "мафиабой"
+     ],
+     "s": 0.006,
+     "en": "Mafiaboy"
+    },
+    {
+     "c": "John Draper",
+     "a": [
+      "captain crunch",
+      "капитан кранч",
+      "джон дрейпер"
+     ],
+     "s": 0.008,
+     "en": "John Draper"
+    },
+    {
+     "c": "Chaos Computer Club",
+     "a": [
+      "ccc",
+      "клуб хаос"
+     ],
+     "s": 0.01,
+     "en": "Chaos Computer Club"
+    },
+    {
+     "c": "Cult of the Dead Cow",
+     "a": [
+      "cdc",
+      "cult of dead cow"
+     ],
+     "s": 0.004,
+     "en": "Cult of the Dead Cow"
+    },
+    {
+     "c": "Legion of Doom",
+     "a": [
+      "lod",
+      "легион судьбы"
+     ],
+     "s": 0.004,
+     "en": "Legion of Doom"
+    },
+    {
+     "c": "Masters of Deception",
+     "a": [
+      "mod"
+     ],
+     "s": 0.003,
+     "en": "Masters of Deception"
+    },
+    {
+     "c": "L0pht",
+     "a": [
+      "lopht",
+      "l0pht heavy industries"
+     ],
+     "s": 0.002,
+     "en": "L0pht"
+    },
+    {
+     "c": "Lapsus$",
+     "a": [
+      "лапсус"
+     ],
+     "s": 0.005,
+     "en": "Lapsus$"
+    },
+    {
+     "c": "REvil",
+     "a": [
+      "sodinokibi",
+      "ревил"
+     ],
+     "s": 0.004,
+     "en": "REvil"
+    },
+    {
+     "c": "Conti",
+     "a": [
+      "конти"
+     ],
+     "s": 0.004,
+     "en": "Conti"
+    },
+    {
+     "c": "DarkSide",
+     "a": [
+      "дарксайд"
+     ],
+     "s": 0.004,
+     "en": "DarkSide"
+    },
+    {
+     "c": "LockBit",
+     "a": [
+      "локбит"
+     ],
+     "s": 0.005,
+     "en": "LockBit"
+    },
+    {
+     "c": "Killnet",
+     "a": [
+      "киллнет"
+     ],
+     "s": 0.01,
+     "en": "Killnet"
+    },
+    {
+     "c": "Syrian Electronic Army",
+     "a": [
+      "sea",
+      "сирийская электронная армия",
+      "syrian electronic armiy",
+      "syrian electronic armyy"
+     ],
+     "s": 0.004,
+     "en": "Syrian Electronic Army"
+    },
+    {
+     "c": "Guccifer 2.0",
+     "a": [
+      "guccifer2",
+      "гуччифер 2.0",
+      "гуччифер"
+     ],
+     "s": 0.004,
+     "en": "Guccifer 2.0"
+    },
+    {
+     "c": "Guccifer",
+     "a": [
+      "marcel lazar"
+     ],
+     "s": 0.003,
+     "en": "Guccifer"
+    },
+    {
+     "c": "Cyber Berkut",
+     "a": [
+      "киберберкут",
+      "кибер беркут"
+     ],
+     "s": 0.001,
+     "en": "Cyber Berkut"
+    },
+    {
+     "c": "Hacking Team",
+     "a": [],
+     "s": 0.002,
+     "en": "Hacking Team"
+    },
+    {
+     "c": "APT1",
+     "a": [
+      "comment crew",
+      "apt 1"
+     ],
+     "s": 0.002,
+     "en": "APT1"
+    },
+    {
+     "c": "Turla",
+     "a": [
+      "снейк",
+      "venomous bear"
+     ],
+     "s": 0.0015,
+     "en": "Turla"
+    },
+    {
+     "c": "Carbanak",
+     "a": [
+      "карбанак",
+      "anunak"
+     ],
+     "s": 0.002,
+     "en": "Carbanak"
+    },
+    {
+     "c": "FIN7",
+     "a": [
+      "fin 7"
+     ],
+     "s": 0.002,
+     "en": "FIN7"
+    },
+    {
+     "c": "Evil Corp",
+     "a": [
+      "ивил корп"
+     ],
+     "s": 0.003,
+     "en": "Evil Corp"
+    },
+    {
+     "c": "Wizard Spider",
+     "a": [],
+     "s": 0.0008,
+     "en": "Wizard Spider"
+    },
+    {
+     "c": "Scattered Spider",
+     "a": [],
+     "s": 0.004,
+     "en": "Scattered Spider"
+    },
+    {
+     "c": "ShinyHunters",
+     "a": [
+      "shiny hunters"
+     ],
+     "s": 0.002,
+     "en": "ShinyHunters"
+    },
+    {
+     "c": "Anonymous Sudan",
+     "a": [],
+     "s": 0.001,
+     "en": "Anonymous Sudan"
+    },
+    {
+     "c": "Evgeniy Bogachev",
+     "a": [
+      "богачев",
+      "евгений богачев",
+      "lucky12345"
+     ],
+     "s": 0.004,
+     "en": "Evgeniy Bogachev"
+    },
+    {
+     "c": "Alexey Belan",
+     "a": [
+      "белан",
+      "алексей белан"
+     ],
+     "s": 0.0015,
+     "en": "Alexey Belan"
+    },
+    {
+     "c": "Maksim Yakubets",
+     "a": [
+      "якубец",
+      "максим якубец",
+      "maksim iakubets"
+     ],
+     "s": 0.002,
+     "en": "Maksim Yakubets"
+    },
+    {
+     "c": "Phineas Fisher",
+     "a": [],
+     "s": 0.002,
+     "en": "Phineas Fisher"
+    },
+    {
+     "c": "The Mentor",
+     "a": [
+      "loyd blankenship",
+      "ллойд бланкеншип"
+     ],
+     "s": 0.002,
+     "en": "The Mentor"
+    },
+    {
+     "c": "Emmanuel Goldstein",
+     "a": [
+      "eric corley",
+      "эммануэль голдстайн"
+     ],
+     "s": 0.001,
+     "en": "Emmanuel Goldstein"
+    },
+    {
+     "c": "Dark Tangent",
+     "a": [
+      "jeff moss",
+      "джефф мосс"
+     ],
+     "s": 0.001,
+     "en": "Dark Tangent"
+    },
+    {
+     "c": "Curador",
+     "a": [
+      "raphael gray"
+     ],
+     "s": 0.0006,
+     "en": "Curador"
+    },
+    {
+     "c": "Lauri Love",
+     "a": [],
+     "s": 0.0008,
+     "en": "Lauri Love"
+    },
+    {
+     "c": "Kayla",
+     "a": [
+      "ryan ackroyd"
+     ],
+     "s": 0.0006,
+     "en": "Kayla"
+    },
+    {
+     "c": "Sabu",
+     "a": [
+      "hector monsegur",
+      "гектор монсегюр"
+     ],
+     "s": 0.004,
+     "en": "Sabu"
+    },
+    {
+     "c": "Jeremy Hammond",
+     "a": [
+      "jeremiy hammond",
+      "jeremyy hammond"
+     ],
+     "s": 0.003,
+     "en": "Jeremy Hammond"
+    },
+    {
+     "c": "Topiary",
+     "a": [
+      "jake davis",
+      "topiariy",
+      "topiaryy"
+     ],
+     "s": 0.0008,
+     "en": "Topiary"
+    },
+    {
+     "c": "Barrett Brown",
+     "a": [],
+     "s": 0.0008,
+     "en": "Barrett Brown"
+    },
+    {
+     "c": "weev",
+     "a": [
+      "andrew auernheimer",
+      "ауэрнхаймер"
+     ],
+     "s": 0.0015,
+     "en": "weev"
+    },
+    {
+     "c": "Joanna Rutkowska",
+     "a": [
+      "жоанна рутковска"
+     ],
+     "s": 0.001,
+     "en": "Joanna Rutkowska"
+    },
+    {
+     "c": "Samy Kamkar",
+     "a": [
+      "сами камкар",
+      "samy",
+      "samiy kamkar",
+      "samyy kamkar"
+     ],
+     "s": 0.003,
+     "en": "Samy Kamkar"
+    },
+    {
+     "c": "Phiber Optik",
+     "a": [
+      "mark abene"
+     ],
+     "s": 0.001,
+     "en": "Phiber Optik"
+    },
+    {
+     "c": "Captain Zap",
+     "a": [
+      "ian murphy"
+     ],
+     "s": 0.0008,
+     "en": "Captain Zap"
+    },
+    {
+     "c": "Cult of the Dead Cow Ninja",
+     "a": [],
+     "s": 0.0004,
+     "en": "Cult of the Dead Cow Ninja"
+    }
+   ],
+   "reject": [
+    "edward snowden",
+    "neo",
+    "elliot alderson",
+    "bill gates",
+    "mark zuckerberg",
+    "хакер",
+    "группировка",
+    "snowden",
+    "hacker",
+    "group"
+   ],
+   "golden": {
+    "c": "Kevin Poulsen",
+    "why": "1 июня 1990 года он захватил все телефонные линии лос-анджелесской радиостанции KIIS-FM, чтобы стать 102-м звонившим, и выиграл Porsche 944 S2"
+   },
+   "judgeHint": "Засчитывать реальных хакеров и хакерские группы по любую сторону закона: исследователей безопасности, хактивистов, преступников и государственные группы (Kevin Mitnick, Anonymous, Lazarus Group). Достаточно фамилии или известного ника. Вымышленных персонажей, разоблачителей и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "edward snowden": "это разоблачитель, а не хакер",
+    "neo": "это вымышленный персонаж, а не реальный человек",
+    "elliot alderson": "это вымышленный персонаж, а не реальный человек",
+    "bill gates": "это не хакер",
+    "mark zuckerberg": "это не хакер",
+    "хакер": "нужен конкретный человек или группа",
+    "группировка": "нужна конкретная группа"
+   },
+   "en": {
+    "text": "Name a famous hacker or hacker group",
+    "note": "Real people or groups, any side of the law",
+    "hint": "Count real hackers and hacker groups on any side of the law: security researchers, hacktivists, criminals and state-linked groups (Kevin Mitnick, Anonymous, Lazarus Group). A surname or well-known handle is enough. Fictional characters, whistleblowers and general words do not count. Russian and English names count the same.",
+    "golden": "on 1 June 1990 he took over all the phone lines of the Los Angeles radio station KIIS-FM to be the 102nd caller, and won a Porsche 944 S2",
+    "rejectWhy": {
+     "snowden": "a whistleblower, not a hacker",
+     "neo": "a fictional character, not a real person",
+     "elliot alderson": "a fictional character, not a real person",
+     "bill gates": "not a hacker",
+     "mark zuckerberg": "not a hacker",
+     "hacker": "a specific person or group is needed",
+     "group": "a specific group is needed"
+    }
+   }
+  }
+ ],
+ "common": []
+}

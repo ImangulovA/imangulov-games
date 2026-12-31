@@ -1,0 +1,4924 @@
+{
+ "day": 18,
+ "rare": [
+  {
+   "id": "i18r1",
+   "text": "Назовите слово из геймерского сленга",
+   "note": "Русское или английское, как нуб или нерф",
+   "strip": [
+    "слово",
+    "сленг",
+    "геймерский сленг",
+    "термин",
+    "из",
+    "word",
+    "slang",
+    "gamer slang",
+    "term",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Нуб",
+     "a": [
+      "noob",
+      "нубас",
+      "ноуб",
+      "newbie",
+      "n00b",
+      "нубик",
+      "nub"
+     ],
+     "s": 0.19,
+     "en": "Noob"
+    },
+    {
+     "c": "Нерф",
+     "a": [
+      "nerf",
+      "нерфить",
+      "нерфнули",
+      "nerfed"
+     ],
+     "s": 0.09,
+     "en": "Nerf"
+    },
+    {
+     "c": "Бафф",
+     "a": [
+      "buff",
+      "баф",
+      "buffed",
+      "baff"
+     ],
+     "s": 0.04,
+     "en": "Buff"
+    },
+    {
+     "c": "GG",
+     "a": [
+      "гг",
+      "good game",
+      "гэгэ"
+     ],
+     "s": 0.04,
+     "en": "GG"
+    },
+    {
+     "c": "AFK",
+     "a": [
+      "афк",
+      "away from keyboard"
+     ],
+     "s": 0.025,
+     "en": "AFK"
+    },
+    {
+     "c": "Лаг",
+     "a": [
+      "lag",
+      "лагать",
+      "лагает",
+      "laggy"
+     ],
+     "s": 0.035,
+     "en": "Lag"
+    },
+    {
+     "c": "Имба",
+     "a": [
+      "imba",
+      "имбалансный",
+      "imbalanced",
+      "op",
+      "overpowered"
+     ],
+     "s": 0.04,
+     "en": "Imba"
+    },
+    {
+     "c": "Фраг",
+     "a": [
+      "frag",
+      "фрагать"
+     ],
+     "s": 0.015,
+     "en": "Frag"
+    },
+    {
+     "c": "Лут",
+     "a": [
+      "loot",
+      "лутать",
+      "looting",
+      "lut"
+     ],
+     "s": 0.02,
+     "en": "Loot"
+    },
+    {
+     "c": "Гринд",
+     "a": [
+      "grind",
+      "гриндить",
+      "grinding"
+     ],
+     "s": 0.02,
+     "en": "Grind"
+    },
+    {
+     "c": "Ганк",
+     "a": [
+      "gank",
+      "ганкать",
+      "ganking"
+     ],
+     "s": 0.012,
+     "en": "Gank"
+    },
+    {
+     "c": "Рашить",
+     "a": [
+      "rush",
+      "раш",
+      "rashit"
+     ],
+     "s": 0.012,
+     "en": "Rush"
+    },
+    {
+     "c": "Кемпер",
+     "a": [
+      "camper",
+      "кемперить",
+      "camping",
+      "кемп",
+      "camp",
+      "kemper"
+     ],
+     "s": 0.012,
+     "en": "Camper"
+    },
+    {
+     "c": "Смурф",
+     "a": [
+      "smurf",
+      "смурфить"
+     ],
+     "s": 0.007,
+     "en": "Smurf"
+    },
+    {
+     "c": "Фид",
+     "a": [
+      "feed",
+      "фидить",
+      "feeder",
+      "фидер",
+      "feeding",
+      "fid"
+     ],
+     "s": 0.01,
+     "en": "Feed"
+    },
+    {
+     "c": "Керри",
+     "a": [
+      "carry",
+      "кэрри",
+      "kerri"
+     ],
+     "s": 0.007,
+     "en": "Carry"
+    },
+    {
+     "c": "Танк",
+     "a": [
+      "tank"
+     ],
+     "s": 0.006,
+     "en": "Tank"
+    },
+    {
+     "c": "Хилер",
+     "a": [
+      "healer",
+      "хил",
+      "heal",
+      "хиллер",
+      "khiler",
+      "hiler"
+     ],
+     "s": 0.006,
+     "en": "Healer"
+    },
+    {
+     "c": "ДПС",
+     "a": [
+      "dps",
+      "дамаг",
+      "damage per second"
+     ],
+     "s": 0.004,
+     "en": "DPS"
+    },
+    {
+     "c": "Агро",
+     "a": [
+      "aggro",
+      "агрить",
+      "agro"
+     ],
+     "s": 0.007,
+     "en": "Aggro"
+    },
+    {
+     "c": "Моб",
+     "a": [
+      "mob",
+      "мобы"
+     ],
+     "s": 0.007,
+     "en": "Mob"
+    },
+    {
+     "c": "Респаун",
+     "a": [
+      "respawn",
+      "респ",
+      "респавн",
+      "respaun"
+     ],
+     "s": 0.01,
+     "en": "Respawn"
+    },
+    {
+     "c": "Спаун",
+     "a": [
+      "spawn",
+      "спавн",
+      "spaun"
+     ],
+     "s": 0.004,
+     "en": "Spawn"
+    },
+    {
+     "c": "Овнить",
+     "a": [
+      "pwn",
+      "pwned",
+      "пвн",
+      "пвнить",
+      "owned",
+      "ovnit"
+     ],
+     "s": 0.006,
+     "en": "Pwn"
+    },
+    {
+     "c": "Рейджквит",
+     "a": [
+      "rage quit",
+      "ragequit",
+      "рейдж квит",
+      "reydzhkvit"
+     ],
+     "s": 0.005,
+     "en": "Rage quit"
+    },
+    {
+     "c": "Токсик",
+     "a": [
+      "toxic",
+      "токсичный",
+      "toksik"
+     ],
+     "s": 0.008,
+     "en": "Toxic"
+    },
+    {
+     "c": "Тролль",
+     "a": [
+      "troll",
+      "троллить",
+      "троллинг",
+      "trolling"
+     ],
+     "s": 0.006,
+     "en": "Troll"
+    },
+    {
+     "c": "Мета",
+     "a": [
+      "meta",
+      "метагейм",
+      "metagame"
+     ],
+     "s": 0.012,
+     "en": "Meta"
+    },
+    {
+     "c": "Клатч",
+     "a": [
+      "clutch",
+      "клач",
+      "klatch"
+     ],
+     "s": 0.006,
+     "en": "Clutch"
+    },
+    {
+     "c": "Хедшот",
+     "a": [
+      "headshot",
+      "хэдшот",
+      "хед шот",
+      "head shot",
+      "khedshot",
+      "hedshot"
+     ],
+     "s": 0.012,
+     "en": "Headshot"
+    },
+    {
+     "c": "Валлхак",
+     "a": [
+      "wallhack",
+      "wh",
+      "вх",
+      "vallkhak",
+      "vallhak"
+     ],
+     "s": 0.006,
+     "en": "Wallhack"
+    },
+    {
+     "c": "Аимбот",
+     "a": [
+      "aimbot",
+      "аим",
+      "aim bot"
+     ],
+     "s": 0.008,
+     "en": "Aimbot"
+    },
+    {
+     "c": "Хитбокс",
+     "a": [
+      "hitbox",
+      "хит бокс",
+      "hit box",
+      "khitboks",
+      "hitboks"
+     ],
+     "s": 0.003,
+     "en": "Hitbox"
+    },
+    {
+     "c": "Пинг",
+     "a": [
+      "ping"
+     ],
+     "s": 0.01,
+     "en": "Ping"
+    },
+    {
+     "c": "Скилл",
+     "a": [
+      "skill",
+      "скиллы"
+     ],
+     "s": 0.004,
+     "en": "Skill"
+    },
+    {
+     "c": "Фарм",
+     "a": [
+      "farm",
+      "фармить",
+      "фарминг",
+      "farming"
+     ],
+     "s": 0.02,
+     "en": "Farm"
+    },
+    {
+     "c": "Крит",
+     "a": [
+      "crit",
+      "critical",
+      "критовать",
+      "critical hit",
+      "krit"
+     ],
+     "s": 0.006,
+     "en": "Crit"
+    },
+    {
+     "c": "Дроп",
+     "a": [
+      "drop",
+      "дропнуть"
+     ],
+     "s": 0.006,
+     "en": "Drop"
+    },
+    {
+     "c": "Рейд",
+     "a": [
+      "raid",
+      "рэйд",
+      "reyd"
+     ],
+     "s": 0.006,
+     "en": "Raid"
+    },
+    {
+     "c": "НПС",
+     "a": [
+      "npc",
+      "нпц",
+      "non player character",
+      "nps"
+     ],
+     "s": 0.005,
+     "en": "NPC"
+    },
+    {
+     "c": "РНГ",
+     "a": [
+      "rng",
+      "рандом",
+      "random number generator"
+     ],
+     "s": 0.006,
+     "en": "RNG"
+    },
+    {
+     "c": "Pay to win",
+     "a": [
+      "p2w",
+      "пэйтувин",
+      "плати чтобы побеждать"
+     ],
+     "s": 0.004,
+     "en": "Pay to win"
+    },
+    {
+     "c": "Спидран",
+     "a": [
+      "speedrun",
+      "спидраннинг",
+      "speedrunning",
+      "spidran"
+     ],
+     "s": 0.006,
+     "en": "Speedrun"
+    },
+    {
+     "c": "Глитч",
+     "a": [
+      "glitch",
+      "глич"
+     ],
+     "s": 0.005,
+     "en": "Glitch"
+    },
+    {
+     "c": "Эксплойт",
+     "a": [
+      "exploit",
+      "эксплоит",
+      "eksployt"
+     ],
+     "s": 0.003,
+     "en": "Exploit"
+    },
+    {
+     "c": "Комбо",
+     "a": [
+      "combo",
+      "kombo"
+     ],
+     "s": 0.003,
+     "en": "Combo"
+    },
+    {
+     "c": "Билд",
+     "a": [
+      "build",
+      "bild"
+     ],
+     "s": 0.004,
+     "en": "Build"
+    },
+    {
+     "c": "Скин",
+     "a": [
+      "skin"
+     ],
+     "s": 0.004,
+     "en": "Skin"
+    },
+    {
+     "c": "Лутбокс",
+     "a": [
+      "lootbox",
+      "loot box",
+      "лут бокс",
+      "lutboks"
+     ],
+     "s": 0.003,
+     "en": "Lootbox"
+    },
+    {
+     "c": "Стрейф",
+     "a": [
+      "strafe",
+      "стрейфиться",
+      "strafing",
+      "streyf"
+     ],
+     "s": 0.002,
+     "en": "Strafe"
+    },
+    {
+     "c": "Саппорт",
+     "a": [
+      "support",
+      "сап",
+      "sapport"
+     ],
+     "s": 0.004,
+     "en": "Support"
+    },
+    {
+     "c": "Лайн",
+     "a": [
+      "lane",
+      "лайнинг",
+      "layn"
+     ],
+     "s": 0.002,
+     "en": "Lane"
+    },
+    {
+     "c": "Крип",
+     "a": [
+      "creep",
+      "крипы",
+      "krip"
+     ],
+     "s": 0.003,
+     "en": "Creep"
+    },
+    {
+     "c": "Ласт хит",
+     "a": [
+      "last hit",
+      "ластхит",
+      "ластхитить",
+      "lasthit",
+      "last khit"
+     ],
+     "s": 0.002,
+     "en": "Last hit"
+    },
+    {
+     "c": "Ульт",
+     "a": [
+      "ult",
+      "ультимейт",
+      "ultimate",
+      "ультанул"
+     ],
+     "s": 0.005,
+     "en": "Ult"
+    },
+    {
+     "c": "Кулдаун",
+     "a": [
+      "cooldown",
+      "кд",
+      "cd",
+      "kuldaun"
+     ],
+     "s": 0.004,
+     "en": "Cooldown"
+    },
+    {
+     "c": "Баннихоп",
+     "a": [
+      "bunny hop",
+      "bhop",
+      "бхоп",
+      "банихоп",
+      "bunnyhop",
+      "bannikhop",
+      "bannihop"
+     ],
+     "s": 0.002,
+     "en": "Bunny hop"
+    },
+    {
+     "c": "Тиббэг",
+     "a": [
+      "teabag",
+      "ти бэг",
+      "tbag",
+      "тибег",
+      "t-bag",
+      "tibbeg"
+     ],
+     "s": 0.0015,
+     "en": "Teabag"
+    },
+    {
+     "c": "Тильт",
+     "a": [
+      "tilt",
+      "затильтовать",
+      "tilted"
+     ],
+     "s": 0.004,
+     "en": "Tilt"
+    },
+    {
+     "c": "Кайтинг",
+     "a": [
+      "kiting",
+      "кайт",
+      "kite",
+      "кайтить",
+      "kayting"
+     ],
+     "s": 0.003,
+     "en": "Kiting"
+    },
+    {
+     "c": "Чизить",
+     "a": [
+      "cheese",
+      "чиз",
+      "cheesing",
+      "chizit"
+     ],
+     "s": 0.002,
+     "en": "Cheese"
+    },
+    {
+     "c": "Рубербендинг",
+     "a": [
+      "rubber banding",
+      "rubberbanding",
+      "резиновая лента",
+      "ruberbending"
+     ],
+     "s": 0.0008,
+     "en": "Rubber banding"
+    },
+    {
+     "c": "Каппа",
+     "a": [
+      "kappa",
+      "kappa twitch"
+     ],
+     "s": 0.002,
+     "en": "Kappa"
+    },
+    {
+     "c": "Поггерс",
+     "a": [
+      "pog",
+      "poggers",
+      "пог",
+      "pogchamp"
+     ],
+     "s": 0.003,
+     "en": "Poggers"
+    },
+    {
+     "c": "Скрабы",
+     "a": [
+      "scrub",
+      "скраб",
+      "skraby",
+      "skrabiy",
+      "skrabyy"
+     ],
+     "s": 0.0015,
+     "en": "Scrub"
+    },
+    {
+     "c": "Новичок",
+     "a": [
+      "newb",
+      "novichok"
+     ],
+     "s": 0.0006,
+     "en": "Newb"
+    },
+    {
+     "c": "Хардкор",
+     "a": [
+      "hardcore",
+      "хардкорный",
+      "khardkor",
+      "hardkor"
+     ],
+     "s": 0.003,
+     "en": "Hardcore"
+    },
+    {
+     "c": "Казуал",
+     "a": [
+      "casual",
+      "казуальный",
+      "kazual"
+     ],
+     "s": 0.003,
+     "en": "Casual"
+    },
+    {
+     "c": "Донатер",
+     "a": [
+      "donator",
+      "донат",
+      "донатить",
+      "donater"
+     ],
+     "s": 0.002,
+     "en": "Donator"
+    },
+    {
+     "c": "Босс",
+     "a": [
+      "boss"
+     ],
+     "s": 0.003,
+     "en": "Boss"
+    },
+    {
+     "c": "Квест",
+     "a": [
+      "quest",
+      "kvest"
+     ],
+     "s": 0.003,
+     "en": "Quest"
+    },
+    {
+     "c": "Лвл",
+     "a": [
+      "lvl",
+      "level up",
+      "левел ап",
+      "левелап",
+      "levelling"
+     ],
+     "s": 0.004,
+     "en": "Lvl"
+    },
+    {
+     "c": "Zerg rush",
+     "a": [
+      "зерг раш",
+      "зерграш",
+      "zerg",
+      "зергов",
+      "zergling rush"
+     ],
+     "s": 0.0015,
+     "en": "Zerg rush"
+    }
+   ],
+   "reject": [
+    "игра",
+    "геймер",
+    "стрим",
+    "играть",
+    "слово",
+    "сленг",
+    "game",
+    "gamer",
+    "stream",
+    "play",
+    "word",
+    "slang"
+   ],
+   "golden": {
+    "c": "Zerg rush",
+    "why": "тактику назвали по расе зергов из StarCraft (1998), а в апреле 2012 года Google спрятал в поиске пасхалку: по запросу «Zerg rush» буквы «О» нападают на результаты и их можно уничтожать щелчком"
+   },
+   "judgeHint": "Засчитывать слова и выражения из геймерского сленга, русские и английские, включая кальки и транслит (нуб, нерф, бафф, гринд, имба, GG, AFK). Заглавные буквы и написание через дефис роли не играют. Название жанра, игры или платформы не засчитывать. Общие слова без игрового смысла («игра», «играть») не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "игра": "это не сленг, а само название занятия",
+    "геймер": "это название игрока, а не слово из его сленга",
+    "стрим": "это общее слово про трансляции, а не геймерский сленг",
+    "играть": "это обычный глагол, а не сленг",
+    "слово": "нужно назвать конкретное слово",
+    "сленг": "нужно назвать конкретное слово"
+   },
+   "en": {
+    "text": "Name a word from gamer slang",
+    "note": "English or Russian, like noob or nerf",
+    "hint": "Count words and phrases from gamer slang, English and Russian, including loan words and transliterations (noob, nerf, buff, grind, GG, AFK). Capitalisation and hyphens do not matter. Names of genres, games or platforms do not count. General words without a gaming sense (game, play) do not count. Russian and English names count the same.",
+    "golden": "the tactic is named after the Zerg faction of StarCraft (1998), and in April 2012 Google hid an Easter egg in its search: for the query 'Zerg rush', letter Os attack the results and can be destroyed by clicking",
+    "rejectWhy": {
+     "game": "not slang, just the name of the activity",
+     "gamer": "a name for the player, not a slang word",
+     "stream": "a general word for broadcasts, not gamer slang",
+     "play": "an ordinary verb, not slang",
+     "word": "name a specific word",
+     "slang": "name a specific word"
+    }
+   }
+  },
+  {
+   "id": "i18r2",
+   "text": "Назовите настоящее слово, оканчивающееся на -ware",
+   "note": "Как malware",
+   "strip": [
+    "слово",
+    "на ware",
+    "ware",
+    "оканчивающееся",
+    "word",
+    "ending in ware",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Malware",
+     "a": [
+      "малварь",
+      "малвер",
+      "вредоносное по",
+      "вредоносная программа",
+      "malicious software"
+     ],
+     "s": 0.2,
+     "en": "Malware"
+    },
+    {
+     "c": "Software",
+     "a": [
+      "софт",
+      "софтвер",
+      "по",
+      "программное обеспечение",
+      "soft"
+     ],
+     "s": 0.17,
+     "en": "Software"
+    },
+    {
+     "c": "Hardware",
+     "a": [
+      "хардвер",
+      "железо",
+      "хард",
+      "аппаратное обеспечение",
+      "hard"
+     ],
+     "s": 0.12,
+     "en": "Hardware"
+    },
+    {
+     "c": "Firmware",
+     "a": [
+      "фирмварь",
+      "прошивка",
+      "фирмвер"
+     ],
+     "s": 0.07,
+     "en": "Firmware"
+    },
+    {
+     "c": "Shareware",
+     "a": [
+      "шареварь",
+      "шаруварь",
+      "условно бесплатное по"
+     ],
+     "s": 0.04,
+     "en": "Shareware"
+    },
+    {
+     "c": "Freeware",
+     "a": [
+      "фриварь",
+      "бесплатное по"
+     ],
+     "s": 0.04,
+     "en": "Freeware"
+    },
+    {
+     "c": "Spyware",
+     "a": [
+      "шпионское по",
+      "спайвер",
+      "шпионская программа"
+     ],
+     "s": 0.035,
+     "en": "Spyware"
+    },
+    {
+     "c": "Ransomware",
+     "a": [
+      "рэнсомварь",
+      "вымогатель",
+      "вымогатель шифровальщик",
+      "ransom ware",
+      "ransom"
+     ],
+     "s": 0.03,
+     "en": "Ransomware"
+    },
+    {
+     "c": "Adware",
+     "a": [
+      "рекламное по",
+      "эдвер",
+      "adware ad"
+     ],
+     "s": 0.025,
+     "en": "Adware"
+    },
+    {
+     "c": "Middleware",
+     "a": [
+      "миддлвар",
+      "мидлвар",
+      "промежуточное по",
+      "middle ware"
+     ],
+     "s": 0.025,
+     "en": "Middleware"
+    },
+    {
+     "c": "Vaporware",
+     "a": [
+      "вейпорвар",
+      "воздушное по",
+      "vapourware"
+     ],
+     "s": 0.012,
+     "en": "Vaporware"
+    },
+    {
+     "c": "Abandonware",
+     "a": [
+      "заброшенное по",
+      "эбандонвар",
+      "abandoned ware"
+     ],
+     "s": 0.012,
+     "en": "Abandonware"
+    },
+    {
+     "c": "Wetware",
+     "a": [
+      "ветвар",
+      "мокрое по"
+     ],
+     "s": 0.01,
+     "en": "Wetware"
+    },
+    {
+     "c": "Groupware",
+     "a": [
+      "групвар",
+      "групповое по"
+     ],
+     "s": 0.007,
+     "en": "Groupware"
+    },
+    {
+     "c": "Scareware",
+     "a": [
+      "скейрвар",
+      "пугающее по"
+     ],
+     "s": 0.007,
+     "en": "Scareware"
+    },
+    {
+     "c": "Crimeware",
+     "a": [
+      "краймвар"
+     ],
+     "s": 0.004,
+     "en": "Crimeware"
+    },
+    {
+     "c": "Stalkerware",
+     "a": [
+      "сталкервар",
+      "сталкер ware"
+     ],
+     "s": 0.004,
+     "en": "Stalkerware"
+    },
+    {
+     "c": "Nagware",
+     "a": [
+      "нагвар",
+      "надоедливое по"
+     ],
+     "s": 0.004,
+     "en": "Nagware"
+    },
+    {
+     "c": "Bloatware",
+     "a": [
+      "блоатвар",
+      "раздутое по",
+      "bloat ware"
+     ],
+     "s": 0.007,
+     "en": "Bloatware"
+    },
+    {
+     "c": "Crapware",
+     "a": [
+      "крэпвар"
+     ],
+     "s": 0.003,
+     "en": "Crapware"
+    },
+    {
+     "c": "Shovelware",
+     "a": [
+      "шовелвар"
+     ],
+     "s": 0.002,
+     "en": "Shovelware"
+    },
+    {
+     "c": "Trialware",
+     "a": [
+      "триалвар",
+      "пробное по",
+      "trial ware"
+     ],
+     "s": 0.004,
+     "en": "Trialware"
+    },
+    {
+     "c": "Donationware",
+     "a": [
+      "донатвар",
+      "donation ware"
+     ],
+     "s": 0.002,
+     "en": "Donationware"
+    },
+    {
+     "c": "Careware",
+     "a": [
+      "кэйрвар",
+      "charityware"
+     ],
+     "s": 0.0012,
+     "en": "Careware"
+    },
+    {
+     "c": "Postcardware",
+     "a": [
+      "кардвар",
+      "cardware",
+      "открыточное по"
+     ],
+     "s": 0.0008,
+     "en": "Postcardware"
+    },
+    {
+     "c": "Beerware",
+     "a": [
+      "бирвар",
+      "пивное по",
+      "beer ware"
+     ],
+     "s": 0.0015,
+     "en": "Beerware"
+    },
+    {
+     "c": "Liveware",
+     "a": [
+      "лайвварь",
+      "liveware human"
+     ],
+     "s": 0.0015,
+     "en": "Liveware"
+    },
+    {
+     "c": "Courseware",
+     "a": [
+      "курсвар"
+     ],
+     "s": 0.002,
+     "en": "Courseware"
+    },
+    {
+     "c": "Cloudware",
+     "a": [
+      "клаудвар"
+     ],
+     "s": 0.0008,
+     "en": "Cloudware"
+    },
+    {
+     "c": "Rogueware",
+     "a": [
+      "рогвар",
+      "rogue ware"
+     ],
+     "s": 0.0006,
+     "en": "Rogueware"
+    },
+    {
+     "c": "Netware",
+     "a": [
+      "нетвар",
+      "novell netware",
+      "нетвер"
+     ],
+     "s": 0.004,
+     "en": "Netware"
+    },
+    {
+     "c": "Slackware",
+     "a": [
+      "слакварь",
+      "slackware linux",
+      "слакваре"
+     ],
+     "s": 0.006,
+     "en": "Slackware"
+    },
+    {
+     "c": "Warez",
+     "a": [
+      "варез",
+      "вареза"
+     ],
+     "s": 0.003,
+     "en": "Warez"
+    },
+    {
+     "c": "Tupperware",
+     "a": [
+      "таппервер",
+      "тапперваре"
+     ],
+     "s": 0.004,
+     "en": "Tupperware"
+    },
+    {
+     "c": "Silverware",
+     "a": [
+      "сильверваре",
+      "столовое серебро"
+     ],
+     "s": 0.0008,
+     "en": "Silverware"
+    },
+    {
+     "c": "Glassware",
+     "a": [
+      "глассвар",
+      "стеклянная посуда"
+     ],
+     "s": 0.0008,
+     "en": "Glassware"
+    },
+    {
+     "c": "Aware",
+     "a": [
+      "эвер"
+     ],
+     "s": 0.002,
+     "en": "Aware"
+    },
+    {
+     "c": "Beware",
+     "a": [
+      "бивер",
+      "берегись"
+     ],
+     "s": 0.002,
+     "en": "Beware"
+    },
+    {
+     "c": "Cyberware",
+     "a": [
+      "киберварь",
+      "кибервар",
+      "cyber ware"
+     ],
+     "s": 0.003,
+     "en": "Cyberware"
+    },
+    {
+     "c": "Cookware",
+     "a": [
+      "кукварь",
+      "кухонная посуда"
+     ],
+     "s": 0.001,
+     "en": "Cookware"
+    },
+    {
+     "c": "Kitchenware",
+     "a": [
+      "китченвар"
+     ],
+     "s": 0.0008,
+     "en": "Kitchenware"
+    },
+    {
+     "c": "Homeware",
+     "a": [
+      "хомвар"
+     ],
+     "s": 0.0006,
+     "en": "Homeware"
+    },
+    {
+     "c": "Dinnerware",
+     "a": [
+      "диннервар"
+     ],
+     "s": 0.0005,
+     "en": "Dinnerware"
+    },
+    {
+     "c": "Drinkware",
+     "a": [
+      "дринквар"
+     ],
+     "s": 0.0005,
+     "en": "Drinkware"
+    },
+    {
+     "c": "Giftware",
+     "a": [
+      "гифтвар"
+     ],
+     "s": 0.0004,
+     "en": "Giftware"
+    },
+    {
+     "c": "Stoneware",
+     "a": [
+      "стоунвар"
+     ],
+     "s": 0.0004,
+     "en": "Stoneware"
+    },
+    {
+     "c": "Earthenware",
+     "a": [
+      "сёрсенвар"
+     ],
+     "s": 0.0004,
+     "en": "Earthenware"
+    },
+    {
+     "c": "Chinaware",
+     "a": [
+      "чайнавар"
+     ],
+     "s": 0.0003,
+     "en": "Chinaware"
+    },
+    {
+     "c": "Flatware",
+     "a": [
+      "флэтвар"
+     ],
+     "s": 0.0004,
+     "en": "Flatware"
+    },
+    {
+     "c": "Hollowware",
+     "a": [
+      "холловвар"
+     ],
+     "s": 0.0003,
+     "en": "Hollowware"
+    },
+    {
+     "c": "Ovenware",
+     "a": [
+      "овенвар"
+     ],
+     "s": 0.0004,
+     "en": "Ovenware"
+    },
+    {
+     "c": "Tableware",
+     "a": [
+      "тейблвар"
+     ],
+     "s": 0.0006,
+     "en": "Tableware"
+    }
+   ],
+   "reject": [
+    "wear",
+    "swear",
+    "where",
+    "virus",
+    "слово",
+    "word"
+   ],
+   "golden": {
+    "c": "Beerware",
+    "why": "это шуточная свободная лицензия на программы: её автор Пол-Хеннинг Камп написал, что при встрече, если программа вам пригодилась, можно угостить его пивом"
+   },
+   "judgeHint": "Засчитывать существующие английские слова, оканчивающиеся на -ware: в IT (malware, firmware, shareware) и вне IT (cookware, tableware, silverware). Придуманные слова и шутки вроде «dogware» не засчитывать, если их нет в словарях или в заметном употреблении. Слова на -wear (nightwear) и слова с другим окончанием не засчитывать. Транслит («малварь», «софт») засчитывается как то же слово. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "wear": "это слово оканчивается на -wear, а не на -ware",
+    "swear": "это слово оканчивается на -wear, а не на -ware",
+    "where": "это другое слово, оно не оканчивается на -ware",
+    "virus": "это не слово на -ware",
+    "слово": "нужно назвать конкретное слово"
+   },
+   "en": {
+    "text": "Name a real word ending in -ware",
+    "note": "Like malware",
+    "hint": "Count existing English words ending in -ware: IT ones (malware, firmware, shareware) and non-IT ones (cookware, tableware, silverware). Invented words and jokes such as dogware do not count unless they are in dictionaries or in notable use. Words ending in -wear (nightwear) and words with another ending do not count. Transliteration counts as the same word. Russian and English names count the same.",
+    "golden": "this is a tongue-in-cheek permissive software licence: its author Poul-Henning Kamp wrote that if you ever meet and think the software is worth it, you can buy him a beer",
+    "rejectWhy": {
+     "wear": "this word ends in -wear, not -ware",
+     "swear": "this word ends in -wear, not -ware",
+     "where": "a different word, it does not end in -ware",
+     "virus": "not a word ending in -ware",
+     "word": "name a specific word"
+    }
+   }
+  },
+  {
+   "id": "i18r3",
+   "text": "Назовите вид обучения в машинном обучении",
+   "note": "Какое-то обучение, как обучение с учителем",
+   "strip": [
+    "обучение",
+    "вид обучения",
+    "learning",
+    "обучения",
+    "метод обучения",
+    "kind of learning",
+    "type of learning",
+    "the",
+    "a",
+    "machine"
+   ],
+   "answers": [
+    {
+     "c": "Supervised learning",
+     "a": [
+      "обучение с учителем",
+      "supervised",
+      "с учителем",
+      "контролируемое обучение"
+     ],
+     "s": 0.267,
+     "en": "Supervised learning"
+    },
+    {
+     "c": "Unsupervised learning",
+     "a": [
+      "обучение без учителя",
+      "unsupervised",
+      "без учителя",
+      "неконтролируемое обучение"
+     ],
+     "s": 0.191,
+     "en": "Unsupervised learning"
+    },
+    {
+     "c": "Reinforcement learning",
+     "a": [
+      "обучение с подкреплением",
+      "rl",
+      "подкрепление"
+     ],
+     "s": 0.162,
+     "en": "Reinforcement learning"
+    },
+    {
+     "c": "Deep learning",
+     "a": [
+      "глубокое обучение",
+      "dl",
+      "глубинное обучение"
+     ],
+     "s": 0.0668,
+     "en": "Deep learning"
+    },
+    {
+     "c": "Transfer learning",
+     "a": [
+      "трансферное обучение",
+      "перенос обучения",
+      "перенос знаний"
+     ],
+     "s": 0.0286,
+     "en": "Transfer learning"
+    },
+    {
+     "c": "Semi-supervised learning",
+     "a": [
+      "обучение с частичным привлечением учителя",
+      "semi supervised",
+      "полуконтролируемое обучение",
+      "semisupervised"
+     ],
+     "s": 0.0286,
+     "en": "Semi-supervised learning"
+    },
+    {
+     "c": "Self-supervised learning",
+     "a": [
+      "самообучение",
+      "self supervised",
+      "самоконтролируемое обучение",
+      "ssl"
+     ],
+     "s": 0.0191,
+     "en": "Self-supervised learning"
+    },
+    {
+     "c": "Online learning",
+     "a": [
+      "онлайн-обучение",
+      "online"
+     ],
+     "s": 0.0114,
+     "en": "Online learning"
+    },
+    {
+     "c": "Federated learning",
+     "a": [
+      "федеративное обучение",
+      "федеративное",
+      "federated"
+     ],
+     "s": 0.0114,
+     "en": "Federated learning"
+    },
+    {
+     "c": "Active learning",
+     "a": [
+      "активное обучение"
+     ],
+     "s": 0.0114,
+     "en": "Active learning"
+    },
+    {
+     "c": "Meta-learning",
+     "a": [
+      "метаобучение",
+      "мета-обучение",
+      "learning to learn"
+     ],
+     "s": 0.0114,
+     "en": "Meta-learning"
+    },
+    {
+     "c": "Zero-shot learning",
+     "a": [
+      "zero shot",
+      "обучение без примеров"
+     ],
+     "s": 0.00954,
+     "en": "Zero-shot learning"
+    },
+    {
+     "c": "Few-shot learning",
+     "a": [
+      "few shot",
+      "обучение по нескольким примерам"
+     ],
+     "s": 0.0114,
+     "en": "Few-shot learning"
+    },
+    {
+     "c": "One-shot learning",
+     "a": [
+      "one shot"
+     ],
+     "s": 0.00382,
+     "en": "One-shot learning"
+    },
+    {
+     "c": "Ensemble learning",
+     "a": [
+      "ансамблевое обучение",
+      "ансамбли",
+      "ensembling",
+      "ensemble"
+     ],
+     "s": 0.00763,
+     "en": "Ensemble learning"
+    },
+    {
+     "c": "Multi-task learning",
+     "a": [
+      "multitask learning",
+      "многозадачное обучение",
+      "мультизадачное обучение",
+      "multitask"
+     ],
+     "s": 0.00477,
+     "en": "Multi-task learning"
+    },
+    {
+     "c": "Contrastive learning",
+     "a": [
+      "контрастивное обучение",
+      "контрастное обучение",
+      "contrastive"
+     ],
+     "s": 0.00477,
+     "en": "Contrastive learning"
+    },
+    {
+     "c": "Imitation learning",
+     "a": [
+      "обучение с подражанием",
+      "имитационное обучение",
+      "behavioral cloning"
+     ],
+     "s": 0.00382,
+     "en": "Imitation learning"
+    },
+    {
+     "c": "Inverse reinforcement learning",
+     "a": [
+      "обратное обучение с подкреплением",
+      "irl"
+     ],
+     "s": 0.00143,
+     "en": "Inverse reinforcement learning"
+    },
+    {
+     "c": "Curriculum learning",
+     "a": [
+      "обучение по плану",
+      "curriculum",
+      "обучение по расписанию"
+     ],
+     "s": 0.00143,
+     "en": "Curriculum learning"
+    },
+    {
+     "c": "Continual learning",
+     "a": [
+      "непрерывное обучение",
+      "lifelong learning",
+      "обучение на протяжении жизни",
+      "continual"
+     ],
+     "s": 0.00286,
+     "en": "Continual learning"
+    },
+    {
+     "c": "Incremental learning",
+     "a": [
+      "инкрементальное обучение",
+      "инкрементное обучение",
+      "incremental"
+     ],
+     "s": 0.00286,
+     "en": "Incremental learning"
+    },
+    {
+     "c": "Representation learning",
+     "a": [
+      "обучение представлений",
+      "репрезентативное обучение",
+      "feature learning"
+     ],
+     "s": 0.00382,
+     "en": "Representation learning"
+    },
+    {
+     "c": "Metric learning",
+     "a": [
+      "метрическое обучение",
+      "deep metric learning"
+     ],
+     "s": 0.00191,
+     "en": "Metric learning"
+    },
+    {
+     "c": "Distillation",
+     "a": [
+      "дистилляция",
+      "knowledge distillation",
+      "дистилляция знаний"
+     ],
+     "s": 0.00572,
+     "en": "Knowledge distillation"
+    },
+    {
+     "c": "Adversarial learning",
+     "a": [
+      "состязательное обучение",
+      "adversarial training",
+      "adversarial"
+     ],
+     "s": 0.00286,
+     "en": "Adversarial learning"
+    },
+    {
+     "c": "Q-learning",
+     "a": [
+      "кью обучение"
+     ],
+     "s": 0.00572,
+     "en": "Q-learning"
+    },
+    {
+     "c": "Multi-agent reinforcement learning",
+     "a": [
+      "marl",
+      "мультиагентное обучение с подкреплением",
+      "multi agent rl"
+     ],
+     "s": 0.000954,
+     "en": "Multi-agent reinforcement learning"
+    },
+    {
+     "c": "Offline reinforcement learning",
+     "a": [
+      "офлайн rl",
+      "offline rl",
+      "обучение с подкреплением офлайн"
+     ],
+     "s": 0.000763,
+     "en": "Offline reinforcement learning"
+    },
+    {
+     "c": "Instance-based learning",
+     "a": [
+      "обучение на примерах",
+      "lazy learning",
+      "ленивое обучение",
+      "memory-based learning"
+     ],
+     "s": 0.00114,
+     "en": "Instance-based learning"
+    },
+    {
+     "c": "Learning to rank",
+     "a": [
+      "ранжирование",
+      "обучение ранжированию",
+      "ltr"
+     ],
+     "s": 0.00191,
+     "en": "Learning to rank"
+    },
+    {
+     "c": "Statistical learning",
+     "a": [
+      "статистическое обучение"
+     ],
+     "s": 0.00191,
+     "en": "Statistical learning"
+    },
+    {
+     "c": "Inductive learning",
+     "a": [
+      "индуктивное обучение"
+     ],
+     "s": 0.00143,
+     "en": "Inductive learning"
+    },
+    {
+     "c": "Transductive learning",
+     "a": [
+      "трансдуктивное обучение",
+      "transduction"
+     ],
+     "s": 0.00114,
+     "en": "Transductive learning"
+    },
+    {
+     "c": "Weakly supervised learning",
+     "a": [
+      "слабо контролируемое обучение",
+      "weak supervision",
+      "обучение со слабым учителем",
+      "weakliy supervised learning",
+      "weaklyy supervised learning"
+     ],
+     "s": 0.00143,
+     "en": "Weakly supervised learning"
+    },
+    {
+     "c": "Positive-unlabeled learning",
+     "a": [
+      "pu learning"
+     ],
+     "s": 0.000382,
+     "en": "Positive-unlabeled learning"
+    },
+    {
+     "c": "Learning from demonstration",
+     "a": [
+      "обучение по демонстрации",
+      "lfd"
+     ],
+     "s": 0.000477,
+     "en": "Learning from demonstration"
+    },
+    {
+     "c": "Reinforcement learning from human feedback",
+     "a": [
+      "rlhf",
+      "обучение с подкреплением на основе обратной связи от людей"
+     ],
+     "s": 0.0114,
+     "en": "Reinforcement learning from human feedback"
+    },
+    {
+     "c": "Supervised fine-tuning",
+     "a": [
+      "sft",
+      "файнтюнинг",
+      "fine tuning",
+      "дообучение",
+      "finetuning"
+     ],
+     "s": 0.0114,
+     "en": "Fine-tuning"
+    },
+    {
+     "c": "In-context learning",
+     "a": [
+      "обучение в контексте",
+      "icl"
+     ],
+     "s": 0.00477,
+     "en": "In-context learning"
+    },
+    {
+     "c": "Self-training",
+     "a": [
+      "самообучение с псевдометками",
+      "pseudo-labeling"
+     ],
+     "s": 0.000954,
+     "en": "Self-training"
+    },
+    {
+     "c": "Co-training",
+     "a": [
+      "совместное обучение",
+      "cotraining"
+     ],
+     "s": 0.000763,
+     "en": "Co-training"
+    },
+    {
+     "c": "Rote learning",
+     "a": [
+      "зубрёжка"
+     ],
+     "s": 0.000477,
+     "en": "Rote learning"
+    },
+    {
+     "c": "Hebbian learning",
+     "a": [
+      "обучение хебба",
+      "правило хебба",
+      "hebbian",
+      "хеббовское обучение",
+      "hebb's rule"
+     ],
+     "s": 0.00114,
+     "en": "Hebbian learning"
+    },
+    {
+     "c": "Competitive learning",
+     "a": [
+      "соревновательное обучение"
+     ],
+     "s": 0.000382,
+     "en": "Competitive learning"
+    },
+    {
+     "c": "Quantum machine learning",
+     "a": [
+      "квантовое машинное обучение",
+      "qml"
+     ],
+     "s": 0.000954,
+     "en": "Quantum machine learning"
+    },
+    {
+     "c": "Automated machine learning",
+     "a": [
+      "automl",
+      "автоматическое машинное обучение",
+      "автомл"
+     ],
+     "s": 0.00286,
+     "en": "Automated machine learning"
+    }
+   ],
+   "reject": [
+    "нейросеть",
+    "обучение",
+    "ml",
+    "gradient descent",
+    "backpropagation",
+    "neural network",
+    "learning",
+    "backprop"
+   ],
+   "golden": {
+    "c": "Curriculum learning",
+    "why": "термин ввёл Йошуа Бенжио с соавторами в 2009 году: модель учат на примерах возрастающей сложности, как школьника; ранним предшественником называют статью Джеффри Элмана 1993 года «Важность начинать с малого»"
+   },
+   "judgeHint": "Засчитывать виды и парадигмы обучения в машинном обучении (с учителем, без учителя, с подкреплением, transfer, федеративное, few-shot, curriculum и другие), в том числе новые. Fine-tuning, RLHF и in-context learning засчитываются как виды обучения. Алгоритмы (градиентный спуск), модели (нейросеть) и сами слова «обучение» и «машинное обучение» не засчитывать. Deep learning засчитывается как вид обучения. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "нейросеть": "это модель, а не вид обучения",
+    "обучение": "нужно назвать конкретный вид обучения",
+    "ml": "это само машинное обучение, а не его вид",
+    "gradient descent": "это алгоритм оптимизации, а не вид обучения",
+    "backpropagation": "это способ вычисления градиентов, а не вид обучения"
+   },
+   "en": {
+    "text": "Name a kind of learning in machine learning",
+    "note": "Something learning, like supervised learning",
+    "hint": "Count kinds and paradigms of learning in machine learning (supervised, unsupervised, reinforcement, transfer, federated, few-shot, curriculum and others), including recent ones. Fine-tuning, RLHF and in-context learning count as kinds of learning. Algorithms (gradient descent), models (neural network) and the words learning or machine learning alone do not count. Deep learning counts as a kind of learning. Russian and English names count the same.",
+    "golden": "the term was introduced by Yoshua Bengio and colleagues in 2009: the model is trained on examples of increasing difficulty, like a pupil; an early precursor is Jeffrey Elman's 1993 paper on the importance of starting small",
+    "rejectWhy": {
+     "neural network": "a model, not a kind of learning",
+     "learning": "name a specific kind of learning",
+     "ml": "machine learning itself, not a kind of it",
+     "gradient descent": "an optimization algorithm, not a kind of learning",
+     "backprop": "a way of computing gradients, not a kind of learning"
+    }
+   }
+  },
+  {
+   "id": "i18r4",
+   "text": "Назовите проект Apache Software Foundation",
+   "note": "Как Apache Spark; действующий или в архиве",
+   "strip": [
+    "проект",
+    "apache",
+    "апач",
+    "апаче",
+    "проект apache",
+    "project",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Apache Spark",
+     "a": [
+      "spark",
+      "спарк",
+      "apache спарк"
+     ],
+     "s": 0.169,
+     "en": "Apache Spark"
+    },
+    {
+     "c": "Apache Kafka",
+     "a": [
+      "kafka",
+      "кафка"
+     ],
+     "s": 0.141,
+     "en": "Apache Kafka"
+    },
+    {
+     "c": "Apache Hadoop",
+     "a": [
+      "hadoop",
+      "хадуп",
+      "хадоп"
+     ],
+     "s": 0.0847,
+     "en": "Apache Hadoop"
+    },
+    {
+     "c": "Apache Airflow",
+     "a": [
+      "airflow",
+      "эйрфлоу",
+      "аирфлоу"
+     ],
+     "s": 0.0659,
+     "en": "Apache Airflow"
+    },
+    {
+     "c": "Apache HTTP Server",
+     "a": [
+      "apache",
+      "httpd",
+      "apache http",
+      "апач",
+      "апаче",
+      "apache web server"
+     ],
+     "s": 0.0565,
+     "en": "Apache HTTP Server"
+    },
+    {
+     "c": "Apache Tomcat",
+     "a": [
+      "tomcat",
+      "томкат"
+     ],
+     "s": 0.0376,
+     "en": "Apache Tomcat"
+    },
+    {
+     "c": "Apache Flink",
+     "a": [
+      "flink",
+      "флинк"
+     ],
+     "s": 0.0376,
+     "en": "Apache Flink"
+    },
+    {
+     "c": "Apache Cassandra",
+     "a": [
+      "cassandra",
+      "кассандра"
+     ],
+     "s": 0.0282,
+     "en": "Apache Cassandra"
+    },
+    {
+     "c": "Apache Hive",
+     "a": [
+      "hive",
+      "хайв"
+     ],
+     "s": 0.0235,
+     "en": "Apache Hive"
+    },
+    {
+     "c": "Apache HBase",
+     "a": [
+      "hbase",
+      "хбейс",
+      "эйчбейс"
+     ],
+     "s": 0.0188,
+     "en": "Apache HBase"
+    },
+    {
+     "c": "Apache Maven",
+     "a": [
+      "maven",
+      "мавен"
+     ],
+     "s": 0.0235,
+     "en": "Apache Maven"
+    },
+    {
+     "c": "Apache NiFi",
+     "a": [
+      "nifi",
+      "нифи",
+      "найфай"
+     ],
+     "s": 0.0113,
+     "en": "Apache NiFi"
+    },
+    {
+     "c": "Apache Beam",
+     "a": [
+      "beam",
+      "бим"
+     ],
+     "s": 0.00941,
+     "en": "Apache Beam"
+    },
+    {
+     "c": "Apache Zookeeper",
+     "a": [
+      "zookeeper",
+      "зукипер"
+     ],
+     "s": 0.0113,
+     "en": "Apache ZooKeeper"
+    },
+    {
+     "c": "Apache Lucene",
+     "a": [
+      "lucene",
+      "люсин",
+      "лусин"
+     ],
+     "s": 0.00941,
+     "en": "Apache Lucene"
+    },
+    {
+     "c": "Apache Solr",
+     "a": [
+      "solr",
+      "солр"
+     ],
+     "s": 0.00941,
+     "en": "Apache Solr"
+    },
+    {
+     "c": "Apache Superset",
+     "a": [
+      "superset",
+      "суперсет"
+     ],
+     "s": 0.0113,
+     "en": "Apache Superset"
+    },
+    {
+     "c": "Apache Parquet",
+     "a": [
+      "parquet",
+      "паркет"
+     ],
+     "s": 0.0113,
+     "en": "Apache Parquet"
+    },
+    {
+     "c": "Apache Arrow",
+     "a": [
+      "arrow",
+      "эрроу"
+     ],
+     "s": 0.00753,
+     "en": "Apache Arrow"
+    },
+    {
+     "c": "Apache Iceberg",
+     "a": [
+      "iceberg",
+      "айсберг"
+     ],
+     "s": 0.00941,
+     "en": "Apache Iceberg"
+    },
+    {
+     "c": "Apache Hudi",
+     "a": [
+      "hudi",
+      "худи"
+     ],
+     "s": 0.00376,
+     "en": "Apache Hudi"
+    },
+    {
+     "c": "Apache Avro",
+     "a": [
+      "avro",
+      "авро"
+     ],
+     "s": 0.00565,
+     "en": "Apache Avro"
+    },
+    {
+     "c": "Apache Pulsar",
+     "a": [
+      "pulsar",
+      "пульсар"
+     ],
+     "s": 0.00565,
+     "en": "Apache Pulsar"
+    },
+    {
+     "c": "Apache Druid",
+     "a": [
+      "druid",
+      "друид"
+     ],
+     "s": 0.00376,
+     "en": "Apache Druid"
+    },
+    {
+     "c": "Apache Kylin",
+     "a": [
+      "kylin",
+      "килин"
+     ],
+     "s": 0.00141,
+     "en": "Apache Kylin"
+    },
+    {
+     "c": "Apache Camel",
+     "a": [
+      "camel",
+      "кэмел"
+     ],
+     "s": 0.00565,
+     "en": "Apache Camel"
+    },
+    {
+     "c": "Apache Ant",
+     "a": [
+      "ant",
+      "энт"
+     ],
+     "s": 0.00141,
+     "en": "Apache Ant"
+    },
+    {
+     "c": "Apache Ignite",
+     "a": [
+      "ignite",
+      "игнайт"
+     ],
+     "s": 0.00376,
+     "en": "Apache Ignite"
+    },
+    {
+     "c": "Apache Impala",
+     "a": [
+      "impala",
+      "импала"
+     ],
+     "s": 0.00376,
+     "en": "Apache Impala"
+    },
+    {
+     "c": "Apache Storm",
+     "a": [
+      "storm",
+      "сторм"
+     ],
+     "s": 0.00376,
+     "en": "Apache Storm"
+    },
+    {
+     "c": "Apache Mesos",
+     "a": [
+      "mesos",
+      "месос"
+     ],
+     "s": 0.00282,
+     "en": "Apache Mesos"
+    },
+    {
+     "c": "Apache Struts",
+     "a": [
+      "struts",
+      "струтс"
+     ],
+     "s": 0.00376,
+     "en": "Apache Struts"
+    },
+    {
+     "c": "Apache Cordova",
+     "a": [
+      "cordova",
+      "кордова",
+      "phonegap"
+     ],
+     "s": 0.00376,
+     "en": "Apache Cordova"
+    },
+    {
+     "c": "Apache OpenOffice",
+     "a": [
+      "openoffice",
+      "open office",
+      "опен офис",
+      "openoffice.org"
+     ],
+     "s": 0.0113,
+     "en": "Apache OpenOffice"
+    },
+    {
+     "c": "Apache Subversion",
+     "a": [
+      "subversion",
+      "svn",
+      "сабверсион"
+     ],
+     "s": 0.0113,
+     "en": "Apache Subversion"
+    },
+    {
+     "c": "Apache Groovy",
+     "a": [
+      "groovy",
+      "груви",
+      "apache grooviy",
+      "apache groovyy"
+     ],
+     "s": 0.00376,
+     "en": "Apache Groovy"
+    },
+    {
+     "c": "Apache Velocity",
+     "a": [
+      "velocity",
+      "велосити",
+      "apache velocitiy",
+      "apache velocityy"
+     ],
+     "s": 0.00141,
+     "en": "Apache Velocity"
+    },
+    {
+     "c": "Apache CouchDB",
+     "a": [
+      "couchdb",
+      "кауч",
+      "couch db",
+      "каучдб"
+     ],
+     "s": 0.00753,
+     "en": "Apache CouchDB"
+    },
+    {
+     "c": "Apache Wicket",
+     "a": [
+      "wicket",
+      "виккет"
+     ],
+     "s": 0.00113,
+     "en": "Apache Wicket"
+    },
+    {
+     "c": "Apache Kudu",
+     "a": [
+      "kudu",
+      "куду"
+     ],
+     "s": 0.00188,
+     "en": "Apache Kudu"
+    },
+    {
+     "c": "Apache Drill",
+     "a": [
+      "drill",
+      "дрилл"
+     ],
+     "s": 0.00188,
+     "en": "Apache Drill"
+    },
+    {
+     "c": "Apache Zeppelin",
+     "a": [
+      "zeppelin",
+      "зеппелин"
+     ],
+     "s": 0.00282,
+     "en": "Apache Zeppelin"
+    },
+    {
+     "c": "Apache Oozie",
+     "a": [
+      "oozie",
+      "узи"
+     ],
+     "s": 0.00141,
+     "en": "Apache Oozie"
+    },
+    {
+     "c": "Apache Pig",
+     "a": [
+      "pig",
+      "пиг"
+     ],
+     "s": 0.00376,
+     "en": "Apache Pig"
+    },
+    {
+     "c": "Apache Sqoop",
+     "a": [
+      "sqoop",
+      "скуп"
+     ],
+     "s": 0.00188,
+     "en": "Apache Sqoop"
+    },
+    {
+     "c": "Apache Flume",
+     "a": [
+      "flume",
+      "флюм"
+     ],
+     "s": 0.00188,
+     "en": "Apache Flume"
+    },
+    {
+     "c": "Apache Ranger",
+     "a": [
+      "ranger",
+      "рейнджер"
+     ],
+     "s": 0.00113,
+     "en": "Apache Ranger"
+    },
+    {
+     "c": "Apache Atlas",
+     "a": [
+      "atlas",
+      "атлас"
+     ],
+     "s": 0.00113,
+     "en": "Apache Atlas"
+    },
+    {
+     "c": "Apache Mahout",
+     "a": [
+      "mahout",
+      "махаут"
+     ],
+     "s": 0.00141,
+     "en": "Apache Mahout"
+    },
+    {
+     "c": "Apache Thrift",
+     "a": [
+      "thrift",
+      "трифт"
+     ],
+     "s": 0.00376,
+     "en": "Apache Thrift"
+    },
+    {
+     "c": "Apache Commons",
+     "a": [
+      "commons",
+      "коммонс"
+     ],
+     "s": 0.00376,
+     "en": "Apache Commons"
+    },
+    {
+     "c": "Apache POI",
+     "a": [
+      "poi",
+      "пой"
+     ],
+     "s": 0.00282,
+     "en": "Apache POI"
+    },
+    {
+     "c": "Apache Log4j",
+     "a": [
+      "log4j",
+      "лог4дж",
+      "log4j2"
+     ],
+     "s": 0.0113,
+     "en": "Apache Log4j"
+    },
+    {
+     "c": "Apache Shiro",
+     "a": [
+      "shiro",
+      "широ"
+     ],
+     "s": 0.000753,
+     "en": "Apache Shiro"
+    },
+    {
+     "c": "Apache Karaf",
+     "a": [
+      "karaf",
+      "караф"
+     ],
+     "s": 0.000565,
+     "en": "Apache Karaf"
+    },
+    {
+     "c": "Apache ActiveMQ",
+     "a": [
+      "activemq",
+      "active mq",
+      "эктив мк"
+     ],
+     "s": 0.00565,
+     "en": "Apache ActiveMQ"
+    },
+    {
+     "c": "Apache Qpid",
+     "a": [
+      "qpid",
+      "квид"
+     ],
+     "s": 0.000565,
+     "en": "Apache Qpid"
+    },
+    {
+     "c": "Apache Nutch",
+     "a": [
+      "nutch",
+      "нач"
+     ],
+     "s": 0.00141,
+     "en": "Apache Nutch"
+    },
+    {
+     "c": "Apache Tika",
+     "a": [
+      "tika",
+      "тика"
+     ],
+     "s": 0.00188,
+     "en": "Apache Tika"
+    },
+    {
+     "c": "Apache James",
+     "a": [
+      "james",
+      "джеймс"
+     ],
+     "s": 0.000565,
+     "en": "Apache James"
+    },
+    {
+     "c": "Apache Cocoon",
+     "a": [
+      "cocoon",
+      "коккон"
+     ],
+     "s": 0.000753,
+     "en": "Apache Cocoon"
+    },
+    {
+     "c": "Apache Harmony",
+     "a": [
+      "harmony",
+      "гармони",
+      "apache harmoniy",
+      "apache harmonyy"
+     ],
+     "s": 0.000565,
+     "en": "Apache Harmony"
+    },
+    {
+     "c": "Apache Gora",
+     "a": [
+      "gora",
+      "гора"
+     ],
+     "s": 0.000282,
+     "en": "Apache Gora"
+    },
+    {
+     "c": "Apache Giraph",
+     "a": [
+      "giraph",
+      "жираф"
+     ],
+     "s": 0.000565,
+     "en": "Apache Giraph"
+    },
+    {
+     "c": "Apache Airavata",
+     "a": [
+      "airavata",
+      "айравата"
+     ],
+     "s": 0.000282,
+     "en": "Apache Airavata"
+    },
+    {
+     "c": "Apache OpenWhisk",
+     "a": [
+      "openwhisk",
+      "open whisk"
+     ],
+     "s": 0.000753,
+     "en": "Apache OpenWhisk"
+    },
+    {
+     "c": "Apache SkyWalking",
+     "a": [
+      "skywalking",
+      "скайвокинг"
+     ],
+     "s": 0.00141,
+     "en": "Apache SkyWalking"
+    },
+    {
+     "c": "Apache Dubbo",
+     "a": [
+      "dubbo",
+      "дуббо"
+     ],
+     "s": 0.00113,
+     "en": "Apache Dubbo"
+    },
+    {
+     "c": "Apache ShardingSphere",
+     "a": [
+      "shardingsphere"
+     ],
+     "s": 0.000565,
+     "en": "Apache ShardingSphere"
+    },
+    {
+     "c": "Apache Doris",
+     "a": [
+      "doris",
+      "дорис"
+     ],
+     "s": 0.000941,
+     "en": "Apache Doris"
+    },
+    {
+     "c": "Apache Pinot",
+     "a": [
+      "pinot",
+      "пино"
+     ],
+     "s": 0.000941,
+     "en": "Apache Pinot"
+    },
+    {
+     "c": "Apache Hop",
+     "a": [
+      "hop",
+      "хоп"
+     ],
+     "s": 0.000376,
+     "en": "Apache Hop"
+    },
+    {
+     "c": "Apache Ozone",
+     "a": [
+      "ozone",
+      "озон"
+     ],
+     "s": 0.000565,
+     "en": "Apache Ozone"
+    },
+    {
+     "c": "Apache Livy",
+     "a": [
+      "livy",
+      "ливи",
+      "apache liviy",
+      "apache livyy"
+     ],
+     "s": 0.000565,
+     "en": "Apache Livy"
+    },
+    {
+     "c": "Apache Samza",
+     "a": [
+      "samza",
+      "самза"
+     ],
+     "s": 0.00113,
+     "en": "Apache Samza"
+    },
+    {
+     "c": "Apache Gobblin",
+     "a": [
+      "gobblin",
+      "гоббл"
+     ],
+     "s": 0.000376,
+     "en": "Apache Gobblin"
+    },
+    {
+     "c": "Apache Calcite",
+     "a": [
+      "calcite",
+      "кальцит"
+     ],
+     "s": 0.00188,
+     "en": "Apache Calcite"
+    },
+    {
+     "c": "Apache Trafodion",
+     "a": [
+      "trafodion"
+     ],
+     "s": 0.000282,
+     "en": "Apache Trafodion"
+    },
+    {
+     "c": "Apache MXNet",
+     "a": [
+      "mxnet",
+      "мхнет"
+     ],
+     "s": 0.00188,
+     "en": "Apache MXNet"
+    }
+   ],
+   "reject": [
+    "nginx",
+    "elasticsearch",
+    "kubernetes",
+    "docker",
+    "redis",
+    "mongodb",
+    "проект",
+    "project"
+   ],
+   "golden": {
+    "c": "Apache Ant",
+    "why": "название расшифровывается как Another Neat Tool («ещё один славный инструмент»): систему сборки придумал Джеймс Дункан Дэвидсон, когда работал над эталонным движком JSP и сервлетов Sun, а как отдельный релиз она вышла 19 июля 2000 года"
+   },
+   "judgeHint": "Засчитывать проекты Apache Software Foundation, действующие и перенесённые в архив (Attic): Spark, Kafka, Hadoop, Airflow, Tomcat, Ant и другие. Название с приставкой «Apache» и без неё считается одним ответом. Слово «Apache» само по себе засчитывать как Apache HTTP Server. Проекты других организаций (Kubernetes, Elasticsearch, Redis) и продукты, которые просто используют лицензию Apache 2.0, не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "nginx": "это не проект Apache Software Foundation",
+    "elasticsearch": "это не проект Apache Software Foundation",
+    "kubernetes": "это проект CNCF, а не Apache Software Foundation",
+    "docker": "это не проект Apache Software Foundation",
+    "redis": "это не проект Apache Software Foundation",
+    "mongodb": "это не проект Apache Software Foundation",
+    "проект": "нужно назвать конкретный проект"
+   },
+   "en": {
+    "text": "Name an Apache Software Foundation project",
+    "note": "Like Apache Spark; current or retired",
+    "hint": "Count Apache Software Foundation projects, current and retired to the Attic: Spark, Kafka, Hadoop, Airflow, Tomcat, Ant and others. The name with and without the word Apache is one answer. The word Apache alone counts as Apache HTTP Server. Projects of other organisations (Kubernetes, Elasticsearch, Redis) and products that merely use the Apache 2.0 licence do not count. Russian and English names count the same.",
+    "golden": "the name stands for Another Neat Tool: the build tool was conceived by James Duncan Davidson while working on Sun's JSP and Servlet reference engine, and it became a standalone release on 19 July 2000",
+    "rejectWhy": {
+     "nginx": "not an Apache Software Foundation project",
+     "elasticsearch": "not an Apache Software Foundation project",
+     "kubernetes": "a CNCF project, not an Apache Software Foundation one",
+     "docker": "not an Apache Software Foundation project",
+     "redis": "not an Apache Software Foundation project",
+     "mongodb": "not an Apache Software Foundation project",
+     "project": "name a specific project"
+    }
+   }
+  },
+  {
+   "id": "i18r5",
+   "text": "Назовите термин из Kubernetes или Docker",
+   "note": "Как под или контейнер",
+   "strip": [
+    "термин",
+    "kubernetes",
+    "docker",
+    "докер",
+    "кубернетес",
+    "из",
+    "term",
+    "k8s",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Pod",
+     "a": [
+      "под",
+      "поды",
+      "pods"
+     ],
+     "s": 0.2,
+     "en": "Pod"
+    },
+    {
+     "c": "Container",
+     "a": [
+      "контейнер",
+      "контейнеры",
+      "containers"
+     ],
+     "s": 0.096,
+     "en": "Container"
+    },
+    {
+     "c": "Docker image",
+     "a": [
+      "образ",
+      "image",
+      "docker образ",
+      "образ docker",
+      "образ контейнера",
+      "images",
+      "container image"
+     ],
+     "s": 0.06,
+     "en": "Image"
+    },
+    {
+     "c": "Dockerfile",
+     "a": [
+      "докерфайл",
+      "докер файл",
+      "docker file"
+     ],
+     "s": 0.036,
+     "en": "Dockerfile"
+    },
+    {
+     "c": "Deployment",
+     "a": [
+      "деплоймент",
+      "деплой",
+      "deployments"
+     ],
+     "s": 0.036,
+     "en": "Deployment"
+    },
+    {
+     "c": "Service",
+     "a": [
+      "сервис",
+      "services",
+      "k8s service"
+     ],
+     "s": 0.024,
+     "en": "Service"
+    },
+    {
+     "c": "Node",
+     "a": [
+      "нода",
+      "нод",
+      "узел",
+      "nodes"
+     ],
+     "s": 0.024,
+     "en": "Node"
+    },
+    {
+     "c": "Cluster",
+     "a": [
+      "кластер",
+      "clusters"
+     ],
+     "s": 0.03,
+     "en": "Cluster"
+    },
+    {
+     "c": "Namespace",
+     "a": [
+      "нэймспейс",
+      "пространство имён",
+      "неймспейс",
+      "namespaces"
+     ],
+     "s": 0.018,
+     "en": "Namespace"
+    },
+    {
+     "c": "Ingress",
+     "a": [
+      "ингресс",
+      "ingress controller",
+      "ингресс контроллер"
+     ],
+     "s": 0.018,
+     "en": "Ingress"
+    },
+    {
+     "c": "Volume",
+     "a": [
+      "том",
+      "волюм",
+      "volumes"
+     ],
+     "s": 0.018,
+     "en": "Volume"
+    },
+    {
+     "c": "ConfigMap",
+     "a": [
+      "конфигмап",
+      "config map",
+      "конфиг мап"
+     ],
+     "s": 0.012,
+     "en": "ConfigMap"
+    },
+    {
+     "c": "Secret",
+     "a": [
+      "секрет",
+      "secrets"
+     ],
+     "s": 0.009,
+     "en": "Secret"
+    },
+    {
+     "c": "Helm",
+     "a": [
+      "хелм",
+      "helm chart",
+      "чарт",
+      "chart"
+     ],
+     "s": 0.018,
+     "en": "Helm"
+    },
+    {
+     "c": "kubectl",
+     "a": [
+      "кубкетл",
+      "кубктл",
+      "kube control",
+      "kubectl apply",
+      "kubecuddle"
+     ],
+     "s": 0.018,
+     "en": "kubectl"
+    },
+    {
+     "c": "Kubelet",
+     "a": [
+      "кубелет"
+     ],
+     "s": 0.0072,
+     "en": "Kubelet"
+    },
+    {
+     "c": "ReplicaSet",
+     "a": [
+      "реплика сет",
+      "replica set",
+      "реплика",
+      "replica"
+     ],
+     "s": 0.009,
+     "en": "ReplicaSet"
+    },
+    {
+     "c": "StatefulSet",
+     "a": [
+      "stateful set",
+      "стейтфулсет"
+     ],
+     "s": 0.0072,
+     "en": "StatefulSet"
+    },
+    {
+     "c": "DaemonSet",
+     "a": [
+      "daemon set",
+      "демонсет"
+     ],
+     "s": 0.006,
+     "en": "DaemonSet"
+    },
+    {
+     "c": "Job",
+     "a": [
+      "джоб",
+      "jobs"
+     ],
+     "s": 0.0036,
+     "en": "Job"
+    },
+    {
+     "c": "CronJob",
+     "a": [
+      "кронджоб",
+      "cron job"
+     ],
+     "s": 0.0048,
+     "en": "CronJob"
+    },
+    {
+     "c": "Docker Compose",
+     "a": [
+      "композ",
+      "compose",
+      "докер композ"
+     ],
+     "s": 0.024,
+     "en": "Docker Compose"
+    },
+    {
+     "c": "Docker Swarm",
+     "a": [
+      "swarm",
+      "свёрм",
+      "сворм",
+      "докер сварм",
+      "docker swarm mode"
+     ],
+     "s": 0.012,
+     "en": "Docker Swarm"
+    },
+    {
+     "c": "Docker Hub",
+     "a": [
+      "dockerhub",
+      "докер хаб",
+      "hub"
+     ],
+     "s": 0.015,
+     "en": "Docker Hub"
+    },
+    {
+     "c": "Registry",
+     "a": [
+      "реестр",
+      "container registry",
+      "registriy",
+      "registryy"
+     ],
+     "s": 0.0048,
+     "en": "Registry"
+    },
+    {
+     "c": "Sidecar",
+     "a": [
+      "сайдкар",
+      "sidecar container"
+     ],
+     "s": 0.0048,
+     "en": "Sidecar"
+    },
+    {
+     "c": "Init container",
+     "a": [
+      "инит контейнер",
+      "initcontainer"
+     ],
+     "s": 0.003,
+     "en": "Init container"
+    },
+    {
+     "c": "Taint",
+     "a": [
+      "тейнт",
+      "taints"
+     ],
+     "s": 0.0018,
+     "en": "Taint"
+    },
+    {
+     "c": "Toleration",
+     "a": [
+      "толерейшен",
+      "tolerations"
+     ],
+     "s": 0.0015,
+     "en": "Toleration"
+    },
+    {
+     "c": "Affinity",
+     "a": [
+      "аффинити",
+      "node affinity",
+      "pod affinity",
+      "affinitiy",
+      "affinityy"
+     ],
+     "s": 0.0024,
+     "en": "Affinity"
+    },
+    {
+     "c": "Label",
+     "a": [
+      "лейбл",
+      "метка",
+      "labels"
+     ],
+     "s": 0.003,
+     "en": "Label"
+    },
+    {
+     "c": "Selector",
+     "a": [
+      "селектор",
+      "label selector"
+     ],
+     "s": 0.0024,
+     "en": "Selector"
+    },
+    {
+     "c": "Annotation",
+     "a": [
+      "аннотация",
+      "annotations"
+     ],
+     "s": 0.0018,
+     "en": "Annotation"
+    },
+    {
+     "c": "Control plane",
+     "a": [
+      "контрол плейн",
+      "управляющий слой",
+      "мастер",
+      "master node"
+     ],
+     "s": 0.0072,
+     "en": "Control plane"
+    },
+    {
+     "c": "API server",
+     "a": [
+      "апи сервер",
+      "kube-apiserver"
+     ],
+     "s": 0.0048,
+     "en": "API server"
+    },
+    {
+     "c": "etcd",
+     "a": [
+      "етсд",
+      "итси-ди",
+      "итсид",
+      "etc d"
+     ],
+     "s": 0.0012,
+     "en": "etcd"
+    },
+    {
+     "c": "Scheduler",
+     "a": [
+      "планировщик",
+      "kube-scheduler",
+      "шедулер"
+     ],
+     "s": 0.0036,
+     "en": "Scheduler"
+    },
+    {
+     "c": "Controller manager",
+     "a": [
+      "kube-controller-manager",
+      "контроллер менеджер"
+     ],
+     "s": 0.0012,
+     "en": "Controller manager"
+    },
+    {
+     "c": "kube-proxy",
+     "a": [
+      "кубпрокси",
+      "kube-proxiy",
+      "kube-proxyy"
+     ],
+     "s": 0.003,
+     "en": "kube-proxy"
+    },
+    {
+     "c": "CNI",
+     "a": [
+      "сни",
+      "container network interface"
+     ],
+     "s": 0.0024,
+     "en": "CNI"
+    },
+    {
+     "c": "CRI",
+     "a": [
+      "container runtime interface"
+     ],
+     "s": 0.0012,
+     "en": "CRI"
+    },
+    {
+     "c": "containerd",
+     "a": [
+      "контейнерд",
+      "containerd runtime"
+     ],
+     "s": 0.0036,
+     "en": "containerd"
+    },
+    {
+     "c": "runc",
+     "a": [
+      "ранси",
+      "ран си"
+     ],
+     "s": 0.00072,
+     "en": "runc"
+    },
+    {
+     "c": "CRD",
+     "a": [
+      "custom resource definition",
+      "крд",
+      "кастомный ресурс",
+      "custom resource"
+     ],
+     "s": 0.0024,
+     "en": "CRD"
+    },
+    {
+     "c": "Operator",
+     "a": [
+      "оператор",
+      "k8s operator",
+      "operators",
+      "kubernetes operator"
+     ],
+     "s": 0.0048,
+     "en": "Operator"
+    },
+    {
+     "c": "HPA",
+     "a": [
+      "horizontal pod autoscaler",
+      "хпа",
+      "автоскейлер"
+     ],
+     "s": 0.0036,
+     "en": "HPA"
+    },
+    {
+     "c": "PersistentVolume",
+     "a": [
+      "pv",
+      "persistent volume",
+      "персистент волюм"
+     ],
+     "s": 0.0036,
+     "en": "PersistentVolume"
+    },
+    {
+     "c": "PersistentVolumeClaim",
+     "a": [
+      "pvc",
+      "persistent volume claim"
+     ],
+     "s": 0.0036,
+     "en": "PersistentVolumeClaim"
+    },
+    {
+     "c": "StorageClass",
+     "a": [
+      "storage class",
+      "сторейдж класс"
+     ],
+     "s": 0.0012,
+     "en": "StorageClass"
+    },
+    {
+     "c": "RBAC",
+     "a": [
+      "рбак",
+      "role based access control"
+     ],
+     "s": 0.0024,
+     "en": "RBAC"
+    },
+    {
+     "c": "ServiceAccount",
+     "a": [
+      "service account",
+      "сервис аккаунт"
+     ],
+     "s": 0.0018,
+     "en": "ServiceAccount"
+    },
+    {
+     "c": "Readiness probe",
+     "a": [
+      "readinessprobe",
+      "readiness"
+     ],
+     "s": 0.0036,
+     "en": "Readiness probe"
+    },
+    {
+     "c": "Liveness probe",
+     "a": [
+      "livenessprobe",
+      "liveness"
+     ],
+     "s": 0.0036,
+     "en": "Liveness probe"
+    },
+    {
+     "c": "Rolling update",
+     "a": [
+      "роллинг апдейт",
+      "rollout"
+     ],
+     "s": 0.0036,
+     "en": "Rolling update"
+    },
+    {
+     "c": "Minikube",
+     "a": [
+      "миникуб",
+      "мини куб"
+     ],
+     "s": 0.0048,
+     "en": "Minikube"
+    },
+    {
+     "c": "Kind",
+     "a": [
+      "кинд",
+      "kubernetes in docker"
+     ],
+     "s": 0.0012,
+     "en": "kind"
+    },
+    {
+     "c": "k3s",
+     "a": [
+      "к3с",
+      "k3s rancher"
+     ],
+     "s": 0.0024,
+     "en": "k3s"
+    },
+    {
+     "c": "Kustomize",
+     "a": [
+      "кастомайз",
+      "kustomization"
+     ],
+     "s": 0.0024,
+     "en": "Kustomize"
+    },
+    {
+     "c": "Multi-stage build",
+     "a": [
+      "мультистейдж",
+      "multistage build",
+      "мультистейдж билд"
+     ],
+     "s": 0.0024,
+     "en": "Multi-stage build"
+    },
+    {
+     "c": "Layer",
+     "a": [
+      "слой",
+      "layers",
+      "laer"
+     ],
+     "s": 0.0036,
+     "en": "Layer"
+    },
+    {
+     "c": "Docker daemon",
+     "a": [
+      "dockerd",
+      "докер демон"
+     ],
+     "s": 0.0024,
+     "en": "Docker daemon"
+    },
+    {
+     "c": "Docker network",
+     "a": [
+      "сеть docker",
+      "bridge network",
+      "bridge"
+     ],
+     "s": 0.0018,
+     "en": "Docker network"
+    },
+    {
+     "c": "Entrypoint",
+     "a": [
+      "энтрипоинт",
+      "entry point",
+      "docker entrypoint"
+     ],
+     "s": 0.0024,
+     "en": "ENTRYPOINT"
+    },
+    {
+     "c": "CMD",
+     "a": [
+      "команда cmd",
+      "цмд"
+     ],
+     "s": 0.0018,
+     "en": "CMD"
+    },
+    {
+     "c": ".dockerignore",
+     "a": [
+      "докеригнор"
+     ],
+     "s": 0.0012,
+     "en": ".dockerignore"
+    },
+    {
+     "c": "Pause container",
+     "a": [
+      "pause",
+      "pause контейнер",
+      "паузный контейнер"
+     ],
+     "s": 0.00048,
+     "en": "Pause container"
+    },
+    {
+     "c": "Ephemeral container",
+     "a": [
+      "ephemeral",
+      "эфемерный контейнер"
+     ],
+     "s": 0.00048,
+     "en": "Ephemeral container"
+    },
+    {
+     "c": "Pod disruption budget",
+     "a": [
+      "pdb"
+     ],
+     "s": 0.00048,
+     "en": "Pod disruption budget"
+    },
+    {
+     "c": "Admission controller",
+     "a": [
+      "admission webhook",
+      "admission"
+     ],
+     "s": 0.00072,
+     "en": "Admission controller"
+    },
+    {
+     "c": "Network policy",
+     "a": [
+      "networkpolicy",
+      "сетевая политика",
+      "network policiy",
+      "network policyy"
+     ],
+     "s": 0.0018,
+     "en": "NetworkPolicy"
+    },
+    {
+     "c": "Istio",
+     "a": [
+      "истио"
+     ],
+     "s": 0.003,
+     "en": "Istio"
+    },
+    {
+     "c": "Kubeadm",
+     "a": [
+      "кубадм",
+      "kube adm"
+     ],
+     "s": 0.0012,
+     "en": "kubeadm"
+    },
+    {
+     "c": "Podman",
+     "a": [
+      "подман"
+     ],
+     "s": 0.0024,
+     "en": "Podman"
+    },
+    {
+     "c": "Buildah",
+     "a": [
+      "билдах"
+     ],
+     "s": 0.00048,
+     "en": "Buildah"
+    }
+   ],
+   "reject": [
+    "kubernetes",
+    "k8s",
+    "docker",
+    "devops",
+    "vm",
+    "терминал",
+    "virtual machine",
+    "term"
+   ],
+   "golden": {
+    "c": "etcd",
+    "why": "название образовано от каталога /etc, где в Unix лежат конфигурационные файлы, и буквы d: /etc служит одной системе, а etcd хранит конфигурацию распределённых систем, и именно в нём Kubernetes держит своё состояние"
+   },
+   "judgeHint": "Засчитывать термины, объекты и команды Kubernetes и Docker: pod, deployment, ingress, namespace, kubectl, Dockerfile, image, volume, compose, swarm и другие. Названия компонентов (kubelet, etcd, containerd) тоже засчитываются. Сами слова «Kubernetes», «k8s», «Docker» и общие понятия вне этих систем («виртуальная машина», «DevOps») не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "kubernetes": "это сама платформа, а не её термин",
+    "k8s": "это сокращение самой платформы, а не её термин",
+    "docker": "это сам инструмент, а не его термин",
+    "devops": "это подход, а не термин Kubernetes или Docker",
+    "vm": "виртуальная машина не термин Kubernetes или Docker",
+    "терминал": "нужно назвать конкретный термин"
+   },
+   "en": {
+    "text": "Name a Kubernetes or Docker term",
+    "note": "Like pod or container",
+    "hint": "Count terms, objects and commands of Kubernetes and Docker: pod, deployment, ingress, namespace, kubectl, Dockerfile, image, volume, compose, swarm and others. Component names (kubelet, etcd, containerd) count too. The words Kubernetes, k8s and Docker themselves and general concepts outside these systems (virtual machine, DevOps) do not count. Russian and English names count the same.",
+    "golden": "the name comes from the /etc directory where Unix keeps configuration files plus the letter d: /etc serves a single system, while etcd stores configuration for distributed systems, and it is where Kubernetes keeps its state",
+    "rejectWhy": {
+     "kubernetes": "the platform itself, not a term from it",
+     "k8s": "an abbreviation of the platform itself, not a term from it",
+     "docker": "the tool itself, not a term from it",
+     "devops": "an approach, not a Kubernetes or Docker term",
+     "virtual machine": "a virtual machine is not a Kubernetes or Docker term",
+     "term": "name a specific term"
+    }
+   }
+  },
+  {
+   "id": "i18r6",
+   "text": "Назовите продукт Microsoft",
+   "note": "Программу, сервис или устройство, нынешние или закрытые",
+   "strip": [
+    "продукт",
+    "microsoft",
+    "майкрософт",
+    "от microsoft",
+    "продукт microsoft",
+    "product",
+    "from microsoft",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Windows",
+     "a": [
+      "виндовс",
+      "винда",
+      "windows os",
+      "венда"
+     ],
+     "s": 0.2,
+     "en": "Windows"
+    },
+    {
+     "c": "Office",
+     "a": [
+      "офис",
+      "ms office",
+      "microsoft office",
+      "мс офис"
+     ],
+     "s": 0.0504,
+     "en": "Microsoft Office"
+    },
+    {
+     "c": "Word",
+     "a": [
+      "ворд",
+      "microsoft word",
+      "ms word"
+     ],
+     "s": 0.0294,
+     "en": "Word"
+    },
+    {
+     "c": "Excel",
+     "a": [
+      "эксель",
+      "эксел",
+      "microsoft excel",
+      "ms excel"
+     ],
+     "s": 0.0294,
+     "en": "Excel"
+    },
+    {
+     "c": "Azure",
+     "a": [
+      "азур",
+      "азюр",
+      "microsoft azure"
+     ],
+     "s": 0.0294,
+     "en": "Azure"
+    },
+    {
+     "c": "Xbox",
+     "a": [
+      "иксбокс",
+      "хбокс",
+      "икс бокс",
+      "x box"
+     ],
+     "s": 0.0252,
+     "en": "Xbox"
+    },
+    {
+     "c": "Teams",
+     "a": [
+      "тимс",
+      "microsoft teams",
+      "тимз"
+     ],
+     "s": 0.021,
+     "en": "Teams"
+    },
+    {
+     "c": "Outlook",
+     "a": [
+      "аутлук",
+      "ms outlook"
+     ],
+     "s": 0.0168,
+     "en": "Outlook"
+    },
+    {
+     "c": "PowerPoint",
+     "a": [
+      "повер поинт",
+      "поверпоинт",
+      "пауэрпоинт",
+      "power point"
+     ],
+     "s": 0.0168,
+     "en": "PowerPoint"
+    },
+    {
+     "c": "Visual Studio",
+     "a": [
+      "вижуал студио",
+      "вижуал студия",
+      "vs",
+      "visual studio ide",
+      "vs ide"
+     ],
+     "s": 0.0168,
+     "en": "Visual Studio"
+    },
+    {
+     "c": "Visual Studio Code",
+     "a": [
+      "vs code",
+      "vscode",
+      "вс код"
+     ],
+     "s": 0.021,
+     "en": "Visual Studio Code"
+    },
+    {
+     "c": "Internet Explorer",
+     "a": [
+      "ie",
+      "эксплорер",
+      "интернет эксплорер",
+      "осёл",
+      "internet explorer 6"
+     ],
+     "s": 0.0168,
+     "en": "Internet Explorer"
+    },
+    {
+     "c": "Edge",
+     "a": [
+      "эдж",
+      "microsoft edge"
+     ],
+     "s": 0.0126,
+     "en": "Edge"
+    },
+    {
+     "c": "Surface",
+     "a": [
+      "сюрфейс",
+      "microsoft surface",
+      "серфейс"
+     ],
+     "s": 0.0084,
+     "en": "Surface"
+    },
+    {
+     "c": "Bing",
+     "a": [
+      "бинг"
+     ],
+     "s": 0.0126,
+     "en": "Bing"
+    },
+    {
+     "c": "SQL Server",
+     "a": [
+      "эскуэль сервер",
+      "mssql",
+      "ms sql",
+      "sql сервер"
+     ],
+     "s": 0.0126,
+     "en": "SQL Server"
+    },
+    {
+     "c": "GitHub",
+     "a": [
+      "гитхаб",
+      "гитхаб microsoft"
+     ],
+     "s": 0.0168,
+     "en": "GitHub"
+    },
+    {
+     "c": "LinkedIn",
+     "a": [
+      "линкедин",
+      "линкедин microsoft"
+     ],
+     "s": 0.0126,
+     "en": "LinkedIn"
+    },
+    {
+     "c": "Skype",
+     "a": [
+      "скайп"
+     ],
+     "s": 0.0168,
+     "en": "Skype"
+    },
+    {
+     "c": "OneDrive",
+     "a": [
+      "ванадрайв",
+      "ван драйв",
+      "one drive"
+     ],
+     "s": 0.0084,
+     "en": "OneDrive"
+    },
+    {
+     "c": "OneNote",
+     "a": [
+      "ванноут",
+      "one note"
+     ],
+     "s": 0.0063,
+     "en": "OneNote"
+    },
+    {
+     "c": "SharePoint",
+     "a": [
+      "шерпоинт",
+      "шарепоинт",
+      "share point"
+     ],
+     "s": 0.00504,
+     "en": "SharePoint"
+    },
+    {
+     "c": "Copilot",
+     "a": [
+      "копилот",
+      "microsoft copilot",
+      "windows copilot"
+     ],
+     "s": 0.0126,
+     "en": "Copilot"
+    },
+    {
+     "c": "Paint",
+     "a": [
+      "пэинт",
+      "ms paint",
+      "паинт",
+      "mspaint"
+     ],
+     "s": 0.0084,
+     "en": "Paint"
+    },
+    {
+     "c": "Notepad",
+     "a": [
+      "блокнот",
+      "нотпад"
+     ],
+     "s": 0.0063,
+     "en": "Notepad"
+    },
+    {
+     "c": "Minecraft",
+     "a": [
+      "майнкрафт",
+      "майн",
+      "майнкрафт mojang"
+     ],
+     "s": 0.0084,
+     "en": "Minecraft"
+    },
+    {
+     "c": "Clippy",
+     "a": [
+      "клиппи",
+      "скрепка",
+      "скрепыш",
+      "office assistant",
+      "помощник скрепка",
+      "clippiy",
+      "clippyy"
+     ],
+     "s": 0.0063,
+     "en": "Clippy"
+    },
+    {
+     "c": "Internet Information Services",
+     "a": [
+      "iis",
+      "ай ай эс"
+     ],
+     "s": 0.00252,
+     "en": "IIS"
+    },
+    {
+     "c": ".NET",
+     "a": [
+      "дотнет",
+      "dotnet",
+      "нэт",
+      ".net framework"
+     ],
+     "s": 0.0126,
+     "en": ".NET"
+    },
+    {
+     "c": "C#",
+     "a": [
+      "си шарп",
+      "сишарп",
+      "c sharp",
+      "csharp"
+     ],
+     "s": 0.0126,
+     "en": "C#"
+    },
+    {
+     "c": "TypeScript",
+     "a": [
+      "тайпскрипт",
+      "тс",
+      "ts"
+     ],
+     "s": 0.0126,
+     "en": "TypeScript"
+    },
+    {
+     "c": "PowerShell",
+     "a": [
+      "пауэршелл",
+      "повершелл",
+      "power shell"
+     ],
+     "s": 0.0105,
+     "en": "PowerShell"
+    },
+    {
+     "c": "Power BI",
+     "a": [
+      "пауэр би ай",
+      "повер би ай",
+      "powerbi",
+      "пауэр би"
+     ],
+     "s": 0.0084,
+     "en": "Power BI"
+    },
+    {
+     "c": "Power Apps",
+     "a": [
+      "power app",
+      "пауэр апс"
+     ],
+     "s": 0.00168,
+     "en": "Power Apps"
+    },
+    {
+     "c": "Power Automate",
+     "a": [
+      "flow",
+      "microsoft flow"
+     ],
+     "s": 0.00168,
+     "en": "Power Automate"
+    },
+    {
+     "c": "Dynamics 365",
+     "a": [
+      "dynamics",
+      "динамикс",
+      "dynamics crm",
+      "dynamics ax"
+     ],
+     "s": 0.00336,
+     "en": "Dynamics 365"
+    },
+    {
+     "c": "Hotmail",
+     "a": [
+      "хотмейл"
+     ],
+     "s": 0.00504,
+     "en": "Hotmail"
+    },
+    {
+     "c": "MSN Messenger",
+     "a": [
+      "msn",
+      "мсн",
+      "windows live messenger",
+      "мсн мессенджер"
+     ],
+     "s": 0.00504,
+     "en": "MSN Messenger"
+    },
+    {
+     "c": "Windows Phone",
+     "a": [
+      "виндовс фон",
+      "windows mobile",
+      "виндоуз фон"
+     ],
+     "s": 0.00504,
+     "en": "Windows Phone"
+    },
+    {
+     "c": "Zune",
+     "a": [
+      "зьюн",
+      "зун"
+     ],
+     "s": 0.00336,
+     "en": "Zune"
+    },
+    {
+     "c": "Kinect",
+     "a": [
+      "кинект",
+      "кинэкт"
+     ],
+     "s": 0.0042,
+     "en": "Kinect"
+    },
+    {
+     "c": "HoloLens",
+     "a": [
+      "хололенс",
+      "holo lens"
+     ],
+     "s": 0.00336,
+     "en": "HoloLens"
+    },
+    {
+     "c": "Cortana",
+     "a": [
+      "кортана"
+     ],
+     "s": 0.00504,
+     "en": "Cortana"
+    },
+    {
+     "c": "Windows Media Player",
+     "a": [
+      "wmp",
+      "виндовс медиа плеер",
+      "медиа плеер",
+      "windows media plaer"
+     ],
+     "s": 0.00336,
+     "en": "Windows Media Player"
+    },
+    {
+     "c": "Silverlight",
+     "a": [
+      "сильверлайт"
+     ],
+     "s": 0.00252,
+     "en": "Silverlight"
+    },
+    {
+     "c": "Access",
+     "a": [
+      "аксесс",
+      "ms access",
+      "microsoft access"
+     ],
+     "s": 0.0042,
+     "en": "Access"
+    },
+    {
+     "c": "Publisher",
+     "a": [
+      "паблишер",
+      "ms publisher"
+     ],
+     "s": 0.00126,
+     "en": "Publisher"
+    },
+    {
+     "c": "Visio",
+     "a": [
+      "визио",
+      "microsoft visio"
+     ],
+     "s": 0.00252,
+     "en": "Visio"
+    },
+    {
+     "c": "Project",
+     "a": [
+      "microsoft project",
+      "ms project",
+      "проект",
+      "мс проджект"
+     ],
+     "s": 0.0021,
+     "en": "Project"
+    },
+    {
+     "c": "FrontPage",
+     "a": [
+      "фронтпейдж",
+      "front page"
+     ],
+     "s": 0.00168,
+     "en": "FrontPage"
+    },
+    {
+     "c": "Encarta",
+     "a": [
+      "энкарта",
+      "microsoft encarta"
+     ],
+     "s": 0.0021,
+     "en": "Encarta"
+    },
+    {
+     "c": "Windows Vista",
+     "a": [
+      "виста",
+      "vista",
+      "висту"
+     ],
+     "s": 0.0063,
+     "en": "Windows Vista"
+    },
+    {
+     "c": "Windows XP",
+     "a": [
+      "хр",
+      "виндовс хр",
+      "win xp",
+      "windows хр",
+      "winxp",
+      "xp"
+     ],
+     "s": 0.0084,
+     "en": "Windows XP"
+    },
+    {
+     "c": "Windows 11",
+     "a": [
+      "винда 11",
+      "win 11",
+      "виндовс 11"
+     ],
+     "s": 0.0063,
+     "en": "Windows 11"
+    },
+    {
+     "c": "Windows 95",
+     "a": [
+      "win 95",
+      "виндовс 95",
+      "win95"
+     ],
+     "s": 0.00336,
+     "en": "Windows 95"
+    },
+    {
+     "c": "Windows ME",
+     "a": [
+      "millennium",
+      "windows millennium",
+      "ме",
+      "windows millennium edition"
+     ],
+     "s": 0.00168,
+     "en": "Windows ME"
+    },
+    {
+     "c": "MS-DOS",
+     "a": [
+      "dos",
+      "мс дос",
+      "дос"
+     ],
+     "s": 0.0084,
+     "en": "MS-DOS"
+    },
+    {
+     "c": "Windows Server",
+     "a": [
+      "виндовс сервер",
+      "windows server 2019",
+      "server"
+     ],
+     "s": 0.00252,
+     "en": "Windows Server"
+    },
+    {
+     "c": "Hyper-V",
+     "a": [
+      "хайпервизор",
+      "хайпер ви",
+      "hyperv"
+     ],
+     "s": 0.0042,
+     "en": "Hyper-V"
+    },
+    {
+     "c": "Active Directory",
+     "a": [
+      "ad",
+      "ацтив директори",
+      "активная директория",
+      "актив директори",
+      "active directoriy",
+      "active directoryy"
+     ],
+     "s": 0.00336,
+     "en": "Active Directory"
+    },
+    {
+     "c": "Exchange",
+     "a": [
+      "exchange server",
+      "эксчейндж",
+      "мс эксчейндж"
+     ],
+     "s": 0.0021,
+     "en": "Exchange"
+    },
+    {
+     "c": "Windows Defender",
+     "a": [
+      "defender",
+      "дефендер",
+      "защитник windows",
+      "microsoft defender"
+     ],
+     "s": 0.0042,
+     "en": "Windows Defender"
+    },
+    {
+     "c": "Microsoft Bob",
+     "a": [
+      "боб",
+      "мс боб",
+      "bob"
+     ],
+     "s": 0.00126,
+     "en": "Microsoft Bob"
+    },
+    {
+     "c": "Microsoft Kin",
+     "a": [
+      "kin",
+      "кин"
+     ],
+     "s": 0.000336,
+     "en": "Microsoft Kin"
+    },
+    {
+     "c": "Windows RT",
+     "a": [
+      "рт",
+      "windows rt tablet"
+     ],
+     "s": 0.00042,
+     "en": "Windows RT"
+    },
+    {
+     "c": "Microsoft Band",
+     "a": [
+      "band",
+      "браслет microsoft"
+     ],
+     "s": 0.00042,
+     "en": "Microsoft Band"
+    },
+    {
+     "c": "Microsoft Tay",
+     "a": [
+      "tay",
+      "тэй",
+      "tay chatbot"
+     ],
+     "s": 0.00126,
+     "en": "Microsoft Tay"
+    },
+    {
+     "c": "Xbox Live",
+     "a": [
+      "xbox live gold",
+      "live",
+      "иксбокс лайв"
+     ],
+     "s": 0.00168,
+     "en": "Xbox Live"
+    },
+    {
+     "c": "Game Pass",
+     "a": [
+      "xbox game pass",
+      "гейм пасс"
+     ],
+     "s": 0.00336,
+     "en": "Game Pass"
+    },
+    {
+     "c": "Age of Empires",
+     "a": [
+      "aoe",
+      "эйдж оф эмпайрс",
+      "эпоха империй"
+     ],
+     "s": 0.00252,
+     "en": "Age of Empires"
+    },
+    {
+     "c": "Flight Simulator",
+     "a": [
+      "microsoft flight simulator",
+      "msfs",
+      "флайт симулятор"
+     ],
+     "s": 0.00252,
+     "en": "Flight Simulator"
+    },
+    {
+     "c": "Halo",
+     "a": [
+      "хало"
+     ],
+     "s": 0.00336,
+     "en": "Halo"
+    },
+    {
+     "c": "Solitaire",
+     "a": [
+      "солитёр",
+      "косынка",
+      "пасьянс",
+      "пасьянс косынка",
+      "klondike"
+     ],
+     "s": 0.0042,
+     "en": "Solitaire"
+    },
+    {
+     "c": "Minesweeper",
+     "a": [
+      "сапёр"
+     ],
+     "s": 0.0042,
+     "en": "Minesweeper"
+    },
+    {
+     "c": "Windows Terminal",
+     "a": [
+      "терминал windows",
+      "windows терминал"
+     ],
+     "s": 0.00168,
+     "en": "Windows Terminal"
+    },
+    {
+     "c": "WSL",
+     "a": [
+      "вср",
+      "windows subsystem for linux",
+      "wsl2"
+     ],
+     "s": 0.0042,
+     "en": "WSL"
+    },
+    {
+     "c": "Playwright",
+     "a": [
+      "плейрайт",
+      "плейврайт"
+     ],
+     "s": 0.00084,
+     "en": "Playwright"
+    },
+    {
+     "c": "Entra ID",
+     "a": [
+      "entra",
+      "azure ad",
+      "энтра"
+     ],
+     "s": 0.00126,
+     "en": "Entra ID"
+    },
+    {
+     "c": "Fabric",
+     "a": [
+      "microsoft fabric",
+      "фабрик"
+     ],
+     "s": 0.00084,
+     "en": "Microsoft Fabric"
+    },
+    {
+     "c": "Windows 10 Mobile",
+     "a": [
+      "windows 10 mobile phone"
+     ],
+     "s": 0.00021,
+     "en": "Windows 10 Mobile"
+    }
+   ],
+   "reject": [
+    "iphone",
+    "google",
+    "linux",
+    "macos",
+    "microsoft",
+    "продукт",
+    "product"
+   ],
+   "golden": {
+    "c": "Microsoft Kin",
+    "why": "линейку телефонов для соцсетей Microsoft сняла с продаж через 48 дней после выхода: Kin ONE и Kin TWO появились в магазинах 14 мая 2010 года, а 30 июня 2010 года проект закрыли"
+   },
+   "judgeHint": "Засчитывать программы, сервисы, игры, языки, устройства и операционные системы Microsoft, нынешние и закрытые (Windows, Office, Azure, Xbox, Zune, Kin). Версии Windows считаются отдельными ответами (Windows XP и Windows 11 это разные ответы), а «Windows» без версии засчитывается как отдельный ответ. Продукты купленных компаний засчитываются (GitHub, LinkedIn, Skype, Minecraft). Названия самой компании и продукты других фирм не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "iphone": "это продукт Apple, а не Microsoft",
+    "google": "это другая компания, а не продукт Microsoft",
+    "linux": "это не продукт Microsoft",
+    "macos": "это продукт Apple, а не Microsoft",
+    "microsoft": "нужен конкретный продукт, а не название компании",
+    "продукт": "нужно назвать конкретный продукт"
+   },
+   "en": {
+    "text": "Name a Microsoft product",
+    "note": "Software, service or device, current or discontinued",
+    "hint": "Count Microsoft programs, services, games, languages, devices and operating systems, current and discontinued (Windows, Office, Azure, Xbox, Zune, Kin). Windows versions are separate answers (Windows XP and Windows 11 differ) and plain Windows is its own answer. Products of acquired companies count (GitHub, LinkedIn, Skype, Minecraft). The company name itself and products of other firms do not count. Russian and English names count the same.",
+    "golden": "Microsoft pulled this line of social-network phones after 48 days: Kin ONE and Kin TWO went on sale on 14 May 2010 and the line was discontinued on 30 June 2010",
+    "rejectWhy": {
+     "iphone": "an Apple product, not a Microsoft one",
+     "google": "a different company, not a Microsoft product",
+     "linux": "not a Microsoft product",
+     "macos": "an Apple product, not a Microsoft one",
+     "microsoft": "a specific product is needed, not the company name",
+     "product": "name a specific product"
+    }
+   }
+  },
+  {
+   "id": "i18r7",
+   "text": "Назовите технологию беспроводной связи",
+   "note": "Как Wi-Fi или Bluetooth",
+   "strip": [
+    "технология",
+    "беспроводная связь",
+    "связь",
+    "беспроводная",
+    "беспроводной",
+    "technology",
+    "wireless",
+    "wireless technology",
+    "communication",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Wi-Fi",
+     "a": [
+      "wifi",
+      "вайфай",
+      "вай фай",
+      "wlan",
+      "802.11"
+     ],
+     "s": 0.255,
+     "en": "Wi-Fi"
+    },
+    {
+     "c": "Bluetooth",
+     "a": [
+      "блютус",
+      "блютуз",
+      "блюту",
+      "bt",
+      "блутуз"
+     ],
+     "s": 0.182,
+     "en": "Bluetooth"
+    },
+    {
+     "c": "NFC",
+     "a": [
+      "нфс",
+      "near field communication",
+      "бесконтактная оплата",
+      "нфц"
+     ],
+     "s": 0.0636,
+     "en": "NFC"
+    },
+    {
+     "c": "5G",
+     "a": [
+      "5g сеть",
+      "пятое поколение"
+     ],
+     "s": 0.0364,
+     "en": "5G"
+    },
+    {
+     "c": "4G",
+     "a": [
+      "lte",
+      "4g lte",
+      "лте"
+     ],
+     "s": 0.0364,
+     "en": "4G"
+    },
+    {
+     "c": "3G",
+     "a": [
+      "umts",
+      "3g сеть"
+     ],
+     "s": 0.0136,
+     "en": "3G"
+    },
+    {
+     "c": "2G",
+     "a": [
+      "gsm",
+      "гсм",
+      "edge",
+      "gprs"
+     ],
+     "s": 0.0136,
+     "en": "2G"
+    },
+    {
+     "c": "LoRa",
+     "a": [
+      "лора",
+      "lorawan",
+      "lora wan",
+      "лорван"
+     ],
+     "s": 0.0227,
+     "en": "LoRa"
+    },
+    {
+     "c": "Zigbee",
+     "a": [
+      "зигби",
+      "зигбии",
+      "zig bee"
+     ],
+     "s": 0.0273,
+     "en": "Zigbee"
+    },
+    {
+     "c": "Z-Wave",
+     "a": [
+      "зед вейв",
+      "зетвейв",
+      "zwave"
+     ],
+     "s": 0.0109,
+     "en": "Z-Wave"
+    },
+    {
+     "c": "RFID",
+     "a": [
+      "рфид",
+      "радиочастотная идентификация",
+      "rf id"
+     ],
+     "s": 0.0364,
+     "en": "RFID"
+    },
+    {
+     "c": "Infrared",
+     "a": [
+      "инфракрасный",
+      "ик",
+      "ик порт",
+      "инфракрасная связь",
+      "irda",
+      "ir"
+     ],
+     "s": 0.0273,
+     "en": "Infrared"
+    },
+    {
+     "c": "Radio",
+     "a": [
+      "радио",
+      "радиосвязь",
+      "радиоволны",
+      "radio waves"
+     ],
+     "s": 0.0182,
+     "en": "Radio"
+    },
+    {
+     "c": "GPS",
+     "a": [
+      "гпс",
+      "глонасс",
+      "gnss"
+     ],
+     "s": 0.0109,
+     "en": "GPS"
+    },
+    {
+     "c": "Satellite communication",
+     "a": [
+      "спутниковая связь",
+      "спутник",
+      "starlink",
+      "спутниковый интернет",
+      "satellite",
+      "satellite internet"
+     ],
+     "s": 0.0136,
+     "en": "Satellite communication"
+    },
+    {
+     "c": "LTE-M",
+     "a": [
+      "ltem",
+      "cat-m1"
+     ],
+     "s": 0.00136,
+     "en": "LTE-M"
+    },
+    {
+     "c": "NB-IoT",
+     "a": [
+      "nbiot",
+      "нб иот"
+     ],
+     "s": 0.00273,
+     "en": "NB-IoT"
+    },
+    {
+     "c": "Sigfox",
+     "a": [
+      "сигфокс"
+     ],
+     "s": 0.00364,
+     "en": "Sigfox"
+    },
+    {
+     "c": "Thread",
+     "a": [
+      "тред",
+      "thread protocol"
+     ],
+     "s": 0.00273,
+     "en": "Thread"
+    },
+    {
+     "c": "Matter",
+     "a": [
+      "мэттер",
+      "матер"
+     ],
+     "s": 0.00182,
+     "en": "Matter"
+    },
+    {
+     "c": "UWB",
+     "a": [
+      "ultra wideband",
+      "увб",
+      "ультраширокополосная связь"
+     ],
+     "s": 0.00545,
+     "en": "UWB"
+    },
+    {
+     "c": "WiMAX",
+     "a": [
+      "вимакс",
+      "wi max"
+     ],
+     "s": 0.0109,
+     "en": "WiMAX"
+    },
+    {
+     "c": "Li-Fi",
+     "a": [
+      "лайфай",
+      "lifi",
+      "лай-фай"
+     ],
+     "s": 0.00727,
+     "en": "Li-Fi"
+    },
+    {
+     "c": "HSPA",
+     "a": [
+      "хспа"
+     ],
+     "s": 0.00182,
+     "en": "HSPA"
+    },
+    {
+     "c": "CDMA",
+     "a": [
+      "цдма"
+     ],
+     "s": 0.00273,
+     "en": "CDMA"
+    },
+    {
+     "c": "TDMA",
+     "a": [
+      "тдма"
+     ],
+     "s": 0.000727,
+     "en": "TDMA"
+    },
+    {
+     "c": "WiGig",
+     "a": [
+      "вигиг",
+      "wi gig",
+      "802.11ad"
+     ],
+     "s": 0.00109,
+     "en": "WiGig"
+    },
+    {
+     "c": "Wi-Fi Direct",
+     "a": [
+      "wifi direct",
+      "вайфай директ"
+     ],
+     "s": 0.00273,
+     "en": "Wi-Fi Direct"
+    },
+    {
+     "c": "AirDrop",
+     "a": [
+      "эирдроп",
+      "эйрдроп",
+      "air drop"
+     ],
+     "s": 0.00455,
+     "en": "AirDrop"
+    },
+    {
+     "c": "Miracast",
+     "a": [
+      "миракаст"
+     ],
+     "s": 0.00364,
+     "en": "Miracast"
+    },
+    {
+     "c": "AirPlay",
+     "a": [
+      "эйрплей",
+      "эирплей",
+      "air play"
+     ],
+     "s": 0.00364,
+     "en": "AirPlay"
+    },
+    {
+     "c": "Chromecast",
+     "a": [
+      "хромкаст",
+      "google cast",
+      "cast"
+     ],
+     "s": 0.00273,
+     "en": "Chromecast"
+    },
+    {
+     "c": "Bluetooth Low Energy",
+     "a": [
+      "ble",
+      "bluetooth le",
+      "bluetooth 4.0",
+      "блютус лоу энерджи",
+      "bluetooth low energiy",
+      "bluetooth low energyy"
+     ],
+     "s": 0.0109,
+     "en": "Bluetooth Low Energy"
+    },
+    {
+     "c": "Wibree",
+     "a": [
+      "вибри",
+      "вибрее"
+     ],
+     "s": 0.000455,
+     "en": "Wibree"
+    },
+    {
+     "c": "ANT+",
+     "a": [
+      "ant plus",
+      "ант плюс"
+     ],
+     "s": 0.00182,
+     "en": "ANT+"
+    },
+    {
+     "c": "DECT",
+     "a": [
+      "дект",
+      "dect телефон",
+      "dect phone"
+     ],
+     "s": 0.00364,
+     "en": "DECT"
+    },
+    {
+     "c": "Wireless USB",
+     "a": [
+      "wusb",
+      "беспроводной usb"
+     ],
+     "s": 0.00182,
+     "en": "Wireless USB"
+    },
+    {
+     "c": "HomeRF",
+     "a": [
+      "хоумрф",
+      "home rf"
+     ],
+     "s": 0.000727,
+     "en": "HomeRF"
+    },
+    {
+     "c": "Радиорелейная связь",
+     "a": [
+      "радиорелейка",
+      "рррл",
+      "microwave link",
+      "microwave relay",
+      "radio relay",
+      "radioreleynaya svyaz",
+      "radioreleynaia sviaz"
+     ],
+     "s": 0.00182,
+     "en": "Microwave link"
+    },
+    {
+     "c": "Tetra",
+     "a": [
+      "тетра",
+      "tetra radio"
+     ],
+     "s": 0.00182,
+     "en": "TETRA"
+    },
+    {
+     "c": "GSM-R",
+     "a": [
+      "гсм р"
+     ],
+     "s": 0.000545,
+     "en": "GSM-R"
+    },
+    {
+     "c": "Ham radio",
+     "a": [
+      "радиолюбительская связь",
+      "любительское радио",
+      "радиолюбители",
+      "ham",
+      "amateur radio"
+     ],
+     "s": 0.00273,
+     "en": "Amateur radio"
+    },
+    {
+     "c": "CB radio",
+     "a": [
+      "си-би",
+      "cb",
+      "citizens band"
+     ],
+     "s": 0.00364,
+     "en": "CB radio"
+    },
+    {
+     "c": "Walkie-talkie",
+     "a": [
+      "рация",
+      "уоки токи"
+     ],
+     "s": 0.00364,
+     "en": "Walkie-talkie"
+    },
+    {
+     "c": "LoRa Mesh",
+     "a": [
+      "meshtastic",
+      "мештастик"
+     ],
+     "s": 0.00136,
+     "en": "Meshtastic"
+    },
+    {
+     "c": "Wireless HART",
+     "a": [
+      "wirelesshart"
+     ],
+     "s": 0.000545,
+     "en": "WirelessHART"
+    },
+    {
+     "c": "6LoWPAN",
+     "a": [
+      "6 lowpan"
+     ],
+     "s": 0.000727,
+     "en": "6LoWPAN"
+    },
+    {
+     "c": "Wi-SUN",
+     "a": [
+      "wisun"
+     ],
+     "s": 0.000273,
+     "en": "Wi-SUN"
+    },
+    {
+     "c": "Wi-Fi HaLow",
+     "a": [
+      "halow",
+      "802.11ah"
+     ],
+     "s": 0.000545,
+     "en": "Wi-Fi HaLow"
+    },
+    {
+     "c": "Wi-Fi 6",
+     "a": [
+      "wifi 6",
+      "802.11ax",
+      "вайфай 6"
+     ],
+     "s": 0.00727,
+     "en": "Wi-Fi 6"
+    },
+    {
+     "c": "Wi-Fi 7",
+     "a": [
+      "wifi 7",
+      "802.11be"
+     ],
+     "s": 0.00273,
+     "en": "Wi-Fi 7"
+    },
+    {
+     "c": "6G",
+     "a": [
+      "6g сеть"
+     ],
+     "s": 0.00182,
+     "en": "6G"
+    },
+    {
+     "c": "Qi",
+     "a": [
+      "ци",
+      "qi зарядка",
+      "беспроводная зарядка",
+      "wireless charging"
+     ],
+     "s": 0.00909,
+     "en": "Qi"
+    },
+    {
+     "c": "MagSafe",
+     "a": [
+      "магсейф",
+      "mag safe"
+     ],
+     "s": 0.00182,
+     "en": "MagSafe"
+    },
+    {
+     "c": "Visible light communication",
+     "a": [
+      "vlc",
+      "оптическая связь"
+     ],
+     "s": 0.000727,
+     "en": "Visible light communication"
+    },
+    {
+     "c": "Mobile phone network",
+     "a": [
+      "сотовая связь",
+      "сотовая",
+      "мобильная связь",
+      "мобильная сеть",
+      "cellular",
+      "cellular network",
+      "mobile network"
+     ],
+     "s": 0.0364,
+     "en": "Cellular network"
+    },
+    {
+     "c": "Pager network",
+     "a": [
+      "пейджинговая связь",
+      "пейджер",
+      "pocsag",
+      "paging",
+      "pager"
+     ],
+     "s": 0.000909,
+     "en": "Paging"
+    },
+    {
+     "c": "iBeacon",
+     "a": [
+      "айбикон",
+      "beacon",
+      "eddystone",
+      "маяк"
+     ],
+     "s": 0.00273,
+     "en": "iBeacon"
+    },
+    {
+     "c": "DVB-T",
+     "a": [
+      "эфирное тв",
+      "цифровое тв",
+      "digital tv"
+     ],
+     "s": 0.00273,
+     "en": "DVB-T"
+    }
+   ],
+   "reject": [
+    "ethernet",
+    "usb",
+    "hdmi",
+    "оптоволокно",
+    "интернет",
+    "связь",
+    "fiber",
+    "internet",
+    "wireless"
+   ],
+   "golden": {
+    "c": "Wibree",
+    "why": "радиотехнологию с малым потреблением энергии разработала Nokia в 2006 году под названием Wibree, а в декабре 2009 года её включили в Bluetooth 4.0 под именем Bluetooth Low Energy"
+   },
+   "judgeHint": "Засчитывать технологии и стандарты беспроводной связи любого масштаба: Wi-Fi, Bluetooth, NFC, Zigbee, LoRa, сотовые поколения (4G, 5G), RFID, инфракрасная связь, радиосвязь, спутниковая связь. Версии стандарта (Wi-Fi 6) считаются отдельными ответами, Bluetooth Low Energy тоже. Проводные интерфейсы, интернет как сеть и общее слово «беспроводная связь» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ethernet": "это проводная сеть, а не беспроводная связь",
+    "usb": "это проводной интерфейс, а не беспроводная связь",
+    "hdmi": "это проводной интерфейс, а не беспроводная связь",
+    "оптоволокно": "это проводная связь, а не беспроводная",
+    "интернет": "это сеть, а не технология беспроводной связи",
+    "связь": "нужно назвать конкретную технологию"
+   },
+   "en": {
+    "text": "Name a wireless communication technology",
+    "note": "Like Wi-Fi or Bluetooth",
+    "hint": "Count wireless communication technologies and standards of any scale: Wi-Fi, Bluetooth, NFC, Zigbee, LoRa, cellular generations (4G, 5G), RFID, infrared, radio, satellite links. Versions of a standard (Wi-Fi 6) are separate answers, and so is Bluetooth Low Energy. Wired interfaces, the internet as a network and the general phrase wireless communication do not count. Russian and English names count the same.",
+    "golden": "Nokia developed this low-power radio technology in 2006 under the name Wibree, and in December 2009 it was integrated into Bluetooth 4.0 as Bluetooth Low Energy",
+    "rejectWhy": {
+     "ethernet": "a wired network, not wireless",
+     "usb": "a wired interface, not wireless",
+     "hdmi": "a wired interface, not wireless",
+     "fiber": "a wired link, not wireless",
+     "internet": "a network, not a wireless technology",
+     "wireless": "name a specific technology"
+    }
+   }
+  }
+ ],
+ "common": []
+}

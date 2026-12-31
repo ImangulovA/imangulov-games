@@ -169,7 +169,7 @@ export const KRILLIONER_EDITION: KrillionerEdition = {
 };
 
 /** Newest built day of the IT Edition (`public/games/krillioner-it/dayN.json`); `scripts/sync-days.ts` reads it. */
-export const KRILLIONER_IT_LAST_DAY = 13;
+export const KRILLIONER_IT_LAST_DAY = 30;
 
 /**
  * The IT Edition (Amal 2026-12-30): questions on IT, AI and data science, written in English with a Russian

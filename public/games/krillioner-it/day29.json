@@ -1,0 +1,3617 @@
+{
+ "day": 29,
+ "rare": [
+  {
+   "id": "i29r1",
+   "text": "Назовите раскладку клавиатуры",
+   "note": "Как QWERTY или ЙЦУКЕН",
+   "strip": [
+    "раскладка",
+    "раскладка клавиатуры",
+    "клавиатура",
+    "layout",
+    "keyboard layout",
+    "keyboard",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "QWERTY",
+     "a": [
+      "кверти",
+      "qwerty us",
+      "us qwerty",
+      "qwertiy",
+      "qwertyy"
+     ],
+     "s": 0.32,
+     "en": "QWERTY"
+    },
+    {
+     "c": "ЙЦУКЕН",
+     "a": [
+      "русская раскладка",
+      "русская qwerty",
+      "ycuken",
+      "jcuken",
+      "russian layout",
+      "russian keyboard layout",
+      "ytsuken"
+     ],
+     "s": 0.2,
+     "en": "JCUKEN"
+    },
+    {
+     "c": "Dvorak",
+     "a": [
+      "дворак",
+      "раскладка дворака",
+      "simplified keyboard",
+      "dvorak simplified keyboard"
+     ],
+     "s": 0.08,
+     "en": "Dvorak"
+    },
+    {
+     "c": "Colemak",
+     "a": [
+      "колемак",
+      "коулмак"
+     ],
+     "s": 0.06,
+     "en": "Colemak"
+    },
+    {
+     "c": "AZERTY",
+     "a": [
+      "азерти",
+      "французская раскладка",
+      "french layout",
+      "azertiy",
+      "azertyy"
+     ],
+     "s": 0.06,
+     "en": "AZERTY"
+    },
+    {
+     "c": "QWERTZ",
+     "a": [
+      "кверц",
+      "немецкая раскладка",
+      "german layout"
+     ],
+     "s": 0.045,
+     "en": "QWERTZ"
+    },
+    {
+     "c": "Workman",
+     "a": [
+      "воркман"
+     ],
+     "s": 0.012,
+     "en": "Workman"
+    },
+    {
+     "c": "Colemak-DH",
+     "a": [
+      "колемак dh"
+     ],
+     "s": 0.01,
+     "en": "Colemak-DH"
+    },
+    {
+     "c": "Neo",
+     "a": [
+      "neo layout",
+      "нео"
+     ],
+     "s": 0.008,
+     "en": "Neo"
+    },
+    {
+     "c": "BEPO",
+     "a": [
+      "бепо"
+     ],
+     "s": 0.006,
+     "en": "BEPO"
+    },
+    {
+     "c": "Programmer Dvorak",
+     "a": [
+      "программерский дворак"
+     ],
+     "s": 0.005,
+     "en": "Programmer Dvorak"
+    },
+    {
+     "c": "Norman",
+     "a": [
+      "норман"
+     ],
+     "s": 0.004,
+     "en": "Norman"
+    },
+    {
+     "c": "Asset",
+     "a": [
+      "ассет"
+     ],
+     "s": 0.003,
+     "en": "Asset"
+    },
+    {
+     "c": "ЙЦУКЕН Украина",
+     "a": [
+      "украинская раскладка",
+      "украинская йцукен",
+      "ukrainian layout",
+      "ukrainian keyboard layout",
+      "ukrainian jcuken",
+      "ytsuken ukraina",
+      "ukrainian laeut"
+     ],
+     "s": 0.01,
+     "en": "Ukrainian layout"
+    },
+    {
+     "c": "Фонетическая раскладка",
+     "a": [
+      "русская фонетическая",
+      "яверти",
+      "phonetic layout",
+      "yawerty",
+      "russian phonetic",
+      "russian phonetic layout",
+      "foneticheskaya raskladka",
+      "foneticheskaia raskladka",
+      "phonetic laeut"
+     ],
+     "s": 0.008,
+     "en": "Phonetic layout"
+    },
+    {
+     "c": "Турецкая Q",
+     "a": [
+      "turkish q",
+      "turkish layout",
+      "turetskaya q",
+      "turetskaia q"
+     ],
+     "s": 0.004,
+     "en": "Turkish Q"
+    },
+    {
+     "c": "Турецкая F",
+     "a": [
+      "turkish f",
+      "f klavye",
+      "turetskaya f",
+      "turetskaia f"
+     ],
+     "s": 0.002,
+     "en": "Turkish F"
+    },
+    {
+     "c": "Hangul",
+     "a": [
+      "корейская раскладка",
+      "2-beolsik",
+      "dubeolsik",
+      "korean layout",
+      "hangul layout",
+      "korean laeut"
+     ],
+     "s": 0.003,
+     "en": "Korean layout"
+    },
+    {
+     "c": "JIS",
+     "a": [
+      "японская раскладка",
+      "jis keyboard",
+      "jis layout",
+      "japanese layout"
+     ],
+     "s": 0.003,
+     "en": "JIS"
+    },
+    {
+     "c": "Kana",
+     "a": [
+      "канa",
+      "японская кана",
+      "kana layout",
+      "kana laeut"
+     ],
+     "s": 0.002,
+     "en": "Kana layout"
+    },
+    {
+     "c": "Pinyin",
+     "a": [
+      "пиньинь",
+      "китайская раскладка",
+      "chinese layout",
+      "pinyin layout",
+      "pinyin laeut"
+     ],
+     "s": 0.003,
+     "en": "Pinyin layout"
+    },
+    {
+     "c": "Wubi",
+     "a": [
+      "уби",
+      "wubi xing"
+     ],
+     "s": 0.002,
+     "en": "Wubi"
+    },
+    {
+     "c": "Arabic",
+     "a": [
+      "арабская раскладка",
+      "arabic layout",
+      "arabic keyboard",
+      "arabic laeut"
+     ],
+     "s": 0.003,
+     "en": "Arabic layout"
+    },
+    {
+     "c": "Hebrew",
+     "a": [
+      "ивритская раскладка",
+      "hebrew layout",
+      "hebrew keyboard",
+      "hebrew laeut"
+     ],
+     "s": 0.003,
+     "en": "Hebrew layout"
+    },
+    {
+     "c": "Greek",
+     "a": [
+      "греческая раскладка",
+      "greek layout",
+      "greek keyboard",
+      "greek laeut"
+     ],
+     "s": 0.003,
+     "en": "Greek layout"
+    },
+    {
+     "c": "Devanagari InScript",
+     "a": [
+      "inscript",
+      "деванагари"
+     ],
+     "s": 0.0015,
+     "en": "InScript"
+    },
+    {
+     "c": "Dvorak left-handed",
+     "a": [
+      "дворак для левши",
+      "left handed dvorak"
+     ],
+     "s": 0.0015,
+     "en": "Dvorak left-handed"
+    },
+    {
+     "c": "Dvorak right-handed",
+     "a": [
+      "дворак для правши",
+      "right handed dvorak"
+     ],
+     "s": 0.0012,
+     "en": "Dvorak right-handed"
+    },
+    {
+     "c": "Capewell-Dvorak",
+     "a": [
+      "capewell",
+      "кейпвелл"
+     ],
+     "s": 0.001,
+     "en": "Capewell-Dvorak"
+    },
+    {
+     "c": "Minimak",
+     "a": [
+      "минимак"
+     ],
+     "s": 0.001,
+     "en": "Minimak"
+    },
+    {
+     "c": "Halmak",
+     "a": [
+      "халмак"
+     ],
+     "s": 0.001,
+     "en": "Halmak"
+    },
+    {
+     "c": "MTGAP",
+     "a": [
+      "mtgap 2.0",
+      "мтгап"
+     ],
+     "s": 0.0012,
+     "en": "MTGAP"
+    },
+    {
+     "c": "Engram",
+     "a": [
+      "энграм"
+     ],
+     "s": 0.0012,
+     "en": "Engram"
+    },
+    {
+     "c": "Carpalx",
+     "a": [
+      "карпалкс",
+      "qgmlwb"
+     ],
+     "s": 0.001,
+     "en": "Carpalx"
+    },
+    {
+     "c": "Maltron",
+     "a": [
+      "мальтрон",
+      "maltron layout"
+     ],
+     "s": 0.0012,
+     "en": "Maltron"
+    },
+    {
+     "c": "Arensito",
+     "a": [
+      "аренсито"
+     ],
+     "s": 0.0008,
+     "en": "Arensito"
+    },
+    {
+     "c": "Hands Down",
+     "a": [
+      "hands down layout",
+      "хендс даун"
+     ],
+     "s": 0.0008,
+     "en": "Hands Down"
+    },
+    {
+     "c": "Sturdy",
+     "a": [
+      "стёрди",
+      "sturdiy",
+      "sturdyy"
+     ],
+     "s": 0.0006,
+     "en": "Sturdy"
+    },
+    {
+     "c": "Canary",
+     "a": [
+      "кэнэри",
+      "canariy",
+      "canaryy"
+     ],
+     "s": 0.0006,
+     "en": "Canary"
+    },
+    {
+     "c": "Dvorak Svorak",
+     "a": [
+      "svorak",
+      "сворак"
+     ],
+     "s": 0.0006,
+     "en": "Svorak"
+    },
+    {
+     "c": "Bone",
+     "a": [
+      "bone layout"
+     ],
+     "s": 0.0006,
+     "en": "Bone"
+    },
+    {
+     "c": "Stenotype",
+     "a": [
+      "стенотип",
+      "steno",
+      "стенография",
+      "plover"
+     ],
+     "s": 0.001,
+     "en": "Stenotype"
+    },
+    {
+     "c": "Chorded keyboard",
+     "a": [
+      "аккордная клавиатура",
+      "аккорд",
+      "chording"
+     ],
+     "s": 0.0008,
+     "en": "Chorded keyboard"
+    },
+    {
+     "c": "Alphabetical layout",
+     "a": [
+      "алфавитная раскладка",
+      "abcdef",
+      "abcde",
+      "abc layout",
+      "alphabetical laeut"
+     ],
+     "s": 0.002,
+     "en": "Alphabetical layout"
+    },
+    {
+     "c": "Typewriter layout",
+     "a": [
+      "раскладка печатной машинки",
+      "sholes",
+      "шоулз",
+      "sholes layout",
+      "typewriter laeut",
+      "sholes laeut"
+     ],
+     "s": 0.001,
+     "en": "Sholes layout"
+    }
+   ],
+   "reject": [
+    "windows",
+    "ergodox",
+    "mechanical",
+    "cherry mx",
+    "t9",
+    "emoji"
+   ],
+   "golden": {
+    "c": "Maltron",
+    "why": "Maltron делает эргономичные клавиатуры и одноимённую раскладку; компанию основали изобретательница Лилиан Молт и производитель Стивен Хобдэй"
+   },
+   "judgeHint": "Засчитывать раскладки клавиатуры: QWERTY, ЙЦУКЕН, Dvorak, Colemak, AZERTY, QWERTZ, а также редкие (Workman, Neo, Maltron, Halmak). Раскладки для разных языков (украинская, турецкая, корейская) засчитываются отдельно. Название раскладки целиком и сокращённо (Colemak-DH и Colemak DH) считается одним ответом. Типы клавиатур и переключателей (механическая, Cherry MX) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "windows": "Windows это ОС, а не раскладка",
+    "ergodox": "ErgoDox это клавиатура (устройство), а не раскладка",
+    "mechanical": "механическая клавиатура это тип устройства, а не раскладка",
+    "cherry mx": "это тип переключателей, а не раскладка",
+    "t9": "T9 это система ввода на телефоне, а не раскладка клавиатуры",
+    "emoji": "эмодзи-клавиатура это набор символов, а не раскладка"
+   },
+   "en": {
+    "text": "Name a keyboard layout",
+    "note": "Like QWERTY or ЙЦУКЕН",
+    "hint": "Count keyboard layouts: QWERTY, JCUKEN, Dvorak, Colemak, AZERTY, QWERTZ and rare ones (Workman, Neo, Maltron, Halmak). Layouts for different languages (Ukrainian, Turkish, Korean) count separately. A layout under its full and short name (Colemak-DH and Colemak DH) is one answer. Keyboard devices and switch types (mechanical, Cherry MX) do not count. Russian and English names count the same.",
+    "golden": "Maltron makes ergonomic keyboards and a layout of the same name; the company was founded by inventor Lillian Malt and manufacturer Stephen Hobday",
+    "rejectWhy": {
+     "windows": "Windows is an OS, not a layout",
+     "ergodox": "ErgoDox is a keyboard device, not a layout",
+     "mechanical": "a mechanical keyboard is a device type, not a layout",
+     "cherry mx": "a switch type, not a layout",
+     "t9": "T9 is a phone input system, not a keyboard layout",
+     "emoji": "an emoji keyboard is a symbol set, not a layout"
+    }
+   }
+  },
+  {
+   "id": "i29r2",
+   "text": "Назовите инструкцию языка ассемблера",
+   "note": "Любой процессор, как MOV",
+   "strip": [
+    "инструкция",
+    "команда",
+    "ассемблер",
+    "мнемоника",
+    "instruction",
+    "command",
+    "assembly",
+    "mnemonic",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "MOV",
+     "a": [
+      "мов",
+      "move"
+     ],
+     "s": 0.24,
+     "en": "MOV"
+    },
+    {
+     "c": "ADD",
+     "a": [
+      "адд",
+      "сложение"
+     ],
+     "s": 0.0802,
+     "en": "ADD"
+    },
+    {
+     "c": "JMP",
+     "a": [
+      "джамп",
+      "jump"
+     ],
+     "s": 0.0721,
+     "en": "JMP"
+    },
+    {
+     "c": "PUSH",
+     "a": [
+      "пуш"
+     ],
+     "s": 0.0561,
+     "en": "PUSH"
+    },
+    {
+     "c": "POP",
+     "a": [
+      "поп"
+     ],
+     "s": 0.0481,
+     "en": "POP"
+    },
+    {
+     "c": "CALL",
+     "a": [
+      "колл"
+     ],
+     "s": 0.0401,
+     "en": "CALL"
+    },
+    {
+     "c": "RET",
+     "a": [
+      "рет",
+      "return"
+     ],
+     "s": 0.0401,
+     "en": "RET"
+    },
+    {
+     "c": "CMP",
+     "a": [
+      "компар",
+      "compare"
+     ],
+     "s": 0.0321,
+     "en": "CMP"
+    },
+    {
+     "c": "SUB",
+     "a": [
+      "саб",
+      "вычитание",
+      "subtract"
+     ],
+     "s": 0.0321,
+     "en": "SUB"
+    },
+    {
+     "c": "NOP",
+     "a": [
+      "нооп",
+      "ноп",
+      "no operation",
+      "noop"
+     ],
+     "s": 0.0281,
+     "en": "NOP"
+    },
+    {
+     "c": "INT",
+     "a": [
+      "интеррапт",
+      "прерывание",
+      "interrupt"
+     ],
+     "s": 0.02,
+     "en": "INT"
+    },
+    {
+     "c": "LEA",
+     "a": [
+      "леа",
+      "load effective address"
+     ],
+     "s": 0.016,
+     "en": "LEA"
+    },
+    {
+     "c": "XOR",
+     "a": [
+      "ксор"
+     ],
+     "s": 0.016,
+     "en": "XOR"
+    },
+    {
+     "c": "AND",
+     "a": [
+      "энд"
+     ],
+     "s": 0.012,
+     "en": "AND"
+    },
+    {
+     "c": "OR",
+     "a": [
+      "ор"
+     ],
+     "s": 0.00962,
+     "en": "OR"
+    },
+    {
+     "c": "NOT",
+     "a": [
+      "нот"
+     ],
+     "s": 0.00802,
+     "en": "NOT"
+    },
+    {
+     "c": "MUL",
+     "a": [
+      "мул",
+      "умножение",
+      "multiply"
+     ],
+     "s": 0.012,
+     "en": "MUL"
+    },
+    {
+     "c": "DIV",
+     "a": [
+      "див",
+      "деление",
+      "divide"
+     ],
+     "s": 0.00962,
+     "en": "DIV"
+    },
+    {
+     "c": "INC",
+     "a": [
+      "инк",
+      "increment"
+     ],
+     "s": 0.00962,
+     "en": "INC"
+    },
+    {
+     "c": "DEC",
+     "a": [
+      "дек",
+      "decrement"
+     ],
+     "s": 0.00962,
+     "en": "DEC"
+    },
+    {
+     "c": "JE",
+     "a": [
+      "jump if equal"
+     ],
+     "s": 0.00802,
+     "en": "JE"
+    },
+    {
+     "c": "JNE",
+     "a": [
+      "jnz",
+      "jump if not equal"
+     ],
+     "s": 0.00802,
+     "en": "JNE"
+    },
+    {
+     "c": "JZ",
+     "a": [
+      "jump if zero"
+     ],
+     "s": 0.00481,
+     "en": "JZ"
+    },
+    {
+     "c": "SHL",
+     "a": [
+      "сдвиг влево",
+      "shift left"
+     ],
+     "s": 0.00641,
+     "en": "SHL"
+    },
+    {
+     "c": "SHR",
+     "a": [
+      "сдвиг вправо",
+      "shift right"
+     ],
+     "s": 0.00641,
+     "en": "SHR"
+    },
+    {
+     "c": "TEST",
+     "a": [
+      "тест"
+     ],
+     "s": 0.00641,
+     "en": "TEST"
+    },
+    {
+     "c": "LDA",
+     "a": [
+      "load accumulator",
+      "lda 6502"
+     ],
+     "s": 0.00962,
+     "en": "LDA"
+    },
+    {
+     "c": "STA",
+     "a": [
+      "store accumulator"
+     ],
+     "s": 0.00641,
+     "en": "STA"
+    },
+    {
+     "c": "LDR",
+     "a": [
+      "load register"
+     ],
+     "s": 0.00641,
+     "en": "LDR"
+    },
+    {
+     "c": "STR",
+     "a": [
+      "store register"
+     ],
+     "s": 0.00481,
+     "en": "STR"
+    },
+    {
+     "c": "HLT",
+     "a": [
+      "halt",
+      "хлт"
+     ],
+     "s": 0.00802,
+     "en": "HLT"
+    },
+    {
+     "c": "XCHG",
+     "a": [
+      "обмен",
+      "exchange"
+     ],
+     "s": 0.00481,
+     "en": "XCHG"
+    },
+    {
+     "c": "LOOP",
+     "a": [
+      "луп"
+     ],
+     "s": 0.00481,
+     "en": "LOOP"
+    },
+    {
+     "c": "NEG",
+     "a": [
+      "negate"
+     ],
+     "s": 0.00321,
+     "en": "NEG"
+    },
+    {
+     "c": "ROL",
+     "a": [
+      "rotate left"
+     ],
+     "s": 0.00321,
+     "en": "ROL"
+    },
+    {
+     "c": "ROR",
+     "a": [
+      "rotate right"
+     ],
+     "s": 0.00321,
+     "en": "ROR"
+    },
+    {
+     "c": "ADC",
+     "a": [
+      "add with carry"
+     ],
+     "s": 0.00321,
+     "en": "ADC"
+    },
+    {
+     "c": "SBB",
+     "a": [
+      "subtract with borrow"
+     ],
+     "s": 0.0024,
+     "en": "SBB"
+    },
+    {
+     "c": "IRET",
+     "a": [
+      "interrupt return"
+     ],
+     "s": 0.0024,
+     "en": "IRET"
+    },
+    {
+     "c": "CLI",
+     "a": [
+      "clear interrupt"
+     ],
+     "s": 0.0024,
+     "en": "CLI"
+    },
+    {
+     "c": "STI",
+     "a": [
+      "set interrupt"
+     ],
+     "s": 0.0024,
+     "en": "STI"
+    },
+    {
+     "c": "SYSCALL",
+     "a": [
+      "сисколл"
+     ],
+     "s": 0.00321,
+     "en": "SYSCALL"
+    },
+    {
+     "c": "CPUID",
+     "a": [
+      "cpu id"
+     ],
+     "s": 0.0024,
+     "en": "CPUID"
+    },
+    {
+     "c": "BNE",
+     "a": [
+      "branch if not equal"
+     ],
+     "s": 0.00321,
+     "en": "BNE"
+    },
+    {
+     "c": "BEQ",
+     "a": [
+      "branch if equal"
+     ],
+     "s": 0.00321,
+     "en": "BEQ"
+    },
+    {
+     "c": "BL",
+     "a": [
+      "branch with link"
+     ],
+     "s": 0.0024,
+     "en": "BL"
+    },
+    {
+     "c": "MOVZX",
+     "a": [
+      "movzx extend"
+     ],
+     "s": 0.0016,
+     "en": "MOVZX"
+    },
+    {
+     "c": "CDQ",
+     "a": [
+      "convert doubleword to quadword"
+     ],
+     "s": 0.0012,
+     "en": "CDQ"
+    },
+    {
+     "c": "RDTSC",
+     "a": [
+      "read time stamp counter"
+     ],
+     "s": 0.0016,
+     "en": "RDTSC"
+    },
+    {
+     "c": "BRK",
+     "a": [
+      "break 6502"
+     ],
+     "s": 0.0012,
+     "en": "BRK"
+    },
+    {
+     "c": "LDX",
+     "a": [
+      "load x register"
+     ],
+     "s": 0.0016,
+     "en": "LDX"
+    },
+    {
+     "c": "PUSHAD",
+     "a": [],
+     "s": 0.0012,
+     "en": "PUSHAD"
+    },
+    {
+     "c": "XLAT",
+     "a": [
+      "xlat translate"
+     ],
+     "s": 0.000962,
+     "en": "XLAT"
+    },
+    {
+     "c": "Halt and Catch Fire",
+     "a": [
+      "hcf"
+     ],
+     "s": 0.000962,
+     "en": "HCF"
+    },
+    {
+     "c": "LOCK",
+     "a": [
+      "lock prefix"
+     ],
+     "s": 0.0016,
+     "en": "LOCK"
+    },
+    {
+     "c": "REP",
+     "a": [
+      "rep prefix"
+     ],
+     "s": 0.0016,
+     "en": "REP"
+    },
+    {
+     "c": "AAA",
+     "a": [
+      "ascii adjust after addition"
+     ],
+     "s": 0.000962,
+     "en": "AAA"
+    },
+    {
+     "c": "DAA",
+     "a": [
+      "decimal adjust after addition"
+     ],
+     "s": 0.000802,
+     "en": "DAA"
+    },
+    {
+     "c": "SALC",
+     "a": [
+      "setalc"
+     ],
+     "s": 0.000481,
+     "en": "SALC"
+    },
+    {
+     "c": "UD2",
+     "a": [
+      "ud 2"
+     ],
+     "s": 0.000481,
+     "en": "UD2"
+    }
+   ],
+   "reject": [
+    "printf",
+    "if",
+    "for",
+    "while",
+    "section",
+    "db"
+   ],
+   "golden": {
+    "c": "Halt and Catch Fire",
+    "why": "HCF (Halt and Catch Fire) это вымышленная инструкция машинного кода, пошедшая от шутки про IBM System/360 в 1964 году; позже так называли реальные сбои процессоров, например MC6800"
+   },
+   "judgeHint": "Засчитывать мнемоники инструкций языка ассемблера любого процессора: MOV, ADD, JMP, PUSH, POP, CALL, RET, LDA, BNE, а также редкие (HCF, XLAT, SALC). Одна инструкция с расшифровкой и без (HLT и halt) считается одним ответом. Директивы ассемблера (db, section) и операторы языков высокого уровня (if, printf) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "printf": "printf это функция C, а не инструкция ассемблера",
+    "if": "if это оператор языка высокого уровня, а не инструкция ассемблера",
+    "for": "for это оператор языка высокого уровня, а не инструкция ассемблера",
+    "while": "while это оператор языка высокого уровня, а не инструкция ассемблера",
+    "section": "section это директива ассемблера, а не инструкция процессора",
+    "db": "DB это директива данных, а не инструкция процессора"
+   },
+   "en": {
+    "text": "Name an assembly language instruction",
+    "note": "Any processor, like MOV",
+    "hint": "Count assembly language instruction mnemonics of any processor: MOV, ADD, JMP, PUSH, POP, CALL, RET, LDA, BNE and rare ones (HCF, XLAT, SALC). One instruction with and without its spelled-out name (HLT and halt) is one answer. Assembler directives (db, section) and high-level language statements (if, printf) do not count. Russian and English names count the same.",
+    "golden": "HCF (Halt and Catch Fire) is a fictitious machine code instruction that came from a 1964 joke about the IBM System/360; the name was later used for real processor failures such as the MC6800",
+    "rejectWhy": {
+     "printf": "printf is a C function, not an assembler instruction",
+     "if": "if is a high-level language statement, not an assembler instruction",
+     "for": "for is a high-level language statement, not an assembler instruction",
+     "while": "while is a high-level language statement, not an assembler instruction",
+     "section": "section is an assembler directive, not a processor instruction",
+     "db": "DB is a data directive, not a processor instruction"
+    }
+   }
+  },
+  {
+   "id": "i29r3",
+   "text": "Назовите метод снижения размерности",
+   "note": "Как PCA или t-SNE",
+   "strip": [
+    "метод",
+    "алгоритм",
+    "снижение размерности",
+    "method",
+    "algorithm",
+    "dimensionality reduction",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "PCA",
+     "a": [
+      "метод главных компонент",
+      "principal component analysis",
+      "пса",
+      "главные компоненты",
+      "мгк",
+      "ка"
+     ],
+     "s": 0.335,
+     "en": "PCA"
+    },
+    {
+     "c": "t-SNE",
+     "a": [
+      "tsne",
+      "т-сне",
+      "тсне"
+     ],
+     "s": 0.197,
+     "en": "t-SNE"
+    },
+    {
+     "c": "UMAP",
+     "a": [
+      "умап"
+     ],
+     "s": 0.118,
+     "en": "UMAP"
+    },
+    {
+     "c": "LDA",
+     "a": [
+      "линейный дискриминантный анализ",
+      "linear discriminant analysis",
+      "лда",
+      "дискриминантный анализ",
+      "discriminant analysis"
+     ],
+     "s": 0.0592,
+     "en": "LDA"
+    },
+    {
+     "c": "SVD",
+     "a": [
+      "сингулярное разложение",
+      "singular value decomposition",
+      "truncated svd",
+      "свд"
+     ],
+     "s": 0.0394,
+     "en": "SVD"
+    },
+    {
+     "c": "Autoencoder",
+     "a": [
+      "автоэнкодер",
+      "автокодировщик",
+      "автоенкодер",
+      "auto-encoder"
+     ],
+     "s": 0.0394,
+     "en": "Autoencoder"
+    },
+    {
+     "c": "ICA",
+     "a": [
+      "метод независимых компонент",
+      "independent component analysis",
+      "анализ независимых компонент",
+      "ица"
+     ],
+     "s": 0.0148,
+     "en": "ICA"
+    },
+    {
+     "c": "MDS",
+     "a": [
+      "многомерное шкалирование",
+      "multidimensional scaling",
+      "мдс"
+     ],
+     "s": 0.0148,
+     "en": "MDS"
+    },
+    {
+     "c": "Isomap",
+     "a": [
+      "изомап"
+     ],
+     "s": 0.0118,
+     "en": "Isomap"
+    },
+    {
+     "c": "LLE",
+     "a": [
+      "locally linear embedding",
+      "лле"
+     ],
+     "s": 0.00986,
+     "en": "LLE"
+    },
+    {
+     "c": "NMF",
+     "a": [
+      "неотрицательная матричная факторизация",
+      "non-negative matrix factorization",
+      "нмф",
+      "nonnegative matrix factorization"
+     ],
+     "s": 0.00986,
+     "en": "NMF"
+    },
+    {
+     "c": "Kernel PCA",
+     "a": [
+      "kpca",
+      "ядерный pca",
+      "ядерный метод главных компонент"
+     ],
+     "s": 0.00789,
+     "en": "Kernel PCA"
+    },
+    {
+     "c": "Random projection",
+     "a": [
+      "случайные проекции",
+      "случайная проекция",
+      "johnson-lindenstrauss"
+     ],
+     "s": 0.00592,
+     "en": "Random projection"
+    },
+    {
+     "c": "Feature selection",
+     "a": [
+      "отбор признаков",
+      "выбор признаков"
+     ],
+     "s": 0.00592,
+     "en": "Feature selection"
+    },
+    {
+     "c": "Factor analysis",
+     "a": [
+      "факторный анализ"
+     ],
+     "s": 0.00789,
+     "en": "Factor analysis"
+    },
+    {
+     "c": "Variational autoencoder",
+     "a": [
+      "vae",
+      "вариационный автоэнкодер"
+     ],
+     "s": 0.00789,
+     "en": "Variational autoencoder"
+    },
+    {
+     "c": "Spectral embedding",
+     "a": [
+      "laplacian eigenmaps",
+      "лапласовские собственные отображения"
+     ],
+     "s": 0.00394,
+     "en": "Spectral embedding"
+    },
+    {
+     "c": "Sparse PCA",
+     "a": [
+      "разреженный pca"
+     ],
+     "s": 0.00296,
+     "en": "Sparse PCA"
+    },
+    {
+     "c": "Incremental PCA",
+     "a": [
+      "инкрементальный pca"
+     ],
+     "s": 0.00296,
+     "en": "Incremental PCA"
+    },
+    {
+     "c": "Hashing trick",
+     "a": [
+      "feature hashing",
+      "хэширование признаков"
+     ],
+     "s": 0.00296,
+     "en": "Feature hashing"
+    },
+    {
+     "c": "Word2Vec",
+     "a": [
+      "word2vec embeddings"
+     ],
+     "s": 0.00197,
+     "en": "Word2Vec"
+    },
+    {
+     "c": "PaCMAP",
+     "a": [
+      "пакмап"
+     ],
+     "s": 0.00197,
+     "en": "PaCMAP"
+    },
+    {
+     "c": "TriMap",
+     "a": [
+      "тримап"
+     ],
+     "s": 0.00148,
+     "en": "TriMap"
+    },
+    {
+     "c": "LargeVis",
+     "a": [
+      "ларджвис"
+     ],
+     "s": 0.00148,
+     "en": "LargeVis"
+    },
+    {
+     "c": "Diffusion maps",
+     "a": [
+      "диффузионные карты"
+     ],
+     "s": 0.00197,
+     "en": "Diffusion maps"
+    },
+    {
+     "c": "Hessian LLE",
+     "a": [
+      "hlle"
+     ],
+     "s": 0.00118,
+     "en": "Hessian LLE"
+    },
+    {
+     "c": "Modified LLE",
+     "a": [
+      "mlle"
+     ],
+     "s": 0.000986,
+     "en": "Modified LLE"
+    },
+    {
+     "c": "LTSA",
+     "a": [
+      "local tangent space alignment"
+     ],
+     "s": 0.00118,
+     "en": "LTSA"
+    },
+    {
+     "c": "Sammon mapping",
+     "a": [
+      "sammon projection",
+      "проекция саммона",
+      "отображение саммона",
+      "саммон",
+      "sammon"
+     ],
+     "s": 0.00118,
+     "en": "Sammon mapping"
+    },
+    {
+     "c": "Self-organizing map",
+     "a": [
+      "som",
+      "карта кохонена",
+      "сеть кохонена",
+      "самоорганизующаяся карта",
+      "карты кохонена",
+      "kohonen map",
+      "kohonen"
+     ],
+     "s": 0.00592,
+     "en": "Self-organizing map"
+    },
+    {
+     "c": "CUR decomposition",
+     "a": [
+      "cur разложение"
+     ],
+     "s": 0.000789,
+     "en": "CUR decomposition"
+    },
+    {
+     "c": "Curvilinear component analysis",
+     "a": [
+      "cca"
+     ],
+     "s": 0.000592,
+     "en": "Curvilinear component analysis"
+    },
+    {
+     "c": "Principal curves",
+     "a": [
+      "главные кривые"
+     ],
+     "s": 0.000592,
+     "en": "Principal curves"
+    },
+    {
+     "c": "Maximum variance unfolding",
+     "a": [
+      "mvu"
+     ],
+     "s": 0.000592,
+     "en": "Maximum variance unfolding"
+    },
+    {
+     "c": "Canonical correlation analysis",
+     "a": [
+      "cca анализ",
+      "каноническая корреляция"
+     ],
+     "s": 0.00118,
+     "en": "Canonical correlation analysis"
+    },
+    {
+     "c": "Partial least squares",
+     "a": [
+      "pls",
+      "метод частных наименьших квадратов"
+     ],
+     "s": 0.00197,
+     "en": "Partial least squares"
+    },
+    {
+     "c": "Locality preserving projections",
+     "a": [
+      "lpp",
+      "localitiy preserving projections",
+      "localityy preserving projections"
+     ],
+     "s": 0.000789,
+     "en": "Locality preserving projections"
+    },
+    {
+     "c": "Neighborhood components analysis",
+     "a": [
+      "nca"
+     ],
+     "s": 0.000789,
+     "en": "Neighborhood components analysis"
+    },
+    {
+     "c": "Multiple correspondence analysis",
+     "a": [
+      "mca",
+      "анализ соответствий",
+      "correspondence analysis"
+     ],
+     "s": 0.000986,
+     "en": "Multiple correspondence analysis"
+    },
+    {
+     "c": "Probabilistic PCA",
+     "a": [
+      "ppca"
+     ],
+     "s": 0.000789,
+     "en": "Probabilistic PCA"
+    },
+    {
+     "c": "Low variance filter",
+     "a": [
+      "фильтр низкой дисперсии",
+      "variance threshold"
+     ],
+     "s": 0.00197,
+     "en": "Low variance filter"
+    },
+    {
+     "c": "Backward feature elimination",
+     "a": [
+      "обратное исключение признаков",
+      "rfe"
+     ],
+     "s": 0.00148,
+     "en": "Backward feature elimination"
+    }
+   ],
+   "reject": [
+    "k means",
+    "random forest",
+    "knn",
+    "pandas",
+    "standard scaler",
+    "dbscan"
+   ],
+   "golden": {
+    "c": "Sammon mapping",
+    "why": "отображение Саммона предложил Джон У. Саммон в 1969 году для проекции многомерных данных на плоскость"
+   },
+   "judgeHint": "Засчитывать методы снижения размерности данных: PCA, t-SNE, UMAP, LDA, SVD, автоэнкодер, MDS, Isomap, NMF, а также редкие (Sammon mapping, PaCMAP, LTSA). Метод под полным и коротким названием (PCA и метод главных компонент) считается одним ответом. Кластеризацию (k-means), классификаторы и масштабирование не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "k means": "k-means это кластеризация, а не снижение размерности",
+    "random forest": "случайный лес это классификатор, а не метод снижения размерности",
+    "knn": "kNN это классификатор, а не метод снижения размерности",
+    "pandas": "pandas это библиотека, а не метод",
+    "standard scaler": "масштабирование не снижает размерность",
+    "dbscan": "DBSCAN это кластеризация, а не снижение размерности"
+   },
+   "en": {
+    "text": "Name a dimensionality reduction method",
+    "note": "Like PCA or t-SNE",
+    "hint": "Count dimensionality reduction methods: PCA, t-SNE, UMAP, LDA, SVD, autoencoder, MDS, Isomap, NMF and rare ones (Sammon mapping, PaCMAP, LTSA). A method under its full and short name (PCA and principal component analysis) is one answer. Clustering (k-means), classifiers and scaling do not count. Russian and English names count the same.",
+    "golden": "Sammon mapping was proposed by John W. Sammon in 1969 to project high-dimensional data onto a plane",
+    "rejectWhy": {
+     "k means": "k-means is clustering, not dimensionality reduction",
+     "random forest": "random forest is a classifier, not a dimensionality reduction method",
+     "knn": "kNN is a classifier, not a dimensionality reduction method",
+     "pandas": "pandas is a library, not a method",
+     "standard scaler": "scaling does not reduce dimensionality",
+     "dbscan": "DBSCAN is clustering, not dimensionality reduction"
+    }
+   }
+  },
+  {
+   "id": "i29r4",
+   "text": "Назовите инструмент или формат для карт и геоданных",
+   "note": "Как QGIS или GeoJSON",
+   "strip": [
+    "инструмент",
+    "формат",
+    "карта",
+    "геоданные",
+    "tool",
+    "format",
+    "map",
+    "geodata",
+    "geospatial",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Google Maps",
+     "a": [
+      "гугл карты",
+      "гугл мапс",
+      "google карты",
+      "gmaps"
+     ],
+     "s": 0.175,
+     "en": "Google Maps"
+    },
+    {
+     "c": "QGIS",
+     "a": [
+      "кьюгис",
+      "ку гис",
+      "qgis desktop"
+     ],
+     "s": 0.105,
+     "en": "QGIS"
+    },
+    {
+     "c": "GeoJSON",
+     "a": [
+      "геоджейсон",
+      "geo json"
+     ],
+     "s": 0.0876,
+     "en": "GeoJSON"
+    },
+    {
+     "c": "OpenStreetMap",
+     "a": [
+      "osm",
+      "опенстритмап",
+      "опен стрит мап",
+      "open street map"
+     ],
+     "s": 0.0701,
+     "en": "OpenStreetMap"
+    },
+    {
+     "c": "ArcGIS",
+     "a": [
+      "арксгис",
+      "аркгис",
+      "arc gis",
+      "esri arcgis"
+     ],
+     "s": 0.0613,
+     "en": "ArcGIS"
+    },
+    {
+     "c": "Yandex Maps",
+     "a": [
+      "яндекс карты",
+      "яндекс мапс",
+      "iandex maps"
+     ],
+     "s": 0.0438,
+     "en": "Yandex Maps"
+    },
+    {
+     "c": "2GIS",
+     "a": [
+      "2гис",
+      "дубльгис",
+      "два гис"
+     ],
+     "s": 0.0351,
+     "en": "2GIS"
+    },
+    {
+     "c": "Shapefile",
+     "a": [
+      "шейпфайл",
+      "shp",
+      "esri shapefile"
+     ],
+     "s": 0.0351,
+     "en": "Shapefile"
+    },
+    {
+     "c": "KML",
+     "a": [
+      "кмл",
+      "keyhole markup language"
+     ],
+     "s": 0.0307,
+     "en": "KML"
+    },
+    {
+     "c": "Leaflet",
+     "a": [
+      "литфлет",
+      "leaflet js",
+      "leafletjs"
+     ],
+     "s": 0.0263,
+     "en": "Leaflet"
+    },
+    {
+     "c": "Mapbox",
+     "a": [
+      "мапбокс",
+      "мэпбокс"
+     ],
+     "s": 0.0263,
+     "en": "Mapbox"
+    },
+    {
+     "c": "PostGIS",
+     "a": [
+      "постгис"
+     ],
+     "s": 0.0219,
+     "en": "PostGIS"
+    },
+    {
+     "c": "GPX",
+     "a": [
+      "гпх",
+      "gps exchange format"
+     ],
+     "s": 0.0175,
+     "en": "GPX"
+    },
+    {
+     "c": "GDAL",
+     "a": [
+      "гдал"
+     ],
+     "s": 0.0175,
+     "en": "GDAL"
+    },
+    {
+     "c": "Google Earth",
+     "a": [
+      "гугл земля",
+      "гугл планета земля"
+     ],
+     "s": 0.0175,
+     "en": "Google Earth"
+    },
+    {
+     "c": "GeoTIFF",
+     "a": [
+      "геотифф",
+      "geotif"
+     ],
+     "s": 0.0105,
+     "en": "GeoTIFF"
+    },
+    {
+     "c": "OpenLayers",
+     "a": [
+      "опенлеерс",
+      "open layers",
+      "openlaers"
+     ],
+     "s": 0.0105,
+     "en": "OpenLayers"
+    },
+    {
+     "c": "Apple Maps",
+     "a": [
+      "эппл карты",
+      "карты apple",
+      "яблочные карты"
+     ],
+     "s": 0.0105,
+     "en": "Apple Maps"
+    },
+    {
+     "c": "Waze",
+     "a": [
+      "вейз",
+      "вэйз"
+     ],
+     "s": 0.0105,
+     "en": "Waze"
+    },
+    {
+     "c": "Here WeGo",
+     "a": [
+      "here maps",
+      "хере",
+      "here",
+      "nokia here"
+     ],
+     "s": 0.00701,
+     "en": "HERE WeGo"
+    },
+    {
+     "c": "H3",
+     "a": [
+      "h3 uber",
+      "uber h3",
+      "гексагональная сетка uber"
+     ],
+     "s": 0.00526,
+     "en": "H3"
+    },
+    {
+     "c": "Geohash",
+     "a": [
+      "геохэш",
+      "геохеш"
+     ],
+     "s": 0.00701,
+     "en": "Geohash"
+    },
+    {
+     "c": "GeoPandas",
+     "a": [
+      "геопандас"
+     ],
+     "s": 0.00701,
+     "en": "GeoPandas"
+    },
+    {
+     "c": "Folium",
+     "a": [
+      "фолиум"
+     ],
+     "s": 0.00701,
+     "en": "Folium"
+    },
+    {
+     "c": "Cesium",
+     "a": [
+      "цезиум",
+      "cesiumjs"
+     ],
+     "s": 0.00526,
+     "en": "Cesium"
+    },
+    {
+     "c": "TopoJSON",
+     "a": [
+      "топоджейсон"
+     ],
+     "s": 0.00438,
+     "en": "TopoJSON"
+    },
+    {
+     "c": "GeoPackage",
+     "a": [
+      "gpkg",
+      "геопэкэдж"
+     ],
+     "s": 0.00526,
+     "en": "GeoPackage"
+    },
+    {
+     "c": "WMS",
+     "a": [
+      "web map service"
+     ],
+     "s": 0.00438,
+     "en": "WMS"
+    },
+    {
+     "c": "WFS",
+     "a": [
+      "web feature service"
+     ],
+     "s": 0.00351,
+     "en": "WFS"
+    },
+    {
+     "c": "GRASS GIS",
+     "a": [
+      "grass",
+      "грасс гис",
+      "грасс"
+     ],
+     "s": 0.00438,
+     "en": "GRASS GIS"
+    },
+    {
+     "c": "MapInfo",
+     "a": [
+      "мапинфо"
+     ],
+     "s": 0.00438,
+     "en": "MapInfo"
+    },
+    {
+     "c": "Carto",
+     "a": [
+      "cartodb",
+      "карто"
+     ],
+     "s": 0.00351,
+     "en": "Carto"
+    },
+    {
+     "c": "Kepler.gl",
+     "a": [
+      "kepler",
+      "кеплер"
+     ],
+     "s": 0.00351,
+     "en": "Kepler.gl"
+    },
+    {
+     "c": "D3",
+     "a": [
+      "d3 geo",
+      "d3.js maps",
+      "d3js"
+     ],
+     "s": 0.00351,
+     "en": "D3"
+    },
+    {
+     "c": "Tableau Maps",
+     "a": [
+      "tableau",
+      "табло карты"
+     ],
+     "s": 0.00263,
+     "en": "Tableau Maps"
+    },
+    {
+     "c": "Turf.js",
+     "a": [
+      "turf"
+     ],
+     "s": 0.00263,
+     "en": "Turf.js"
+    },
+    {
+     "c": "Overpass API",
+     "a": [
+      "overpass",
+      "оверпасс"
+     ],
+     "s": 0.00263,
+     "en": "Overpass API"
+    },
+    {
+     "c": "OSRM",
+     "a": [
+      "open source routing machine"
+     ],
+     "s": 0.00263,
+     "en": "OSRM"
+    },
+    {
+     "c": "GraphHopper",
+     "a": [
+      "графхоппер"
+     ],
+     "s": 0.00263,
+     "en": "GraphHopper"
+    },
+    {
+     "c": "Valhalla",
+     "a": [
+      "валгалла"
+     ],
+     "s": 0.00175,
+     "en": "Valhalla"
+    },
+    {
+     "c": "MapLibre",
+     "a": [
+      "мапибре",
+      "maplibre gl"
+     ],
+     "s": 0.00351,
+     "en": "MapLibre"
+    },
+    {
+     "c": "Vector tiles",
+     "a": [
+      "векторные тайлы",
+      "mvt",
+      "mapbox vector tiles"
+     ],
+     "s": 0.00263,
+     "en": "Vector tiles"
+    },
+    {
+     "c": "MBTiles",
+     "a": [
+      "мбтайлс"
+     ],
+     "s": 0.00131,
+     "en": "MBTiles"
+    },
+    {
+     "c": "PMTiles",
+     "a": [
+      "пмтайлс"
+     ],
+     "s": 0.000876,
+     "en": "PMTiles"
+    },
+    {
+     "c": "Cloud Optimized GeoTIFF",
+     "a": [
+      "cog",
+      "облачный geotiff"
+     ],
+     "s": 0.000876,
+     "en": "Cloud Optimized GeoTIFF"
+    },
+    {
+     "c": "GeoParquet",
+     "a": [
+      "геопаркет"
+     ],
+     "s": 0.000876,
+     "en": "GeoParquet"
+    },
+    {
+     "c": "FlatGeobuf",
+     "a": [
+      "флэтджиобаф"
+     ],
+     "s": 0.000701,
+     "en": "FlatGeobuf"
+    },
+    {
+     "c": "Well-known text",
+     "a": [
+      "wkt",
+      "wkb",
+      "вкт"
+     ],
+     "s": 0.00105,
+     "en": "Well-known text"
+    },
+    {
+     "c": "SpatiaLite",
+     "a": [
+      "спатиалайт"
+     ],
+     "s": 0.00105,
+     "en": "SpatiaLite"
+    },
+    {
+     "c": "Proj",
+     "a": [
+      "proj4",
+      "pyproj"
+     ],
+     "s": 0.00175,
+     "en": "PROJ"
+    },
+    {
+     "c": "Shapely",
+     "a": [
+      "шейпли",
+      "shapeliy",
+      "shapelyy"
+     ],
+     "s": 0.00263,
+     "en": "Shapely"
+    },
+    {
+     "c": "Rasterio",
+     "a": [
+      "растерио"
+     ],
+     "s": 0.00131,
+     "en": "Rasterio"
+    },
+    {
+     "c": "ENVI",
+     "a": [
+      "энви"
+     ],
+     "s": 0.000876,
+     "en": "ENVI"
+    },
+    {
+     "c": "GeoServer",
+     "a": [
+      "геосервер"
+     ],
+     "s": 0.00351,
+     "en": "GeoServer"
+    },
+    {
+     "c": "MapServer",
+     "a": [
+      "мапсервер"
+     ],
+     "s": 0.00263,
+     "en": "MapServer"
+    },
+    {
+     "c": "Mapillary",
+     "a": [
+      "мапиллари",
+      "mapillariy",
+      "mapillaryy"
+     ],
+     "s": 0.000876,
+     "en": "Mapillary"
+    }
+   ],
+   "reject": [
+    "excel",
+    "photoshop",
+    "csv",
+    "json",
+    "gps",
+    "python"
+   ],
+   "golden": {
+    "c": "Well-known text",
+    "why": "WKT (Well-known text) это текстовый формат записи векторной геометрии, описанный Open Geospatial Consortium и стандартом ISO/IEC 13249-3:2016"
+   },
+   "judgeHint": "Засчитывать инструменты, сервисы и форматы для карт и геоданных: Google Maps, QGIS, GeoJSON, OpenStreetMap, ArcGIS, Яндекс Карты, Shapefile, KML, Leaflet, PostGIS, а также редкие (WKT, FlatGeobuf, PMTiles). Один инструмент под полным и коротким названием (Well-known text и WKT) считается одним ответом. Общие инструменты (Excel, Python) и общие форматы (CSV, JSON) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "excel": "Excel это табличный редактор, а не инструмент для карт и геоданных",
+    "photoshop": "Photoshop это растровый редактор, а не инструмент для геоданных",
+    "csv": "CSV это общий табличный формат, а не формат геоданных",
+    "json": "JSON это общий формат данных, а не формат геоданных",
+    "gps": "GPS это спутниковая система навигации, а не инструмент или формат",
+    "python": "Python это язык программирования, а не инструмент для карт"
+   },
+   "en": {
+    "text": "Name a tool or file format for maps and geodata",
+    "note": "Like QGIS or GeoJSON",
+    "hint": "Count tools, services and formats for maps and geodata: Google Maps, QGIS, GeoJSON, OpenStreetMap, ArcGIS, Yandex Maps, Shapefile, KML, Leaflet, PostGIS and rare ones (WKT, FlatGeobuf, PMTiles). One tool under its full and short name (Well-known text and WKT) is one answer. General tools (Excel, Python) and general formats (CSV, JSON) do not count. Russian and English names count the same.",
+    "golden": "WKT (Well-known text) is a text markup format for vector geometry, defined by the Open Geospatial Consortium and ISO/IEC 13249-3:2016",
+    "rejectWhy": {
+     "excel": "Excel is a spreadsheet, not a maps or geodata tool",
+     "photoshop": "Photoshop is an image editor, not a geodata tool",
+     "csv": "CSV is a general tabular format, not a geodata format",
+     "json": "JSON is a general data format, not a geodata format",
+     "gps": "GPS is a satellite navigation system, not a tool or format",
+     "python": "Python is a programming language, not a maps tool"
+    }
+   }
+  },
+  {
+   "id": "i29r5",
+   "text": "Назовите «запах кода» или антипаттерн",
+   "note": "Как спагетти-код",
+   "strip": [
+    "запах кода",
+    "антипаттерн",
+    "запах",
+    "плохая практика",
+    "code smell",
+    "antipattern",
+    "anti-pattern",
+    "smell",
+    "bad practice",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Spaghetti code",
+     "a": [
+      "спагетти-код",
+      "спагетти",
+      "spaghetti"
+     ],
+     "s": 0.263,
+     "en": "Spaghetti code"
+    },
+    {
+     "c": "God object",
+     "a": [
+      "божественный объект",
+      "бог-объект",
+      "god class",
+      "класс бог",
+      "божественный класс",
+      "объект бог"
+     ],
+     "s": 0.105,
+     "en": "God object"
+    },
+    {
+     "c": "Copy-paste",
+     "a": [
+      "копипаста",
+      "copypaste",
+      "copy and paste programming",
+      "копипаст",
+      "copiy-paste",
+      "copyy-paste"
+     ],
+     "s": 0.0878,
+     "en": "Copy-paste"
+    },
+    {
+     "c": "Magic numbers",
+     "a": [
+      "магические числа",
+      "магическое число",
+      "magic number"
+     ],
+     "s": 0.0702,
+     "en": "Magic numbers"
+    },
+    {
+     "c": "Long method",
+     "a": [
+      "длинный метод",
+      "длинная функция",
+      "long function"
+     ],
+     "s": 0.0439,
+     "en": "Long method"
+    },
+    {
+     "c": "Duplicated code",
+     "a": [
+      "дублирование кода",
+      "дубли кода",
+      "дублированный код",
+      "code duplication"
+     ],
+     "s": 0.0439,
+     "en": "Duplicated code"
+    },
+    {
+     "c": "Big ball of mud",
+     "a": [
+      "большой комок грязи",
+      "ком грязи"
+     ],
+     "s": 0.0219,
+     "en": "Big ball of mud"
+    },
+    {
+     "c": "Golden hammer",
+     "a": [
+      "золотой молоток"
+     ],
+     "s": 0.0219,
+     "en": "Golden hammer"
+    },
+    {
+     "c": "Feature envy",
+     "a": [
+      "зависть к функциональности",
+      "завидующие функции",
+      "зависть к данным",
+      "feature enviy",
+      "feature envyy"
+     ],
+     "s": 0.0176,
+     "en": "Feature envy"
+    },
+    {
+     "c": "Shotgun surgery",
+     "a": [
+      "хирургия дробовиком",
+      "операция дробовиком",
+      "shotgun",
+      "shotgun surgeriy",
+      "shotgun surgeryy"
+     ],
+     "s": 0.0132,
+     "en": "Shotgun surgery"
+    },
+    {
+     "c": "Dead code",
+     "a": [
+      "мёртвый код"
+     ],
+     "s": 0.0176,
+     "en": "Dead code"
+    },
+    {
+     "c": "Large class",
+     "a": [
+      "большой класс",
+      "bloater",
+      "раздутый класс",
+      "blob"
+     ],
+     "s": 0.0132,
+     "en": "Large class"
+    },
+    {
+     "c": "Long parameter list",
+     "a": [
+      "длинный список параметров",
+      "много параметров"
+     ],
+     "s": 0.0132,
+     "en": "Long parameter list"
+    },
+    {
+     "c": "Poltergeist",
+     "a": [
+      "полтергейст"
+     ],
+     "s": 0.00702,
+     "en": "Poltergeist"
+    },
+    {
+     "c": "Boat anchor",
+     "a": [
+      "якорь"
+     ],
+     "s": 0.00351,
+     "en": "Boat anchor"
+    },
+    {
+     "c": "Lava flow",
+     "a": [
+      "поток лавы",
+      "застывшая лава",
+      "лавовый поток"
+     ],
+     "s": 0.00105,
+     "en": "Lava flow"
+    },
+    {
+     "c": "Premature optimization",
+     "a": [
+      "преждевременная оптимизация"
+     ],
+     "s": 0.0105,
+     "en": "Premature optimization"
+    },
+    {
+     "c": "Hard coding",
+     "a": [
+      "хардкод",
+      "hardcode",
+      "hardcoding"
+     ],
+     "s": 0.0263,
+     "en": "Hard coding"
+    },
+    {
+     "c": "Global variables",
+     "a": [
+      "глобальные переменные",
+      "global state"
+     ],
+     "s": 0.0132,
+     "en": "Global variables"
+    },
+    {
+     "c": "Callback hell",
+     "a": [
+      "ад колбэков",
+      "callback ад",
+      "ад обратных вызовов",
+      "пирамида судьбы",
+      "pyramid of doom"
+     ],
+     "s": 0.0105,
+     "en": "Callback hell"
+    },
+    {
+     "c": "Primitive obsession",
+     "a": [
+      "одержимость примитивами",
+      "одержимость элементарными типами"
+     ],
+     "s": 0.0105,
+     "en": "Primitive obsession"
+    },
+    {
+     "c": "Data clumps",
+     "a": [
+      "группы данных",
+      "комки данных"
+     ],
+     "s": 0.00527,
+     "en": "Data clumps"
+    },
+    {
+     "c": "Divergent change",
+     "a": [
+      "расходящиеся изменения"
+     ],
+     "s": 0.00527,
+     "en": "Divergent change"
+    },
+    {
+     "c": "Lazy class",
+     "a": [
+      "ленивый класс",
+      "lazy",
+      "laziy class",
+      "lazyy class"
+     ],
+     "s": 0.00527,
+     "en": "Lazy class"
+    },
+    {
+     "c": "Message chains",
+     "a": [
+      "цепочки вызовов",
+      "цепочка сообщений",
+      "train wreck"
+     ],
+     "s": 0.00702,
+     "en": "Message chains"
+    },
+    {
+     "c": "Middle man",
+     "a": [
+      "посредник"
+     ],
+     "s": 0.00702,
+     "en": "Middle man"
+    },
+    {
+     "c": "Refused bequest",
+     "a": [
+      "отказ от наследства",
+      "отказанное наследство"
+     ],
+     "s": 0.00439,
+     "en": "Refused bequest"
+    },
+    {
+     "c": "Speculative generality",
+     "a": [
+      "вымышленная общность",
+      "умозрительная общность",
+      "speculative generalitiy",
+      "speculative generalityy"
+     ],
+     "s": 0.00527,
+     "en": "Speculative generality"
+    },
+    {
+     "c": "Temporary field",
+     "a": [
+      "временное поле",
+      "temporariy field",
+      "temporaryy field"
+     ],
+     "s": 0.00351,
+     "en": "Temporary field"
+    },
+    {
+     "c": "Switch statements",
+     "a": [
+      "switch",
+      "множественные switch",
+      "свитч"
+     ],
+     "s": 0.00527,
+     "en": "Switch statements"
+    },
+    {
+     "c": "Comments smell",
+     "a": [
+      "лишние комментарии",
+      "комментарии"
+     ],
+     "s": 0.00527,
+     "en": "Comments smell"
+    },
+    {
+     "c": "Inappropriate intimacy",
+     "a": [
+      "неуместная близость",
+      "неподобающая близость",
+      "inappropriate intimaciy",
+      "inappropriate intimacyy"
+     ],
+     "s": 0.00439,
+     "en": "Inappropriate intimacy"
+    },
+    {
+     "c": "Parallel inheritance hierarchies",
+     "a": [
+      "параллельные иерархии наследования"
+     ],
+     "s": 0.00176,
+     "en": "Parallel inheritance hierarchies"
+    },
+    {
+     "c": "Alternative classes with different interfaces",
+     "a": [
+      "альтернативные классы с разными интерфейсами"
+     ],
+     "s": 0.00132,
+     "en": "Alternative classes with different interfaces"
+    },
+    {
+     "c": "Anemic domain model",
+     "a": [
+      "анемичная модель"
+     ],
+     "s": 0.00263,
+     "en": "Anemic domain model"
+    },
+    {
+     "c": "Singleton overuse",
+     "a": [
+      "злоупотребление синглтонами",
+      "singleton"
+     ],
+     "s": 0.00878,
+     "en": "Singleton overuse"
+    },
+    {
+     "c": "Cargo cult programming",
+     "a": [
+      "карго-культ",
+      "программирование карго-культа",
+      "cargo cult"
+     ],
+     "s": 0.00878,
+     "en": "Cargo cult programming"
+    },
+    {
+     "c": "Cut-and-paste programming",
+     "a": [],
+     "s": 0.00176,
+     "en": "Cut-and-paste programming"
+    },
+    {
+     "c": "Yo-yo problem",
+     "a": [
+      "йо-йо",
+      "e-e problem"
+     ],
+     "s": 0.00176,
+     "en": "Yo-yo problem"
+    },
+    {
+     "c": "Sequential coupling",
+     "a": [
+      "последовательная связность"
+     ],
+     "s": 0.00132,
+     "en": "Sequential coupling"
+    },
+    {
+     "c": "Magic strings",
+     "a": [
+      "магические строки",
+      "магическая строка",
+      "magic string"
+     ],
+     "s": 0.0105,
+     "en": "Magic strings"
+    },
+    {
+     "c": "Input kludge",
+     "a": [
+      "костыль ввода"
+     ],
+     "s": 0.000878,
+     "en": "Input kludge"
+    },
+    {
+     "c": "Gold plating",
+     "a": [
+      "золочение"
+     ],
+     "s": 0.00176,
+     "en": "Gold plating"
+    },
+    {
+     "c": "Vendor lock-in",
+     "a": [
+      "привязка к вендору"
+     ],
+     "s": 0.00263,
+     "en": "Vendor lock-in"
+    },
+    {
+     "c": "Error hiding",
+     "a": [
+      "скрытие ошибок",
+      "проглоченное исключение",
+      "swallowed exception",
+      "пустой catch",
+      "empty catch"
+     ],
+     "s": 0.00702,
+     "en": "Error hiding"
+    },
+    {
+     "c": "Object cesspool",
+     "a": [
+      "болото объектов"
+     ],
+     "s": 0.000702,
+     "en": "Object cesspool"
+    },
+    {
+     "c": "BaseBean",
+     "a": [
+      "базовый бин"
+     ],
+     "s": 0.000527,
+     "en": "BaseBean"
+    },
+    {
+     "c": "Busy spin",
+     "a": [
+      "занятое ожидание",
+      "busy waiting",
+      "busiy spin",
+      "busyy spin"
+     ],
+     "s": 0.000878,
+     "en": "Busy spin"
+    },
+    {
+     "c": "Interface bloat",
+     "a": [
+      "раздутый интерфейс"
+     ],
+     "s": 0.000878,
+     "en": "Interface bloat"
+    },
+    {
+     "c": "Soft coding",
+     "a": [
+      "софткодинг"
+     ],
+     "s": 0.000878,
+     "en": "Soft coding"
+    },
+    {
+     "c": "Ravioli code",
+     "a": [
+      "равиоли-код",
+      "равиоли",
+      "ravioli"
+     ],
+     "s": 0.000878,
+     "en": "Ravioli code"
+    },
+    {
+     "c": "Lasagna code",
+     "a": [
+      "лазанья-код",
+      "лазанья",
+      "lasagna"
+     ],
+     "s": 0.000878,
+     "en": "Lasagna code"
+    }
+   ],
+   "reject": [
+    "singleton pattern",
+    "clean code",
+    "refactoring",
+    "bug",
+    "solid",
+    "unit test"
+   ],
+   "golden": {
+    "c": "Lava flow",
+    "why": "Lava flow это антипаттерн: код, выпущенный в неоптимальном виде, обрастает дополнительным кодом и застывает, как лава, так что его трудно рефакторить"
+   },
+   "judgeHint": "Засчитывать запахи кода и антипаттерны: спагетти-код, God object, копипаста, магические числа, длинный метод, Big ball of mud, Golden hammer, Feature envy, а также редкие (Lava flow, Boat anchor, Object cesspool). Название на русском и английском считается одним ответом. Паттерны проектирования, принципы (SOLID) и практики (рефакторинг, юнит-тесты) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "singleton pattern": "Singleton как паттерн не является запахом сам по себе",
+    "clean code": "чистый код это противоположность запаха кода",
+    "refactoring": "рефакторинг это лечение запаха, а не сам запах",
+    "bug": "баг это ошибка, а не запах кода или антипаттерн",
+    "solid": "SOLID это принципы хорошего дизайна, а не запах",
+    "unit test": "юнит-тест это практика, а не запах"
+   },
+   "en": {
+    "text": "Name a code smell or anti-pattern",
+    "note": "Like spaghetti code",
+    "hint": "Count code smells and antipatterns: spaghetti code, God object, copy-paste, magic numbers, long method, Big ball of mud, Golden hammer, Feature envy and rare ones (Lava flow, Boat anchor, Object cesspool). A name in Russian and in English is one answer. Design patterns, principles (SOLID) and practices (refactoring, unit tests) do not count. Russian and English names count the same.",
+    "golden": "Lava flow is an anti-pattern where code deployed in a sub-optimal state is expanded and hardens like lava, so it becomes hard to refactor",
+    "rejectWhy": {
+     "singleton pattern": "the Singleton pattern by itself is not a smell",
+     "clean code": "clean code is the opposite of a code smell",
+     "refactoring": "refactoring is the cure for a smell, not a smell",
+     "bug": "a bug is an error, not a code smell or antipattern",
+     "solid": "SOLID is a set of good design principles, not a smell",
+     "unit test": "a unit test is a practice, not a smell"
+    }
+   }
+  },
+  {
+   "id": "i29r6",
+   "text": "Назовите IT-компанию, основанную выходцами из бывшего СССР",
+   "note": "Хотя бы один основатель родом из СССР или бывших республик",
+   "strip": [
+    "компания",
+    "it компания",
+    "основатель",
+    "company",
+    "it company",
+    "founder",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Google",
+     "a": [
+      "гугл"
+     ],
+     "s": 0.247,
+     "en": "Google"
+    },
+    {
+     "c": "Yandex",
+     "a": [
+      "яндекс",
+      "iandex"
+     ],
+     "s": 0.0883,
+     "en": "Yandex"
+    },
+    {
+     "c": "Kaspersky",
+     "a": [
+      "касперский",
+      "лаборатория касперского",
+      "kaspersky lab",
+      "kasperskiy",
+      "kasperskyy"
+     ],
+     "s": 0.0883,
+     "en": "Kaspersky"
+    },
+    {
+     "c": "JetBrains",
+     "a": [
+      "джетбрейнс",
+      "jet brains"
+     ],
+     "s": 0.0706,
+     "en": "JetBrains"
+    },
+    {
+     "c": "Telegram",
+     "a": [
+      "телеграм",
+      "телега"
+     ],
+     "s": 0.0618,
+     "en": "Telegram"
+    },
+    {
+     "c": "Parallels",
+     "a": [
+      "параллелс"
+     ],
+     "s": 0.0353,
+     "en": "Parallels"
+    },
+    {
+     "c": "Acronis",
+     "a": [
+      "акронис"
+     ],
+     "s": 0.0309,
+     "en": "Acronis"
+    },
+    {
+     "c": "WhatsApp",
+     "a": [
+      "вотсап",
+      "ватсап",
+      "вацап"
+     ],
+     "s": 0.0309,
+     "en": "WhatsApp"
+    },
+    {
+     "c": "VK",
+     "a": [
+      "вк",
+      "вконтакте",
+      "vkontakte"
+     ],
+     "s": 0.0265,
+     "en": "VK"
+    },
+    {
+     "c": "Wargaming",
+     "a": [
+      "варгейминг",
+      "ворганизинг",
+      "wargaming net"
+     ],
+     "s": 0.0221,
+     "en": "Wargaming"
+    },
+    {
+     "c": "PayPal",
+     "a": [
+      "пейпал"
+     ],
+     "s": 0.0177,
+     "en": "PayPal"
+    },
+    {
+     "c": "Revolut",
+     "a": [
+      "револют"
+     ],
+     "s": 0.0177,
+     "en": "Revolut"
+    },
+    {
+     "c": "OpenAI",
+     "a": [
+      "опенэйай",
+      "опенаи"
+     ],
+     "s": 0.0177,
+     "en": "OpenAI"
+    },
+    {
+     "c": "Grammarly",
+     "a": [
+      "грамарли",
+      "граммарли",
+      "grammarliy",
+      "grammarlyy"
+     ],
+     "s": 0.0132,
+     "en": "Grammarly"
+    },
+    {
+     "c": "Skype",
+     "a": [
+      "скайп"
+     ],
+     "s": 0.0132,
+     "en": "Skype"
+    },
+    {
+     "c": "Wise",
+     "a": [
+      "transferwise",
+      "трансфервайз",
+      "вайз"
+     ],
+     "s": 0.0106,
+     "en": "Wise"
+    },
+    {
+     "c": "Veeam",
+     "a": [
+      "вим"
+     ],
+     "s": 0.00883,
+     "en": "Veeam"
+    },
+    {
+     "c": "ABBYY",
+     "a": [
+      "эбби",
+      "аббю",
+      "abbyiy",
+      "abbyyy"
+     ],
+     "s": 0.00883,
+     "en": "ABBYY"
+    },
+    {
+     "c": "Nginx",
+     "a": [
+      "нгинкс",
+      "энджинкс"
+     ],
+     "s": 0.00883,
+     "en": "Nginx"
+    },
+    {
+     "c": "1C",
+     "a": [
+      "1с"
+     ],
+     "s": 0.00883,
+     "en": "1C"
+    },
+    {
+     "c": "EPAM",
+     "a": [
+      "эпам"
+     ],
+     "s": 0.00883,
+     "en": "EPAM"
+    },
+    {
+     "c": "Miro",
+     "a": [
+      "миро",
+      "realtimeboard"
+     ],
+     "s": 0.00883,
+     "en": "Miro"
+    },
+    {
+     "c": "Mirantis",
+     "a": [
+      "мирантис"
+     ],
+     "s": 0.00353,
+     "en": "Mirantis"
+    },
+    {
+     "c": "Viber",
+     "a": [
+      "вайбер"
+     ],
+     "s": 0.00883,
+     "en": "Viber"
+    },
+    {
+     "c": "Odnoklassniki",
+     "a": [
+      "одноклассники",
+      "ок"
+     ],
+     "s": 0.00706,
+     "en": "Odnoklassniki"
+    },
+    {
+     "c": "Mail.ru",
+     "a": [
+      "мейл ру",
+      "майл ру",
+      "мэйл.ру"
+     ],
+     "s": 0.00706,
+     "en": "Mail.ru"
+    },
+    {
+     "c": "Ozon",
+     "a": [
+      "озон"
+     ],
+     "s": 0.0053,
+     "en": "Ozon"
+    },
+    {
+     "c": "Avito",
+     "a": [
+      "авито"
+     ],
+     "s": 0.00353,
+     "en": "Avito"
+    },
+    {
+     "c": "Readdle",
+     "a": [
+      "ридл"
+     ],
+     "s": 0.0053,
+     "en": "Readdle"
+    },
+    {
+     "c": "Playrix",
+     "a": [
+      "плейрикс"
+     ],
+     "s": 0.00442,
+     "en": "Playrix"
+    },
+    {
+     "c": "Flo Health",
+     "a": [
+      "flo",
+      "фло"
+     ],
+     "s": 0.00353,
+     "en": "Flo Health"
+    },
+    {
+     "c": "Wrike",
+     "a": [
+      "райк"
+     ],
+     "s": 0.00353,
+     "en": "Wrike"
+    },
+    {
+     "c": "Rambler",
+     "a": [
+      "рамблер"
+     ],
+     "s": 0.00353,
+     "en": "Rambler"
+    },
+    {
+     "c": "Dr.Web",
+     "a": [
+      "доктор веб",
+      "doctor web"
+     ],
+     "s": 0.00442,
+     "en": "Dr.Web"
+    },
+    {
+     "c": "Kontur",
+     "a": [
+      "контур"
+     ],
+     "s": 0.00265,
+     "en": "Kontur"
+    },
+    {
+     "c": "Hola",
+     "a": [
+      "хола"
+     ],
+     "s": 0.00177,
+     "en": "Hola"
+    },
+    {
+     "c": "Playtika",
+     "a": [
+      "плейтика"
+     ],
+     "s": 0.00177,
+     "en": "Playtika"
+    },
+    {
+     "c": "Qiwi",
+     "a": [
+      "киви"
+     ],
+     "s": 0.00265,
+     "en": "Qiwi"
+    },
+    {
+     "c": "Cognitive Technologies",
+     "a": [
+      "когнитив технолоджис"
+     ],
+     "s": 0.00177,
+     "en": "Cognitive Technologies"
+    },
+    {
+     "c": "Intento",
+     "a": [
+      "интенто"
+     ],
+     "s": 0.000883,
+     "en": "Intento"
+    },
+    {
+     "c": "Lyft",
+     "a": [
+      "лифт"
+     ],
+     "s": 0.000883,
+     "en": "Lyft"
+    },
+    {
+     "c": "Tinkoff",
+     "a": [
+      "тинькофф",
+      "т-банк",
+      "t-bank",
+      "tbank"
+     ],
+     "s": 0.00442,
+     "en": "Tinkoff"
+    },
+    {
+     "c": "Evernote",
+     "a": [
+      "эвернот",
+      "evernote corporation"
+     ],
+     "s": 0.00132,
+     "en": "Evernote"
+    },
+    {
+     "c": "Jooble",
+     "a": [
+      "джубл"
+     ],
+     "s": 0.00106,
+     "en": "Jooble"
+    },
+    {
+     "c": "Petcube",
+     "a": [
+      "петкьюб"
+     ],
+     "s": 0.00106,
+     "en": "Petcube"
+    },
+    {
+     "c": "Preply",
+     "a": [
+      "прэпли",
+      "prepliy",
+      "preplyy"
+     ],
+     "s": 0.000883,
+     "en": "Preply"
+    },
+    {
+     "c": "Ajax Systems",
+     "a": [
+      "ajax",
+      "аякс систем"
+     ],
+     "s": 0.00106,
+     "en": "Ajax Systems"
+    },
+    {
+     "c": "Genesis",
+     "a": [
+      "дженезис"
+     ],
+     "s": 0.000706,
+     "en": "Genesis"
+    },
+    {
+     "c": "Depositphotos",
+     "a": [
+      "депозитфотос"
+     ],
+     "s": 0.000706,
+     "en": "Depositphotos"
+    },
+    {
+     "c": "Terrasoft",
+     "a": [
+      "террасофт"
+     ],
+     "s": 0.00053,
+     "en": "Terrasoft"
+    },
+    {
+     "c": "PandaDoc",
+     "a": [
+      "пандадок"
+     ],
+     "s": 0.000706,
+     "en": "PandaDoc"
+    }
+   ],
+   "reject": [
+    "microsoft",
+    "apple",
+    "facebook",
+    "amazon",
+    "nokia",
+    "spotify"
+   ],
+   "golden": {
+    "c": "Evernote",
+    "why": "Evernote основал в 2007 году российский предприниматель Степан Пачиков; первая публичная версия вышла 24 июня 2008 года"
+   },
+   "judgeHint": "Засчитывать IT-компании, у которых хотя бы один основатель родом из СССР или бывших республик (Россия, Украина, Беларусь, Эстония и другие): Google (Сергей Брин), Яндекс, Касперский, JetBrains, Telegram, WhatsApp, Evernote и другие. Компания под полным и коротким названием (Kaspersky и Kaspersky Lab) считается одним ответом. Компании, чьи основатели родом не из СССР (Microsoft, Apple), не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "microsoft": "основатели Microsoft родом из США",
+    "apple": "основатели Apple родом из США",
+    "facebook": "основатели Facebook родом из США",
+    "amazon": "основатель Amazon родом из США",
+    "nokia": "основатели Nokia родом из Финляндии, не из СССР",
+    "spotify": "основатели Spotify родом из Швеции"
+   },
+   "en": {
+    "text": "Name a tech company founded by people from the former USSR",
+    "note": "At least one founder born in the USSR or its former republics",
+    "hint": "Count IT companies where at least one founder was born in the USSR or its former republics (Russia, Ukraine, Belarus, Estonia and others): Google (Sergey Brin), Yandex, Kaspersky, JetBrains, Telegram, WhatsApp, Evernote and others. A company under its full and short name (Kaspersky and Kaspersky Lab) is one answer. Companies whose founders were not born in the USSR (Microsoft, Apple) do not count. Russian and English names count the same.",
+    "golden": "Evernote was founded in 2007 by Russian entrepreneur Stepan Pachikov; the first public version came out on 24 June 2008",
+    "rejectWhy": {
+     "microsoft": "Microsoft's founders are from the USA",
+     "apple": "Apple's founders are from the USA",
+     "facebook": "Facebook's founders are from the USA",
+     "amazon": "Amazon's founder is from the USA",
+     "nokia": "Nokia's founders are from Finland, not the USSR",
+     "spotify": "Spotify's founders are from Sweden"
+    }
+   }
+  },
+  {
+   "id": "i29r7",
+   "text": "Назовите роман о компьютерах, хакерах или ИИ",
+   "note": "Где это главная тема, как «Нейромант»",
+   "strip": [
+    "роман",
+    "книга",
+    "произведение",
+    "novel",
+    "book",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Neuromancer",
+     "a": [
+      "нейромант"
+     ],
+     "s": 0.264,
+     "en": "Neuromancer"
+    },
+    {
+     "c": "Snow Crash",
+     "a": [
+      "лавина",
+      "снежный десант",
+      "сноу краш",
+      "snowcrash"
+     ],
+     "s": 0.0943,
+     "en": "Snow Crash"
+    },
+    {
+     "c": "Do Androids Dream of Electric Sheep?",
+     "a": [
+      "мечтают ли андроиды об электроовцах",
+      "электроовцы",
+      "мечтают ли андроиды",
+      "blade runner",
+      "бегущий по лезвию"
+     ],
+     "s": 0.0943,
+     "en": "Do Androids Dream of Electric Sheep?"
+    },
+    {
+     "c": "Ready Player One",
+     "a": [
+      "первому игроку приготовиться",
+      "игрок номер один",
+      "ready player 1",
+      "ready plaer one",
+      "readiy player one",
+      "readyy player one"
+     ],
+     "s": 0.0755,
+     "en": "Ready Player One"
+    },
+    {
+     "c": "2001: A Space Odyssey",
+     "a": [
+      "космическая одиссея 2001",
+      "2001 космическая одиссея",
+      "одиссея 2001",
+      "хал 9000",
+      "2001 space odyssey"
+     ],
+     "s": 0.0472,
+     "en": "2001: A Space Odyssey"
+    },
+    {
+     "c": "I, Robot",
+     "a": [
+      "я робот",
+      "я",
+      "робот"
+     ],
+     "s": 0.066,
+     "en": "I, Robot"
+    },
+    {
+     "c": "Daemon",
+     "a": [
+      "демон суарез",
+      "daniel suarez daemon",
+      "daemon suarez"
+     ],
+     "s": 0.0189,
+     "en": "Daemon"
+    },
+    {
+     "c": "Cryptonomicon",
+     "a": [
+      "криптономикон"
+     ],
+     "s": 0.0236,
+     "en": "Cryptonomicon"
+    },
+    {
+     "c": "The Moon Is a Harsh Mistress",
+     "a": [
+      "луна суровая хозяйка",
+      "луна жёсткая хозяйка",
+      "moon is a harsh mistress"
+     ],
+     "s": 0.0283,
+     "en": "The Moon Is a Harsh Mistress"
+    },
+    {
+     "c": "Count Zero",
+     "a": [
+      "граф ноль",
+      "каунт зеро"
+     ],
+     "s": 0.0113,
+     "en": "Count Zero"
+    },
+    {
+     "c": "Mona Lisa Overdrive",
+     "a": [
+      "мона лиза овердрайв"
+     ],
+     "s": 0.0113,
+     "en": "Mona Lisa Overdrive"
+    },
+    {
+     "c": "Digital Fortress",
+     "a": [
+      "цифровая крепость"
+     ],
+     "s": 0.0189,
+     "en": "Digital Fortress"
+    },
+    {
+     "c": "The Circle",
+     "a": [
+      "круг эггерс",
+      "сфера",
+      "the circle eggers"
+     ],
+     "s": 0.0189,
+     "en": "The Circle"
+    },
+    {
+     "c": "Little Brother",
+     "a": [
+      "little brother doctorow",
+      "младший брат"
+     ],
+     "s": 0.0141,
+     "en": "Little Brother"
+    },
+    {
+     "c": "Microserfs",
+     "a": [
+      "микросерфы"
+     ],
+     "s": 0.00566,
+     "en": "Microserfs"
+    },
+    {
+     "c": "Accelerando",
+     "a": [
+      "акселерандо"
+     ],
+     "s": 0.00566,
+     "en": "Accelerando"
+    },
+    {
+     "c": "Permutation City",
+     "a": [
+      "город перестановок",
+      "permutation citiy",
+      "permutation cityy"
+     ],
+     "s": 0.00377,
+     "en": "Permutation City"
+    },
+    {
+     "c": "Machines Like Me",
+     "a": [
+      "машины как я"
+     ],
+     "s": 0.00755,
+     "en": "Machines Like Me"
+    },
+    {
+     "c": "Klara and the Sun",
+     "a": [
+      "клара и солнце"
+     ],
+     "s": 0.00755,
+     "en": "Klara and the Sun"
+    },
+    {
+     "c": "Colossus",
+     "a": [
+      "колосс форбин",
+      "colossus the forbin project",
+      "colossus d f jones"
+     ],
+     "s": 0.00566,
+     "en": "Colossus"
+    },
+    {
+     "c": "When HARLIE Was One",
+     "a": [
+      "когда харли был одним",
+      "harlie"
+     ],
+     "s": 0.00377,
+     "en": "When HARLIE Was One"
+    },
+    {
+     "c": "The Shockwave Rider",
+     "a": [
+      "всадник на ударной волне",
+      "наездник ударной волны"
+     ],
+     "s": 0.00377,
+     "en": "The Shockwave Rider"
+    },
+    {
+     "c": "Software",
+     "a": [
+      "software rucker",
+      "софтвер"
+     ],
+     "s": 0.00283,
+     "en": "Software"
+    },
+    {
+     "c": "Wetware",
+     "a": [
+      "wetware rucker"
+     ],
+     "s": 0.00283,
+     "en": "Wetware"
+    },
+    {
+     "c": "Halting State",
+     "a": [
+      "halting state stross",
+      "остановка"
+     ],
+     "s": 0.00283,
+     "en": "Halting State"
+    },
+    {
+     "c": "Rainbows End",
+     "a": [
+      "rainbows end vinge",
+      "конец радуги"
+     ],
+     "s": 0.00283,
+     "en": "Rainbows End"
+    },
+    {
+     "c": "A Fire Upon the Deep",
+     "a": [
+      "пламя над бездной"
+     ],
+     "s": 0.00377,
+     "en": "A Fire Upon the Deep"
+    },
+    {
+     "c": "WWW: Wake",
+     "a": [
+      "www пробуждение"
+     ],
+     "s": 0.00283,
+     "en": "WWW: Wake"
+    },
+    {
+     "c": "Idoru",
+     "a": [
+      "идору"
+     ],
+     "s": 0.00566,
+     "en": "Idoru"
+    },
+    {
+     "c": "Virtual Light",
+     "a": [
+      "виртуальный свет"
+     ],
+     "s": 0.00189,
+     "en": "Virtual Light"
+    },
+    {
+     "c": "Pattern Recognition",
+     "a": [
+      "распознавание образов",
+      "pattern recognition gibson"
+     ],
+     "s": 0.00377,
+     "en": "Pattern Recognition"
+    },
+    {
+     "c": "Лабиринт отражений",
+     "a": [
+      "labyrinth of reflections",
+      "лабиринт отражений лукьяненко",
+      "labyrinth of reflections lukyanenko",
+      "labirint otrazheny",
+      "labirint otrazheniy",
+      "labirint otrazhenyy"
+     ],
+     "s": 0.0141,
+     "en": "Labyrinth of Reflections"
+    },
+    {
+     "c": "Generation П",
+     "a": [
+      "generation p",
+      "поколение п",
+      "generation p pelevin"
+     ],
+     "s": 0.00377,
+     "en": "Generation P"
+    },
+    {
+     "c": "R.U.R.",
+     "a": [
+      "рур",
+      "россумские универсальные роботы",
+      "rossums universal robots"
+     ],
+     "s": 0.00943,
+     "en": "R.U.R."
+    },
+    {
+     "c": "Robopocalypse",
+     "a": [
+      "робопокалипсис"
+     ],
+     "s": 0.00472,
+     "en": "Robopocalypse"
+    },
+    {
+     "c": "Autonomous",
+     "a": [
+      "автономный"
+     ],
+     "s": 0.00283,
+     "en": "Autonomous"
+    },
+    {
+     "c": "Demon Seed",
+     "a": [
+      "семя демона",
+      "demon seed koontz"
+     ],
+     "s": 0.00283,
+     "en": "Demon Seed"
+    },
+    {
+     "c": "The Terminal Man",
+     "a": [
+      "человек-терминал",
+      "the terminal man crichton"
+     ],
+     "s": 0.00283,
+     "en": "The Terminal Man"
+    },
+    {
+     "c": "Freedom TM",
+     "a": [
+      "freedom"
+     ],
+     "s": 0.00283,
+     "en": "Freedom TM"
+    },
+    {
+     "c": "Zero Day",
+     "a": [
+      "зеро дей"
+     ],
+     "s": 0.00189,
+     "en": "Zero Day"
+    },
+    {
+     "c": "The Adolescence of P-1",
+     "a": [
+      "adolescence of p-1",
+      "отрочество p-1",
+      "юность p-1",
+      "p-1",
+      "the adolescence of p1"
+     ],
+     "s": 0.00113,
+     "en": "The Adolescence of P-1"
+    },
+    {
+     "c": "The Cuckoo's Egg",
+     "a": [
+      "яйцо кукушки"
+     ],
+     "s": 0.00566,
+     "en": "The Cuckoo's Egg"
+    },
+    {
+     "c": "True Names",
+     "a": [
+      "настоящие имена"
+     ],
+     "s": 0.00283,
+     "en": "True Names"
+    },
+    {
+     "c": "The Lifecycle of Software Objects",
+     "a": [
+      "жизненный цикл программных объектов"
+     ],
+     "s": 0.00113,
+     "en": "The Lifecycle of Software Objects"
+    },
+    {
+     "c": "Ghost in the Wires",
+     "a": [
+      "призрак в проводах"
+     ],
+     "s": 0.00189,
+     "en": "Ghost in the Wires"
+    },
+    {
+     "c": "The Machine Stops",
+     "a": [
+      "машина останавливается"
+     ],
+     "s": 0.00283,
+     "en": "The Machine Stops"
+    },
+    {
+     "c": "The Two Faces of Tomorrow",
+     "a": [
+      "два лица завтрашнего дня"
+     ],
+     "s": 0.00113,
+     "en": "The Two Faces of Tomorrow"
+    },
+    {
+     "c": "Destination: Void",
+     "a": [
+      "пункт назначения пустота"
+     ],
+     "s": 0.00113,
+     "en": "Destination: Void"
+    },
+    {
+     "c": "The Metamorphosis of Prime Intellect",
+     "a": [
+      "metamorphosis of prime intellect",
+      "метаморфоза праймэ интеллект"
+     ],
+     "s": 0.00113,
+     "en": "The Metamorphosis of Prime Intellect"
+    },
+    {
+     "c": "Cyberiad",
+     "a": [
+      "киберияда",
+      "the cyberiad"
+     ],
+     "s": 0.00377,
+     "en": "The Cyberiad"
+    },
+    {
+     "c": "Golem XIV",
+     "a": [
+      "голем xiv",
+      "голем 14",
+      "golem 14"
+     ],
+     "s": 0.00283,
+     "en": "Golem XIV"
+    }
+   ],
+   "reject": [
+    "1984",
+    "dune",
+    "solaris",
+    "the hobbit",
+    "harry potter",
+    "clean code"
+   ],
+   "golden": {
+    "c": "The Adolescence of P-1",
+    "why": "роман Томаса Джозефа Райана 1977 года о хакере, написавшем ИИ-программу P-1; в 1984 году экранизирован как телефильм «Hide and Seek»"
+   },
+   "judgeHint": "Засчитывать романы, где главная тема компьютеры, хакеры, сети или ИИ: «Нейромант», «Лавина», «Мечтают ли андроиды об электроовцах?», «Первому игроку приготовиться», «Лабиринт отражений», а также редкие (The Adolescence of P-1, The Shockwave Rider). Название на русском и английском считается одним ответом. Повести и сборники рассказов, книги нон-фикшн и романы без этой темы не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "1984": "1984 Оруэлла о тоталитаризме, а не о компьютерах, хакерах или ИИ",
+    "dune": "Дюна не о компьютерах или ИИ (машины там запрещены)",
+    "solaris": "Солярис о контакте с океаном-разумом, а не о компьютерах или ИИ",
+    "the hobbit": "это фэнтези, не о компьютерах",
+    "harry potter": "это фэнтези, не о компьютерах",
+    "clean code": "это техническая книга, а не роман"
+   },
+   "en": {
+    "text": "Name a novel about computers, hackers or AI",
+    "note": "Where it is a main theme, like Neuromancer",
+    "hint": "Count novels where the main theme is computers, hackers, networks or AI: Neuromancer, Snow Crash, Do Androids Dream of Electric Sheep?, Ready Player One, Labyrinth of Reflections and rare ones (The Adolescence of P-1, The Shockwave Rider). A title in Russian and in English is one answer. Short story collections, non-fiction and novels without this theme do not count. Russian and English names count the same.",
+    "golden": "a 1977 novel by Thomas Joseph Ryan about a hacker who creates the AI program P-1; adapted in 1984 as the TV film Hide and Seek",
+    "rejectWhy": {
+     "1984": "Orwell's 1984 is about totalitarianism, not computers, hackers or AI",
+     "dune": "Dune is not about computers or AI (machines are banned there)",
+     "solaris": "Solaris is about contact with a sentient ocean, not computers or AI",
+     "the hobbit": "this is fantasy, not about computers",
+     "harry potter": "this is fantasy, not about computers",
+     "clean code": "this is a technical book, not a novel"
+    }
+   }
+  }
+ ],
+ "common": []
+}

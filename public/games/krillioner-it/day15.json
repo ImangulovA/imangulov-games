@@ -1,0 +1,4641 @@
+{
+ "day": 15,
+ "rare": [
+  {
+   "id": "i15r1",
+   "text": "Назовите команду терминала Unix или Linux",
+   "note": "Команда, которую набирают в консоли, а не программа с окном",
+   "strip": [
+    "команда",
+    "утилита",
+    "команда терминала",
+    "command",
+    "utility",
+    "terminal command",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "ls",
+     "a": [
+      "эл эс",
+      "лс"
+     ],
+     "s": 0.22,
+     "en": "ls"
+    },
+    {
+     "c": "cd",
+     "a": [
+      "си ди"
+     ],
+     "s": 0.0554,
+     "en": "cd"
+    },
+    {
+     "c": "grep",
+     "a": [
+      "греп",
+      "грэп"
+     ],
+     "s": 0.0415,
+     "en": "grep"
+    },
+    {
+     "c": "cat",
+     "a": [
+      "кэт",
+      "кат"
+     ],
+     "s": 0.0277,
+     "en": "cat"
+    },
+    {
+     "c": "rm",
+     "a": [
+      "рм",
+      "remove"
+     ],
+     "s": 0.0277,
+     "en": "rm"
+    },
+    {
+     "c": "pwd",
+     "a": [
+      "пвд"
+     ],
+     "s": 0.0208,
+     "en": "pwd"
+    },
+    {
+     "c": "mkdir",
+     "a": [
+      "мкдир",
+      "make directory"
+     ],
+     "s": 0.0185,
+     "en": "mkdir"
+    },
+    {
+     "c": "cp",
+     "a": [
+      "копировать"
+     ],
+     "s": 0.0162,
+     "en": "cp"
+    },
+    {
+     "c": "mv",
+     "a": [
+      "move"
+     ],
+     "s": 0.0162,
+     "en": "mv"
+    },
+    {
+     "c": "chmod",
+     "a": [
+      "чмод"
+     ],
+     "s": 0.0185,
+     "en": "chmod"
+    },
+    {
+     "c": "sudo",
+     "a": [
+      "судо"
+     ],
+     "s": 0.0231,
+     "en": "sudo"
+    },
+    {
+     "c": "echo",
+     "a": [
+      "эхо"
+     ],
+     "s": 0.0138,
+     "en": "echo"
+    },
+    {
+     "c": "touch",
+     "a": [
+      "тач"
+     ],
+     "s": 0.0115,
+     "en": "touch"
+    },
+    {
+     "c": "find",
+     "a": [
+      "файнд"
+     ],
+     "s": 0.0162,
+     "en": "find"
+    },
+    {
+     "c": "sed",
+     "a": [
+      "сэд"
+     ],
+     "s": 0.0115,
+     "en": "sed"
+    },
+    {
+     "c": "awk",
+     "a": [
+      "ок"
+     ],
+     "s": 0.0115,
+     "en": "awk"
+    },
+    {
+     "c": "tar",
+     "a": [
+      "тар"
+     ],
+     "s": 0.0138,
+     "en": "tar"
+    },
+    {
+     "c": "ssh",
+     "a": [
+      "ссш"
+     ],
+     "s": 0.0162,
+     "en": "ssh"
+    },
+    {
+     "c": "curl",
+     "a": [
+      "курл"
+     ],
+     "s": 0.0115,
+     "en": "curl"
+    },
+    {
+     "c": "wget",
+     "a": [
+      "вгет"
+     ],
+     "s": 0.00923,
+     "en": "wget"
+    },
+    {
+     "c": "ps",
+     "a": [],
+     "s": 0.00923,
+     "en": "ps"
+    },
+    {
+     "c": "kill",
+     "a": [
+      "килл"
+     ],
+     "s": 0.0115,
+     "en": "kill"
+    },
+    {
+     "c": "top",
+     "a": [
+      "топ"
+     ],
+     "s": 0.00923,
+     "en": "top"
+    },
+    {
+     "c": "htop",
+     "a": [],
+     "s": 0.00369,
+     "en": "htop"
+    },
+    {
+     "c": "man",
+     "a": [
+      "ман"
+     ],
+     "s": 0.00923,
+     "en": "man"
+    },
+    {
+     "c": "head",
+     "a": [],
+     "s": 0.00554,
+     "en": "head"
+    },
+    {
+     "c": "tail",
+     "a": [],
+     "s": 0.00692,
+     "en": "tail"
+    },
+    {
+     "c": "less",
+     "a": [],
+     "s": 0.00554,
+     "en": "less"
+    },
+    {
+     "c": "more",
+     "a": [],
+     "s": 0.00277,
+     "en": "more"
+    },
+    {
+     "c": "wc",
+     "a": [],
+     "s": 0.00554,
+     "en": "wc"
+    },
+    {
+     "c": "sort",
+     "a": [],
+     "s": 0.00554,
+     "en": "sort"
+    },
+    {
+     "c": "uniq",
+     "a": [],
+     "s": 0.00369,
+     "en": "uniq"
+    },
+    {
+     "c": "cut",
+     "a": [],
+     "s": 0.00277,
+     "en": "cut"
+    },
+    {
+     "c": "tr",
+     "a": [],
+     "s": 0.00185,
+     "en": "tr"
+    },
+    {
+     "c": "diff",
+     "a": [
+      "дифф"
+     ],
+     "s": 0.00461,
+     "en": "diff"
+    },
+    {
+     "c": "chown",
+     "a": [
+      "чаун"
+     ],
+     "s": 0.00692,
+     "en": "chown"
+    },
+    {
+     "c": "chgrp",
+     "a": [],
+     "s": 0.00138,
+     "en": "chgrp"
+    },
+    {
+     "c": "ln",
+     "a": [],
+     "s": 0.00369,
+     "en": "ln"
+    },
+    {
+     "c": "df",
+     "a": [],
+     "s": 0.00554,
+     "en": "df"
+    },
+    {
+     "c": "du",
+     "a": [],
+     "s": 0.00554,
+     "en": "du"
+    },
+    {
+     "c": "free",
+     "a": [],
+     "s": 0.00231,
+     "en": "free"
+    },
+    {
+     "c": "uname",
+     "a": [
+      "юнейм"
+     ],
+     "s": 0.00369,
+     "en": "uname"
+    },
+    {
+     "c": "whoami",
+     "a": [
+      "ху ам ай"
+     ],
+     "s": 0.00461,
+     "en": "whoami"
+    },
+    {
+     "c": "date",
+     "a": [],
+     "s": 0.00277,
+     "en": "date"
+    },
+    {
+     "c": "cal",
+     "a": [],
+     "s": 0.00138,
+     "en": "cal"
+    },
+    {
+     "c": "history",
+     "a": [
+      "historiy",
+      "historyy"
+     ],
+     "s": 0.00369,
+     "en": "history"
+    },
+    {
+     "c": "alias",
+     "a": [],
+     "s": 0.00277,
+     "en": "alias"
+    },
+    {
+     "c": "export",
+     "a": [],
+     "s": 0.00277,
+     "en": "export"
+    },
+    {
+     "c": "source",
+     "a": [],
+     "s": 0.00185,
+     "en": "source"
+    },
+    {
+     "c": "which",
+     "a": [],
+     "s": 0.00277,
+     "en": "which"
+    },
+    {
+     "c": "whereis",
+     "a": [],
+     "s": 0.00138,
+     "en": "whereis"
+    },
+    {
+     "c": "xargs",
+     "a": [],
+     "s": 0.00369,
+     "en": "xargs"
+    },
+    {
+     "c": "tee",
+     "a": [],
+     "s": 0.00138,
+     "en": "tee"
+    },
+    {
+     "c": "ping",
+     "a": [
+      "пинг"
+     ],
+     "s": 0.0115,
+     "en": "ping"
+    },
+    {
+     "c": "ifconfig",
+     "a": [],
+     "s": 0.00461,
+     "en": "ifconfig"
+    },
+    {
+     "c": "netstat",
+     "a": [],
+     "s": 0.00277,
+     "en": "netstat"
+    },
+    {
+     "c": "scp",
+     "a": [],
+     "s": 0.00369,
+     "en": "scp"
+    },
+    {
+     "c": "rsync",
+     "a": [],
+     "s": 0.00369,
+     "en": "rsync"
+    },
+    {
+     "c": "systemctl",
+     "a": [],
+     "s": 0.00461,
+     "en": "systemctl"
+    },
+    {
+     "c": "journalctl",
+     "a": [],
+     "s": 0.00185,
+     "en": "journalctl"
+    },
+    {
+     "c": "apt",
+     "a": [],
+     "s": 0.00461,
+     "en": "apt"
+    },
+    {
+     "c": "apt-get",
+     "a": [],
+     "s": 0.00461,
+     "en": "apt-get"
+    },
+    {
+     "c": "yum",
+     "a": [
+      "ium"
+     ],
+     "s": 0.00185,
+     "en": "yum"
+    },
+    {
+     "c": "dnf",
+     "a": [],
+     "s": 0.00138,
+     "en": "dnf"
+    },
+    {
+     "c": "pacman",
+     "a": [],
+     "s": 0.00138,
+     "en": "pacman"
+    },
+    {
+     "c": "git",
+     "a": [
+      "гит"
+     ],
+     "s": 0.0115,
+     "en": "git"
+    },
+    {
+     "c": "vim",
+     "a": [
+      "вим"
+     ],
+     "s": 0.00692,
+     "en": "vim"
+    },
+    {
+     "c": "nano",
+     "a": [
+      "нано"
+     ],
+     "s": 0.00554,
+     "en": "nano"
+    },
+    {
+     "c": "exit",
+     "a": [],
+     "s": 0.00369,
+     "en": "exit"
+    },
+    {
+     "c": "clear",
+     "a": [],
+     "s": 0.00461,
+     "en": "clear"
+    },
+    {
+     "c": "ls -la",
+     "a": [
+      "ll"
+     ],
+     "s": 0.00231,
+     "en": "ls -la"
+    },
+    {
+     "c": "passwd",
+     "a": [],
+     "s": 0.00185,
+     "en": "passwd"
+    },
+    {
+     "c": "useradd",
+     "a": [],
+     "s": 0.000923,
+     "en": "useradd"
+    },
+    {
+     "c": "su",
+     "a": [],
+     "s": 0.00277,
+     "en": "su"
+    },
+    {
+     "c": "who",
+     "a": [],
+     "s": 0.00185,
+     "en": "who"
+    },
+    {
+     "c": "last",
+     "a": [],
+     "s": 0.000692,
+     "en": "last"
+    },
+    {
+     "c": "uptime",
+     "a": [],
+     "s": 0.00231,
+     "en": "uptime"
+    },
+    {
+     "c": "dmesg",
+     "a": [],
+     "s": 0.00185,
+     "en": "dmesg"
+    },
+    {
+     "c": "env",
+     "a": [],
+     "s": 0.00185,
+     "en": "env"
+    },
+    {
+     "c": "printenv",
+     "a": [],
+     "s": 0.000923,
+     "en": "printenv"
+    },
+    {
+     "c": "lsof",
+     "a": [],
+     "s": 0.00185,
+     "en": "lsof"
+    },
+    {
+     "c": "strace",
+     "a": [],
+     "s": 0.000923,
+     "en": "strace"
+    },
+    {
+     "c": "dd",
+     "a": [],
+     "s": 0.00369,
+     "en": "dd"
+    },
+    {
+     "c": "nohup",
+     "a": [],
+     "s": 0.00185,
+     "en": "nohup"
+    },
+    {
+     "c": "screen",
+     "a": [],
+     "s": 0.00138,
+     "en": "screen"
+    },
+    {
+     "c": "tmux",
+     "a": [],
+     "s": 0.00369,
+     "en": "tmux"
+    },
+    {
+     "c": "crontab",
+     "a": [
+      "cron"
+     ],
+     "s": 0.00277,
+     "en": "crontab"
+    },
+    {
+     "c": "watch",
+     "a": [],
+     "s": 0.000923,
+     "en": "watch"
+    },
+    {
+     "c": "basename",
+     "a": [],
+     "s": 0.000923,
+     "en": "basename"
+    },
+    {
+     "c": "dirname",
+     "a": [],
+     "s": 0.000692,
+     "en": "dirname"
+    },
+    {
+     "c": "realpath",
+     "a": [],
+     "s": 0.000461,
+     "en": "realpath"
+    },
+    {
+     "c": "stat",
+     "a": [],
+     "s": 0.00138,
+     "en": "stat"
+    },
+    {
+     "c": "file",
+     "a": [],
+     "s": 0.00138,
+     "en": "file"
+    },
+    {
+     "c": "strings",
+     "a": [],
+     "s": 0.000692,
+     "en": "strings"
+    },
+    {
+     "c": "hexdump",
+     "a": [],
+     "s": 0.000923,
+     "en": "hexdump"
+    },
+    {
+     "c": "xxd",
+     "a": [],
+     "s": 0.000923,
+     "en": "xxd"
+    },
+    {
+     "c": "od",
+     "a": [],
+     "s": 0.000369,
+     "en": "od"
+    },
+    {
+     "c": "split",
+     "a": [],
+     "s": 0.000923,
+     "en": "split"
+    },
+    {
+     "c": "paste",
+     "a": [],
+     "s": 0.000554,
+     "en": "paste"
+    },
+    {
+     "c": "join",
+     "a": [],
+     "s": 0.000461,
+     "en": "join"
+    },
+    {
+     "c": "comm",
+     "a": [],
+     "s": 0.000369,
+     "en": "comm"
+    },
+    {
+     "c": "fold",
+     "a": [],
+     "s": 0.000369,
+     "en": "fold"
+    },
+    {
+     "c": "yes",
+     "a": [
+      "es"
+     ],
+     "s": 0.00138,
+     "en": "yes"
+    },
+    {
+     "c": "seq",
+     "a": [],
+     "s": 0.000923,
+     "en": "seq"
+    },
+    {
+     "c": "printf",
+     "a": [],
+     "s": 0.000923,
+     "en": "printf"
+    },
+    {
+     "c": "sleep",
+     "a": [],
+     "s": 0.00185,
+     "en": "sleep"
+    },
+    {
+     "c": "time",
+     "a": [],
+     "s": 0.00138,
+     "en": "time"
+    },
+    {
+     "c": "timeout",
+     "a": [],
+     "s": 0.000554,
+     "en": "timeout"
+    },
+    {
+     "c": "nice",
+     "a": [],
+     "s": 0.000923,
+     "en": "nice"
+    },
+    {
+     "c": "renice",
+     "a": [],
+     "s": 0.000369,
+     "en": "renice"
+    },
+    {
+     "c": "jobs",
+     "a": [],
+     "s": 0.00138,
+     "en": "jobs"
+    },
+    {
+     "c": "fg",
+     "a": [],
+     "s": 0.000923,
+     "en": "fg"
+    },
+    {
+     "c": "bg",
+     "a": [],
+     "s": 0.000923,
+     "en": "bg"
+    },
+    {
+     "c": "disown",
+     "a": [],
+     "s": 0.000369,
+     "en": "disown"
+    },
+    {
+     "c": "lscpu",
+     "a": [],
+     "s": 0.000923,
+     "en": "lscpu"
+    },
+    {
+     "c": "lsblk",
+     "a": [],
+     "s": 0.00185,
+     "en": "lsblk"
+    },
+    {
+     "c": "mount",
+     "a": [],
+     "s": 0.00277,
+     "en": "mount"
+    },
+    {
+     "c": "umount",
+     "a": [],
+     "s": 0.00138,
+     "en": "umount"
+    },
+    {
+     "c": "fdisk",
+     "a": [],
+     "s": 0.00138,
+     "en": "fdisk"
+    },
+    {
+     "c": "mkfs",
+     "a": [],
+     "s": 0.000554,
+     "en": "mkfs"
+    },
+    {
+     "c": "fsck",
+     "a": [],
+     "s": 0.000923,
+     "en": "fsck"
+    },
+    {
+     "c": "id",
+     "a": [],
+     "s": 0.000923,
+     "en": "id"
+    },
+    {
+     "c": "groups",
+     "a": [],
+     "s": 0.000692,
+     "en": "groups"
+    },
+    {
+     "c": "tty",
+     "a": [
+      "ttiy",
+      "ttyy"
+     ],
+     "s": 0.000461,
+     "en": "tty"
+    },
+    {
+     "c": "stty",
+     "a": [
+      "sttiy",
+      "sttyy"
+     ],
+     "s": 0.000277,
+     "en": "stty"
+    },
+    {
+     "c": "tput",
+     "a": [],
+     "s": 0.000277,
+     "en": "tput"
+    },
+    {
+     "c": "reset",
+     "a": [],
+     "s": 0.000369,
+     "en": "reset"
+    },
+    {
+     "c": "factor",
+     "a": [],
+     "s": 0.000369,
+     "en": "factor"
+    },
+    {
+     "c": "shuf",
+     "a": [],
+     "s": 0.000369,
+     "en": "shuf"
+    },
+    {
+     "c": "bc",
+     "a": [],
+     "s": 0.000923,
+     "en": "bc"
+    },
+    {
+     "c": "rev",
+     "a": [],
+     "s": 0.000554,
+     "en": "rev"
+    },
+    {
+     "c": "tac",
+     "a": [],
+     "s": 0.000554,
+     "en": "tac"
+    },
+    {
+     "c": "nl",
+     "a": [],
+     "s": 0.000277,
+     "en": "nl"
+    },
+    {
+     "c": "banner",
+     "a": [],
+     "s": 0.000277,
+     "en": "banner"
+    },
+    {
+     "c": "fortune",
+     "a": [],
+     "s": 0.000461,
+     "en": "fortune"
+    },
+    {
+     "c": "sl",
+     "a": [
+      "steam locomotive"
+     ],
+     "s": 0.000369,
+     "en": "sl"
+    },
+    {
+     "c": "cowsay",
+     "a": [
+      "коусей",
+      "коусэй",
+      "cow say"
+     ],
+     "s": 0.000923,
+     "en": "cowsay"
+    }
+   ],
+   "reject": [
+    "dir",
+    "cls",
+    "ipconfig",
+    "powershell",
+    "firefox",
+    "chrome",
+    "bash",
+    "терминал",
+    "команда",
+    "terminal",
+    "command"
+   ],
+   "golden": {
+    "c": "cowsay",
+    "why": "эта программа рисует в терминале корову из ASCII-символов с вашей фразой в облачке; её написал Тони Монро, первый выпуск вышел в 1999 году"
+   },
+   "judgeHint": "Засчитывать команды и утилиты Unix и Linux, которые набирают в терминале (ls, grep, chmod, cowsay), в том числе консольные редакторы и менеджеры пакетов (vim, apt). Команды Windows (dir, cls), оболочки (bash) и программы с окном не засчитывать. Команда с параметрами (ls -la) считается той же командой, что и ls. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "dir": "это команда Windows, а не Unix или Linux",
+    "cls": "это команда Windows, а не Unix или Linux",
+    "ipconfig": "это команда Windows, а не Unix или Linux",
+    "powershell": "это оболочка Windows, а не команда Unix",
+    "firefox": "это программа с окном, а не команда терминала",
+    "chrome": "это программа с окном, а не команда терминала",
+    "bash": "это оболочка, а не команда",
+    "терминал": "нужна конкретная команда",
+    "команда": "нужна конкретная команда"
+   },
+   "en": {
+    "text": "Name a Unix or Linux terminal command",
+    "note": "A command you type in the shell, not a whole program with a window",
+    "hint": "Count Unix and Linux commands and utilities that you type in a terminal (ls, grep, chmod, cowsay), including console editors and package managers (vim, apt). Windows commands (dir, cls), shells (bash) and programs with a window do not count. A command with options (ls -la) is the same answer as ls. Russian and English names count the same.",
+    "golden": "this program draws an ASCII-art cow in the terminal saying your message; it was written by Tony Monroe and first released in 1999",
+    "rejectWhy": {
+     "dir": "a Windows command, not Unix or Linux",
+     "cls": "a Windows command, not Unix or Linux",
+     "ipconfig": "a Windows command, not Unix or Linux",
+     "powershell": "a Windows shell, not a Unix command",
+     "firefox": "a program with a window, not a terminal command",
+     "chrome": "a program with a window, not a terminal command",
+     "bash": "a shell, not a command",
+     "terminal": "a specific command is needed",
+     "command": "a specific command is needed"
+    }
+   }
+  },
+  {
+   "id": "i15r2",
+   "text": "Назовите лицензию открытого ПО",
+   "note": "Как MIT или GPL",
+   "strip": [
+    "лицензия",
+    "лицензия открытого по",
+    "license",
+    "licence",
+    "open source license",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "MIT",
+     "a": [
+      "mit license",
+      "мит",
+      "лицензия mit"
+     ],
+     "s": 0.25,
+     "en": "MIT"
+    },
+    {
+     "c": "GPL",
+     "a": [
+      "gnu gpl",
+      "gplv3",
+      "gpl3",
+      "gplv2",
+      "gpl2",
+      "gpl v3",
+      "gpl v2",
+      "general public license",
+      "гпл"
+     ],
+     "s": 0.16,
+     "en": "GPL"
+    },
+    {
+     "c": "Apache 2.0",
+     "a": [
+      "apache",
+      "apache license",
+      "apache 2",
+      "апач",
+      "апаче"
+     ],
+     "s": 0.15,
+     "en": "Apache 2.0"
+    },
+    {
+     "c": "BSD",
+     "a": [
+      "bsd 3-clause",
+      "bsd 2-clause",
+      "bsd license",
+      "freebsd license",
+      "3-clause bsd",
+      "2-clause bsd",
+      "бсд"
+     ],
+     "s": 0.08,
+     "en": "BSD"
+    },
+    {
+     "c": "LGPL",
+     "a": [
+      "lesser gpl",
+      "gnu lgpl",
+      "lgplv3",
+      "lgpl 3",
+      "лгпл"
+     ],
+     "s": 0.03,
+     "en": "LGPL"
+    },
+    {
+     "c": "AGPL",
+     "a": [
+      "agpl-3.0",
+      "agplv3",
+      "affero gpl",
+      "агпл"
+     ],
+     "s": 0.03,
+     "en": "AGPL"
+    },
+    {
+     "c": "MPL",
+     "a": [
+      "mozilla public license",
+      "mpl 2.0",
+      "мозилла"
+     ],
+     "s": 0.02,
+     "en": "MPL"
+    },
+    {
+     "c": "Creative Commons",
+     "a": [
+      "cc by",
+      "cc by-sa",
+      "cc0",
+      "cc by 4.0",
+      "креатив коммонс"
+     ],
+     "s": 0.02,
+     "en": "Creative Commons"
+    },
+    {
+     "c": "Unlicense",
+     "a": [
+      "the unlicense"
+     ],
+     "s": 0.02,
+     "en": "Unlicense"
+    },
+    {
+     "c": "WTFPL",
+     "a": [
+      "do what the fuck you want to",
+      "do what the f*** you want to",
+      "wtf public license"
+     ],
+     "s": 0.02,
+     "en": "WTFPL"
+    },
+    {
+     "c": "Public domain",
+     "a": [
+      "паблик домейн",
+      "общественное достояние"
+     ],
+     "s": 0.012,
+     "en": "Public domain"
+    },
+    {
+     "c": "ISC",
+     "a": [
+      "isc license"
+     ],
+     "s": 0.006,
+     "en": "ISC"
+    },
+    {
+     "c": "EPL",
+     "a": [
+      "eclipse public license",
+      "eclipse",
+      "epl-2.0"
+     ],
+     "s": 0.005,
+     "en": "EPL"
+    },
+    {
+     "c": "CDDL",
+     "a": [
+      "common development and distribution license"
+     ],
+     "s": 0.003,
+     "en": "CDDL"
+    },
+    {
+     "c": "Artistic License",
+     "a": [
+      "artistic",
+      "perl license"
+     ],
+     "s": 0.004,
+     "en": "Artistic License"
+    },
+    {
+     "c": "Zlib",
+     "a": [
+      "zlib license",
+      "libpng license"
+     ],
+     "s": 0.004,
+     "en": "Zlib"
+    },
+    {
+     "c": "Boost Software License",
+     "a": [
+      "boost",
+      "bsl-1.0",
+      "boost license",
+      "буст"
+     ],
+     "s": 0.004,
+     "en": "Boost Software License"
+    },
+    {
+     "c": "OFL",
+     "a": [
+      "sil open font license",
+      "open font license"
+     ],
+     "s": 0.003,
+     "en": "OFL"
+    },
+    {
+     "c": "Beerware",
+     "a": [
+      "beer-ware",
+      "beerware license",
+      "пивная лицензия"
+     ],
+     "s": 0.002,
+     "en": "Beerware"
+    },
+    {
+     "c": "0BSD",
+     "a": [
+      "zero clause bsd"
+     ],
+     "s": 0.001,
+     "en": "0BSD"
+    },
+    {
+     "c": "Python Software Foundation License",
+     "a": [
+      "psf license",
+      "psf",
+      "python license"
+     ],
+     "s": 0.003,
+     "en": "Python Software Foundation License"
+    },
+    {
+     "c": "Ruby License",
+     "a": [
+      "ruby",
+      "лицензия ruby",
+      "rubiy license",
+      "rubyy license"
+     ],
+     "s": 0.002,
+     "en": "Ruby License"
+    },
+    {
+     "c": "PostgreSQL License",
+     "a": [
+      "postgresql",
+      "postgres license"
+     ],
+     "s": 0.002,
+     "en": "PostgreSQL License"
+    },
+    {
+     "c": "Apple Public Source License",
+     "a": [
+      "apsl"
+     ],
+     "s": 0.001,
+     "en": "Apple Public Source License"
+    },
+    {
+     "c": "CeCILL",
+     "a": [],
+     "s": 0.0008,
+     "en": "CeCILL"
+    },
+    {
+     "c": "EUPL",
+     "a": [
+      "european union public licence",
+      "european union public license"
+     ],
+     "s": 0.003,
+     "en": "EUPL"
+    },
+    {
+     "c": "Mulan PSL",
+     "a": [
+      "mulan",
+      "mulan permissive software license"
+     ],
+     "s": 0.0008,
+     "en": "Mulan PSL"
+    },
+    {
+     "c": "GNU FDL",
+     "a": [
+      "gfdl",
+      "gnu free documentation license",
+      "fdl"
+     ],
+     "s": 0.003,
+     "en": "GNU FDL"
+    },
+    {
+     "c": "Common Public License",
+     "a": [
+      "cpl"
+     ],
+     "s": 0.001,
+     "en": "Common Public License"
+    },
+    {
+     "c": "IBM Public License",
+     "a": [
+      "ipl"
+     ],
+     "s": 0.001,
+     "en": "IBM Public License"
+    },
+    {
+     "c": "Sleepycat License",
+     "a": [
+      "sleepycat",
+      "berkeley db license"
+     ],
+     "s": 0.0006,
+     "en": "Sleepycat License"
+    },
+    {
+     "c": "OpenSSL License",
+     "a": [
+      "openssl"
+     ],
+     "s": 0.002,
+     "en": "OpenSSL License"
+    },
+    {
+     "c": "curl License",
+     "a": [
+      "curl"
+     ],
+     "s": 0.0008,
+     "en": "curl License"
+    },
+    {
+     "c": "MIT-0",
+     "a": [
+      "mit no attribution"
+     ],
+     "s": 0.001,
+     "en": "MIT-0"
+    },
+    {
+     "c": "JSON License",
+     "a": [
+      "json",
+      "good not evil",
+      "the json license"
+     ],
+     "s": 0.0012,
+     "en": "JSON License"
+    },
+    {
+     "c": "Vim License",
+     "a": [
+      "vim",
+      "charityware"
+     ],
+     "s": 0.0008,
+     "en": "Vim License"
+    },
+    {
+     "c": "NCSA License",
+     "a": [
+      "ncsa"
+     ],
+     "s": 0.0006,
+     "en": "NCSA License"
+    },
+    {
+     "c": "Unicode License",
+     "a": [
+      "unicode"
+     ],
+     "s": 0.0008,
+     "en": "Unicode License"
+    },
+    {
+     "c": "X11 License",
+     "a": [
+      "x11",
+      "x license"
+     ],
+     "s": 0.001,
+     "en": "X11 License"
+    },
+    {
+     "c": "Open Software License",
+     "a": [
+      "osl"
+     ],
+     "s": 0.0008,
+     "en": "Open Software License"
+    },
+    {
+     "c": "Academic Free License",
+     "a": [
+      "afl"
+     ],
+     "s": 0.0008,
+     "en": "Academic Free License"
+    },
+    {
+     "c": "Microsoft Public License",
+     "a": [
+      "ms-pl",
+      "mspl"
+     ],
+     "s": 0.001,
+     "en": "Microsoft Public License"
+    },
+    {
+     "c": "Microsoft Reciprocal License",
+     "a": [
+      "ms-rl"
+     ],
+     "s": 0.0006,
+     "en": "Microsoft Reciprocal License"
+    },
+    {
+     "c": "Eiffel Forum License",
+     "a": [
+      "eiffel"
+     ],
+     "s": 0.0005,
+     "en": "Eiffel Forum License"
+    },
+    {
+     "c": "W3C License",
+     "a": [
+      "w3c software license",
+      "w3c"
+     ],
+     "s": 0.0008,
+     "en": "W3C License"
+    },
+    {
+     "c": "Free Art License",
+     "a": [],
+     "s": 0.0006,
+     "en": "Free Art License"
+    },
+    {
+     "c": "Open Database License",
+     "a": [
+      "odbl"
+     ],
+     "s": 0.001,
+     "en": "Open Database License"
+    },
+    {
+     "c": "Zope Public License",
+     "a": [
+      "zpl"
+     ],
+     "s": 0.0006,
+     "en": "Zope Public License"
+    },
+    {
+     "c": "Netscape Public License",
+     "a": [
+      "npl"
+     ],
+     "s": 0.0006,
+     "en": "Netscape Public License"
+    },
+    {
+     "c": "Tcl License",
+     "a": [
+      "tcl/tk license"
+     ],
+     "s": 0.0005,
+     "en": "Tcl License"
+    },
+    {
+     "c": "Apache 1.1",
+     "a": [
+      "apache license 1.1"
+     ],
+     "s": 0.0008,
+     "en": "Apache 1.1"
+    },
+    {
+     "c": "Educational Community License",
+     "a": [
+      "ecl",
+      "educational communitiy license",
+      "educational communityy license"
+     ],
+     "s": 0.0005,
+     "en": "Educational Community License"
+    },
+    {
+     "c": "GPL with classpath exception",
+     "a": [
+      "classpath exception"
+     ],
+     "s": 0.0008,
+     "en": "GPL with classpath exception"
+    },
+    {
+     "c": "Open Government Licence",
+     "a": [
+      "ogl"
+     ],
+     "s": 0.0006,
+     "en": "Open Government Licence"
+    },
+    {
+     "c": "Hippocratic License",
+     "a": [],
+     "s": 0.0005,
+     "en": "Hippocratic License"
+    }
+   ],
+   "reject": [
+    "sspl",
+    "busl",
+    "commons clause",
+    "proprietary",
+    "eula",
+    "copyright",
+    "лицензия",
+    "open source",
+    "server side public license",
+    "business source license",
+    "license"
+   ],
+   "golden": {
+    "c": "Beerware",
+    "why": "Beerware задумана как шуточная лицензия: её текст называется «Revision 42» и разрешает делать с кодом что угодно, пока сохраняется уведомление об авторстве"
+   },
+   "judgeHint": "Засчитывать лицензии открытого ПО и открытого содержимого (MIT, GPL, Apache, BSD, Creative Commons, WTFPL). Версии одной лицензии (GPL v2 и GPL v3) считаются одним ответом, а LGPL и AGPL считаются отдельными. Лицензии с доступным исходным кодом, но не открытые (SSPL, BUSL), закрытые лицензии и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "sspl": "это лицензия с доступным исходным кодом, но не открытая по определению OSI",
+    "busl": "это лицензия с доступным исходным кодом, но не открытая по определению OSI",
+    "commons clause": "это ограничение, а не открытая лицензия",
+    "proprietary": "это закрытая лицензия",
+    "eula": "это пользовательское соглашение, а не открытая лицензия",
+    "copyright": "это право, а не лицензия",
+    "лицензия": "нужно назвать конкретную лицензию",
+    "open source": "это название подхода, а не лицензии"
+   },
+   "en": {
+    "text": "Name an open-source license",
+    "note": "Like MIT or GPL",
+    "hint": "Count licenses of open-source software and open content (MIT, GPL, Apache, BSD, Creative Commons, WTFPL). Versions of one license (GPL v2 and GPL v3) are one answer, while LGPL and AGPL are separate. Source-available but not open licenses (SSPL, BUSL), closed licenses and general words do not count. Russian and English names count the same.",
+    "golden": "Beerware is a tongue-in-cheek license: its text is titled Revision 42 and lets you do whatever you want with the code as long as you keep the notice",
+    "rejectWhy": {
+     "server side public license": "a source-available license, not open source by the OSI definition",
+     "business source license": "a source-available license, not open source by the OSI definition",
+     "commons clause": "a restriction, not an open-source license",
+     "proprietary": "a closed license",
+     "eula": "a user agreement, not an open-source license",
+     "copyright": "a right, not a license",
+     "license": "name a specific license",
+     "open source": "the name of an approach, not a license"
+    }
+   }
+  },
+  {
+   "id": "i15r3",
+   "text": "Назовите задачу компьютерного зрения",
+   "note": "Как детекция объектов",
+   "strip": [
+    "задача",
+    "компьютерное зрение",
+    "задача компьютерного зрения",
+    "task",
+    "computer vision task",
+    "computer vision",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Image classification",
+     "a": [
+      "классификация изображений",
+      "классификация",
+      "распознавание изображений",
+      "image recognition"
+     ],
+     "s": 0.22,
+     "en": "Image classification"
+    },
+    {
+     "c": "Object detection",
+     "a": [
+      "детекция объектов",
+      "обнаружение объектов",
+      "детекция",
+      "detection"
+     ],
+     "s": 0.146,
+     "en": "Object detection"
+    },
+    {
+     "c": "Semantic segmentation",
+     "a": [
+      "семантическая сегментация",
+      "segmentation",
+      "сегментация",
+      "image segmentation",
+      "сегментация изображений"
+     ],
+     "s": 0.0641,
+     "en": "Semantic segmentation"
+    },
+    {
+     "c": "Instance segmentation",
+     "a": [
+      "сегментация экземпляров",
+      "инстанс сегментация"
+     ],
+     "s": 0.0229,
+     "en": "Instance segmentation"
+    },
+    {
+     "c": "Panoptic segmentation",
+     "a": [
+      "паноптическая сегментация"
+     ],
+     "s": 0.00549,
+     "en": "Panoptic segmentation"
+    },
+    {
+     "c": "Face recognition",
+     "a": [
+      "распознавание лиц",
+      "facial recognition",
+      "face id"
+     ],
+     "s": 0.0549,
+     "en": "Face recognition"
+    },
+    {
+     "c": "Face detection",
+     "a": [
+      "детекция лиц",
+      "обнаружение лиц"
+     ],
+     "s": 0.0275,
+     "en": "Face detection"
+    },
+    {
+     "c": "OCR",
+     "a": [
+      "optical character recognition",
+      "распознавание текста",
+      "оптическое распознавание символов",
+      "распознавание символов",
+      "text recognition"
+     ],
+     "s": 0.0549,
+     "en": "OCR"
+    },
+    {
+     "c": "Pose estimation",
+     "a": [
+      "оценка позы",
+      "human pose estimation",
+      "pose detection"
+     ],
+     "s": 0.0229,
+     "en": "Pose estimation"
+    },
+    {
+     "c": "Image captioning",
+     "a": [
+      "описание изображений",
+      "подписи к изображениям"
+     ],
+     "s": 0.0183,
+     "en": "Image captioning"
+    },
+    {
+     "c": "Image generation",
+     "a": [
+      "генерация изображений",
+      "text-to-image",
+      "text-to-image generation"
+     ],
+     "s": 0.0229,
+     "en": "Image generation"
+    },
+    {
+     "c": "Super-resolution",
+     "a": [
+      "суперразрешение",
+      "повышение разрешения",
+      "upscaling"
+     ],
+     "s": 0.0137,
+     "en": "Super-resolution"
+    },
+    {
+     "c": "Image inpainting",
+     "a": [
+      "inpainting",
+      "инпейнтинг",
+      "восстановление изображений"
+     ],
+     "s": 0.00916,
+     "en": "Image inpainting"
+    },
+    {
+     "c": "Style transfer",
+     "a": [
+      "neural style transfer",
+      "перенос стиля"
+     ],
+     "s": 0.011,
+     "en": "Style transfer"
+    },
+    {
+     "c": "Object tracking",
+     "a": [
+      "tracking",
+      "трекинг объектов",
+      "трекинг",
+      "video tracking"
+     ],
+     "s": 0.0229,
+     "en": "Object tracking"
+    },
+    {
+     "c": "Optical flow",
+     "a": [
+      "оптический поток",
+      "оптическое течение"
+     ],
+     "s": 0.00183,
+     "en": "Optical flow"
+    },
+    {
+     "c": "Depth estimation",
+     "a": [
+      "оценка глубины",
+      "monocular depth estimation"
+     ],
+     "s": 0.00916,
+     "en": "Depth estimation"
+    },
+    {
+     "c": "3D reconstruction",
+     "a": [
+      "3d реконструкция",
+      "трёхмерная реконструкция"
+     ],
+     "s": 0.00916,
+     "en": "3D reconstruction"
+    },
+    {
+     "c": "Image denoising",
+     "a": [
+      "denoising",
+      "шумоподавление",
+      "удаление шума"
+     ],
+     "s": 0.00549,
+     "en": "Image denoising"
+    },
+    {
+     "c": "Image colorization",
+     "a": [
+      "colorization",
+      "колоризация"
+     ],
+     "s": 0.00549,
+     "en": "Image colorization"
+    },
+    {
+     "c": "Image retrieval",
+     "a": [
+      "поиск изображений",
+      "поиск по изображению",
+      "reverse image search"
+     ],
+     "s": 0.00732,
+     "en": "Image retrieval"
+    },
+    {
+     "c": "Visual question answering",
+     "a": [
+      "vqa",
+      "визуальные вопросы-ответы"
+     ],
+     "s": 0.00732,
+     "en": "Visual question answering"
+    },
+    {
+     "c": "Scene text recognition",
+     "a": [
+      "str",
+      "распознавание текста на сцене"
+     ],
+     "s": 0.00275,
+     "en": "Scene text recognition"
+    },
+    {
+     "c": "Action recognition",
+     "a": [
+      "распознавание действий",
+      "activity recognition"
+     ],
+     "s": 0.00732,
+     "en": "Action recognition"
+    },
+    {
+     "c": "Gesture recognition",
+     "a": [
+      "распознавание жестов"
+     ],
+     "s": 0.00549,
+     "en": "Gesture recognition"
+    },
+    {
+     "c": "Emotion recognition",
+     "a": [
+      "facial expression recognition",
+      "распознавание эмоций"
+     ],
+     "s": 0.00732,
+     "en": "Emotion recognition"
+    },
+    {
+     "c": "Anomaly detection",
+     "a": [
+      "поиск аномалий",
+      "обнаружение аномалий",
+      "anomaliy detection",
+      "anomalyy detection"
+     ],
+     "s": 0.00732,
+     "en": "Anomaly detection"
+    },
+    {
+     "c": "Keypoint detection",
+     "a": [
+      "детекция ключевых точек",
+      "landmark detection",
+      "facial landmark detection"
+     ],
+     "s": 0.00549,
+     "en": "Keypoint detection"
+    },
+    {
+     "c": "Edge detection",
+     "a": [
+      "детекция границ",
+      "поиск границ",
+      "выделение границ",
+      "canny"
+     ],
+     "s": 0.011,
+     "en": "Edge detection"
+    },
+    {
+     "c": "Feature matching",
+     "a": [
+      "сопоставление признаков",
+      "feature detection"
+     ],
+     "s": 0.00366,
+     "en": "Feature matching"
+    },
+    {
+     "c": "Image stitching",
+     "a": [
+      "сшивка изображений",
+      "panorama stitching",
+      "панорама"
+     ],
+     "s": 0.00275,
+     "en": "Image stitching"
+    },
+    {
+     "c": "Image registration",
+     "a": [
+      "регистрация изображений"
+     ],
+     "s": 0.00275,
+     "en": "Image registration"
+    },
+    {
+     "c": "Visual odometry",
+     "a": [
+      "визуальная одометрия",
+      "visual odometriy",
+      "visual odometryy"
+     ],
+     "s": 0.00183,
+     "en": "Visual odometry"
+    },
+    {
+     "c": "SLAM",
+     "a": [
+      "одновременная локализация и построение карты"
+     ],
+     "s": 0.00366,
+     "en": "SLAM"
+    },
+    {
+     "c": "Structure from motion",
+     "a": [
+      "sfm"
+     ],
+     "s": 0.00183,
+     "en": "Structure from motion"
+    },
+    {
+     "c": "Person re-identification",
+     "a": [
+      "re-identification",
+      "reid",
+      "person reid",
+      "реидентификация"
+     ],
+     "s": 0.00275,
+     "en": "Person re-identification"
+    },
+    {
+     "c": "Crowd counting",
+     "a": [
+      "подсчёт людей"
+     ],
+     "s": 0.00183,
+     "en": "Crowd counting"
+    },
+    {
+     "c": "Lane detection",
+     "a": [
+      "детекция полос",
+      "распознавание дорожной разметки"
+     ],
+     "s": 0.00275,
+     "en": "Lane detection"
+    },
+    {
+     "c": "Traffic sign recognition",
+     "a": [
+      "распознавание дорожных знаков"
+     ],
+     "s": 0.00183,
+     "en": "Traffic sign recognition"
+    },
+    {
+     "c": "License plate recognition",
+     "a": [
+      "anpr",
+      "alpr",
+      "распознавание номеров",
+      "распознавание автомобильных номеров"
+     ],
+     "s": 0.00732,
+     "en": "License plate recognition"
+    },
+    {
+     "c": "Handwriting recognition",
+     "a": [
+      "распознавание рукописного текста",
+      "распознавание рукописи"
+     ],
+     "s": 0.00732,
+     "en": "Handwriting recognition"
+    },
+    {
+     "c": "Barcode recognition",
+     "a": [
+      "qr code reading",
+      "чтение штрихкодов",
+      "считывание qr"
+     ],
+     "s": 0.00275,
+     "en": "Barcode recognition"
+    },
+    {
+     "c": "Image matting",
+     "a": [
+      "matting",
+      "матирование"
+     ],
+     "s": 0.00183,
+     "en": "Image matting"
+    },
+    {
+     "c": "Background removal",
+     "a": [
+      "удаление фона",
+      "background subtraction"
+     ],
+     "s": 0.00366,
+     "en": "Background removal"
+    },
+    {
+     "c": "Video classification",
+     "a": [
+      "классификация видео"
+     ],
+     "s": 0.00366,
+     "en": "Video classification"
+    },
+    {
+     "c": "Video summarization",
+     "a": [
+      "суммаризация видео"
+     ],
+     "s": 0.000916,
+     "en": "Video summarization"
+    },
+    {
+     "c": "Video object segmentation",
+     "a": [],
+     "s": 0.000916,
+     "en": "Video object segmentation"
+    },
+    {
+     "c": "Saliency detection",
+     "a": [
+      "saliency",
+      "детекция значимости",
+      "salienciy detection",
+      "saliencyy detection"
+     ],
+     "s": 0.00183,
+     "en": "Saliency detection"
+    },
+    {
+     "c": "Texture analysis",
+     "a": [
+      "анализ текстур"
+     ],
+     "s": 0.000916,
+     "en": "Texture analysis"
+    },
+    {
+     "c": "Image deblurring",
+     "a": [
+      "deblurring",
+      "устранение размытия"
+     ],
+     "s": 0.00275,
+     "en": "Image deblurring"
+    },
+    {
+     "c": "Image dehazing",
+     "a": [
+      "dehazing"
+     ],
+     "s": 0.000732,
+     "en": "Image dehazing"
+    },
+    {
+     "c": "Medical image analysis",
+     "a": [
+      "анализ медицинских изображений"
+     ],
+     "s": 0.00549,
+     "en": "Medical image analysis"
+    },
+    {
+     "c": "Change detection",
+     "a": [
+      "обнаружение изменений"
+     ],
+     "s": 0.00183,
+     "en": "Change detection"
+    },
+    {
+     "c": "Visual grounding",
+     "a": [],
+     "s": 0.000916,
+     "en": "Visual grounding"
+    },
+    {
+     "c": "Zero-shot classification",
+     "a": [],
+     "s": 0.000916,
+     "en": "Zero-shot classification"
+    },
+    {
+     "c": "Image-to-image translation",
+     "a": [
+      "pix2pix"
+     ],
+     "s": 0.00366,
+     "en": "Image-to-image translation"
+    },
+    {
+     "c": "Face verification",
+     "a": [
+      "верификация лиц"
+     ],
+     "s": 0.00275,
+     "en": "Face verification"
+    },
+    {
+     "c": "Deepfake generation",
+     "a": [
+      "face swap",
+      "deepfake",
+      "дипфейк",
+      "замена лица"
+     ],
+     "s": 0.00366,
+     "en": "Deepfake generation"
+    },
+    {
+     "c": "Hand tracking",
+     "a": [],
+     "s": 0.0011,
+     "en": "Hand tracking"
+    },
+    {
+     "c": "Gaze estimation",
+     "a": [
+      "eye tracking",
+      "gaze tracking",
+      "оценка взгляда"
+     ],
+     "s": 0.0011,
+     "en": "Gaze estimation"
+    },
+    {
+     "c": "Image quality assessment",
+     "a": [
+      "iqa",
+      "image qualitiy assessment",
+      "image qualityy assessment"
+     ],
+     "s": 0.0011,
+     "en": "Image quality assessment"
+    },
+    {
+     "c": "Visual place recognition",
+     "a": [],
+     "s": 0.000732,
+     "en": "Visual place recognition"
+    },
+    {
+     "c": "Object counting",
+     "a": [
+      "подсчёт объектов",
+      "counting"
+     ],
+     "s": 0.00275,
+     "en": "Object counting"
+    },
+    {
+     "c": "Image enhancement",
+     "a": [
+      "улучшение изображений"
+     ],
+     "s": 0.00366,
+     "en": "Image enhancement"
+    },
+    {
+     "c": "Human parsing",
+     "a": [],
+     "s": 0.000458,
+     "en": "Human parsing"
+    }
+   ],
+   "reject": [
+    "yolo",
+    "opencv",
+    "cnn",
+    "resnet",
+    "машинное обучение",
+    "compute vision",
+    "компьютерное зрение",
+    "nlp",
+    "machine learning",
+    "computer vision"
+   ],
+   "golden": {
+    "c": "Optical flow",
+    "why": "понятие оптического потока ввёл психолог Джеймс Гибсон: он опубликовал свою теорию в 1947 году, а название придумал в 1950-м; сегодня по нему определяют движение между кадрами видео"
+   },
+   "judgeHint": "Засчитывать задачи компьютерного зрения: классификация, детекция, сегментация, распознавание (лиц, текста, действий), генерация и улучшение изображений, оценка глубины и позы, трекинг. Разные виды сегментации (семантическая, инстанс) считаются разными ответами, а просто «сегментация» засчитывается как семантическая. Модели, библиотеки и названия самой области не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "yolo": "это модель, а не задача",
+    "opencv": "это библиотека, а не задача",
+    "cnn": "это архитектура, а не задача",
+    "resnet": "это модель, а не задача",
+    "машинное обучение": "это область, а не задача",
+    "compute vision": "это название области, а не задачи",
+    "компьютерное зрение": "это название области, а не задачи",
+    "nlp": "это другая область"
+   },
+   "en": {
+    "text": "Name a computer vision task",
+    "note": "Like object detection",
+    "hint": "Count computer vision tasks: classification, detection, segmentation, recognition (faces, text, actions), image generation and enhancement, depth and pose estimation, tracking. Different kinds of segmentation (semantic, instance) are different answers, and plain segmentation counts as semantic. Models, libraries and the name of the field itself do not count. Russian and English names count the same.",
+    "golden": "the psychologist James Gibson introduced the idea of optical flow: he published his theory in 1947 and coined the name in 1950; today it is used to estimate motion between video frames",
+    "rejectWhy": {
+     "yolo": "a model, not a task",
+     "opencv": "a library, not a task",
+     "cnn": "an architecture, not a task",
+     "resnet": "a model, not a task",
+     "machine learning": "a field, not a task",
+     "computer vision": "the name of the field, not a task",
+     "компьютерное зрение": "the name of the field, not a task",
+     "nlp": "another field"
+    }
+   }
+  },
+  {
+   "id": "i15r4",
+   "text": "Назовите вид регрессии",
+   "note": "Как линейная или логистическая",
+   "strip": [
+    "регрессия",
+    "вид регрессии",
+    "тип регрессии",
+    "regression",
+    "type of regression",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Linear regression",
+     "a": [
+      "linear",
+      "линейная",
+      "линейная регрессия",
+      "simple linear regression",
+      "multiple linear regression",
+      "ols",
+      "мнк",
+      "метод наименьших квадратов",
+      "ordinary least squares"
+     ],
+     "s": 0.3,
+     "en": "Linear regression"
+    },
+    {
+     "c": "Logistic regression",
+     "a": [
+      "logistic",
+      "логистическая",
+      "логистическая регрессия",
+      "logit",
+      "logit regression",
+      "логит"
+     ],
+     "s": 0.243,
+     "en": "Logistic regression"
+    },
+    {
+     "c": "Polynomial regression",
+     "a": [
+      "polynomial",
+      "полиномиальная",
+      "полиномиальная регрессия"
+     ],
+     "s": 0.068,
+     "en": "Polynomial regression"
+    },
+    {
+     "c": "Ridge regression",
+     "a": [
+      "ridge",
+      "гребневая регрессия",
+      "ридж",
+      "l2 regularization",
+      "tikhonov regression"
+     ],
+     "s": 0.0437,
+     "en": "Ridge regression"
+    },
+    {
+     "c": "Lasso regression",
+     "a": [
+      "lasso",
+      "лассо",
+      "l1 regularization"
+     ],
+     "s": 0.0437,
+     "en": "Lasso regression"
+    },
+    {
+     "c": "Elastic Net",
+     "a": [
+      "elasticnet",
+      "elastic net regression",
+      "эластичная сеть"
+     ],
+     "s": 0.0291,
+     "en": "Elastic Net"
+    },
+    {
+     "c": "Stepwise regression",
+     "a": [
+      "stepwise",
+      "пошаговая регрессия"
+     ],
+     "s": 0.00777,
+     "en": "Stepwise regression"
+    },
+    {
+     "c": "Quantile regression",
+     "a": [
+      "quantile",
+      "квантильная регрессия"
+     ],
+     "s": 0.00777,
+     "en": "Quantile regression"
+    },
+    {
+     "c": "Poisson regression",
+     "a": [
+      "poisson",
+      "пуассоновская регрессия",
+      "регрессия пуассона"
+     ],
+     "s": 0.00971,
+     "en": "Poisson regression"
+    },
+    {
+     "c": "Negative binomial regression",
+     "a": [
+      "negative binomial"
+     ],
+     "s": 0.00291,
+     "en": "Negative binomial regression"
+    },
+    {
+     "c": "Cox regression",
+     "a": [
+      "cox",
+      "cox proportional hazards",
+      "регрессия кокса",
+      "пропорциональные риски"
+     ],
+     "s": 0.00777,
+     "en": "Cox regression"
+    },
+    {
+     "c": "Probit regression",
+     "a": [
+      "probit",
+      "пробит"
+     ],
+     "s": 0.00777,
+     "en": "Probit regression"
+    },
+    {
+     "c": "Tobit regression",
+     "a": [
+      "tobit",
+      "тобит",
+      "tobit model"
+     ],
+     "s": 0.00194,
+     "en": "Tobit regression"
+    },
+    {
+     "c": "Ordinal regression",
+     "a": [
+      "ordinal",
+      "порядковая регрессия",
+      "ordered logit"
+     ],
+     "s": 0.00583,
+     "en": "Ordinal regression"
+    },
+    {
+     "c": "Multinomial regression",
+     "a": [
+      "multinomial",
+      "softmax regression",
+      "мультиномиальная регрессия",
+      "multinomial logistic regression"
+     ],
+     "s": 0.00485,
+     "en": "Multinomial regression"
+    },
+    {
+     "c": "Bayesian regression",
+     "a": [
+      "bayesian linear regression",
+      "байесовская регрессия",
+      "bayesian",
+      "baesian regression"
+     ],
+     "s": 0.00971,
+     "en": "Bayesian regression"
+    },
+    {
+     "c": "Support vector regression",
+     "a": [
+      "svr",
+      "support vector machine regression",
+      "метод опорных векторов регрессия"
+     ],
+     "s": 0.00971,
+     "en": "Support vector regression"
+    },
+    {
+     "c": "Decision tree regression",
+     "a": [
+      "regression tree",
+      "регрессионное дерево",
+      "decision tree regressor"
+     ],
+     "s": 0.00971,
+     "en": "Decision tree regression"
+    },
+    {
+     "c": "Random forest regression",
+     "a": [
+      "random forest regressor",
+      "случайный лес регрессия"
+     ],
+     "s": 0.00971,
+     "en": "Random forest regression"
+    },
+    {
+     "c": "Gradient boosting regression",
+     "a": [
+      "gradient boosting regressor",
+      "xgboost regression",
+      "градиентный бустинг регрессия"
+     ],
+     "s": 0.00485,
+     "en": "Gradient boosting regression"
+    },
+    {
+     "c": "Kernel regression",
+     "a": [
+      "nadaraya-watson",
+      "ядерная регрессия"
+     ],
+     "s": 0.00388,
+     "en": "Kernel regression"
+    },
+    {
+     "c": "Gaussian process regression",
+     "a": [
+      "gaussian process",
+      "kriging",
+      "гауссовский процесс",
+      "крикинг"
+     ],
+     "s": 0.00388,
+     "en": "Gaussian process regression"
+    },
+    {
+     "c": "Nonlinear regression",
+     "a": [
+      "non-linear regression",
+      "нелинейная регрессия",
+      "nonlinear"
+     ],
+     "s": 0.00971,
+     "en": "Nonlinear regression"
+    },
+    {
+     "c": "Symbolic regression",
+     "a": [
+      "символьная регрессия"
+     ],
+     "s": 0.00291,
+     "en": "Symbolic regression"
+    },
+    {
+     "c": "Principal component regression",
+     "a": [
+      "pcr",
+      "регрессия на главные компоненты"
+     ],
+     "s": 0.00388,
+     "en": "Principal component regression"
+    },
+    {
+     "c": "Partial least squares",
+     "a": [
+      "pls",
+      "plsr",
+      "частичные наименьшие квадраты"
+     ],
+     "s": 0.00388,
+     "en": "Partial least squares"
+    },
+    {
+     "c": "Total least squares",
+     "a": [
+      "tls",
+      "orthogonal regression",
+      "ортогональная регрессия"
+     ],
+     "s": 0.00146,
+     "en": "Total least squares"
+    },
+    {
+     "c": "Weighted least squares",
+     "a": [
+      "wls",
+      "взвешенный мнк"
+     ],
+     "s": 0.00388,
+     "en": "Weighted least squares"
+    },
+    {
+     "c": "Robust regression",
+     "a": [
+      "робастная регрессия",
+      "huber regression",
+      "huber",
+      "регрессия хубера"
+     ],
+     "s": 0.00583,
+     "en": "Robust regression"
+    },
+    {
+     "c": "Theil-Sen regression",
+     "a": [
+      "theil sen",
+      "тейл-сен"
+     ],
+     "s": 0.00194,
+     "en": "Theil-Sen regression"
+    },
+    {
+     "c": "Isotonic regression",
+     "a": [
+      "isotonic",
+      "изотоническая регрессия"
+     ],
+     "s": 0.00291,
+     "en": "Isotonic regression"
+    },
+    {
+     "c": "LOESS",
+     "a": [
+      "lowess",
+      "локальная регрессия",
+      "local regression"
+     ],
+     "s": 0.00388,
+     "en": "LOESS"
+    },
+    {
+     "c": "Spline regression",
+     "a": [
+      "splines",
+      "сплайновая регрессия"
+     ],
+     "s": 0.00291,
+     "en": "Spline regression"
+    },
+    {
+     "c": "Piecewise regression",
+     "a": [
+      "segmented regression",
+      "кусочная регрессия"
+     ],
+     "s": 0.00194,
+     "en": "Piecewise regression"
+    },
+    {
+     "c": "Least angle regression",
+     "a": [
+      "lars"
+     ],
+     "s": 0.000971,
+     "en": "Least angle regression"
+    },
+    {
+     "c": "Beta regression",
+     "a": [],
+     "s": 0.00117,
+     "en": "Beta regression"
+    },
+    {
+     "c": "Gamma regression",
+     "a": [],
+     "s": 0.000971,
+     "en": "Gamma regression"
+    },
+    {
+     "c": "Zero-inflated regression",
+     "a": [
+      "zero-inflated poisson",
+      "zip"
+     ],
+     "s": 0.000971,
+     "en": "Zero-inflated regression"
+    },
+    {
+     "c": "Autoregression",
+     "a": [
+      "ar model",
+      "авторегрессия",
+      "autoregressive model"
+     ],
+     "s": 0.00388,
+     "en": "Autoregression"
+    },
+    {
+     "c": "Deming regression",
+     "a": [],
+     "s": 0.000777,
+     "en": "Deming regression"
+    },
+    {
+     "c": "Tweedie regression",
+     "a": [],
+     "s": 0.000971,
+     "en": "Tweedie regression"
+    },
+    {
+     "c": "Log-linear regression",
+     "a": [
+      "loglinear",
+      "log linear"
+     ],
+     "s": 0.00194,
+     "en": "Log-linear regression"
+    },
+    {
+     "c": "Exponential regression",
+     "a": [
+      "экспоненциальная регрессия",
+      "exponential"
+     ],
+     "s": 0.00388,
+     "en": "Exponential regression"
+    },
+    {
+     "c": "Logarithmic regression",
+     "a": [
+      "логарифмическая регрессия",
+      "logarithmic"
+     ],
+     "s": 0.00291,
+     "en": "Logarithmic regression"
+    },
+    {
+     "c": "Power regression",
+     "a": [
+      "power law regression",
+      "степенная регрессия"
+     ],
+     "s": 0.000971,
+     "en": "Power regression"
+    },
+    {
+     "c": "Ridge logistic regression",
+     "a": [],
+     "s": 0.000485,
+     "en": "Ridge logistic regression"
+    }
+   ],
+   "reject": [
+    "k-means",
+    "knn",
+    "naive bayes",
+    "pca",
+    "регрессия",
+    "classification",
+    "k nearest neighbors",
+    "regression",
+    "классификация"
+   ],
+   "golden": {
+    "c": "Tobit regression",
+    "why": "название придумал экономист Артур Голдбергер в честь лауреата Нобелевской премии Джеймса Тобина; возможно, это сокращение от «Tobin's probit», но сам Голдбергер этого не подтвердил"
+   },
+   "judgeHint": "Засчитывать виды регрессии и регрессионные модели из статистики и машинного обучения (линейная, логистическая, ридж, лассо, Кокса, Тобит, SVR). Простая и множественная линейная регрессия считаются одним ответом, а регрессия на деревьях или лесе считается отдельно. Классификаторы, кластеризацию и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "k-means": "это кластеризация, а не регрессия",
+    "knn": "это метод ближайших соседей, а не вид регрессии",
+    "naive bayes": "это классификатор, а не регрессия",
+    "pca": "это снижение размерности, а не регрессия",
+    "регрессия": "нужен конкретный вид",
+    "classification": "это другая задача"
+   },
+   "en": {
+    "text": "Name a type of regression",
+    "note": "Like linear or logistic regression",
+    "hint": "Count types of regression and regression models from statistics and machine learning (linear, logistic, ridge, lasso, Cox, Tobit, SVR). Simple and multiple linear regression are one answer, while tree-based and forest-based regression are separate. Classifiers, clustering and general words do not count. Russian and English names count the same.",
+    "golden": "the economist Arthur Goldberger coined the name in honour of James Tobin; it may be short for Tobin's probit, but Goldberger never confirmed it",
+    "rejectWhy": {
+     "k-means": "clustering, not regression",
+     "k nearest neighbors": "a nearest neighbors method, not a type of regression",
+     "naive bayes": "a classifier, not a regression",
+     "pca": "dimensionality reduction, not a regression",
+     "regression": "a specific type is needed",
+     "классификация": "another task"
+    }
+   }
+  },
+  {
+   "id": "i15r5",
+   "text": "Назовите китайскую IT-компанию",
+   "note": "Электроника, интернет или ИИ, как Huawei",
+   "strip": [
+    "компания",
+    "китайская компания",
+    "it-компания",
+    "company",
+    "chinese company",
+    "tech company",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Huawei",
+     "a": [
+      "хуавей",
+      "хуавэй",
+      "хуавея"
+     ],
+     "s": 0.25,
+     "en": "Huawei"
+    },
+    {
+     "c": "Xiaomi",
+     "a": [
+      "сяоми",
+      "ксиаоми",
+      "mi",
+      "ксяоми"
+     ],
+     "s": 0.129,
+     "en": "Xiaomi"
+    },
+    {
+     "c": "Tencent",
+     "a": [
+      "тенсент",
+      "тэнсент"
+     ],
+     "s": 0.0775,
+     "en": "Tencent"
+    },
+    {
+     "c": "Alibaba",
+     "a": [
+      "алибаба",
+      "alibaba group"
+     ],
+     "s": 0.0646,
+     "en": "Alibaba"
+    },
+    {
+     "c": "Baidu",
+     "a": [
+      "байду",
+      "баиду"
+     ],
+     "s": 0.0452,
+     "en": "Baidu"
+    },
+    {
+     "c": "ByteDance",
+     "a": [
+      "байтданс",
+      "байт данс"
+     ],
+     "s": 0.0323,
+     "en": "ByteDance"
+    },
+    {
+     "c": "Lenovo",
+     "a": [
+      "леново"
+     ],
+     "s": 0.029,
+     "en": "Lenovo"
+    },
+    {
+     "c": "DeepSeek",
+     "a": [
+      "дипсик",
+      "дип сик"
+     ],
+     "s": 0.0258,
+     "en": "DeepSeek"
+    },
+    {
+     "c": "ZTE",
+     "a": [
+      "зте"
+     ],
+     "s": 0.0194,
+     "en": "ZTE"
+    },
+    {
+     "c": "DJI",
+     "a": [
+      "дджиай",
+      "дджи ай",
+      "дджи"
+     ],
+     "s": 0.0194,
+     "en": "DJI"
+    },
+    {
+     "c": "Oppo",
+     "a": [
+      "оппо"
+     ],
+     "s": 0.0161,
+     "en": "Oppo"
+    },
+    {
+     "c": "Vivo",
+     "a": [
+      "виво"
+     ],
+     "s": 0.0129,
+     "en": "Vivo"
+    },
+    {
+     "c": "OnePlus",
+     "a": [
+      "ванплюс",
+      "one plus",
+      "ван плас"
+     ],
+     "s": 0.0129,
+     "en": "OnePlus"
+    },
+    {
+     "c": "BYD",
+     "a": [
+      "бид",
+      "бyd"
+     ],
+     "s": 0.00775,
+     "en": "BYD"
+    },
+    {
+     "c": "Honor",
+     "a": [
+      "хонор"
+     ],
+     "s": 0.00968,
+     "en": "Honor"
+    },
+    {
+     "c": "Realme",
+     "a": [
+      "реалми"
+     ],
+     "s": 0.00646,
+     "en": "Realme"
+    },
+    {
+     "c": "JD.com",
+     "a": [
+      "jd",
+      "jd com",
+      "jingdong",
+      "цзиндун"
+     ],
+     "s": 0.00775,
+     "en": "JD.com"
+    },
+    {
+     "c": "Meituan",
+     "a": [
+      "мейтуань",
+      "мэйтуань"
+     ],
+     "s": 0.00646,
+     "en": "Meituan"
+    },
+    {
+     "c": "Pinduoduo",
+     "a": [
+      "pdd",
+      "пиндуодуо"
+     ],
+     "s": 0.00516,
+     "en": "Pinduoduo"
+    },
+    {
+     "c": "NetEase",
+     "a": [
+      "нетис",
+      "нетийз"
+     ],
+     "s": 0.00646,
+     "en": "NetEase"
+    },
+    {
+     "c": "Didi",
+     "a": [
+      "дидi",
+      "диди",
+      "didi chuxing"
+     ],
+     "s": 0.00775,
+     "en": "Didi"
+    },
+    {
+     "c": "Kuaishou",
+     "a": [
+      "куайшоу"
+     ],
+     "s": 0.00387,
+     "en": "Kuaishou"
+    },
+    {
+     "c": "Bilibili",
+     "a": [
+      "билибили"
+     ],
+     "s": 0.00387,
+     "en": "Bilibili"
+    },
+    {
+     "c": "SMIC",
+     "a": [
+      "смик"
+     ],
+     "s": 0.00516,
+     "en": "SMIC"
+    },
+    {
+     "c": "Hikvision",
+     "a": [
+      "хиквижн",
+      "хиквижен",
+      "hikvision digital technology"
+     ],
+     "s": 0.00129,
+     "en": "Hikvision"
+    },
+    {
+     "c": "Dahua",
+     "a": [
+      "дахуа"
+     ],
+     "s": 0.00129,
+     "en": "Dahua"
+    },
+    {
+     "c": "TP-Link",
+     "a": [
+      "тп-линк"
+     ],
+     "s": 0.00646,
+     "en": "TP-Link"
+    },
+    {
+     "c": "Hisense",
+     "a": [
+      "хайсенс"
+     ],
+     "s": 0.00258,
+     "en": "Hisense"
+    },
+    {
+     "c": "TCL",
+     "a": [
+      "тсл",
+      "ти си эл"
+     ],
+     "s": 0.00516,
+     "en": "TCL"
+    },
+    {
+     "c": "Unitree",
+     "a": [
+      "юнитри"
+     ],
+     "s": 0.00194,
+     "en": "Unitree"
+    },
+    {
+     "c": "UBTech",
+     "a": [
+      "ubtech robotics"
+     ],
+     "s": 0.000646,
+     "en": "UBTech"
+    },
+    {
+     "c": "SenseTime",
+     "a": [
+      "сенстайм"
+     ],
+     "s": 0.00387,
+     "en": "SenseTime"
+    },
+    {
+     "c": "Megvii",
+     "a": [
+      "мегвии",
+      "face++"
+     ],
+     "s": 0.00194,
+     "en": "Megvii"
+    },
+    {
+     "c": "iFlytek",
+     "a": [
+      "айфлайтек",
+      "xunfei"
+     ],
+     "s": 0.00323,
+     "en": "iFlytek"
+    },
+    {
+     "c": "Moonshot AI",
+     "a": [
+      "kimi",
+      "кими",
+      "мунвшот"
+     ],
+     "s": 0.00387,
+     "en": "Moonshot AI"
+    },
+    {
+     "c": "Zhipu AI",
+     "a": [
+      "zhipu",
+      "chatglm",
+      "glm",
+      "чжипу"
+     ],
+     "s": 0.00129,
+     "en": "Zhipu AI"
+    },
+    {
+     "c": "MiniMax",
+     "a": [
+      "минимакс"
+     ],
+     "s": 0.00129,
+     "en": "MiniMax"
+    },
+    {
+     "c": "01.AI",
+     "a": [
+      "01 ai",
+      "yi"
+     ],
+     "s": 0.000646,
+     "en": "01.AI"
+    },
+    {
+     "c": "Baichuan",
+     "a": [
+      "байчуань"
+     ],
+     "s": 0.000646,
+     "en": "Baichuan"
+    },
+    {
+     "c": "Qihoo 360",
+     "a": [
+      "360",
+      "qihoo",
+      "360 security",
+      "кихуу"
+     ],
+     "s": 0.00258,
+     "en": "Qihoo 360"
+    },
+    {
+     "c": "Weibo",
+     "a": [
+      "вейбо",
+      "сина вейбо"
+     ],
+     "s": 0.00258,
+     "en": "Weibo"
+    },
+    {
+     "c": "Sina",
+     "a": [
+      "сина"
+     ],
+     "s": 0.00129,
+     "en": "Sina"
+    },
+    {
+     "c": "Sohu",
+     "a": [
+      "сохо"
+     ],
+     "s": 0.00129,
+     "en": "Sohu"
+    },
+    {
+     "c": "Sogou",
+     "a": [
+      "сугоу",
+      "сого"
+     ],
+     "s": 0.00129,
+     "en": "Sogou"
+    },
+    {
+     "c": "Kingsoft",
+     "a": [
+      "кингсофт"
+     ],
+     "s": 0.00194,
+     "en": "Kingsoft"
+    },
+    {
+     "c": "Xpeng",
+     "a": [
+      "xiaopeng",
+      "сяопэн",
+      "xpeng motors"
+     ],
+     "s": 0.00258,
+     "en": "Xpeng"
+    },
+    {
+     "c": "NIO",
+     "a": [
+      "нио"
+     ],
+     "s": 0.00387,
+     "en": "NIO"
+    },
+    {
+     "c": "Li Auto",
+     "a": [
+      "li xiang",
+      "ли авто"
+     ],
+     "s": 0.00129,
+     "en": "Li Auto"
+    },
+    {
+     "c": "Hesai",
+     "a": [],
+     "s": 0.000646,
+     "en": "Hesai"
+    },
+    {
+     "c": "RoboSense",
+     "a": [],
+     "s": 0.000516,
+     "en": "RoboSense"
+    },
+    {
+     "c": "Horizon Robotics",
+     "a": [],
+     "s": 0.000646,
+     "en": "Horizon Robotics"
+    },
+    {
+     "c": "Cambricon",
+     "a": [
+      "камбрикон"
+     ],
+     "s": 0.00194,
+     "en": "Cambricon"
+    },
+    {
+     "c": "Biren",
+     "a": [],
+     "s": 0.000387,
+     "en": "Biren"
+    },
+    {
+     "c": "Moore Threads",
+     "a": [],
+     "s": 0.000646,
+     "en": "Moore Threads"
+    },
+    {
+     "c": "Loongson",
+     "a": [
+      "лунсон"
+     ],
+     "s": 0.00129,
+     "en": "Loongson"
+    },
+    {
+     "c": "HiSilicon",
+     "a": [
+      "хайсиликон",
+      "kirin"
+     ],
+     "s": 0.00129,
+     "en": "HiSilicon"
+    },
+    {
+     "c": "Unisoc",
+     "a": [
+      "spreadtrum"
+     ],
+     "s": 0.000646,
+     "en": "Unisoc"
+    },
+    {
+     "c": "YMTC",
+     "a": [
+      "yangtze memory"
+     ],
+     "s": 0.000646,
+     "en": "YMTC"
+    },
+    {
+     "c": "CXMT",
+     "a": [],
+     "s": 0.000387,
+     "en": "CXMT"
+    },
+    {
+     "c": "Ant Group",
+     "a": [
+      "ant financial",
+      "муравьиная группа",
+      "ant"
+     ],
+     "s": 0.00646,
+     "en": "Ant Group"
+    },
+    {
+     "c": "Zhihu",
+     "a": [],
+     "s": 0.00194,
+     "en": "Zhihu"
+    },
+    {
+     "c": "Xiaohongshu",
+     "a": [
+      "rednote",
+      "red note",
+      "сяохуншу"
+     ],
+     "s": 0.00194,
+     "en": "Xiaohongshu"
+    },
+    {
+     "c": "Trip.com",
+     "a": [
+      "ctrip",
+      "трип ком"
+     ],
+     "s": 0.00129,
+     "en": "Trip.com"
+    },
+    {
+     "c": "Dewu",
+     "a": [],
+     "s": 0.000516,
+     "en": "Dewu"
+    },
+    {
+     "c": "Ecovacs",
+     "a": [],
+     "s": 0.000775,
+     "en": "Ecovacs"
+    },
+    {
+     "c": "Roborock",
+     "a": [
+      "роборок"
+     ],
+     "s": 0.00194,
+     "en": "Roborock"
+    },
+    {
+     "c": "Dreame",
+     "a": [],
+     "s": 0.000968,
+     "en": "Dreame"
+    },
+    {
+     "c": "Anker",
+     "a": [
+      "анкер"
+     ],
+     "s": 0.00258,
+     "en": "Anker"
+    },
+    {
+     "c": "Insta360",
+     "a": [],
+     "s": 0.00129,
+     "en": "Insta360"
+    },
+    {
+     "c": "Meizu",
+     "a": [
+      "мейзу"
+     ],
+     "s": 0.00258,
+     "en": "Meizu"
+    },
+    {
+     "c": "Coolpad",
+     "a": [],
+     "s": 0.000775,
+     "en": "Coolpad"
+    },
+    {
+     "c": "Transsion",
+     "a": [
+      "tecno",
+      "infinix",
+      "itel"
+     ],
+     "s": 0.00129,
+     "en": "Transsion"
+    },
+    {
+     "c": "Cainiao",
+     "a": [],
+     "s": 0.000516,
+     "en": "Cainiao"
+    },
+    {
+     "c": "miHoYo",
+     "a": [
+      "hoyoverse",
+      "михойо",
+      "хойоверс",
+      "mihoe"
+     ],
+     "s": 0.00516,
+     "en": "miHoYo"
+    },
+    {
+     "c": "Perfect World",
+     "a": [],
+     "s": 0.000516,
+     "en": "Perfect World"
+    },
+    {
+     "c": "NetDragon",
+     "a": [],
+     "s": 0.000387,
+     "en": "NetDragon"
+    },
+    {
+     "c": "Tencent Music",
+     "a": [],
+     "s": 0.000646,
+     "en": "Tencent Music"
+    }
+   ],
+   "reject": [
+    "samsung",
+    "lg",
+    "foxconn",
+    "tsmc",
+    "asus",
+    "acer",
+    "tiktok",
+    "wechat",
+    "компания",
+    "company"
+   ],
+   "golden": {
+    "c": "Hikvision",
+    "why": "китайский производитель оборудования для видеонаблюдения основан в 2001 году, штаб-квартира в Ханчжоу, компания частично принадлежит государству"
+   },
+   "judgeHint": "Засчитывать китайские технологические компании: электроника, интернет, ИИ, полупроводники, роботы, игры и электромобили (Huawei, Tencent, DeepSeek, DJI, BYD). Компании Тайваня, приложения (WeChat, TikTok) и некитайские компании не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "samsung": "это корейская компания",
+    "lg": "это корейская компания",
+    "foxconn": "это тайваньская компания",
+    "tsmc": "это тайваньская компания",
+    "asus": "это тайваньская компания",
+    "acer": "это тайваньская компания",
+    "tiktok": "это приложение, а не компания",
+    "wechat": "это приложение, а не компания",
+    "компания": "нужно назвать конкретную компанию"
+   },
+   "en": {
+    "text": "Name a Chinese tech company",
+    "note": "Electronics, internet or AI, like Huawei",
+    "hint": "Count Chinese technology companies: electronics, internet, AI, semiconductors, robots, games and electric cars (Huawei, Tencent, DeepSeek, DJI, BYD). Taiwanese companies, apps (WeChat, TikTok) and non-Chinese companies do not count. Russian and English names count the same.",
+    "golden": "this Chinese maker of video surveillance equipment was founded in 2001, is headquartered in Hangzhou and is partly state-owned",
+    "rejectWhy": {
+     "samsung": "a Korean company",
+     "lg": "a Korean company",
+     "foxconn": "a Taiwanese company",
+     "tsmc": "a Taiwanese company",
+     "asus": "a Taiwanese company",
+     "acer": "a Taiwanese company",
+     "tiktok": "an app, not a company",
+     "wechat": "an app, not a company",
+     "company": "name a specific company"
+    }
+   }
+  },
+  {
+   "id": "i15r6",
+   "text": "Назовите один из самых популярных паролей",
+   "note": "Из опубликованных списков утёкших паролей, как 123456",
+   "strip": [
+    "пароль",
+    "популярный пароль",
+    "common password",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "123456",
+     "a": [],
+     "s": 0.25,
+     "en": "123456"
+    },
+    {
+     "c": "password",
+     "a": [
+      "пароль",
+      "password1",
+      "passw0rd",
+      "p@ssw0rd"
+     ],
+     "s": 0.13,
+     "en": "password"
+    },
+    {
+     "c": "12345678",
+     "a": [],
+     "s": 0.0455,
+     "en": "12345678"
+    },
+    {
+     "c": "qwerty",
+     "a": [
+      "qwertiy",
+      "qwertyy"
+     ],
+     "s": 0.052,
+     "en": "qwerty"
+    },
+    {
+     "c": "123456789",
+     "a": [],
+     "s": 0.0455,
+     "en": "123456789"
+    },
+    {
+     "c": "12345",
+     "a": [],
+     "s": 0.0325,
+     "en": "12345"
+    },
+    {
+     "c": "1234567",
+     "a": [],
+     "s": 0.0163,
+     "en": "1234567"
+    },
+    {
+     "c": "111111",
+     "a": [],
+     "s": 0.0195,
+     "en": "111111"
+    },
+    {
+     "c": "123123",
+     "a": [],
+     "s": 0.0195,
+     "en": "123123"
+    },
+    {
+     "c": "abc123",
+     "a": [],
+     "s": 0.0163,
+     "en": "abc123"
+    },
+    {
+     "c": "1234567890",
+     "a": [],
+     "s": 0.013,
+     "en": "1234567890"
+    },
+    {
+     "c": "1234",
+     "a": [],
+     "s": 0.013,
+     "en": "1234"
+    },
+    {
+     "c": "iloveyou",
+     "a": [
+      "i love you",
+      "iloveeu"
+     ],
+     "s": 0.013,
+     "en": "iloveyou"
+    },
+    {
+     "c": "admin",
+     "a": [],
+     "s": 0.013,
+     "en": "admin"
+    },
+    {
+     "c": "welcome",
+     "a": [],
+     "s": 0.0078,
+     "en": "welcome"
+    },
+    {
+     "c": "letmein",
+     "a": [
+      "let me in"
+     ],
+     "s": 0.0078,
+     "en": "letmein"
+    },
+    {
+     "c": "monkey",
+     "a": [],
+     "s": 0.0065,
+     "en": "monkey"
+    },
+    {
+     "c": "dragon",
+     "a": [],
+     "s": 0.0065,
+     "en": "dragon"
+    },
+    {
+     "c": "sunshine",
+     "a": [],
+     "s": 0.00455,
+     "en": "sunshine"
+    },
+    {
+     "c": "master",
+     "a": [],
+     "s": 0.00455,
+     "en": "master"
+    },
+    {
+     "c": "football",
+     "a": [],
+     "s": 0.0052,
+     "en": "football"
+    },
+    {
+     "c": "baseball",
+     "a": [],
+     "s": 0.0039,
+     "en": "baseball"
+    },
+    {
+     "c": "princess",
+     "a": [],
+     "s": 0.00325,
+     "en": "princess"
+    },
+    {
+     "c": "login",
+     "a": [],
+     "s": 0.00325,
+     "en": "login"
+    },
+    {
+     "c": "000000",
+     "a": [],
+     "s": 0.0065,
+     "en": "000000"
+    },
+    {
+     "c": "654321",
+     "a": [],
+     "s": 0.0052,
+     "en": "654321"
+    },
+    {
+     "c": "666666",
+     "a": [],
+     "s": 0.0026,
+     "en": "666666"
+    },
+    {
+     "c": "7777777",
+     "a": [],
+     "s": 0.00195,
+     "en": "7777777"
+    },
+    {
+     "c": "121212",
+     "a": [],
+     "s": 0.00195,
+     "en": "121212"
+    },
+    {
+     "c": "112233",
+     "a": [],
+     "s": 0.00325,
+     "en": "112233"
+    },
+    {
+     "c": "qwerty123",
+     "a": [],
+     "s": 0.00455,
+     "en": "qwerty123"
+    },
+    {
+     "c": "1q2w3e4r",
+     "a": [],
+     "s": 0.00455,
+     "en": "1q2w3e4r"
+    },
+    {
+     "c": "1qaz2wsx",
+     "a": [],
+     "s": 0.00325,
+     "en": "1qaz2wsx"
+    },
+    {
+     "c": "zaq1zaq1",
+     "a": [],
+     "s": 0.0013,
+     "en": "zaq1zaq1"
+    },
+    {
+     "c": "qazwsx",
+     "a": [],
+     "s": 0.00195,
+     "en": "qazwsx"
+    },
+    {
+     "c": "qwertyuiop",
+     "a": [
+      "qwertiuiop"
+     ],
+     "s": 0.0026,
+     "en": "qwertyuiop"
+    },
+    {
+     "c": "asdfgh",
+     "a": [],
+     "s": 0.00195,
+     "en": "asdfgh"
+    },
+    {
+     "c": "asdfghjkl",
+     "a": [],
+     "s": 0.00195,
+     "en": "asdfghjkl"
+    },
+    {
+     "c": "zxcvbnm",
+     "a": [],
+     "s": 0.00195,
+     "en": "zxcvbnm"
+    },
+    {
+     "c": "987654321",
+     "a": [],
+     "s": 0.00325,
+     "en": "987654321"
+    },
+    {
+     "c": "1234qwer",
+     "a": [],
+     "s": 0.00195,
+     "en": "1234qwer"
+    },
+    {
+     "c": "trustno1",
+     "a": [
+      "trust no 1",
+      "trust no one",
+      "trustno 1"
+     ],
+     "s": 0.0013,
+     "en": "trustno1"
+    },
+    {
+     "c": "hello",
+     "a": [],
+     "s": 0.0026,
+     "en": "hello"
+    },
+    {
+     "c": "freedom",
+     "a": [],
+     "s": 0.00195,
+     "en": "freedom"
+    },
+    {
+     "c": "whatever",
+     "a": [],
+     "s": 0.00195,
+     "en": "whatever"
+    },
+    {
+     "c": "shadow",
+     "a": [],
+     "s": 0.0026,
+     "en": "shadow"
+    },
+    {
+     "c": "michael",
+     "a": [],
+     "s": 0.0026,
+     "en": "michael"
+    },
+    {
+     "c": "jordan",
+     "a": [],
+     "s": 0.0013,
+     "en": "jordan"
+    },
+    {
+     "c": "superman",
+     "a": [],
+     "s": 0.0026,
+     "en": "superman"
+    },
+    {
+     "c": "batman",
+     "a": [],
+     "s": 0.0026,
+     "en": "batman"
+    },
+    {
+     "c": "hunter",
+     "a": [],
+     "s": 0.0013,
+     "en": "hunter"
+    },
+    {
+     "c": "ranger",
+     "a": [],
+     "s": 0.00065,
+     "en": "ranger"
+    },
+    {
+     "c": "harley",
+     "a": [],
+     "s": 0.0013,
+     "en": "harley"
+    },
+    {
+     "c": "soccer",
+     "a": [],
+     "s": 0.00195,
+     "en": "soccer"
+    },
+    {
+     "c": "hockey",
+     "a": [],
+     "s": 0.0013,
+     "en": "hockey"
+    },
+    {
+     "c": "killer",
+     "a": [],
+     "s": 0.0013,
+     "en": "killer"
+    },
+    {
+     "c": "charlie",
+     "a": [],
+     "s": 0.00195,
+     "en": "charlie"
+    },
+    {
+     "c": "tigger",
+     "a": [],
+     "s": 0.00195,
+     "en": "tigger"
+    },
+    {
+     "c": "thomas",
+     "a": [],
+     "s": 0.0013,
+     "en": "thomas"
+    },
+    {
+     "c": "robert",
+     "a": [],
+     "s": 0.0013,
+     "en": "robert"
+    },
+    {
+     "c": "access",
+     "a": [],
+     "s": 0.00195,
+     "en": "access"
+    },
+    {
+     "c": "flower",
+     "a": [],
+     "s": 0.0013,
+     "en": "flower"
+    },
+    {
+     "c": "mustang",
+     "a": [],
+     "s": 0.00195,
+     "en": "mustang"
+    },
+    {
+     "c": "matrix",
+     "a": [],
+     "s": 0.00195,
+     "en": "matrix"
+    },
+    {
+     "c": "cheese",
+     "a": [],
+     "s": 0.0013,
+     "en": "cheese"
+    },
+    {
+     "c": "summer",
+     "a": [],
+     "s": 0.0013,
+     "en": "summer"
+    },
+    {
+     "c": "ashley",
+     "a": [],
+     "s": 0.0013,
+     "en": "ashley"
+    },
+    {
+     "c": "jessica",
+     "a": [],
+     "s": 0.00195,
+     "en": "jessica"
+    },
+    {
+     "c": "lovely",
+     "a": [
+      "loveliy",
+      "lovelyy"
+     ],
+     "s": 0.0013,
+     "en": "lovely"
+    },
+    {
+     "c": "daniel",
+     "a": [],
+     "s": 0.0013,
+     "en": "daniel"
+    },
+    {
+     "c": "696969",
+     "a": [],
+     "s": 0.00195,
+     "en": "696969"
+    },
+    {
+     "c": "11111111",
+     "a": [],
+     "s": 0.00455,
+     "en": "11111111"
+    },
+    {
+     "c": "00000000",
+     "a": [],
+     "s": 0.0013,
+     "en": "00000000"
+    },
+    {
+     "c": "88888888",
+     "a": [],
+     "s": 0.00195,
+     "en": "88888888"
+    },
+    {
+     "c": "12341234",
+     "a": [],
+     "s": 0.0013,
+     "en": "12341234"
+    },
+    {
+     "c": "123321",
+     "a": [],
+     "s": 0.0065,
+     "en": "123321"
+    },
+    {
+     "c": "159753",
+     "a": [],
+     "s": 0.00325,
+     "en": "159753"
+    },
+    {
+     "c": "1111",
+     "a": [],
+     "s": 0.00455,
+     "en": "1111"
+    },
+    {
+     "c": "0000",
+     "a": [],
+     "s": 0.0026,
+     "en": "0000"
+    },
+    {
+     "c": "йцукен",
+     "a": [
+      "jcuken",
+      "ytsuken"
+     ],
+     "s": 0.0039,
+     "en": "йцукен"
+    },
+    {
+     "c": "123qwe",
+     "a": [],
+     "s": 0.00325,
+     "en": "123qwe"
+    },
+    {
+     "c": "a123456",
+     "a": [],
+     "s": 0.0026,
+     "en": "a123456"
+    },
+    {
+     "c": "123abc",
+     "a": [],
+     "s": 0.00195,
+     "en": "123abc"
+    },
+    {
+     "c": "1q2w3e",
+     "a": [],
+     "s": 0.0026,
+     "en": "1q2w3e"
+    },
+    {
+     "c": "q1w2e3r4",
+     "a": [],
+     "s": 0.00195,
+     "en": "q1w2e3r4"
+    },
+    {
+     "c": "qwe123",
+     "a": [],
+     "s": 0.00325,
+     "en": "qwe123"
+    },
+    {
+     "c": "default",
+     "a": [],
+     "s": 0.0013,
+     "en": "default"
+    },
+    {
+     "c": "guest",
+     "a": [],
+     "s": 0.0013,
+     "en": "guest"
+    },
+    {
+     "c": "root",
+     "a": [],
+     "s": 0.00195,
+     "en": "root"
+    },
+    {
+     "c": "test",
+     "a": [],
+     "s": 0.0026,
+     "en": "test"
+    },
+    {
+     "c": "secret",
+     "a": [],
+     "s": 0.00195,
+     "en": "secret"
+    },
+    {
+     "c": "changeme",
+     "a": [
+      "change me"
+     ],
+     "s": 0.00195,
+     "en": "changeme"
+    },
+    {
+     "c": "5201314",
+     "a": [],
+     "s": 0.0013,
+     "en": "5201314"
+    },
+    {
+     "c": "password123",
+     "a": [],
+     "s": 0.0052,
+     "en": "password123"
+    },
+    {
+     "c": "admin123",
+     "a": [],
+     "s": 0.0026,
+     "en": "admin123"
+    }
+   ],
+   "reject": [
+    "мой пароль",
+    "random",
+    "qwertyuiopasdfghjkl",
+    "my password"
+   ],
+   "golden": {
+    "c": "trustno1",
+    "why": "этот пароль попадал в ежегодный список худших паролей SplashData: на 9-м месте в 2011 году и на 12-м в 2012-м"
+   },
+   "judgeHint": "Засчитывать пароли, которые входят в опубликованные списки самых частых утёкших паролей (SplashData, NordPass и подобные): цифровые ряды, клавиатурные ряды (qwerty, йцукен), простые слова и имена. Слово «пароль» засчитывается как password, а password1 и passw0rd считаются тем же ответом. Выдуманные длинные пароли и общие фразы не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "мой пароль": "общая фраза, а не пароль из утёкших списков",
+    "random": "нужен конкретный пароль из списков",
+    "qwertyuiopasdfghjkl": "такой пароль не входит в известные списки"
+   },
+   "en": {
+    "text": "Name one of the most common passwords",
+    "note": "From published lists of leaked passwords, like 123456",
+    "hint": "Count passwords that appear in published lists of the most common leaked passwords (SplashData, NordPass and similar): digit runs, keyboard runs (qwerty, the Russian keyboard row), simple words and names. The word пароль counts as password, and password1 and passw0rd are the same answer. Invented long passwords and general phrases do not count. Russian and English names count the same.",
+    "golden": "this password appeared in SplashData's annual worst passwords list: 9th in 2011 and 12th in 2012",
+    "rejectWhy": {
+     "my password": "a general phrase, not a password from leaked lists",
+     "random": "a specific password from the lists is needed",
+     "qwertyuiopasdfghjkl": "it is not in the known lists"
+    }
+   }
+  },
+  {
+   "id": "i15r7",
+   "text": "Назовите имя-заглушку из кода или учебных примеров",
+   "note": "Как foo или Алиса и Боб",
+   "strip": [
+    "имя",
+    "заглушка",
+    "имя-заглушка",
+    "name",
+    "placeholder",
+    "placeholder name",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "foo",
+     "a": [
+      "фу",
+      "фоо"
+     ],
+     "s": 0.22,
+     "en": "foo"
+    },
+    {
+     "c": "bar",
+     "a": [
+      "бар"
+     ],
+     "s": 0.0955,
+     "en": "bar"
+    },
+    {
+     "c": "baz",
+     "a": [
+      "баз"
+     ],
+     "s": 0.0562,
+     "en": "baz"
+    },
+    {
+     "c": "Alice",
+     "a": [
+      "алиса",
+      "алиса и боб",
+      "alice and bob"
+     ],
+     "s": 0.045,
+     "en": "Alice"
+    },
+    {
+     "c": "Bob",
+     "a": [
+      "боб"
+     ],
+     "s": 0.0337,
+     "en": "Bob"
+    },
+    {
+     "c": "foobar",
+     "a": [
+      "foo bar",
+      "фубар",
+      "фу бар"
+     ],
+     "s": 0.045,
+     "en": "foobar"
+    },
+    {
+     "c": "John Doe",
+     "a": [
+      "джон доу",
+      "джон до"
+     ],
+     "s": 0.0393,
+     "en": "John Doe"
+    },
+    {
+     "c": "Jane Doe",
+     "a": [
+      "джейн доу"
+     ],
+     "s": 0.0169,
+     "en": "Jane Doe"
+    },
+    {
+     "c": "Вася Пупкин",
+     "a": [
+      "vasya pupkin",
+      "вася",
+      "пупкин",
+      "василий пупкин",
+      "vasia pupkin"
+     ],
+     "s": 0.0337,
+     "en": "Вася Пупкин"
+    },
+    {
+     "c": "Иван Иванов",
+     "a": [
+      "ivan ivanov",
+      "иванов иван",
+      "иванов",
+      "иван иванович иванов"
+     ],
+     "s": 0.0281,
+     "en": "Иван Иванов"
+    },
+    {
+     "c": "test",
+     "a": [
+      "тест"
+     ],
+     "s": 0.0225,
+     "en": "test"
+    },
+    {
+     "c": "qux",
+     "a": [
+      "кукс",
+      "кьюкс"
+     ],
+     "s": 0.0225,
+     "en": "qux"
+    },
+    {
+     "c": "quux",
+     "a": [
+      "куукс"
+     ],
+     "s": 0.0112,
+     "en": "quux"
+    },
+    {
+     "c": "corge",
+     "a": [],
+     "s": 0.00562,
+     "en": "corge"
+    },
+    {
+     "c": "grault",
+     "a": [],
+     "s": 0.0045,
+     "en": "grault"
+    },
+    {
+     "c": "garply",
+     "a": [
+      "garpliy",
+      "garplyy"
+     ],
+     "s": 0.00281,
+     "en": "garply"
+    },
+    {
+     "c": "waldo",
+     "a": [],
+     "s": 0.00393,
+     "en": "waldo"
+    },
+    {
+     "c": "fred",
+     "a": [],
+     "s": 0.00562,
+     "en": "fred"
+    },
+    {
+     "c": "plugh",
+     "a": [],
+     "s": 0.00281,
+     "en": "plugh"
+    },
+    {
+     "c": "thud",
+     "a": [],
+     "s": 0.00225,
+     "en": "thud"
+    },
+    {
+     "c": "xyzzy",
+     "a": [
+      "иксизи",
+      "ксизи",
+      "xyzziy",
+      "xyzzyy"
+     ],
+     "s": 0.00112,
+     "en": "xyzzy"
+    },
+    {
+     "c": "Eve",
+     "a": [
+      "ева",
+      "ив"
+     ],
+     "s": 0.0197,
+     "en": "Eve"
+    },
+    {
+     "c": "Charlie",
+     "a": [
+      "чарли"
+     ],
+     "s": 0.0141,
+     "en": "Charlie"
+    },
+    {
+     "c": "Mallory",
+     "a": [
+      "мэллори",
+      "мэлори",
+      "меллори",
+      "malloriy",
+      "malloryy"
+     ],
+     "s": 0.00674,
+     "en": "Mallory"
+    },
+    {
+     "c": "Trent",
+     "a": [
+      "трент"
+     ],
+     "s": 0.00281,
+     "en": "Trent"
+    },
+    {
+     "c": "Carol",
+     "a": [
+      "кэрол"
+     ],
+     "s": 0.00281,
+     "en": "Carol"
+    },
+    {
+     "c": "Dave",
+     "a": [
+      "дейв"
+     ],
+     "s": 0.00225,
+     "en": "Dave"
+    },
+    {
+     "c": "Oscar",
+     "a": [
+      "оскар"
+     ],
+     "s": 0.00169,
+     "en": "Oscar"
+    },
+    {
+     "c": "Peggy",
+     "a": [
+      "пегги",
+      "peggiy",
+      "peggyy"
+     ],
+     "s": 0.00225,
+     "en": "Peggy"
+    },
+    {
+     "c": "Victor",
+     "a": [
+      "виктор"
+     ],
+     "s": 0.00225,
+     "en": "Victor"
+    },
+    {
+     "c": "Walter",
+     "a": [
+      "уолтер"
+     ],
+     "s": 0.00169,
+     "en": "Walter"
+    },
+    {
+     "c": "Sybil",
+     "a": [
+      "сибил"
+     ],
+     "s": 0.00169,
+     "en": "Sybil"
+    },
+    {
+     "c": "Trudy",
+     "a": [
+      "труди",
+      "trudiy",
+      "trudyy"
+     ],
+     "s": 0.00169,
+     "en": "Trudy"
+    },
+    {
+     "c": "Craig",
+     "a": [
+      "крейг"
+     ],
+     "s": 0.00112,
+     "en": "Craig"
+    },
+    {
+     "c": "Frank",
+     "a": [
+      "фрэнк"
+     ],
+     "s": 0.00169,
+     "en": "Frank"
+    },
+    {
+     "c": "Grace",
+     "a": [
+      "грейс"
+     ],
+     "s": 0.00169,
+     "en": "Grace"
+    },
+    {
+     "c": "Heidi",
+     "a": [
+      "хайди"
+     ],
+     "s": 0.00169,
+     "en": "Heidi"
+    },
+    {
+     "c": "Ivan",
+     "a": [
+      "иван"
+     ],
+     "s": 0.00225,
+     "en": "Ivan"
+    },
+    {
+     "c": "Judy",
+     "a": [
+      "джуди",
+      "judiy",
+      "judyy"
+     ],
+     "s": 0.00112,
+     "en": "Judy"
+    },
+    {
+     "c": "John Smith",
+     "a": [
+      "джон смит"
+     ],
+     "s": 0.0112,
+     "en": "John Smith"
+    },
+    {
+     "c": "Jane Smith",
+     "a": [
+      "джейн смит"
+     ],
+     "s": 0.00225,
+     "en": "Jane Smith"
+    },
+    {
+     "c": "Joe Bloggs",
+     "a": [],
+     "s": 0.00225,
+     "en": "Joe Bloggs"
+    },
+    {
+     "c": "Joe Schmoe",
+     "a": [],
+     "s": 0.00112,
+     "en": "Joe Schmoe"
+    },
+    {
+     "c": "Max Mustermann",
+     "a": [
+      "макс мустерманн",
+      "mustermann"
+     ],
+     "s": 0.00337,
+     "en": "Max Mustermann"
+    },
+    {
+     "c": "Jan Kowalski",
+     "a": [
+      "kowalski"
+     ],
+     "s": 0.000843,
+     "en": "Jan Kowalski"
+    },
+    {
+     "c": "Juan Perez",
+     "a": [
+      "juan pérez"
+     ],
+     "s": 0.000562,
+     "en": "Juan Perez"
+    },
+    {
+     "c": "Mario Rossi",
+     "a": [
+      "марио росси"
+     ],
+     "s": 0.00112,
+     "en": "Mario Rossi"
+    },
+    {
+     "c": "Jean Dupont",
+     "a": [],
+     "s": 0.00112,
+     "en": "Jean Dupont"
+    },
+    {
+     "c": "Richard Roe",
+     "a": [],
+     "s": 0.00045,
+     "en": "Richard Roe"
+    },
+    {
+     "c": "Bobby Tables",
+     "a": [
+      "little bobby tables",
+      "бобби тейблс",
+      "bobbiy tables",
+      "bobbyy tables"
+     ],
+     "s": 0.00225,
+     "en": "Bobby Tables"
+    },
+    {
+     "c": "spam",
+     "a": [
+      "спам"
+     ],
+     "s": 0.00674,
+     "en": "spam"
+    },
+    {
+     "c": "eggs",
+     "a": [],
+     "s": 0.0045,
+     "en": "eggs"
+    },
+    {
+     "c": "ham",
+     "a": [],
+     "s": 0.00169,
+     "en": "ham"
+    },
+    {
+     "c": "toto",
+     "a": [],
+     "s": 0.00112,
+     "en": "toto"
+    },
+    {
+     "c": "titi",
+     "a": [],
+     "s": 0.00045,
+     "en": "titi"
+    },
+    {
+     "c": "tata",
+     "a": [],
+     "s": 0.00045,
+     "en": "tata"
+    },
+    {
+     "c": "hoge",
+     "a": [],
+     "s": 0.00112,
+     "en": "hoge"
+    },
+    {
+     "c": "fuga",
+     "a": [],
+     "s": 0.000674,
+     "en": "fuga"
+    },
+    {
+     "c": "piyo",
+     "a": [
+      "pie"
+     ],
+     "s": 0.00045,
+     "en": "piyo"
+    },
+    {
+     "c": "asdf",
+     "a": [],
+     "s": 0.00562,
+     "en": "asdf"
+    },
+    {
+     "c": "abc",
+     "a": [
+      "абв"
+     ],
+     "s": 0.0112,
+     "en": "abc"
+    },
+    {
+     "c": "xyz",
+     "a": [],
+     "s": 0.0141,
+     "en": "xyz"
+    },
+    {
+     "c": "temp",
+     "a": [],
+     "s": 0.00337,
+     "en": "temp"
+    },
+    {
+     "c": "tmp",
+     "a": [],
+     "s": 0.00337,
+     "en": "tmp"
+    },
+    {
+     "c": "dummy",
+     "a": [
+      "dummiy",
+      "dummyy"
+     ],
+     "s": 0.00562,
+     "en": "dummy"
+    },
+    {
+     "c": "sample",
+     "a": [],
+     "s": 0.0045,
+     "en": "sample"
+    },
+    {
+     "c": "example",
+     "a": [],
+     "s": 0.00843,
+     "en": "example"
+    },
+    {
+     "c": "user",
+     "a": [
+      "юзер"
+     ],
+     "s": 0.0169,
+     "en": "user"
+    },
+    {
+     "c": "username",
+     "a": [],
+     "s": 0.0045,
+     "en": "username"
+    },
+    {
+     "c": "Mr. X",
+     "a": [
+      "mister x",
+      "господин икс",
+      "мистер икс"
+     ],
+     "s": 0.00169,
+     "en": "Mr. X"
+    },
+    {
+     "c": "Петя",
+     "a": [
+      "petya",
+      "petia"
+     ],
+     "s": 0.00562,
+     "en": "Петя"
+    },
+    {
+     "c": "Петя Петров",
+     "a": [
+      "petya petrov",
+      "petia petrov"
+     ],
+     "s": 0.00169,
+     "en": "Петя Петров"
+    },
+    {
+     "c": "Иван Петров",
+     "a": [
+      "ivan petrov"
+     ],
+     "s": 0.00225,
+     "en": "Иван Петров"
+    }
+   ],
+   "reject": [
+    "lorem ipsum",
+    "hello world",
+    "placeholder",
+    "заглушка",
+    "имя",
+    "null",
+    "stub",
+    "name"
+   ],
+   "golden": {
+    "c": "xyzzy",
+    "why": "это волшебное слово из текстовой игры Colossal Cave Adventure; вместе со словом plugh оно перешло оттуда в список заглушек программистов"
+   },
+   "judgeHint": "Засчитывать имена и слова-заглушки из кода и учебных примеров: метасинтаксические переменные (foo, bar, baz), криптографические персонажи (Alice, Bob, Eve), условные люди (John Doe, Вася Пупкин, Иван Иванов). Алису и Боба засчитывать по отдельности. Строку lorem ipsum, hello world и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "lorem ipsum": "это текст-заглушка, а не имя",
+    "hello world": "это учебная программа, а не имя",
+    "placeholder": "нужно конкретное имя-заглушка",
+    "заглушка": "нужно конкретное имя-заглушка",
+    "имя": "нужно конкретное имя-заглушка",
+    "null": "это значение, а не имя-заглушка"
+   },
+   "en": {
+    "text": "Name a placeholder name used in code or examples",
+    "note": "Like foo, or Alice and Bob",
+    "hint": "Count placeholder names and words from code and teaching examples: metasyntactic variables (foo, bar, baz), cryptography characters (Alice, Bob, Eve), stand-in people (John Doe, Vasya Pupkin, Ivan Ivanov). Alice and Bob count separately. The lorem ipsum text, hello world and general words do not count. Russian and English names count the same.",
+    "golden": "it is a magic word from the text game Colossal Cave Adventure; along with plugh it moved from there into programmers' list of placeholder words",
+    "rejectWhy": {
+     "lorem ipsum": "placeholder text, not a name",
+     "hello world": "a sample program, not a name",
+     "placeholder": "a specific placeholder name is needed",
+     "stub": "a specific placeholder name is needed",
+     "name": "a specific placeholder name is needed",
+     "null": "a value, not a placeholder name"
+    }
+   }
+  }
+ ],
+ "common": []
+}

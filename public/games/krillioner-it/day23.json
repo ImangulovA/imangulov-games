@@ -1,0 +1,5505 @@
+{
+ "day": 23,
+ "rare": [
+  {
+   "id": "i23r1",
+   "text": "Назовите файловую систему",
+   "note": "Как NTFS или ext4",
+   "strip": [
+    "файловая система",
+    "система",
+    "fs",
+    "фс",
+    "file system",
+    "filesystem",
+    "system",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "NTFS",
+     "a": [
+      "энтфс",
+      "нтфс",
+      "ntfs windows"
+     ],
+     "s": 0.216,
+     "en": "NTFS"
+    },
+    {
+     "c": "ext4",
+     "a": [
+      "ext 4",
+      "экст4",
+      "экст 4",
+      "extfs4",
+      "ext4fs"
+     ],
+     "s": 0.147,
+     "en": "ext4"
+    },
+    {
+     "c": "FAT32",
+     "a": [
+      "fat 32",
+      "фат32",
+      "фат 32",
+      "fat"
+     ],
+     "s": 0.104,
+     "en": "FAT32"
+    },
+    {
+     "c": "exFAT",
+     "a": [
+      "эксфат",
+      "экс фат",
+      "ex fat",
+      "exfat32"
+     ],
+     "s": 0.0519,
+     "en": "exFAT"
+    },
+    {
+     "c": "APFS",
+     "a": [
+      "апфс",
+      "apple file system",
+      "apple fs"
+     ],
+     "s": 0.0389,
+     "en": "APFS"
+    },
+    {
+     "c": "HFS Plus",
+     "a": [
+      "mac os extended",
+      "mac os journaled",
+      "хфс плюс"
+     ],
+     "s": 0.0216,
+     "en": "HFS Plus"
+    },
+    {
+     "c": "Btrfs",
+     "a": [
+      "бтрфс",
+      "баттер фс",
+      "butter fs",
+      "бутер фс",
+      "btr fs",
+      "butterfs"
+     ],
+     "s": 0.0259,
+     "en": "Btrfs"
+    },
+    {
+     "c": "ZFS",
+     "a": [
+      "зфс",
+      "зэт эф эс",
+      "zettabyte file system"
+     ],
+     "s": 0.0346,
+     "en": "ZFS"
+    },
+    {
+     "c": "XFS",
+     "a": [
+      "хфс xfs",
+      "икс эф эс",
+      "xfs linux"
+     ],
+     "s": 0.0173,
+     "en": "XFS"
+    },
+    {
+     "c": "ext3",
+     "a": [
+      "ext 3",
+      "экст3",
+      "экст 3"
+     ],
+     "s": 0.0216,
+     "en": "ext3"
+    },
+    {
+     "c": "ext2",
+     "a": [
+      "ext 2",
+      "экст2",
+      "экст 2"
+     ],
+     "s": 0.0216,
+     "en": "ext2"
+    },
+    {
+     "c": "FAT16",
+     "a": [
+      "fat 16",
+      "фат16",
+      "фат 16"
+     ],
+     "s": 0.0173,
+     "en": "FAT16"
+    },
+    {
+     "c": "FAT12",
+     "a": [
+      "fat 12",
+      "фат12",
+      "фат 12"
+     ],
+     "s": 0.00692,
+     "en": "FAT12"
+    },
+    {
+     "c": "ReFS",
+     "a": [
+      "рефс",
+      "resilient file system"
+     ],
+     "s": 0.00692,
+     "en": "ReFS"
+    },
+    {
+     "c": "UFS",
+     "a": [
+      "юфс",
+      "unix file system",
+      "ufs2",
+      "ufs1"
+     ],
+     "s": 0.00865,
+     "en": "UFS"
+    },
+    {
+     "c": "JFS",
+     "a": [
+      "джефес",
+      "jfs ibm",
+      "journaled file system"
+     ],
+     "s": 0.00519,
+     "en": "JFS"
+    },
+    {
+     "c": "ReiserFS",
+     "a": [
+      "рейзерфс",
+      "рейзер фс",
+      "reiser fs",
+      "reiser4",
+      "reiserfs 3"
+     ],
+     "s": 0.00173,
+     "en": "ReiserFS"
+    },
+    {
+     "c": "F2FS",
+     "a": [
+      "ф2фс",
+      "f2 fs",
+      "flash friendly file system"
+     ],
+     "s": 0.00519,
+     "en": "F2FS"
+    },
+    {
+     "c": "HPFS",
+     "a": [
+      "хпфс",
+      "high performance file system"
+     ],
+     "s": 0.00346,
+     "en": "HPFS"
+    },
+    {
+     "c": "ISO 9660",
+     "a": [
+      "iso9660",
+      "iso",
+      "cdfs",
+      "исо 9660"
+     ],
+     "s": 0.00519,
+     "en": "ISO 9660"
+    },
+    {
+     "c": "UDF",
+     "a": [
+      "юдф",
+      "universal disk format"
+     ],
+     "s": 0.00519,
+     "en": "UDF"
+    },
+    {
+     "c": "CIFS",
+     "a": [
+      "сифс",
+      "common internet file system"
+     ],
+     "s": 0.00259,
+     "en": "CIFS"
+    },
+    {
+     "c": "SMB",
+     "a": [
+      "смб",
+      "samba",
+      "самба",
+      "smb2",
+      "smb3"
+     ],
+     "s": 0.013,
+     "en": "SMB"
+    },
+    {
+     "c": "NFS",
+     "a": [
+      "нфс",
+      "network file system",
+      "nfs4"
+     ],
+     "s": 0.0216,
+     "en": "NFS"
+    },
+    {
+     "c": "AFS",
+     "a": [
+      "афс",
+      "andrew file system"
+     ],
+     "s": 0.00173,
+     "en": "AFS"
+    },
+    {
+     "c": "HDFS",
+     "a": [
+      "хдфс",
+      "hadoop distributed file system",
+      "hadoop fs",
+      "hadoop file system"
+     ],
+     "s": 0.0104,
+     "en": "HDFS"
+    },
+    {
+     "c": "GFS",
+     "a": [
+      "гфс",
+      "google file system"
+     ],
+     "s": 0.00346,
+     "en": "GFS"
+    },
+    {
+     "c": "Ceph",
+     "a": [
+      "цеф",
+      "сэф",
+      "cephfs",
+      "цеффс"
+     ],
+     "s": 0.00692,
+     "en": "Ceph"
+    },
+    {
+     "c": "GlusterFS",
+     "a": [
+      "глюстерфс",
+      "глюстер",
+      "gluster"
+     ],
+     "s": 0.00519,
+     "en": "GlusterFS"
+    },
+    {
+     "c": "Lustre",
+     "a": [
+      "ластр",
+      "лустр",
+      "lustre fs"
+     ],
+     "s": 0.00259,
+     "en": "Lustre"
+    },
+    {
+     "c": "OCFS2",
+     "a": [
+      "ocfs",
+      "oracle cluster file system"
+     ],
+     "s": 0.000865,
+     "en": "OCFS2"
+    },
+    {
+     "c": "GFS2",
+     "a": [
+      "гфс2",
+      "global file system 2"
+     ],
+     "s": 0.00104,
+     "en": "GFS2"
+    },
+    {
+     "c": "SquashFS",
+     "a": [
+      "сквош фс",
+      "squash fs",
+      "сквашфс"
+     ],
+     "s": 0.00692,
+     "en": "SquashFS"
+    },
+    {
+     "c": "OverlayFS",
+     "a": [
+      "оверлей фс",
+      "overlay fs",
+      "overlay2"
+     ],
+     "s": 0.00519,
+     "en": "OverlayFS"
+    },
+    {
+     "c": "tmpfs",
+     "a": [
+      "тмпфс",
+      "tmp fs",
+      "temp fs"
+     ],
+     "s": 0.0104,
+     "en": "tmpfs"
+    },
+    {
+     "c": "procfs",
+     "a": [
+      "проц фс",
+      "/proc",
+      "procfs linux"
+     ],
+     "s": 0.00692,
+     "en": "procfs"
+    },
+    {
+     "c": "sysfs",
+     "a": [
+      "сисфс",
+      "sys fs",
+      "/sys"
+     ],
+     "s": 0.00346,
+     "en": "sysfs"
+    },
+    {
+     "c": "devtmpfs",
+     "a": [
+      "девтмпфс",
+      "devfs"
+     ],
+     "s": 0.000865,
+     "en": "devtmpfs"
+    },
+    {
+     "c": "FUSE",
+     "a": [
+      "фьюз",
+      "fuse fs",
+      "filesystem in userspace"
+     ],
+     "s": 0.00692,
+     "en": "FUSE"
+    },
+    {
+     "c": "NTFS-3G",
+     "a": [
+      "нтфс 3g",
+      "ntfs3g"
+     ],
+     "s": 0.00346,
+     "en": "NTFS-3G"
+    },
+    {
+     "c": "EncFS",
+     "a": [
+      "энкфс",
+      "enc fs"
+     ],
+     "s": 0.000692,
+     "en": "EncFS"
+    },
+    {
+     "c": "eCryptfs",
+     "a": [
+      "экриптфс",
+      "ecrypt fs"
+     ],
+     "s": 0.000865,
+     "en": "eCryptfs"
+    },
+    {
+     "c": "LUKS",
+     "a": [
+      "люкс",
+      "лукс",
+      "dm-crypt"
+     ],
+     "s": 0.00346,
+     "en": "LUKS"
+    },
+    {
+     "c": "VFAT",
+     "a": [
+      "вфат",
+      "v fat",
+      "vfat32"
+     ],
+     "s": 0.00346,
+     "en": "VFAT"
+    },
+    {
+     "c": "UMSDOS",
+     "a": [
+      "умсдос"
+     ],
+     "s": 0.000519,
+     "en": "UMSDOS"
+    },
+    {
+     "c": "Minix",
+     "a": [
+      "минукс",
+      "minix fs",
+      "minix file system",
+      "minixfs"
+     ],
+     "s": 0.00346,
+     "en": "Minix FS"
+    },
+    {
+     "c": "ext",
+     "a": [
+      "ext1",
+      "экст",
+      "extended file system"
+     ],
+     "s": 0.00173,
+     "en": "ext"
+    },
+    {
+     "c": "VxFS",
+     "a": [
+      "вхфс",
+      "veritas file system"
+     ],
+     "s": 0.00104,
+     "en": "VxFS"
+    },
+    {
+     "c": "NSS",
+     "a": [
+      "novell storage services",
+      "нсс"
+     ],
+     "s": 0.000692,
+     "en": "NSS"
+    },
+    {
+     "c": "NetWare File System",
+     "a": [
+      "netware",
+      "новелл нетвар",
+      "nws"
+     ],
+     "s": 0.000692,
+     "en": "NetWare File System"
+    },
+    {
+     "c": "ADFS",
+     "a": [
+      "адфс",
+      "advanced disc filing system"
+     ],
+     "s": 0.000692,
+     "en": "ADFS"
+    },
+    {
+     "c": "Files-11",
+     "a": [
+      "files11",
+      "fiels 11",
+      "ods-5",
+      "ods5"
+     ],
+     "s": 0.000692,
+     "en": "Files-11"
+    },
+    {
+     "c": "BeFS",
+     "a": [
+      "бефс",
+      "be file system",
+      "be fs"
+     ],
+     "s": 0.0013,
+     "en": "BeFS"
+    },
+    {
+     "c": "AFFS",
+     "a": [
+      "аффс",
+      "amiga fast file system",
+      "ffs amiga",
+      "fast file system",
+      "ffs"
+     ],
+     "s": 0.00104,
+     "en": "AFFS"
+    },
+    {
+     "c": "OFS",
+     "a": [
+      "офс",
+      "amiga old file system"
+     ],
+     "s": 0.000519,
+     "en": "OFS"
+    },
+    {
+     "c": "ProDOS",
+     "a": [
+      "продос",
+      "pro dos"
+     ],
+     "s": 0.000865,
+     "en": "ProDOS"
+    },
+    {
+     "c": "DOS 3.3",
+     "a": [
+      "dos33",
+      "dos 3.3 apple",
+      "дос 3.3",
+      "apple dos 3.3"
+     ],
+     "s": 0.000519,
+     "en": "Apple DOS 3.3"
+    },
+    {
+     "c": "CP/M",
+     "a": [
+      "cp m",
+      "цпм",
+      "сп м",
+      "cp/m file system",
+      "cpm"
+     ],
+     "s": 0.00173,
+     "en": "CP/M file system"
+    },
+    {
+     "c": "Fossil",
+     "a": [
+      "фоссил",
+      "fossil plan 9",
+      "venti"
+     ],
+     "s": 0.000519,
+     "en": "Fossil"
+    },
+    {
+     "c": "9P",
+     "a": [
+      "plan 9",
+      "9p protocol",
+      "план 9"
+     ],
+     "s": 0.0013,
+     "en": "9P"
+    },
+    {
+     "c": "WAFL",
+     "a": [
+      "вафл",
+      "write anywhere file layout"
+     ],
+     "s": 0.00104,
+     "en": "WAFL"
+    },
+    {
+     "c": "bcachefs",
+     "a": [
+      "бкэшфс",
+      "bcache fs",
+      "бикэшфс"
+     ],
+     "s": 0.00173,
+     "en": "bcachefs"
+    },
+    {
+     "c": "NILFS2",
+     "a": [
+      "nilfs",
+      "нилфс"
+     ],
+     "s": 0.000519,
+     "en": "NILFS2"
+    },
+    {
+     "c": "JFFS2",
+     "a": [
+      "jffs",
+      "джффс",
+      "jffs2 flash"
+     ],
+     "s": 0.0013,
+     "en": "JFFS2"
+    },
+    {
+     "c": "UBIFS",
+     "a": [
+      "убифс",
+      "ubi fs"
+     ],
+     "s": 0.000692,
+     "en": "UBIFS"
+    },
+    {
+     "c": "YAFFS",
+     "a": [
+      "яффс",
+      "yaffs2",
+      "yet another flash file system",
+      "iaffs"
+     ],
+     "s": 0.000692,
+     "en": "YAFFS"
+    },
+    {
+     "c": "CramFS",
+     "a": [
+      "крамфс",
+      "cram fs"
+     ],
+     "s": 0.000692,
+     "en": "CramFS"
+    },
+    {
+     "c": "ROMFS",
+     "a": [
+      "ромфс",
+      "rom fs"
+     ],
+     "s": 0.000519,
+     "en": "ROMFS"
+    },
+    {
+     "c": "EROFS",
+     "a": [
+      "еромфс",
+      "erofs android"
+     ],
+     "s": 0.000519,
+     "en": "EROFS"
+    },
+    {
+     "c": "ISO 13346",
+     "a": [
+      "iso13346",
+      "ecma 167"
+     ],
+     "s": 0.000519,
+     "en": "ISO 13346"
+    },
+    {
+     "c": "HFS",
+     "a": [
+      "хфс mac",
+      "hierarchical file system"
+     ],
+     "s": 0.00346,
+     "en": "HFS"
+    },
+    {
+     "c": "MFS",
+     "a": [
+      "мфс",
+      "macintosh file system",
+      "mac fs"
+     ],
+     "s": 0.000692,
+     "en": "MFS"
+    },
+    {
+     "c": "VMFS",
+     "a": [
+      "вмфс",
+      "vmware file system",
+      "vsphere vmfs"
+     ],
+     "s": 0.00259,
+     "en": "VMFS"
+    },
+    {
+     "c": "GPFS",
+     "a": [
+      "гпфс",
+      "ibm spectrum scale",
+      "spectrum scale"
+     ],
+     "s": 0.000692,
+     "en": "GPFS"
+    },
+    {
+     "c": "OrangeFS",
+     "a": [
+      "оранжфс",
+      "pvfs",
+      "pvfs2"
+     ],
+     "s": 0.000519,
+     "en": "OrangeFS"
+    },
+    {
+     "c": "SSHFS",
+     "a": [
+      "сшфс",
+      "ssh fs",
+      "sshfs fuse"
+     ],
+     "s": 0.00346,
+     "en": "SSHFS"
+    },
+    {
+     "c": "WebDAV",
+     "a": [
+      "вебдав",
+      "web dav",
+      "webdav fs"
+     ],
+     "s": 0.00519,
+     "en": "WebDAV"
+    }
+   ],
+   "reject": [
+    "linux",
+    "windows",
+    "ssd",
+    "raid",
+    "lvm",
+    "ftp",
+    "mbr",
+    "gpt",
+    "файловая система",
+    "file system"
+   ],
+   "golden": {
+    "c": "ReiserFS",
+    "why": "первая журналируемая файловая система в стандартном ядре Linux; компания Namesys закрылась в 2008 году после того, как её основателя Ханса Райзера осудили за убийство"
+   },
+   "judgeHint": "Засчитывать файловые системы любой эпохи и платформы: дисковые (NTFS, ext4, APFS), сетевые (NFS, SMB), кластерные и распределённые (HDFS, Ceph), для флеш-памяти (F2FS), старые (FAT12, HPFS, Files-11) и виртуальные (procfs, tmpfs). Разные версии (ext2, ext3, ext4; FAT16, FAT32) считаются разными ответами, а FAT без номера считается FAT32. Операционные системы, менеджеры томов, схемы разметки и протоколы передачи файлов не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "linux": "это операционная система, а не файловая система",
+    "windows": "это операционная система, а не файловая система",
+    "ssd": "это тип накопителя, а не файловая система",
+    "raid": "это способ объединения дисков, а не файловая система",
+    "lvm": "это менеджер томов, а не файловая система",
+    "ftp": "это протокол передачи файлов, а не файловая система",
+    "mbr": "это схема разметки диска, а не файловая система",
+    "gpt": "это схема разметки диска, а не файловая система",
+    "файловая система": "нужно назвать конкретную файловую систему"
+   },
+   "en": {
+    "text": "Name a file system",
+    "note": "Like NTFS or ext4",
+    "hint": "Count file systems of any era and platform: disk (NTFS, ext4, APFS), network (NFS, SMB), cluster and distributed (HDFS, Ceph), for flash memory (F2FS), old (FAT12, HPFS, Files-11) and virtual (procfs, tmpfs). Different versions (ext2, ext3, ext4; FAT16, FAT32) are different answers, and plain FAT counts as FAT32. Operating systems, volume managers, partition schemes and file transfer protocols do not count. Russian and English names count the same.",
+    "golden": "the first journaling file system in the standard Linux kernel; its company Namesys went out of business in 2008 after founder Hans Reiser was convicted of murder",
+    "rejectWhy": {
+     "linux": "an operating system, not a file system",
+     "windows": "an operating system, not a file system",
+     "ssd": "a type of drive, not a file system",
+     "raid": "a way of combining disks, not a file system",
+     "lvm": "a volume manager, not a file system",
+     "ftp": "a file transfer protocol, not a file system",
+     "mbr": "a partition scheme, not a file system",
+     "gpt": "a partition scheme, not a file system",
+     "file system": "name a specific file system"
+    }
+   }
+  },
+  {
+   "id": "i23r2",
+   "text": "Назовите видеокарту или графический процессор",
+   "note": "Линейка или модель, как GeForce",
+   "strip": [
+    "видеокарта",
+    "графический процессор",
+    "gpu",
+    "видеочип",
+    "графика",
+    "graphics card",
+    "graphics processor",
+    "video card",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "GeForce",
+     "a": [
+      "джифорс",
+      "джи форс",
+      "nvidia geforce",
+      "geforce rtx",
+      "geforce gtx",
+      "нвидиа геформс"
+     ],
+     "s": 0.215,
+     "en": "GeForce"
+    },
+    {
+     "c": "RTX 3060",
+     "a": [
+      "rtx3060",
+      "3060",
+      "ртх 3060",
+      "рт икс 3060",
+      "rtx 3060 ti"
+     ],
+     "s": 0.0538,
+     "en": "RTX 3060"
+    },
+    {
+     "c": "RTX 4090",
+     "a": [
+      "rtx4090",
+      "4090",
+      "ртх 4090"
+     ],
+     "s": 0.0384,
+     "en": "RTX 4090"
+    },
+    {
+     "c": "RTX 3080",
+     "a": [
+      "rtx3080",
+      "3080",
+      "ртх 3080"
+     ],
+     "s": 0.0231,
+     "en": "RTX 3080"
+    },
+    {
+     "c": "GTX 1080",
+     "a": [
+      "gtx1080",
+      "1080",
+      "гтх 1080",
+      "gtx 1080 ti",
+      "1080 ti"
+     ],
+     "s": 0.0346,
+     "en": "GTX 1080"
+    },
+    {
+     "c": "GTX 1060",
+     "a": [
+      "gtx1060",
+      "1060",
+      "гтх 1060"
+     ],
+     "s": 0.0308,
+     "en": "GTX 1060"
+    },
+    {
+     "c": "Radeon",
+     "a": [
+      "радеон",
+      "amd radeon",
+      "радеон rx",
+      "radeon rx",
+      "ati radeon"
+     ],
+     "s": 0.0923,
+     "en": "Radeon"
+    },
+    {
+     "c": "RX 580",
+     "a": [
+      "rx580",
+      "580",
+      "рх 580",
+      "rx 570"
+     ],
+     "s": 0.0154,
+     "en": "RX 580"
+    },
+    {
+     "c": "RX 6800",
+     "a": [
+      "rx6800",
+      "6800 xt",
+      "rx 6800 xt",
+      "рх 6800"
+     ],
+     "s": 0.00615,
+     "en": "RX 6800"
+    },
+    {
+     "c": "Quadro",
+     "a": [
+      "квадро",
+      "nvidia quadro"
+     ],
+     "s": 0.0192,
+     "en": "Quadro"
+    },
+    {
+     "c": "Tesla",
+     "a": [
+      "тесла gpu",
+      "nvidia tesla",
+      "tesla v100",
+      "tesla k80",
+      "tesla t4",
+      "tesla gpu"
+     ],
+     "s": 0.00923,
+     "en": "Nvidia Tesla"
+    },
+    {
+     "c": "A100",
+     "a": [
+      "а100",
+      "nvidia a100",
+      "a 100"
+     ],
+     "s": 0.0154,
+     "en": "A100"
+    },
+    {
+     "c": "H100",
+     "a": [
+      "н100",
+      "nvidia h100",
+      "h 100"
+     ],
+     "s": 0.0192,
+     "en": "H100"
+    },
+    {
+     "c": "H200",
+     "a": [
+      "н200",
+      "nvidia h200"
+     ],
+     "s": 0.00308,
+     "en": "H200"
+    },
+    {
+     "c": "B200",
+     "a": [
+      "nvidia b200",
+      "blackwell",
+      "блэквелл"
+     ],
+     "s": 0.00923,
+     "en": "B200"
+    },
+    {
+     "c": "V100",
+     "a": [
+      "в100",
+      "nvidia v100"
+     ],
+     "s": 0.00615,
+     "en": "V100"
+    },
+    {
+     "c": "Titan",
+     "a": [
+      "титан",
+      "nvidia titan",
+      "titan x",
+      "titan rtx",
+      "titan v"
+     ],
+     "s": 0.00923,
+     "en": "Titan"
+    },
+    {
+     "c": "Intel Arc",
+     "a": [
+      "arc",
+      "интел арк",
+      "arc a770",
+      "arc b580",
+      "арк"
+     ],
+     "s": 0.0192,
+     "en": "Intel Arc"
+    },
+    {
+     "c": "Intel UHD Graphics",
+     "a": [
+      "uhd graphics",
+      "uhd",
+      "интел uhd",
+      "intel uhd"
+     ],
+     "s": 0.0115,
+     "en": "Intel UHD Graphics"
+    },
+    {
+     "c": "Intel Iris Xe",
+     "a": [
+      "iris xe",
+      "ирис xe",
+      "iris",
+      "intel iris"
+     ],
+     "s": 0.0115,
+     "en": "Intel Iris Xe"
+    },
+    {
+     "c": "Intel HD Graphics",
+     "a": [
+      "hd graphics",
+      "intel hd",
+      "интел hd",
+      "hd 4000"
+     ],
+     "s": 0.0154,
+     "en": "Intel HD Graphics"
+    },
+    {
+     "c": "Apple M1",
+     "a": [
+      "m1",
+      "м1",
+      "apple silicon gpu",
+      "m2",
+      "m3",
+      "m4",
+      "apple m1 gpu",
+      "apple silicon"
+     ],
+     "s": 0.00923,
+     "en": "Apple M1 GPU"
+    },
+    {
+     "c": "Mali",
+     "a": [
+      "мали",
+      "arm mali",
+      "mali gpu"
+     ],
+     "s": 0.00615,
+     "en": "Mali"
+    },
+    {
+     "c": "Adreno",
+     "a": [
+      "адрено",
+      "qualcomm adreno",
+      "adreno gpu"
+     ],
+     "s": 0.00615,
+     "en": "Adreno"
+    },
+    {
+     "c": "PowerVR",
+     "a": [
+      "пауэрвр",
+      "power vr",
+      "powervr gpu"
+     ],
+     "s": 0.00308,
+     "en": "PowerVR"
+    },
+    {
+     "c": "Voodoo",
+     "a": [
+      "3dfx voodoo",
+      "вуду",
+      "3dfx",
+      "вуду 3dfx",
+      "voodoo2",
+      "voodoo 2",
+      "voodoo graphics"
+     ],
+     "s": 0.0154,
+     "en": "3dfx Voodoo"
+    },
+    {
+     "c": "Riva TNT",
+     "a": [
+      "tnt",
+      "riva tnt2",
+      "tnt2",
+      "тнт",
+      "riva"
+     ],
+     "s": 0.00615,
+     "en": "Riva TNT"
+    },
+    {
+     "c": "GeForce 256",
+     "a": [
+      "geforce256",
+      "джифорс 256",
+      "256"
+     ],
+     "s": 0.00769,
+     "en": "GeForce 256"
+    },
+    {
+     "c": "Radeon 9700",
+     "a": [
+      "9700 pro",
+      "radeon 9700 pro",
+      "радеон 9700",
+      "9700"
+     ],
+     "s": 0.00308,
+     "en": "Radeon 9700"
+    },
+    {
+     "c": "ATI Rage",
+     "a": [
+      "rage",
+      "рейдж",
+      "ati rage pro",
+      "rage pro"
+     ],
+     "s": 0.00461,
+     "en": "ATI Rage"
+    },
+    {
+     "c": "Matrox",
+     "a": [
+      "матрокс",
+      "matrox millennium",
+      "millennium",
+      "matrox g400",
+      "matrox parhelia",
+      "parhelia"
+     ],
+     "s": 0.00461,
+     "en": "Matrox Millennium"
+    },
+    {
+     "c": "S3 Trio",
+     "a": [
+      "trio",
+      "трио s3",
+      "trio64",
+      "s3 trio64"
+     ],
+     "s": 0.00231,
+     "en": "S3 Trio"
+    },
+    {
+     "c": "S3 ViRGE",
+     "a": [
+      "virge",
+      "вирж"
+     ],
+     "s": 0.00154,
+     "en": "S3 ViRGE"
+    },
+    {
+     "c": "S3 Savage",
+     "a": [
+      "savage",
+      "сэвидж",
+      "s3 savage 3d",
+      "savage 3d"
+     ],
+     "s": 0.00154,
+     "en": "S3 Savage"
+    },
+    {
+     "c": "Trident",
+     "a": [
+      "трайдент",
+      "trident tgui",
+      "tgui"
+     ],
+     "s": 0.00154,
+     "en": "Trident TGUI"
+    },
+    {
+     "c": "Cirrus Logic",
+     "a": [
+      "циррус логик",
+      "cirrus",
+      "gd5446",
+      "cirrus logic gd"
+     ],
+     "s": 0.00192,
+     "en": "Cirrus Logic GD"
+    },
+    {
+     "c": "Tseng ET4000",
+     "a": [
+      "tseng",
+      "et4000",
+      "тсенг",
+      "et 4000"
+     ],
+     "s": 0.000923,
+     "en": "Tseng ET4000"
+    },
+    {
+     "c": "Oak Technology",
+     "a": [
+      "oak",
+      "оак",
+      "oak technologiy",
+      "oak technologyy"
+     ],
+     "s": 0.000461,
+     "en": "Oak Technology"
+    },
+    {
+     "c": "Number Nine",
+     "a": [
+      "number 9",
+      "imagine 128",
+      "намбер найн",
+      "number nine imagine 128"
+     ],
+     "s": 0.000615,
+     "en": "Number Nine Imagine 128"
+    },
+    {
+     "c": "Hercules",
+     "a": [
+      "геркулес",
+      "hercules graphics",
+      "hercules graphics card",
+      "hgc"
+     ],
+     "s": 0.00384,
+     "en": "Hercules Graphics Card"
+    },
+    {
+     "c": "CGA",
+     "a": [
+      "цга",
+      "cga adapter",
+      "color graphics adapter"
+     ],
+     "s": 0.00769,
+     "en": "CGA"
+    },
+    {
+     "c": "EGA",
+     "a": [
+      "ега",
+      "enhanced graphics adapter"
+     ],
+     "s": 0.00769,
+     "en": "EGA"
+    },
+    {
+     "c": "VGA",
+     "a": [
+      "вга",
+      "video graphics array",
+      "vga adapter"
+     ],
+     "s": 0.0154,
+     "en": "VGA"
+    },
+    {
+     "c": "MDA",
+     "a": [
+      "мда",
+      "monochrome display adapter"
+     ],
+     "s": 0.00308,
+     "en": "MDA"
+    },
+    {
+     "c": "Larrabee",
+     "a": [
+      "лэрэби",
+      "ларраби",
+      "intel larrabee",
+      "xeon phi",
+      "ксеон фай"
+     ],
+     "s": 0.00115,
+     "en": "Larrabee"
+    },
+    {
+     "c": "Vega",
+     "a": [
+      "вега",
+      "radeon vega",
+      "vega 64",
+      "vega 56",
+      "radeon vii",
+      "radeon 7"
+     ],
+     "s": 0.00923,
+     "en": "Radeon Vega"
+    },
+    {
+     "c": "Fury",
+     "a": [
+      "fury x",
+      "фьюри",
+      "radeon fury",
+      "r9 fury",
+      "furiy",
+      "furyy"
+     ],
+     "s": 0.00231,
+     "en": "Radeon Fury"
+    },
+    {
+     "c": "Polaris",
+     "a": [
+      "полярис",
+      "radeon polaris"
+     ],
+     "s": 0.00231,
+     "en": "Polaris"
+    },
+    {
+     "c": "Instinct",
+     "a": [
+      "инстинкт",
+      "amd instinct",
+      "mi300",
+      "mi300x",
+      "mi250",
+      "mi100"
+     ],
+     "s": 0.00923,
+     "en": "AMD Instinct"
+    },
+    {
+     "c": "FirePro",
+     "a": [
+      "файерпро",
+      "fire pro",
+      "amd firepro"
+     ],
+     "s": 0.00308,
+     "en": "FirePro"
+    },
+    {
+     "c": "Radeon Pro",
+     "a": [
+      "радеон про",
+      "radeon pro w",
+      "amd radeon pro"
+     ],
+     "s": 0.00231,
+     "en": "Radeon Pro"
+    },
+    {
+     "c": "Ryzen Graphics",
+     "a": [
+      "radeon graphics",
+      "vega graphics",
+      "igpu",
+      "встроенная графика",
+      "встроенная видеокарта",
+      "integrated graphics"
+     ],
+     "s": 0.00615,
+     "en": "Radeon Graphics"
+    },
+    {
+     "c": "Radeon 780M",
+     "a": [
+      "780m",
+      "радеон 780m",
+      "890m",
+      "radeon 890m"
+     ],
+     "s": 0.000615,
+     "en": "Radeon 780M"
+    },
+    {
+     "c": "GT 710",
+     "a": [
+      "gt710",
+      "гт 710",
+      "gt 730",
+      "gt730",
+      "гт 730"
+     ],
+     "s": 0.00769,
+     "en": "GT 710"
+    },
+    {
+     "c": "GT 1030",
+     "a": [
+      "gt1030",
+      "гт 1030"
+     ],
+     "s": 0.00461,
+     "en": "GT 1030"
+    },
+    {
+     "c": "GTX 1650",
+     "a": [
+      "gtx1650",
+      "гтх 1650",
+      "1650"
+     ],
+     "s": 0.0154,
+     "en": "GTX 1650"
+    },
+    {
+     "c": "GTX 970",
+     "a": [
+      "gtx970",
+      "гтх 970",
+      "970"
+     ],
+     "s": 0.00923,
+     "en": "GTX 970"
+    },
+    {
+     "c": "GTX 980",
+     "a": [
+      "gtx980",
+      "980 ti",
+      "gtx 980 ti",
+      "гтх 980"
+     ],
+     "s": 0.00615,
+     "en": "GTX 980"
+    },
+    {
+     "c": "GTX 750 Ti",
+     "a": [
+      "gtx750ti",
+      "750 ti",
+      "гтх 750 ти",
+      "gtx 750"
+     ],
+     "s": 0.00615,
+     "en": "GTX 750 Ti"
+    },
+    {
+     "c": "GTX 480",
+     "a": [
+      "gtx480",
+      "гтх 480",
+      "fermi",
+      "ферми"
+     ],
+     "s": 0.00615,
+     "en": "GTX 480"
+    },
+    {
+     "c": "GTX Titan",
+     "a": [
+      "титан gtx"
+     ],
+     "s": 0.00231,
+     "en": "GTX Titan"
+    },
+    {
+     "c": "9800 GT",
+     "a": [
+      "9800gt",
+      "geforce 9800 gt",
+      "8800 gt",
+      "8800gt",
+      "8800 gtx"
+     ],
+     "s": 0.00615,
+     "en": "GeForce 9800 GT"
+    },
+    {
+     "c": "GeForce 4 Ti",
+     "a": [
+      "geforce4 ti",
+      "ti 4200",
+      "geforce 4 mx",
+      "geforce4 mx"
+     ],
+     "s": 0.00231,
+     "en": "GeForce4 Ti"
+    },
+    {
+     "c": "GeForce FX",
+     "a": [
+      "geforce fx 5800",
+      "fx 5800",
+      "5900 ultra",
+      "geforce 5"
+     ],
+     "s": 0.00308,
+     "en": "GeForce FX"
+    },
+    {
+     "c": "RTX 2080",
+     "a": [
+      "rtx2080",
+      "2080",
+      "2080 ti",
+      "rtx 2080 ti",
+      "ртх 2080"
+     ],
+     "s": 0.0231,
+     "en": "RTX 2080"
+    },
+    {
+     "c": "RTX 5090",
+     "a": [
+      "rtx5090",
+      "5090"
+     ],
+     "s": 0.00923,
+     "en": "RTX 5090"
+    },
+    {
+     "c": "Jetson",
+     "a": [
+      "джетсон",
+      "nvidia jetson",
+      "jetson nano",
+      "jetson orin"
+     ],
+     "s": 0.00461,
+     "en": "Jetson"
+    },
+    {
+     "c": "Tegra",
+     "a": [
+      "тегра",
+      "nvidia tegra",
+      "tegra x1"
+     ],
+     "s": 0.00384,
+     "en": "Tegra"
+    },
+    {
+     "c": "Hopper",
+     "a": [
+      "хоппер",
+      "nvidia hopper"
+     ],
+     "s": 0.00231,
+     "en": "Hopper"
+    },
+    {
+     "c": "Ampere",
+     "a": [
+      "ампер",
+      "nvidia ampere"
+     ],
+     "s": 0.00308,
+     "en": "Ampere"
+    },
+    {
+     "c": "TPU",
+     "a": [
+      "тпу",
+      "tensor processing unit",
+      "google tpu",
+      "tpu v4"
+     ],
+     "s": 0.00308,
+     "en": "Google TPU"
+    },
+    {
+     "c": "Moore Threads",
+     "a": [
+      "мур тредс",
+      "moore threads mtt",
+      "mtt s80"
+     ],
+     "s": 0.000615,
+     "en": "Moore Threads"
+    },
+    {
+     "c": "Baikal",
+     "a": [
+      "байкал графика",
+      "baikal-m",
+      "baikal gpu"
+     ],
+     "s": 0.000615,
+     "en": "Baikal GPU"
+    },
+    {
+     "c": "Elbrus",
+     "a": [
+      "эльбрус",
+      "mcst r1000",
+      "mcst",
+      "mcst elbrus gpu"
+     ],
+     "s": 0.000615,
+     "en": "MCST Elbrus GPU"
+    },
+    {
+     "c": "Imagination",
+     "a": [
+      "imagination technologies",
+      "имеджинейшн",
+      "imagination gpu"
+     ],
+     "s": 0.000461,
+     "en": "Imagination GPU"
+    }
+   ],
+   "reject": [
+    "cpu",
+    "ryzen",
+    "core i7",
+    "cuda",
+    "nvidia",
+    "amd",
+    "directx",
+    "видеокарта",
+    "gpu",
+    "graphics card"
+   ],
+   "golden": {
+    "c": "S3 ViRGE",
+    "why": "одна из первых массовых 2D/3D-видеокарт, представленная в 1996 году; её 3D-возможности оказались ограниченными и медленными, а скорость в ряде операций падала до уровня программной отрисовки на процессоре начального уровня"
+   },
+   "judgeHint": "Засчитывать линейки и модели видеокарт и графических процессоров любой эпохи и производителя: настольные (GeForce, Radeon, RTX 4090), встроенные (Intel UHD), мобильные (Adreno, Mali), профессиональные и вычислительные (Quadro, A100, H100), старые (Voodoo, S3 ViRGE, VGA). Модель и её линейка считаются разными ответами. Процессоры общего назначения, компании без линейки (NVIDIA, AMD) и программные интерфейсы не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "cpu": "это процессор, а не видеокарта",
+    "ryzen": "это процессор, а не видеокарта",
+    "core i7": "это процессор, а не видеокарта",
+    "cuda": "это технология вычислений, а не видеокарта",
+    "nvidia": "нужна линейка или модель, а не компания",
+    "amd": "нужна линейка или модель, а не компания",
+    "directx": "это программный интерфейс, а не видеокарта",
+    "видеокарта": "нужно назвать линейку или модель",
+    "gpu": "нужно назвать линейку или модель"
+   },
+   "en": {
+    "text": "Name a graphics card or GPU",
+    "note": "A brand line or model, like GeForce",
+    "hint": "Count graphics card and GPU lines and models of any era and maker: desktop (GeForce, Radeon, RTX 4090), integrated (Intel UHD), mobile (Adreno, Mali), professional and compute (Quadro, A100, H100), old (Voodoo, S3 ViRGE, VGA). A model and its line are different answers. General-purpose CPUs, companies without a line (NVIDIA, AMD) and software interfaces do not count. Russian and English names count the same.",
+    "golden": "one of the first mass-market 2D/3D accelerators, introduced in 1996; its 3D functionality was limited and slow, and with extra rendering operations its speed dropped to that of software rendering on an entry-level CPU",
+    "rejectWhy": {
+     "cpu": "a CPU, not a graphics card",
+     "ryzen": "a CPU, not a graphics card",
+     "core i7": "a CPU, not a graphics card",
+     "cuda": "a computing platform, not a graphics card",
+     "nvidia": "a line or a model is needed, not the company",
+     "amd": "a line or a model is needed, not the company",
+     "directx": "a software interface, not a graphics card",
+     "graphics card": "name a line or a model",
+     "gpu": "name a line or a model"
+    }
+   }
+  },
+  {
+   "id": "i23r3",
+   "text": "Назовите компанию или продукт, в названии которых есть «AI»",
+   "note": "Где AI значит искусственный интеллект, как OpenAI",
+   "strip": [
+    "компания",
+    "продукт",
+    "ai",
+    "ии",
+    "искусственный интеллект",
+    "стартап",
+    "company",
+    "product",
+    "artificial intelligence",
+    "startup",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "OpenAI",
+     "a": [
+      "опенэйай",
+      "опен ай",
+      "оупен эй ай",
+      "опенаи",
+      "open ai"
+     ],
+     "s": 0.28,
+     "en": "OpenAI"
+    },
+    {
+     "c": "Character.AI",
+     "a": [
+      "character ai",
+      "кэрактер аи",
+      "характер аи",
+      "c.ai"
+     ],
+     "s": 0.025,
+     "en": "Character.AI"
+    },
+    {
+     "c": "Stability AI",
+     "a": [
+      "стабилити аи",
+      "stability",
+      "stable diffusion company",
+      "stabilitiy ai",
+      "stabilityy ai"
+     ],
+     "s": 0.025,
+     "en": "Stability AI"
+    },
+    {
+     "c": "Mistral AI",
+     "a": [
+      "mistral",
+      "мистраль",
+      "мистрал аи",
+      "мистраль аи",
+      "мистрал"
+     ],
+     "s": 0.04,
+     "en": "Mistral AI"
+    },
+    {
+     "c": "Perplexity AI",
+     "a": [
+      "perplexity",
+      "перплексити",
+      "перплексити аи",
+      "perplexitiy ai",
+      "perplexityy ai"
+     ],
+     "s": 0.03,
+     "en": "Perplexity AI"
+    },
+    {
+     "c": "xAI",
+     "a": [
+      "икс эй ай",
+      "x ai",
+      "grok company"
+     ],
+     "s": 0.025,
+     "en": "xAI"
+    },
+    {
+     "c": "Inflection AI",
+     "a": [
+      "inflection",
+      "pi ai",
+      "инфлекшн"
+     ],
+     "s": 0.008,
+     "en": "Inflection AI"
+    },
+    {
+     "c": "AI21 Labs",
+     "a": [
+      "ai21",
+      "ай21 лабс",
+      "ai 21",
+      "jurassic"
+     ],
+     "s": 0.006,
+     "en": "AI21 Labs"
+    },
+    {
+     "c": "Scale AI",
+     "a": [
+      "scale",
+      "скейл аи",
+      "скейл ай"
+     ],
+     "s": 0.015,
+     "en": "Scale AI"
+    },
+    {
+     "c": "Jasper AI",
+     "a": [
+      "jasper",
+      "джаспер",
+      "джаспер аи"
+     ],
+     "s": 0.008,
+     "en": "Jasper AI"
+    },
+    {
+     "c": "Copy.ai",
+     "a": [
+      "copy ai",
+      "копи аи",
+      "copiy.ai",
+      "copyy.ai"
+     ],
+     "s": 0.004,
+     "en": "Copy.ai"
+    },
+    {
+     "c": "AI Dungeon",
+     "a": [
+      "эй ай данжен",
+      "ай данжен",
+      "ии данжен",
+      "аи данжен",
+      "aidungeon"
+     ],
+     "s": 0.012,
+     "en": "AI Dungeon"
+    },
+    {
+     "c": "Lensa AI",
+     "a": [
+      "lensa",
+      "ленса",
+      "ленса аи"
+     ],
+     "s": 0.008,
+     "en": "Lensa AI"
+    },
+    {
+     "c": "Suno AI",
+     "a": [
+      "suno",
+      "суно",
+      "суно аи"
+     ],
+     "s": 0.012,
+     "en": "Suno AI"
+    },
+    {
+     "c": "Microsoft AI",
+     "a": [
+      "майкрософт аи"
+     ],
+     "s": 0.01,
+     "en": "Microsoft AI"
+    },
+    {
+     "c": "Google AI",
+     "a": [
+      "гугл аи",
+      "google ai studio",
+      "ai studio"
+     ],
+     "s": 0.035,
+     "en": "Google AI"
+    },
+    {
+     "c": "Meta AI",
+     "a": [
+      "мета аи",
+      "мета ии"
+     ],
+     "s": 0.04,
+     "en": "Meta AI"
+    },
+    {
+     "c": "NVIDIA AI",
+     "a": [
+      "нвидиа аи",
+      "nvidia ai enterprise"
+     ],
+     "s": 0.012,
+     "en": "NVIDIA AI"
+    },
+    {
+     "c": "SberAI",
+     "a": [
+      "sber ai",
+      "сбер аи",
+      "сберэйай"
+     ],
+     "s": 0.008,
+     "en": "SberAI"
+    },
+    {
+     "c": "Clarifai",
+     "a": [
+      "кларифай",
+      "clarifai ai"
+     ],
+     "s": 0.0015,
+     "en": "Clarifai"
+    },
+    {
+     "c": "C3 AI",
+     "a": [
+      "c3.ai",
+      "си3 аи"
+     ],
+     "s": 0.004,
+     "en": "C3 AI"
+    },
+    {
+     "c": "SoundHound AI",
+     "a": [
+      "soundhound",
+      "саундхаунд"
+     ],
+     "s": 0.002,
+     "en": "SoundHound AI"
+    },
+    {
+     "c": "BigBear.ai",
+     "a": [
+      "bigbear ai",
+      "бигбир аи",
+      "big bear ai"
+     ],
+     "s": 0.0012,
+     "en": "BigBear.ai"
+    },
+    {
+     "c": "AssemblyAI",
+     "a": [
+      "assembly ai",
+      "ассембли аи",
+      "assembliai"
+     ],
+     "s": 0.003,
+     "en": "AssemblyAI"
+    },
+    {
+     "c": "H2O.ai",
+     "a": [
+      "h2o ai",
+      "эйч ту о аи",
+      "h2o"
+     ],
+     "s": 0.008,
+     "en": "H2O.ai"
+    },
+    {
+     "c": "Replit AI",
+     "a": [
+      "реплит аи"
+     ],
+     "s": 0.004,
+     "en": "Replit AI"
+    },
+    {
+     "c": "Notion AI",
+     "a": [
+      "ноушн аи",
+      "ноушен аи"
+     ],
+     "s": 0.015,
+     "en": "Notion AI"
+    },
+    {
+     "c": "Otter.ai",
+     "a": [
+      "otter ai",
+      "оттер аи",
+      "otter",
+      "оттер"
+     ],
+     "s": 0.008,
+     "en": "Otter.ai"
+    },
+    {
+     "c": "Fireflies.ai",
+     "a": [
+      "fireflies ai",
+      "файрфлайс аи",
+      "fireflies"
+     ],
+     "s": 0.003,
+     "en": "Fireflies.ai"
+    },
+    {
+     "c": "Beautiful.ai",
+     "a": [
+      "beautiful ai",
+      "бьютифул аи"
+     ],
+     "s": 0.003,
+     "en": "Beautiful.ai"
+    },
+    {
+     "c": "Gamma AI",
+     "a": [
+      "gamma",
+      "гамма аи",
+      "gamma app"
+     ],
+     "s": 0.004,
+     "en": "Gamma AI"
+    },
+    {
+     "c": "Mem.ai",
+     "a": [
+      "mem ai",
+      "мем аи"
+     ],
+     "s": 0.0008,
+     "en": "Mem.ai"
+    },
+    {
+     "c": "Rewind AI",
+     "a": [
+      "rewind",
+      "ревайнд"
+     ],
+     "s": 0.0015,
+     "en": "Rewind AI"
+    },
+    {
+     "c": "Humane AI Pin",
+     "a": [
+      "humane",
+      "ai pin"
+     ],
+     "s": 0.004,
+     "en": "Humane AI Pin"
+    },
+    {
+     "c": "Sakana AI",
+     "a": [
+      "сакана",
+      "сакана аи",
+      "sakana"
+     ],
+     "s": 0.0006,
+     "en": "Sakana AI"
+    },
+    {
+     "c": "Liquid AI",
+     "a": [
+      "liquid",
+      "ликвид аи"
+     ],
+     "s": 0.0008,
+     "en": "Liquid AI"
+    },
+    {
+     "c": "Moonshot AI",
+     "a": [
+      "moonshot",
+      "kimi",
+      "киму",
+      "мунышот",
+      "мунъшот"
+     ],
+     "s": 0.005,
+     "en": "Moonshot AI"
+    },
+    {
+     "c": "Zhipu AI",
+     "a": [
+      "zhipu",
+      "чжипу",
+      "zai"
+     ],
+     "s": 0.0015,
+     "en": "Zhipu AI"
+    },
+    {
+     "c": "Baichuan AI",
+     "a": [
+      "baichuan",
+      "байчуань"
+     ],
+     "s": 0.0008,
+     "en": "Baichuan AI"
+    },
+    {
+     "c": "Together AI",
+     "a": [
+      "together",
+      "тугезер аи",
+      "together.ai"
+     ],
+     "s": 0.003,
+     "en": "Together AI"
+    },
+    {
+     "c": "Lightning AI",
+     "a": [
+      "lightning",
+      "лайтнинг аи",
+      "pytorch lightning company"
+     ],
+     "s": 0.0025,
+     "en": "Lightning AI"
+    },
+    {
+     "c": "Ideogram AI",
+     "a": [
+      "ideogram",
+      "идеограм"
+     ],
+     "s": 0.004,
+     "en": "Ideogram AI"
+    },
+    {
+     "c": "Leonardo.Ai",
+     "a": [
+      "leonardo ai",
+      "леонардо аи",
+      "leonardo"
+     ],
+     "s": 0.006,
+     "en": "Leonardo.Ai"
+    },
+    {
+     "c": "Luma AI",
+     "a": [
+      "luma",
+      "дрим машина"
+     ],
+     "s": 0.004,
+     "en": "Luma AI"
+    },
+    {
+     "c": "Adept AI",
+     "a": [
+      "adept",
+      "адепт"
+     ],
+     "s": 0.0025,
+     "en": "Adept AI"
+    },
+    {
+     "c": "Cognition AI",
+     "a": [
+      "cognition",
+      "devin",
+      "девин",
+      "когнишн аи"
+     ],
+     "s": 0.006,
+     "en": "Cognition AI"
+    },
+    {
+     "c": "Reka AI",
+     "a": [
+      "reka",
+      "рэка",
+      "река аи"
+     ],
+     "s": 0.0012,
+     "en": "Reka AI"
+    },
+    {
+     "c": "Harvey AI",
+     "a": [
+      "harvey",
+      "харви",
+      "харви аи"
+     ],
+     "s": 0.003,
+     "en": "Harvey AI"
+    },
+    {
+     "c": "Hippocratic AI",
+     "a": [
+      "hippocratic",
+      "гиппократик аи"
+     ],
+     "s": 0.0008,
+     "en": "Hippocratic AI"
+    },
+    {
+     "c": "Tempus AI",
+     "a": [
+      "tempus",
+      "темпус аи"
+     ],
+     "s": 0.0008,
+     "en": "Tempus AI"
+    },
+    {
+     "c": "CarperAI",
+     "a": [
+      "carper ai",
+      "карпер аи"
+     ],
+     "s": 0.0008,
+     "en": "CarperAI"
+    },
+    {
+     "c": "EleutherAI",
+     "a": [
+      "eleuther ai",
+      "элеутер аи",
+      "eleuther",
+      "элеутерай",
+      "элеутер"
+     ],
+     "s": 0.008,
+     "en": "EleutherAI"
+    },
+    {
+     "c": "LAION AI",
+     "a": [
+      "laion",
+      "лайон"
+     ],
+     "s": 0.003,
+     "en": "LAION"
+    },
+    {
+     "c": "Allen Institute for AI",
+     "a": [
+      "ai2",
+      "allen ai",
+      "аи2",
+      "ai 2",
+      "allenai",
+      "институт аллена"
+     ],
+     "s": 0.004,
+     "en": "Allen Institute for AI"
+    },
+    {
+     "c": "Fetch.ai",
+     "a": [
+      "fetch ai",
+      "фетч аи",
+      "fetch"
+     ],
+     "s": 0.003,
+     "en": "Fetch.ai"
+    },
+    {
+     "c": "AI Sweden",
+     "a": [
+      "эй ай свидэн"
+     ],
+     "s": 0.0006,
+     "en": "AI Sweden"
+    },
+    {
+     "c": "Element AI",
+     "a": [
+      "элемент аи"
+     ],
+     "s": 0.0012,
+     "en": "Element AI"
+    },
+    {
+     "c": "Palantir AIP",
+     "a": [
+      "aip",
+      "аип",
+      "aip palantir"
+     ],
+     "s": 0.004,
+     "en": "Palantir AIP"
+    },
+    {
+     "c": "Azure AI",
+     "a": [
+      "азур аи",
+      "azure ai studio",
+      "azure openai"
+     ],
+     "s": 0.02,
+     "en": "Azure AI"
+    },
+    {
+     "c": "Vertex AI",
+     "a": [
+      "vertex",
+      "вертекс аи",
+      "вертекс ai",
+      "google vertex ai"
+     ],
+     "s": 0.012,
+     "en": "Vertex AI"
+    },
+    {
+     "c": "Bing AI",
+     "a": [
+      "бинг аи",
+      "microsoft bing ai"
+     ],
+     "s": 0.012,
+     "en": "Bing AI"
+    },
+    {
+     "c": "Snapchat My AI",
+     "a": [
+      "my ai",
+      "май аи",
+      "snapchat miy ai",
+      "snapchat myy ai"
+     ],
+     "s": 0.006,
+     "en": "My AI"
+    },
+    {
+     "c": "AI Test Kitchen",
+     "a": [
+      "google ai test kitchen"
+     ],
+     "s": 0.0012,
+     "en": "AI Test Kitchen"
+    },
+    {
+     "c": "Craiyon AI",
+     "a": [
+      "craiyon",
+      "крайон",
+      "dall-e mini",
+      "craien ai",
+      "craien"
+     ],
+     "s": 0.004,
+     "en": "Craiyon"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "gemini",
+    "claude",
+    "midjourney",
+    "copilot",
+    "ai",
+    "ии",
+    "искусственный интеллект",
+    "kinder",
+    "artificial intelligence"
+   ],
+   "golden": {
+    "c": "Sakana AI",
+    "why": "название японской ИИ-компании, основанной в 2023 году, происходит от японского слова «рыба»: это отсылка к стае рыб, которая из простых правил складывается в единое целое"
+   },
+   "judgeHint": "Засчитывать компании и продукты, в названии которых есть AI как «искусственный интеллект» (OpenAI, Character.AI, Perplexity AI, Meta AI), с точкой или без. Название без суффикса (Mistral вместо Mistral AI) засчитывать. Компании и продукты без AI в названии (ChatGPT, Claude, Gemini, Midjourney) и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "в названии нет AI",
+    "gemini": "в названии нет AI",
+    "claude": "в названии нет AI",
+    "midjourney": "в названии нет AI",
+    "copilot": "в названии нет AI",
+    "ai": "нужно назвать конкретную компанию или продукт",
+    "ии": "нужно назвать конкретную компанию или продукт",
+    "искусственный интеллект": "нужно назвать конкретную компанию или продукт",
+    "kinder": "это не про искусственный интеллект"
+   },
+   "en": {
+    "text": "Name a company or product with \"AI\" in its name",
+    "note": "Where AI means artificial intelligence, like OpenAI",
+    "hint": "Count companies and products with AI as \"artificial intelligence\" in the name (OpenAI, Character.AI, Perplexity AI, Meta AI), with or without the dot. A name without the suffix (Mistral for Mistral AI) counts. Companies and products without AI in the name (ChatGPT, Claude, Gemini, Midjourney) and general words do not count. Russian and English names count the same.",
+    "golden": "this Japanese AI company, founded in 2023, takes its name from the Japanese word for fish, an analogy for a school of fish forming a coherent whole from simple rules",
+    "rejectWhy": {
+     "chatgpt": "the name has no AI in it",
+     "gemini": "the name has no AI in it",
+     "claude": "the name has no AI in it",
+     "midjourney": "the name has no AI in it",
+     "copilot": "the name has no AI in it",
+     "ai": "name a specific company or product",
+     "ии": "name a specific company or product",
+     "artificial intelligence": "name a specific company or product",
+     "kinder": "not about artificial intelligence"
+    }
+   }
+  },
+  {
+   "id": "i23r4",
+   "text": "Назовите источник открытых данных",
+   "note": "Портал или архив, как Kaggle или data.gov",
+   "strip": [
+    "источник данных",
+    "источник",
+    "открытые данные",
+    "портал",
+    "датасет",
+    "данные",
+    "data source",
+    "source",
+    "open data",
+    "portal",
+    "dataset",
+    "data",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Kaggle",
+     "a": [
+      "кэггл",
+      "каггл",
+      "kaggle datasets",
+      "kaggle dataset"
+     ],
+     "s": 0.22,
+     "en": "Kaggle"
+    },
+    {
+     "c": "data.gov",
+     "a": [
+      "дата гов",
+      "data gov",
+      "data.gov.us"
+     ],
+     "s": 0.022,
+     "en": "data.gov"
+    },
+    {
+     "c": "UCI Machine Learning Repository",
+     "a": [
+      "uci",
+      "uci ml",
+      "uci repository",
+      "ю си ай",
+      "uci machine learning",
+      "uci ml repository",
+      "uci machine learning repositoriy",
+      "uci machine learning repositoryy"
+     ],
+     "s": 0.0879,
+     "en": "UCI Machine Learning Repository"
+    },
+    {
+     "c": "Hugging Face Datasets",
+     "a": [
+      "hugging face",
+      "huggingface",
+      "хаггингфейс",
+      "хагинг фейс",
+      "hf datasets",
+      "huggingface datasets",
+      "хаггинг фейс"
+     ],
+     "s": 0.0513,
+     "en": "Hugging Face Datasets"
+    },
+    {
+     "c": "Google Dataset Search",
+     "a": [
+      "dataset search",
+      "гугл датасет сёрч",
+      "google datasets"
+     ],
+     "s": 0.022,
+     "en": "Google Dataset Search"
+    },
+    {
+     "c": "data.gov.uk",
+     "a": [
+      "data gov uk",
+      "датагов юк"
+     ],
+     "s": 0.00879,
+     "en": "data.gov.uk"
+    },
+    {
+     "c": "data.europa.eu",
+     "a": [
+      "europa data",
+      "european data portal",
+      "европейский портал данных"
+     ],
+     "s": 0.00586,
+     "en": "data.europa.eu"
+    },
+    {
+     "c": "Open Data Portal Moscow",
+     "a": [
+      "data.mos.ru",
+      "mos.ru data",
+      "данные москвы",
+      "портал открытых данных москвы",
+      "открытые данные москвы",
+      "data mos ru",
+      "moscow open data portal"
+     ],
+     "s": 0.011,
+     "en": "Moscow Open Data Portal"
+    },
+    {
+     "c": "Росстат",
+     "a": [
+      "rosstat",
+      "федеральная служба государственной статистики",
+      "росстат данные",
+      "rosstat data"
+     ],
+     "s": 0.00879,
+     "en": "Rosstat"
+    },
+    {
+     "c": "data.gov.ru",
+     "a": [
+      "opendata.gov.ru",
+      "портал открытых данных рф",
+      "открытые данные рф"
+     ],
+     "s": 0.00879,
+     "en": "data.gov.ru"
+    },
+    {
+     "c": "World Bank Open Data",
+     "a": [
+      "world bank",
+      "всемирный банк",
+      "data.worldbank.org",
+      "worldbank",
+      "world bank data"
+     ],
+     "s": 0.0293,
+     "en": "World Bank Open Data"
+    },
+    {
+     "c": "Eurostat",
+     "a": [
+      "евростат",
+      "eurostat database"
+     ],
+     "s": 0.0147,
+     "en": "Eurostat"
+    },
+    {
+     "c": "OECD Data",
+     "a": [
+      "oecd",
+      "оэср",
+      "data.oecd.org",
+      "oecd stat"
+     ],
+     "s": 0.00879,
+     "en": "OECD Data"
+    },
+    {
+     "c": "IMF Data",
+     "a": [
+      "imf",
+      "мвф",
+      "международный валютный фонд"
+     ],
+     "s": 0.00586,
+     "en": "IMF Data"
+    },
+    {
+     "c": "UN Data",
+     "a": [
+      "данные оон",
+      "data.un.org",
+      "ооо данные",
+      "united nations data"
+     ],
+     "s": 0.011,
+     "en": "UN Data"
+    },
+    {
+     "c": "Our World in Data",
+     "a": [
+      "owid",
+      "ourworldindata",
+      "our world in data owid",
+      "наш мир в данных"
+     ],
+     "s": 0.0147,
+     "en": "Our World in Data"
+    },
+    {
+     "c": "Wikipedia dumps",
+     "a": [
+      "wikipedia dump",
+      "дамп википедии",
+      "wikimedia dumps",
+      "wikipedia"
+     ],
+     "s": 0.0147,
+     "en": "Wikipedia dumps"
+    },
+    {
+     "c": "Wikidata",
+     "a": [
+      "викиданные",
+      "wiki data",
+      "wikidata sparql"
+     ],
+     "s": 0.00879,
+     "en": "Wikidata"
+    },
+    {
+     "c": "OpenStreetMap",
+     "a": [
+      "osm",
+      "опенстритмап",
+      "опен стрит мап",
+      "open street map",
+      "openstreetmap data"
+     ],
+     "s": 0.022,
+     "en": "OpenStreetMap"
+    },
+    {
+     "c": "GH Archive",
+     "a": [
+      "gharchive"
+     ],
+     "s": 0.000733,
+     "en": "GH Archive"
+    },
+    {
+     "c": "Common Crawl",
+     "a": [
+      "коммон кроул",
+      "common crawl corpus",
+      "commoncrawl",
+      "кроул"
+     ],
+     "s": 0.00147,
+     "en": "Common Crawl"
+    },
+    {
+     "c": "Internet Archive",
+     "a": [
+      "archive.org",
+      "веб-архив",
+      "интернет архив",
+      "wayback machine",
+      "вейбэк машин",
+      "archive org"
+     ],
+     "s": 0.022,
+     "en": "Internet Archive"
+    },
+    {
+     "c": "Zenodo",
+     "a": [
+      "зенодо",
+      "зенодо cern"
+     ],
+     "s": 0.0044,
+     "en": "Zenodo"
+    },
+    {
+     "c": "figshare",
+     "a": [
+      "фигшер",
+      "фигшар",
+      "figshare data"
+     ],
+     "s": 0.0022,
+     "en": "figshare"
+    },
+    {
+     "c": "Dryad",
+     "a": [
+      "драйад",
+      "dryad digital repository",
+      "driad"
+     ],
+     "s": 0.000733,
+     "en": "Dryad"
+    },
+    {
+     "c": "Harvard Dataverse",
+     "a": [
+      "dataverse",
+      "датаверс",
+      "гарвард датаверс"
+     ],
+     "s": 0.00183,
+     "en": "Harvard Dataverse"
+    },
+    {
+     "c": "OpenML",
+     "a": [
+      "опенмл",
+      "open ml",
+      "openml.org"
+     ],
+     "s": 0.00586,
+     "en": "OpenML"
+    },
+    {
+     "c": "Papers with Code",
+     "a": [
+      "paperswithcode",
+      "пейперс виз код",
+      "papers with code datasets"
+     ],
+     "s": 0.00586,
+     "en": "Papers with Code"
+    },
+    {
+     "c": "Awesome Public Datasets",
+     "a": [
+      "awesome datasets"
+     ],
+     "s": 0.00183,
+     "en": "Awesome Public Datasets"
+    },
+    {
+     "c": "Data World",
+     "a": [
+      "data.world",
+      "дата ворлд"
+     ],
+     "s": 0.0022,
+     "en": "data.world"
+    },
+    {
+     "c": "AWS Open Data",
+     "a": [
+      "aws open data registry",
+      "registry of open data on aws",
+      "aws public datasets",
+      "aws datasets"
+     ],
+     "s": 0.00879,
+     "en": "AWS Open Data"
+    },
+    {
+     "c": "Google BigQuery Public Datasets",
+     "a": [
+      "bigquery public datasets",
+      "bigquery",
+      "бигквери публичные датасеты",
+      "bigquery datasets",
+      "google bigqueriy public datasets",
+      "google bigqueryy public datasets"
+     ],
+     "s": 0.00879,
+     "en": "BigQuery Public Datasets"
+    },
+    {
+     "c": "Azure Open Datasets",
+     "a": [
+      "azure datasets"
+     ],
+     "s": 0.00147,
+     "en": "Azure Open Datasets"
+    },
+    {
+     "c": "NASA Open Data",
+     "a": [
+      "nasa",
+      "наса данные",
+      "data.nasa.gov",
+      "nasa data",
+      "nasa earthdata",
+      "earthdata"
+     ],
+     "s": 0.0147,
+     "en": "NASA Open Data"
+    },
+    {
+     "c": "NOAA",
+     "a": [
+      "нооа",
+      "noaa data",
+      "noaa climate data",
+      "climate data online"
+     ],
+     "s": 0.00879,
+     "en": "NOAA"
+    },
+    {
+     "c": "Copernicus",
+     "a": [
+      "коперникус",
+      "copernicus open access hub",
+      "sentinel hub",
+      "sentinel"
+     ],
+     "s": 0.00586,
+     "en": "Copernicus"
+    },
+    {
+     "c": "USGS Earth Explorer",
+     "a": [
+      "usgs",
+      "earth explorer",
+      "геологическая служба сша"
+     ],
+     "s": 0.00293,
+     "en": "USGS Earth Explorer"
+    },
+    {
+     "c": "Landsat",
+     "a": [
+      "лэндсат",
+      "ландсат"
+     ],
+     "s": 0.0022,
+     "en": "Landsat"
+    },
+    {
+     "c": "ImageNet",
+     "a": [
+      "имиджнет",
+      "имаджнет",
+      "image net",
+      "imagenet dataset"
+     ],
+     "s": 0.0293,
+     "en": "ImageNet"
+    },
+    {
+     "c": "MNIST",
+     "a": [
+      "мнист",
+      "mnist dataset"
+     ],
+     "s": 0.022,
+     "en": "MNIST"
+    },
+    {
+     "c": "CIFAR-10",
+     "a": [
+      "cifar10",
+      "сифар10",
+      "cifar",
+      "cifar-100",
+      "cifar100"
+     ],
+     "s": 0.0147,
+     "en": "CIFAR-10"
+    },
+    {
+     "c": "COCO",
+     "a": [
+      "коко",
+      "ms coco",
+      "microsoft coco",
+      "coco dataset"
+     ],
+     "s": 0.00879,
+     "en": "COCO"
+    },
+    {
+     "c": "Open Images",
+     "a": [
+      "open images dataset",
+      "openimages",
+      "google open images"
+     ],
+     "s": 0.0044,
+     "en": "Open Images"
+    },
+    {
+     "c": "LibriSpeech",
+     "a": [
+      "либриспич",
+      "libri speech"
+     ],
+     "s": 0.000879,
+     "en": "LibriSpeech"
+    },
+    {
+     "c": "Common Voice",
+     "a": [
+      "коммон войс",
+      "mozilla common voice"
+     ],
+     "s": 0.0022,
+     "en": "Common Voice"
+    },
+    {
+     "c": "Project Gutenberg",
+     "a": [
+      "гутенберг",
+      "проект гутенберг",
+      "gutenberg"
+     ],
+     "s": 0.00879,
+     "en": "Project Gutenberg"
+    },
+    {
+     "c": "Stack Exchange Data Dump",
+     "a": [
+      "stack exchange dump",
+      "stackoverflow dump",
+      "stack overflow data dump",
+      "stackexchange data"
+     ],
+     "s": 0.0022,
+     "en": "Stack Exchange Data Dump"
+    },
+    {
+     "c": "Reddit Pushshift",
+     "a": [
+      "pushshift",
+      "пушшифт",
+      "reddit dump",
+      "pushshift reddit"
+     ],
+     "s": 0.00147,
+     "en": "Pushshift"
+    },
+    {
+     "c": "Yelp Open Dataset",
+     "a": [
+      "yelp dataset",
+      "yelp",
+      "йелп",
+      "elp open dataset"
+     ],
+     "s": 0.00293,
+     "en": "Yelp Open Dataset"
+    },
+    {
+     "c": "MovieLens",
+     "a": [
+      "мувилинс",
+      "movie lens",
+      "movielens dataset"
+     ],
+     "s": 0.00879,
+     "en": "MovieLens"
+    },
+    {
+     "c": "Netflix Prize",
+     "a": [
+      "netflix prize dataset",
+      "нетфликс приз"
+     ],
+     "s": 0.0022,
+     "en": "Netflix Prize dataset"
+    },
+    {
+     "c": "IMDb Datasets",
+     "a": [
+      "imdb",
+      "имдб",
+      "imdb dataset",
+      "imdb data"
+     ],
+     "s": 0.00879,
+     "en": "IMDb Datasets"
+    },
+    {
+     "c": "Titanic",
+     "a": [
+      "титаник",
+      "titanic dataset",
+      "titanic kaggle"
+     ],
+     "s": 0.0293,
+     "en": "Titanic dataset"
+    },
+    {
+     "c": "Iris",
+     "a": [
+      "ирис",
+      "iris dataset",
+      "ирисы фишера",
+      "iris fisher",
+      "датасет iris",
+      "fisher iris"
+     ],
+     "s": 0.0293,
+     "en": "Iris dataset"
+    },
+    {
+     "c": "Boston Housing",
+     "a": [
+      "boston housing dataset",
+      "boston",
+      "бостон",
+      "bostonhousing"
+     ],
+     "s": 0.00293,
+     "en": "Boston Housing"
+    },
+    {
+     "c": "Gapminder",
+     "a": [
+      "гэпмайндер",
+      "гапмайндер"
+     ],
+     "s": 0.00733,
+     "en": "Gapminder"
+    },
+    {
+     "c": "Statista",
+     "a": [
+      "статиста"
+     ],
+     "s": 0.00293,
+     "en": "Statista"
+    },
+    {
+     "c": "Pew Research Center",
+     "a": [
+      "pew",
+      "пью",
+      "pew research"
+     ],
+     "s": 0.0022,
+     "en": "Pew Research Center"
+    },
+    {
+     "c": "Census Bureau",
+     "a": [
+      "census",
+      "перепись",
+      "us census",
+      "census.gov",
+      "us census bureau"
+     ],
+     "s": 0.00879,
+     "en": "US Census Bureau"
+    },
+    {
+     "c": "Data.gov.in",
+     "a": [
+      "data gov in"
+     ],
+     "s": 0.000879,
+     "en": "data.gov.in"
+    },
+    {
+     "c": "Open Data Canada",
+     "a": [
+      "open canada",
+      "открытые данные канады",
+      "open.canada.ca",
+      "open government canada"
+     ],
+     "s": 0.000586,
+     "en": "Open Government Canada"
+    },
+    {
+     "c": "Data.gouv.fr",
+     "a": [
+      "data gouv",
+      "data gouv fr"
+     ],
+     "s": 0.000733,
+     "en": "data.gouv.fr"
+    },
+    {
+     "c": "GovData",
+     "a": [
+      "govdata.de",
+      "govdata de",
+      "германия открытые данные"
+     ],
+     "s": 0.00044,
+     "en": "GovData"
+    },
+    {
+     "c": "Data.gov.au",
+     "a": [
+      "data gov au"
+     ],
+     "s": 0.00044,
+     "en": "data.gov.au"
+    },
+    {
+     "c": "NYC Open Data",
+     "a": [
+      "нью-йорк открытые данные",
+      "opendata.cityofnewyork.us"
+     ],
+     "s": 0.0044,
+     "en": "NYC Open Data"
+    },
+    {
+     "c": "London Datastore",
+     "a": [
+      "лондон датастор",
+      "london data store"
+     ],
+     "s": 0.000586,
+     "en": "London Datastore"
+    },
+    {
+     "c": "Центральный банк РФ",
+     "a": [
+      "cbr",
+      "банк россии данные",
+      "цб рф",
+      "цб",
+      "cbr.ru",
+      "bank of russia",
+      "tsentralny bank rf",
+      "tsentralniy bank rf",
+      "tsentralnyy bank rf"
+     ],
+     "s": 0.00293,
+     "en": "Bank of Russia"
+    },
+    {
+     "c": "Яндекс Датасеты",
+     "a": [
+      "yandex datasets",
+      "yandex dataset search",
+      "yandeks datasety",
+      "iandeks datasety",
+      "iandex datasets",
+      "yandeks datasetiy",
+      "yandeks datasetyy"
+     ],
+     "s": 0.00293,
+     "en": "Yandex Datasets"
+    },
+    {
+     "c": "Open Data Science",
+     "a": [
+      "ods",
+      "одс",
+      "ods.ai",
+      "open data science community"
+     ],
+     "s": 0.00879,
+     "en": "Open Data Science"
+    },
+    {
+     "c": "Data Hub",
+     "a": [
+      "datahub.io",
+      "датахаб",
+      "datahub"
+     ],
+     "s": 0.0022,
+     "en": "DataHub"
+    },
+    {
+     "c": "FiveThirtyEight data",
+     "a": [
+      "fivethirtyeight",
+      "538",
+      "файв тёрти эйт",
+      "five thirty eight",
+      "538 data",
+      "fivethirteight data"
+     ],
+     "s": 0.0044,
+     "en": "FiveThirtyEight data"
+    },
+    {
+     "c": "Tidy Tuesday",
+     "a": [
+      "tidytuesday",
+      "тайди тьюздей",
+      "tidiy tuesday",
+      "tidyy tuesday"
+     ],
+     "s": 0.00147,
+     "en": "TidyTuesday"
+    },
+    {
+     "c": "Google Trends",
+     "a": [
+      "гугл тренды",
+      "trends",
+      "google trends data"
+     ],
+     "s": 0.00879,
+     "en": "Google Trends"
+    },
+    {
+     "c": "Data Is Plural",
+     "a": [
+      "dataisplural"
+     ],
+     "s": 0.000586,
+     "en": "Data Is Plural"
+    },
+    {
+     "c": "CERN Open Data",
+     "a": [
+      "opendata.cern.ch",
+      "cern",
+      "церн"
+     ],
+     "s": 0.0044,
+     "en": "CERN Open Data"
+    },
+    {
+     "c": "Hubble Legacy Archive",
+     "a": [
+      "hubble",
+      "хаббл",
+      "mast",
+      "hubble data",
+      "hubble legaciy archive",
+      "hubble legacyy archive"
+     ],
+     "s": 0.000586,
+     "en": "Hubble Legacy Archive"
+    },
+    {
+     "c": "Sloan Digital Sky Survey",
+     "a": [
+      "sdss",
+      "слоан",
+      "sloan",
+      "sloan digital skiy survey",
+      "sloan digital skyy survey"
+     ],
+     "s": 0.000879,
+     "en": "Sloan Digital Sky Survey"
+    },
+    {
+     "c": "Gaia Archive",
+     "a": [
+      "gaia",
+      "гайя",
+      "esa gaia",
+      "gaia data"
+     ],
+     "s": 0.000879,
+     "en": "Gaia Archive"
+    },
+    {
+     "c": "NCBI GenBank",
+     "a": [
+      "ncbi",
+      "genbank",
+      "ген банк",
+      "геном человека",
+      "ensembl",
+      "1000 genomes"
+     ],
+     "s": 0.0022,
+     "en": "NCBI GenBank"
+    },
+    {
+     "c": "Protein Data Bank",
+     "a": [
+      "pdb",
+      "rcsb",
+      "rcsb pdb",
+      "банк белков",
+      "pdb банк"
+     ],
+     "s": 0.0022,
+     "en": "Protein Data Bank"
+    }
+   ],
+   "reject": [
+    "google",
+    "yandex",
+    "excel",
+    "csv",
+    "json",
+    "sql",
+    "открытые данные",
+    "датасет",
+    "база данных",
+    "open data",
+    "dataset",
+    "database"
+   ],
+   "golden": {
+    "c": "Common Crawl",
+    "why": "некоммерческая организация с 2007 года собирает копии интернета в открытый архив, на данных которого обучали многие языковые модели; в апреле 2023 года она захватывала 3,1 миллиарда страниц"
+   },
+   "judgeHint": "Засчитывать порталы, архивы и репозитории с открыто доступными данными любой страны и области: государственные (data.gov, Росстат), международные (World Bank, Eurostat), научные (Zenodo, CERN), платформы датасетов (Kaggle, Hugging Face), знаменитые наборы (ImageNet, MNIST, Titanic) и сводные архивы (Common Crawl, Wikipedia dumps). Форматы файлов, базы без открытого доступа, поисковики и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google": "это поисковик, а не источник открытых данных",
+    "yandex": "это поисковик, а не источник открытых данных",
+    "excel": "это программа, а не источник данных",
+    "csv": "это формат файла, а не источник данных",
+    "json": "это формат файла, а не источник данных",
+    "sql": "это язык запросов, а не источник данных",
+    "открытые данные": "нужно назвать конкретный источник",
+    "датасет": "нужно назвать конкретный источник",
+    "база данных": "нужно назвать конкретный источник"
+   },
+   "en": {
+    "text": "Name a source of open data",
+    "note": "A portal or archive, like Kaggle or data.gov",
+    "hint": "Count portals, archives and repositories with openly available data from any country and field: government (data.gov, Rosstat), international (World Bank, Eurostat), scientific (Zenodo, CERN), dataset platforms (Kaggle, Hugging Face), famous datasets (ImageNet, MNIST, Titanic) and bulk archives (Common Crawl, Wikipedia dumps). File formats, databases without open access, search engines and general words do not count. Russian and English names count the same.",
+    "golden": "a nonprofit that has crawled the web into an open archive since 2007; many language models were trained on its data, and by April 2023 it was capturing 3.1 billion webpages",
+    "rejectWhy": {
+     "google": "a search engine, not an open data source",
+     "yandex": "a search engine, not an open data source",
+     "excel": "software, not a data source",
+     "csv": "a file format, not a data source",
+     "json": "a file format, not a data source",
+     "sql": "a query language, not a data source",
+     "open data": "name a specific source",
+     "dataset": "name a specific source",
+     "database": "name a specific source"
+    }
+   }
+  },
+  {
+   "id": "i23r5",
+   "text": "Назовите систему контроля версий",
+   "note": "Как Git; любой эпохи",
+   "strip": [
+    "система",
+    "система контроля версий",
+    "vcs",
+    "контроль версий",
+    "scm",
+    "system",
+    "version control",
+    "version control system",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Git",
+     "a": [
+      "гит",
+      "git scm",
+      "гит система"
+     ],
+     "s": 0.32,
+     "en": "Git"
+    },
+    {
+     "c": "SVN",
+     "a": [
+      "subversion",
+      "сабверсия",
+      "свн",
+      "svn subversion",
+      "апач сабверсия",
+      "esvn",
+      "apache subversion"
+     ],
+     "s": 0.16,
+     "en": "SVN"
+    },
+    {
+     "c": "Mercurial",
+     "a": [
+      "меркуриал",
+      "hg",
+      "меркуриэл",
+      "ртуть",
+      "mercurial hg"
+     ],
+     "s": 0.08,
+     "en": "Mercurial"
+    },
+    {
+     "c": "CVS",
+     "a": [
+      "цвс",
+      "concurrent versions system",
+      "сиви эс"
+     ],
+     "s": 0.04,
+     "en": "CVS"
+    },
+    {
+     "c": "Perforce",
+     "a": [
+      "перфорс",
+      "perforce helix",
+      "helix core",
+      "p4",
+      "перфорс helix core"
+     ],
+     "s": 0.03,
+     "en": "Perforce"
+    },
+    {
+     "c": "Team Foundation Version Control",
+     "a": [
+      "tfvc",
+      "tfs",
+      "team foundation server",
+      "тфс",
+      "тфвс",
+      "azure devops server"
+     ],
+     "s": 0.015,
+     "en": "Team Foundation Version Control"
+    },
+    {
+     "c": "Visual SourceSafe",
+     "a": [
+      "vss",
+      "sourcesafe",
+      "source safe",
+      "визуал сорс сейф",
+      "vss microsoft"
+     ],
+     "s": 0.012,
+     "en": "Visual SourceSafe"
+    },
+    {
+     "c": "BitKeeper",
+     "a": [
+      "биткипер",
+      "bit keeper"
+     ],
+     "s": 0.008,
+     "en": "BitKeeper"
+    },
+    {
+     "c": "Bazaar",
+     "a": [
+      "базар",
+      "bzr",
+      "bazaar vcs",
+      "базар vcs"
+     ],
+     "s": 0.01,
+     "en": "Bazaar"
+    },
+    {
+     "c": "Darcs",
+     "a": [
+      "дарс",
+      "darcs vcs"
+     ],
+     "s": 0.006,
+     "en": "Darcs"
+    },
+    {
+     "c": "Fossil",
+     "a": [
+      "фоссил",
+      "fossil scm",
+      "fossil vcs"
+     ],
+     "s": 0.003,
+     "en": "Fossil"
+    },
+    {
+     "c": "Monotone",
+     "a": [
+      "монотон",
+      "monotone vcs"
+     ],
+     "s": 0.0012,
+     "en": "Monotone"
+    },
+    {
+     "c": "GNU Arch",
+     "a": [
+      "arch",
+      "tla",
+      "гну арч",
+      "tla arch"
+     ],
+     "s": 0.001,
+     "en": "GNU Arch"
+    },
+    {
+     "c": "Plastic SCM",
+     "a": [
+      "plastic",
+      "пластик scm",
+      "пластик",
+      "unity version control"
+     ],
+     "s": 0.004,
+     "en": "Plastic SCM"
+    },
+    {
+     "c": "ClearCase",
+     "a": [
+      "клиркейс",
+      "clear case",
+      "ibm clearcase",
+      "rational clearcase"
+     ],
+     "s": 0.008,
+     "en": "ClearCase"
+    },
+    {
+     "c": "RCS",
+     "a": [
+      "рцс",
+      "revision control system"
+     ],
+     "s": 0.005,
+     "en": "RCS"
+    },
+    {
+     "c": "SCCS",
+     "a": [
+      "сксс",
+      "source code control system",
+      "сикс"
+     ],
+     "s": 0.002,
+     "en": "SCCS"
+    },
+    {
+     "c": "PVCS",
+     "a": [
+      "пвкс",
+      "pvcs version manager",
+      "polytron version control system"
+     ],
+     "s": 0.002,
+     "en": "PVCS"
+    },
+    {
+     "c": "StarTeam",
+     "a": [
+      "стартим",
+      "star team",
+      "borland starteam"
+     ],
+     "s": 0.003,
+     "en": "StarTeam"
+    },
+    {
+     "c": "Synergy",
+     "a": [
+      "синерджи",
+      "ibm synergy",
+      "telelogic synergy",
+      "rational synergy",
+      "synergiy",
+      "synergyy"
+     ],
+     "s": 0.0008,
+     "en": "Synergy"
+    },
+    {
+     "c": "Rational Team Concert",
+     "a": [
+      "rtc",
+      "ibm rtc",
+      "ibm rational team concert"
+     ],
+     "s": 0.0012,
+     "en": "Rational Team Concert"
+    },
+    {
+     "c": "AccuRev",
+     "a": [
+      "аккурев",
+      "accu rev"
+     ],
+     "s": 0.001,
+     "en": "AccuRev"
+    },
+    {
+     "c": "Vault",
+     "a": [
+      "sourcegear vault",
+      "вольт",
+      "vault sourcegear"
+     ],
+     "s": 0.0012,
+     "en": "SourceGear Vault"
+    },
+    {
+     "c": "Veracity",
+     "a": [
+      "веросити",
+      "sourcegear veracity",
+      "veracitiy",
+      "veracityy"
+     ],
+     "s": 0.0006,
+     "en": "Veracity"
+    },
+    {
+     "c": "CVSNT",
+     "a": [
+      "цвснт",
+      "cvs nt"
+     ],
+     "s": 0.0012,
+     "en": "CVSNT"
+    },
+    {
+     "c": "SVK",
+     "a": [
+      "свк",
+      "svk vcs"
+     ],
+     "s": 0.0008,
+     "en": "SVK"
+    },
+    {
+     "c": "Codeville",
+     "a": [
+      "кодевиль",
+      "кодвилл"
+     ],
+     "s": 0.0006,
+     "en": "Codeville"
+    },
+    {
+     "c": "Surround SCM",
+     "a": [
+      "сурраунд",
+      "surround",
+      "seapine surround"
+     ],
+     "s": 0.0008,
+     "en": "Surround SCM"
+    },
+    {
+     "c": "Alienbrain",
+     "a": [
+      "алиенбрейн",
+      "avid alienbrain"
+     ],
+     "s": 0.0006,
+     "en": "Alienbrain"
+    },
+    {
+     "c": "Diversion",
+     "a": [
+      "диверженс",
+      "diversion vcs",
+      "diversion cloud"
+     ],
+     "s": 0.0006,
+     "en": "Diversion"
+    },
+    {
+     "c": "CA Harvest",
+     "a": [
+      "harvest scm",
+      "харвест",
+      "ca software change manager",
+      "harvest"
+     ],
+     "s": 0.0008,
+     "en": "CA Harvest"
+    },
+    {
+     "c": "MKS Integrity",
+     "a": [
+      "mks source integrity",
+      "mks",
+      "мкс интегрити",
+      "mks integritiy",
+      "mks integrityy"
+     ],
+     "s": 0.0006,
+     "en": "MKS Integrity"
+    },
+    {
+     "c": "Dimensions CM",
+     "a": [
+      "serena dimensions",
+      "dimensions",
+      "серена"
+     ],
+     "s": 0.0008,
+     "en": "Dimensions CM"
+    },
+    {
+     "c": "Vesta",
+     "a": [
+      "веста",
+      "vesta scm"
+     ],
+     "s": 0.0006,
+     "en": "Vesta"
+    },
+    {
+     "c": "Pijul",
+     "a": [
+      "пижул",
+      "пиджул"
+     ],
+     "s": 0.0015,
+     "en": "Pijul"
+    },
+    {
+     "c": "Sapling",
+     "a": [
+      "сапллинг",
+      "sapling scm",
+      "sapling vcs"
+     ],
+     "s": 0.002,
+     "en": "Sapling"
+    },
+    {
+     "c": "Jujutsu",
+     "a": [
+      "jj",
+      "джуджутсу",
+      "jujutsu vcs",
+      "jj vcs"
+     ],
+     "s": 0.0025,
+     "en": "Jujutsu"
+    },
+    {
+     "c": "Breezy",
+     "a": [
+      "breezy vcs",
+      "бризи",
+      "brz",
+      "breeziy",
+      "breezyy"
+     ],
+     "s": 0.0008,
+     "en": "Breezy"
+    },
+    {
+     "c": "Git LFS",
+     "a": [
+      "лфс",
+      "git large file storage",
+      "gitlfs"
+     ],
+     "s": 0.0012,
+     "en": "Git LFS"
+    },
+    {
+     "c": "DVC",
+     "a": [
+      "двц",
+      "data version control",
+      "dvc data"
+     ],
+     "s": 0.012,
+     "en": "DVC"
+    },
+    {
+     "c": "lakeFS",
+     "a": [
+      "лейкфс",
+      "lake fs"
+     ],
+     "s": 0.0008,
+     "en": "lakeFS"
+    },
+    {
+     "c": "Pachyderm",
+     "a": [
+      "пахидерм"
+     ],
+     "s": 0.0008,
+     "en": "Pachyderm"
+    },
+    {
+     "c": "Dolt",
+     "a": [
+      "долт",
+      "dolt db"
+     ],
+     "s": 0.0012,
+     "en": "Dolt"
+    },
+    {
+     "c": "Git-annex",
+     "a": [
+      "гит аннекс"
+     ],
+     "s": 0.0008,
+     "en": "git-annex"
+    },
+    {
+     "c": "Google Piper",
+     "a": [
+      "piper",
+      "пайпер",
+      "google piper vcs"
+     ],
+     "s": 0.0012,
+     "en": "Google Piper"
+    },
+    {
+     "c": "Git Virtual File System",
+     "a": [
+      "gvfs",
+      "vfs for git",
+      "virtfs"
+     ],
+     "s": 0.0006,
+     "en": "VFS for Git"
+    },
+    {
+     "c": "Microsoft Source Depot",
+     "a": [
+      "source depot",
+      "сорс депо"
+     ],
+     "s": 0.0006,
+     "en": "Source Depot"
+    },
+    {
+     "c": "Sun TeamWare",
+     "a": [
+      "teamware",
+      "тимвар"
+     ],
+     "s": 0.0006,
+     "en": "TeamWare"
+    },
+    {
+     "c": "Code Co-op",
+     "a": [
+      "code coop",
+      "кодкооп"
+     ],
+     "s": 0.0006,
+     "en": "Code Co-op"
+    },
+    {
+     "c": "Aegis",
+     "a": [
+      "эгис",
+      "aegis vcs"
+     ],
+     "s": 0.0006,
+     "en": "Aegis"
+    }
+   ],
+   "reject": [
+    "github",
+    "gitlab",
+    "bitbucket",
+    "docker",
+    "jira",
+    "jenkins",
+    "dropbox",
+    "vcs",
+    "система контроля версий",
+    "version control",
+    "version control system"
+   ],
+   "golden": {
+    "c": "SCCS",
+    "why": "одна из самых первых систем контроля версий: Марк Рочкинд начал её в Bell Labs в 1972 году и сначала написал на языке SNOBOL4, а в 1973 году переписал на C"
+   },
+   "judgeHint": "Засчитывать системы контроля версий любой эпохи: распределённые (Git, Mercurial), централизованные (SVN, CVS, Perforce), древние (SCCS, RCS) и для данных (DVC). Сервисы хостинга репозиториев (GitHub, GitLab, Bitbucket) и общие слова не засчитывать. Оболочки над системой (Git LFS) засчитываются отдельным ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "github": "это сервис хостинга репозиториев, а не сама система контроля версий",
+    "gitlab": "это сервис хостинга репозиториев, а не сама система контроля версий",
+    "bitbucket": "это сервис хостинга репозиториев, а не сама система контроля версий",
+    "docker": "это контейнеры, а не система контроля версий",
+    "jira": "это трекер задач, а не система контроля версий",
+    "jenkins": "это сервер сборки, а не система контроля версий",
+    "dropbox": "это облачное хранилище, а не система контроля версий",
+    "vcs": "нужно назвать конкретную систему",
+    "система контроля версий": "нужно назвать конкретную систему"
+   },
+   "en": {
+    "text": "Name a version control system",
+    "note": "Like Git; any era",
+    "hint": "Count version control systems of any era: distributed (Git, Mercurial), centralised (SVN, CVS, Perforce), ancient (SCCS, RCS) and for data (DVC). Repository hosting services (GitHub, GitLab, Bitbucket) and general words do not count. Extensions of a system (Git LFS) count as a separate answer. Russian and English names count the same.",
+    "golden": "one of the very first version control systems: Marc Rochkind began it at Bell Labs in 1972, first wrote it in SNOBOL4 and rewrote it in C in 1973",
+    "rejectWhy": {
+     "github": "a repository hosting service, not a version control system itself",
+     "gitlab": "a repository hosting service, not a version control system itself",
+     "bitbucket": "a repository hosting service, not a version control system itself",
+     "docker": "containers, not a version control system",
+     "jira": "an issue tracker, not a version control system",
+     "jenkins": "a build server, not a version control system",
+     "dropbox": "cloud storage, not a version control system",
+     "version control": "name a specific system",
+     "version control system": "name a specific system"
+    }
+   }
+  },
+  {
+   "id": "i23r6",
+   "text": "Назовите платформу онлайн-обучения",
+   "note": "Курсы или практика кода, как Coursera",
+   "strip": [
+    "платформа",
+    "курсы",
+    "платформа обучения",
+    "онлайн-обучение",
+    "онлайн школа",
+    "сайт",
+    "platform",
+    "courses",
+    "learning platform",
+    "online learning",
+    "online school",
+    "site",
+    "website",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Coursera",
+     "a": [
+      "курсера",
+      "курсэра",
+      "coursera org"
+     ],
+     "s": 0.165,
+     "en": "Coursera"
+    },
+    {
+     "c": "Udemy",
+     "a": [
+      "юдеми",
+      "удеми",
+      "юдемми",
+      "udemy courses",
+      "udemiy",
+      "udemyy"
+     ],
+     "s": 0.0934,
+     "en": "Udemy"
+    },
+    {
+     "c": "Stepik",
+     "a": [
+      "степик",
+      "stepik.org",
+      "степик орг"
+     ],
+     "s": 0.055,
+     "en": "Stepik"
+    },
+    {
+     "c": "edX",
+     "a": [
+      "эдикс",
+      "едх",
+      "edx org",
+      "edx.org"
+     ],
+     "s": 0.033,
+     "en": "edX"
+    },
+    {
+     "c": "Khan Academy",
+     "a": [
+      "академия хана",
+      "хан академи",
+      "khan",
+      "хана",
+      "han academy",
+      "khan academiy",
+      "khan academyy"
+     ],
+     "s": 0.033,
+     "en": "Khan Academy"
+    },
+    {
+     "c": "Codecademy",
+     "a": [
+      "кодакадеми",
+      "кодекадеми",
+      "code academy",
+      "кодэкэдэми",
+      "codecademiy",
+      "codecademyy"
+     ],
+     "s": 0.0275,
+     "en": "Codecademy"
+    },
+    {
+     "c": "Skillbox",
+     "a": [
+      "скиллбокс",
+      "skill box"
+     ],
+     "s": 0.022,
+     "en": "Skillbox"
+    },
+    {
+     "c": "Яндекс Практикум",
+     "a": [
+      "yandex practicum",
+      "практикум",
+      "яндекс.практикум",
+      "ya praktikum",
+      "практикум яндекс",
+      "practicum",
+      "yandex.practicum",
+      "yandeks praktikum",
+      "iandeks praktikum",
+      "iandex practicum"
+     ],
+     "s": 0.0385,
+     "en": "Yandex Practicum"
+    },
+    {
+     "c": "Нетология",
+     "a": [
+      "netology",
+      "нетология курсы",
+      "netology courses",
+      "netologiya",
+      "netologiia"
+     ],
+     "s": 0.022,
+     "en": "Netology"
+    },
+    {
+     "c": "GeekBrains",
+     "a": [
+      "гикбрейнс",
+      "гикбрэйнс",
+      "geek brains",
+      "гикбрейнз"
+     ],
+     "s": 0.0247,
+     "en": "GeekBrains"
+    },
+    {
+     "c": "Hexlet",
+     "a": [
+      "хекслет",
+      "hexlet.io"
+     ],
+     "s": 0.00659,
+     "en": "Hexlet"
+    },
+    {
+     "c": "Skyeng",
+     "a": [
+      "скайенг",
+      "скай энг",
+      "skyeng.ru",
+      "sky eng",
+      "skeng"
+     ],
+     "s": 0.00659,
+     "en": "Skyeng"
+    },
+    {
+     "c": "Duolingo",
+     "a": [
+      "дуолинго",
+      "дуолинго приложение",
+      "duo",
+      "дуо"
+     ],
+     "s": 0.0275,
+     "en": "Duolingo"
+    },
+    {
+     "c": "LeetCode",
+     "a": [
+      "литкод",
+      "leet code",
+      "леткод"
+     ],
+     "s": 0.044,
+     "en": "LeetCode"
+    },
+    {
+     "c": "HackerRank",
+     "a": [
+      "хакерранк",
+      "хакер ранк",
+      "hacker rank"
+     ],
+     "s": 0.022,
+     "en": "HackerRank"
+    },
+    {
+     "c": "Codewars",
+     "a": [
+      "кодварс",
+      "код варс",
+      "code wars"
+     ],
+     "s": 0.0165,
+     "en": "Codewars"
+    },
+    {
+     "c": "Codeforces",
+     "a": [
+      "кодфорсес",
+      "кодфорсез",
+      "код форсес",
+      "code forces"
+     ],
+     "s": 0.0137,
+     "en": "Codeforces"
+    },
+    {
+     "c": "freeCodeCamp",
+     "a": [
+      "фрикодкэмп",
+      "free code camp",
+      "фрикодкемп",
+      "fcc"
+     ],
+     "s": 0.022,
+     "en": "freeCodeCamp"
+    },
+    {
+     "c": "Pluralsight",
+     "a": [
+      "плюралсайт",
+      "плюрал сайт",
+      "plural sight"
+     ],
+     "s": 0.00824,
+     "en": "Pluralsight"
+    },
+    {
+     "c": "LinkedIn Learning",
+     "a": [
+      "linkedin",
+      "linkedin learning lynda",
+      "линкедин лёрнинг",
+      "lynda",
+      "линда",
+      "lynda.com"
+     ],
+     "s": 0.011,
+     "en": "LinkedIn Learning"
+    },
+    {
+     "c": "DataCamp",
+     "a": [
+      "датакемп",
+      "дата кэмп",
+      "data camp"
+     ],
+     "s": 0.011,
+     "en": "DataCamp"
+    },
+    {
+     "c": "Udacity",
+     "a": [
+      "юдасити",
+      "удасити",
+      "udacitiy",
+      "udacityy"
+     ],
+     "s": 0.0165,
+     "en": "Udacity"
+    },
+    {
+     "c": "Skillshare",
+     "a": [
+      "скилшер",
+      "скиллшер",
+      "skill share"
+     ],
+     "s": 0.0044,
+     "en": "Skillshare"
+    },
+    {
+     "c": "MasterClass",
+     "a": [
+      "мастеркласс",
+      "master class",
+      "мастер класс"
+     ],
+     "s": 0.0044,
+     "en": "MasterClass"
+    },
+    {
+     "c": "Brilliant",
+     "a": [
+      "бриллиант",
+      "brilliant.org",
+      "брилиант"
+     ],
+     "s": 0.0044,
+     "en": "Brilliant"
+    },
+    {
+     "c": "Treehouse",
+     "a": [
+      "трихаус",
+      "team treehouse",
+      "tree house"
+     ],
+     "s": 0.0022,
+     "en": "Treehouse"
+    },
+    {
+     "c": "Frontend Masters",
+     "a": [
+      "фронтенд мастерс"
+     ],
+     "s": 0.0022,
+     "en": "Frontend Masters"
+    },
+    {
+     "c": "Egghead",
+     "a": [
+      "эгхед",
+      "egghead.io",
+      "егхед"
+     ],
+     "s": 0.0011,
+     "en": "Egghead"
+    },
+    {
+     "c": "Laracasts",
+     "a": [
+      "ларакастс",
+      "лара каст"
+     ],
+     "s": 0.000659,
+     "en": "Laracasts"
+    },
+    {
+     "c": "Educative",
+     "a": [
+      "эдьюкатив",
+      "educative.io"
+     ],
+     "s": 0.00165,
+     "en": "Educative"
+    },
+    {
+     "c": "Exercism",
+     "a": [
+      "эксерсизм",
+      "exercism.io"
+     ],
+     "s": 0.00165,
+     "en": "Exercism"
+    },
+    {
+     "c": "Kaggle Learn",
+     "a": [
+      "kaggle courses",
+      "каггл лёрн",
+      "kaggle learn courses"
+     ],
+     "s": 0.0044,
+     "en": "Kaggle Learn"
+    },
+    {
+     "c": "fast.ai",
+     "a": [
+      "фастаи",
+      "фаст аи",
+      "fast ai"
+     ],
+     "s": 0.00659,
+     "en": "fast.ai"
+    },
+    {
+     "c": "DeepLearning.AI",
+     "a": [
+      "deeplearning ai",
+      "дипленинг эй ай"
+     ],
+     "s": 0.0044,
+     "en": "DeepLearning.AI"
+    },
+    {
+     "c": "MIT OpenCourseWare",
+     "a": [
+      "ocw",
+      "mit ocw",
+      "опенкорсвэр",
+      "mit open courseware",
+      "opencourseware"
+     ],
+     "s": 0.00659,
+     "en": "MIT OpenCourseWare"
+    },
+    {
+     "c": "Stanford Online",
+     "a": [
+      "stanford",
+      "стэнфорд",
+      "стэнфорд онлайн"
+     ],
+     "s": 0.0033,
+     "en": "Stanford Online"
+    },
+    {
+     "c": "Harvard CS50",
+     "a": [
+      "cs50",
+      "цс50",
+      "cs 50",
+      "cs50x",
+      "кс50",
+      "harvard cs50 course"
+     ],
+     "s": 0.0165,
+     "en": "CS50"
+    },
+    {
+     "c": "Open University",
+     "a": [
+      "опен юниверсити",
+      "the open university",
+      "open universitiy",
+      "open universityy"
+     ],
+     "s": 0.00165,
+     "en": "Open University"
+    },
+    {
+     "c": "FutureLearn",
+     "a": [
+      "футурлёрн",
+      "future learn"
+     ],
+     "s": 0.0033,
+     "en": "FutureLearn"
+    },
+    {
+     "c": "Alison",
+     "a": [
+      "элисон",
+      "alison.com"
+     ],
+     "s": 0.0011,
+     "en": "Alison"
+    },
+    {
+     "c": "Canvas",
+     "a": [
+      "канвас",
+      "canvas lms",
+      "instructure canvas"
+     ],
+     "s": 0.00165,
+     "en": "Canvas LMS"
+    },
+    {
+     "c": "Moodle",
+     "a": [
+      "мудл",
+      "мудль",
+      "moodle lms"
+     ],
+     "s": 0.011,
+     "en": "Moodle"
+    },
+    {
+     "c": "Blackboard",
+     "a": [
+      "блэкборд",
+      "блекборд"
+     ],
+     "s": 0.0033,
+     "en": "Blackboard"
+    },
+    {
+     "c": "Google Classroom",
+     "a": [
+      "гугл класс",
+      "google класс",
+      "гугл классрум"
+     ],
+     "s": 0.00659,
+     "en": "Google Classroom"
+    },
+    {
+     "c": "Microsoft Learn",
+     "a": [
+      "майкрософт лёрн",
+      "ms learn",
+      "microsoft learn docs"
+     ],
+     "s": 0.00659,
+     "en": "Microsoft Learn"
+    },
+    {
+     "c": "Google Cloud Skills Boost",
+     "a": [
+      "qwiklabs",
+      "квиклабс",
+      "cloud skills boost",
+      "skills boost"
+     ],
+     "s": 0.00165,
+     "en": "Google Cloud Skills Boost"
+    },
+    {
+     "c": "AWS Skill Builder",
+     "a": [
+      "skill builder",
+      "aws training",
+      "aws skillbuilder"
+     ],
+     "s": 0.0022,
+     "en": "AWS Skill Builder"
+    },
+    {
+     "c": "Cisco Networking Academy",
+     "a": [
+      "netacad",
+      "нетакад",
+      "cisco netacad",
+      "cisco academy",
+      "cisco networking academiy",
+      "cisco networking academyy"
+     ],
+     "s": 0.0044,
+     "en": "Cisco Networking Academy"
+    },
+    {
+     "c": "Oracle Academy",
+     "a": [
+      "oracle learning",
+      "oracle university",
+      "oracle academy learn",
+      "oracle academiy",
+      "oracle academyy"
+     ],
+     "s": 0.0011,
+     "en": "Oracle University"
+    },
+    {
+     "c": "Coding Dojo",
+     "a": [
+      "кодинг додзё",
+      "codingdojo"
+     ],
+     "s": 0.00044,
+     "en": "Coding Dojo"
+    },
+    {
+     "c": "Le Wagon",
+     "a": [
+      "ле вагон",
+      "lewagon"
+     ],
+     "s": 0.000659,
+     "en": "Le Wagon"
+    },
+    {
+     "c": "General Assembly",
+     "a": [
+      "дженерал ассембли",
+      "ga",
+      "general assembliy",
+      "general assemblyy"
+     ],
+     "s": 0.0022,
+     "en": "General Assembly"
+    },
+    {
+     "c": "Springboard",
+     "a": [
+      "спрингборд"
+     ],
+     "s": 0.00165,
+     "en": "Springboard"
+    },
+    {
+     "c": "Thinkful",
+     "a": [
+      "синкфул"
+     ],
+     "s": 0.000659,
+     "en": "Thinkful"
+    },
+    {
+     "c": "Lambda School",
+     "a": [
+      "bloom institute of technology",
+      "ламбда скул",
+      "bloomtech"
+     ],
+     "s": 0.000824,
+     "en": "Lambda School"
+    },
+    {
+     "c": "Hyperskill",
+     "a": [
+      "гиперскилл",
+      "hyperskill.org"
+     ],
+     "s": 0.0044,
+     "en": "Hyperskill"
+    },
+    {
+     "c": "JetBrains Academy",
+     "a": [
+      "джетбрейнс академи",
+      "jb academy",
+      "jetbrains academiy",
+      "jetbrains academyy"
+     ],
+     "s": 0.00659,
+     "en": "JetBrains Academy"
+    },
+    {
+     "c": "Sololearn",
+     "a": [
+      "соло лёрн",
+      "sololearn app",
+      "сололёрн"
+     ],
+     "s": 0.0044,
+     "en": "SoloLearn"
+    },
+    {
+     "c": "Mimo",
+     "a": [
+      "мимо",
+      "mimo app"
+     ],
+     "s": 0.00055,
+     "en": "Mimo"
+    },
+    {
+     "c": "Grasshopper",
+     "a": [
+      "граcхоппер",
+      "grasshopper google",
+      "grasshopper app"
+     ],
+     "s": 0.000659,
+     "en": "Grasshopper"
+    },
+    {
+     "c": "Code.org",
+     "a": [
+      "code org",
+      "код орг",
+      "кодорг",
+      "hour of code",
+      "час кода"
+     ],
+     "s": 0.00659,
+     "en": "Code.org"
+    },
+    {
+     "c": "Scratch",
+     "a": [
+      "скретч",
+      "scratch mit",
+      "scratch.mit.edu"
+     ],
+     "s": 0.011,
+     "en": "Scratch"
+    },
+    {
+     "c": "Tynker",
+     "a": [
+      "тинкер"
+     ],
+     "s": 0.00055,
+     "en": "Tynker"
+    },
+    {
+     "c": "Kodland",
+     "a": [
+      "кодлэнд",
+      "кодленд"
+     ],
+     "s": 0.0022,
+     "en": "Kodland"
+    },
+    {
+     "c": "Алгоритмика",
+     "a": [
+      "algorithmics",
+      "algoritmika",
+      "алгоритмика курсы"
+     ],
+     "s": 0.0022,
+     "en": "Algorithmics"
+    },
+    {
+     "c": "Учи.ру",
+     "a": [
+      "uchi.ru",
+      "учи ру",
+      "uchi ru"
+     ],
+     "s": 0.0044,
+     "en": "Uchi.ru"
+    },
+    {
+     "c": "Фоксфорд",
+     "a": [
+      "foxford",
+      "фокс форд",
+      "foxford.ru",
+      "foksford"
+     ],
+     "s": 0.0033,
+     "en": "Foxford"
+    },
+    {
+     "c": "Универсариум",
+     "a": [
+      "universarium",
+      "универсариум.орг"
+     ],
+     "s": 0.0011,
+     "en": "Universarium"
+    },
+    {
+     "c": "Открытое образование",
+     "a": [
+      "openedu",
+      "openedu.ru",
+      "национальная платформа открытого образования",
+      "нпоо",
+      "otkrytoye obrazovaniye",
+      "otkrytoe obrazovanie"
+     ],
+     "s": 0.00659,
+     "en": "OpenEdu"
+    },
+    {
+     "c": "Лекториум",
+     "a": [
+      "lektorium",
+      "лекториум.тв",
+      "lektorium.tv"
+     ],
+     "s": 0.0011,
+     "en": "Lektorium"
+    },
+    {
+     "c": "ИНТУИТ",
+     "a": [
+      "intuit",
+      "интуит.ру",
+      "intuit.ru"
+     ],
+     "s": 0.00659,
+     "en": "INTUIT"
+    },
+    {
+     "c": "Тинькофф Образование",
+     "a": [
+      "tinkoff education",
+      "t-bank education",
+      "т-образование",
+      "tbank education",
+      "t-education",
+      "tinkoff obrazovaniye",
+      "tinkoff obrazovanie"
+     ],
+     "s": 0.0022,
+     "en": "T-Education"
+    },
+    {
+     "c": "Skillfactory",
+     "a": [
+      "skill factory",
+      "скилфактори",
+      "скиллфэктори",
+      "skillfactoriy",
+      "skillfactoryy"
+     ],
+     "s": 0.00659,
+     "en": "SkillFactory"
+    },
+    {
+     "c": "Eduson",
+     "a": [
+      "эдусон"
+     ],
+     "s": 0.0011,
+     "en": "Eduson"
+    },
+    {
+     "c": "Otus",
+     "a": [
+      "отус"
+     ],
+     "s": 0.00659,
+     "en": "Otus"
+    },
+    {
+     "c": "Rebrain",
+     "a": [
+      "ребрейн"
+     ],
+     "s": 0.00055,
+     "en": "Rebrain"
+    },
+    {
+     "c": "SkyPro",
+     "a": [
+      "скайпро",
+      "sky pro"
+     ],
+     "s": 0.0022,
+     "en": "SkyPro"
+    },
+    {
+     "c": "Kata Academy",
+     "a": [
+      "ката академия",
+      "kata",
+      "kata academiy",
+      "kata academyy"
+     ],
+     "s": 0.000659,
+     "en": "Kata Academy"
+    },
+    {
+     "c": "Академия Яндекса",
+     "a": [
+      "yandex academy",
+      "школа анализа данных",
+      "шад",
+      "яндекс академия",
+      "yandex school of data analysis",
+      "shad",
+      "akademiya yandeksa",
+      "akademiia iandeksa",
+      "iandex academy"
+     ],
+     "s": 0.00659,
+     "en": "Yandex Academy"
+    },
+    {
+     "c": "Школа 21",
+     "a": [
+      "school 21",
+      "school21",
+      "shkola 21"
+     ],
+     "s": 0.0022,
+     "en": "School 21"
+    },
+    {
+     "c": "Tproger",
+     "a": [
+      "тпрогер",
+      "тип прогер"
+     ],
+     "s": 0.00165,
+     "en": "Tproger"
+    },
+    {
+     "c": "Хабр Карьера",
+     "a": [
+      "habr career",
+      "хабр курсы",
+      "habr courses",
+      "khabr karyera",
+      "habr karera"
+     ],
+     "s": 0.00165,
+     "en": "Habr Career"
+    },
+    {
+     "c": "Mail.ru Technoatom",
+     "a": [
+      "technoatom",
+      "технотрек",
+      "технопарк",
+      "technopark"
+     ],
+     "s": 0.000659,
+     "en": "Technoatom"
+    },
+    {
+     "c": "PLATO",
+     "a": [
+      "плато",
+      "plato iv",
+      "plato система",
+      "plato iv educational"
+     ],
+     "s": 0.00044,
+     "en": "PLATO"
+    }
+   ],
+   "reject": [
+    "youtube",
+    "ютуб",
+    "wikipedia",
+    "stack overflow",
+    "github",
+    "chatgpt",
+    "университет",
+    "курсы",
+    "платформа",
+    "university",
+    "courses",
+    "platform"
+   ],
+   "golden": {
+    "c": "PLATO",
+    "why": "система обучения через компьютер, которая с 1960 года работала на машине ILLIAC I в Университете Иллинойса и считается первой универсальной системой компьютерного обучения"
+   },
+   "judgeHint": "Засчитывать платформы онлайн-обучения любой страны и эпохи: курсы (Coursera, Udemy, Stepik), практика кода (LeetCode, Codewars), школы (Skillbox, Яндекс Практикум), университетские (MIT OpenCourseWare, CS50), учебные системы (Moodle) и ранние (PLATO). Видеохостинги, энциклопедии, сайты вопросов и ответов и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "youtube": "это видеохостинг, а не платформа обучения",
+    "ютуб": "это видеохостинг, а не платформа обучения",
+    "wikipedia": "это энциклопедия, а не платформа обучения",
+    "stack overflow": "это сайт вопросов и ответов, а не платформа обучения",
+    "github": "это хостинг кода, а не платформа обучения",
+    "chatgpt": "это чат-бот, а не платформа обучения",
+    "университет": "нужно назвать конкретную платформу",
+    "курсы": "нужно назвать конкретную платформу",
+    "платформа": "нужно назвать конкретную платформу"
+   },
+   "en": {
+    "text": "Name an online learning platform",
+    "note": "Courses or coding practice, like Coursera",
+    "hint": "Count online learning platforms of any country and era: courses (Coursera, Udemy, Stepik), coding practice (LeetCode, Codewars), schools (Skillbox, Yandex Practicum), university (MIT OpenCourseWare, CS50), learning systems (Moodle) and early ones (PLATO). Video hosts, encyclopedias, Q&A sites and general words do not count. Russian and English names count the same.",
+    "golden": "a computer-based teaching system that ran on the ILLIAC I at the University of Illinois starting in 1960; it was the first generalized computer-assisted instruction system",
+    "rejectWhy": {
+     "youtube": "a video host, not a learning platform",
+     "ютуб": "a video host, not a learning platform",
+     "wikipedia": "an encyclopedia, not a learning platform",
+     "stack overflow": "a Q&A site, not a learning platform",
+     "github": "code hosting, not a learning platform",
+     "chatgpt": "a chatbot, not a learning platform",
+     "university": "name a specific platform",
+     "courses": "name a specific platform",
+     "platform": "name a specific platform"
+    }
+   }
+  },
+  {
+   "id": "i23r7",
+   "text": "Назовите слово или название, в котором есть «кибер» (cyber)",
+   "note": "Как cybersecurity; по-английски или по-русски",
+   "strip": [
+    "слово",
+    "название",
+    "слово с кибер",
+    "кибер",
+    "word",
+    "name",
+    "word with cyber",
+    "cyber",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Cybersecurity",
+     "a": [
+      "кибербезопасность",
+      "кибер безопасность",
+      "cyber security",
+      "киберсекьюрити",
+      "информационная безопасность",
+      "cybersecuritiy",
+      "cybersecurityy"
+     ],
+     "s": 0.271,
+     "en": "Cybersecurity"
+    },
+    {
+     "c": "Cyberpunk",
+     "a": [
+      "киберпанк",
+      "cyberpunk 2077",
+      "cyber punk",
+      "киберпанк 2077"
+     ],
+     "s": 0.181,
+     "en": "Cyberpunk"
+    },
+    {
+     "c": "Cyberspace",
+     "a": [
+      "киберпространство",
+      "кибер пространство",
+      "cyber space"
+     ],
+     "s": 0.0632,
+     "en": "Cyberspace"
+    },
+    {
+     "c": "Cyborg",
+     "a": [
+      "киборг",
+      "cyborgs",
+      "киборги"
+     ],
+     "s": 0.0632,
+     "en": "Cyborg"
+    },
+    {
+     "c": "Cybertruck",
+     "a": [
+      "кибертрак",
+      "tesla cybertruck",
+      "тесла кибертрак",
+      "cyber truck"
+     ],
+     "s": 0.0542,
+     "en": "Cybertruck"
+    },
+    {
+     "c": "Cyberbullying",
+     "a": [
+      "кибербуллинг",
+      "кибер буллинг",
+      "cyber bullying",
+      "кибертравля"
+     ],
+     "s": 0.0226,
+     "en": "Cyberbullying"
+    },
+    {
+     "c": "Cybercrime",
+     "a": [
+      "киберпреступность",
+      "киберпреступление",
+      "cyber crime"
+     ],
+     "s": 0.0226,
+     "en": "Cybercrime"
+    },
+    {
+     "c": "Cyberattack",
+     "a": [
+      "кибератака",
+      "кибер атака",
+      "cyber attack",
+      "кибератаки"
+     ],
+     "s": 0.0271,
+     "en": "Cyberattack"
+    },
+    {
+     "c": "Cybersport",
+     "a": [
+      "киберспорт",
+      "кибер спорт",
+      "esports",
+      "cybersports",
+      "cyber sport"
+     ],
+     "s": 0.0316,
+     "en": "Cybersport"
+    },
+    {
+     "c": "Cybernetics",
+     "a": [
+      "кибернетика",
+      "cybernetic",
+      "кибернетический",
+      "винер"
+     ],
+     "s": 0.0271,
+     "en": "Cybernetics"
+    },
+    {
+     "c": "Cyberdyne Systems",
+     "a": [
+      "киберданн",
+      "скайнет компания",
+      "cyberdyne",
+      "киберданн системс",
+      "cyberdyne systems terminator"
+     ],
+     "s": 0.0271,
+     "en": "Cyberdyne Systems"
+    },
+    {
+     "c": "Cyber Monday",
+     "a": [
+      "кибер понедельник",
+      "киберпонедельник",
+      "cybermonday"
+     ],
+     "s": 0.0108,
+     "en": "Cyber Monday"
+    },
+    {
+     "c": "Cyberman",
+     "a": [
+      "киберчеловек",
+      "киберман",
+      "cybermen",
+      "кибермены",
+      "доктор кто киберлюди"
+     ],
+     "s": 0.00723,
+     "en": "Cyberman"
+    },
+    {
+     "c": "Cyberwar",
+     "a": [
+      "кибервойна",
+      "кибер война",
+      "cyber war",
+      "cyberwarfare",
+      "кибервойны"
+     ],
+     "s": 0.0108,
+     "en": "Cyberwarfare"
+    },
+    {
+     "c": "Cyberlocker",
+     "a": [
+      "киберлокер"
+     ],
+     "s": 0.000723,
+     "en": "Cyberlocker"
+    },
+    {
+     "c": "Cybercafe",
+     "a": [
+      "интернет-кафе",
+      "киберкафе",
+      "cyber cafe",
+      "кибер кафе",
+      "cybercafé"
+     ],
+     "s": 0.00542,
+     "en": "Cybercafe"
+    },
+    {
+     "c": "Cybersex",
+     "a": [
+      "кибер секс",
+      "киберсекс",
+      "cyber sex"
+     ],
+     "s": 0.00361,
+     "en": "Cybersex"
+    },
+    {
+     "c": "Cyberterrorism",
+     "a": [
+      "кибертерроризм",
+      "кибертеррорист",
+      "cyber terrorism",
+      "кибер терроризм"
+     ],
+     "s": 0.00723,
+     "en": "Cyberterrorism"
+    },
+    {
+     "c": "Cyberlaw",
+     "a": [
+      "киберправо",
+      "кибер право",
+      "cyber law"
+     ],
+     "s": 0.00271,
+     "en": "Cyberlaw"
+    },
+    {
+     "c": "Cyberstalking",
+     "a": [
+      "киберсталкинг",
+      "кибер сталкинг",
+      "cyber stalking"
+     ],
+     "s": 0.00271,
+     "en": "Cyberstalking"
+    },
+    {
+     "c": "Cyberculture",
+     "a": [
+      "киберкультура",
+      "кибер культура",
+      "cyber culture"
+     ],
+     "s": 0.00361,
+     "en": "Cyberculture"
+    },
+    {
+     "c": "Cybersquatting",
+     "a": [
+      "киберсквоттинг",
+      "кибер сквоттинг",
+      "cyber squatting"
+     ],
+     "s": 0.00271,
+     "en": "Cybersquatting"
+    },
+    {
+     "c": "CyberGhost",
+     "a": [
+      "киберхост",
+      "киберго́ст",
+      "киберго́ст vpn",
+      "cyber ghost"
+     ],
+     "s": 0.00361,
+     "en": "CyberGhost"
+    },
+    {
+     "c": "Cyberduck",
+     "a": [
+      "кибердак",
+      "cyber duck"
+     ],
+     "s": 0.00361,
+     "en": "Cyberduck"
+    },
+    {
+     "c": "CyberPower",
+     "a": [
+      "киберпауэр",
+      "cyber power",
+      "cyberpower pc",
+      "cyberpowerpc"
+     ],
+     "s": 0.00361,
+     "en": "CyberPower"
+    },
+    {
+     "c": "Cyber Knife",
+     "a": [
+      "кибернож",
+      "cyberknife",
+      "кибер нож"
+     ],
+     "s": 0.00271,
+     "en": "CyberKnife"
+    },
+    {
+     "c": "Cyberia",
+     "a": [
+      "киберия",
+      "cyberia game",
+      "кибериа",
+      "cyberia lair",
+      "cyberia playstation"
+     ],
+     "s": 0.00181,
+     "en": "Cyberia"
+    },
+    {
+     "c": "Cyberpatrol",
+     "a": [
+      "киберпатруль",
+      "cyber patrol",
+      "кибер патруль"
+     ],
+     "s": 0.000903,
+     "en": "Cyber Patrol"
+    },
+    {
+     "c": "Cyber Sleuth",
+     "a": [
+      "digimon cyber sleuth",
+      "cyber sleuth digimon"
+     ],
+     "s": 0.000723,
+     "en": "Digimon Cyber Sleuth"
+    },
+    {
+     "c": "Cybertron",
+     "a": [
+      "кибертрон",
+      "cyber tron",
+      "cybertron transformers"
+     ],
+     "s": 0.00361,
+     "en": "Cybertron"
+    },
+    {
+     "c": "Cyberlink",
+     "a": [
+      "киберлинк",
+      "cyber link",
+      "powerdvd",
+      "cyberlink powerdvd"
+     ],
+     "s": 0.00361,
+     "en": "CyberLink"
+    },
+    {
+     "c": "CyberArk",
+     "a": [
+      "кибераркс",
+      "cyber ark",
+      "cyberark pam"
+     ],
+     "s": 0.00271,
+     "en": "CyberArk"
+    },
+    {
+     "c": "Cyberoam",
+     "a": [
+      "кибероам"
+     ],
+     "s": 0.000542,
+     "en": "Cyberoam"
+    },
+    {
+     "c": "Cyberdog",
+     "a": [
+      "киберпёс",
+      "cyber dog"
+     ],
+     "s": 0.000903,
+     "en": "Cyberdog"
+    },
+    {
+     "c": "Cyberiad",
+     "a": [
+      "киберияда",
+      "кибериада",
+      "cyberiad lem",
+      "the cyberiad"
+     ],
+     "s": 0.00181,
+     "en": "The Cyberiad"
+    },
+    {
+     "c": "Cyberdemon",
+     "a": [
+      "кибердемон",
+      "cyber demon",
+      "doom cyberdemon"
+     ],
+     "s": 0.00226,
+     "en": "Cyberdemon"
+    },
+    {
+     "c": "CyberLife",
+     "a": [
+      "киберлайф",
+      "cyber life",
+      "cyberlife detroit"
+     ],
+     "s": 0.00108,
+     "en": "CyberLife"
+    },
+    {
+     "c": "CyberConnect2",
+     "a": [
+      "киберконнект",
+      "cyberconnect"
+     ],
+     "s": 0.000723,
+     "en": "CyberConnect2"
+    },
+    {
+     "c": "Cyberbully",
+     "a": [
+      "кибербулли",
+      "cyber bully",
+      "cyberbulliy",
+      "cyberbullyy"
+     ],
+     "s": 0.000903,
+     "en": "Cyberbully"
+    },
+    {
+     "c": "Cybercriminal",
+     "a": [
+      "киберпреступник",
+      "кибер преступник",
+      "cyber criminal",
+      "киберпреступники"
+     ],
+     "s": 0.0108,
+     "en": "Cybercriminal"
+    },
+    {
+     "c": "Cyber-physical system",
+     "a": [
+      "киберфизическая система",
+      "cps",
+      "киберфизические системы",
+      "киберфизический"
+     ],
+     "s": 0.0108,
+     "en": "Cyber-physical system"
+    },
+    {
+     "c": "Cyber Resilience Act",
+     "a": [
+      "cra",
+      "закон о киберустойчивости",
+      "cyber resilience act eu"
+     ],
+     "s": 0.000723,
+     "en": "Cyber Resilience Act"
+    },
+    {
+     "c": "Cyber Essentials",
+     "a": [
+      "cyber essentials uk",
+      "кибер эссенциалс"
+     ],
+     "s": 0.000542,
+     "en": "Cyber Essentials"
+    },
+    {
+     "c": "CyberSource",
+     "a": [
+      "киберсорс",
+      "cyber source"
+     ],
+     "s": 0.000723,
+     "en": "CyberSource"
+    },
+    {
+     "c": "Cyber Command",
+     "a": [
+      "киберкомандование",
+      "us cyber command",
+      "uscybercom",
+      "cybercom"
+     ],
+     "s": 0.00226,
+     "en": "Cyber Command"
+    },
+    {
+     "c": "Cyberspace Administration",
+     "a": [
+      "cac",
+      "киберадминистрация",
+      "cyberspace administration of china"
+     ],
+     "s": 0.000542,
+     "en": "Cyberspace Administration of China"
+    },
+    {
+     "c": "Cyberfeminism",
+     "a": [
+      "киберфеминизм",
+      "cyber feminism"
+     ],
+     "s": 0.000723,
+     "en": "Cyberfeminism"
+    },
+    {
+     "c": "Cybersyn",
+     "a": [
+      "киберсин",
+      "кибер син",
+      "cybersyn project",
+      "проект киберсин"
+     ],
+     "s": 0.000723,
+     "en": "Cybersyn"
+    },
+    {
+     "c": "Cybertext",
+     "a": [
+      "киберлитература",
+      "кибертекст",
+      "cyber text"
+     ],
+     "s": 0.000723,
+     "en": "Cybertext"
+    },
+    {
+     "c": "Cybergoth",
+     "a": [
+      "киберготы",
+      "киберготика",
+      "cyber goth"
+     ],
+     "s": 0.00108,
+     "en": "Cybergoth"
+    },
+    {
+     "c": "Cyber threat intelligence",
+     "a": [
+      "cti",
+      "киберразведка",
+      "киберугрозы",
+      "cyber threat",
+      "cyber threats",
+      "угрозы кибербезопасности"
+     ],
+     "s": 0.00723,
+     "en": "Cyber threat intelligence"
+    },
+    {
+     "c": "Cyber range",
+     "a": [
+      "киберполигон",
+      "кибер полигон"
+     ],
+     "s": 0.00108,
+     "en": "Cyber range"
+    },
+    {
+     "c": "Cyber kill chain",
+     "a": [
+      "cyber kill chain lockheed",
+      "киберубийственная цепочка",
+      "kill chain"
+     ],
+     "s": 0.00135,
+     "en": "Cyber kill chain"
+    },
+    {
+     "c": "Cyber insurance",
+     "a": [
+      "киберстрахование",
+      "кибер страхование",
+      "cyber risk insurance"
+     ],
+     "s": 0.00271,
+     "en": "Cyber insurance"
+    },
+    {
+     "c": "Cyberbunker",
+     "a": [
+      "кибербункер",
+      "cyber bunker"
+     ],
+     "s": 0.000723,
+     "en": "CyberBunker"
+    },
+    {
+     "c": "Кибердружина",
+     "a": [
+      "кибердружинники",
+      "народная кибердружина",
+      "cyber militia",
+      "cyber druzhina",
+      "kiberdruzhina"
+     ],
+     "s": 0.00135,
+     "en": "Cyber militia"
+    },
+    {
+     "c": "Киберполиция",
+     "a": [
+      "кибер полиция",
+      "cyber police",
+      "cyberpolice",
+      "киберполиция украины",
+      "kiberpolitsiya",
+      "kiberpolitsiia"
+     ],
+     "s": 0.00271,
+     "en": "Cyber police"
+    }
+   ],
+   "reject": [
+    "cyber",
+    "кибер",
+    "hacker",
+    "хакер",
+    "internet",
+    "robot",
+    "termination",
+    "cyber prefix",
+    "hack",
+    "интернет"
+   ],
+   "golden": {
+    "c": "Cybersyn",
+    "why": "чилийский проект 1971 до 1973 годов при президенте Сальвадоре Альенде: компьютерная сеть для управления экономикой страны, главным архитектором которой был британский учёный Стаффорд Бир"
+   },
+   "judgeHint": "Засчитывать слова, термины, названия компаний, продуктов, игр и персонажей, в которых есть «cyber» или «кибер» (cybersecurity, Cyberpunk, Cybertruck, Cyborg, Киберспорт). Слово «киборг» засчитывать, хотя оно сокращено от cybernetic organism. Одна приставка без слова, слова без «cyber» и «кибер» и общие слова не засчитывать. Одно слово по-русски и по-английски считается одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "cyber": "нужно слово или название целиком, а не одна приставка",
+    "кибер": "нужно слово или название целиком, а не одна приставка",
+    "hacker": "в слове нет «кибер»",
+    "хакер": "в слове нет «кибер»",
+    "internet": "в слове нет «кибер»",
+    "robot": "в слове нет «кибер»",
+    "termination": "в слове нет «кибер»"
+   },
+   "en": {
+    "text": "Name a word or name that contains \"cyber\"",
+    "note": "Like cybersecurity; English or Russian",
+    "hint": "Count words, terms, names of companies, products, games and characters that contain \"cyber\" or \"кибер\" (cybersecurity, Cyberpunk, Cybertruck, Cyborg, Киберспорт). Cyborg counts although it is a shortening of cybernetic organism. The prefix alone, words without cyber and general words do not count. One word in Russian and English is one answer. Russian and English names count the same.",
+    "golden": "a Chilean project from 1971 to 1973 under President Salvador Allende: a computer network to manage the national economy, whose principal architect was the British scientist Stafford Beer",
+    "rejectWhy": {
+     "кибер": "a whole word or name is needed, not the prefix alone",
+     "cyber prefix": "a whole word or name is needed, not the prefix alone",
+     "хакер": "the word does not contain cyber",
+     "hack": "the word does not contain cyber",
+     "интернет": "the word does not contain cyber",
+     "robot": "the word does not contain cyber",
+     "termination": "the word does not contain cyber"
+    }
+   }
+  }
+ ],
+ "common": []
+}

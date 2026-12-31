@@ -1,0 +1,3949 @@
+{
+ "day": 28,
+ "rare": [
+  {
+   "id": "i28r1",
+   "text": "Назовите европейскую IT-компанию",
+   "note": "Со штаб-квартирой в Европе, как SAP или Spotify",
+   "strip": [
+    "компания",
+    "европейская компания",
+    "it компания",
+    "европа",
+    "company",
+    "european company",
+    "it company",
+    "europe",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "SAP",
+     "a": [
+      "сап",
+      "sap se"
+     ],
+     "s": 0.179,
+     "en": "SAP"
+    },
+    {
+     "c": "Spotify",
+     "a": [
+      "спотифай",
+      "спотик",
+      "spotifiy",
+      "spotifyy"
+     ],
+     "s": 0.13,
+     "en": "Spotify"
+    },
+    {
+     "c": "Nokia",
+     "a": [
+      "нокиа"
+     ],
+     "s": 0.0487,
+     "en": "Nokia"
+    },
+    {
+     "c": "JetBrains",
+     "a": [
+      "джетбрейнс",
+      "джет брейнс",
+      "jet brains"
+     ],
+     "s": 0.0406,
+     "en": "JetBrains"
+    },
+    {
+     "c": "Kaspersky",
+     "a": [
+      "касперский",
+      "лаборатория касперского",
+      "kaspersky lab",
+      "kasperskiy",
+      "kasperskyy"
+     ],
+     "s": 0.0406,
+     "en": "Kaspersky"
+    },
+    {
+     "c": "Ericsson",
+     "a": [
+      "эрикссон",
+      "эриксон"
+     ],
+     "s": 0.0325,
+     "en": "Ericsson"
+    },
+    {
+     "c": "ASML",
+     "a": [
+      "асмл"
+     ],
+     "s": 0.0325,
+     "en": "ASML"
+    },
+    {
+     "c": "Yandex",
+     "a": [
+      "яндекс",
+      "iandex"
+     ],
+     "s": 0.0325,
+     "en": "Yandex"
+    },
+    {
+     "c": "Siemens",
+     "a": [
+      "сименс"
+     ],
+     "s": 0.0243,
+     "en": "Siemens"
+    },
+    {
+     "c": "Arm",
+     "a": [
+      "arm holdings",
+      "арм"
+     ],
+     "s": 0.0243,
+     "en": "Arm"
+    },
+    {
+     "c": "Philips",
+     "a": [
+      "филипс"
+     ],
+     "s": 0.0162,
+     "en": "Philips"
+    },
+    {
+     "c": "Revolut",
+     "a": [
+      "револют",
+      "ревoлют"
+     ],
+     "s": 0.0162,
+     "en": "Revolut"
+    },
+    {
+     "c": "Booking.com",
+     "a": [
+      "букинг",
+      "booking",
+      "букинг ком"
+     ],
+     "s": 0.0162,
+     "en": "Booking.com"
+    },
+    {
+     "c": "Ubisoft",
+     "a": [
+      "юбисофт",
+      "убисофт"
+     ],
+     "s": 0.0162,
+     "en": "Ubisoft"
+    },
+    {
+     "c": "Avast",
+     "a": [
+      "аваст"
+     ],
+     "s": 0.0162,
+     "en": "Avast"
+    },
+    {
+     "c": "VK",
+     "a": [
+      "вк",
+      "вконтакте",
+      "mail.ru group",
+      "vk company",
+      "мейл ру",
+      "mail.ru",
+      "vkontakte"
+     ],
+     "s": 0.0162,
+     "en": "VK"
+    },
+    {
+     "c": "Klarna",
+     "a": [
+      "кларна"
+     ],
+     "s": 0.0122,
+     "en": "Klarna"
+    },
+    {
+     "c": "Proton",
+     "a": [
+      "proton ag",
+      "protonmail",
+      "proton mail",
+      "протон"
+     ],
+     "s": 0.0122,
+     "en": "Proton"
+    },
+    {
+     "c": "CD Projekt",
+     "a": [
+      "cd projekt red",
+      "сд проект",
+      "сд проект ред"
+     ],
+     "s": 0.0122,
+     "en": "CD Projekt"
+    },
+    {
+     "c": "Mistral AI",
+     "a": [
+      "mistral",
+      "мистраль"
+     ],
+     "s": 0.00974,
+     "en": "Mistral AI"
+    },
+    {
+     "c": "DeepMind",
+     "a": [
+      "дипмайнд",
+      "дип майнд",
+      "google deepmind"
+     ],
+     "s": 0.00811,
+     "en": "DeepMind"
+    },
+    {
+     "c": "Infineon",
+     "a": [
+      "инфинеон"
+     ],
+     "s": 0.00811,
+     "en": "Infineon"
+    },
+    {
+     "c": "Dassault Systemes",
+     "a": [
+      "dassault systèmes",
+      "дассо системс",
+      "дассо",
+      "dassault"
+     ],
+     "s": 0.00811,
+     "en": "Dassault Systemes"
+    },
+    {
+     "c": "Capgemini",
+     "a": [
+      "капджемини"
+     ],
+     "s": 0.00811,
+     "en": "Capgemini"
+    },
+    {
+     "c": "Adyen",
+     "a": [
+      "адьен",
+      "адиен",
+      "aden"
+     ],
+     "s": 0.00811,
+     "en": "Adyen"
+    },
+    {
+     "c": "1C",
+     "a": [
+      "1с"
+     ],
+     "s": 0.00811,
+     "en": "1C"
+    },
+    {
+     "c": "ESET",
+     "a": [
+      "эсет"
+     ],
+     "s": 0.00811,
+     "en": "ESET"
+    },
+    {
+     "c": "Vodafone",
+     "a": [
+      "водафон"
+     ],
+     "s": 0.00649,
+     "en": "Vodafone"
+    },
+    {
+     "c": "Deutsche Telekom",
+     "a": [
+      "дойче телеком",
+      "t-mobile germany"
+     ],
+     "s": 0.00649,
+     "en": "Deutsche Telekom"
+    },
+    {
+     "c": "Wise",
+     "a": [
+      "transferwise",
+      "трансфер вайз",
+      "вайз"
+     ],
+     "s": 0.00649,
+     "en": "Wise"
+    },
+    {
+     "c": "Zalando",
+     "a": [
+      "заландо"
+     ],
+     "s": 0.00649,
+     "en": "Zalando"
+    },
+    {
+     "c": "Bolt",
+     "a": [
+      "болт"
+     ],
+     "s": 0.00649,
+     "en": "Bolt"
+    },
+    {
+     "c": "Hetzner",
+     "a": [
+      "хетцнер",
+      "хецнер"
+     ],
+     "s": 0.00649,
+     "en": "Hetzner"
+    },
+    {
+     "c": "Bitdefender",
+     "a": [
+      "битдефендер"
+     ],
+     "s": 0.00649,
+     "en": "Bitdefender"
+    },
+    {
+     "c": "Orange",
+     "a": [
+      "оранж"
+     ],
+     "s": 0.00487,
+     "en": "Orange"
+    },
+    {
+     "c": "OVHcloud",
+     "a": [
+      "ovh",
+      "овх"
+     ],
+     "s": 0.00487,
+     "en": "OVHcloud"
+    },
+    {
+     "c": "Atos",
+     "a": [
+      "атос"
+     ],
+     "s": 0.00487,
+     "en": "Atos"
+    },
+    {
+     "c": "NXP",
+     "a": [
+      "nxp semiconductors"
+     ],
+     "s": 0.00487,
+     "en": "NXP"
+    },
+    {
+     "c": "Rovio",
+     "a": [
+      "ровио"
+     ],
+     "s": 0.00487,
+     "en": "Rovio"
+    },
+    {
+     "c": "Supercell",
+     "a": [
+      "суперселл"
+     ],
+     "s": 0.00406,
+     "en": "Supercell"
+    },
+    {
+     "c": "STMicroelectronics",
+     "a": [
+      "stmicro",
+      "st micro",
+      "ст микроэлектроникс"
+     ],
+     "s": 0.00406,
+     "en": "STMicroelectronics"
+    },
+    {
+     "c": "Sage",
+     "a": [
+      "sage group"
+     ],
+     "s": 0.00325,
+     "en": "Sage"
+    },
+    {
+     "c": "DeepL",
+     "a": [
+      "дипл",
+      "дип эл"
+     ],
+     "s": 0.00325,
+     "en": "DeepL"
+    },
+    {
+     "c": "N26",
+     "a": [
+      "н26"
+     ],
+     "s": 0.00325,
+     "en": "N26"
+    },
+    {
+     "c": "Deezer",
+     "a": [
+      "дизер"
+     ],
+     "s": 0.00325,
+     "en": "Deezer"
+    },
+    {
+     "c": "Criteo",
+     "a": [
+      "критео"
+     ],
+     "s": 0.00325,
+     "en": "Criteo"
+    },
+    {
+     "c": "Elastic",
+     "a": [
+      "elasticsearch company",
+      "elastic nv"
+     ],
+     "s": 0.00325,
+     "en": "Elastic"
+    },
+    {
+     "c": "Acronis",
+     "a": [
+      "акронис"
+     ],
+     "s": 0.00325,
+     "en": "Acronis"
+    },
+    {
+     "c": "Raspberry Pi",
+     "a": [
+      "raspberry pi ltd",
+      "распберри пай",
+      "малина",
+      "raspberriy pi",
+      "raspberryy pi"
+     ],
+     "s": 0.00243,
+     "en": "Raspberry Pi"
+    },
+    {
+     "c": "Allegro",
+     "a": [
+      "аллегро"
+     ],
+     "s": 0.00243,
+     "en": "Allegro"
+    },
+    {
+     "c": "Playtech",
+     "a": [
+      "плейтек"
+     ],
+     "s": 0.00243,
+     "en": "Playtech"
+    },
+    {
+     "c": "Telia",
+     "a": [
+      "телия"
+     ],
+     "s": 0.00243,
+     "en": "Telia"
+    },
+    {
+     "c": "Vinted",
+     "a": [
+      "винтед"
+     ],
+     "s": 0.00243,
+     "en": "Vinted"
+    },
+    {
+     "c": "Glovo",
+     "a": [
+      "глово"
+     ],
+     "s": 0.00243,
+     "en": "Glovo"
+    },
+    {
+     "c": "Sophos",
+     "a": [
+      "софос"
+     ],
+     "s": 0.00243,
+     "en": "Sophos"
+    },
+    {
+     "c": "Delivery Hero",
+     "a": [
+      "делливери хиро",
+      "deliveriy hero",
+      "deliveryy hero"
+     ],
+     "s": 0.00243,
+     "en": "Delivery Hero"
+    },
+    {
+     "c": "Olivetti",
+     "a": [
+      "оливетти"
+     ],
+     "s": 0.00243,
+     "en": "Olivetti"
+    },
+    {
+     "c": "Mojang",
+     "a": [
+      "моджанг"
+     ],
+     "s": 0.00243,
+     "en": "Mojang"
+    },
+    {
+     "c": "Graphcore",
+     "a": [
+      "графкор"
+     ],
+     "s": 0.00162,
+     "en": "Graphcore"
+    },
+    {
+     "c": "Celonis",
+     "a": [
+      "целонис"
+     ],
+     "s": 0.00162,
+     "en": "Celonis"
+    },
+    {
+     "c": "Arduino",
+     "a": [
+      "ардуино"
+     ],
+     "s": 0.00162,
+     "en": "Arduino"
+    },
+    {
+     "c": "Acorn Computers",
+     "a": [
+      "acorn",
+      "акорн"
+     ],
+     "s": 0.00162,
+     "en": "Acorn Computers"
+    },
+    {
+     "c": "Software AG",
+     "a": [
+      "софтвер аг"
+     ],
+     "s": 0.00162,
+     "en": "Software AG"
+    },
+    {
+     "c": "Mollie",
+     "a": [
+      "молли"
+     ],
+     "s": 0.00162,
+     "en": "Mollie"
+    },
+    {
+     "c": "Scaleway",
+     "a": [
+      "скейлвей"
+     ],
+     "s": 0.00162,
+     "en": "Scaleway"
+    },
+    {
+     "c": "Just Eat",
+     "a": [
+      "джаст ит"
+     ],
+     "s": 0.00162,
+     "en": "Just Eat"
+    },
+    {
+     "c": "Opera",
+     "a": [
+      "opera software",
+      "опера",
+      "браузер опера"
+     ],
+     "s": 0.000974,
+     "en": "Opera"
+    },
+    {
+     "c": "Nordic Semiconductor",
+     "a": [
+      "nordic",
+      "нордик семикондактор"
+     ],
+     "s": 0.000811,
+     "en": "Nordic Semiconductor"
+    },
+    {
+     "c": "Qt Company",
+     "a": [
+      "trolltech",
+      "троллтек",
+      "qt group",
+      "qt companiy",
+      "qt companyy"
+     ],
+     "s": 0.000811,
+     "en": "Qt Company"
+    },
+    {
+     "c": "Psion",
+     "a": [
+      "псион"
+     ],
+     "s": 0.000811,
+     "en": "Psion"
+    },
+    {
+     "c": "Nixdorf",
+     "a": [
+      "никсдорф",
+      "nixdorf computer"
+     ],
+     "s": 0.000811,
+     "en": "Nixdorf"
+    },
+    {
+     "c": "Temenos",
+     "a": [
+      "теменос"
+     ],
+     "s": 0.000811,
+     "en": "Temenos"
+    },
+    {
+     "c": "Typeform",
+     "a": [
+      "тайпформ"
+     ],
+     "s": 0.000811,
+     "en": "Typeform"
+    },
+    {
+     "c": "Darktrace",
+     "a": [
+      "даркtrace",
+      "даркtрейс"
+     ],
+     "s": 0.000811,
+     "en": "Darktrace"
+    },
+    {
+     "c": "Mullvad",
+     "a": [
+      "муллвад"
+     ],
+     "s": 0.000811,
+     "en": "Mullvad"
+    }
+   ],
+   "reject": [
+    "google",
+    "microsoft",
+    "apple",
+    "samsung",
+    "amazon",
+    "ibm"
+   ],
+   "golden": {
+    "c": "Opera",
+    "why": "над браузером Opera Йон фон Тетцхнер и Гейр Иварсёй начали работать в 1994 году в Telenor, а в 1995 году основали Opera Software AS"
+   },
+   "judgeHint": "Засчитывать IT-компании со штаб-квартирой в Европе (включая Россию, Украину и Турцию, но не США и Азию): SAP, Spotify, Nokia, JetBrains, Kaspersky, Yandex, Revolut, Mistral AI, Opera и другие. Компания под полным и коротким названием (Dassault Systemes и Dassault) считается одним ответом. Компании со штаб-квартирой в США (Google, Microsoft) и Азии (Samsung) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google": "штаб-квартира Google в США, а не в Европе",
+    "microsoft": "штаб-квартира Microsoft в США, а не в Европе",
+    "apple": "штаб-квартира Apple в США, а не в Европе",
+    "samsung": "штаб-квартира Samsung в Южной Корее, а не в Европе",
+    "amazon": "штаб-квартира Amazon в США, а не в Европе",
+    "ibm": "штаб-квартира IBM в США, а не в Европе"
+   },
+   "en": {
+    "text": "Name a European tech company",
+    "note": "Headquartered in Europe, like SAP or Spotify",
+    "hint": "Count IT companies headquartered in Europe (including Russia, Ukraine and Turkey, but not the USA or Asia): SAP, Spotify, Nokia, JetBrains, Kaspersky, Yandex, Revolut, Mistral AI, Opera and others. A company under its full and short name (Dassault Systemes and Dassault) is one answer. Companies headquartered in the USA (Google, Microsoft) or Asia (Samsung) do not count. Russian and English names count the same.",
+    "golden": "Jon Stephenson von Tetzchner and Geir Ivarsoy started developing the Opera browser at Telenor in 1994, and founded Opera Software AS in 1995",
+    "rejectWhy": {
+     "google": "Google is headquartered in the USA, not in Europe",
+     "microsoft": "Microsoft is headquartered in the USA, not in Europe",
+     "apple": "Apple is headquartered in the USA, not in Europe",
+     "samsung": "Samsung is headquartered in South Korea, not in Europe",
+     "amazon": "Amazon is headquartered in the USA, not in Europe",
+     "ibm": "IBM is headquartered in the USA, not in Europe"
+    }
+   }
+  },
+  {
+   "id": "i28r2",
+   "text": "Назовите IT-компанию, названную в честь человека",
+   "note": "Как Dell или Tesla",
+   "strip": [
+    "компания",
+    "it компания",
+    "фамилия",
+    "человек",
+    "company",
+    "it company",
+    "surname",
+    "person",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Dell",
+     "a": [
+      "делл",
+      "dell technologies",
+      "dell computer"
+     ],
+     "s": 0.28,
+     "en": "Dell"
+    },
+    {
+     "c": "Tesla",
+     "a": [
+      "тесла",
+      "tesla motors"
+     ],
+     "s": 0.24,
+     "en": "Tesla"
+    },
+    {
+     "c": "HP",
+     "a": [
+      "hp inc",
+      "hewlett-packard",
+      "хьюлетт паккард",
+      "эйчпи",
+      "hewlett packard enterprise",
+      "hpe"
+     ],
+     "s": 0.12,
+     "en": "HP"
+    },
+    {
+     "c": "Siemens",
+     "a": [
+      "сименс"
+     ],
+     "s": 0.03,
+     "en": "Siemens"
+    },
+    {
+     "c": "Ericsson",
+     "a": [
+      "эрикссон",
+      "эриксон"
+     ],
+     "s": 0.02,
+     "en": "Ericsson"
+    },
+    {
+     "c": "Kaspersky",
+     "a": [
+      "касперский",
+      "лаборатория касперского",
+      "kaspersky lab",
+      "kasperskiy",
+      "kasperskyy"
+     ],
+     "s": 0.06,
+     "en": "Kaspersky"
+    },
+    {
+     "c": "Philips",
+     "a": [
+      "филипс"
+     ],
+     "s": 0.01,
+     "en": "Philips"
+    },
+    {
+     "c": "Bosch",
+     "a": [
+      "бош"
+     ],
+     "s": 0.01,
+     "en": "Bosch"
+    },
+    {
+     "c": "Bell Labs",
+     "a": [
+      "bell laboratories",
+      "белл лабс",
+      "лаборатории белла",
+      "bell"
+     ],
+     "s": 0.01,
+     "en": "Bell Labs"
+    },
+    {
+     "c": "Dolby",
+     "a": [
+      "долби",
+      "dolby laboratories",
+      "dolbiy",
+      "dolbyy"
+     ],
+     "s": 0.008,
+     "en": "Dolby"
+    },
+    {
+     "c": "Bose",
+     "a": [
+      "боз",
+      "боуз"
+     ],
+     "s": 0.008,
+     "en": "Bose"
+    },
+    {
+     "c": "Bloomberg",
+     "a": [
+      "блумберг"
+     ],
+     "s": 0.006,
+     "en": "Bloomberg"
+    },
+    {
+     "c": "Casio",
+     "a": [
+      "касио"
+     ],
+     "s": 0.006,
+     "en": "Casio"
+    },
+    {
+     "c": "Garmin",
+     "a": [
+      "гармин"
+     ],
+     "s": 0.005,
+     "en": "Garmin"
+    },
+    {
+     "c": "Yamaha",
+     "a": [
+      "ямаха",
+      "iamaha"
+     ],
+     "s": 0.004,
+     "en": "Yamaha"
+    },
+    {
+     "c": "Zeiss",
+     "a": [
+      "цейс",
+      "carl zeiss",
+      "карл цейс"
+     ],
+     "s": 0.004,
+     "en": "Zeiss"
+    },
+    {
+     "c": "Wang Laboratories",
+     "a": [
+      "wang",
+      "ванг"
+     ],
+     "s": 0.004,
+     "en": "Wang Laboratories"
+    },
+    {
+     "c": "Wolfram Research",
+     "a": [
+      "wolfram",
+      "вольфрам",
+      "wolfram alpha"
+     ],
+     "s": 0.004,
+     "en": "Wolfram Research"
+    },
+    {
+     "c": "Cray",
+     "a": [
+      "крей",
+      "cray research"
+     ],
+     "s": 0.004,
+     "en": "Cray"
+    },
+    {
+     "c": "Marconi",
+     "a": [
+      "маркони"
+     ],
+     "s": 0.004,
+     "en": "Marconi"
+    },
+    {
+     "c": "Edison",
+     "a": [
+      "эдисон",
+      "edison electric"
+     ],
+     "s": 0.003,
+     "en": "Edison"
+    },
+    {
+     "c": "Sennheiser",
+     "a": [
+      "зенхайзер"
+     ],
+     "s": 0.003,
+     "en": "Sennheiser"
+    },
+    {
+     "c": "Westinghouse",
+     "a": [
+      "вестингауз"
+     ],
+     "s": 0.003,
+     "en": "Westinghouse"
+    },
+    {
+     "c": "Harman Kardon",
+     "a": [
+      "harman",
+      "харман кардон"
+     ],
+     "s": 0.003,
+     "en": "Harman Kardon"
+    },
+    {
+     "c": "Honeywell",
+     "a": [
+      "хонивелл"
+     ],
+     "s": 0.003,
+     "en": "Honeywell"
+    },
+    {
+     "c": "Dassault",
+     "a": [
+      "dassault systemes",
+      "dassault systèmes",
+      "дассо"
+     ],
+     "s": 0.003,
+     "en": "Dassault"
+    },
+    {
+     "c": "Sinclair Research",
+     "a": [
+      "sinclair",
+      "синклер",
+      "sinclair radionics"
+     ],
+     "s": 0.003,
+     "en": "Sinclair Research"
+    },
+    {
+     "c": "Tandy",
+     "a": [
+      "тэнди",
+      "tandiy",
+      "tandyy"
+     ],
+     "s": 0.002,
+     "en": "Tandy"
+    },
+    {
+     "c": "Olivetti",
+     "a": [
+      "оливетти"
+     ],
+     "s": 0.002,
+     "en": "Olivetti"
+    },
+    {
+     "c": "Burroughs",
+     "a": [
+      "берроуз",
+      "burroughs corporation"
+     ],
+     "s": 0.002,
+     "en": "Burroughs"
+    },
+    {
+     "c": "Amdahl",
+     "a": [
+      "амдал"
+     ],
+     "s": 0.002,
+     "en": "Amdahl"
+    },
+    {
+     "c": "Moog",
+     "a": [
+      "муг"
+     ],
+     "s": 0.002,
+     "en": "Moog"
+    },
+    {
+     "c": "Remington",
+     "a": [
+      "ремингтон",
+      "remington rand"
+     ],
+     "s": 0.002,
+     "en": "Remington"
+    },
+    {
+     "c": "Schneider Electric",
+     "a": [
+      "schneider",
+      "шнайдер электрик",
+      "шнайдер"
+     ],
+     "s": 0.002,
+     "en": "Schneider Electric"
+    },
+    {
+     "c": "Rockwell",
+     "a": [
+      "рокуэлл",
+      "rockwell automation"
+     ],
+     "s": 0.002,
+     "en": "Rockwell"
+    },
+    {
+     "c": "Fairchild Semiconductor",
+     "a": [
+      "fairchild",
+      "фэйрчайлд",
+      "фейрчайлд"
+     ],
+     "s": 0.0012,
+     "en": "Fairchild Semiconductor"
+    },
+    {
+     "c": "Osborne Computer",
+     "a": [
+      "osborne",
+      "осборн"
+     ],
+     "s": 0.001,
+     "en": "Osborne Computer"
+    },
+    {
+     "c": "Bull",
+     "a": [
+      "groupe bull",
+      "bull sas",
+      "компани бюль"
+     ],
+     "s": 0.001,
+     "en": "Bull"
+    },
+    {
+     "c": "Zuse KG",
+     "a": [
+      "zuse",
+      "цузе"
+     ],
+     "s": 0.001,
+     "en": "Zuse KG"
+    },
+    {
+     "c": "Nixdorf",
+     "a": [
+      "никсдорф"
+     ],
+     "s": 0.001,
+     "en": "Nixdorf"
+    },
+    {
+     "c": "Hasselblad",
+     "a": [
+      "хассельблад"
+     ],
+     "s": 0.001,
+     "en": "Hasselblad"
+    },
+    {
+     "c": "Hollerith",
+     "a": [
+      "tabulating machine company",
+      "холлерит"
+     ],
+     "s": 0.0005,
+     "en": "Hollerith"
+    },
+    {
+     "c": "Underwood",
+     "a": [
+      "андервуд"
+     ],
+     "s": 0.0005,
+     "en": "Underwood"
+    },
+    {
+     "c": "Leica",
+     "a": [
+      "лейка",
+      "leitz"
+     ],
+     "s": 0.002,
+     "en": "Leica"
+    },
+    {
+     "c": "Dyson",
+     "a": [
+      "дайсон"
+     ],
+     "s": 0.004,
+     "en": "Dyson"
+    }
+   ],
+   "reject": [
+    "microsoft",
+    "apple",
+    "google",
+    "amazon",
+    "sony",
+    "oracle"
+   ],
+   "golden": {
+    "c": "Fairchild Semiconductor",
+    "why": "Fairchild Semiconductor создала компания Fairchild Camera and Instrument Шермана Фэйрчайлда как полупроводниковое подразделение для «предательской восьмёрки»"
+   },
+   "judgeHint": "Засчитывать IT- и технологические компании, названные в честь человека: Dell (Майкл Делл), Tesla (Никола Тесла), HP (Хьюлетт и Паккард), Siemens, Ericsson, Kaspersky, Fairchild и другие. Название компании с и без добавки (Dell и Dell Technologies, HP и Hewlett-Packard) считается одним ответом. Компании, названные не в честь человека (Apple, Google, Microsoft), не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "microsoft": "название не от имени человека",
+    "apple": "название не от имени человека",
+    "google": "название не от имени человека (это искажённое googol)",
+    "amazon": "название не от имени человека",
+    "sony": "название не от имени человека",
+    "oracle": "название не от имени человека"
+   },
+   "en": {
+    "text": "Name a tech company named after a person",
+    "note": "Like Dell or Tesla",
+    "hint": "Count IT and technology companies named after a person: Dell (Michael Dell), Tesla (Nikola Tesla), HP (Hewlett and Packard), Siemens, Ericsson, Kaspersky, Fairchild and others. A company name with or without a suffix (Dell and Dell Technologies, HP and Hewlett-Packard) is one answer. Companies not named after a person (Apple, Google, Microsoft) do not count. Russian and English names count the same.",
+    "golden": "Fairchild Semiconductor was created by Sherman Fairchild's Fairchild Camera and Instrument as a semiconductor division for the traitorous eight",
+    "rejectWhy": {
+     "microsoft": "the name is not from a person",
+     "apple": "the name is not from a person",
+     "google": "the name is not from a person (it is a variation of googol)",
+     "amazon": "the name is not from a person",
+     "sony": "the name is not from a person",
+     "oracle": "the name is not from a person"
+    }
+   }
+  },
+  {
+   "id": "i28r3",
+   "text": "Назовите способ сделать ИИ-модель меньше или быстрее",
+   "note": "Как квантизация",
+   "strip": [
+    "способ",
+    "метод",
+    "техника",
+    "оптимизация",
+    "сжатие модели",
+    "way",
+    "method",
+    "technique",
+    "optimization",
+    "optimisation",
+    "model compression",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Quantization",
+     "a": [
+      "квантизация",
+      "квантование",
+      "int8",
+      "int4",
+      "int8 квантизация",
+      "quantisation",
+      "квантизация модели",
+      "квантование модели",
+      "int8 quantization"
+     ],
+     "s": 0.34,
+     "en": "Quantization"
+    },
+    {
+     "c": "Pruning",
+     "a": [
+      "прунинг",
+      "прореживание",
+      "обрезка",
+      "отсечение",
+      "обрезка весов",
+      "прунинг модели",
+      "пруннинг"
+     ],
+     "s": 0.17,
+     "en": "Pruning"
+    },
+    {
+     "c": "Knowledge distillation",
+     "a": [
+      "дистилляция",
+      "дистилляция знаний",
+      "distillation",
+      "model distillation",
+      "дистилляция модели",
+      "дистиллирование"
+     ],
+     "s": 0.16,
+     "en": "Knowledge distillation"
+    },
+    {
+     "c": "Mixed precision",
+     "a": [
+      "смешанная точность",
+      "fp16",
+      "fp16 обучение",
+      "half precision",
+      "bf16",
+      "bfloat16",
+      "половинная точность"
+     ],
+     "s": 0.02,
+     "en": "Mixed precision"
+    },
+    {
+     "c": "Flash Attention",
+     "a": [
+      "flashattention",
+      "фласт аттеншн",
+      "флеш аттеншн"
+     ],
+     "s": 0.015,
+     "en": "Flash Attention"
+    },
+    {
+     "c": "KV cache",
+     "a": [
+      "kv кэш",
+      "кэш ключей и значений",
+      "kv кеш",
+      "key value cache"
+     ],
+     "s": 0.012,
+     "en": "KV cache"
+    },
+    {
+     "c": "Mixture of experts",
+     "a": [
+      "moe",
+      "смесь экспертов",
+      "миксчер оф экспертс"
+     ],
+     "s": 0.012,
+     "en": "Mixture of experts"
+    },
+    {
+     "c": "ONNX",
+     "a": [
+      "onnx runtime",
+      "onnx конвертация",
+      "onnxruntime"
+     ],
+     "s": 0.01,
+     "en": "ONNX"
+    },
+    {
+     "c": "TensorRT",
+     "a": [
+      "тензор рт",
+      "tensor rt"
+     ],
+     "s": 0.01,
+     "en": "TensorRT"
+    },
+    {
+     "c": "Post-training quantization",
+     "a": [
+      "ptq",
+      "посттренировочное квантование"
+     ],
+     "s": 0.01,
+     "en": "Post-training quantization"
+    },
+    {
+     "c": "Sparsity",
+     "a": [
+      "разреженность",
+      "sparse model",
+      "разреженные модели",
+      "разреживание",
+      "sparsitiy",
+      "sparsityy"
+     ],
+     "s": 0.01,
+     "en": "Sparsity"
+    },
+    {
+     "c": "Speculative decoding",
+     "a": [
+      "спекулятивное декодирование",
+      "speculative sampling"
+     ],
+     "s": 0.008,
+     "en": "Speculative decoding"
+    },
+    {
+     "c": "Low-rank factorization",
+     "a": [
+      "low rank",
+      "низкоранговое разложение",
+      "low-rank decomposition",
+      "matrix factorization",
+      "факторизация матриц",
+      "разложение по рангу"
+     ],
+     "s": 0.008,
+     "en": "Low-rank factorization"
+    },
+    {
+     "c": "Batching",
+     "a": [
+      "батчинг",
+      "пакетная обработка",
+      "батчевая обработка"
+     ],
+     "s": 0.008,
+     "en": "Batching"
+    },
+    {
+     "c": "Caching",
+     "a": [
+      "кэширование",
+      "кеширование",
+      "кэш",
+      "cache"
+     ],
+     "s": 0.006,
+     "en": "Caching"
+    },
+    {
+     "c": "GPTQ",
+     "a": [
+      "gptq квантизация"
+     ],
+     "s": 0.006,
+     "en": "GPTQ"
+    },
+    {
+     "c": "Quantization-aware training",
+     "a": [
+      "qat",
+      "обучение с учётом квантования"
+     ],
+     "s": 0.006,
+     "en": "Quantization-aware training"
+    },
+    {
+     "c": "Weight sharing",
+     "a": [
+      "разделение весов",
+      "shared weights",
+      "parameter sharing"
+     ],
+     "s": 0.006,
+     "en": "Weight sharing"
+    },
+    {
+     "c": "Operator fusion",
+     "a": [
+      "kernel fusion",
+      "слияние операторов",
+      "layer fusion",
+      "fused kernels",
+      "fusion",
+      "слияние слоёв"
+     ],
+     "s": 0.005,
+     "en": "Operator fusion"
+    },
+    {
+     "c": "AWQ",
+     "a": [
+      "activation-aware weight quantization",
+      "awq квантизация"
+     ],
+     "s": 0.004,
+     "en": "AWQ"
+    },
+    {
+     "c": "GGUF",
+     "a": [
+      "gguf формат",
+      "gguf квантизация",
+      "ggml",
+      "gguf format"
+     ],
+     "s": 0.004,
+     "en": "GGUF"
+    },
+    {
+     "c": "Neural architecture search",
+     "a": [
+      "nas",
+      "поиск архитектуры",
+      "поиск нейросетевых архитектур"
+     ],
+     "s": 0.004,
+     "en": "Neural architecture search"
+    },
+    {
+     "c": "Lottery ticket hypothesis",
+     "a": [
+      "гипотеза лотерейного билета",
+      "lottery ticket",
+      "lotteriy ticket hypothesis",
+      "lotteryy ticket hypothesis"
+     ],
+     "s": 0.004,
+     "en": "Lottery ticket hypothesis"
+    },
+    {
+     "c": "Structured pruning",
+     "a": [
+      "структурированный прунинг",
+      "структурная обрезка"
+     ],
+     "s": 0.004,
+     "en": "Structured pruning"
+    },
+    {
+     "c": "Tensor decomposition",
+     "a": [
+      "тензорное разложение",
+      "tensor factorization",
+      "tucker decomposition",
+      "cp decomposition"
+     ],
+     "s": 0.004,
+     "en": "Tensor decomposition"
+    },
+    {
+     "c": "Dynamic quantization",
+     "a": [
+      "динамическое квантование"
+     ],
+     "s": 0.004,
+     "en": "Dynamic quantization"
+    },
+    {
+     "c": "Sparse attention",
+     "a": [
+      "разреженное внимание",
+      "sparse attention mechanism"
+     ],
+     "s": 0.004,
+     "en": "Sparse attention"
+    },
+    {
+     "c": "Unstructured pruning",
+     "a": [
+      "неструктурированный прунинг"
+     ],
+     "s": 0.003,
+     "en": "Unstructured pruning"
+    },
+    {
+     "c": "Continuous batching",
+     "a": [
+      "непрерывный батчинг",
+      "in-flight batching",
+      "continuous batch"
+     ],
+     "s": 0.002,
+     "en": "Continuous batching"
+    },
+    {
+     "c": "Gradient checkpointing",
+     "a": [
+      "чекпоинтинг градиентов",
+      "activation checkpointing",
+      "чекпоинтинг активаций"
+     ],
+     "s": 0.002,
+     "en": "Gradient checkpointing"
+    },
+    {
+     "c": "Early exit",
+     "a": [
+      "ранний выход",
+      "early exiting",
+      "earliy exit",
+      "earlyy exit"
+     ],
+     "s": 0.002,
+     "en": "Early exit"
+    },
+    {
+     "c": "Offloading",
+     "a": [
+      "выгрузка на cpu",
+      "cpu offload",
+      "offload"
+     ],
+     "s": 0.002,
+     "en": "Offloading"
+    },
+    {
+     "c": "Prompt caching",
+     "a": [
+      "кэширование промптов",
+      "prefix caching",
+      "кэширование префикса"
+     ],
+     "s": 0.002,
+     "en": "Prompt caching"
+    },
+    {
+     "c": "Binarization",
+     "a": [
+      "бинаризация",
+      "binary neural network",
+      "бинарные сети",
+      "binary weights"
+     ],
+     "s": 0.002,
+     "en": "Binarization"
+    },
+    {
+     "c": "Magnitude pruning",
+     "a": [
+      "прунинг по величине",
+      "обрезка по величине"
+     ],
+     "s": 0.002,
+     "en": "Magnitude pruning"
+    },
+    {
+     "c": "PagedAttention",
+     "a": [
+      "paged attention",
+      "vllm paged attention"
+     ],
+     "s": 0.0015,
+     "en": "PagedAttention"
+    },
+    {
+     "c": "Grouped-query attention",
+     "a": [
+      "gqa",
+      "групповое внимание запросов",
+      "grouped-queriy attention",
+      "grouped-queryy attention"
+     ],
+     "s": 0.0012,
+     "en": "Grouped-query attention"
+    },
+    {
+     "c": "Optimal Brain Damage",
+     "a": [
+      "obd",
+      "оптимальное повреждение мозга"
+     ],
+     "s": 0.0012,
+     "en": "Optimal Brain Damage"
+    },
+    {
+     "c": "Huffman coding of weights",
+     "a": [
+      "huffman",
+      "deep compression",
+      "кодирование хаффмана"
+     ],
+     "s": 0.0012,
+     "en": "Huffman coding of weights"
+    },
+    {
+     "c": "Ternary weights",
+     "a": [
+      "тернарные веса",
+      "ternary quantization",
+      "троичные веса",
+      "ternariy weights",
+      "ternaryy weights"
+     ],
+     "s": 0.0012,
+     "en": "Ternary weights"
+    },
+    {
+     "c": "SmoothQuant",
+     "a": [
+      "smooth quant"
+     ],
+     "s": 0.0012,
+     "en": "SmoothQuant"
+    },
+    {
+     "c": "Multi-query attention",
+     "a": [
+      "mqa",
+      "multi-queriy attention",
+      "multi-queryy attention"
+     ],
+     "s": 0.001,
+     "en": "Multi-query attention"
+    },
+    {
+     "c": "Weight clustering",
+     "a": [
+      "кластеризация весов",
+      "weight sharing clustering"
+     ],
+     "s": 0.001,
+     "en": "Weight clustering"
+    },
+    {
+     "c": "Sliding window attention",
+     "a": [
+      "оконное внимание",
+      "window attention"
+     ],
+     "s": 0.0008,
+     "en": "Sliding window attention"
+    },
+    {
+     "c": "Linear attention",
+     "a": [
+      "линейное внимание"
+     ],
+     "s": 0.0008,
+     "en": "Linear attention"
+    },
+    {
+     "c": "Hashing trick",
+     "a": [
+      "hashednets",
+      "hashing weights"
+     ],
+     "s": 0.0008,
+     "en": "Hashing trick"
+    },
+    {
+     "c": "Optimal Brain Surgeon",
+     "a": [
+      "obs",
+      "оптимальный хирург мозга"
+     ],
+     "s": 0.0006,
+     "en": "Optimal Brain Surgeon"
+    }
+   ],
+   "reject": [
+    "lora",
+    "fine tuning",
+    "дообучение",
+    "больше gpu",
+    "transfer learning",
+    "prompt engineering",
+    "more gpus"
+   ],
+   "golden": {
+    "c": "Optimal Brain Damage",
+    "why": "метод Optimal Brain Damage появился в 1980-х и прореживает нейросеть, оценивая важность каждого веса по диагонали матрицы Гессе функции потерь"
+   },
+   "judgeHint": "Засчитывать способы сделать готовую ИИ-модель меньше, быстрее или экономнее при работе: квантизация, прунинг, дистилляция, смешанная точность, KV-кэш, Flash Attention, спекулятивное декодирование, смесь экспертов и редкие (Optimal Brain Damage, GPTQ, AWQ). Одно и то же под разными названиями (прунинг и обрезка, квантизация и int8) считается одним ответом. Дообучение (LoRA, fine-tuning), перенос обучения, покупка железа и работа с промптами не засчитываются. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "lora": "LoRA это способ дообучения, а не способ сделать готовую модель меньше или быстрее",
+    "fine tuning": "дообучение не делает модель меньше или быстрее",
+    "дообучение": "дообучение не делает модель меньше или быстрее",
+    "больше gpu": "это покупка железа, а не метод для самой модели",
+    "transfer learning": "перенос обучения не делает модель меньше или быстрее",
+    "prompt engineering": "это работа с запросами, а не со скоростью модели"
+   },
+   "en": {
+    "text": "Name a technique for making AI models smaller or faster",
+    "note": "Like quantization",
+    "hint": "Count ways to make a finished AI model smaller, faster or cheaper to run: quantization, pruning, distillation, mixed precision, KV cache, Flash Attention, speculative decoding, mixture of experts and rare ones (Optimal Brain Damage, GPTQ, AWQ). The same method under different names (pruning and trimming, quantization and int8) is one answer. Fine-tuning (LoRA), transfer learning, buying hardware and prompt work do not count. Russian and English names count the same.",
+    "golden": "Optimal Brain Damage, introduced in the 1980s, prunes a neural network by scoring the importance of each weight with the diagonal of the Hessian matrix of the loss function",
+    "rejectWhy": {
+     "lora": "LoRA is a fine-tuning method, not a way to make a finished model smaller or faster",
+     "fine tuning": "fine-tuning does not make a model smaller or faster",
+     "fine-tuning": "fine-tuning does not make a model smaller or faster",
+     "more gpus": "buying hardware, not a method for the model itself",
+     "transfer learning": "transfer learning does not make a model smaller or faster",
+     "prompt engineering": "it works on prompts, not on model speed"
+    }
+   }
+  },
+  {
+   "id": "i28r4",
+   "text": "Назовите MLOps-инструмент",
+   "note": "Для трекинга, деплоя или мониторинга моделей, как MLflow",
+   "strip": [
+    "инструмент",
+    "mlops",
+    "платформа",
+    "сервис",
+    "tool",
+    "platform",
+    "service",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "MLflow",
+     "a": [
+      "ml flow",
+      "млфлоу",
+      "эмэлфлоу"
+     ],
+     "s": 0.3,
+     "en": "MLflow"
+    },
+    {
+     "c": "Kubeflow",
+     "a": [
+      "кубфлоу",
+      "kubeflow pipelines",
+      "kfp"
+     ],
+     "s": 0.12,
+     "en": "Kubeflow"
+    },
+    {
+     "c": "Weights & Biases",
+     "a": [
+      "wandb",
+      "w&b",
+      "weights and biases",
+      "вандб",
+      "веитс энд байасес"
+     ],
+     "s": 0.08,
+     "en": "Weights & Biases"
+    },
+    {
+     "c": "SageMaker",
+     "a": [
+      "amazon sagemaker",
+      "aws sagemaker",
+      "сагемейкер"
+     ],
+     "s": 0.04,
+     "en": "SageMaker"
+    },
+    {
+     "c": "Airflow",
+     "a": [
+      "apache airflow",
+      "эйрфлоу",
+      "эирфлоу"
+     ],
+     "s": 0.04,
+     "en": "Airflow"
+    },
+    {
+     "c": "TensorBoard",
+     "a": [
+      "тензорборд",
+      "tensor board"
+     ],
+     "s": 0.03,
+     "en": "TensorBoard"
+    },
+    {
+     "c": "Vertex AI",
+     "a": [
+      "vertex",
+      "вертекс ai",
+      "google vertex"
+     ],
+     "s": 0.02,
+     "en": "Vertex AI"
+    },
+    {
+     "c": "Neptune",
+     "a": [
+      "neptune.ai",
+      "нептун"
+     ],
+     "s": 0.015,
+     "en": "Neptune"
+    },
+    {
+     "c": "Azure ML",
+     "a": [
+      "azure machine learning",
+      "azure ml studio",
+      "azureml"
+     ],
+     "s": 0.015,
+     "en": "Azure ML"
+    },
+    {
+     "c": "Triton",
+     "a": [
+      "nvidia triton",
+      "triton inference server"
+     ],
+     "s": 0.012,
+     "en": "Triton"
+    },
+    {
+     "c": "BentoML",
+     "a": [
+      "bento ml",
+      "бенто"
+     ],
+     "s": 0.01,
+     "en": "BentoML"
+    },
+    {
+     "c": "Comet",
+     "a": [
+      "comet ml",
+      "cometml"
+     ],
+     "s": 0.01,
+     "en": "Comet"
+    },
+    {
+     "c": "Prefect",
+     "a": [
+      "префект"
+     ],
+     "s": 0.008,
+     "en": "Prefect"
+    },
+    {
+     "c": "Dagster",
+     "a": [
+      "дагстер"
+     ],
+     "s": 0.006,
+     "en": "Dagster"
+    },
+    {
+     "c": "Seldon",
+     "a": [
+      "seldon core",
+      "селдон"
+     ],
+     "s": 0.006,
+     "en": "Seldon"
+    },
+    {
+     "c": "Evidently",
+     "a": [
+      "evidently ai",
+      "эвидентли",
+      "evidentliy",
+      "evidentlyy"
+     ],
+     "s": 0.006,
+     "en": "Evidently"
+    },
+    {
+     "c": "TorchServe",
+     "a": [
+      "torch serve"
+     ],
+     "s": 0.006,
+     "en": "TorchServe"
+    },
+    {
+     "c": "TensorFlow Serving",
+     "a": [
+      "tf serving",
+      "tensorflow serve"
+     ],
+     "s": 0.006,
+     "en": "TensorFlow Serving"
+    },
+    {
+     "c": "TFX",
+     "a": [
+      "tensorflow extended"
+     ],
+     "s": 0.006,
+     "en": "TFX"
+    },
+    {
+     "c": "Ray",
+     "a": [
+      "ray serve",
+      "ray cluster"
+     ],
+     "s": 0.006,
+     "en": "Ray"
+    },
+    {
+     "c": "Optuna",
+     "a": [
+      "оптуна"
+     ],
+     "s": 0.006,
+     "en": "Optuna"
+    },
+    {
+     "c": "Metaflow",
+     "a": [
+      "метафлоу"
+     ],
+     "s": 0.004,
+     "en": "Metaflow"
+    },
+    {
+     "c": "ClearML",
+     "a": [
+      "clear ml",
+      "клирмл"
+     ],
+     "s": 0.004,
+     "en": "ClearML"
+    },
+    {
+     "c": "Feast",
+     "a": [
+      "feast feature store"
+     ],
+     "s": 0.004,
+     "en": "Feast"
+    },
+    {
+     "c": "Great Expectations",
+     "a": [
+      "gx",
+      "great expectation"
+     ],
+     "s": 0.004,
+     "en": "Great Expectations"
+    },
+    {
+     "c": "KServe",
+     "a": [
+      "kfserving"
+     ],
+     "s": 0.004,
+     "en": "KServe"
+    },
+    {
+     "c": "ZenML",
+     "a": [
+      "зенмл"
+     ],
+     "s": 0.003,
+     "en": "ZenML"
+    },
+    {
+     "c": "Kedro",
+     "a": [
+      "кедро"
+     ],
+     "s": 0.003,
+     "en": "Kedro"
+    },
+    {
+     "c": "Argo Workflows",
+     "a": [
+      "argo",
+      "арго"
+     ],
+     "s": 0.003,
+     "en": "Argo Workflows"
+    },
+    {
+     "c": "Arize",
+     "a": [
+      "arize ai",
+      "arize phoenix"
+     ],
+     "s": 0.002,
+     "en": "Arize"
+    },
+    {
+     "c": "DVC",
+     "a": [
+      "data version control",
+      "dvc iterative",
+      "дивиси",
+      "ди-ви-си"
+     ],
+     "s": 0.002,
+     "en": "DVC"
+    },
+    {
+     "c": "Pachyderm",
+     "a": [
+      "пачидерм"
+     ],
+     "s": 0.0012,
+     "en": "Pachyderm"
+    },
+    {
+     "c": "Flyte",
+     "a": [
+      "флайт"
+     ],
+     "s": 0.0012,
+     "en": "Flyte"
+    },
+    {
+     "c": "Hopsworks",
+     "a": [
+      "хопсворкс"
+     ],
+     "s": 0.0012,
+     "en": "Hopsworks"
+    },
+    {
+     "c": "Polyaxon",
+     "a": [
+      "полиаксон",
+      "poliaxon"
+     ],
+     "s": 0.0012,
+     "en": "Polyaxon"
+    },
+    {
+     "c": "Tecton",
+     "a": [
+      "тектон"
+     ],
+     "s": 0.0012,
+     "en": "Tecton"
+    },
+    {
+     "c": "Fiddler",
+     "a": [
+      "fiddler ai"
+     ],
+     "s": 0.0008,
+     "en": "Fiddler"
+    },
+    {
+     "c": "WhyLabs",
+     "a": [
+      "whylabs ai"
+     ],
+     "s": 0.0008,
+     "en": "WhyLabs"
+    },
+    {
+     "c": "Determined AI",
+     "a": [
+      "determined",
+      "детерминед"
+     ],
+     "s": 0.0008,
+     "en": "Determined AI"
+    },
+    {
+     "c": "MLRun",
+     "a": [
+      "ml run"
+     ],
+     "s": 0.0008,
+     "en": "MLRun"
+    },
+    {
+     "c": "Sacred",
+     "a": [
+      "sacred ml"
+     ],
+     "s": 0.0008,
+     "en": "Sacred"
+    },
+    {
+     "c": "Algorithmia",
+     "a": [
+      "алгоритмия"
+     ],
+     "s": 0.0008,
+     "en": "Algorithmia"
+    },
+    {
+     "c": "Valohai",
+     "a": [
+      "валохай"
+     ],
+     "s": 0.0008,
+     "en": "Valohai"
+    },
+    {
+     "c": "Cortex",
+     "a": [
+      "cortex labs"
+     ],
+     "s": 0.0008,
+     "en": "Cortex"
+    },
+    {
+     "c": "whylogs",
+     "a": [
+      "why logs"
+     ],
+     "s": 0.0006,
+     "en": "whylogs"
+    },
+    {
+     "c": "Guild AI",
+     "a": [
+      "guild"
+     ],
+     "s": 0.0004,
+     "en": "Guild AI"
+    },
+    {
+     "c": "Nuclio",
+     "a": [
+      "нуклио"
+     ],
+     "s": 0.0004,
+     "en": "Nuclio"
+    }
+   ],
+   "reject": [
+    "kubernetes",
+    "docker",
+    "streamlit",
+    "git",
+    "jenkins",
+    "jupyter"
+   ],
+   "golden": {
+    "c": "DVC",
+    "why": "DVC это свободная система версий для данных, моделей и экспериментов; первая бета-версия DVC 0.6 вышла в мае 2017 года"
+   },
+   "judgeHint": "Засчитывать MLOps-инструменты для трекинга экспериментов, версионирования данных и моделей, деплоя, оркестрации и мониторинга моделей: MLflow, Kubeflow, Weights & Biases, SageMaker, Airflow, DVC, BentoML, Prefect, Dagster, Seldon и другие. Название с версией и без (Kubeflow и Kubeflow Pipelines) считается одним ответом. Общие инструменты (Kubernetes, Docker, Git, Jenkins, Streamlit, Jupyter) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "kubernetes": "это оркестратор контейнеров общего назначения, а не специальный MLOps-инструмент",
+    "docker": "это контейнеры общего назначения, а не специальный MLOps-инструмент",
+    "streamlit": "это инструмент для интерфейсов, а не для трекинга, деплоя или мониторинга моделей",
+    "git": "это общая система контроля версий, а не MLOps-инструмент",
+    "jenkins": "это общий инструмент CI, а не специальный MLOps-инструмент",
+    "jupyter": "это среда для ноутбуков, а не MLOps-инструмент"
+   },
+   "en": {
+    "text": "Name an MLOps tool",
+    "note": "For tracking, deploying or monitoring models, like MLflow",
+    "hint": "Count MLOps tools for experiment tracking, data and model versioning, deployment, orchestration and monitoring: MLflow, Kubeflow, Weights & Biases, SageMaker, Airflow, DVC, BentoML, Prefect, Dagster, Seldon and others. A name with and without a part (Kubeflow and Kubeflow Pipelines) is one answer. General tools (Kubernetes, Docker, Git, Jenkins, Streamlit, Jupyter) do not count. Russian and English names count the same.",
+    "golden": "DVC is a free and open-source version system for data, machine learning models and experiments; the first beta, DVC 0.6, was launched in May 2017",
+    "rejectWhy": {
+     "kubernetes": "a general container orchestrator, not a dedicated MLOps tool",
+     "docker": "general containers, not a dedicated MLOps tool",
+     "streamlit": "a UI tool, not for tracking, deploying or monitoring models",
+     "git": "a general version control system, not an MLOps tool",
+     "jenkins": "a general CI tool, not a dedicated MLOps tool",
+     "jupyter": "a notebook environment, not an MLOps tool"
+    }
+   }
+  },
+  {
+   "id": "i28r5",
+   "text": "Назовите принцип проектирования ПО",
+   "note": "Как DRY или KISS; не паттерн проектирования",
+   "strip": [
+    "принцип",
+    "принцип проектирования",
+    "принцип разработки",
+    "правило",
+    "principle",
+    "design principle",
+    "rule",
+    "law",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "DRY",
+     "a": [
+      "dont repeat yourself",
+      "не повторяйся",
+      "драй",
+      "don t repeat yourself",
+      "driy",
+      "dryy"
+     ],
+     "s": 0.25,
+     "en": "DRY"
+    },
+    {
+     "c": "KISS",
+     "a": [
+      "keep it simple stupid",
+      "keep it simple",
+      "кисс",
+      "будь проще",
+      "принцип простоты",
+      "keep it short and simple"
+     ],
+     "s": 0.25,
+     "en": "KISS"
+    },
+    {
+     "c": "SOLID",
+     "a": [
+      "солид",
+      "принципы solid"
+     ],
+     "s": 0.12,
+     "en": "SOLID"
+    },
+    {
+     "c": "YAGNI",
+     "a": [
+      "you aren't gonna need it",
+      "яgни",
+      "ягни",
+      "вам это не понадобится",
+      "you ain't gonna need it",
+      "iagni"
+     ],
+     "s": 0.08,
+     "en": "YAGNI"
+    },
+    {
+     "c": "Single responsibility principle",
+     "a": [
+      "srp",
+      "принцип единственной ответственности",
+      "единственная ответственность",
+      "single responsibility",
+      "s в solid",
+      "single responsibilitiy principle",
+      "single responsibilityy principle"
+     ],
+     "s": 0.03,
+     "en": "Single responsibility principle"
+    },
+    {
+     "c": "Open-closed principle",
+     "a": [
+      "ocp",
+      "принцип открытости закрытости",
+      "открыт закрыт",
+      "open/closed"
+     ],
+     "s": 0.02,
+     "en": "Open-closed principle"
+    },
+    {
+     "c": "Liskov substitution principle",
+     "a": [
+      "lsp",
+      "принцип подстановки лисков",
+      "подстановка барбары лисков",
+      "liskov",
+      "принцип лисков"
+     ],
+     "s": 0.02,
+     "en": "Liskov substitution principle"
+    },
+    {
+     "c": "Dependency inversion principle",
+     "a": [
+      "dip",
+      "инверсия зависимостей",
+      "принцип инверсии зависимостей",
+      "dependency inversion",
+      "dependenciy inversion principle",
+      "dependencyy inversion principle"
+     ],
+     "s": 0.02,
+     "en": "Dependency inversion principle"
+    },
+    {
+     "c": "Interface segregation principle",
+     "a": [
+      "isp",
+      "принцип разделения интерфейсов",
+      "разделение интерфейсов",
+      "interface segregation"
+     ],
+     "s": 0.015,
+     "en": "Interface segregation principle"
+    },
+    {
+     "c": "Separation of concerns",
+     "a": [
+      "soc",
+      "разделение ответственности",
+      "разделение обязанностей"
+     ],
+     "s": 0.015,
+     "en": "Separation of concerns"
+    },
+    {
+     "c": "Composition over inheritance",
+     "a": [
+      "композиция вместо наследования",
+      "предпочитай композицию",
+      "favor composition over inheritance",
+      "prefer composition over inheritance"
+     ],
+     "s": 0.012,
+     "en": "Composition over inheritance"
+    },
+    {
+     "c": "Law of Demeter",
+     "a": [
+      "закон деметры",
+      "принцип наименьшего знания",
+      "principle of least knowledge",
+      "закон деметера"
+     ],
+     "s": 0.01,
+     "en": "Law of Demeter"
+    },
+    {
+     "c": "Inversion of control",
+     "a": [
+      "ioc",
+      "инверсия управления"
+     ],
+     "s": 0.008,
+     "en": "Inversion of control"
+    },
+    {
+     "c": "Principle of least astonishment",
+     "a": [
+      "pola",
+      "принцип наименьшего удивления",
+      "принцип наименьшей неожиданности",
+      "least surprise",
+      "principle of least surprise"
+     ],
+     "s": 0.006,
+     "en": "Principle of least astonishment"
+    },
+    {
+     "c": "Low coupling",
+     "a": [
+      "слабая связанность",
+      "loose coupling",
+      "низкая связанность"
+     ],
+     "s": 0.005,
+     "en": "Low coupling"
+    },
+    {
+     "c": "High cohesion",
+     "a": [
+      "высокая связность",
+      "сильная связность"
+     ],
+     "s": 0.005,
+     "en": "High cohesion"
+    },
+    {
+     "c": "Convention over configuration",
+     "a": [
+      "соглашение вместо конфигурации",
+      "coc"
+     ],
+     "s": 0.005,
+     "en": "Convention over configuration"
+    },
+    {
+     "c": "Fail fast",
+     "a": [
+      "отказывай быстро",
+      "падай быстро"
+     ],
+     "s": 0.004,
+     "en": "Fail fast"
+    },
+    {
+     "c": "Unix philosophy",
+     "a": [
+      "философия unix",
+      "делай одно дело хорошо",
+      "do one thing well",
+      "философия юникс",
+      "unix philosophiy",
+      "unix philosophyy"
+     ],
+     "s": 0.004,
+     "en": "Unix philosophy"
+    },
+    {
+     "c": "Conway's law",
+     "a": [
+      "закон конвея"
+     ],
+     "s": 0.004,
+     "en": "Conway's law"
+    },
+    {
+     "c": "Information hiding",
+     "a": [
+      "сокрытие информации"
+     ],
+     "s": 0.003,
+     "en": "Information hiding"
+    },
+    {
+     "c": "Rule of three",
+     "a": [
+      "правило трёх"
+     ],
+     "s": 0.003,
+     "en": "Rule of three"
+    },
+    {
+     "c": "Boy Scout rule",
+     "a": [
+      "правило бойскаута",
+      "оставь код чище",
+      "boy scout principle"
+     ],
+     "s": 0.003,
+     "en": "Boy Scout rule"
+    },
+    {
+     "c": "Tell, don't ask",
+     "a": [
+      "не спрашивай говори"
+     ],
+     "s": 0.003,
+     "en": "Tell, don't ask"
+    },
+    {
+     "c": "Principle of least privilege",
+     "a": [
+      "polp",
+      "принцип наименьших привилегий",
+      "наименьших привилегий",
+      "least privilege"
+     ],
+     "s": 0.003,
+     "en": "Principle of least privilege"
+    },
+    {
+     "c": "Premature optimization",
+     "a": [
+      "преждевременная оптимизация"
+     ],
+     "s": 0.003,
+     "en": "Premature optimization"
+    },
+    {
+     "c": "Program to an interface",
+     "a": [
+      "программируй на уровне интерфейсов",
+      "programming to interface"
+     ],
+     "s": 0.003,
+     "en": "Program to an interface"
+    },
+    {
+     "c": "GRASP",
+     "a": [
+      "грасп"
+     ],
+     "s": 0.003,
+     "en": "GRASP"
+    },
+    {
+     "c": "Abstraction",
+     "a": [
+      "абстракция"
+     ],
+     "s": 0.003,
+     "en": "Abstraction"
+    },
+    {
+     "c": "Design by contract",
+     "a": [
+      "dbc",
+      "проектирование по контракту",
+      "design biy contract",
+      "design byy contract"
+     ],
+     "s": 0.002,
+     "en": "Design by contract"
+    },
+    {
+     "c": "Single source of truth",
+     "a": [
+      "ssot",
+      "единый источник истины"
+     ],
+     "s": 0.002,
+     "en": "Single source of truth"
+    },
+    {
+     "c": "Secure by default",
+     "a": [
+      "безопасность по умолчанию",
+      "secure biy default",
+      "secure byy default"
+     ],
+     "s": 0.002,
+     "en": "Secure by default"
+    },
+    {
+     "c": "Defense in depth",
+     "a": [
+      "глубокая защита",
+      "многоуровневая защита"
+     ],
+     "s": 0.002,
+     "en": "Defense in depth"
+    },
+    {
+     "c": "Worse is better",
+     "a": [
+      "чем хуже тем лучше"
+     ],
+     "s": 0.0015,
+     "en": "Worse is better"
+    },
+    {
+     "c": "Robustness principle",
+     "a": [
+      "postel's law",
+      "закон постела",
+      "принцип устойчивости",
+      "принцип робастности",
+      "принцип надёжности постела",
+      "be liberal in what you accept"
+     ],
+     "s": 0.0012,
+     "en": "Robustness principle"
+    },
+    {
+     "c": "Command-query separation",
+     "a": [
+      "cqs",
+      "разделение команд и запросов",
+      "command-queriy separation",
+      "command-queryy separation"
+     ],
+     "s": 0.0012,
+     "en": "Command-query separation"
+    },
+    {
+     "c": "Orthogonality",
+     "a": [
+      "ортогональность",
+      "orthogonalitiy",
+      "orthogonalityy"
+     ],
+     "s": 0.001,
+     "en": "Orthogonality"
+    },
+    {
+     "c": "Hyrum's law",
+     "a": [
+      "закон хайрама"
+     ],
+     "s": 0.0008,
+     "en": "Hyrum's law"
+    },
+    {
+     "c": "Rule of least power",
+     "a": [
+      "принцип наименьшей мощности",
+      "least power"
+     ],
+     "s": 0.0006,
+     "en": "Rule of least power"
+    },
+    {
+     "c": "Make illegal states unrepresentable",
+     "a": [
+      "сделай невозможные состояния непредставимыми"
+     ],
+     "s": 0.0006,
+     "en": "Make illegal states unrepresentable"
+    },
+    {
+     "c": "Parse, don't validate",
+     "a": [],
+     "s": 0.0006,
+     "en": "Parse, don't validate"
+    },
+    {
+     "c": "Pit of success",
+     "a": [
+      "яма успеха"
+     ],
+     "s": 0.0004,
+     "en": "Pit of success"
+    },
+    {
+     "c": "Stable dependencies principle",
+     "a": [
+      "sdp"
+     ],
+     "s": 0.0004,
+     "en": "Stable dependencies principle"
+    },
+    {
+     "c": "Acyclic dependencies principle",
+     "a": [
+      "adp"
+     ],
+     "s": 0.0004,
+     "en": "Acyclic dependencies principle"
+    }
+   ],
+   "reject": [
+    "singleton",
+    "factory",
+    "mvc",
+    "observer",
+    "agile",
+    "tdd"
+   ],
+   "golden": {
+    "c": "Robustness principle",
+    "why": "принцип устойчивости, или закон Постела, гласит: «будь консервативен в том, что делаешь, и либерален в том, что принимаешь от других»; формулировку Джон Постел использовал в ранней спецификации TCP"
+   },
+   "judgeHint": "Засчитывать принципы проектирования и разработки ПО: DRY, KISS, YAGNI, SOLID и его пять принципов по отдельности, закон Деметры, композиция вместо наследования, принцип устойчивости (закон Постела) и редкие (Hyrum's law, Rule of least power). SOLID и каждая буква SOLID (например, Single responsibility) считаются разными ответами. Паттерны проектирования (Singleton, MVC), методологии (Agile) и практики (TDD) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "singleton": "Singleton это паттерн проектирования, а не принцип",
+    "factory": "Factory это паттерн проектирования, а не принцип",
+    "mvc": "MVC это архитектурный паттерн, а не принцип",
+    "observer": "Observer это паттерн проектирования, а не принцип",
+    "agile": "Agile это методология, а не принцип проектирования ПО",
+    "tdd": "TDD это практика разработки, а не принцип проектирования"
+   },
+   "en": {
+    "text": "Name a software design principle",
+    "note": "Like DRY or KISS; not a design pattern",
+    "hint": "Count software design and development principles: DRY, KISS, YAGNI, SOLID and its five principles separately, Law of Demeter, composition over inheritance, the robustness principle (Postel's law) and rare ones (Hyrum's law, Rule of least power). SOLID and each SOLID letter (for example Single responsibility) are different answers. Design patterns (Singleton, MVC), methodologies (Agile) and practices (TDD) do not count. Russian and English names count the same.",
+    "golden": "the robustness principle, also known as Postel's law, says: be conservative in what you do, be liberal in what you accept from others; Jon Postel used the wording in an early TCP specification",
+    "rejectWhy": {
+     "singleton": "Singleton is a design pattern, not a principle",
+     "factory": "Factory is a design pattern, not a principle",
+     "mvc": "MVC is an architectural pattern, not a principle",
+     "observer": "Observer is a design pattern, not a principle",
+     "agile": "Agile is a methodology, not a software design principle",
+     "tdd": "TDD is a development practice, not a design principle"
+    }
+   }
+  },
+  {
+   "id": "i28r6",
+   "text": "Назовите известную утечку данных",
+   "note": "Реальный случай в компании или сервисе, как Equifax в 2017",
+   "strip": [
+    "утечка",
+    "утечка данных",
+    "компания",
+    "взлом",
+    "breach",
+    "data breach",
+    "leak",
+    "company",
+    "hack",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Equifax",
+     "a": [
+      "эквифакс",
+      "equifax 2017",
+      "утечка equifax"
+     ],
+     "s": 0.194,
+     "en": "Equifax"
+    },
+    {
+     "c": "Yahoo",
+     "a": [
+      "яху",
+      "yahoo 2013",
+      "yahoo 2014",
+      "утечка yahoo",
+      "iahoo"
+     ],
+     "s": 0.133,
+     "en": "Yahoo"
+    },
+    {
+     "c": "LinkedIn",
+     "a": [
+      "линкедин",
+      "linkedin 2012"
+     ],
+     "s": 0.053,
+     "en": "LinkedIn"
+    },
+    {
+     "c": "Facebook",
+     "a": [
+      "фейсбук",
+      "cambridge analytica",
+      "кембридж аналитика",
+      "facebook 2019",
+      "cambridge"
+     ],
+     "s": 0.053,
+     "en": "Facebook"
+    },
+    {
+     "c": "Target",
+     "a": [
+      "таргет",
+      "target 2013"
+     ],
+     "s": 0.0353,
+     "en": "Target"
+    },
+    {
+     "c": "Sony PlayStation Network",
+     "a": [
+      "sony",
+      "psn",
+      "playstation network",
+      "сони",
+      "sony psn",
+      "sony 2011",
+      "soniy playstation network",
+      "sonyy playstation network"
+     ],
+     "s": 0.0353,
+     "en": "Sony PlayStation Network"
+    },
+    {
+     "c": "Marriott",
+     "a": [
+      "мариотт",
+      "marriott starwood",
+      "starwood"
+     ],
+     "s": 0.0265,
+     "en": "Marriott"
+    },
+    {
+     "c": "Capital One",
+     "a": [
+      "кэпитал уан",
+      "capital one 2019"
+     ],
+     "s": 0.0265,
+     "en": "Capital One"
+    },
+    {
+     "c": "Ashley Madison",
+     "a": [
+      "эшли мэдисон",
+      "эшли мадисон"
+     ],
+     "s": 0.0265,
+     "en": "Ashley Madison"
+    },
+    {
+     "c": "Sony Pictures",
+     "a": [
+      "sony pictures 2014",
+      "sony pictures entertainment",
+      "soniy pictures",
+      "sonyy pictures"
+     ],
+     "s": 0.0177,
+     "en": "Sony Pictures"
+    },
+    {
+     "c": "Adobe",
+     "a": [
+      "адоби",
+      "adobe 2013"
+     ],
+     "s": 0.0177,
+     "en": "Adobe"
+    },
+    {
+     "c": "eBay",
+     "a": [
+      "ибей",
+      "ebay 2014"
+     ],
+     "s": 0.0177,
+     "en": "eBay"
+    },
+    {
+     "c": "T-Mobile",
+     "a": [
+      "тмобайл",
+      "т-мобайл"
+     ],
+     "s": 0.0177,
+     "en": "T-Mobile"
+    },
+    {
+     "c": "SolarWinds",
+     "a": [
+      "солар виндс",
+      "соларвиндс",
+      "sunburst"
+     ],
+     "s": 0.0177,
+     "en": "SolarWinds"
+    },
+    {
+     "c": "Panama Papers",
+     "a": [
+      "панамское досье",
+      "панамагейт",
+      "панамские документы"
+     ],
+     "s": 0.0177,
+     "en": "Panama Papers"
+    },
+    {
+     "c": "Uber",
+     "a": [
+      "убер",
+      "uber 2016"
+     ],
+     "s": 0.0133,
+     "en": "Uber"
+    },
+    {
+     "c": "Dropbox",
+     "a": [
+      "дропбокс",
+      "dropbox 2012"
+     ],
+     "s": 0.0133,
+     "en": "Dropbox"
+    },
+    {
+     "c": "Twitter",
+     "a": [
+      "твиттер",
+      "twitter 2022"
+     ],
+     "s": 0.0133,
+     "en": "Twitter"
+    },
+    {
+     "c": "LastPass",
+     "a": [
+      "ластпасс",
+      "last pass"
+     ],
+     "s": 0.0133,
+     "en": "LastPass"
+    },
+    {
+     "c": "Home Depot",
+     "a": [
+      "хоум депо"
+     ],
+     "s": 0.00884,
+     "en": "Home Depot"
+    },
+    {
+     "c": "OPM",
+     "a": [
+      "office of personnel management",
+      "opm 2015",
+      "управление кадров сша"
+     ],
+     "s": 0.00884,
+     "en": "OPM"
+    },
+    {
+     "c": "AT&T",
+     "a": [
+      "эй ти энд ти"
+     ],
+     "s": 0.00884,
+     "en": "AT&T"
+    },
+    {
+     "c": "JPMorgan Chase",
+     "a": [
+      "jpmorgan",
+      "jp morgan",
+      "джей пи морган"
+     ],
+     "s": 0.00884,
+     "en": "JPMorgan Chase"
+    },
+    {
+     "c": "Twitch",
+     "a": [
+      "твич",
+      "twitch leak"
+     ],
+     "s": 0.00884,
+     "en": "Twitch"
+    },
+    {
+     "c": "Yandex",
+     "a": [
+      "яндекс",
+      "утечка яндекса",
+      "yandex source code leak",
+      "yandex 2022",
+      "iandex"
+     ],
+     "s": 0.00884,
+     "en": "Yandex"
+    },
+    {
+     "c": "Sberbank",
+     "a": [
+      "сбербанк",
+      "сбер",
+      "sber"
+     ],
+     "s": 0.00884,
+     "en": "Sberbank"
+    },
+    {
+     "c": "Anthem",
+     "a": [
+      "антем",
+      "anthem 2015"
+     ],
+     "s": 0.00707,
+     "en": "Anthem"
+    },
+    {
+     "c": "Ticketmaster",
+     "a": [
+      "тикетмастер"
+     ],
+     "s": 0.00707,
+     "en": "Ticketmaster"
+    },
+    {
+     "c": "MOVEit",
+     "a": [
+      "moveit transfer",
+      "moveit 2023"
+     ],
+     "s": 0.00707,
+     "en": "MOVEit"
+    },
+    {
+     "c": "Okta",
+     "a": [
+      "окта",
+      "okta 2022"
+     ],
+     "s": 0.0053,
+     "en": "Okta"
+    },
+    {
+     "c": "Snowflake",
+     "a": [
+      "сноуфлейк",
+      "snowflake 2024"
+     ],
+     "s": 0.0053,
+     "en": "Snowflake"
+    },
+    {
+     "c": "Experian",
+     "a": [
+      "экспириан"
+     ],
+     "s": 0.0053,
+     "en": "Experian"
+    },
+    {
+     "c": "TJX",
+     "a": [
+      "tj maxx",
+      "tjx companies"
+     ],
+     "s": 0.0053,
+     "en": "TJX"
+    },
+    {
+     "c": "MySpace",
+     "a": [
+      "майспейс",
+      "my space"
+     ],
+     "s": 0.0053,
+     "en": "MySpace"
+    },
+    {
+     "c": "Delivery Club",
+     "a": [
+      "деливери клаб",
+      "delivery club 2022",
+      "deliveriy club",
+      "deliveryy club"
+     ],
+     "s": 0.00442,
+     "en": "Delivery Club"
+    },
+    {
+     "c": "Heartland Payment Systems",
+     "a": [
+      "heartland",
+      "heartland payment"
+     ],
+     "s": 0.00442,
+     "en": "Heartland Payment Systems"
+    },
+    {
+     "c": "Collection #1",
+     "a": [
+      "collection one",
+      "коллекция 1"
+     ],
+     "s": 0.00442,
+     "en": "Collection #1"
+    },
+    {
+     "c": "Tumblr",
+     "a": [
+      "тумблр"
+     ],
+     "s": 0.00353,
+     "en": "Tumblr"
+    },
+    {
+     "c": "Nvidia",
+     "a": [
+      "нвидиа",
+      "nvidia 2022"
+     ],
+     "s": 0.00353,
+     "en": "Nvidia"
+    },
+    {
+     "c": "Samsung",
+     "a": [
+      "самсунг",
+      "samsung 2022"
+     ],
+     "s": 0.00353,
+     "en": "Samsung"
+    },
+    {
+     "c": "British Airways",
+     "a": [
+      "бритиш эйрвейс",
+      "british airways 2018"
+     ],
+     "s": 0.00353,
+     "en": "British Airways"
+    },
+    {
+     "c": "Canva",
+     "a": [
+      "канва",
+      "canva 2019"
+     ],
+     "s": 0.00265,
+     "en": "Canva"
+    },
+    {
+     "c": "Zynga",
+     "a": [
+      "зинга",
+      "zynga 2019"
+     ],
+     "s": 0.00265,
+     "en": "Zynga"
+    },
+    {
+     "c": "Optus",
+     "a": [
+      "оптус"
+     ],
+     "s": 0.00265,
+     "en": "Optus"
+    },
+    {
+     "c": "Medibank",
+     "a": [
+      "медибанк"
+     ],
+     "s": 0.00265,
+     "en": "Medibank"
+    },
+    {
+     "c": "Quora",
+     "a": [
+      "квора"
+     ],
+     "s": 0.00265,
+     "en": "Quora"
+    },
+    {
+     "c": "Friend Finder Networks",
+     "a": [
+      "adultfriendfinder",
+      "adult friend finder",
+      "friendfinder"
+     ],
+     "s": 0.00265,
+     "en": "Friend Finder Networks"
+    },
+    {
+     "c": "Stratfor",
+     "a": [
+      "стратфор"
+     ],
+     "s": 0.00265,
+     "en": "Stratfor"
+    },
+    {
+     "c": "Hacking Team",
+     "a": [
+      "хакинг тим"
+     ],
+     "s": 0.00265,
+     "en": "Hacking Team"
+    },
+    {
+     "c": "Cloudbleed",
+     "a": [
+      "клаудблид",
+      "cloudflare leak"
+     ],
+     "s": 0.00265,
+     "en": "Cloudbleed"
+    },
+    {
+     "c": "Verizon",
+     "a": [
+      "верайзон"
+     ],
+     "s": 0.00265,
+     "en": "Verizon"
+    },
+    {
+     "c": "Rockstar Games",
+     "a": [
+      "rockstar",
+      "gta 6 leak",
+      "утечка gta 6",
+      "gta vi leak",
+      "рокстар"
+     ],
+     "s": 0.00265,
+     "en": "Rockstar Games"
+    },
+    {
+     "c": "VK",
+     "a": [
+      "вк",
+      "вконтакте",
+      "vkontakte"
+     ],
+     "s": 0.00265,
+     "en": "VK"
+    },
+    {
+     "c": "Gawker",
+     "a": [
+      "гокер"
+     ],
+     "s": 0.00177,
+     "en": "Gawker"
+    },
+    {
+     "c": "SDEK",
+     "a": [
+      "cdek",
+      "сдэк",
+      "сдек"
+     ],
+     "s": 0.00177,
+     "en": "SDEK"
+    },
+    {
+     "c": "Robinhood",
+     "a": [
+      "робингуд"
+     ],
+     "s": 0.00177,
+     "en": "Robinhood"
+    },
+    {
+     "c": "Zoom",
+     "a": [
+      "зум"
+     ],
+     "s": 0.00177,
+     "en": "Zoom"
+    },
+    {
+     "c": "RockYou",
+     "a": [
+      "рокъю",
+      "рок ю",
+      "rockyou 2009",
+      "rockeu"
+     ],
+     "s": 0.00106,
+     "en": "RockYou"
+    },
+    {
+     "c": "Neiman Marcus",
+     "a": [
+      "неймен маркус"
+     ],
+     "s": 0.00106,
+     "en": "Neiman Marcus"
+    },
+    {
+     "c": "Staples",
+     "a": [
+      "стейплс"
+     ],
+     "s": 0.00106,
+     "en": "Staples"
+    },
+    {
+     "c": "VTech",
+     "a": [
+      "втек"
+     ],
+     "s": 0.00106,
+     "en": "VTech"
+    },
+    {
+     "c": "Evernote",
+     "a": [
+      "эвернот"
+     ],
+     "s": 0.000884,
+     "en": "Evernote"
+    },
+    {
+     "c": "Ledger",
+     "a": [
+      "леджер",
+      "ledger 2020"
+     ],
+     "s": 0.000884,
+     "en": "Ledger"
+    },
+    {
+     "c": "Badoo",
+     "a": [
+      "бадоо"
+     ],
+     "s": 0.000884,
+     "en": "Badoo"
+    },
+    {
+     "c": "Deezer",
+     "a": [
+      "дизер"
+     ],
+     "s": 0.000884,
+     "en": "Deezer"
+    },
+    {
+     "c": "Dailymotion",
+     "a": [
+      "дейлимоушн"
+     ],
+     "s": 0.000707,
+     "en": "Dailymotion"
+    },
+    {
+     "c": "Cathay Pacific",
+     "a": [
+      "катай пасифик"
+     ],
+     "s": 0.000707,
+     "en": "Cathay Pacific"
+    },
+    {
+     "c": "Imgur",
+     "a": [
+      "имгур"
+     ],
+     "s": 0.00053,
+     "en": "Imgur"
+    },
+    {
+     "c": "Disqus",
+     "a": [
+      "дисквс"
+     ],
+     "s": 0.00053,
+     "en": "Disqus"
+    },
+    {
+     "c": "Last.fm",
+     "a": [
+      "last fm"
+     ],
+     "s": 0.00053,
+     "en": "Last.fm"
+    },
+    {
+     "c": "Bitly",
+     "a": [
+      "битли",
+      "bitliy",
+      "bitlyy"
+     ],
+     "s": 0.00053,
+     "en": "Bitly"
+    },
+    {
+     "c": "Michaels",
+     "a": [
+      "майклс"
+     ],
+     "s": 0.00053,
+     "en": "Michaels"
+    }
+   ],
+   "reject": [
+    "heartbleed",
+    "wikileaks",
+    "snowden",
+    "wannacry",
+    "phishing",
+    "haveibeenpwned"
+   ],
+   "golden": {
+    "c": "RockYou",
+    "why": "в декабре 2009 года у RockYou утекли данные более чем 32 миллионов пользователей, а пароли хранились открытым текстом"
+   },
+   "judgeHint": "Засчитывать известные утечки данных, названные по компании или сервису, где они случились: Equifax, Yahoo, LinkedIn, Target, Marriott, Adobe, Яндекс, а также RockYou и другие. Утечка называется по компании (Equifax 2017 и Equifax считаются одним ответом). Уязвимости (Heartbleed), вирусы-вымогатели (WannaCry), виды атак и публикаторы (WikiLeaks) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "heartbleed": "Heartbleed это уязвимость в OpenSSL, а не утечка в конкретной компании",
+    "wikileaks": "WikiLeaks это публикатор, а не утечка в компании или сервисе",
+    "snowden": "это разоблачение, а не утечка в компании или сервисе",
+    "wannacry": "это вирус-вымогатель, а не утечка данных",
+    "phishing": "это вид атаки, а не утечка в конкретной компании",
+    "haveibeenpwned": "это сервис проверки утечек, а не сама утечка"
+   },
+   "en": {
+    "text": "Name a famous data breach or leak",
+    "note": "A real incident at a company or service, like Equifax in 2017",
+    "hint": "Count well-known data breaches named after the company or service where they happened: Equifax, Yahoo, LinkedIn, Target, Marriott, Adobe, Yandex, and also RockYou and others. A breach is named by its company (Equifax 2017 and Equifax are one answer). Vulnerabilities (Heartbleed), ransomware outbreaks (WannaCry), types of attack and publishers (WikiLeaks) do not count. Russian and English names count the same.",
+    "golden": "in December 2009 RockYou lost the data of over 32 million users, with passwords stored in plain text",
+    "rejectWhy": {
+     "heartbleed": "Heartbleed is a vulnerability in OpenSSL, not a breach at a particular company",
+     "wikileaks": "WikiLeaks is a publisher, not a breach at a company or service",
+     "snowden": "a whistleblower disclosure, not a breach at a company or service",
+     "wannacry": "a ransomware outbreak, not a data breach",
+     "phishing": "a type of attack, not a breach at a particular company",
+     "haveibeenpwned": "a breach-checking service, not a breach itself"
+    }
+   }
+  },
+  {
+   "id": "i28r7",
+   "text": "Назовите слоган или девиз IT-компании",
+   "note": "Как Think Different; на английском или русском",
+   "strip": [
+    "слоган",
+    "девиз",
+    "лозунг",
+    "фраза",
+    "slogan",
+    "motto",
+    "tagline",
+    "phrase",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Think Different",
+     "a": [
+      "думай иначе",
+      "think different apple",
+      "apple think different",
+      "думай по-другому"
+     ],
+     "s": 0.231,
+     "en": "Think Different"
+    },
+    {
+     "c": "Don't be evil",
+     "a": [
+      "не будь злом",
+      "не делай зла",
+      "do no evil",
+      "don t be evil",
+      "не будь злым",
+      "не причиняй зла"
+     ],
+     "s": 0.165,
+     "en": "Don't be evil"
+    },
+    {
+     "c": "Intel Inside",
+     "a": [
+      "интел внутри",
+      "intel inside intel"
+     ],
+     "s": 0.0496,
+     "en": "Intel Inside"
+    },
+    {
+     "c": "Move fast and break things",
+     "a": [
+      "двигайся быстро и ломай вещи",
+      "move fast break things",
+      "двигайся быстро и ломай все",
+      "быстро двигайся и ломай"
+     ],
+     "s": 0.0496,
+     "en": "Move fast and break things"
+    },
+    {
+     "c": "Connecting People",
+     "a": [
+      "connecting people nokia",
+      "соединяя людей",
+      "объединяя людей",
+      "nokia connecting people"
+     ],
+     "s": 0.033,
+     "en": "Connecting People"
+    },
+    {
+     "c": "IBM THINK",
+     "a": [
+      "think",
+      "думай",
+      "think ibm"
+     ],
+     "s": 0.0496,
+     "en": "THINK"
+    },
+    {
+     "c": "Yandex finds everything",
+     "a": [
+      "найдётся всё",
+      "яндекс найдётся всё",
+      "iandex finds everything"
+     ],
+     "s": 0.033,
+     "en": "Yandex finds everything"
+    },
+    {
+     "c": "A computer on every desk",
+     "a": [
+      "компьютер на каждом столе",
+      "a computer on every desk and in every home",
+      "компьютер на каждом столе и в каждом доме",
+      "a computer on everiy desk",
+      "a computer on everyy desk"
+     ],
+     "s": 0.0289,
+     "en": "A computer on every desk"
+    },
+    {
+     "c": "It just works",
+     "a": [
+      "оно просто работает",
+      "it just works apple"
+     ],
+     "s": 0.0248,
+     "en": "It just works"
+    },
+    {
+     "c": "Write once, run anywhere",
+     "a": [
+      "wora",
+      "напиши один раз запускай везде",
+      "java write once"
+     ],
+     "s": 0.0248,
+     "en": "Write once, run anywhere"
+    },
+    {
+     "c": "Where do you want to go today",
+     "a": [
+      "куда вы хотите отправиться сегодня",
+      "куда ты хочешь пойти сегодня",
+      "where do you want to go today microsoft",
+      "where do eu want to go today"
+     ],
+     "s": 0.0165,
+     "en": "Where do you want to go today"
+    },
+    {
+     "c": "There's an app for that",
+     "a": [
+      "there is an app for that",
+      "для этого есть приложение",
+      "есть приложение для этого"
+     ],
+     "s": 0.0165,
+     "en": "There's an app for that"
+    },
+    {
+     "c": "Organize the world's information",
+     "a": [
+      "организовать всю информацию мира",
+      "организовать мировую информацию"
+     ],
+     "s": 0.0165,
+     "en": "Organize the world's information"
+    },
+    {
+     "c": "Do you Yahoo",
+     "a": [
+      "ты яху",
+      "yahoo slogan",
+      "do eu iahoo"
+     ],
+     "s": 0.0165,
+     "en": "Do you Yahoo"
+    },
+    {
+     "c": "The free encyclopedia",
+     "a": [
+      "свободная энциклопедия",
+      "свободная энциклопедия википедия",
+      "wikipedia the free encyclopedia"
+     ],
+     "s": 0.0165,
+     "en": "The free encyclopedia"
+    },
+    {
+     "c": "Life's Good",
+     "a": [
+      "жизнь прекрасна",
+      "lg life's good",
+      "life is good"
+     ],
+     "s": 0.00826,
+     "en": "Life's Good"
+    },
+    {
+     "c": "Live in Your World. Play in Ours",
+     "a": [
+      "playstation live in your world",
+      "live in eur world. play in ours"
+     ],
+     "s": 0.00826,
+     "en": "Live in Your World. Play in Ours"
+    },
+    {
+     "c": "The network is the computer",
+     "a": [
+      "сеть это компьютер",
+      "the network is the computer sun"
+     ],
+     "s": 0.00826,
+     "en": "The network is the computer"
+    },
+    {
+     "c": "1,000 songs in your pocket",
+     "a": [
+      "1000 песен в твоём кармане",
+      "тысяча песен в кармане",
+      "1000 песен в кармане",
+      "1,000 songs in eur pocket"
+     ],
+     "s": 0.00826,
+     "en": "1,000 songs in your pocket"
+    },
+    {
+     "c": "Designed by Apple in California",
+     "a": [
+      "разработано apple в калифорнии",
+      "разработано в калифорнии",
+      "designed biy apple in california",
+      "designed byy apple in california"
+     ],
+     "s": 0.00826,
+     "en": "Designed by Apple in California"
+    },
+    {
+     "c": "What's happening",
+     "a": [
+      "что происходит",
+      "whats happening twitter"
+     ],
+     "s": 0.00826,
+     "en": "What's happening"
+    },
+    {
+     "c": "Music for everyone",
+     "a": [
+      "музыка для всех",
+      "spotify music for everyone",
+      "music for everene"
+     ],
+     "s": 0.00826,
+     "en": "Music for everyone"
+    },
+    {
+     "c": "Facebook is free",
+     "a": [
+      "it's free and always will be",
+      "бесплатно и всегда будет",
+      "it is free and always will be"
+     ],
+     "s": 0.00661,
+     "en": "It's free and always will be"
+    },
+    {
+     "c": "The way it's meant to be played",
+     "a": [
+      "tw imtbp",
+      "nvidia the way its meant to be played",
+      "the way it's meant to be plaed"
+     ],
+     "s": 0.00661,
+     "en": "The way it's meant to be played"
+    },
+    {
+     "c": "Work hard. Have fun. Make history",
+     "a": [
+      "работай усердно веселись твори историю",
+      "работай упорно веселись твори историю",
+      "work hard. have fun. make historiy",
+      "work hard. have fun. make historyy"
+     ],
+     "s": 0.00661,
+     "en": "Work hard. Have fun. Make history"
+    },
+    {
+     "c": "Empower every person on the planet to achieve more",
+     "a": [
+      "empower every person and organization on the planet to achieve more",
+      "дать каждому человеку возможность достичь большего",
+      "миссия microsoft",
+      "achieve more",
+      "empower everiy person on the planet to achieve more",
+      "empower everyy person on the planet to achieve more"
+     ],
+     "s": 0.00991,
+     "en": "Empower every person on the planet to achieve more"
+    },
+    {
+     "c": "Belong anywhere",
+     "a": [
+      "belong anywhere airbnb",
+      "будь как дома где угодно",
+      "чувствуй себя как дома"
+     ],
+     "s": 0.00413,
+     "en": "Belong anywhere"
+    },
+    {
+     "c": "Python: batteries included",
+     "a": [
+      "batteries included",
+      "батарейки включены",
+      "батарейки в комплекте"
+     ],
+     "s": 0.00413,
+     "en": "Batteries included"
+    },
+    {
+     "c": "Hello, I'm a Mac",
+     "a": [
+      "i'm a mac",
+      "привет я mac"
+     ],
+     "s": 0.00413,
+     "en": "Hello, I'm a Mac"
+    },
+    {
+     "c": "Day 1",
+     "a": [
+      "day one",
+      "день первый",
+      "день 1"
+     ],
+     "s": 0.00413,
+     "en": "Day 1"
+    },
+    {
+     "c": "Hewlett-Packard Invent",
+     "a": [
+      "hp invent",
+      "invent"
+     ],
+     "s": 0.00496,
+     "en": "HP Invent"
+    },
+    {
+     "c": "Dude, you're getting a Dell",
+     "a": [
+      "чувак у тебя будет dell",
+      "чувак тебе достанется dell",
+      "dude, eu're getting a dell"
+     ],
+     "s": 0.00496,
+     "en": "Dude, you're getting a Dell"
+    },
+    {
+     "c": "There's more than one way to do it",
+     "a": [
+      "there is more than one way to do it",
+      "tmtowtdi",
+      "существует более одного способа"
+     ],
+     "s": 0.0033,
+     "en": "There's more than one way to do it"
+    },
+    {
+     "c": "Remember everything",
+     "a": [
+      "помни всё",
+      "evernote remember everything"
+     ],
+     "s": 0.0033,
+     "en": "Remember everything"
+    },
+    {
+     "c": "Bing it",
+     "a": [
+      "bing it microsoft",
+      "бингуй"
+     ],
+     "s": 0.0033,
+     "en": "Bing it"
+    },
+    {
+     "c": "Linux for human beings",
+     "a": [
+      "linux для людей",
+      "linux for human beings ubuntu",
+      "ubuntu linux for human beings"
+     ],
+     "s": 0.0033,
+     "en": "Linux for human beings"
+    },
+    {
+     "c": "The computer for the rest of us",
+     "a": [
+      "компьютер для остальных",
+      "the computer for the rest of us macintosh"
+     ],
+     "s": 0.0033,
+     "en": "The computer for the rest of us"
+    },
+    {
+     "c": "Now you're playing with power",
+     "a": [
+      "теперь ты играешь с силой",
+      "now eu're playing with power"
+     ],
+     "s": 0.00248,
+     "en": "Now you're playing with power"
+    },
+    {
+     "c": "Blast processing",
+     "a": [
+      "бласт процессинг"
+     ],
+     "s": 0.00248,
+     "en": "Blast processing"
+    },
+    {
+     "c": "It Only Does Everything",
+     "a": [
+      "it only does everything playstation 2",
+      "он умеет всё",
+      "it onliy does everything",
+      "it onlyy does everything"
+     ],
+     "s": 0.00248,
+     "en": "It Only Does Everything"
+    },
+    {
+     "c": "Oracle Software. Hardware. Complete",
+     "a": [
+      "software hardware complete"
+     ],
+     "s": 0.0033,
+     "en": "Software. Hardware. Complete"
+    },
+    {
+     "c": "The Human Network",
+     "a": [
+      "welcome to the human network",
+      "human network cisco"
+     ],
+     "s": 0.00248,
+     "en": "The Human Network"
+    },
+    {
+     "c": "Fearless concurrency",
+     "a": [
+      "rust fearless concurrency",
+      "бесстрашная конкурентность",
+      "fearless concurrenciy",
+      "fearless concurrencyy"
+     ],
+     "s": 0.00165,
+     "en": "Fearless concurrency"
+    },
+    {
+     "c": "Do What You Can't",
+     "a": [
+      "samsung do what you cant",
+      "do what eu can't"
+     ],
+     "s": 0.00165,
+     "en": "Do What You Can't"
+    },
+    {
+     "c": "Jump In",
+     "a": [
+      "jump in xbox",
+      "xbox jump in"
+     ],
+     "s": 0.00165,
+     "en": "Jump In"
+    },
+    {
+     "c": "Take back the web",
+     "a": [
+      "take back the web firefox",
+      "верни веб"
+     ],
+     "s": 0.00165,
+     "en": "Take back the web"
+    },
+    {
+     "c": "Simplify your life",
+     "a": [
+      "dropbox simplify your life",
+      "simplify eur life",
+      "simplifiy your life",
+      "simplifyy your life"
+     ],
+     "s": 0.00165,
+     "en": "Simplify your life"
+    },
+    {
+     "c": "Free as in freedom",
+     "a": [
+      "free as in speech",
+      "свободный как свобода"
+     ],
+     "s": 0.00165,
+     "en": "Free as in freedom"
+    },
+    {
+     "c": "The future is Fusion",
+     "a": [
+      "amd the future is fusion"
+     ],
+     "s": 0.000991,
+     "en": "The future is Fusion"
+    },
+    {
+     "c": "Genesis does what Nintendon't",
+     "a": [
+      "sega does what nintendon't",
+      "genesis does what nintendon t",
+      "нинтендонт"
+     ],
+     "s": 0.000991,
+     "en": "Genesis does what Nintendon't"
+    },
+    {
+     "c": "Be together. Not the same",
+     "a": [
+      "samsung be together"
+     ],
+     "s": 0.000826,
+     "en": "Be together. Not the same"
+    },
+    {
+     "c": "Ruby: A programmer's best friend",
+     "a": [
+      "a programmers best friend",
+      "лучший друг программиста",
+      "rubiy: a programmer's best friend",
+      "rubyy: a programmer's best friend"
+     ],
+     "s": 0.000991,
+     "en": "A programmer's best friend"
+    }
+   ],
+   "reject": [
+    "just do it",
+    "i'm lovin' it",
+    "big blue",
+    "google",
+    "apple",
+    "just google it"
+   ],
+   "golden": {
+    "c": "Genesis does what Nintendon't",
+    "why": "в рекламной кампании против Nintendo Sega использовала слоган «Genesis does what Nintendon't»"
+   },
+   "judgeHint": "Засчитывать слоганы и девизы IT-компаний и их продуктов на английском или русском: Think Different, Don't be evil, Intel Inside, Move fast and break things, Connecting People, «Найдётся всё», Sega «Genesis does what Nintendon't» и другие. Слоган с названием компании и без него (Think Different и Apple Think Different) считается одним ответом; перевод на русский засчитывается. Названия компаний и слоганы нетехнологических компаний (Just Do It) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "just do it": "это слоган Nike, а не IT-компании",
+    "i'm lovin' it": "это слоган McDonald's, а не IT-компании",
+    "big blue": "это прозвище IBM, а не слоган",
+    "google": "название компании, а не слоган",
+    "apple": "название компании, а не слоган",
+    "just google it": "это не слоган компании"
+   },
+   "en": {
+    "text": "Name a slogan or motto of a tech company",
+    "note": "Like Think Different; English or Russian",
+    "hint": "Count slogans and mottos of IT companies and their products in English or Russian: Think Different, Don't be evil, Intel Inside, Move fast and break things, Connecting People, Yandex's Find everything, Sega's Genesis does what Nintendon't and others. A slogan with and without the company name (Think Different and Apple Think Different) is one answer; the Russian translation counts. Company names and slogans of non-tech companies (Just Do It) do not count. Russian and English names count the same.",
+    "golden": "in its campaign against Nintendo, Sega used slogans including Genesis does what Nintendon't",
+    "rejectWhy": {
+     "just do it": "this is Nike's slogan, not an IT company's",
+     "i'm lovin' it": "this is McDonald's slogan, not an IT company's",
+     "big blue": "a nickname of IBM, not a slogan",
+     "google": "a company name, not a slogan",
+     "apple": "a company name, not a slogan",
+     "just google it": "not an official company slogan"
+    }
+   }
+  }
+ ],
+ "common": []
+}

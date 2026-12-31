@@ -1,0 +1,6238 @@
+{
+ "day": 26,
+ "rare": [
+  {
+   "id": "i26r1",
+   "text": "Назовите функцию NumPy",
+   "note": "Как np.array или np.mean",
+   "strip": [
+    "функция",
+    "numpy",
+    "np",
+    "функция numpy",
+    "function",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "array",
+     "a": [
+      "массив",
+      "создать массив",
+      "np.array",
+      "numpy.array"
+     ],
+     "s": 0.194,
+     "en": "array"
+    },
+    {
+     "c": "mean",
+     "a": [
+      "среднее",
+      "np.mean",
+      "numpy.mean"
+     ],
+     "s": 0.0647,
+     "en": "mean"
+    },
+    {
+     "c": "zeros",
+     "a": [
+      "нули",
+      "зерос",
+      "np.zeros",
+      "numpy.zeros"
+     ],
+     "s": 0.0453,
+     "en": "zeros"
+    },
+    {
+     "c": "arange",
+     "a": [
+      "аранж",
+      "а-ранж",
+      "a range",
+      "np.arange",
+      "numpy.arange"
+     ],
+     "s": 0.042,
+     "en": "arange"
+    },
+    {
+     "c": "reshape",
+     "a": [
+      "решейп",
+      "ресейп",
+      "np.reshape",
+      "numpy.reshape"
+     ],
+     "s": 0.0323,
+     "en": "reshape"
+    },
+    {
+     "c": "sum",
+     "a": [
+      "сумма",
+      "сум",
+      "np.sum",
+      "numpy.sum"
+     ],
+     "s": 0.0291,
+     "en": "sum"
+    },
+    {
+     "c": "dot",
+     "a": [
+      "точка",
+      "скалярное произведение",
+      "np.dot",
+      "numpy.dot"
+     ],
+     "s": 0.0226,
+     "en": "dot"
+    },
+    {
+     "c": "linspace",
+     "a": [
+      "линспейс",
+      "лин спейс",
+      "np.linspace",
+      "numpy.linspace"
+     ],
+     "s": 0.0226,
+     "en": "linspace"
+    },
+    {
+     "c": "ones",
+     "a": [
+      "единицы",
+      "np.ones",
+      "numpy.ones"
+     ],
+     "s": 0.0194,
+     "en": "ones"
+    },
+    {
+     "c": "random",
+     "a": [
+      "random.rand",
+      "np.random.rand",
+      "rand",
+      "рандом",
+      "np.random",
+      "numpy.random"
+     ],
+     "s": 0.0259,
+     "en": "random"
+    },
+    {
+     "c": "matmul",
+     "a": [
+      "мэтмул",
+      "матмул",
+      "np.matmul",
+      "numpy.matmul"
+     ],
+     "s": 0.0129,
+     "en": "matmul"
+    },
+    {
+     "c": "max",
+     "a": [
+      "максимум",
+      "макс",
+      "np.max",
+      "numpy.max"
+     ],
+     "s": 0.0129,
+     "en": "max"
+    },
+    {
+     "c": "min",
+     "a": [
+      "минимум",
+      "мин",
+      "np.min",
+      "numpy.min"
+     ],
+     "s": 0.00776,
+     "en": "min"
+    },
+    {
+     "c": "std",
+     "a": [
+      "стандартное отклонение",
+      "np.std",
+      "numpy.std"
+     ],
+     "s": 0.0116,
+     "en": "std"
+    },
+    {
+     "c": "sqrt",
+     "a": [
+      "корень",
+      "np.sqrt",
+      "numpy.sqrt"
+     ],
+     "s": 0.0116,
+     "en": "sqrt"
+    },
+    {
+     "c": "exp",
+     "a": [
+      "экспонента",
+      "np.exp",
+      "numpy.exp"
+     ],
+     "s": 0.00776,
+     "en": "exp"
+    },
+    {
+     "c": "log",
+     "a": [
+      "логарифм",
+      "np.log",
+      "numpy.log"
+     ],
+     "s": 0.00776,
+     "en": "log"
+    },
+    {
+     "c": "where",
+     "a": [
+      "где",
+      "np.where",
+      "numpy.where"
+     ],
+     "s": 0.0129,
+     "en": "where"
+    },
+    {
+     "c": "unique",
+     "a": [
+      "уникальные",
+      "np.unique",
+      "numpy.unique"
+     ],
+     "s": 0.0097,
+     "en": "unique"
+    },
+    {
+     "c": "concatenate",
+     "a": [
+      "конкатенейт",
+      "конкат",
+      "np.concatenate",
+      "numpy.concatenate"
+     ],
+     "s": 0.0129,
+     "en": "concatenate"
+    },
+    {
+     "c": "transpose",
+     "a": [
+      "транспонировать",
+      "транспоз",
+      "np.transpose",
+      "numpy.transpose"
+     ],
+     "s": 0.0097,
+     "en": "transpose"
+    },
+    {
+     "c": "argmax",
+     "a": [
+      "арг макс",
+      "аргмакс",
+      "np.argmax",
+      "numpy.argmax"
+     ],
+     "s": 0.0116,
+     "en": "argmax"
+    },
+    {
+     "c": "argmin",
+     "a": [
+      "арг мин",
+      "аргмин",
+      "np.argmin",
+      "numpy.argmin"
+     ],
+     "s": 0.00647,
+     "en": "argmin"
+    },
+    {
+     "c": "sort",
+     "a": [
+      "сортировка",
+      "сорт",
+      "np.sort",
+      "numpy.sort"
+     ],
+     "s": 0.00776,
+     "en": "sort"
+    },
+    {
+     "c": "argsort",
+     "a": [
+      "арг сорт",
+      "аргсорт",
+      "np.argsort",
+      "numpy.argsort"
+     ],
+     "s": 0.00517,
+     "en": "argsort"
+    },
+    {
+     "c": "eye",
+     "a": [
+      "ай",
+      "единичная матрица",
+      "np.eye",
+      "numpy.eye",
+      "ee"
+     ],
+     "s": 0.00647,
+     "en": "eye"
+    },
+    {
+     "c": "identity",
+     "a": [
+      "идентити",
+      "np.identity",
+      "numpy.identity",
+      "identitiy",
+      "identityy"
+     ],
+     "s": 0.00259,
+     "en": "identity"
+    },
+    {
+     "c": "full",
+     "a": [
+      "фулл",
+      "np.full",
+      "numpy.full"
+     ],
+     "s": 0.00388,
+     "en": "full"
+    },
+    {
+     "c": "empty",
+     "a": [
+      "эмпти",
+      "np.empty",
+      "numpy.empty",
+      "emptiy",
+      "emptyy"
+     ],
+     "s": 0.00388,
+     "en": "empty"
+    },
+    {
+     "c": "copy",
+     "a": [
+      "копи",
+      "np.copy",
+      "numpy.copy",
+      "copiy",
+      "copyy"
+     ],
+     "s": 0.00388,
+     "en": "copy"
+    },
+    {
+     "c": "flatten",
+     "a": [
+      "флэттен",
+      "np.flatten",
+      "numpy.flatten"
+     ],
+     "s": 0.00517,
+     "en": "flatten"
+    },
+    {
+     "c": "ravel",
+     "a": [
+      "рэвел",
+      "np.ravel",
+      "numpy.ravel"
+     ],
+     "s": 0.00323,
+     "en": "ravel"
+    },
+    {
+     "c": "squeeze",
+     "a": [
+      "сквиз",
+      "np.squeeze",
+      "numpy.squeeze"
+     ],
+     "s": 0.00388,
+     "en": "squeeze"
+    },
+    {
+     "c": "expand_dims",
+     "a": [
+      "expanddims",
+      "np.expand_dims",
+      "numpy.expand_dims"
+     ],
+     "s": 0.00453,
+     "en": "expand_dims"
+    },
+    {
+     "c": "stack",
+     "a": [
+      "стек",
+      "np.stack",
+      "numpy.stack"
+     ],
+     "s": 0.00517,
+     "en": "stack"
+    },
+    {
+     "c": "vstack",
+     "a": [
+      "v stack",
+      "вистек",
+      "np.vstack",
+      "numpy.vstack"
+     ],
+     "s": 0.00517,
+     "en": "vstack"
+    },
+    {
+     "c": "hstack",
+     "a": [
+      "h stack",
+      "хистек",
+      "np.hstack",
+      "numpy.hstack"
+     ],
+     "s": 0.00517,
+     "en": "hstack"
+    },
+    {
+     "c": "median",
+     "a": [
+      "медиана",
+      "np.median",
+      "numpy.median"
+     ],
+     "s": 0.00647,
+     "en": "median"
+    },
+    {
+     "c": "var",
+     "a": [
+      "variance",
+      "дисперсия",
+      "np.var",
+      "numpy.var"
+     ],
+     "s": 0.00517,
+     "en": "var"
+    },
+    {
+     "c": "cumsum",
+     "a": [
+      "cum sum",
+      "кумсум",
+      "np.cumsum",
+      "numpy.cumsum"
+     ],
+     "s": 0.00388,
+     "en": "cumsum"
+    },
+    {
+     "c": "cumprod",
+     "a": [
+      "cum prod",
+      "np.cumprod",
+      "numpy.cumprod"
+     ],
+     "s": 0.00129,
+     "en": "cumprod"
+    },
+    {
+     "c": "prod",
+     "a": [
+      "произведение",
+      "np.prod",
+      "numpy.prod"
+     ],
+     "s": 0.00259,
+     "en": "prod"
+    },
+    {
+     "c": "diff",
+     "a": [
+      "дифф",
+      "np.diff",
+      "numpy.diff"
+     ],
+     "s": 0.00323,
+     "en": "diff"
+    },
+    {
+     "c": "clip",
+     "a": [
+      "клип",
+      "np.clip",
+      "numpy.clip"
+     ],
+     "s": 0.00388,
+     "en": "clip"
+    },
+    {
+     "c": "abs",
+     "a": [
+      "абс",
+      "absolute",
+      "np.abs",
+      "numpy.abs"
+     ],
+     "s": 0.00388,
+     "en": "abs"
+    },
+    {
+     "c": "round",
+     "a": [
+      "раунд",
+      "np.round",
+      "numpy.round"
+     ],
+     "s": 0.00323,
+     "en": "round"
+    },
+    {
+     "c": "floor",
+     "a": [
+      "флор",
+      "np.floor",
+      "numpy.floor"
+     ],
+     "s": 0.00194,
+     "en": "floor"
+    },
+    {
+     "c": "ceil",
+     "a": [
+      "ceiling",
+      "np.ceil",
+      "numpy.ceil"
+     ],
+     "s": 0.00194,
+     "en": "ceil"
+    },
+    {
+     "c": "sin",
+     "a": [
+      "синус",
+      "np.sin",
+      "numpy.sin"
+     ],
+     "s": 0.00388,
+     "en": "sin"
+    },
+    {
+     "c": "cos",
+     "a": [
+      "косинус",
+      "np.cos",
+      "numpy.cos"
+     ],
+     "s": 0.00323,
+     "en": "cos"
+    },
+    {
+     "c": "tan",
+     "a": [
+      "тангенс",
+      "np.tan",
+      "numpy.tan"
+     ],
+     "s": 0.00129,
+     "en": "tan"
+    },
+    {
+     "c": "arctan2",
+     "a": [
+      "arctan 2",
+      "np.arctan2",
+      "numpy.arctan2"
+     ],
+     "s": 0.00097,
+     "en": "arctan2"
+    },
+    {
+     "c": "pi",
+     "a": [
+      "пи",
+      "np.pi",
+      "numpy.pi"
+     ],
+     "s": 0.00194,
+     "en": "pi"
+    },
+    {
+     "c": "isnan",
+     "a": [
+      "is nan",
+      "np.isnan",
+      "numpy.isnan"
+     ],
+     "s": 0.00388,
+     "en": "isnan"
+    },
+    {
+     "c": "nan_to_num",
+     "a": [
+      "np.nan_to_num",
+      "numpy.nan_to_num"
+     ],
+     "s": 0.00129,
+     "en": "nan_to_num"
+    },
+    {
+     "c": "allclose",
+     "a": [
+      "all close",
+      "np.allclose",
+      "numpy.allclose"
+     ],
+     "s": 0.00194,
+     "en": "allclose"
+    },
+    {
+     "c": "isclose",
+     "a": [
+      "is close",
+      "np.isclose",
+      "numpy.isclose"
+     ],
+     "s": 0.00129,
+     "en": "isclose"
+    },
+    {
+     "c": "array_equal",
+     "a": [
+      "np.array_equal",
+      "numpy.array_equal"
+     ],
+     "s": 0.00194,
+     "en": "array_equal"
+    },
+    {
+     "c": "any",
+     "a": [
+      "эни",
+      "np.any",
+      "numpy.any",
+      "aniy",
+      "anyy"
+     ],
+     "s": 0.00194,
+     "en": "any"
+    },
+    {
+     "c": "all",
+     "a": [
+      "олл",
+      "np.all",
+      "numpy.all"
+     ],
+     "s": 0.00194,
+     "en": "all"
+    },
+    {
+     "c": "meshgrid",
+     "a": [
+      "mesh grid",
+      "np.meshgrid",
+      "numpy.meshgrid"
+     ],
+     "s": 0.00517,
+     "en": "meshgrid"
+    },
+    {
+     "c": "tile",
+     "a": [
+      "тайл",
+      "np.tile",
+      "numpy.tile"
+     ],
+     "s": 0.00259,
+     "en": "tile"
+    },
+    {
+     "c": "repeat",
+     "a": [
+      "репит",
+      "np.repeat",
+      "numpy.repeat"
+     ],
+     "s": 0.00259,
+     "en": "repeat"
+    },
+    {
+     "c": "split",
+     "a": [
+      "сплит",
+      "np.split",
+      "numpy.split"
+     ],
+     "s": 0.00259,
+     "en": "split"
+    },
+    {
+     "c": "array_split",
+     "a": [
+      "np.array_split",
+      "numpy.array_split"
+     ],
+     "s": 0.000776,
+     "en": "array_split"
+    },
+    {
+     "c": "percentile",
+     "a": [
+      "перцентиль",
+      "np.percentile",
+      "numpy.percentile"
+     ],
+     "s": 0.00323,
+     "en": "percentile"
+    },
+    {
+     "c": "quantile",
+     "a": [
+      "квантиль",
+      "np.quantile",
+      "numpy.quantile"
+     ],
+     "s": 0.00194,
+     "en": "quantile"
+    },
+    {
+     "c": "histogram",
+     "a": [
+      "гистограмма",
+      "np.histogram",
+      "numpy.histogram"
+     ],
+     "s": 0.00323,
+     "en": "histogram"
+    },
+    {
+     "c": "bincount",
+     "a": [
+      "bin count",
+      "np.bincount",
+      "numpy.bincount"
+     ],
+     "s": 0.00194,
+     "en": "bincount"
+    },
+    {
+     "c": "corrcoef",
+     "a": [
+      "corr coef",
+      "корреляция",
+      "np.corrcoef",
+      "numpy.corrcoef"
+     ],
+     "s": 0.00259,
+     "en": "corrcoef"
+    },
+    {
+     "c": "cov",
+     "a": [
+      "ковариация",
+      "np.cov",
+      "numpy.cov"
+     ],
+     "s": 0.00194,
+     "en": "cov"
+    },
+    {
+     "c": "convolve",
+     "a": [
+      "свёртка",
+      "конволв",
+      "np.convolve",
+      "numpy.convolve"
+     ],
+     "s": 0.00194,
+     "en": "convolve"
+    },
+    {
+     "c": "einsum",
+     "a": [
+      "эйнсум",
+      "ейнсум",
+      "np.einsum",
+      "numpy.einsum"
+     ],
+     "s": 0.00388,
+     "en": "einsum"
+    },
+    {
+     "c": "tensordot",
+     "a": [
+      "tensor dot",
+      "np.tensordot",
+      "numpy.tensordot"
+     ],
+     "s": 0.00129,
+     "en": "tensordot"
+    },
+    {
+     "c": "outer",
+     "a": [
+      "аутер",
+      "np.outer",
+      "numpy.outer"
+     ],
+     "s": 0.00129,
+     "en": "outer"
+    },
+    {
+     "c": "cross",
+     "a": [
+      "кросс",
+      "np.cross",
+      "numpy.cross"
+     ],
+     "s": 0.00129,
+     "en": "cross"
+    },
+    {
+     "c": "trace",
+     "a": [
+      "трейс",
+      "np.trace",
+      "numpy.trace"
+     ],
+     "s": 0.00194,
+     "en": "trace"
+    },
+    {
+     "c": "diag",
+     "a": [
+      "диаг",
+      "np.diag",
+      "numpy.diag"
+     ],
+     "s": 0.00259,
+     "en": "diag"
+    },
+    {
+     "c": "tril",
+     "a": [
+      "np.tril",
+      "numpy.tril"
+     ],
+     "s": 0.000647,
+     "en": "tril"
+    },
+    {
+     "c": "triu",
+     "a": [
+      "np.triu",
+      "numpy.triu"
+     ],
+     "s": 0.000647,
+     "en": "triu"
+    },
+    {
+     "c": "take",
+     "a": [
+      "np.take",
+      "numpy.take"
+     ],
+     "s": 0.00129,
+     "en": "take"
+    },
+    {
+     "c": "nonzero",
+     "a": [
+      "non zero",
+      "np.nonzero",
+      "numpy.nonzero"
+     ],
+     "s": 0.00194,
+     "en": "nonzero"
+    },
+    {
+     "c": "argwhere",
+     "a": [
+      "arg where",
+      "np.argwhere",
+      "numpy.argwhere"
+     ],
+     "s": 0.00129,
+     "en": "argwhere"
+    },
+    {
+     "c": "searchsorted",
+     "a": [
+      "search sorted",
+      "np.searchsorted",
+      "numpy.searchsorted"
+     ],
+     "s": 0.00129,
+     "en": "searchsorted"
+    },
+    {
+     "c": "polyfit",
+     "a": [
+      "poly fit",
+      "np.polyfit",
+      "numpy.polyfit"
+     ],
+     "s": 0.00259,
+     "en": "polyfit"
+    },
+    {
+     "c": "polyval",
+     "a": [
+      "poly val",
+      "np.polyval",
+      "numpy.polyval"
+     ],
+     "s": 0.00097,
+     "en": "polyval"
+    },
+    {
+     "c": "interp",
+     "a": [
+      "интерп",
+      "np.interp",
+      "numpy.interp"
+     ],
+     "s": 0.00129,
+     "en": "interp"
+    },
+    {
+     "c": "trapz",
+     "a": [
+      "trapezoid",
+      "np.trapz",
+      "numpy.trapz"
+     ],
+     "s": 0.00129,
+     "en": "trapz"
+    },
+    {
+     "c": "gradient",
+     "a": [
+      "градиент",
+      "np.gradient",
+      "numpy.gradient"
+     ],
+     "s": 0.00194,
+     "en": "gradient"
+    },
+    {
+     "c": "logspace",
+     "a": [
+      "log space",
+      "np.logspace",
+      "numpy.logspace"
+     ],
+     "s": 0.00129,
+     "en": "logspace"
+    },
+    {
+     "c": "zeros_like",
+     "a": [
+      "np.zeros_like",
+      "numpy.zeros_like"
+     ],
+     "s": 0.00453,
+     "en": "zeros_like"
+    },
+    {
+     "c": "ones_like",
+     "a": [
+      "np.ones_like",
+      "numpy.ones_like"
+     ],
+     "s": 0.00259,
+     "en": "ones_like"
+    },
+    {
+     "c": "full_like",
+     "a": [
+      "np.full_like",
+      "numpy.full_like"
+     ],
+     "s": 0.00097,
+     "en": "full_like"
+    },
+    {
+     "c": "empty_like",
+     "a": [
+      "np.empty_like",
+      "numpy.empty_like"
+     ],
+     "s": 0.000776,
+     "en": "empty_like"
+    },
+    {
+     "c": "loadtxt",
+     "a": [
+      "load txt",
+      "np.loadtxt",
+      "numpy.loadtxt"
+     ],
+     "s": 0.00259,
+     "en": "loadtxt"
+    },
+    {
+     "c": "genfromtxt",
+     "a": [
+      "gen from txt",
+      "np.genfromtxt",
+      "numpy.genfromtxt"
+     ],
+     "s": 0.00097,
+     "en": "genfromtxt"
+    },
+    {
+     "c": "savetxt",
+     "a": [
+      "save txt",
+      "np.savetxt",
+      "numpy.savetxt"
+     ],
+     "s": 0.00129,
+     "en": "savetxt"
+    },
+    {
+     "c": "load",
+     "a": [
+      "np.load",
+      "numpy.load"
+     ],
+     "s": 0.00194,
+     "en": "load"
+    },
+    {
+     "c": "save",
+     "a": [
+      "np.save",
+      "numpy.save"
+     ],
+     "s": 0.00194,
+     "en": "save"
+    },
+    {
+     "c": "vectorize",
+     "a": [
+      "векторизация",
+      "np.vectorize",
+      "numpy.vectorize"
+     ],
+     "s": 0.00259,
+     "en": "vectorize"
+    },
+    {
+     "c": "apply_along_axis",
+     "a": [
+      "np.apply_along_axis",
+      "numpy.apply_along_axis"
+     ],
+     "s": 0.00097,
+     "en": "apply_along_axis"
+    },
+    {
+     "c": "bitwise_and",
+     "a": [
+      "np.bitwise_and",
+      "numpy.bitwise_and"
+     ],
+     "s": 0.000517,
+     "en": "bitwise_and"
+    },
+    {
+     "c": "left_shift",
+     "a": [
+      "np.left_shift",
+      "numpy.left_shift"
+     ],
+     "s": 0.000517,
+     "en": "left_shift"
+    },
+    {
+     "c": "packbits",
+     "a": [
+      "pack bits",
+      "np.packbits",
+      "numpy.packbits"
+     ],
+     "s": 0.000323,
+     "en": "packbits"
+    },
+    {
+     "c": "unpackbits",
+     "a": [
+      "unpack bits",
+      "np.unpackbits",
+      "numpy.unpackbits"
+     ],
+     "s": 0.000259,
+     "en": "unpackbits"
+    },
+    {
+     "c": "fromfunction",
+     "a": [
+      "from function",
+      "np.fromfunction",
+      "numpy.fromfunction"
+     ],
+     "s": 0.000388,
+     "en": "fromfunction"
+    },
+    {
+     "c": "frombuffer",
+     "a": [
+      "from buffer",
+      "np.frombuffer",
+      "numpy.frombuffer"
+     ],
+     "s": 0.000517,
+     "en": "frombuffer"
+    },
+    {
+     "c": "nditer",
+     "a": [
+      "nd iter",
+      "np.nditer",
+      "numpy.nditer"
+     ],
+     "s": 0.000388,
+     "en": "nditer"
+    },
+    {
+     "c": "ndenumerate",
+     "a": [
+      "nd enumerate",
+      "np.ndenumerate",
+      "numpy.ndenumerate"
+     ],
+     "s": 0.000259,
+     "en": "ndenumerate"
+    },
+    {
+     "c": "lexsort",
+     "a": [
+      "lex sort",
+      "np.lexsort",
+      "numpy.lexsort"
+     ],
+     "s": 0.000388,
+     "en": "lexsort"
+    },
+    {
+     "c": "partition",
+     "a": [
+      "np.partition",
+      "numpy.partition"
+     ],
+     "s": 0.000647,
+     "en": "partition"
+    },
+    {
+     "c": "ptp",
+     "a": [
+      "peak to peak",
+      "np.ptp",
+      "numpy.ptp"
+     ],
+     "s": 0.000517,
+     "en": "ptp"
+    },
+    {
+     "c": "nanmean",
+     "a": [
+      "nan mean",
+      "np.nanmean",
+      "numpy.nanmean"
+     ],
+     "s": 0.00129,
+     "en": "nanmean"
+    },
+    {
+     "c": "nansum",
+     "a": [
+      "nan sum",
+      "np.nansum",
+      "numpy.nansum"
+     ],
+     "s": 0.00097,
+     "en": "nansum"
+    },
+    {
+     "c": "nanmax",
+     "a": [
+      "nan max",
+      "np.nanmax",
+      "numpy.nanmax"
+     ],
+     "s": 0.000647,
+     "en": "nanmax"
+    },
+    {
+     "c": "average",
+     "a": [
+      "среднее взвешенное",
+      "np.average",
+      "numpy.average"
+     ],
+     "s": 0.00388,
+     "en": "average"
+    },
+    {
+     "c": "hypot",
+     "a": [
+      "hypotenuse",
+      "np.hypot",
+      "numpy.hypot"
+     ],
+     "s": 0.000517,
+     "en": "hypot"
+    },
+    {
+     "c": "deg2rad",
+     "a": [
+      "deg 2 rad",
+      "radians",
+      "np.deg2rad",
+      "numpy.deg2rad"
+     ],
+     "s": 0.00097,
+     "en": "deg2rad"
+    },
+    {
+     "c": "rad2deg",
+     "a": [
+      "rad 2 deg",
+      "degrees",
+      "np.rad2deg",
+      "numpy.rad2deg"
+     ],
+     "s": 0.000776,
+     "en": "rad2deg"
+    },
+    {
+     "c": "sinc",
+     "a": [
+      "np.sinc",
+      "numpy.sinc"
+     ],
+     "s": 0.000388,
+     "en": "sinc"
+    },
+    {
+     "c": "i0",
+     "a": [
+      "bessel",
+      "np.i0",
+      "numpy.i0"
+     ],
+     "s": 0.000194,
+     "en": "i0"
+    },
+    {
+     "c": "kaiser",
+     "a": [
+      "np.kaiser",
+      "numpy.kaiser"
+     ],
+     "s": 0.000259,
+     "en": "kaiser"
+    },
+    {
+     "c": "hamming",
+     "a": [
+      "np.hamming",
+      "numpy.hamming"
+     ],
+     "s": 0.000517,
+     "en": "hamming"
+    },
+    {
+     "c": "blackman",
+     "a": [
+      "np.blackman",
+      "numpy.blackman"
+     ],
+     "s": 0.000388,
+     "en": "blackman"
+    },
+    {
+     "c": "bartlett",
+     "a": [
+      "np.bartlett",
+      "numpy.bartlett"
+     ],
+     "s": 0.000259,
+     "en": "bartlett"
+    },
+    {
+     "c": "hanning",
+     "a": [
+      "ханнинг",
+      "np.hanning",
+      "numpy.hanning"
+     ],
+     "s": 0.000517,
+     "en": "hanning"
+    },
+    {
+     "c": "linalg.inv",
+     "a": [
+      "inv",
+      "inverse",
+      "обратная матрица",
+      "np.linalg.inv",
+      "numpy.linalg.inv"
+     ],
+     "s": 0.00647,
+     "en": "linalg.inv"
+    },
+    {
+     "c": "linalg.det",
+     "a": [
+      "det",
+      "determinant",
+      "определитель",
+      "np.linalg.det",
+      "numpy.linalg.det"
+     ],
+     "s": 0.00517,
+     "en": "linalg.det"
+    },
+    {
+     "c": "linalg.eig",
+     "a": [
+      "eig",
+      "собственные значения",
+      "np.linalg.eig",
+      "numpy.linalg.eig"
+     ],
+     "s": 0.00388,
+     "en": "linalg.eig"
+    },
+    {
+     "c": "linalg.norm",
+     "a": [
+      "norm",
+      "норма",
+      "np.linalg.norm",
+      "numpy.linalg.norm"
+     ],
+     "s": 0.00647,
+     "en": "linalg.norm"
+    },
+    {
+     "c": "linalg.solve",
+     "a": [
+      "solve",
+      "np.linalg.solve",
+      "numpy.linalg.solve"
+     ],
+     "s": 0.00323,
+     "en": "linalg.solve"
+    },
+    {
+     "c": "linalg.svd",
+     "a": [
+      "svd",
+      "np.linalg.svd",
+      "numpy.linalg.svd"
+     ],
+     "s": 0.00323,
+     "en": "linalg.svd"
+    },
+    {
+     "c": "fft.fft",
+     "a": [
+      "fft",
+      "фурье",
+      "np.fft.fft",
+      "numpy.fft.fft"
+     ],
+     "s": 0.00323,
+     "en": "fft.fft"
+    },
+    {
+     "c": "random.seed",
+     "a": [
+      "seed",
+      "сид",
+      "np.random.seed",
+      "numpy.random.seed"
+     ],
+     "s": 0.00776,
+     "en": "random.seed"
+    },
+    {
+     "c": "random.randint",
+     "a": [
+      "randint",
+      "ранд инт",
+      "np.random.randint",
+      "numpy.random.randint"
+     ],
+     "s": 0.00647,
+     "en": "random.randint"
+    },
+    {
+     "c": "random.randn",
+     "a": [
+      "randn",
+      "ранд н",
+      "np.random.randn",
+      "numpy.random.randn"
+     ],
+     "s": 0.00776,
+     "en": "random.randn"
+    },
+    {
+     "c": "random.choice",
+     "a": [
+      "choice",
+      "чойс",
+      "np.random.choice",
+      "numpy.random.choice"
+     ],
+     "s": 0.00517,
+     "en": "random.choice"
+    },
+    {
+     "c": "random.shuffle",
+     "a": [
+      "shuffle",
+      "шафл",
+      "np.random.shuffle",
+      "numpy.random.shuffle"
+     ],
+     "s": 0.00323,
+     "en": "random.shuffle"
+    },
+    {
+     "c": "random.normal",
+     "a": [
+      "normal",
+      "нормальное",
+      "np.random.normal",
+      "numpy.random.normal"
+     ],
+     "s": 0.00388,
+     "en": "random.normal"
+    },
+    {
+     "c": "random.uniform",
+     "a": [
+      "uniform",
+      "np.random.uniform",
+      "numpy.random.uniform"
+     ],
+     "s": 0.00259,
+     "en": "random.uniform"
+    },
+    {
+     "c": "random.permutation",
+     "a": [
+      "permutation",
+      "np.random.permutation",
+      "numpy.random.permutation"
+     ],
+     "s": 0.00194,
+     "en": "random.permutation"
+    }
+   ],
+   "reject": [
+    "pandas",
+    "scipy",
+    "matplotlib",
+    "ndarray",
+    "tensor",
+    "list",
+    "len",
+    "range",
+    "numpy",
+    "функция",
+    "function"
+   ],
+   "golden": {
+    "c": "hanning",
+    "why": "оконная функция Ханна названа в честь австрийского метеоролога Юлиуса фон Ханна"
+   },
+   "judgeHint": "Засчитывать функции NumPy: создания массивов (array, zeros, arange), математические (sqrt, exp, sin), статистические (mean, std, median), линейная алгебра (linalg.inv, dot, matmul), случайные числа (random.rand, random.seed), сортировка, форма и склейка, ввод-вывод. Запись с префиксом np. или numpy. и без него считается одним ответом. Функции из подмодулей (np.linalg.inv, np.random.seed) тоже засчитываются, а сам модуль (linalg, random) без функции считается ответом random. Другие библиотеки (pandas, SciPy), встроенные функции Python (len, range) и класс ndarray не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "pandas": "это отдельная библиотека, а не функция NumPy",
+    "scipy": "это отдельная библиотека, а не функция NumPy",
+    "matplotlib": "это отдельная библиотека, а не функция NumPy",
+    "ndarray": "это класс массива, а не функция",
+    "tensor": "это понятие из других библиотек, а не функция NumPy",
+    "list": "это встроенный тип Python, а не функция NumPy",
+    "len": "это встроенная функция Python, а не NumPy",
+    "range": "это встроенная функция Python, а не NumPy",
+    "numpy": "нужна конкретная функция, а не название библиотеки",
+    "функция": "нужно назвать конкретную функцию"
+   },
+   "en": {
+    "text": "Name a NumPy function",
+    "note": "Like np.array or np.mean",
+    "hint": "Count NumPy functions: array creation (array, zeros, arange), math (sqrt, exp, sin), statistics (mean, std, median), linear algebra (linalg.inv, dot, matmul), random numbers (random.rand, random.seed), sorting, shape and joining, input and output. With or without the np. or numpy. prefix it is one answer. Functions of submodules (np.linalg.inv, np.random.seed) count too; the bare module random counts as the answer random. Other libraries (pandas, SciPy), built-in Python functions (len, range) and the ndarray class do not count. Russian and English names count the same.",
+    "golden": "the Hann window function is named after the Austrian meteorologist Julius von Hann",
+    "rejectWhy": {
+     "pandas": "a separate library, not a NumPy function",
+     "scipy": "a separate library, not a NumPy function",
+     "matplotlib": "a separate library, not a NumPy function",
+     "ndarray": "the array class, not a function",
+     "tensor": "a concept from other libraries, not a NumPy function",
+     "list": "a built-in Python type, not a NumPy function",
+     "len": "a built-in Python function, not NumPy",
+     "range": "a built-in Python function, not NumPy",
+     "numpy": "a specific function is needed, not the library name",
+     "function": "name a specific function"
+    }
+   }
+  },
+  {
+   "id": "i26r2",
+   "text": "Назовите термин из моделирования хранилищ данных",
+   "note": "Как таблица фактов или схема «звезда»",
+   "strip": [
+    "термин",
+    "моделирование",
+    "term",
+    "modeling",
+    "modelling",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Fact table",
+     "a": [
+      "таблица фактов",
+      "факты",
+      "fact",
+      "facts",
+      "фактовая таблица"
+     ],
+     "s": 0.201,
+     "en": "Fact table"
+    },
+    {
+     "c": "Dimension table",
+     "a": [
+      "таблица измерений",
+      "измерения",
+      "dimension",
+      "dimensions",
+      "dim",
+      "dim table",
+      "измерение",
+      "справочник измерений"
+     ],
+     "s": 0.1,
+     "en": "Dimension table"
+    },
+    {
+     "c": "Star schema",
+     "a": [
+      "схема звезда",
+      "звезда",
+      "звёздная схема",
+      "star"
+     ],
+     "s": 0.0803,
+     "en": "Star schema"
+    },
+    {
+     "c": "Snowflake schema",
+     "a": [
+      "схема снежинка",
+      "снежинка",
+      "снежинки",
+      "snowflake"
+     ],
+     "s": 0.0402,
+     "en": "Snowflake schema"
+    },
+    {
+     "c": "ETL",
+     "a": [
+      "extract transform load",
+      "этл",
+      "загрузка данных"
+     ],
+     "s": 0.0402,
+     "en": "ETL"
+    },
+    {
+     "c": "Slowly Changing Dimension",
+     "a": [
+      "scd",
+      "медленно меняющиеся измерения",
+      "медленно меняющееся измерение",
+      "мми",
+      "slowliy changing dimension",
+      "slowlyy changing dimension"
+     ],
+     "s": 0.0268,
+     "en": "Slowly changing dimension"
+    },
+    {
+     "c": "SCD Type 2",
+     "a": [
+      "scd2",
+      "scd 2",
+      "scd тип 2",
+      "scd2 тип 2"
+     ],
+     "s": 0.0134,
+     "en": "SCD Type 2"
+    },
+    {
+     "c": "Data mart",
+     "a": [
+      "витрина",
+      "витрина данных",
+      "витрины данных",
+      "дата март",
+      "datamart"
+     ],
+     "s": 0.0234,
+     "en": "Data mart"
+    },
+    {
+     "c": "Data warehouse",
+     "a": [
+      "хранилище данных",
+      "dwh",
+      "dw",
+      "edw",
+      "хранилище"
+     ],
+     "s": 0.0201,
+     "en": "Data warehouse"
+    },
+    {
+     "c": "Data vault",
+     "a": [
+      "дата волт",
+      "data vault 2.0",
+      "dv"
+     ],
+     "s": 0.0167,
+     "en": "Data vault"
+    },
+    {
+     "c": "Surrogate key",
+     "a": [
+      "суррогатный ключ",
+      "суррогат",
+      "surrogate"
+     ],
+     "s": 0.0201,
+     "en": "Surrogate key"
+    },
+    {
+     "c": "Natural key",
+     "a": [
+      "натуральный ключ"
+     ],
+     "s": 0.00535,
+     "en": "Natural key"
+    },
+    {
+     "c": "Business key",
+     "a": [
+      "бизнес ключ"
+     ],
+     "s": 0.00402,
+     "en": "Business key"
+    },
+    {
+     "c": "Grain",
+     "a": [
+      "гранулярность",
+      "зерно",
+      "зернистость",
+      "granularity"
+     ],
+     "s": 0.0167,
+     "en": "Grain"
+    },
+    {
+     "c": "ELT",
+     "a": [
+      "элт"
+     ],
+     "s": 0.0134,
+     "en": "ELT"
+    },
+    {
+     "c": "OLAP",
+     "a": [
+      "олап",
+      "оперативная аналитическая обработка"
+     ],
+     "s": 0.0167,
+     "en": "OLAP"
+    },
+    {
+     "c": "OLTP",
+     "a": [
+      "олтп"
+     ],
+     "s": 0.00803,
+     "en": "OLTP"
+    },
+    {
+     "c": "Cube",
+     "a": [
+      "куб",
+      "olap cube",
+      "olap куб",
+      "кубы"
+     ],
+     "s": 0.0134,
+     "en": "Cube"
+    },
+    {
+     "c": "Measure",
+     "a": [
+      "мера",
+      "меры",
+      "метрика",
+      "measures"
+     ],
+     "s": 0.01,
+     "en": "Measure"
+    },
+    {
+     "c": "Metric",
+     "a": [
+      "метрики",
+      "metrics"
+     ],
+     "s": 0.00402,
+     "en": "Metric"
+    },
+    {
+     "c": "Attribute",
+     "a": [
+      "атрибут",
+      "атрибуты",
+      "attributes"
+     ],
+     "s": 0.00669,
+     "en": "Attribute"
+    },
+    {
+     "c": "Hierarchy",
+     "a": [
+      "иерархия",
+      "hierarchiy",
+      "hierarchyy"
+     ],
+     "s": 0.00535,
+     "en": "Hierarchy"
+    },
+    {
+     "c": "Drill down",
+     "a": [
+      "детализация",
+      "дрилл даун",
+      "drilldown"
+     ],
+     "s": 0.00669,
+     "en": "Drill down"
+    },
+    {
+     "c": "Roll up",
+     "a": [
+      "rollup",
+      "агрегация",
+      "свёртка"
+     ],
+     "s": 0.00402,
+     "en": "Roll up"
+    },
+    {
+     "c": "Slice and dice",
+     "a": [
+      "slice",
+      "dice",
+      "срез",
+      "срезы",
+      "slice dice"
+     ],
+     "s": 0.00535,
+     "en": "Slice and dice"
+    },
+    {
+     "c": "Pivot",
+     "a": [
+      "сводная таблица",
+      "пивот",
+      "pivot table"
+     ],
+     "s": 0.00335,
+     "en": "Pivot"
+    },
+    {
+     "c": "Kimball",
+     "a": [
+      "кимбалл",
+      "ральф кимбалл",
+      "ralph kimball",
+      "kimball methodology"
+     ],
+     "s": 0.01,
+     "en": "Kimball"
+    },
+    {
+     "c": "Inmon",
+     "a": [
+      "инмон",
+      "билл инмон",
+      "bill inmon"
+     ],
+     "s": 0.00669,
+     "en": "Inmon"
+    },
+    {
+     "c": "Staging area",
+     "a": [
+      "staging",
+      "стейджинг",
+      "стейджинг-область",
+      "область подготовки",
+      "staging layer",
+      "stage"
+     ],
+     "s": 0.0134,
+     "en": "Staging area"
+    },
+    {
+     "c": "Operational data store",
+     "a": [
+      "ods",
+      "оперативное хранилище",
+      "ods слой"
+     ],
+     "s": 0.01,
+     "en": "Operational data store"
+    },
+    {
+     "c": "Conformed dimension",
+     "a": [
+      "согласованное измерение",
+      "conformed dimensions",
+      "общее измерение"
+     ],
+     "s": 0.00669,
+     "en": "Conformed dimension"
+    },
+    {
+     "c": "Degenerate dimension",
+     "a": [
+      "вырожденное измерение",
+      "degenerate"
+     ],
+     "s": 0.00535,
+     "en": "Degenerate dimension"
+    },
+    {
+     "c": "Junk dimension",
+     "a": [
+      "мусорное измерение",
+      "junk"
+     ],
+     "s": 0.00402,
+     "en": "Junk dimension"
+    },
+    {
+     "c": "Role-playing dimension",
+     "a": [
+      "ролевое измерение",
+      "role-playing"
+     ],
+     "s": 0.00268,
+     "en": "Role-playing dimension"
+    },
+    {
+     "c": "Factless fact table",
+     "a": [
+      "таблица фактов без фактов",
+      "factless table",
+      "factless fact"
+     ],
+     "s": 0.00201,
+     "en": "Factless fact table"
+    },
+    {
+     "c": "Transaction fact table",
+     "a": [
+      "транзакционная таблица фактов",
+      "transactional fact table"
+     ],
+     "s": 0.00335,
+     "en": "Transaction fact table"
+    },
+    {
+     "c": "Periodic snapshot fact table",
+     "a": [
+      "periodic snapshot",
+      "снимок",
+      "периодический снимок"
+     ],
+     "s": 0.00201,
+     "en": "Periodic snapshot fact table"
+    },
+    {
+     "c": "Accumulating snapshot fact table",
+     "a": [
+      "accumulating snapshot"
+     ],
+     "s": 0.00134,
+     "en": "Accumulating snapshot fact table"
+    },
+    {
+     "c": "Bridge table",
+     "a": [
+      "мост",
+      "таблица-мост",
+      "bridge",
+      "many to many bridge"
+     ],
+     "s": 0.00535,
+     "en": "Bridge table"
+    },
+    {
+     "c": "Outrigger dimension",
+     "a": [
+      "outrigger",
+      "аутригер"
+     ],
+     "s": 0.00134,
+     "en": "Outrigger dimension"
+    },
+    {
+     "c": "Mini-dimension",
+     "a": [
+      "минидименшн",
+      "мини-измерение"
+     ],
+     "s": 0.001,
+     "en": "Mini-dimension"
+    },
+    {
+     "c": "Bus matrix",
+     "a": [
+      "шина данных",
+      "enterprise bus matrix",
+      "bus architecture",
+      "шина измерений"
+     ],
+     "s": 0.00268,
+     "en": "Bus matrix"
+    },
+    {
+     "c": "Fact constellation",
+     "a": [
+      "galaxy schema",
+      "созвездие фактов",
+      "схема галактика",
+      "схема созвездие"
+     ],
+     "s": 0.00268,
+     "en": "Fact constellation"
+    },
+    {
+     "c": "Hub",
+     "a": [
+      "хаб",
+      "hubs"
+     ],
+     "s": 0.00535,
+     "en": "Hub"
+    },
+    {
+     "c": "Satellite",
+     "a": [
+      "сателлит",
+      "sat",
+      "satellites"
+     ],
+     "s": 0.00535,
+     "en": "Satellite"
+    },
+    {
+     "c": "Link",
+     "a": [
+      "линк",
+      "ссылка",
+      "link table"
+     ],
+     "s": 0.00335,
+     "en": "Link"
+    },
+    {
+     "c": "PIT table",
+     "a": [
+      "pit",
+      "point in time table"
+     ],
+     "s": 0.001,
+     "en": "PIT table"
+    },
+    {
+     "c": "Anchor modeling",
+     "a": [
+      "якорное моделирование",
+      "anchor model",
+      "anchor"
+     ],
+     "s": 0.000803,
+     "en": "Anchor modeling"
+    },
+    {
+     "c": "Data lake",
+     "a": [
+      "озеро данных",
+      "дата лейк",
+      "datalake"
+     ],
+     "s": 0.0134,
+     "en": "Data lake"
+    },
+    {
+     "c": "Lakehouse",
+     "a": [
+      "дата лейкхаус",
+      "lake house",
+      "data lakehouse"
+     ],
+     "s": 0.00535,
+     "en": "Lakehouse"
+    },
+    {
+     "c": "Medallion architecture",
+     "a": [
+      "medallion",
+      "bronze silver gold",
+      "бронза серебро золото",
+      "медальон",
+      "multi hop"
+     ],
+     "s": 0.00535,
+     "en": "Medallion architecture"
+    },
+    {
+     "c": "Lookup table",
+     "a": [
+      "справочник",
+      "lookup",
+      "справочная таблица",
+      "reference table"
+     ],
+     "s": 0.00535,
+     "en": "Lookup table"
+    },
+    {
+     "c": "Late-arriving dimension",
+     "a": [
+      "late arriving facts",
+      "late arriving data",
+      "опоздавшие данные"
+     ],
+     "s": 0.00134,
+     "en": "Late-arriving dimension"
+    },
+    {
+     "c": "Inferred member",
+     "a": [
+      "inferred dimension member",
+      "early arriving fact"
+     ],
+     "s": 0.000669,
+     "en": "Inferred member"
+    },
+    {
+     "c": "Aggregate table",
+     "a": [
+      "aggregate",
+      "агрегат",
+      "агрегированная таблица",
+      "aggregates"
+     ],
+     "s": 0.00402,
+     "en": "Aggregate table"
+    },
+    {
+     "c": "Materialized view",
+     "a": [
+      "матвью",
+      "материализованное представление",
+      "mview",
+      "mat view"
+     ],
+     "s": 0.00669,
+     "en": "Materialized view"
+    },
+    {
+     "c": "Denormalization",
+     "a": [
+      "денормализация"
+     ],
+     "s": 0.00803,
+     "en": "Denormalization"
+    },
+    {
+     "c": "Normalization",
+     "a": [
+      "нормализация"
+     ],
+     "s": 0.00335,
+     "en": "Normalization"
+    },
+    {
+     "c": "Third normal form",
+     "a": [
+      "3nf",
+      "3нф",
+      "третья нормальная форма"
+     ],
+     "s": 0.00535,
+     "en": "Third normal form"
+    },
+    {
+     "c": "Data lineage",
+     "a": [
+      "линидж",
+      "lineage",
+      "происхождение данных"
+     ],
+     "s": 0.00535,
+     "en": "Data lineage"
+    },
+    {
+     "c": "Metadata",
+     "a": [
+      "метаданные"
+     ],
+     "s": 0.00402,
+     "en": "Metadata"
+    },
+    {
+     "c": "Change data capture",
+     "a": [
+      "cdc",
+      "захват изменений"
+     ],
+     "s": 0.00669,
+     "en": "Change data capture"
+    },
+    {
+     "c": "Partitioning",
+     "a": [
+      "партиционирование",
+      "секционирование",
+      "partition"
+     ],
+     "s": 0.00535,
+     "en": "Partitioning"
+    },
+    {
+     "c": "Columnar storage",
+     "a": [
+      "колоночное хранение",
+      "колоночная база",
+      "column store",
+      "columnstore",
+      "columnar"
+     ],
+     "s": 0.00335,
+     "en": "Columnar storage"
+    },
+    {
+     "c": "Dimensional modeling",
+     "a": [
+      "dimensional model",
+      "многомерное моделирование",
+      "размерностное моделирование"
+     ],
+     "s": 0.00803,
+     "en": "Dimensional modeling"
+    },
+    {
+     "c": "Dimension hierarchy",
+     "a": [
+      "иерархия измерения",
+      "dimension hierarchiy",
+      "dimension hierarchyy"
+     ],
+     "s": 0.00134,
+     "en": "Dimension hierarchy"
+    },
+    {
+     "c": "Conformed fact",
+     "a": [
+      "conformed facts"
+     ],
+     "s": 0.000803,
+     "en": "Conformed fact"
+    },
+    {
+     "c": "Additive measure",
+     "a": [
+      "additive fact",
+      "аддитивная мера",
+      "additivity",
+      "additive"
+     ],
+     "s": 0.00201,
+     "en": "Additive measure"
+    },
+    {
+     "c": "Semi-additive measure",
+     "a": [
+      "semi additive",
+      "полуаддитивная мера",
+      "semi-additive fact"
+     ],
+     "s": 0.00134,
+     "en": "Semi-additive measure"
+    },
+    {
+     "c": "Non-additive measure",
+     "a": [
+      "non additive",
+      "неаддитивная мера"
+     ],
+     "s": 0.000803,
+     "en": "Non-additive measure"
+    },
+    {
+     "c": "Rapidly changing dimension",
+     "a": [
+      "rcd",
+      "быстро меняющееся измерение",
+      "rapidliy changing dimension",
+      "rapidlyy changing dimension"
+     ],
+     "s": 0.000803,
+     "en": "Rapidly changing dimension"
+    },
+    {
+     "c": "Slowly changing dimension type 1",
+     "a": [
+      "scd1",
+      "scd 1",
+      "scd type 1",
+      "scd тип 1",
+      "slowliy changing dimension type 1",
+      "slowlyy changing dimension type 1"
+     ],
+     "s": 0.00402,
+     "en": "Slowly changing dimension type 1"
+    },
+    {
+     "c": "Slowly changing dimension type 3",
+     "a": [
+      "scd3",
+      "scd 3",
+      "scd type 3",
+      "slowliy changing dimension type 3",
+      "slowlyy changing dimension type 3"
+     ],
+     "s": 0.00201,
+     "en": "Slowly changing dimension type 3"
+    },
+    {
+     "c": "SCD Type 6",
+     "a": [
+      "scd6",
+      "scd 6",
+      "hybrid scd"
+     ],
+     "s": 0.000669,
+     "en": "SCD Type 6"
+    },
+    {
+     "c": "Snowflaking",
+     "a": [
+      "снежинкование"
+     ],
+     "s": 0.000535,
+     "en": "Snowflaking"
+    },
+    {
+     "c": "Tombstone record",
+     "a": [
+      "tombstone",
+      "надгробие"
+     ],
+     "s": 0.000335,
+     "en": "Tombstone record"
+    },
+    {
+     "c": "Effective dating",
+     "a": [
+      "effective date",
+      "valid from valid to",
+      "valid from",
+      "scd dates"
+     ],
+     "s": 0.00201,
+     "en": "Effective dating"
+    },
+    {
+     "c": "Flag column",
+     "a": [
+      "is current",
+      "current flag",
+      "флаг актуальности"
+     ],
+     "s": 0.00201,
+     "en": "Flag column"
+    },
+    {
+     "c": "Hash key",
+     "a": [
+      "hashkey",
+      "хэш ключ",
+      "hash diff",
+      "hashdiff"
+     ],
+     "s": 0.00201,
+     "en": "Hash key"
+    },
+    {
+     "c": "Business vault",
+     "a": [
+      "бизнес волт",
+      "business data vault"
+     ],
+     "s": 0.000803,
+     "en": "Business vault"
+    },
+    {
+     "c": "Raw vault",
+     "a": [
+      "raw data vault",
+      "сырой волт"
+     ],
+     "s": 0.001,
+     "en": "Raw vault"
+    },
+    {
+     "c": "Information mart",
+     "a": [
+      "information marts",
+      "инфо март"
+     ],
+     "s": 0.000402,
+     "en": "Information mart"
+    },
+    {
+     "c": "Reference data",
+     "a": [
+      "референсные данные",
+      "нси"
+     ],
+     "s": 0.00268,
+     "en": "Reference data"
+    },
+    {
+     "c": "Master data",
+     "a": [
+      "мастер-данные",
+      "mdm",
+      "master data management"
+     ],
+     "s": 0.00402,
+     "en": "Master data"
+    },
+    {
+     "c": "Calendar dimension",
+     "a": [
+      "date dimension",
+      "dim date",
+      "измерение даты",
+      "измерение времени",
+      "time dimension"
+     ],
+     "s": 0.00669,
+     "en": "Calendar dimension"
+    }
+   ],
+   "reject": [
+    "sql",
+    "database",
+    "база данных",
+    "snowflake db",
+    "redshift",
+    "bigquery",
+    "clickhouse",
+    "airflow",
+    "dbt",
+    "термин",
+    "a database",
+    "term"
+   ],
+   "golden": {
+    "c": "Anchor modeling",
+    "why": "якорное моделирование придумали Олле Регардт и Ларс Рённбэк в Швеции: первое хранилище по этой технике построили в 2004 году для страховой компании, а таблицы получаются почти в шестой нормальной форме"
+   },
+   "judgeHint": "Засчитывать термины моделирования и проектирования хранилищ данных: таблицы фактов и измерений, схемы (звезда, снежинка), медленно меняющиеся измерения (SCD всех типов), подходы (Кимбалл, Инмон, Data Vault, якорное моделирование), элементы Data Vault (Hub, Link, Satellite), слои и понятия (staging, ODS, витрина, гранулярность, суррогатный ключ), OLAP-термины (куб, мера, drill down). SCD Type 1, 2, 3 и 6 считаются разными ответами, просто SCD и «медленно меняющиеся измерения» считаются одним ответом. Названия продуктов (Snowflake, Redshift, BigQuery), инструменты (dbt, Airflow) и общие слова («база данных») не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "sql": "это язык запросов, а не термин моделирования хранилищ",
+    "database": "это слишком общее понятие, а не термин моделирования хранилищ",
+    "база данных": "это слишком общее понятие, а не термин моделирования хранилищ",
+    "snowflake db": "это продукт, а не термин моделирования",
+    "redshift": "это продукт, а не термин моделирования",
+    "bigquery": "это продукт, а не термин моделирования",
+    "clickhouse": "это продукт, а не термин моделирования",
+    "airflow": "это инструмент, а не термин моделирования",
+    "dbt": "это инструмент, а не термин моделирования",
+    "термин": "нужно назвать конкретный термин"
+   },
+   "en": {
+    "text": "Name a term from data warehouse modeling",
+    "note": "Like fact table or star schema",
+    "hint": "Count terms from data warehouse modeling and design: fact and dimension tables, schemas (star, snowflake), slowly changing dimensions (SCD of every type), approaches (Kimball, Inmon, Data Vault, anchor modeling), Data Vault parts (Hub, Link, Satellite), layers and concepts (staging, ODS, data mart, grain, surrogate key), OLAP terms (cube, measure, drill down). SCD Type 1, 2, 3 and 6 are different answers; plain SCD and slowly changing dimension are one answer. Product names (Snowflake, Redshift, BigQuery), tools (dbt, Airflow) and general words (database) do not count. Russian and English names count the same.",
+    "golden": "anchor modeling was created by Olle Regardt and Lars Ronnback in Sweden: the first data warehouse built with it was made in 2004 for an insurance company, and its tables end up mostly in sixth normal form",
+    "rejectWhy": {
+     "sql": "a query language, not a warehouse modeling term",
+     "database": "too general, not a warehouse modeling term",
+     "a database": "too general, not a warehouse modeling term",
+     "snowflake db": "a product, not a modeling term",
+     "redshift": "a product, not a modeling term",
+     "bigquery": "a product, not a modeling term",
+     "clickhouse": "a product, not a modeling term",
+     "airflow": "a tool, not a modeling term",
+     "dbt": "a tool, not a modeling term",
+     "term": "name a specific term"
+    }
+   }
+  },
+  {
+   "id": "i26r3",
+   "text": "Назовите тип слоя нейронной сети",
+   "note": "Как свёрточный слой",
+   "strip": [
+    "слой",
+    "тип слоя",
+    "нейросеть",
+    "нейронная сеть",
+    "layer",
+    "type of layer",
+    "neural network",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Convolutional layer",
+     "a": [
+      "свёрточный слой",
+      "convolution",
+      "conv",
+      "conv2d",
+      "свертка",
+      "conv layer",
+      "cnn layer",
+      "convolutional",
+      "convolutional laer"
+     ],
+     "s": 0.153,
+     "en": "Convolutional layer"
+    },
+    {
+     "c": "Dense layer",
+     "a": [
+      "полносвязный слой",
+      "fully connected",
+      "fully connected layer",
+      "fc",
+      "fc layer",
+      "linear",
+      "linear layer",
+      "dense",
+      "плотный слой",
+      "полносвязный",
+      "линейный слой",
+      "dense laer"
+     ],
+     "s": 0.169,
+     "en": "Dense layer"
+    },
+    {
+     "c": "Pooling layer",
+     "a": [
+      "пулинг",
+      "слой пулинга",
+      "max pooling",
+      "maxpool",
+      "maxpooling",
+      "pooling",
+      "пулинг слой",
+      "average pooling",
+      "avg pool",
+      "pooling laer"
+     ],
+     "s": 0.069,
+     "en": "Pooling layer"
+    },
+    {
+     "c": "Dropout",
+     "a": [
+      "dropout layer",
+      "дропаут",
+      "дропаут слой"
+     ],
+     "s": 0.046,
+     "en": "Dropout"
+    },
+    {
+     "c": "Batch normalization",
+     "a": [
+      "batchnorm",
+      "batch norm",
+      "нормализация по батчу",
+      "батчнорм",
+      "bn",
+      "batch normalisation"
+     ],
+     "s": 0.0383,
+     "en": "Batch normalization"
+    },
+    {
+     "c": "LSTM",
+     "a": [
+      "lstm layer",
+      "лстм",
+      "long short term memory"
+     ],
+     "s": 0.0345,
+     "en": "LSTM"
+    },
+    {
+     "c": "GRU",
+     "a": [
+      "gru layer",
+      "гру",
+      "gated recurrent unit"
+     ],
+     "s": 0.0192,
+     "en": "GRU"
+    },
+    {
+     "c": "Recurrent layer",
+     "a": [
+      "rnn",
+      "rnn layer",
+      "рекуррентный слой",
+      "рекуррентный",
+      "simple rnn",
+      "ренн",
+      "recurrent laer"
+     ],
+     "s": 0.0268,
+     "en": "Recurrent layer"
+    },
+    {
+     "c": "Embedding layer",
+     "a": [
+      "embedding",
+      "эмбеддинг",
+      "слой эмбеддингов",
+      "embeddings",
+      "эмбеддинги",
+      "embedding laer"
+     ],
+     "s": 0.0268,
+     "en": "Embedding layer"
+    },
+    {
+     "c": "Attention layer",
+     "a": [
+      "attention",
+      "внимание",
+      "слой внимания",
+      "self attention",
+      "слой самовнимания",
+      "самовнимание",
+      "attention head",
+      "attention laer"
+     ],
+     "s": 0.0383,
+     "en": "Attention layer"
+    },
+    {
+     "c": "Multi-head attention",
+     "a": [
+      "mha",
+      "мультихед аттеншн",
+      "многоголовое внимание",
+      "multihead attention"
+     ],
+     "s": 0.0115,
+     "en": "Multi-head attention"
+    },
+    {
+     "c": "Transformer layer",
+     "a": [
+      "transformer block",
+      "transformer encoder",
+      "transformer decoder",
+      "трансформер",
+      "блок трансформера",
+      "encoder layer",
+      "decoder layer",
+      "transformer laer"
+     ],
+     "s": 0.0153,
+     "en": "Transformer layer"
+    },
+    {
+     "c": "Flatten layer",
+     "a": [
+      "flatten",
+      "флэттен",
+      "слой flatten",
+      "flatten laer"
+     ],
+     "s": 0.0192,
+     "en": "Flatten layer"
+    },
+    {
+     "c": "Input layer",
+     "a": [
+      "входной слой",
+      "input",
+      "вход",
+      "input laer"
+     ],
+     "s": 0.0307,
+     "en": "Input layer"
+    },
+    {
+     "c": "Output layer",
+     "a": [
+      "выходной слой",
+      "output",
+      "выход",
+      "output laer"
+     ],
+     "s": 0.0268,
+     "en": "Output layer"
+    },
+    {
+     "c": "Hidden layer",
+     "a": [
+      "скрытый слой",
+      "hidden",
+      "скрытый",
+      "hidden laer"
+     ],
+     "s": 0.0307,
+     "en": "Hidden layer"
+    },
+    {
+     "c": "Softmax layer",
+     "a": [
+      "softmax",
+      "софтмакс",
+      "слой softmax",
+      "softmax laer"
+     ],
+     "s": 0.0153,
+     "en": "Softmax layer"
+    },
+    {
+     "c": "Activation layer",
+     "a": [
+      "activation",
+      "слой активации",
+      "activation function",
+      "activation laer"
+     ],
+     "s": 0.0115,
+     "en": "Activation layer"
+    },
+    {
+     "c": "Layer normalization",
+     "a": [
+      "layernorm",
+      "layer norm",
+      "нормализация слоя",
+      "лэйернорм",
+      "ln",
+      "laer normalization"
+     ],
+     "s": 0.0115,
+     "en": "Layer normalization"
+    },
+    {
+     "c": "Group normalization",
+     "a": [
+      "groupnorm",
+      "group norm",
+      "gn"
+     ],
+     "s": 0.0023,
+     "en": "Group normalization"
+    },
+    {
+     "c": "Instance normalization",
+     "a": [
+      "instancenorm",
+      "instance norm"
+     ],
+     "s": 0.00153,
+     "en": "Instance normalization"
+    },
+    {
+     "c": "RMSNorm",
+     "a": [
+      "rms norm",
+      "rmsnorm layer"
+     ],
+     "s": 0.00153,
+     "en": "RMSNorm"
+    },
+    {
+     "c": "Residual block",
+     "a": [
+      "residual layer",
+      "resnet block",
+      "остаточный блок",
+      "residual connection",
+      "skip connection",
+      "резидуальный блок",
+      "res block"
+     ],
+     "s": 0.0153,
+     "en": "Residual block"
+    },
+    {
+     "c": "Transposed convolution",
+     "a": [
+      "deconvolution",
+      "деконволюция",
+      "транспонированная свёртка",
+      "conv transpose",
+      "convtranspose2d",
+      "convtranspose"
+     ],
+     "s": 0.0092,
+     "en": "Transposed convolution"
+    },
+    {
+     "c": "Depthwise separable convolution",
+     "a": [
+      "depthwise convolution",
+      "separable convolution",
+      "depthwise conv",
+      "separable conv",
+      "depthwise",
+      "pointwise convolution",
+      "1x1 convolution"
+     ],
+     "s": 0.0046,
+     "en": "Depthwise separable convolution"
+    },
+    {
+     "c": "Dilated convolution",
+     "a": [
+      "atrous convolution",
+      "dilated conv",
+      "расширенная свёртка",
+      "atrous"
+     ],
+     "s": 0.00307,
+     "en": "Dilated convolution"
+    },
+    {
+     "c": "Upsampling layer",
+     "a": [
+      "upsampling",
+      "upsample",
+      "апсэмплинг",
+      "повышающая дискретизация",
+      "upsampling laer"
+     ],
+     "s": 0.00613,
+     "en": "Upsampling layer"
+    },
+    {
+     "c": "Padding layer",
+     "a": [
+      "padding",
+      "паддинг",
+      "zero padding",
+      "padding laer"
+     ],
+     "s": 0.0046,
+     "en": "Padding layer"
+    },
+    {
+     "c": "Reshape layer",
+     "a": [
+      "reshape",
+      "решейп",
+      "reshape laer"
+     ],
+     "s": 0.0046,
+     "en": "Reshape layer"
+    },
+    {
+     "c": "Concatenate layer",
+     "a": [
+      "concatenate",
+      "concat",
+      "конкатенация",
+      "concatenate laer"
+     ],
+     "s": 0.0046,
+     "en": "Concatenate layer"
+    },
+    {
+     "c": "Bidirectional layer",
+     "a": [
+      "bidirectional",
+      "bidirectional lstm",
+      "bilstm",
+      "двунаправленный слой",
+      "bi lstm",
+      "bidirectional laer"
+     ],
+     "s": 0.00613,
+     "en": "Bidirectional layer"
+    },
+    {
+     "c": "Positional encoding",
+     "a": [
+      "positional embedding",
+      "позиционное кодирование",
+      "позиционные эмбеддинги",
+      "position encoding"
+     ],
+     "s": 0.00613,
+     "en": "Positional encoding"
+    },
+    {
+     "c": "Cross-attention",
+     "a": [
+      "перекрёстное внимание",
+      "кросс аттеншн"
+     ],
+     "s": 0.00307,
+     "en": "Cross-attention"
+    },
+    {
+     "c": "Graph convolution",
+     "a": [
+      "gcn",
+      "graph convolutional layer",
+      "graph conv",
+      "графовая свёртка",
+      "gcn layer"
+     ],
+     "s": 0.0046,
+     "en": "Graph convolution"
+    },
+    {
+     "c": "Graph attention layer",
+     "a": [
+      "gat",
+      "gat layer",
+      "graph attention",
+      "graph attention laer"
+     ],
+     "s": 0.0023,
+     "en": "Graph attention layer"
+    },
+    {
+     "c": "Capsule layer",
+     "a": [
+      "capsule",
+      "капсульный слой",
+      "capsnet",
+      "капсула",
+      "capsule network",
+      "capsule laer"
+     ],
+     "s": 0.0023,
+     "en": "Capsule layer"
+    },
+    {
+     "c": "Highway layer",
+     "a": [
+      "highway",
+      "highway network",
+      "highway laer"
+     ],
+     "s": 0.00115,
+     "en": "Highway layer"
+    },
+    {
+     "c": "Maxout",
+     "a": [
+      "maxout layer",
+      "максаут"
+     ],
+     "s": 0.00153,
+     "en": "Maxout"
+    },
+    {
+     "c": "Local response normalization",
+     "a": [
+      "lrn",
+      "local response norm"
+     ],
+     "s": 0.00092,
+     "en": "Local response normalization"
+    },
+    {
+     "c": "Bottleneck layer",
+     "a": [
+      "bottleneck",
+      "бутылочное горлышко",
+      "узкое место",
+      "латентный слой",
+      "bottleneck laer"
+     ],
+     "s": 0.0046,
+     "en": "Bottleneck layer"
+    },
+    {
+     "c": "Squeeze-and-excitation block",
+     "a": [
+      "squeeze and excitation",
+      "se block",
+      "se layer",
+      "squeeze excitation",
+      "se net"
+     ],
+     "s": 0.0023,
+     "en": "Squeeze-and-excitation block"
+    },
+    {
+     "c": "Gated linear unit",
+     "a": [
+      "glu",
+      "swiglu",
+      "geglu"
+     ],
+     "s": 0.00153,
+     "en": "Gated linear unit"
+    },
+    {
+     "c": "Mixture of experts layer",
+     "a": [
+      "moe",
+      "moe layer",
+      "mixture of experts",
+      "смесь экспертов",
+      "sparse moe",
+      "mixture of experts laer"
+     ],
+     "s": 0.00613,
+     "en": "Mixture of experts layer"
+    },
+    {
+     "c": "Mamba layer",
+     "a": [
+      "mamba",
+      "ssm layer",
+      "state space layer",
+      "s4",
+      "s4 layer",
+      "state space model",
+      "mamba laer"
+     ],
+     "s": 0.00307,
+     "en": "Mamba layer"
+    },
+    {
+     "c": "Kolmogorov-Arnold layer",
+     "a": [
+      "kan",
+      "kan layer",
+      "kolmogorov arnold network",
+      "kolmogorov arnold",
+      "kolmogorov-arnold laer"
+     ],
+     "s": 0.00153,
+     "en": "Kolmogorov-Arnold layer"
+    },
+    {
+     "c": "ConvLSTM",
+     "a": [
+      "conv lstm",
+      "convlstm2d"
+     ],
+     "s": 0.00115,
+     "en": "ConvLSTM"
+    },
+    {
+     "c": "Time-distributed layer",
+     "a": [
+      "time distributed",
+      "timedistributed",
+      "time-distributed laer"
+     ],
+     "s": 0.00115,
+     "en": "Time-distributed layer"
+    },
+    {
+     "c": "Lambda layer",
+     "a": [
+      "lambda",
+      "лямбда слой",
+      "lambda laer"
+     ],
+     "s": 0.00115,
+     "en": "Lambda layer"
+    },
+    {
+     "c": "Identity layer",
+     "a": [
+      "identity",
+      "nn.identity",
+      "identity laer",
+      "identitiy layer",
+      "identityy layer"
+     ],
+     "s": 0.000767,
+     "en": "Identity layer"
+    },
+    {
+     "c": "Bilinear layer",
+     "a": [
+      "bilinear",
+      "nn.bilinear",
+      "bilinear laer"
+     ],
+     "s": 0.000613,
+     "en": "Bilinear layer"
+    },
+    {
+     "c": "Pixel shuffle",
+     "a": [
+      "pixelshuffle",
+      "sub pixel convolution",
+      "subpixel convolution"
+     ],
+     "s": 0.000613,
+     "en": "Pixel shuffle"
+    },
+    {
+     "c": "RBF layer",
+     "a": [
+      "radial basis function layer",
+      "rbf",
+      "rbf network layer",
+      "радиально базисный слой",
+      "rbf laer"
+     ],
+     "s": 0.00092,
+     "en": "RBF layer"
+    },
+    {
+     "c": "Spatial dropout",
+     "a": [
+      "spatialdropout",
+      "dropout2d"
+     ],
+     "s": 0.000613,
+     "en": "Spatial dropout"
+    },
+    {
+     "c": "Gaussian noise layer",
+     "a": [
+      "gaussian noise",
+      "gaussiannoise",
+      "шумовой слой",
+      "gaussian noise laer"
+     ],
+     "s": 0.000613,
+     "en": "Gaussian noise layer"
+    },
+    {
+     "c": "Global average pooling",
+     "a": [
+      "gap",
+      "global avg pool",
+      "global pooling",
+      "глобальный пулинг"
+     ],
+     "s": 0.00767,
+     "en": "Global average pooling"
+    },
+    {
+     "c": "Adaptive pooling",
+     "a": [
+      "adaptive avg pool",
+      "adaptiveavgpool2d",
+      "adaptive average pooling"
+     ],
+     "s": 0.00153,
+     "en": "Adaptive pooling"
+    },
+    {
+     "c": "ROI pooling",
+     "a": [
+      "roi align",
+      "roipool",
+      "roi pool",
+      "region of interest pooling"
+     ],
+     "s": 0.000613,
+     "en": "ROI pooling"
+    },
+    {
+     "c": "Cropping layer",
+     "a": [
+      "cropping",
+      "crop",
+      "кроп",
+      "cropping laer"
+     ],
+     "s": 0.000613,
+     "en": "Cropping layer"
+    },
+    {
+     "c": "Add layer",
+     "a": [
+      "add",
+      "сложение",
+      "sum layer",
+      "add laer"
+     ],
+     "s": 0.00153,
+     "en": "Add layer"
+    },
+    {
+     "c": "Multiply layer",
+     "a": [
+      "multiply",
+      "умножение",
+      "multiply laer",
+      "multipliy layer",
+      "multiplyy layer"
+     ],
+     "s": 0.000613,
+     "en": "Multiply layer"
+    },
+    {
+     "c": "Self-organizing map layer",
+     "a": [
+      "som",
+      "som layer",
+      "карта кохонена",
+      "самоорганизующаяся карта",
+      "kohonen layer",
+      "kohonen",
+      "self-organizing map laer"
+     ],
+     "s": 0.00115,
+     "en": "Self-organizing map layer"
+    },
+    {
+     "c": "Hopfield layer",
+     "a": [
+      "hopfield",
+      "слой хопфилда",
+      "hopfield network",
+      "modern hopfield",
+      "hopfield laer"
+     ],
+     "s": 0.000767,
+     "en": "Hopfield layer"
+    },
+    {
+     "c": "Autoencoder layer",
+     "a": [
+      "autoencoder",
+      "автоэнкодер",
+      "encoder",
+      "decoder",
+      "autoencoder laer"
+     ],
+     "s": 0.00767,
+     "en": "Autoencoder layer"
+    },
+    {
+     "c": "Sampling layer",
+     "a": [
+      "latent sampling",
+      "vae sampling layer",
+      "reparameterization layer",
+      "sampling laer"
+     ],
+     "s": 0.000613,
+     "en": "Sampling layer"
+    },
+    {
+     "c": "Rotary embedding",
+     "a": [
+      "rope",
+      "rotary positional embedding",
+      "rotary position embedding",
+      "rotariy embedding",
+      "rotaryy embedding"
+     ],
+     "s": 0.00115,
+     "en": "Rotary embedding"
+    },
+    {
+     "c": "Alpha dropout",
+     "a": [
+      "alphadropout"
+     ],
+     "s": 0.000307,
+     "en": "Alpha dropout"
+    }
+   ],
+   "reject": [
+    "relu",
+    "adam",
+    "mse",
+    "cross entropy",
+    "cnn",
+    "transformer model",
+    "resnet",
+    "gpt",
+    "bert",
+    "слой",
+    "нейрон",
+    "layer",
+    "neuron"
+   ],
+   "golden": {
+    "c": "Capsule layer",
+    "why": "капсульный слой добавляет в свёрточную сеть структуры-капсулы, выход которых это вектор с вероятностью объекта и его позой; такой подход решает «проблему Пикассо» с неверным взаимным расположением частей"
+   },
+   "judgeHint": "Засчитывать типы слоёв нейронных сетей: полносвязные, свёрточные, рекуррентные (RNN, LSTM, GRU), пулинг, нормализации (BatchNorm, LayerNorm), внимание и трансформерные блоки, эмбеддинги, Dropout, остаточные блоки, графовые и специальные слои. Слои с похожим смыслом под разными именами (Dense, Linear, Fully connected) считаются одним ответом; разные виды свёртки (транспонированная, расширенная, depthwise) считаются отдельными. Функции активации (ReLU), потери, оптимизаторы, целые архитектуры (ResNet, BERT) и модели не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "relu": "это функция активации, а не слой с весами",
+    "adam": "это оптимизатор, а не слой",
+    "mse": "это функция потерь, а не слой",
+    "cross entropy": "это функция потерь, а не слой",
+    "cnn": "это тип сети, а не тип слоя",
+    "transformer model": "это целая архитектура, а не тип слоя",
+    "resnet": "это целая архитектура, а не тип слоя",
+    "gpt": "это модель, а не тип слоя",
+    "bert": "это модель, а не тип слоя",
+    "слой": "нужно назвать конкретный тип слоя",
+    "нейрон": "это элемент слоя, а не тип слоя"
+   },
+   "en": {
+    "text": "Name a type of neural network layer",
+    "note": "Like a convolutional layer",
+    "hint": "Count types of neural network layers: dense, convolutional, recurrent (RNN, LSTM, GRU), pooling, normalisation (BatchNorm, LayerNorm), attention and transformer blocks, embeddings, Dropout, residual blocks, graph and special layers. Layers with the same meaning under different names (Dense, Linear, Fully connected) are one answer; different kinds of convolution (transposed, dilated, depthwise) are separate. Activation functions (ReLU), losses, optimizers, whole architectures (ResNet, BERT) and models do not count. Russian and English names count the same.",
+    "golden": "a capsule layer adds structures called capsules to a convolutional network; its output is a vector of the probability and pose of an observation, which addresses the Picasso problem of parts in the wrong spatial arrangement",
+    "rejectWhy": {
+     "relu": "an activation function, not a layer with weights",
+     "adam": "an optimizer, not a layer",
+     "mse": "a loss function, not a layer",
+     "cross entropy": "a loss function, not a layer",
+     "cnn": "a type of network, not a type of layer",
+     "transformer model": "a whole architecture, not a type of layer",
+     "resnet": "a whole architecture, not a type of layer",
+     "gpt": "a model, not a type of layer",
+     "bert": "a model, not a type of layer",
+     "layer": "name a specific type of layer",
+     "neuron": "an element of a layer, not a type of layer"
+    }
+   }
+  },
+  {
+   "id": "i26r4",
+   "text": "Назовите бэкенд-фреймворк",
+   "note": "На любом языке, кроме JavaScript, как Django",
+   "strip": [
+    "фреймворк",
+    "бэкенд",
+    "бэкенд фреймворк",
+    "бекенд",
+    "веб фреймворк",
+    "framework",
+    "back end",
+    "backend",
+    "web framework",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Django",
+     "a": [
+      "джанго",
+      "django rest framework",
+      "drf",
+      "джанго рест"
+     ],
+     "s": 0.206,
+     "en": "Django"
+    },
+    {
+     "c": "Flask",
+     "a": [
+      "фласк",
+      "flask python"
+     ],
+     "s": 0.0935,
+     "en": "Flask"
+    },
+    {
+     "c": "Spring",
+     "a": [
+      "spring boot",
+      "спринг",
+      "спринг бут",
+      "spring framework",
+      "spring mvc",
+      "springboot"
+     ],
+     "s": 0.131,
+     "en": "Spring"
+    },
+    {
+     "c": "Ruby on Rails",
+     "a": [
+      "rails",
+      "рельсы",
+      "ror",
+      "ruby rails",
+      "руби он рейлс",
+      "рейлс",
+      "rubiy on rails",
+      "rubyy on rails"
+     ],
+     "s": 0.0841,
+     "en": "Ruby on Rails"
+    },
+    {
+     "c": "Laravel",
+     "a": [
+      "ларавель",
+      "ларавел"
+     ],
+     "s": 0.0654,
+     "en": "Laravel"
+    },
+    {
+     "c": "FastAPI",
+     "a": [
+      "fast api",
+      "фастапи",
+      "фаст апи"
+     ],
+     "s": 0.0654,
+     "en": "FastAPI"
+    },
+    {
+     "c": "ASP.NET",
+     "a": [
+      "asp net",
+      "asp.net core",
+      "asp net core",
+      ".net core",
+      "dotnet",
+      "асп нет",
+      "asp.net mvc"
+     ],
+     "s": 0.0374,
+     "en": "ASP.NET"
+    },
+    {
+     "c": "Symfony",
+     "a": [
+      "симфони",
+      "symfoniy",
+      "symfonyy"
+     ],
+     "s": 0.028,
+     "en": "Symfony"
+    },
+    {
+     "c": "Gin",
+     "a": [
+      "джин",
+      "gin gonic"
+     ],
+     "s": 0.0187,
+     "en": "Gin"
+    },
+    {
+     "c": "Echo",
+     "a": [
+      "эхо",
+      "labstack echo"
+     ],
+     "s": 0.00748,
+     "en": "Echo"
+    },
+    {
+     "c": "Fiber",
+     "a": [
+      "файбер",
+      "gofiber"
+     ],
+     "s": 0.00561,
+     "en": "Fiber"
+    },
+    {
+     "c": "Phoenix",
+     "a": [
+      "феникс",
+      "phoenix framework",
+      "phoenix elixir"
+     ],
+     "s": 0.0112,
+     "en": "Phoenix"
+    },
+    {
+     "c": "Actix",
+     "a": [
+      "actix web",
+      "актикс"
+     ],
+     "s": 0.00654,
+     "en": "Actix"
+    },
+    {
+     "c": "Axum",
+     "a": [
+      "аксум"
+     ],
+     "s": 0.00467,
+     "en": "Axum"
+    },
+    {
+     "c": "Rocket",
+     "a": [
+      "рокет",
+      "rocket rs"
+     ],
+     "s": 0.00374,
+     "en": "Rocket"
+    },
+    {
+     "c": "Play Framework",
+     "a": [
+      "play",
+      "плей"
+     ],
+     "s": 0.0112,
+     "en": "Play Framework"
+    },
+    {
+     "c": "Ktor",
+     "a": [
+      "ктор"
+     ],
+     "s": 0.00935,
+     "en": "Ktor"
+    },
+    {
+     "c": "Micronaut",
+     "a": [
+      "микронавт"
+     ],
+     "s": 0.00467,
+     "en": "Micronaut"
+    },
+    {
+     "c": "Quarkus",
+     "a": [
+      "кваркус"
+     ],
+     "s": 0.00748,
+     "en": "Quarkus"
+    },
+    {
+     "c": "Grails",
+     "a": [
+      "грейлс"
+     ],
+     "s": 0.0028,
+     "en": "Grails"
+    },
+    {
+     "c": "Sinatra",
+     "a": [
+      "синатра"
+     ],
+     "s": 0.00935,
+     "en": "Sinatra"
+    },
+    {
+     "c": "CakePHP",
+     "a": [
+      "cake php",
+      "кейк",
+      "cake"
+     ],
+     "s": 0.00467,
+     "en": "CakePHP"
+    },
+    {
+     "c": "CodeIgniter",
+     "a": [
+      "code igniter",
+      "кодигнайтер",
+      "ci"
+     ],
+     "s": 0.00935,
+     "en": "CodeIgniter"
+    },
+    {
+     "c": "Yii",
+     "a": [
+      "yii2",
+      "йии",
+      "yii framework"
+     ],
+     "s": 0.0112,
+     "en": "Yii"
+    },
+    {
+     "c": "Slim",
+     "a": [
+      "slim framework",
+      "слим"
+     ],
+     "s": 0.00374,
+     "en": "Slim"
+    },
+    {
+     "c": "Zend Framework",
+     "a": [
+      "zend",
+      "laminas",
+      "зенд",
+      "ларминас"
+     ],
+     "s": 0.00467,
+     "en": "Zend Framework"
+    },
+    {
+     "c": "Pyramid",
+     "a": [
+      "пирамид"
+     ],
+     "s": 0.00374,
+     "en": "Pyramid"
+    },
+    {
+     "c": "Tornado",
+     "a": [
+      "торнадо"
+     ],
+     "s": 0.0112,
+     "en": "Tornado"
+    },
+    {
+     "c": "Bottle",
+     "a": [
+      "боттл"
+     ],
+     "s": 0.00374,
+     "en": "Bottle"
+    },
+    {
+     "c": "Falcon",
+     "a": [
+      "фалкон"
+     ],
+     "s": 0.0028,
+     "en": "Falcon"
+    },
+    {
+     "c": "aiohttp",
+     "a": [
+      "aio http",
+      "айохттп"
+     ],
+     "s": 0.00561,
+     "en": "aiohttp"
+    },
+    {
+     "c": "Sanic",
+     "a": [
+      "саник"
+     ],
+     "s": 0.00374,
+     "en": "Sanic"
+    },
+    {
+     "c": "Starlette",
+     "a": [
+      "старлетт"
+     ],
+     "s": 0.0028,
+     "en": "Starlette"
+    },
+    {
+     "c": "Litestar",
+     "a": [
+      "lite star"
+     ],
+     "s": 0.0014,
+     "en": "Litestar"
+    },
+    {
+     "c": "Masonite",
+     "a": [
+      "масонит"
+     ],
+     "s": 0.000935,
+     "en": "Masonite"
+    },
+    {
+     "c": "web2py",
+     "a": [
+      "web 2 py",
+      "веб2пай",
+      "web2piy",
+      "web2pyy"
+     ],
+     "s": 0.0028,
+     "en": "web2py"
+    },
+    {
+     "c": "CherryPy",
+     "a": [
+      "cherry py",
+      "черрипай",
+      "cherrypiy",
+      "cherrypyy"
+     ],
+     "s": 0.0028,
+     "en": "CherryPy"
+    },
+    {
+     "c": "Zope",
+     "a": [
+      "зоуп",
+      "зоп",
+      "plone"
+     ],
+     "s": 0.000748,
+     "en": "Zope"
+    },
+    {
+     "c": "Vapor",
+     "a": [
+      "вапор"
+     ],
+     "s": 0.0028,
+     "en": "Vapor"
+    },
+    {
+     "c": "Hanami",
+     "a": [
+      "ханами"
+     ],
+     "s": 0.000935,
+     "en": "Hanami"
+    },
+    {
+     "c": "Padrino",
+     "a": [],
+     "s": 0.000561,
+     "en": "Padrino"
+    },
+    {
+     "c": "Roda",
+     "a": [],
+     "s": 0.000561,
+     "en": "Roda"
+    },
+    {
+     "c": "Javalin",
+     "a": [],
+     "s": 0.00187,
+     "en": "Javalin"
+    },
+    {
+     "c": "Dropwizard",
+     "a": [
+      "дропвизард"
+     ],
+     "s": 0.00234,
+     "en": "Dropwizard"
+    },
+    {
+     "c": "Vert.x",
+     "a": [
+      "vert x",
+      "вертекс"
+     ],
+     "s": 0.00374,
+     "en": "Vert.x"
+    },
+    {
+     "c": "Helidon",
+     "a": [],
+     "s": 0.000748,
+     "en": "Helidon"
+    },
+    {
+     "c": "Struts",
+     "a": [
+      "apache struts",
+      "страттс"
+     ],
+     "s": 0.00374,
+     "en": "Struts"
+    },
+    {
+     "c": "JSF",
+     "a": [
+      "javaserver faces",
+      "java server faces"
+     ],
+     "s": 0.0028,
+     "en": "JSF"
+    },
+    {
+     "c": "Wicket",
+     "a": [
+      "apache wicket"
+     ],
+     "s": 0.0014,
+     "en": "Wicket"
+    },
+    {
+     "c": "Vaadin",
+     "a": [
+      "ваадин"
+     ],
+     "s": 0.0028,
+     "en": "Vaadin"
+    },
+    {
+     "c": "Lift",
+     "a": [
+      "lift framework"
+     ],
+     "s": 0.000748,
+     "en": "Lift"
+    },
+    {
+     "c": "Scalatra",
+     "a": [],
+     "s": 0.000561,
+     "en": "Scalatra"
+    },
+    {
+     "c": "Akka HTTP",
+     "a": [
+      "akka"
+     ],
+     "s": 0.00187,
+     "en": "Akka HTTP"
+    },
+    {
+     "c": "Yesod",
+     "a": [
+      "esod"
+     ],
+     "s": 0.000561,
+     "en": "Yesod"
+    },
+    {
+     "c": "Servant",
+     "a": [],
+     "s": 0.000374,
+     "en": "Servant"
+    },
+    {
+     "c": "Compojure",
+     "a": [],
+     "s": 0.000374,
+     "en": "Compojure"
+    },
+    {
+     "c": "Dancer",
+     "a": [
+      "dancer perl"
+     ],
+     "s": 0.000561,
+     "en": "Dancer"
+    },
+    {
+     "c": "Mojolicious",
+     "a": [
+      "mojo"
+     ],
+     "s": 0.000748,
+     "en": "Mojolicious"
+    },
+    {
+     "c": "Catalyst",
+     "a": [
+      "catalyst perl"
+     ],
+     "s": 0.000561,
+     "en": "Catalyst"
+    },
+    {
+     "c": "Kemal",
+     "a": [],
+     "s": 0.000467,
+     "en": "Kemal"
+    },
+    {
+     "c": "Genie",
+     "a": [
+      "genie jl"
+     ],
+     "s": 0.000374,
+     "en": "Genie"
+    },
+    {
+     "c": "Beego",
+     "a": [],
+     "s": 0.000935,
+     "en": "Beego"
+    },
+    {
+     "c": "Buffalo",
+     "a": [],
+     "s": 0.000748,
+     "en": "Buffalo"
+    },
+    {
+     "c": "Revel",
+     "a": [],
+     "s": 0.000561,
+     "en": "Revel"
+    },
+    {
+     "c": "Lumen",
+     "a": [
+      "lumen laravel"
+     ],
+     "s": 0.0028,
+     "en": "Lumen"
+    },
+    {
+     "c": "Phalcon",
+     "a": [
+      "фалкон php",
+      "phalcon php"
+     ],
+     "s": 0.000935,
+     "en": "Phalcon"
+    },
+    {
+     "c": "Fat-Free Framework",
+     "a": [
+      "f3"
+     ],
+     "s": 0.000561,
+     "en": "Fat-Free Framework"
+    },
+    {
+     "c": "Bitrix Framework",
+     "a": [
+      "bitrix",
+      "битрикс",
+      "1с-битрикс"
+     ],
+     "s": 0.0028,
+     "en": "Bitrix Framework"
+    }
+   ],
+   "reject": [
+    "express",
+    "nestjs",
+    "nodejs",
+    "koa",
+    "react",
+    "angular",
+    "vue",
+    "bootstrap",
+    "python",
+    "java",
+    "фреймворк",
+    "node js",
+    "framework"
+   ],
+   "golden": {
+    "c": "Zope",
+    "why": "название Zope расшифровывается как Z Object Publishing Environment, и это была первая система, применившая подход публикации объектов в вебе; компанию основали в 1995 году, а в 2000 году к ней присоединились создатели Python"
+   },
+   "judgeHint": "Засчитывать бэкенд-веб-фреймворки на любых языках, кроме JavaScript и TypeScript: Python (Django, Flask, FastAPI), Java и Kotlin (Spring, Quarkus, Ktor), Ruby (Rails, Sinatra), PHP (Laravel, Symfony), Go (Gin, Echo, Fiber), Rust (Actix, Axum), C# (ASP.NET), Elixir (Phoenix) и другие. Spring и Spring Boot считаются одним ответом, Django и Django REST Framework тоже. Фронтенд-фреймворки (React, Angular, Vue), JavaScript и TypeScript-фреймворки (Express, NestJS), языки и CMS (WordPress) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "express": "это фреймворк для JavaScript, а в вопросе JavaScript исключён",
+    "nestjs": "это фреймворк для JavaScript, а в вопросе JavaScript исключён",
+    "nodejs": "это среда JavaScript, а в вопросе JavaScript исключён",
+    "koa": "это фреймворк для JavaScript, а в вопросе JavaScript исключён",
+    "react": "это фронтенд-библиотека, а не бэкенд-фреймворк",
+    "angular": "это фронтенд-фреймворк, а не бэкенд",
+    "vue": "это фронтенд-фреймворк, а не бэкенд",
+    "bootstrap": "это набор стилей для фронтенда, а не бэкенд-фреймворк",
+    "python": "это язык, а не фреймворк",
+    "java": "это язык, а не фреймворк",
+    "фреймворк": "нужно назвать конкретный фреймворк"
+   },
+   "en": {
+    "text": "Name a back-end web framework",
+    "note": "Any language except JavaScript, like Django",
+    "hint": "Count back-end web frameworks in any language except JavaScript and TypeScript: Python (Django, Flask, FastAPI), Java and Kotlin (Spring, Quarkus, Ktor), Ruby (Rails, Sinatra), PHP (Laravel, Symfony), Go (Gin, Echo, Fiber), Rust (Actix, Axum), C# (ASP.NET), Elixir (Phoenix) and others. Spring and Spring Boot are one answer, and so are Django and Django REST Framework. Front-end frameworks (React, Angular, Vue), JavaScript and TypeScript frameworks (Express, NestJS), languages and CMSs (WordPress) do not count. Russian and English names count the same.",
+    "golden": "Zope stands for Z Object Publishing Environment and was the first system to use object publishing for the web; the company was formed in 1995 and the creators of Python joined it in 2000",
+    "rejectWhy": {
+     "express": "a JavaScript framework, and JavaScript is excluded here",
+     "nestjs": "a JavaScript framework, and JavaScript is excluded here",
+     "node js": "a JavaScript runtime, and JavaScript is excluded here",
+     "koa": "a JavaScript framework, and JavaScript is excluded here",
+     "react": "a front-end library, not a back-end framework",
+     "angular": "a front-end framework, not a back-end one",
+     "vue": "a front-end framework, not a back-end one",
+     "bootstrap": "a front-end style kit, not a back-end framework",
+     "python": "a language, not a framework",
+     "java": "a language, not a framework",
+     "framework": "name a specific framework"
+    }
+   }
+  },
+  {
+   "id": "i26r5",
+   "text": "Назовите продукт или сервис Amazon",
+   "note": "Устройства, приложения или компании Amazon; не сервисы AWS",
+   "strip": [
+    "продукт",
+    "сервис",
+    "amazon",
+    "амазон",
+    "product",
+    "service",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Alexa",
+     "a": [
+      "алекса",
+      "amazon alexa",
+      "голосовой помощник amazon",
+      "alexa plus"
+     ],
+     "s": 0.173,
+     "en": "Alexa"
+    },
+    {
+     "c": "Kindle",
+     "a": [
+      "киндл",
+      "amazon kindle",
+      "kindle paperwhite",
+      "kindle oasis",
+      "kindle scribe"
+     ],
+     "s": 0.129,
+     "en": "Kindle"
+    },
+    {
+     "c": "Amazon Prime",
+     "a": [
+      "prime",
+      "прайм",
+      "амазон прайм",
+      "prime membership"
+     ],
+     "s": 0.0777,
+     "en": "Amazon Prime"
+    },
+    {
+     "c": "Echo",
+     "a": [
+      "amazon echo",
+      "эхо",
+      "echo dot",
+      "эхо дот",
+      "echo show",
+      "echo studio",
+      "колонка amazon"
+     ],
+     "s": 0.0604,
+     "en": "Echo"
+    },
+    {
+     "c": "Prime Video",
+     "a": [
+      "прайм видео",
+      "amazon prime video",
+      "праймвидео",
+      "amazon video",
+      "amazon video on demand"
+     ],
+     "s": 0.0518,
+     "en": "Prime Video"
+    },
+    {
+     "c": "Twitch",
+     "a": [
+      "твич"
+     ],
+     "s": 0.0518,
+     "en": "Twitch"
+    },
+    {
+     "c": "Audible",
+     "a": [
+      "аудибл",
+      "audible audiobooks"
+     ],
+     "s": 0.0302,
+     "en": "Audible"
+    },
+    {
+     "c": "Ring",
+     "a": [
+      "ринг",
+      "ring doorbell",
+      "ring video doorbell"
+     ],
+     "s": 0.0259,
+     "en": "Ring"
+    },
+    {
+     "c": "Whole Foods",
+     "a": [
+      "whole foods market",
+      "холл фудс",
+      "whole foods amazon"
+     ],
+     "s": 0.0259,
+     "en": "Whole Foods"
+    },
+    {
+     "c": "Fire TV",
+     "a": [
+      "fire tv stick",
+      "fire stick",
+      "firestick",
+      "fire tv cube",
+      "файр тв",
+      "файрстик",
+      "amazon fire tv"
+     ],
+     "s": 0.0259,
+     "en": "Fire TV"
+    },
+    {
+     "c": "Fire Tablet",
+     "a": [
+      "amazon fire",
+      "kindle fire",
+      "fire hd",
+      "fire hd 8",
+      "fire hd 10",
+      "планшет fire",
+      "амазон файр"
+     ],
+     "s": 0.0216,
+     "en": "Fire Tablet"
+    },
+    {
+     "c": "IMDb",
+     "a": [
+      "imdb pro",
+      "имдб",
+      "imdb tv",
+      "internet movie database",
+      "imdbpro"
+     ],
+     "s": 0.0259,
+     "en": "IMDb"
+    },
+    {
+     "c": "Zoox",
+     "a": [
+      "зокс"
+     ],
+     "s": 0.0104,
+     "en": "Zoox"
+    },
+    {
+     "c": "Goodreads",
+     "a": [
+      "гудридс"
+     ],
+     "s": 0.0104,
+     "en": "Goodreads"
+    },
+    {
+     "c": "Zappos",
+     "a": [
+      "заппос"
+     ],
+     "s": 0.0104,
+     "en": "Zappos"
+    },
+    {
+     "c": "Amazon Go",
+     "a": [
+      "amazon go store",
+      "amazon go магазин",
+      "go store"
+     ],
+     "s": 0.0104,
+     "en": "Amazon Go"
+    },
+    {
+     "c": "Amazon Music",
+     "a": [
+      "амазон мьюзик",
+      "amazon music unlimited",
+      "prime music"
+     ],
+     "s": 0.0104,
+     "en": "Amazon Music"
+    },
+    {
+     "c": "Amazon Pay",
+     "a": [
+      "амазон пей"
+     ],
+     "s": 0.00863,
+     "en": "Amazon Pay"
+    },
+    {
+     "c": "Amazon Fresh",
+     "a": [
+      "fresh",
+      "амазон фреш",
+      "amazon fresh grocery"
+     ],
+     "s": 0.0069,
+     "en": "Amazon Fresh"
+    },
+    {
+     "c": "Amazon Prime Air",
+     "a": [
+      "prime air",
+      "дроны amazon",
+      "amazon drone delivery",
+      "amazon drones"
+     ],
+     "s": 0.00431,
+     "en": "Amazon Prime Air"
+    },
+    {
+     "c": "Project Kuiper",
+     "a": [
+      "kuiper",
+      "куйпер",
+      "amazon kuiper",
+      "amazon leo",
+      "leo",
+      "проект койпер",
+      "койпер"
+     ],
+     "s": 0.00863,
+     "en": "Project Kuiper"
+    },
+    {
+     "c": "Blink",
+     "a": [
+      "blink camera",
+      "blink cameras",
+      "блинк"
+     ],
+     "s": 0.00518,
+     "en": "Blink"
+    },
+    {
+     "c": "eero",
+     "a": [
+      "eero wifi",
+      "ееро",
+      "eero router"
+     ],
+     "s": 0.00518,
+     "en": "eero"
+    },
+    {
+     "c": "MGM",
+     "a": [
+      "metro goldwyn mayer",
+      "mgm studios",
+      "мгм",
+      "amazon mgm studios"
+     ],
+     "s": 0.0069,
+     "en": "MGM"
+    },
+    {
+     "c": "Amazon Studios",
+     "a": [
+      "amazon original",
+      "amazon originals",
+      "amazon mgm"
+     ],
+     "s": 0.00518,
+     "en": "Amazon Studios"
+    },
+    {
+     "c": "Amazon Luna",
+     "a": [
+      "luna",
+      "амазон луна",
+      "luna cloud gaming"
+     ],
+     "s": 0.00431,
+     "en": "Amazon Luna"
+    },
+    {
+     "c": "Amazon Appstore",
+     "a": [
+      "appstore amazon",
+      "amazon app store",
+      "амазон аппстор"
+     ],
+     "s": 0.00518,
+     "en": "Amazon Appstore"
+    },
+    {
+     "c": "Amazon Photos",
+     "a": [
+      "amazon cloud drive",
+      "cloud drive",
+      "prime photos"
+     ],
+     "s": 0.00345,
+     "en": "Amazon Photos"
+    },
+    {
+     "c": "Amazon Business",
+     "a": [
+      "amazon for business"
+     ],
+     "s": 0.00259,
+     "en": "Amazon Business"
+    },
+    {
+     "c": "Amazon Handmade",
+     "a": [
+      "handmade"
+     ],
+     "s": 0.00173,
+     "en": "Amazon Handmade"
+    },
+    {
+     "c": "Amazon Dash",
+     "a": [
+      "dash button",
+      "dash",
+      "amazon dash button",
+      "кнопка dash",
+      "dash wand"
+     ],
+     "s": 0.00518,
+     "en": "Amazon Dash"
+    },
+    {
+     "c": "Fire Phone",
+     "a": [
+      "amazon fire phone",
+      "фаер фон",
+      "файр фон"
+     ],
+     "s": 0.0069,
+     "en": "Fire Phone"
+    },
+    {
+     "c": "Amazon Halo",
+     "a": [
+      "halo",
+      "halo band",
+      "halo view"
+     ],
+     "s": 0.00259,
+     "en": "Amazon Halo"
+    },
+    {
+     "c": "Astro",
+     "a": [
+      "amazon astro",
+      "astro robot",
+      "робот astro",
+      "амазон астро"
+     ],
+     "s": 0.00345,
+     "en": "Astro"
+    },
+    {
+     "c": "AmazonBasics",
+     "a": [
+      "amazon basics",
+      "амазон бейсикс",
+      "basics"
+     ],
+     "s": 0.0104,
+     "en": "AmazonBasics"
+    },
+    {
+     "c": "Amazon Locker",
+     "a": [
+      "amazon lockers",
+      "locker",
+      "постамат amazon",
+      "hub locker"
+     ],
+     "s": 0.00518,
+     "en": "Amazon Locker"
+    },
+    {
+     "c": "Amazon Flex",
+     "a": [
+      "flex",
+      "amazon flex driver"
+     ],
+     "s": 0.00259,
+     "en": "Amazon Flex"
+    },
+    {
+     "c": "Amazon Key",
+     "a": [
+      "key in-home",
+      "in-home delivery"
+     ],
+     "s": 0.00173,
+     "en": "Amazon Key"
+    },
+    {
+     "c": "One Medical",
+     "a": [
+      "1life healthcare",
+      "onemedical",
+      "amazon one medical"
+     ],
+     "s": 0.00345,
+     "en": "One Medical"
+    },
+    {
+     "c": "PillPack",
+     "a": [
+      "pill pack",
+      "пиллпак",
+      "amazon pharmacy",
+      "амазон фармаси"
+     ],
+     "s": 0.00518,
+     "en": "PillPack"
+    },
+    {
+     "c": "Souq",
+     "a": [
+      "souq.com",
+      "сук",
+      "souq com"
+     ],
+     "s": 0.00259,
+     "en": "Souq"
+    },
+    {
+     "c": "Book Depository",
+     "a": [
+      "букдепозитори",
+      "book depositoriy",
+      "book depositoryy"
+     ],
+     "s": 0.00518,
+     "en": "Book Depository"
+    },
+    {
+     "c": "ComiXology",
+     "a": [
+      "комиксология",
+      "comixologiy",
+      "comixologyy"
+     ],
+     "s": 0.00345,
+     "en": "ComiXology"
+    },
+    {
+     "c": "Shopbop",
+     "a": [
+      "shop bop"
+     ],
+     "s": 0.000863,
+     "en": "Shopbop"
+    },
+    {
+     "c": "Diapers.com",
+     "a": [
+      "diapers",
+      "quidsi",
+      "diapers com"
+     ],
+     "s": 0.00104,
+     "en": "Diapers.com"
+    },
+    {
+     "c": "Woot",
+     "a": [
+      "woot.com",
+      "вут"
+     ],
+     "s": 0.00259,
+     "en": "Woot"
+    },
+    {
+     "c": "Brilliance Audio",
+     "a": [
+      "brilliance",
+      "брильянс аудио"
+     ],
+     "s": 0.000518,
+     "en": "Brilliance Audio"
+    },
+    {
+     "c": "Freevee",
+     "a": [
+      "amazon freevee",
+      "imdb tv freevee",
+      "фривии"
+     ],
+     "s": 0.00345,
+     "en": "Freevee"
+    },
+    {
+     "c": "LoveFilm",
+     "a": [
+      "love film",
+      "лавфильм"
+     ],
+     "s": 0.00173,
+     "en": "LoveFilm"
+    },
+    {
+     "c": "Lab126",
+     "a": [
+      "lab 126",
+      "лаб126"
+     ],
+     "s": 0.00069,
+     "en": "Lab126"
+    },
+    {
+     "c": "Annapurna Labs",
+     "a": [
+      "annapurna",
+      "аннапурна"
+     ],
+     "s": 0.000863,
+     "en": "Annapurna Labs"
+    },
+    {
+     "c": "Wondery",
+     "a": [
+      "вондери",
+      "wonderiy",
+      "wonderyy"
+     ],
+     "s": 0.000863,
+     "en": "Wondery"
+    },
+    {
+     "c": "Amazon Games",
+     "a": [
+      "amazon game studios",
+      "amazon games studios"
+     ],
+     "s": 0.00345,
+     "en": "Amazon Games"
+    },
+    {
+     "c": "New World",
+     "a": [
+      "нью ворлд",
+      "new world mmo",
+      "new world aeternum"
+     ],
+     "s": 0.00431,
+     "en": "New World"
+    },
+    {
+     "c": "Kindle Unlimited",
+     "a": [
+      "киндл анлимитед",
+      "ku"
+     ],
+     "s": 0.0069,
+     "en": "Kindle Unlimited"
+    },
+    {
+     "c": "Kindle Direct Publishing",
+     "a": [
+      "kdp",
+      "amazon kdp",
+      "createspace",
+      "самиздат amazon",
+      "amazon publishing"
+     ],
+     "s": 0.0069,
+     "en": "Kindle Direct Publishing"
+    },
+    {
+     "c": "Amazon Smile",
+     "a": [
+      "amazonsmile",
+      "smile",
+      "амазон смайл"
+     ],
+     "s": 0.00259,
+     "en": "Amazon Smile"
+    },
+    {
+     "c": "Amazon Warehouse",
+     "a": [
+      "warehouse deals",
+      "amazon warehouse deals",
+      "amazon renewed",
+      "renewed"
+     ],
+     "s": 0.00173,
+     "en": "Amazon Warehouse"
+    },
+    {
+     "c": "Amazon Sidewalk",
+     "a": [
+      "sidewalk",
+      "сайдуок"
+     ],
+     "s": 0.00129,
+     "en": "Amazon Sidewalk"
+    },
+    {
+     "c": "Amazon Robotics",
+     "a": [
+      "kiva",
+      "kiva systems",
+      "киву",
+      "киба"
+     ],
+     "s": 0.00259,
+     "en": "Amazon Robotics"
+    },
+    {
+     "c": "Amazon Echo Buds",
+     "a": [
+      "echo buds",
+      "наушники echo"
+     ],
+     "s": 0.000863,
+     "en": "Amazon Echo Buds"
+    },
+    {
+     "c": "Amazon Cloud Cam",
+     "a": [
+      "cloud cam"
+     ],
+     "s": 0.000518,
+     "en": "Amazon Cloud Cam"
+    },
+    {
+     "c": "Echo Look",
+     "a": [
+      "эхо лук"
+     ],
+     "s": 0.000518,
+     "en": "Echo Look"
+    },
+    {
+     "c": "Amazon Tap",
+     "a": [
+      "tap"
+     ],
+     "s": 0.000345,
+     "en": "Amazon Tap"
+    },
+    {
+     "c": "Alexa Internet",
+     "a": [
+      "alexa.com",
+      "alexa rank",
+      "alexa traffic rank",
+      "alexa com"
+     ],
+     "s": 0.000863,
+     "en": "Alexa Internet"
+    },
+    {
+     "c": "A9.com",
+     "a": [
+      "a9",
+      "a9 com"
+     ],
+     "s": 0.000518,
+     "en": "A9.com"
+    },
+    {
+     "c": "Amazon Care",
+     "a": [
+      "amazon clinic"
+     ],
+     "s": 0.000518,
+     "en": "Amazon Care"
+    },
+    {
+     "c": "Amazon Prime Gaming",
+     "a": [
+      "prime gaming",
+      "twitch prime",
+      "amazon gaming"
+     ],
+     "s": 0.00431,
+     "en": "Amazon Prime Gaming"
+    },
+    {
+     "c": "Amazon Dash Cart",
+     "a": [
+      "dash cart"
+     ],
+     "s": 0.00069,
+     "en": "Amazon Dash Cart"
+    },
+    {
+     "c": "Amazon Scout",
+     "a": [
+      "scout",
+      "amazon scout robot",
+      "scout robot"
+     ],
+     "s": 0.00069,
+     "en": "Amazon Scout"
+    },
+    {
+     "c": "Amazon Fire Stick Lite",
+     "a": [
+      "fire stick lite"
+     ],
+     "s": 0.000345,
+     "en": "Amazon Fire Stick Lite"
+    },
+    {
+     "c": "Amazon Hub",
+     "a": [
+      "hub counter",
+      "amazon hub counter"
+     ],
+     "s": 0.00069,
+     "en": "Amazon Hub"
+    }
+   ],
+   "reject": [
+    "aws",
+    "amazon web services",
+    "ec2",
+    "s3",
+    "lambda",
+    "dynamodb",
+    "sagemaker",
+    "mechanical turk",
+    "amazon",
+    "walmart",
+    "alibaba",
+    "продукт",
+    "product"
+   ],
+   "golden": {
+    "c": "Diapers.com",
+    "why": "сайт подгузников Diapers.com принадлежал компании Quidsi, которую Amazon купил 8 ноября 2010 года за 545 миллионов долларов"
+   },
+   "judgeHint": "Засчитывать продукты, сервисы, устройства, приложения и компании, которыми владеет Amazon, кроме сервисов AWS: Alexa, Kindle, Prime, Echo, Fire TV, Prime Video, Twitch, Audible, Ring, Whole Foods, Zoox, IMDb, Goodreads, Zappos, MGM, а также закрытые и купленные (Fire Phone, Diapers.com, LoveFilm). Одно и то же под разными названиями (Alexa и Amazon Alexa) считается одним ответом. Облачные сервисы AWS (EC2, S3, Lambda), другие компании и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "aws": "это облачные сервисы Amazon Web Services, а в вопросе AWS не считается",
+    "amazon web services": "это облачные сервисы AWS, а в вопросе AWS не считается",
+    "ec2": "это сервис AWS, а в вопросе AWS не считается",
+    "s3": "это сервис AWS, а в вопросе AWS не считается",
+    "lambda": "это сервис AWS, а в вопросе AWS не считается",
+    "dynamodb": "это сервис AWS, а в вопросе AWS не считается",
+    "sagemaker": "это сервис AWS, а в вопросе AWS не считается",
+    "mechanical turk": "это сервис в составе AWS, а в вопросе AWS не считается",
+    "amazon": "нужно назвать конкретный продукт или сервис",
+    "walmart": "это другая компания, а не Amazon",
+    "alibaba": "это другая компания, а не Amazon",
+    "продукт": "нужно назвать конкретный продукт"
+   },
+   "en": {
+    "text": "Name an Amazon product or service",
+    "note": "Devices, apps or companies Amazon owns; not AWS services",
+    "hint": "Count products, services, devices, apps and companies that Amazon owns, except AWS services: Alexa, Kindle, Prime, Echo, Fire TV, Prime Video, Twitch, Audible, Ring, Whole Foods, Zoox, IMDb, Goodreads, Zappos, MGM, and closed or acquired ones too (Fire Phone, Diapers.com, LoveFilm). One thing under different names (Alexa and Amazon Alexa) is one answer. AWS cloud services (EC2, S3, Lambda), other companies and general words do not count. Russian and English names count the same.",
+    "golden": "the diaper site Diapers.com belonged to Quidsi, which Amazon bought on 8 November 2010 for 545 million dollars",
+    "rejectWhy": {
+     "aws": "Amazon Web Services cloud, which is excluded here",
+     "amazon web services": "AWS cloud, which is excluded here",
+     "ec2": "an AWS service, which is excluded here",
+     "s3": "an AWS service, which is excluded here",
+     "lambda": "an AWS service, which is excluded here",
+     "dynamodb": "an AWS service, which is excluded here",
+     "sagemaker": "an AWS service, which is excluded here",
+     "mechanical turk": "a service inside AWS, which is excluded here",
+     "amazon": "name a specific product or service",
+     "walmart": "another company, not Amazon",
+     "alibaba": "another company, not Amazon",
+     "product": "name a specific product"
+    }
+   }
+  },
+  {
+   "id": "i26r6",
+   "text": "Назовите технологию дисплеев",
+   "note": "Как LCD или OLED; любой эпохи",
+   "strip": [
+    "технология",
+    "дисплей",
+    "экран",
+    "технология дисплея",
+    "матрица",
+    "technology",
+    "display",
+    "screen",
+    "display technology",
+    "panel",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "LCD",
+     "a": [
+      "жк",
+      "жидкокристаллический дисплей",
+      "жк дисплей",
+      "liquid crystal display",
+      "liquid crystal",
+      "жидкие кристаллы",
+      "lcd screen"
+     ],
+     "s": 0.201,
+     "en": "LCD"
+    },
+    {
+     "c": "OLED",
+     "a": [
+      "органический светодиод",
+      "олед",
+      "organic led",
+      "органические светодиоды"
+     ],
+     "s": 0.183,
+     "en": "OLED"
+    },
+    {
+     "c": "LED",
+     "a": [
+      "светодиодный дисплей",
+      "светодиод",
+      "led display",
+      "led backlight",
+      "диодный"
+     ],
+     "s": 0.064,
+     "en": "LED"
+    },
+    {
+     "c": "CRT",
+     "a": [
+      "электронно лучевая трубка",
+      "элт",
+      "кинескоп",
+      "cathode ray tube",
+      "ламповый монитор"
+     ],
+     "s": 0.064,
+     "en": "CRT"
+    },
+    {
+     "c": "Plasma",
+     "a": [
+      "плазма",
+      "плазменный дисплей",
+      "plasma display",
+      "plasma panel",
+      "pdp",
+      "плазменная панель"
+     ],
+     "s": 0.0549,
+     "en": "Plasma"
+    },
+    {
+     "c": "AMOLED",
+     "a": [
+      "амолед",
+      "active matrix oled",
+      "super amoled",
+      "супер амолед"
+     ],
+     "s": 0.0457,
+     "en": "AMOLED"
+    },
+    {
+     "c": "IPS",
+     "a": [
+      "ips матрица",
+      "ипс",
+      "in plane switching",
+      "ips lcd",
+      "super ips"
+     ],
+     "s": 0.0457,
+     "en": "IPS"
+    },
+    {
+     "c": "E-Ink",
+     "a": [
+      "eink",
+      "e-paper",
+      "epaper",
+      "электронные чернила",
+      "электронная бумага",
+      "электронные чернила e ink",
+      "electronic paper",
+      "эл чернила"
+     ],
+     "s": 0.0366,
+     "en": "E-Ink"
+    },
+    {
+     "c": "QLED",
+     "a": [
+      "кьюлед",
+      "quantum dot led",
+      "qled tv"
+     ],
+     "s": 0.0229,
+     "en": "QLED"
+    },
+    {
+     "c": "TN",
+     "a": [
+      "tn матрица",
+      "тн",
+      "twisted nematic",
+      "tn lcd"
+     ],
+     "s": 0.0229,
+     "en": "TN"
+    },
+    {
+     "c": "VA",
+     "a": [
+      "va матрица",
+      "ва",
+      "vertical alignment",
+      "mva",
+      "pva"
+     ],
+     "s": 0.0183,
+     "en": "VA"
+    },
+    {
+     "c": "TFT",
+     "a": [
+      "тфт",
+      "thin film transistor",
+      "tft lcd",
+      "tft дисплей"
+     ],
+     "s": 0.0229,
+     "en": "TFT"
+    },
+    {
+     "c": "Mini-LED",
+     "a": [
+      "миниled",
+      "мини лед",
+      "мини светодиоды",
+      "miniled"
+     ],
+     "s": 0.0183,
+     "en": "Mini-LED"
+    },
+    {
+     "c": "MicroLED",
+     "a": [
+      "micro led",
+      "микро лед",
+      "микросветодиоды"
+     ],
+     "s": 0.0137,
+     "en": "MicroLED"
+    },
+    {
+     "c": "Quantum dot",
+     "a": [
+      "квантовые точки",
+      "квантовые точки дисплей",
+      "quantum dots",
+      "qd",
+      "qd display"
+     ],
+     "s": 0.0183,
+     "en": "Quantum dot"
+    },
+    {
+     "c": "QD-OLED",
+     "a": [
+      "qdoled",
+      "квантовый oled"
+     ],
+     "s": 0.00549,
+     "en": "QD-OLED"
+    },
+    {
+     "c": "LTPO",
+     "a": [
+      "ltpo oled",
+      "low temperature polycrystalline oxide"
+     ],
+     "s": 0.00274,
+     "en": "LTPO"
+    },
+    {
+     "c": "LTPS",
+     "a": [
+      "ltps lcd",
+      "low temperature polysilicon"
+     ],
+     "s": 0.00183,
+     "en": "LTPS"
+    },
+    {
+     "c": "PMOLED",
+     "a": [
+      "pm oled",
+      "passive matrix oled",
+      "passive matrix"
+     ],
+     "s": 0.00137,
+     "en": "PMOLED"
+    },
+    {
+     "c": "WOLED",
+     "a": [
+      "w oled",
+      "white oled",
+      "woled tv"
+     ],
+     "s": 0.00137,
+     "en": "WOLED"
+    },
+    {
+     "c": "Flexible OLED",
+     "a": [
+      "гибкий oled",
+      "flexible display",
+      "гибкий дисплей",
+      "foldable display",
+      "folded oled"
+     ],
+     "s": 0.00549,
+     "en": "Flexible OLED"
+    },
+    {
+     "c": "Transparent OLED",
+     "a": [
+      "transparent display",
+      "прозрачный дисплей",
+      "прозрачный oled"
+     ],
+     "s": 0.00366,
+     "en": "Transparent OLED"
+    },
+    {
+     "c": "VFD",
+     "a": [
+      "vacuum fluorescent display",
+      "вакуумный люминесцентный дисплей",
+      "вфд",
+      "vacuum fluorescent"
+     ],
+     "s": 0.0064,
+     "en": "VFD"
+    },
+    {
+     "c": "Nixie tube",
+     "a": [
+      "nixie",
+      "никси",
+      "лампа никси",
+      "газоразрядный индикатор",
+      "nixie display",
+      "nixie tubes"
+     ],
+     "s": 0.000915,
+     "en": "Nixie tube"
+    },
+    {
+     "c": "Seven-segment display",
+     "a": [
+      "семисегментный индикатор",
+      "семисегментный дисплей",
+      "7 segment",
+      "7 segment display",
+      "7 сегментов",
+      "seven segment"
+     ],
+     "s": 0.00549,
+     "en": "Seven-segment display"
+    },
+    {
+     "c": "Fourteen-segment display",
+     "a": [
+      "14 segment display",
+      "14 segment",
+      "sixteen segment display",
+      "16 segment display",
+      "alphanumeric segment display"
+     ],
+     "s": 0.000915,
+     "en": "Fourteen-segment display"
+    },
+    {
+     "c": "Dot-matrix display",
+     "a": [
+      "dot matrix",
+      "точечный дисплей",
+      "точечная матрица",
+      "матричный дисплей"
+     ],
+     "s": 0.00457,
+     "en": "Dot-matrix display"
+    },
+    {
+     "c": "LED matrix",
+     "a": [
+      "светодиодная матрица",
+      "led matrix display",
+      "светодиодный экран",
+      "matrix led"
+     ],
+     "s": 0.00457,
+     "en": "LED matrix"
+    },
+    {
+     "c": "DLP",
+     "a": [
+      "digital light processing",
+      "dlp projector",
+      "dlp проектор",
+      "длп"
+     ],
+     "s": 0.00732,
+     "en": "DLP"
+    },
+    {
+     "c": "LCoS",
+     "a": [
+      "liquid crystal on silicon",
+      "lcos projector"
+     ],
+     "s": 0.00183,
+     "en": "LCoS"
+    },
+    {
+     "c": "Laser projection",
+     "a": [
+      "лазерный проектор",
+      "лазерный дисплей",
+      "laser display",
+      "laser projector",
+      "laser tv"
+     ],
+     "s": 0.00274,
+     "en": "Laser projection"
+    },
+    {
+     "c": "Holographic display",
+     "a": [
+      "голографический дисплей",
+      "голограмма",
+      "hologram display",
+      "holographic"
+     ],
+     "s": 0.00366,
+     "en": "Holographic display"
+    },
+    {
+     "c": "Light field display",
+     "a": [
+      "световое поле",
+      "lightfield display"
+     ],
+     "s": 0.00137,
+     "en": "Light field display"
+    },
+    {
+     "c": "Volumetric display",
+     "a": [
+      "объёмный дисплей",
+      "3d volumetric"
+     ],
+     "s": 0.00137,
+     "en": "Volumetric display"
+    },
+    {
+     "c": "Stereoscopic 3D display",
+     "a": [
+      "3d дисплей",
+      "3d display",
+      "стереоскопический дисплей",
+      "stereoscopic display",
+      "3d",
+      "анаглиф",
+      "shutter glasses",
+      "active shutter"
+     ],
+     "s": 0.00366,
+     "en": "Stereoscopic 3D display"
+    },
+    {
+     "c": "Autostereoscopic display",
+     "a": [
+      "автостереоскопический дисплей",
+      "glasses free 3d",
+      "3d без очков",
+      "lenticular display",
+      "lenticular"
+     ],
+     "s": 0.00137,
+     "en": "Autostereoscopic display"
+    },
+    {
+     "c": "Electrowetting display",
+     "a": [
+      "электросмачивание",
+      "electrowetting",
+      "electro wetting"
+     ],
+     "s": 0.000549,
+     "en": "Electrowetting display"
+    },
+    {
+     "c": "Interferometric modulator display",
+     "a": [
+      "imod",
+      "mirasol",
+      "миразол",
+      "interferometric modulator"
+     ],
+     "s": 0.000549,
+     "en": "Interferometric modulator display"
+    },
+    {
+     "c": "Electrochromic display",
+     "a": [
+      "электрохромный дисплей",
+      "electrochromic"
+     ],
+     "s": 0.000549,
+     "en": "Electrochromic display"
+    },
+    {
+     "c": "Gyricon",
+     "a": [
+      "gyricon display",
+      "electronic paper gyricon"
+     ],
+     "s": 0.000274,
+     "en": "Gyricon"
+    },
+    {
+     "c": "Electroluminescent display",
+     "a": [
+      "eld",
+      "электролюминесцентный дисплей",
+      "el display",
+      "elд",
+      "electroluminescent"
+     ],
+     "s": 0.00137,
+     "en": "Electroluminescent display"
+    },
+    {
+     "c": "Field emission display",
+     "a": [
+      "fed",
+      "эмиссионный дисплей",
+      "дисплей с полевой эмиссией"
+     ],
+     "s": 0.000915,
+     "en": "Field emission display"
+    },
+    {
+     "c": "SED",
+     "a": [
+      "surface conduction electron emitter display",
+      "sed tv"
+     ],
+     "s": 0.000732,
+     "en": "SED"
+    },
+    {
+     "c": "Vector display",
+     "a": [
+      "векторный дисплей",
+      "vector monitor",
+      "vector scan",
+      "векторный монитор"
+     ],
+     "s": 0.00229,
+     "en": "Vector display"
+    },
+    {
+     "c": "Storage tube",
+     "a": [
+      "storage tube display",
+      "запоминающая электронно лучевая трубка",
+      "tektronix storage tube",
+      "direct view storage tube",
+      "dvst"
+     ],
+     "s": 0.000732,
+     "en": "Storage tube"
+    },
+    {
+     "c": "Williams tube",
+     "a": [
+      "williams kilburn tube",
+      "трубка вильямса"
+     ],
+     "s": 0.000457,
+     "en": "Williams tube"
+    },
+    {
+     "c": "Trinitron",
+     "a": [
+      "тринитрон",
+      "aperture grille",
+      "апертурная решётка"
+     ],
+     "s": 0.00274,
+     "en": "Trinitron"
+    },
+    {
+     "c": "Shadow mask",
+     "a": [
+      "теневая маска",
+      "shadow mask crt"
+     ],
+     "s": 0.000732,
+     "en": "Shadow mask"
+    },
+    {
+     "c": "Rear-projection TV",
+     "a": [
+      "rear projection",
+      "проекционный телевизор",
+      "rptv",
+      "проекционное телевидение"
+     ],
+     "s": 0.00183,
+     "en": "Rear-projection TV"
+    },
+    {
+     "c": "LCD projector",
+     "a": [
+      "жк проектор",
+      "lcd проектор",
+      "lcd projection"
+     ],
+     "s": 0.00183,
+     "en": "LCD projector"
+    },
+    {
+     "c": "CRT projector",
+     "a": [
+      "электронно лучевой проектор",
+      "crt projection",
+      "трубочный проектор"
+     ],
+     "s": 0.000915,
+     "en": "CRT projector"
+    },
+    {
+     "c": "STN",
+     "a": [
+      "super twisted nematic",
+      "stn lcd",
+      "dstn",
+      "double super twisted nematic"
+     ],
+     "s": 0.0011,
+     "en": "STN"
+    },
+    {
+     "c": "FFS",
+     "a": [
+      "fringe field switching",
+      "ffs lcd"
+     ],
+     "s": 0.000457,
+     "en": "FFS"
+    },
+    {
+     "c": "PLS",
+     "a": [
+      "plane to line switching",
+      "plane line switching"
+     ],
+     "s": 0.000366,
+     "en": "PLS"
+    },
+    {
+     "c": "Transflective LCD",
+     "a": [
+      "transflective",
+      "трансфлективный дисплей"
+     ],
+     "s": 0.000549,
+     "en": "Transflective LCD"
+    },
+    {
+     "c": "Reflective LCD",
+     "a": [
+      "reflective display",
+      "отражающий дисплей",
+      "reflective"
+     ],
+     "s": 0.000732,
+     "en": "Reflective LCD"
+    },
+    {
+     "c": "Memory LCD",
+     "a": [
+      "memory in pixel",
+      "mip display",
+      "sharp memory lcd",
+      "mip",
+      "memoriy lcd",
+      "memoryy lcd"
+     ],
+     "s": 0.000549,
+     "en": "Memory LCD"
+    },
+    {
+     "c": "Cholesteric LCD",
+     "a": [
+      "cholesteric",
+      "холестерический дисплей",
+      "ch lcd"
+     ],
+     "s": 0.000366,
+     "en": "Cholesteric LCD"
+    },
+    {
+     "c": "Ferroelectric LCD",
+     "a": [
+      "ferroelectric display",
+      "fld",
+      "ferroelectric"
+     ],
+     "s": 0.000274,
+     "en": "Ferroelectric LCD"
+    },
+    {
+     "c": "Crystal LED",
+     "a": [
+      "crystal led sony",
+      "sony crystal led"
+     ],
+     "s": 0.000366,
+     "en": "Crystal LED"
+    },
+    {
+     "c": "QDLED",
+     "a": [
+      "qd led",
+      "electroluminescent quantum dot",
+      "quantum dot led display",
+      "qled electroluminescent",
+      "eqled"
+     ],
+     "s": 0.0011,
+     "en": "QDLED"
+    },
+    {
+     "c": "Local dimming",
+     "a": [
+      "full array local dimming",
+      "fald",
+      "локальная подсветка",
+      "локальное затемнение"
+     ],
+     "s": 0.00183,
+     "en": "Local dimming"
+    },
+    {
+     "c": "Virtual retinal display",
+     "a": [
+      "vrd",
+      "retinal projection",
+      "виртуальный ретинальный дисплей",
+      "retinal display"
+     ],
+     "s": 0.000549,
+     "en": "Virtual retinal display"
+    },
+    {
+     "c": "Microdisplay",
+     "a": [
+      "oled on silicon",
+      "oled microdisplay",
+      "micro display",
+      "микродисплей",
+      "oledos"
+     ],
+     "s": 0.00183,
+     "en": "Microdisplay"
+    },
+    {
+     "c": "Head-up display",
+     "a": [
+      "hud",
+      "проекционный дисплей",
+      "лобовое стекло дисплей"
+     ],
+     "s": 0.00229,
+     "en": "Head-up display"
+    },
+    {
+     "c": "Eidophor",
+     "a": [
+      "эйдофор"
+     ],
+     "s": 0.000274,
+     "en": "Eidophor"
+    },
+    {
+     "c": "Panaplex",
+     "a": [
+      "panaplex display",
+      "burroughs panaplex"
+     ],
+     "s": 0.000274,
+     "en": "Panaplex"
+    },
+    {
+     "c": "Blue phase LCD",
+     "a": [
+      "blue phase",
+      "bpm lcd"
+     ],
+     "s": 0.000274,
+     "en": "Blue phase LCD"
+    }
+   ],
+   "reject": [
+    "retina",
+    "hdr",
+    "4k",
+    "full hd",
+    "hdmi",
+    "gorilla glass",
+    "touchscreen",
+    "сенсорный экран",
+    "монитор",
+    "экран",
+    "дисплей",
+    "touch screen",
+    "monitor",
+    "screen",
+    "display"
+   ],
+   "golden": {
+    "c": "Nixie tube",
+    "why": "лампы Nixie для цифр выпустила в 1955 году фирма Burroughs, а название сокращает NIX I, то есть Numeric Indicator eXperimental No. 1"
+   },
+   "judgeHint": "Засчитывать технологии дисплеев и экранов любой эпохи: жидкокристаллические (LCD, TN, IPS, VA), светодиодные и органические (LED, OLED, AMOLED, MicroLED), электронно-лучевые (CRT), плазма, электронная бумага, проекционные (DLP, LCoS), газоразрядные (Nixie), сегментные и точечные индикаторы, голографические и объёмные. Одна технология под разными названиями (E-Ink и электронная бумага) считается одним ответом; LCD и его виды (IPS, TN) считаются разными ответами. Разрешения (4K), форматы (HDR), торговые названия без технологии (Retina), интерфейсы и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "retina": "это маркетинговое название Apple, а не технология дисплея",
+    "hdr": "это формат динамического диапазона, а не технология дисплея",
+    "4k": "это разрешение, а не технология дисплея",
+    "full hd": "это разрешение, а не технология дисплея",
+    "hdmi": "это интерфейс подключения, а не технология дисплея",
+    "gorilla glass": "это защитное стекло, а не технология дисплея",
+    "touchscreen": "это способ ввода, а не технология отображения",
+    "сенсорный экран": "это способ ввода, а не технология отображения",
+    "монитор": "нужно назвать технологию, а не устройство",
+    "экран": "нужно назвать конкретную технологию",
+    "дисплей": "нужно назвать конкретную технологию"
+   },
+   "en": {
+    "text": "Name a display technology",
+    "note": "Like LCD or OLED; any era",
+    "hint": "Count display and screen technologies of any era: liquid crystal (LCD, TN, IPS, VA), LED and organic (LED, OLED, AMOLED, MicroLED), cathode-ray (CRT), plasma, electronic paper, projection (DLP, LCoS), gas-discharge (Nixie), segment and dot-matrix indicators, holographic and volumetric. One technology under several names (E-Ink and electronic paper) is one answer; LCD and its kinds (IPS, TN) are different answers. Resolutions (4K), formats (HDR), marketing names without a technology (Retina), interfaces and general words do not count. Russian and English names count the same.",
+    "golden": "Nixie tubes for digits were introduced by Burroughs in 1955, and the name comes from NIX I, short for Numeric Indicator eXperimental No. 1",
+    "rejectWhy": {
+     "retina": "Apple's marketing name, not a display technology",
+     "hdr": "a dynamic-range format, not a display technology",
+     "4k": "a resolution, not a display technology",
+     "full hd": "a resolution, not a display technology",
+     "hdmi": "a connection interface, not a display technology",
+     "gorilla glass": "protective glass, not a display technology",
+     "touchscreen": "an input method, not a display technology",
+     "touch screen": "an input method, not a display technology",
+     "monitor": "name a technology, not a device",
+     "screen": "name a specific technology",
+     "display": "name a specific technology"
+    }
+   }
+  },
+  {
+   "id": "i26r7",
+   "text": "Назовите термин, который начинается с e-",
+   "note": "Как e-mail или eBay; по-английски",
+   "strip": [
+    "термин",
+    "слово",
+    "term",
+    "word",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "e-mail",
+     "a": [
+      "email",
+      "электронная почта",
+      "имейл",
+      "емейл",
+      "имэйл",
+      "эл почта"
+     ],
+     "s": 0.287,
+     "en": "e-mail"
+    },
+    {
+     "c": "eBay",
+     "a": [
+      "ибей",
+      "иби",
+      "e bay"
+     ],
+     "s": 0.143,
+     "en": "eBay"
+    },
+    {
+     "c": "e-commerce",
+     "a": [
+      "ecommerce",
+      "электронная коммерция",
+      "интернет торговля",
+      "ecom",
+      "e-com"
+     ],
+     "s": 0.124,
+     "en": "e-commerce"
+    },
+    {
+     "c": "e-book",
+     "a": [
+      "ebook",
+      "электронная книга",
+      "ebooks",
+      "е-бук",
+      "ibook"
+     ],
+     "s": 0.0574,
+     "en": "e-book"
+    },
+    {
+     "c": "e-sports",
+     "a": [
+      "esports",
+      "киберспорт",
+      "e-sport",
+      "esport"
+     ],
+     "s": 0.0383,
+     "en": "e-sports"
+    },
+    {
+     "c": "e-learning",
+     "a": [
+      "elearning",
+      "электронное обучение",
+      "дистанционное обучение"
+     ],
+     "s": 0.0191,
+     "en": "e-learning"
+    },
+    {
+     "c": "e-government",
+     "a": [
+      "egovernment",
+      "электронное правительство",
+      "e-gov",
+      "egov"
+     ],
+     "s": 0.0143,
+     "en": "e-government"
+    },
+    {
+     "c": "e-reader",
+     "a": [
+      "ereader",
+      "электронная книга ридер",
+      "ридер",
+      "электронный ридер"
+     ],
+     "s": 0.0143,
+     "en": "e-reader"
+    },
+    {
+     "c": "e-ink",
+     "a": [
+      "eink",
+      "электронные чернила"
+     ],
+     "s": 0.0115,
+     "en": "e-ink"
+    },
+    {
+     "c": "e-wallet",
+     "a": [
+      "ewallet",
+      "электронный кошелёк"
+     ],
+     "s": 0.0115,
+     "en": "e-wallet"
+    },
+    {
+     "c": "e-signature",
+     "a": [
+      "esignature",
+      "электронная подпись",
+      "электронная цифровая подпись",
+      "эцп",
+      "esign",
+      "e-sign",
+      "электронная подпись эп",
+      "digital signature"
+     ],
+     "s": 0.0115,
+     "en": "e-signature"
+    },
+    {
+     "c": "e-paper",
+     "a": [
+      "epaper",
+      "электронная бумага"
+     ],
+     "s": 0.00574,
+     "en": "e-paper"
+    },
+    {
+     "c": "e-banking",
+     "a": [
+      "ebanking",
+      "электронный банкинг",
+      "интернет банкинг",
+      "e-bank"
+     ],
+     "s": 0.00574,
+     "en": "e-banking"
+    },
+    {
+     "c": "e-business",
+     "a": [
+      "ebusiness",
+      "электронный бизнес"
+     ],
+     "s": 0.00574,
+     "en": "e-business"
+    },
+    {
+     "c": "e-ticket",
+     "a": [
+      "eticket",
+      "электронный билет",
+      "e-tickets"
+     ],
+     "s": 0.00956,
+     "en": "e-ticket"
+    },
+    {
+     "c": "e-invoice",
+     "a": [
+      "einvoice",
+      "электронный счёт",
+      "электронная накладная",
+      "e-invoicing"
+     ],
+     "s": 0.00383,
+     "en": "e-invoice"
+    },
+    {
+     "c": "e-voting",
+     "a": [
+      "evoting",
+      "электронное голосование",
+      "i-voting"
+     ],
+     "s": 0.00383,
+     "en": "e-voting"
+    },
+    {
+     "c": "e-health",
+     "a": [
+      "ehealth",
+      "электронное здравоохранение",
+      "цифровая медицина"
+     ],
+     "s": 0.00287,
+     "en": "e-health"
+    },
+    {
+     "c": "e-waste",
+     "a": [
+      "ewaste",
+      "электронные отходы",
+      "электронный мусор"
+     ],
+     "s": 0.00574,
+     "en": "e-waste"
+    },
+    {
+     "c": "e-bike",
+     "a": [
+      "ebike",
+      "электровелосипед",
+      "электробайк",
+      "электрический велосипед"
+     ],
+     "s": 0.00765,
+     "en": "e-bike"
+    },
+    {
+     "c": "e-scooter",
+     "a": [
+      "escooter",
+      "электросамокат",
+      "электрический самокат"
+     ],
+     "s": 0.00574,
+     "en": "e-scooter"
+    },
+    {
+     "c": "e-zine",
+     "a": [
+      "ezine",
+      "электронный журнал"
+     ],
+     "s": 0.00287,
+     "en": "e-zine"
+    },
+    {
+     "c": "e-tailer",
+     "a": [
+      "etailer",
+      "e-tail",
+      "etail"
+     ],
+     "s": 0.00143,
+     "en": "e-tailer"
+    },
+    {
+     "c": "e-cash",
+     "a": [
+      "ecash",
+      "электронные деньги",
+      "digicash"
+     ],
+     "s": 0.00287,
+     "en": "e-cash"
+    },
+    {
+     "c": "e-money",
+     "a": [
+      "emoney"
+     ],
+     "s": 0.00287,
+     "en": "e-money"
+    },
+    {
+     "c": "e-gold",
+     "a": [
+      "egold",
+      "э-голд"
+     ],
+     "s": 0.000956,
+     "en": "e-gold"
+    },
+    {
+     "c": "e-prescription",
+     "a": [
+      "eprescription",
+      "электронный рецепт",
+      "erx",
+      "e-rx"
+     ],
+     "s": 0.00191,
+     "en": "e-prescription"
+    },
+    {
+     "c": "e-visa",
+     "a": [
+      "evisa",
+      "электронная виза"
+     ],
+     "s": 0.00287,
+     "en": "e-visa"
+    },
+    {
+     "c": "e-passport",
+     "a": [
+      "epassport",
+      "электронный паспорт",
+      "биометрический паспорт"
+     ],
+     "s": 0.00287,
+     "en": "e-passport"
+    },
+    {
+     "c": "e-residency",
+     "a": [
+      "eresidency",
+      "электронное резидентство",
+      "e-estonia",
+      "e-residenciy",
+      "e-residencyy"
+     ],
+     "s": 0.00287,
+     "en": "e-residency"
+    },
+    {
+     "c": "e-fax",
+     "a": [
+      "efax",
+      "интернет факс"
+     ],
+     "s": 0.00191,
+     "en": "e-fax"
+    },
+    {
+     "c": "e-discovery",
+     "a": [
+      "ediscovery",
+      "e-discoveriy",
+      "e-discoveryy"
+     ],
+     "s": 0.00143,
+     "en": "e-discovery"
+    },
+    {
+     "c": "e-procurement",
+     "a": [
+      "eprocurement",
+      "электронные закупки",
+      "электронные торги"
+     ],
+     "s": 0.00287,
+     "en": "e-procurement"
+    },
+    {
+     "c": "e-marketing",
+     "a": [
+      "emarketing",
+      "интернет маркетинг"
+     ],
+     "s": 0.00287,
+     "en": "e-marketing"
+    },
+    {
+     "c": "e-publishing",
+     "a": [
+      "epublishing",
+      "электронное издание"
+     ],
+     "s": 0.00143,
+     "en": "e-publishing"
+    },
+    {
+     "c": "e-toll",
+     "a": [
+      "etoll",
+      "электронная оплата проезда"
+     ],
+     "s": 0.00115,
+     "en": "e-toll"
+    },
+    {
+     "c": "e-card",
+     "a": [
+      "ecard",
+      "электронная открытка",
+      "e-cards",
+      "открытка"
+     ],
+     "s": 0.00287,
+     "en": "e-card"
+    },
+    {
+     "c": "e-cigarette",
+     "a": [
+      "ecigarette",
+      "электронная сигарета",
+      "e-cig",
+      "ecig",
+      "vape"
+     ],
+     "s": 0.00574,
+     "en": "e-cigarette"
+    },
+    {
+     "c": "e-marketplace",
+     "a": [
+      "emarketplace",
+      "электронная торговая площадка",
+      "e-market"
+     ],
+     "s": 0.00115,
+     "en": "e-marketplace"
+    },
+    {
+     "c": "e-tutor",
+     "a": [
+      "etutor",
+      "e-tutoring",
+      "электронный репетитор"
+     ],
+     "s": 0.000765,
+     "en": "e-tutor"
+    },
+    {
+     "c": "e-library",
+     "a": [
+      "elibrary",
+      "электронная библиотека",
+      "e-librariy",
+      "e-libraryy"
+     ],
+     "s": 0.00287,
+     "en": "e-library"
+    },
+    {
+     "c": "e-journal",
+     "a": [
+      "ejournal"
+     ],
+     "s": 0.000765,
+     "en": "e-journal"
+    },
+    {
+     "c": "e-portfolio",
+     "a": [
+      "eportfolio",
+      "электронное портфолио"
+     ],
+     "s": 0.000956,
+     "en": "e-portfolio"
+    },
+    {
+     "c": "e-conference",
+     "a": [
+      "econference"
+     ],
+     "s": 0.000478,
+     "en": "e-conference"
+    },
+    {
+     "c": "e-democracy",
+     "a": [
+      "edemocracy",
+      "электронная демократия",
+      "e-democraciy",
+      "e-democracyy"
+     ],
+     "s": 0.00115,
+     "en": "e-democracy"
+    },
+    {
+     "c": "e-participation",
+     "a": [
+      "eparticipation"
+     ],
+     "s": 0.000574,
+     "en": "e-participation"
+    },
+    {
+     "c": "e-service",
+     "a": [
+      "eservice",
+      "электронная услуга",
+      "электронные услуги",
+      "e-services"
+     ],
+     "s": 0.00287,
+     "en": "e-service"
+    },
+    {
+     "c": "e-payment",
+     "a": [
+      "epayment",
+      "электронный платёж",
+      "e-payments"
+     ],
+     "s": 0.00287,
+     "en": "e-payment"
+    },
+    {
+     "c": "eSIM",
+     "a": [
+      "e-sim",
+      "есим",
+      "электронная сим",
+      "электронная сим-карта"
+     ],
+     "s": 0.0383,
+     "en": "eSIM"
+    },
+    {
+     "c": "ePub",
+     "a": [
+      "e-pub",
+      "епаб"
+     ],
+     "s": 0.0115,
+     "en": "ePub"
+    },
+    {
+     "c": "eMule",
+     "a": [
+      "е-мюль",
+      "имуль",
+      "эмуль",
+      "e mule"
+     ],
+     "s": 0.00383,
+     "en": "eMule"
+    },
+    {
+     "c": "eDonkey",
+     "a": [
+      "e donkey",
+      "edonkey2000",
+      "едонки"
+     ],
+     "s": 0.00287,
+     "en": "eDonkey"
+    },
+    {
+     "c": "eMachines",
+     "a": [
+      "e machines"
+     ],
+     "s": 0.00191,
+     "en": "eMachines"
+    },
+    {
+     "c": "eToro",
+     "a": [],
+     "s": 0.00191,
+     "en": "eToro"
+    },
+    {
+     "c": "eHarmony",
+     "a": [
+      "eharmoniy",
+      "eharmonyy"
+     ],
+     "s": 0.00191,
+     "en": "eHarmony"
+    },
+    {
+     "c": "E-Trade",
+     "a": [
+      "etrade"
+     ],
+     "s": 0.00191,
+     "en": "E-Trade"
+    },
+    {
+     "c": "eMMC",
+     "a": [
+      "e mmc"
+     ],
+     "s": 0.00574,
+     "en": "eMMC"
+    },
+    {
+     "c": "eSATA",
+     "a": [
+      "e sata"
+     ],
+     "s": 0.00287,
+     "en": "eSATA"
+    },
+    {
+     "c": "eFuse",
+     "a": [
+      "e fuse"
+     ],
+     "s": 0.000765,
+     "en": "eFuse"
+    },
+    {
+     "c": "eGPU",
+     "a": [
+      "e gpu",
+      "внешняя видеокарта"
+     ],
+     "s": 0.00191,
+     "en": "eGPU"
+    },
+    {
+     "c": "eVTOL",
+     "a": [
+      "e vtol"
+     ],
+     "s": 0.000765,
+     "en": "eVTOL"
+    },
+    {
+     "c": "eDP",
+     "a": [
+      "embedded displayport"
+     ],
+     "s": 0.000574,
+     "en": "eDP"
+    },
+    {
+     "c": "eBPF",
+     "a": [
+      "e bpf"
+     ],
+     "s": 0.00383,
+     "en": "eBPF"
+    },
+    {
+     "c": "eMarketer",
+     "a": [],
+     "s": 0.000478,
+     "en": "eMarketer"
+    },
+    {
+     "c": "eDirectory",
+     "a": [
+      "edirectoriy",
+      "edirectoryy"
+     ],
+     "s": 0.000287,
+     "en": "eDirectory"
+    },
+    {
+     "c": "eTax",
+     "a": [
+      "e tax",
+      "электронная декларация"
+     ],
+     "s": 0.000765,
+     "en": "eTax"
+    },
+    {
+     "c": "eCall",
+     "a": [
+      "e call"
+     ],
+     "s": 0.000574,
+     "en": "eCall"
+    },
+    {
+     "c": "eID",
+     "a": [
+      "e id",
+      "электронное удостоверение"
+     ],
+     "s": 0.00143,
+     "en": "eID"
+    },
+    {
+     "c": "eKYC",
+     "a": [
+      "e kyc"
+     ],
+     "s": 0.000574,
+     "en": "eKYC"
+    }
+   ],
+   "reject": [
+    "ebay.com",
+    "ebay store",
+    "e",
+    "e-",
+    "электронный",
+    "amazon",
+    "google",
+    "i-phone",
+    "iphone",
+    "m-commerce",
+    "electronic"
+   ],
+   "golden": {
+    "c": "e-gold",
+    "why": "цифровая золотая валюта e-gold запущена в 1996 году и к 2009 году выросла до пяти миллионов счетов, когда переводы остановили из-за судебных проблем"
+   },
+   "judgeHint": "Засчитывать термины, названия и сервисы на английском, которые начинаются с приставки e- или буквы e (e-mail, eBay, e-commerce, e-book, e-sports, eSIM, eMMC). Запись с дефисом, пробелом и без них (e-mail, email, e mail) считается одним ответом. Термины на другие буквы-приставки (iPhone, m-commerce) и названия без этой приставки не засчитывать. e-ink и e-paper считаются разными ответами. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ebay.com": "это адрес сайта, а не термин",
+    "ebay store": "это не отдельный термин с приставкой e-",
+    "e": "нужно назвать целое слово, а не одну букву",
+    "e-": "нужно назвать целое слово, а не приставку",
+    "электронный": "нужно назвать конкретный термин",
+    "amazon": "в названии нет приставки e-",
+    "google": "в названии нет приставки e-",
+    "i-phone": "приставка здесь i, а не e",
+    "iphone": "приставка здесь i, а не e",
+    "m-commerce": "приставка здесь m, а не e"
+   },
+   "en": {
+    "text": "Name a term that starts with e-",
+    "note": "Like e-mail or eBay; in English",
+    "hint": "Count English terms, names and services that start with the prefix e- or the letter e (e-mail, eBay, e-commerce, e-book, e-sports, eSIM, eMMC). With a hyphen, a space or neither (e-mail, email, e mail) it is one answer. Terms with other prefix letters (iPhone, m-commerce) and names without this prefix do not count. e-ink and e-paper are different answers. Russian and English names count the same.",
+    "golden": "the digital gold currency e-gold launched in 1996 and grew to five million accounts by 2009, when transfers were suspended because of legal trouble",
+    "rejectWhy": {
+     "ebay.com": "a web address, not a term",
+     "ebay store": "not a separate e- term",
+     "e": "a whole term is needed, not one letter",
+     "e-": "a whole term is needed, not the prefix",
+     "electronic": "name a specific term",
+     "amazon": "there is no e- prefix in the name",
+     "google": "there is no e- prefix in the name",
+     "i-phone": "the prefix is i, not e",
+     "iphone": "the prefix is i, not e",
+     "m-commerce": "the prefix is m, not e"
+    }
+   }
+  }
+ ],
+ "common": []
+}

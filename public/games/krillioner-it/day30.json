@@ -1,0 +1,3919 @@
+{
+ "day": 30,
+ "rare": [
+  {
+   "id": "i30r1",
+   "text": "Назовите знаменитый холивар программистов",
+   "note": "Вечный спор, как табы против пробелов",
+   "strip": [
+    "холивар",
+    "спор",
+    "против",
+    "vs",
+    "holy war",
+    "debate",
+    "flame war",
+    "versus",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Tabs vs spaces",
+     "a": [
+      "табы против пробелов",
+      "табы или пробелы",
+      "tabs or spaces",
+      "пробелы против табов",
+      "табуляция против пробелов",
+      "tabs versus spaces"
+     ],
+     "s": 0.252,
+     "en": "Tabs vs spaces"
+    },
+    {
+     "c": "Vim vs Emacs",
+     "a": [
+      "vim против emacs",
+      "vim или emacs",
+      "emacs против vim",
+      "вим против эмакс",
+      "emacs vs vim",
+      "vi vs emacs",
+      "vim or emacs"
+     ],
+     "s": 0.185,
+     "en": "Vim vs Emacs"
+    },
+    {
+     "c": "Windows vs Linux",
+     "a": [
+      "windows против linux",
+      "винда против линукса",
+      "linux vs windows",
+      "линукс против винды",
+      "windows или linux",
+      "windows or linux"
+     ],
+     "s": 0.0673,
+     "en": "Windows vs Linux"
+    },
+    {
+     "c": "iOS vs Android",
+     "a": [
+      "ios против android",
+      "айфон против андроида",
+      "android vs ios",
+      "андроид против айфона",
+      "iphone vs android"
+     ],
+     "s": 0.0589,
+     "en": "iOS vs Android"
+    },
+    {
+     "c": "Mac vs PC",
+     "a": [
+      "mac против pc",
+      "мак против пк",
+      "apple против windows",
+      "pc vs mac",
+      "макбук против виндовс"
+     ],
+     "s": 0.0421,
+     "en": "Mac vs PC"
+    },
+    {
+     "c": "Static vs dynamic typing",
+     "a": [
+      "статическая против динамической типизации",
+      "статика против динамики",
+      "static vs dynamic",
+      "dynamic vs static typing"
+     ],
+     "s": 0.021,
+     "en": "Static vs dynamic typing"
+    },
+    {
+     "c": "Python vs JavaScript",
+     "a": [
+      "python против javascript",
+      "python vs js",
+      "питон против джаваскрипта"
+     ],
+     "s": 0.0126,
+     "en": "Python vs JavaScript"
+    },
+    {
+     "c": "Java vs C#",
+     "a": [
+      "java против c#",
+      "джава против шарпа",
+      "c# vs java"
+     ],
+     "s": 0.0101,
+     "en": "Java vs C#"
+    },
+    {
+     "c": "Intel vs AMD",
+     "a": [
+      "intel против amd",
+      "интел против амд",
+      "amd vs intel"
+     ],
+     "s": 0.0168,
+     "en": "Intel vs AMD"
+    },
+    {
+     "c": "Nvidia vs AMD",
+     "a": [
+      "nvidia против amd",
+      "нвидиа против амд",
+      "amd vs nvidia",
+      "nvidia или amd"
+     ],
+     "s": 0.0126,
+     "en": "Nvidia vs AMD"
+    },
+    {
+     "c": "Light vs dark theme",
+     "a": [
+      "светлая против тёмной темы",
+      "светлая тема против тёмной",
+      "light or dark theme",
+      "dark vs light"
+     ],
+     "s": 0.0168,
+     "en": "Light vs dark theme"
+    },
+    {
+     "c": "Camel case vs snake case",
+     "a": [
+      "camelcase против snake_case",
+      "camelcase vs snakecase",
+      "кэмел против снейк",
+      "camel vs snake"
+     ],
+     "s": 0.0126,
+     "en": "Camel case vs snake case"
+    },
+    {
+     "c": "Python 2 vs 3",
+     "a": [
+      "python 2 против python 3",
+      "питон 2 против питон 3",
+      "python2 vs python3",
+      "python 2 vs python 3"
+     ],
+     "s": 0.0101,
+     "en": "Python 2 vs 3"
+    },
+    {
+     "c": "Git vs SVN",
+     "a": [
+      "git против svn",
+      "гит против свн",
+      "svn vs git"
+     ],
+     "s": 0.00841,
+     "en": "Git vs SVN"
+    },
+    {
+     "c": "Merge vs rebase",
+     "a": [
+      "merge против rebase",
+      "мёрж против ребейза",
+      "rebase vs merge"
+     ],
+     "s": 0.00841,
+     "en": "Merge vs rebase"
+    },
+    {
+     "c": "Monolith vs microservices",
+     "a": [
+      "монолит против микросервисов",
+      "микросервисы против монолита",
+      "microservices vs monolith"
+     ],
+     "s": 0.0126,
+     "en": "Monolith vs microservices"
+    },
+    {
+     "c": "SQL vs NoSQL",
+     "a": [
+      "sql против nosql",
+      "nosql против sql",
+      "nosql vs sql"
+     ],
+     "s": 0.0126,
+     "en": "SQL vs NoSQL"
+    },
+    {
+     "c": "React vs Angular",
+     "a": [
+      "react против angular",
+      "реакт против ангуляра",
+      "angular vs react"
+     ],
+     "s": 0.0101,
+     "en": "React vs Angular"
+    },
+    {
+     "c": "Chrome vs Firefox",
+     "a": [
+      "chrome против firefox",
+      "хром против файрфокса",
+      "firefox vs chrome"
+     ],
+     "s": 0.00841,
+     "en": "Chrome vs Firefox"
+    },
+    {
+     "c": "PlayStation vs Xbox",
+     "a": [
+      "playstation против xbox",
+      "плейстейшн против иксбокс",
+      "xbox vs playstation",
+      "ps против xbox",
+      "ps vs xbox"
+     ],
+     "s": 0.0101,
+     "en": "PlayStation vs Xbox"
+    },
+    {
+     "c": "Open source vs proprietary",
+     "a": [
+      "open source против проприетарного",
+      "опенсорс против проприетарного по",
+      "free vs proprietary software",
+      "open source vs proprietariy",
+      "open source vs proprietaryy"
+     ],
+     "s": 0.00673,
+     "en": "Open source vs proprietary"
+    },
+    {
+     "c": "Mouse vs keyboard",
+     "a": [
+      "мышь против клавиатуры",
+      "мышка против клавиатуры",
+      "keyboard vs mouse"
+     ],
+     "s": 0.00673,
+     "en": "Mouse vs keyboard"
+    },
+    {
+     "c": "IDE vs text editor",
+     "a": [
+      "ide против текстового редактора",
+      "ide или редактор",
+      "ide vs editor"
+     ],
+     "s": 0.00841,
+     "en": "IDE vs text editor"
+    },
+    {
+     "c": "OOP vs functional programming",
+     "a": [
+      "ооп против функционального программирования",
+      "oop vs fp",
+      "функциональное против ооп"
+     ],
+     "s": 0.0101,
+     "en": "OOP vs functional programming"
+    },
+    {
+     "c": "Semicolons in JavaScript",
+     "a": [
+      "точка с запятой в javascript",
+      "точки с запятой в js",
+      "semicolons or no semicolons",
+      "semicolons in js"
+     ],
+     "s": 0.00673,
+     "en": "Semicolons in JavaScript"
+    },
+    {
+     "c": "Brace style",
+     "a": [
+      "расстановка скобок",
+      "фигурные скобки на новой строке",
+      "k&r vs allman",
+      "allman vs k&r",
+      "brace placement"
+     ],
+     "s": 0.00673,
+     "en": "Brace style"
+    },
+    {
+     "c": "GNOME vs KDE",
+     "a": [
+      "gnome против kde",
+      "гном против кде",
+      "kde vs gnome"
+     ],
+     "s": 0.00673,
+     "en": "GNOME vs KDE"
+    },
+    {
+     "c": "systemd vs init",
+     "a": [
+      "systemd против init",
+      "systemd vs sysvinit",
+      "systemd против sysvinit"
+     ],
+     "s": 0.00505,
+     "en": "systemd vs init"
+    },
+    {
+     "c": "Arch vs Ubuntu",
+     "a": [
+      "arch против ubuntu",
+      "арч против убунту",
+      "ubuntu vs arch"
+     ],
+     "s": 0.00505,
+     "en": "Arch vs Ubuntu"
+    },
+    {
+     "c": "Debian vs Ubuntu",
+     "a": [
+      "debian против ubuntu",
+      "дебиан против убунту",
+      "ubuntu vs debian"
+     ],
+     "s": 0.00421,
+     "en": "Debian vs Ubuntu"
+    },
+    {
+     "c": "Linux vs BSD",
+     "a": [
+      "linux против bsd",
+      "линукс против bsd",
+      "bsd vs linux"
+     ],
+     "s": 0.00421,
+     "en": "Linux vs BSD"
+    },
+    {
+     "c": "x86 vs ARM",
+     "a": [
+      "x86 против arm",
+      "arm vs x86",
+      "x86 или arm"
+     ],
+     "s": 0.00505,
+     "en": "x86 vs ARM"
+    },
+    {
+     "c": "RISC vs CISC",
+     "a": [
+      "risc против cisc",
+      "cisc vs risc"
+     ],
+     "s": 0.00505,
+     "en": "RISC vs CISC"
+    },
+    {
+     "c": "Rust vs C++",
+     "a": [
+      "rust против c++",
+      "раст против плюсов",
+      "c++ vs rust"
+     ],
+     "s": 0.00673,
+     "en": "Rust vs C++"
+    },
+    {
+     "c": "Go vs Rust",
+     "a": [
+      "go против rust",
+      "golang против rust",
+      "rust vs go"
+     ],
+     "s": 0.00505,
+     "en": "Go vs Rust"
+    },
+    {
+     "c": "Zero-based vs one-based indexing",
+     "a": [
+      "индексация с нуля или с единицы",
+      "0 vs 1 indexing",
+      "индексация с 0 против 1",
+      "0-based vs 1-based"
+     ],
+     "s": 0.00673,
+     "en": "Zero-based vs one-based indexing"
+    },
+    {
+     "c": "Mono repo vs poly repo",
+     "a": [
+      "монорепо против полирепо",
+      "monorepo vs polyrepo",
+      "монорепозиторий против нескольких репозиториев",
+      "mono repo vs poliy repo",
+      "mono repo vs polyy repo"
+     ],
+     "s": 0.00505,
+     "en": "Monorepo vs polyrepo"
+    },
+    {
+     "c": "REST vs GraphQL",
+     "a": [
+      "rest против graphql",
+      "graphql vs rest"
+     ],
+     "s": 0.00505,
+     "en": "REST vs GraphQL"
+    },
+    {
+     "c": "Vim vs Nano",
+     "a": [
+      "vim против nano",
+      "nano vs vim",
+      "вим против нано"
+     ],
+     "s": 0.00336,
+     "en": "Vim vs Nano"
+    },
+    {
+     "c": "Vim vs VS Code",
+     "a": [
+      "vim против vs code",
+      "vscode vs vim"
+     ],
+     "s": 0.00336,
+     "en": "Vim vs VS Code"
+    },
+    {
+     "c": "CRLF vs LF",
+     "a": [
+      "crlf против lf",
+      "windows line endings",
+      "концы строк",
+      "lf vs crlf",
+      "окончания строк",
+      "line endings"
+     ],
+     "s": 0.00421,
+     "en": "CRLF vs LF"
+    },
+    {
+     "c": "Spaces: 2 vs 4",
+     "a": [
+      "2 пробела против 4",
+      "2 или 4 пробела",
+      "2 vs 4 spaces",
+      "2 or 4 spaces"
+     ],
+     "s": 0.00421,
+     "en": "2 vs 4 spaces"
+    },
+    {
+     "c": "Trunk-based development vs Git Flow",
+     "a": [
+      "trunk based vs gitflow",
+      "trunk vs gitflow"
+     ],
+     "s": 0.00168,
+     "en": "Trunk-based development vs Git Flow"
+    },
+    {
+     "c": "Goto considered harmful",
+     "a": [
+      "goto вреден",
+      "goto считается вредным",
+      "использование goto",
+      "goto harmful",
+      "use of goto"
+     ],
+     "s": 0.00336,
+     "en": "Goto considered harmful"
+    },
+    {
+     "c": "Null vs Option",
+     "a": [
+      "null против option",
+      "null или option",
+      "null or option"
+     ],
+     "s": 0.00168,
+     "en": "Null vs Option"
+    },
+    {
+     "c": "Exceptions vs error codes",
+     "a": [
+      "исключения против кодов ошибок",
+      "exceptions or error codes"
+     ],
+     "s": 0.00252,
+     "en": "Exceptions vs error codes"
+    },
+    {
+     "c": "Comma-first style",
+     "a": [
+      "запятая в начале строки",
+      "comma first"
+     ],
+     "s": 0.00126,
+     "en": "Comma-first style"
+    },
+    {
+     "c": "Big endian vs little endian",
+     "a": [
+      "big endian против little endian",
+      "порядок байтов",
+      "little endian vs big endian",
+      "endianness",
+      "порядок байт",
+      "с какого конца разбивать яйца",
+      "big endian"
+     ],
+     "s": 0.00101,
+     "en": "Big endian vs little endian"
+    },
+    {
+     "c": "Hungarian notation",
+     "a": [
+      "венгерская нотация",
+      "hungarian notation vs no"
+     ],
+     "s": 0.00126,
+     "en": "Hungarian notation"
+    },
+    {
+     "c": "Emacs vs Sublime",
+     "a": [
+      "emacs против sublime"
+     ],
+     "s": 0.000673,
+     "en": "Emacs vs Sublime"
+    },
+    {
+     "c": "Vi vs Vim",
+     "a": [
+      "vi против vim"
+     ],
+     "s": 0.000841,
+     "en": "Vi vs Vim"
+    },
+    {
+     "c": "Tcsh vs bash",
+     "a": [
+      "tcsh против bash",
+      "csh vs bash"
+     ],
+     "s": 0.000841,
+     "en": "Tcsh vs bash"
+    },
+    {
+     "c": "Fortran vs C",
+     "a": [
+      "fortran против c",
+      "фортран против си"
+     ],
+     "s": 0.000673,
+     "en": "Fortran vs C"
+    },
+    {
+     "c": "Pascal vs C",
+     "a": [
+      "pascal против c",
+      "паскаль против си"
+     ],
+     "s": 0.000841,
+     "en": "Pascal vs C"
+    }
+   ],
+   "reject": [
+    "cats vs dogs",
+    "coke vs pepsi",
+    "coffee vs tea",
+    "жареное против вареного",
+    "windows 10 vs windows 11",
+    "agile",
+    "pizza with pineapple"
+   ],
+   "golden": {
+    "c": "Big endian vs little endian",
+    "why": "термины big-endian и little-endian ввёл Дэнни Коэн в Internet Experiment Note 1980 года, заимствовав их из «Путешествий Гулливера» Джонатана Свифта"
+   },
+   "judgeHint": "Засчитывать вечные споры программистов и айтишников вида «А против Б»: табы против пробелов, Vim против Emacs, Windows против Linux, iOS против Android, статическая против динамической типизации, а также редкие (big endian против little endian, CRLF против LF). Спор в любом порядке (Vim против Emacs и Emacs против Vim) считается одним ответом. Сравнения версий, методологии и споры вне IT не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "cats vs dogs": "это спор не про программирование",
+    "coke vs pepsi": "это спор не про программирование",
+    "coffee vs tea": "это спор не про программирование",
+    "жареное против вареного": "это спор не про программирование",
+    "windows 10 vs windows 11": "это сравнение версий, а не холивар",
+    "agile": "это методология, а не спор"
+   },
+   "en": {
+    "text": "Name a famous programmers' holy war",
+    "note": "A long-running debate, like tabs vs spaces",
+    "hint": "Count eternal programmer and IT debates of the form A versus B: tabs vs spaces, Vim vs Emacs, Windows vs Linux, iOS vs Android, static vs dynamic typing and rare ones (big endian vs little endian, CRLF vs LF). A debate in either order (Vim vs Emacs and Emacs vs Vim) is one answer. Version comparisons, methodologies and debates outside IT do not count. Russian and English names count the same.",
+    "golden": "the terms big-endian and little-endian were introduced by Danny Cohen in a 1980 Internet Experiment Note, borrowed from Jonathan Swift's Gulliver's Travels",
+    "rejectWhy": {
+     "cats vs dogs": "this is not a programming debate",
+     "coke vs pepsi": "this is not a programming debate",
+     "coffee vs tea": "this is not a programming debate",
+     "pizza with pineapple": "this is not a programming debate",
+     "windows 10 vs windows 11": "a version comparison, not a holy war",
+     "agile": "a methodology, not a holy war"
+    }
+   }
+  },
+  {
+   "id": "i30r2",
+   "text": "Назовите закрывшийся сайт или онлайн-сервис",
+   "note": "Любой страны; продукты Google не считаются",
+   "strip": [
+    "сайт",
+    "сервис",
+    "закрылся",
+    "закрытый сервис",
+    "site",
+    "website",
+    "service",
+    "closed",
+    "shut down",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Vine",
+     "a": [
+      "вайн"
+     ],
+     "s": 0.159,
+     "en": "Vine"
+    },
+    {
+     "c": "MySpace",
+     "a": [
+      "майспейс",
+      "my space"
+     ],
+     "s": 0.0885,
+     "en": "MySpace"
+    },
+    {
+     "c": "GeoCities",
+     "a": [
+      "геосити",
+      "геоситис",
+      "geocities yahoo"
+     ],
+     "s": 0.0885,
+     "en": "GeoCities"
+    },
+    {
+     "c": "Napster",
+     "a": [
+      "нэпстер",
+      "напстер"
+     ],
+     "s": 0.0531,
+     "en": "Napster"
+    },
+    {
+     "c": "ICQ",
+     "a": [
+      "аська",
+      "icq messenger",
+      "ася"
+     ],
+     "s": 0.062,
+     "en": "ICQ"
+    },
+    {
+     "c": "Yahoo Answers",
+     "a": [
+      "яху ответы",
+      "yahoo ответы",
+      "iahoo answers"
+     ],
+     "s": 0.0354,
+     "en": "Yahoo Answers"
+    },
+    {
+     "c": "AOL Instant Messenger",
+     "a": [
+      "aim",
+      "аим",
+      "aol messenger",
+      "aol im",
+      "aol"
+     ],
+     "s": 0.0354,
+     "en": "AOL Instant Messenger"
+    },
+    {
+     "c": "MSN Messenger",
+     "a": [
+      "windows live messenger",
+      "msn",
+      "мсн мессенджер",
+      "msn мессенджер",
+      "live messenger"
+     ],
+     "s": 0.0354,
+     "en": "MSN Messenger"
+    },
+    {
+     "c": "Skype",
+     "a": [
+      "скайп"
+     ],
+     "s": 0.0354,
+     "en": "Skype"
+    },
+    {
+     "c": "Friendster",
+     "a": [
+      "френдстер"
+     ],
+     "s": 0.0266,
+     "en": "Friendster"
+    },
+    {
+     "c": "Digg",
+     "a": [
+      "дигг"
+     ],
+     "s": 0.0221,
+     "en": "Digg"
+    },
+    {
+     "c": "Periscope",
+     "a": [
+      "перископ"
+     ],
+     "s": 0.0221,
+     "en": "Periscope"
+    },
+    {
+     "c": "Megaupload",
+     "a": [
+      "мегаапплоад",
+      "megaupload com"
+     ],
+     "s": 0.0221,
+     "en": "Megaupload"
+    },
+    {
+     "c": "Kazaa",
+     "a": [
+      "казаа"
+     ],
+     "s": 0.0106,
+     "en": "Kazaa"
+    },
+    {
+     "c": "LimeWire",
+     "a": [
+      "лаймвайр",
+      "лайм вайр"
+     ],
+     "s": 0.0133,
+     "en": "LimeWire"
+    },
+    {
+     "c": "Bebo",
+     "a": [
+      "бибо",
+      "бебо"
+     ],
+     "s": 0.0106,
+     "en": "Bebo"
+    },
+    {
+     "c": "Grooveshark",
+     "a": [
+      "грувшарк"
+     ],
+     "s": 0.0106,
+     "en": "Grooveshark"
+    },
+    {
+     "c": "Yahoo Messenger",
+     "a": [
+      "yahoo mess",
+      "яху мессенджер",
+      "iahoo messenger"
+     ],
+     "s": 0.0133,
+     "en": "Yahoo Messenger"
+    },
+    {
+     "c": "Yahoo Groups",
+     "a": [
+      "yahoo group",
+      "яху группы",
+      "iahoo groups"
+     ],
+     "s": 0.00885,
+     "en": "Yahoo Groups"
+    },
+    {
+     "c": "Altavista",
+     "a": [
+      "альтависта",
+      "alta vista"
+     ],
+     "s": 0.0133,
+     "en": "AltaVista"
+    },
+    {
+     "c": "Ask Jeeves",
+     "a": [
+      "аск дживс",
+      "jeeves"
+     ],
+     "s": 0.00708,
+     "en": "Ask Jeeves"
+    },
+    {
+     "c": "Excite",
+     "a": [
+      "эксайт"
+     ],
+     "s": 0.00443,
+     "en": "Excite"
+    },
+    {
+     "c": "Quibi",
+     "a": [
+      "куиби"
+     ],
+     "s": 0.0106,
+     "en": "Quibi"
+    },
+    {
+     "c": "Mixer",
+     "a": [
+      "миксер microsoft",
+      "mixer microsoft"
+     ],
+     "s": 0.00885,
+     "en": "Mixer"
+    },
+    {
+     "c": "Meerkat",
+     "a": [
+      "миркат"
+     ],
+     "s": 0.00708,
+     "en": "Meerkat"
+    },
+    {
+     "c": "Path",
+     "a": [
+      "path social",
+      "патх"
+     ],
+     "s": 0.00354,
+     "en": "Path"
+    },
+    {
+     "c": "Posterous",
+     "a": [
+      "постерус"
+     ],
+     "s": 0.00266,
+     "en": "Posterous"
+    },
+    {
+     "c": "Pownce",
+     "a": [
+      "паунс"
+     ],
+     "s": 0.00177,
+     "en": "Pownce"
+    },
+    {
+     "c": "Hi5",
+     "a": [
+      "хай5",
+      "hi 5"
+     ],
+     "s": 0.00708,
+     "en": "Hi5"
+    },
+    {
+     "c": "Xanga",
+     "a": [
+      "занга"
+     ],
+     "s": 0.00443,
+     "en": "Xanga"
+    },
+    {
+     "c": "Fotolog",
+     "a": [
+      "фотолог"
+     ],
+     "s": 0.00443,
+     "en": "Fotolog"
+    },
+    {
+     "c": "Friends Reunited",
+     "a": [
+      "френдс реюнайтед"
+     ],
+     "s": 0.00266,
+     "en": "Friends Reunited"
+    },
+    {
+     "c": "Webshots",
+     "a": [
+      "вебшотс"
+     ],
+     "s": 0.00266,
+     "en": "Webshots"
+    },
+    {
+     "c": "Rdio",
+     "a": [
+      "рдио"
+     ],
+     "s": 0.00354,
+     "en": "Rdio"
+    },
+    {
+     "c": "Zune",
+     "a": [
+      "зун",
+      "zune marketplace"
+     ],
+     "s": 0.00708,
+     "en": "Zune"
+    },
+    {
+     "c": "Houseparty",
+     "a": [
+      "хаус пати",
+      "хаусбати",
+      "housepartiy",
+      "housepartyy"
+     ],
+     "s": 0.00708,
+     "en": "Houseparty"
+    },
+    {
+     "c": "Yik Yak",
+     "a": [
+      "йик як",
+      "yik iak"
+     ],
+     "s": 0.00443,
+     "en": "Yik Yak"
+    },
+    {
+     "c": "Lycos Europe",
+     "a": [
+      "lycos",
+      "лайкос"
+     ],
+     "s": 0.00266,
+     "en": "Lycos Europe"
+    },
+    {
+     "c": "Netscape",
+     "a": [
+      "нетскейп",
+      "netscape navigator"
+     ],
+     "s": 0.0106,
+     "en": "Netscape"
+    },
+    {
+     "c": "RealPlayer",
+     "a": [
+      "риал плеер",
+      "realplaer"
+     ],
+     "s": 0.00177,
+     "en": "RealPlayer"
+    },
+    {
+     "c": "Windows Live Spaces",
+     "a": [
+      "live spaces",
+      "windows live"
+     ],
+     "s": 0.00266,
+     "en": "Windows Live Spaces"
+    },
+    {
+     "c": "Encarta",
+     "a": [
+      "microsoft encarta",
+      "энкарта"
+     ],
+     "s": 0.00885,
+     "en": "Encarta"
+    },
+    {
+     "c": "Mail.ru Agent",
+     "a": [
+      "мейл ру агент",
+      "агент mail.ru",
+      "mail.ru агент",
+      "agent mail.ru"
+     ],
+     "s": 0.00708,
+     "en": "Mail.ru Agent"
+    },
+    {
+     "c": "Мой Мир",
+     "a": [
+      "moi mir",
+      "мой мир mail.ru",
+      "мой мир@mail.ru",
+      "my world mail.ru",
+      "moy mir"
+     ],
+     "s": 0.00708,
+     "en": "Moi Mir"
+    },
+    {
+     "c": "Яндекс Народ",
+     "a": [
+      "narod.ru",
+      "народ.ру",
+      "народ ру",
+      "яндекс.народ",
+      "yandex narod",
+      "narod",
+      "yandeks narod",
+      "iandeks narod",
+      "iandex narod"
+     ],
+     "s": 0.00531,
+     "en": "Yandex Narod"
+    },
+    {
+     "c": "LiveInternet",
+     "a": [
+      "лайвинтернет",
+      "liveinternet.ru"
+     ],
+     "s": 0.00266,
+     "en": "LiveInternet"
+    },
+    {
+     "c": "Рамблер Топ100",
+     "a": [
+      "rambler top100",
+      "рамблер топ 100",
+      "топ100",
+      "rambler top 100",
+      "top100"
+     ],
+     "s": 0.00354,
+     "en": "Rambler Top100"
+    },
+    {
+     "c": "Delicious",
+     "a": [
+      "дели",
+      "delicious bookmarks"
+     ],
+     "s": 0.00354,
+     "en": "Delicious"
+    },
+    {
+     "c": "Magnolia",
+     "a": [],
+     "s": 0.00133,
+     "en": "Ma.gnolia"
+    },
+    {
+     "c": "Jaiku",
+     "a": [
+      "жайку"
+     ],
+     "s": 0.00177,
+     "en": "Jaiku"
+    },
+    {
+     "c": "Stage6",
+     "a": [
+      "стейдж6",
+      "stage 6",
+      "divx stage6",
+      "stage six",
+      "divx stage 6"
+     ],
+     "s": 0.00106,
+     "en": "Stage6"
+    },
+    {
+     "c": "Seesmic",
+     "a": [
+      "сисмик"
+     ],
+     "s": 0.00106,
+     "en": "Seesmic"
+    },
+    {
+     "c": "Joost",
+     "a": [
+      "джуст",
+      "joost tv"
+     ],
+     "s": 0.00133,
+     "en": "Joost"
+    },
+    {
+     "c": "Veoh",
+     "a": [
+      "веох"
+     ],
+     "s": 0.00177,
+     "en": "Veoh"
+    },
+    {
+     "c": "MobileMe",
+     "a": [
+      "mobile me",
+      "мобайлми"
+     ],
+     "s": 0.00531,
+     "en": "MobileMe"
+    },
+    {
+     "c": "Ping",
+     "a": [
+      "apple ping",
+      "пинг apple"
+     ],
+     "s": 0.00354,
+     "en": "Ping"
+    },
+    {
+     "c": "Songbird",
+     "a": [
+      "сонгбёрд"
+     ],
+     "s": 0.00106,
+     "en": "Songbird"
+    }
+   ],
+   "reject": [
+    "google reader",
+    "google plus",
+    "stadia",
+    "youtube",
+    "facebook",
+    "netflix",
+    "google+"
+   ],
+   "golden": {
+    "c": "Stage6",
+    "why": "Stage6 был сайтом для обмена видео от DivX, Inc.; закрыт 29 февраля 2008 года"
+   },
+   "judgeHint": "Засчитывать закрывшиеся сайты и онлайн-сервисы любой страны, кроме продуктов Google: Vine, MySpace, GeoCities, Napster, ICQ, Yahoo Answers, Skype, а также редкие (Stage6, Joost, Seesmic). Сервис под полным и коротким названием (AOL Instant Messenger и AIM) считается одним ответом. Работающие сервисы и продукты Google (Google Reader, Google+, Stadia) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google reader": "это продукт Google, а по условию они не засчитываются",
+    "google plus": "это продукт Google, а по условию они не засчитываются",
+    "stadia": "это продукт Google, а по условию они не засчитываются",
+    "youtube": "сервис работает, не закрыт",
+    "facebook": "сервис работает, не закрыт",
+    "netflix": "сервис работает, не закрыт"
+   },
+   "en": {
+    "text": "Name a website or online service that has shut down",
+    "note": "Any country; Google products do not count",
+    "hint": "Count closed websites and online services of any country, except Google products: Vine, MySpace, GeoCities, Napster, ICQ, Yahoo Answers, Skype and rare ones (Stage6, Joost, Seesmic). A service under its full and short name (AOL Instant Messenger and AIM) is one answer. Services still running and Google products (Google Reader, Google+, Stadia) do not count. Russian and English names count the same.",
+    "golden": "Stage6 was a video-sharing site by DivX, Inc.; it was shut down on 29 February 2008",
+    "rejectWhy": {
+     "google reader": "this is a Google product, which the prompt excludes",
+     "google+": "this is a Google product, which the prompt excludes",
+     "stadia": "this is a Google product, which the prompt excludes",
+     "youtube": "the service is running, not closed",
+     "facebook": "the service is running, not closed",
+     "netflix": "the service is running, not closed"
+    }
+   }
+  },
+  {
+   "id": "i30r3",
+   "text": "Назовите инструмент или библиотеку для работы с LLM",
+   "note": "Фреймворки, движки инференса или векторные базы, как LangChain",
+   "strip": [
+    "инструмент",
+    "библиотека",
+    "llm",
+    "фреймворк",
+    "tool",
+    "library",
+    "framework",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "LangChain",
+     "a": [
+      "ленгчейн",
+      "лэнгчейн",
+      "лангчейн",
+      "lang chain"
+     ],
+     "s": 0.228,
+     "en": "LangChain"
+    },
+    {
+     "c": "Hugging Face Transformers",
+     "a": [
+      "transformers",
+      "трансформерс",
+      "hugging face",
+      "huggingface transformers",
+      "хаггинг фейс",
+      "huggingface"
+     ],
+     "s": 0.114,
+     "en": "Hugging Face Transformers"
+    },
+    {
+     "c": "LlamaIndex",
+     "a": [
+      "ламаиндекс",
+      "llama index",
+      "ллама индекс",
+      "gpt index"
+     ],
+     "s": 0.0815,
+     "en": "LlamaIndex"
+    },
+    {
+     "c": "Ollama",
+     "a": [
+      "олама",
+      "оллама"
+     ],
+     "s": 0.0733,
+     "en": "Ollama"
+    },
+    {
+     "c": "llama.cpp",
+     "a": [
+      "ллама cpp",
+      "llama cpp",
+      "ллама.cpp"
+     ],
+     "s": 0.0489,
+     "en": "llama.cpp"
+    },
+    {
+     "c": "vLLM",
+     "a": [
+      "влллм",
+      "ви ллм"
+     ],
+     "s": 0.0407,
+     "en": "vLLM"
+    },
+    {
+     "c": "OpenAI API",
+     "a": [
+      "openai sdk",
+      "openai python",
+      "openai",
+      "api openai"
+     ],
+     "s": 0.0407,
+     "en": "OpenAI API"
+    },
+    {
+     "c": "FAISS",
+     "a": [
+      "фаисс",
+      "faiss facebook"
+     ],
+     "s": 0.0244,
+     "en": "FAISS"
+    },
+    {
+     "c": "Pinecone",
+     "a": [
+      "пайнкон",
+      "пинекон"
+     ],
+     "s": 0.0204,
+     "en": "Pinecone"
+    },
+    {
+     "c": "Chroma",
+     "a": [
+      "chromadb",
+      "хрома",
+      "chroma db"
+     ],
+     "s": 0.0204,
+     "en": "Chroma"
+    },
+    {
+     "c": "LM Studio",
+     "a": [
+      "лм студио",
+      "lmstudio"
+     ],
+     "s": 0.0163,
+     "en": "LM Studio"
+    },
+    {
+     "c": "Haystack",
+     "a": [
+      "хейстэк",
+      "haystack deepset",
+      "хэйстек"
+     ],
+     "s": 0.00978,
+     "en": "Haystack"
+    },
+    {
+     "c": "DSPy",
+     "a": [
+      "дспай",
+      "dspy stanford",
+      "dspiy",
+      "dspyy"
+     ],
+     "s": 0.00978,
+     "en": "DSPy"
+    },
+    {
+     "c": "AutoGPT",
+     "a": [
+      "автогпт",
+      "auto-gpt"
+     ],
+     "s": 0.0163,
+     "en": "AutoGPT"
+    },
+    {
+     "c": "LangGraph",
+     "a": [
+      "ленгграф",
+      "lang graph"
+     ],
+     "s": 0.00978,
+     "en": "LangGraph"
+    },
+    {
+     "c": "CrewAI",
+     "a": [
+      "крюай",
+      "crew ai"
+     ],
+     "s": 0.00978,
+     "en": "CrewAI"
+    },
+    {
+     "c": "AutoGen",
+     "a": [
+      "автоген",
+      "microsoft autogen"
+     ],
+     "s": 0.00815,
+     "en": "AutoGen"
+    },
+    {
+     "c": "Semantic Kernel",
+     "a": [
+      "семантик кернел",
+      "sk microsoft"
+     ],
+     "s": 0.00815,
+     "en": "Semantic Kernel"
+    },
+    {
+     "c": "Weaviate",
+     "a": [
+      "виавейт"
+     ],
+     "s": 0.00815,
+     "en": "Weaviate"
+    },
+    {
+     "c": "Qdrant",
+     "a": [
+      "кьюдрант",
+      "квадрант"
+     ],
+     "s": 0.00815,
+     "en": "Qdrant"
+    },
+    {
+     "c": "Milvus",
+     "a": [
+      "милвус"
+     ],
+     "s": 0.00652,
+     "en": "Milvus"
+    },
+    {
+     "c": "pgvector",
+     "a": [
+      "пгвектор",
+      "pg vector"
+     ],
+     "s": 0.00815,
+     "en": "pgvector"
+    },
+    {
+     "c": "Gradio",
+     "a": [
+      "градио"
+     ],
+     "s": 0.00815,
+     "en": "Gradio"
+    },
+    {
+     "c": "LiteLLM",
+     "a": [
+      "лайтллм",
+      "lite llm"
+     ],
+     "s": 0.00652,
+     "en": "LiteLLM"
+    },
+    {
+     "c": "GPT4All",
+     "a": [
+      "gpt 4 all"
+     ],
+     "s": 0.00815,
+     "en": "GPT4All"
+    },
+    {
+     "c": "Text Generation Inference",
+     "a": [
+      "tgi",
+      "тги"
+     ],
+     "s": 0.00489,
+     "en": "Text Generation Inference"
+    },
+    {
+     "c": "text-generation-webui",
+     "a": [
+      "oobabooga",
+      "оообабуга",
+      "webui oobabooga"
+     ],
+     "s": 0.00489,
+     "en": "text-generation-webui"
+    },
+    {
+     "c": "Flowise",
+     "a": [
+      "флоуайз"
+     ],
+     "s": 0.00407,
+     "en": "Flowise"
+    },
+    {
+     "c": "Dify",
+     "a": [
+      "дифай",
+      "difiy",
+      "difyy"
+     ],
+     "s": 0.00489,
+     "en": "Dify"
+    },
+    {
+     "c": "Langfuse",
+     "a": [
+      "лангфьюз"
+     ],
+     "s": 0.00326,
+     "en": "Langfuse"
+    },
+    {
+     "c": "LangSmith",
+     "a": [
+      "лангсмит"
+     ],
+     "s": 0.00489,
+     "en": "LangSmith"
+    },
+    {
+     "c": "Unsloth",
+     "a": [
+      "ансслот"
+     ],
+     "s": 0.00326,
+     "en": "Unsloth"
+    },
+    {
+     "c": "PEFT",
+     "a": [
+      "peft huggingface"
+     ],
+     "s": 0.00489,
+     "en": "PEFT"
+    },
+    {
+     "c": "TRL",
+     "a": [
+      "trl huggingface",
+      "transformer reinforcement learning"
+     ],
+     "s": 0.00326,
+     "en": "TRL"
+    },
+    {
+     "c": "Axolotl",
+     "a": [
+      "аксолотль"
+     ],
+     "s": 0.00244,
+     "en": "Axolotl"
+    },
+    {
+     "c": "DeepSpeed",
+     "a": [
+      "дипспид",
+      "deep speed"
+     ],
+     "s": 0.00489,
+     "en": "DeepSpeed"
+    },
+    {
+     "c": "Guidance",
+     "a": [
+      "guidance microsoft"
+     ],
+     "s": 0.00244,
+     "en": "Guidance"
+    },
+    {
+     "c": "Outlines",
+     "a": [
+      "аутлайнс"
+     ],
+     "s": 0.00244,
+     "en": "Outlines"
+    },
+    {
+     "c": "Instructor",
+     "a": [
+      "instructor python",
+      "инструктор"
+     ],
+     "s": 0.00326,
+     "en": "Instructor"
+    },
+    {
+     "c": "Ragas",
+     "a": [
+      "рагас"
+     ],
+     "s": 0.00244,
+     "en": "Ragas"
+    },
+    {
+     "c": "TensorRT-LLM",
+     "a": [
+      "тензорррт ллм"
+     ],
+     "s": 0.00326,
+     "en": "TensorRT-LLM"
+    },
+    {
+     "c": "SGLang",
+     "a": [
+      "sg lang",
+      "сглэнг"
+     ],
+     "s": 0.00244,
+     "en": "SGLang"
+    },
+    {
+     "c": "MLC LLM",
+     "a": [
+      "mlcllm"
+     ],
+     "s": 0.00163,
+     "en": "MLC LLM"
+    },
+    {
+     "c": "ExLlama",
+     "a": [
+      "экслама",
+      "exllamav2"
+     ],
+     "s": 0.00163,
+     "en": "ExLlama"
+    },
+    {
+     "c": "Mirascope",
+     "a": [
+      "мираскоп"
+     ],
+     "s": 0.000815,
+     "en": "Mirascope"
+    },
+    {
+     "c": "Marvin",
+     "a": [
+      "marvin ai"
+     ],
+     "s": 0.000815,
+     "en": "Marvin"
+    },
+    {
+     "c": "Lance",
+     "a": [
+      "lancedb",
+      "лансдб"
+     ],
+     "s": 0.00122,
+     "en": "LanceDB"
+    },
+    {
+     "c": "Vespa",
+     "a": [
+      "веспа"
+     ],
+     "s": 0.00163,
+     "en": "Vespa"
+    },
+    {
+     "c": "Rasa",
+     "a": [
+      "раса"
+     ],
+     "s": 0.00244,
+     "en": "Rasa"
+    },
+    {
+     "c": "spaCy",
+     "a": [
+      "спейси",
+      "spacy llm",
+      "spaciy",
+      "spacyy"
+     ],
+     "s": 0.00244,
+     "en": "spaCy"
+    },
+    {
+     "c": "Cohere API",
+     "a": [
+      "cohere",
+      "когере"
+     ],
+     "s": 0.00326,
+     "en": "Cohere API"
+    },
+    {
+     "c": "Anthropic SDK",
+     "a": [
+      "anthropic api",
+      "anthropic",
+      "антропик апи"
+     ],
+     "s": 0.00978,
+     "en": "Anthropic SDK"
+    },
+    {
+     "c": "GGML",
+     "a": [
+      "ggml tensor library",
+      "гггмл",
+      "джи джи эм эл"
+     ],
+     "s": 0.000978,
+     "en": "GGML"
+    },
+    {
+     "c": "Candle",
+     "a": [
+      "candle huggingface"
+     ],
+     "s": 0.000978,
+     "en": "Candle"
+    },
+    {
+     "c": "Llamafile",
+     "a": [
+      "ламафайл",
+      "llama file"
+     ],
+     "s": 0.000978,
+     "en": "Llamafile"
+    },
+    {
+     "c": "Jan",
+     "a": [
+      "jan ai",
+      "jan.ai"
+     ],
+     "s": 0.00163,
+     "en": "Jan"
+    },
+    {
+     "c": "KoboldCpp",
+     "a": [
+      "кобольд",
+      "kobold cpp",
+      "kobold"
+     ],
+     "s": 0.000978,
+     "en": "KoboldCpp"
+    },
+    {
+     "c": "Open WebUI",
+     "a": [
+      "openwebui",
+      "ollama webui"
+     ],
+     "s": 0.00244,
+     "en": "Open WebUI"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "claude",
+    "pytorch",
+    "excel",
+    "gpt 4",
+    "midjourney"
+   ],
+   "golden": {
+    "c": "GGML",
+    "why": "GGML это универсальная тензорная библиотека, вместе с которой разрабатывался llama.cpp"
+   },
+   "judgeHint": "Засчитывать инструменты и библиотеки для работы с LLM: фреймворки (LangChain, LlamaIndex), движки инференса (Ollama, llama.cpp, vLLM), векторные базы (FAISS, Pinecone, Chroma), инструменты дообучения (PEFT, Unsloth) и редкие (GGML, Outlines, SGLang). Инструмент под полным и коротким названием (Hugging Face Transformers и Transformers) считается одним ответом. Сами модели (GPT-4, Claude), готовые чат-продукты (ChatGPT) и общие фреймворки (PyTorch) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "ChatGPT это готовый чат-продукт, а не инструмент или библиотека для работы с LLM",
+    "claude": "Claude это модель, а не библиотека",
+    "pytorch": "PyTorch это общий фреймворк глубокого обучения, а не инструмент именно для LLM",
+    "excel": "Excel это не инструмент для LLM",
+    "gpt 4": "GPT-4 это модель, а не инструмент или библиотека",
+    "midjourney": "Midjourney это генератор картинок, а не инструмент для LLM"
+   },
+   "en": {
+    "text": "Name a tool or library for building with LLMs",
+    "note": "Frameworks, inference engines or vector databases, like LangChain",
+    "hint": "Count tools and libraries for working with LLMs: frameworks (LangChain, LlamaIndex), inference engines (Ollama, llama.cpp, vLLM), vector databases (FAISS, Pinecone, Chroma), fine-tuning tools (PEFT, Unsloth) and rare ones (GGML, Outlines, SGLang). A tool under its full and short name (Hugging Face Transformers and Transformers) is one answer. The models themselves (GPT-4, Claude), finished chat products (ChatGPT) and general frameworks (PyTorch) do not count. Russian and English names count the same.",
+    "golden": "GGML is a general-purpose tensor library alongside which llama.cpp was co-developed",
+    "rejectWhy": {
+     "chatgpt": "ChatGPT is a finished chat product, not a tool or library for working with LLMs",
+     "claude": "Claude is a model, not a library",
+     "pytorch": "PyTorch is a general deep learning framework, not an LLM-specific tool",
+     "excel": "Excel is not an LLM tool",
+     "gpt 4": "GPT-4 is a model, not a tool or library",
+     "midjourney": "Midjourney is an image generator, not an LLM tool"
+    }
+   }
+  },
+  {
+   "id": "i30r4",
+   "text": "Назовите алгоритм кластеризации",
+   "note": "Как k-means",
+   "strip": [
+    "алгоритм",
+    "кластеризация",
+    "метод",
+    "algorithm",
+    "clustering",
+    "method",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "K-means",
+     "a": [
+      "кмеанс",
+      "к-средних",
+      "k-средних",
+      "метод k-средних",
+      "kmeans"
+     ],
+     "s": 0.325,
+     "en": "K-means"
+    },
+    {
+     "c": "DBSCAN",
+     "a": [
+      "дбскан",
+      "ди-би-скан",
+      "db scan"
+     ],
+     "s": 0.143,
+     "en": "DBSCAN"
+    },
+    {
+     "c": "Hierarchical clustering",
+     "a": [
+      "иерархическая кластеризация",
+      "агломеративная кластеризация",
+      "agglomerative clustering",
+      "hierarchical",
+      "дендрограмма",
+      "agglomerative"
+     ],
+     "s": 0.0956,
+     "en": "Hierarchical clustering"
+    },
+    {
+     "c": "Gaussian mixture model",
+     "a": [
+      "gmm",
+      "гауссовские смеси",
+      "смесь гауссианов",
+      "em алгоритм",
+      "em",
+      "expectation maximization",
+      "смеси гауссовских распределений",
+      "гауссова смесь"
+     ],
+     "s": 0.0765,
+     "en": "Gaussian mixture model"
+    },
+    {
+     "c": "Mean shift",
+     "a": [
+      "мин шифт",
+      "сдвиг среднего",
+      "meanshift"
+     ],
+     "s": 0.0383,
+     "en": "Mean shift"
+    },
+    {
+     "c": "OPTICS",
+     "a": [
+      "оптикс"
+     ],
+     "s": 0.0287,
+     "en": "OPTICS"
+    },
+    {
+     "c": "Spectral clustering",
+     "a": [
+      "спектральная кластеризация"
+     ],
+     "s": 0.0287,
+     "en": "Spectral clustering"
+    },
+    {
+     "c": "Affinity propagation",
+     "a": [
+      "распространение близости",
+      "affinity",
+      "affinitiy propagation",
+      "affinityy propagation"
+     ],
+     "s": 0.0191,
+     "en": "Affinity propagation"
+    },
+    {
+     "c": "HDBSCAN",
+     "a": [
+      "хдбскан"
+     ],
+     "s": 0.0191,
+     "en": "HDBSCAN"
+    },
+    {
+     "c": "BIRCH",
+     "a": [
+      "бирч"
+     ],
+     "s": 0.0191,
+     "en": "BIRCH"
+    },
+    {
+     "c": "K-medoids",
+     "a": [
+      "k-медоидов",
+      "медоиды",
+      "pam",
+      "partitioning around medoids"
+     ],
+     "s": 0.0143,
+     "en": "K-medoids"
+    },
+    {
+     "c": "Fuzzy c-means",
+     "a": [
+      "fcm",
+      "нечёткие c-средних",
+      "c-means",
+      "нечёткая кластеризация",
+      "fuzziy c-means",
+      "fuzzyy c-means"
+     ],
+     "s": 0.0115,
+     "en": "Fuzzy c-means"
+    },
+    {
+     "c": "Mini-batch k-means",
+     "a": [
+      "minibatch kmeans",
+      "мини-батч k-means"
+     ],
+     "s": 0.00765,
+     "en": "Mini-batch k-means"
+    },
+    {
+     "c": "Ward's method",
+     "a": [
+      "ward",
+      "метод варда",
+      "ward linkage",
+      "ward method"
+     ],
+     "s": 0.00765,
+     "en": "Ward's method"
+    },
+    {
+     "c": "Divisive clustering",
+     "a": [
+      "дивизимная кластеризация",
+      "diana"
+     ],
+     "s": 0.00574,
+     "en": "Divisive clustering"
+    },
+    {
+     "c": "Bisecting k-means",
+     "a": [
+      "bisecting kmeans",
+      "бисекционный k-means"
+     ],
+     "s": 0.00383,
+     "en": "Bisecting k-means"
+    },
+    {
+     "c": "K-modes",
+     "a": [
+      "k-мод"
+     ],
+     "s": 0.00478,
+     "en": "K-modes"
+    },
+    {
+     "c": "K-prototypes",
+     "a": [],
+     "s": 0.00287,
+     "en": "K-prototypes"
+    },
+    {
+     "c": "CLARA",
+     "a": [
+      "clara clustering"
+     ],
+     "s": 0.00287,
+     "en": "CLARA"
+    },
+    {
+     "c": "CLARANS",
+     "a": [
+      "кларанс"
+     ],
+     "s": 0.00239,
+     "en": "CLARANS"
+    },
+    {
+     "c": "CURE",
+     "a": [
+      "cure clustering"
+     ],
+     "s": 0.00383,
+     "en": "CURE"
+    },
+    {
+     "c": "ROCK",
+     "a": [
+      "rock clustering"
+     ],
+     "s": 0.00191,
+     "en": "ROCK"
+    },
+    {
+     "c": "CHAMELEON",
+     "a": [
+      "хамелеон"
+     ],
+     "s": 0.00287,
+     "en": "CHAMELEON"
+    },
+    {
+     "c": "STING",
+     "a": [
+      "sting clustering"
+     ],
+     "s": 0.00239,
+     "en": "STING"
+    },
+    {
+     "c": "CLIQUE",
+     "a": [
+      "clique clustering"
+     ],
+     "s": 0.00287,
+     "en": "CLIQUE"
+    },
+    {
+     "c": "DENCLUE",
+     "a": [
+      "denclue clustering"
+     ],
+     "s": 0.00191,
+     "en": "DENCLUE"
+    },
+    {
+     "c": "Self-organizing map",
+     "a": [
+      "som",
+      "карта кохонена",
+      "самоорганизующаяся карта",
+      "сеть кохонена",
+      "kohonen map"
+     ],
+     "s": 0.00574,
+     "en": "Self-organizing map"
+    },
+    {
+     "c": "Louvain method",
+     "a": [
+      "louvain",
+      "метод лувена",
+      "лувен"
+     ],
+     "s": 0.00574,
+     "en": "Louvain method"
+    },
+    {
+     "c": "Leiden algorithm",
+     "a": [
+      "leiden",
+      "алгоритм лейдена"
+     ],
+     "s": 0.00383,
+     "en": "Leiden algorithm"
+    },
+    {
+     "c": "Markov clustering",
+     "a": [
+      "mcl",
+      "марковская кластеризация"
+     ],
+     "s": 0.00287,
+     "en": "Markov clustering"
+    },
+    {
+     "c": "X-means",
+     "a": [],
+     "s": 0.00287,
+     "en": "X-means"
+    },
+    {
+     "c": "G-means",
+     "a": [],
+     "s": 0.00143,
+     "en": "G-means"
+    },
+    {
+     "c": "Canopy clustering",
+     "a": [
+      "canopy",
+      "кэнопи",
+      "canopiy clustering",
+      "canopyy clustering"
+     ],
+     "s": 0.00191,
+     "en": "Canopy clustering"
+    },
+    {
+     "c": "COBWEB",
+     "a": [
+      "кобвеб"
+     ],
+     "s": 0.00143,
+     "en": "COBWEB"
+    },
+    {
+     "c": "Subspace clustering",
+     "a": [
+      "подпространственная кластеризация"
+     ],
+     "s": 0.00191,
+     "en": "Subspace clustering"
+    },
+    {
+     "c": "Single linkage",
+     "a": [
+      "одиночная связь",
+      "nearest neighbor linkage"
+     ],
+     "s": 0.00574,
+     "en": "Single linkage"
+    },
+    {
+     "c": "Complete linkage",
+     "a": [
+      "полная связь",
+      "farthest neighbor linkage"
+     ],
+     "s": 0.00478,
+     "en": "Complete linkage"
+    },
+    {
+     "c": "Average linkage",
+     "a": [
+      "средняя связь",
+      "upgma"
+     ],
+     "s": 0.00383,
+     "en": "Average linkage"
+    },
+    {
+     "c": "Consensus clustering",
+     "a": [
+      "консенсусная кластеризация",
+      "ensemble clustering"
+     ],
+     "s": 0.00191,
+     "en": "Consensus clustering"
+    },
+    {
+     "c": "Kernel k-means",
+     "a": [
+      "ядерный k-means",
+      "kernel kmeans"
+     ],
+     "s": 0.00191,
+     "en": "Kernel k-means"
+    },
+    {
+     "c": "Agglomerative nesting",
+     "a": [
+      "agnes",
+      "агнес"
+     ],
+     "s": 0.00115,
+     "en": "Agglomerative nesting"
+    },
+    {
+     "c": "Chinese whispers",
+     "a": [
+      "китайский шёпот",
+      "chinese whispers algorithm",
+      "китайские шепталки"
+     ],
+     "s": 0.00115,
+     "en": "Chinese whispers"
+    },
+    {
+     "c": "Nearest-neighbor chain algorithm",
+     "a": [
+      "nn chain",
+      "nearest neighbor chain"
+     ],
+     "s": 0.000956,
+     "en": "Nearest-neighbor chain algorithm"
+    },
+    {
+     "c": "SLINK",
+     "a": [
+      "слинк"
+     ],
+     "s": 0.000765,
+     "en": "SLINK"
+    },
+    {
+     "c": "Minimum spanning tree clustering",
+     "a": [
+      "кластеризация на основе остовного дерева",
+      "mst clustering"
+     ],
+     "s": 0.00191,
+     "en": "Minimum spanning tree clustering"
+    },
+    {
+     "c": "Correlation clustering",
+     "a": [
+      "корреляционная кластеризация"
+     ],
+     "s": 0.00115,
+     "en": "Correlation clustering"
+    },
+    {
+     "c": "Information bottleneck",
+     "a": [
+      "information bottleneck method"
+     ],
+     "s": 0.000765,
+     "en": "Information bottleneck"
+    },
+    {
+     "c": "Biclustering",
+     "a": [
+      "бикластеризация",
+      "co-clustering",
+      "двойная кластеризация"
+     ],
+     "s": 0.00191,
+     "en": "Biclustering"
+    },
+    {
+     "c": "Dirichlet process mixture",
+     "a": [
+      "dp mixture",
+      "dpmm"
+     ],
+     "s": 0.00115,
+     "en": "Dirichlet process mixture"
+    }
+   ],
+   "reject": [
+    "pca",
+    "knn",
+    "svm",
+    "linear regression",
+    "random forest",
+    "t sne"
+   ],
+   "golden": {
+    "c": "Chinese whispers",
+    "why": "Chinese whispers это алгоритм кластеризации, разработанный Крисом Бийманном и Свеном Терезняком в 2005 году"
+   },
+   "judgeHint": "Засчитывать алгоритмы кластеризации: k-means, DBSCAN, иерархическая, смесь гауссиан, Mean shift, OPTICS, спектральная, HDBSCAN, а также редкие (Chinese whispers, CLARANS, SLINK). Алгоритм под полным и коротким названием (Gaussian mixture model и GMM) считается одним ответом. Классификаторы (kNN, SVM), снижение размерности (PCA, t-SNE) и регрессию не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "pca": "PCA это снижение размерности, а не кластеризация",
+    "knn": "kNN это классификатор, а не алгоритм кластеризации",
+    "svm": "SVM это классификатор, а не алгоритм кластеризации",
+    "linear regression": "регрессия это не кластеризация",
+    "random forest": "случайный лес это классификатор, а не алгоритм кластеризации",
+    "t sne": "t-SNE это визуализация и снижение размерности, а не кластеризация"
+   },
+   "en": {
+    "text": "Name a clustering algorithm",
+    "note": "Like k-means",
+    "hint": "Count clustering algorithms: k-means, DBSCAN, hierarchical, Gaussian mixture, Mean shift, OPTICS, spectral, HDBSCAN and rare ones (Chinese whispers, CLARANS, SLINK). An algorithm under its full and short name (Gaussian mixture model and GMM) is one answer. Classifiers (kNN, SVM), dimensionality reduction (PCA, t-SNE) and regression do not count. Russian and English names count the same.",
+    "golden": "Chinese whispers is a clustering algorithm designed by Chris Biemann and Sven Teresniak in 2005",
+    "rejectWhy": {
+     "pca": "PCA is dimensionality reduction, not clustering",
+     "knn": "kNN is a classifier, not a clustering algorithm",
+     "svm": "SVM is a classifier, not a clustering algorithm",
+     "linear regression": "regression is not clustering",
+     "random forest": "random forest is a classifier, not a clustering algorithm",
+     "t sne": "t-SNE is visualization and dimensionality reduction, not clustering"
+    }
+   }
+  },
+  {
+   "id": "i30r5",
+   "text": "Назовите команду Vim",
+   "note": "Как :wq; клавиши обычного режима тоже",
+   "strip": [
+    "команда",
+    "vim",
+    "клавиша",
+    "command",
+    "key",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": ":wq",
+     "a": [
+      "сохранить и выйти",
+      "write quit",
+      "сохранить и выйти vim",
+      "save and quit"
+     ],
+     "s": 0.184,
+     "en": ":wq"
+    },
+    {
+     "c": ":q",
+     "a": [
+      "выйти",
+      "выход",
+      "выйти без сохранения",
+      "quit",
+      ":qa!",
+      "quit without saving"
+     ],
+     "s": 0.147,
+     "en": ":q"
+    },
+    {
+     "c": ":w",
+     "a": [
+      "write",
+      "сохранить",
+      "write file",
+      "save"
+     ],
+     "s": 0.059,
+     "en": ":w"
+    },
+    {
+     "c": "i",
+     "a": [
+      "insert",
+      "режим вставки",
+      "вставка",
+      "режим ввода",
+      "insert mode",
+      "ай"
+     ],
+     "s": 0.059,
+     "en": "i"
+    },
+    {
+     "c": "dd",
+     "a": [
+      "удалить строку",
+      "delete line",
+      "дд",
+      "delete a line"
+     ],
+     "s": 0.0516,
+     "en": "dd"
+    },
+    {
+     "c": "yy",
+     "a": [
+      "копировать строку",
+      "yank line",
+      "yank",
+      "ий",
+      "скопировать строку",
+      "yiy",
+      "yyy"
+     ],
+     "s": 0.0295,
+     "en": "yy"
+    },
+    {
+     "c": "p",
+     "a": [
+      "paste",
+      "вставить",
+      "put",
+      "вставка из буфера"
+     ],
+     "s": 0.0295,
+     "en": "p"
+    },
+    {
+     "c": "u",
+     "a": [
+      "undo",
+      "отмена",
+      "отменить",
+      "откат"
+     ],
+     "s": 0.0295,
+     "en": "u"
+    },
+    {
+     "c": "Esc",
+     "a": [
+      "escape",
+      "выйти из режима вставки",
+      "эскейп",
+      "normal mode"
+     ],
+     "s": 0.0295,
+     "en": "Esc"
+    },
+    {
+     "c": "x",
+     "a": [
+      "удалить символ",
+      "delete char",
+      "delete character",
+      "х"
+     ],
+     "s": 0.0184,
+     "en": "x"
+    },
+    {
+     "c": "o",
+     "a": [
+      "open line",
+      "новая строка ниже",
+      "открыть строку"
+     ],
+     "s": 0.0184,
+     "en": "o"
+    },
+    {
+     "c": "gg",
+     "a": [
+      "в начало файла",
+      "go to top",
+      "начало файла",
+      "gg в начало",
+      "top of file"
+     ],
+     "s": 0.0184,
+     "en": "gg"
+    },
+    {
+     "c": "G",
+     "a": [
+      "в конец файла",
+      "конец файла",
+      "go to bottom",
+      "end of file"
+     ],
+     "s": 0.0184,
+     "en": "G"
+    },
+    {
+     "c": "/pattern",
+     "a": [
+      "поиск",
+      "search",
+      "найти",
+      "slash",
+      "find"
+     ],
+     "s": 0.0221,
+     "en": "/pattern"
+    },
+    {
+     "c": "v",
+     "a": [
+      "visual",
+      "визуальный режим",
+      "visual mode",
+      "выделение"
+     ],
+     "s": 0.0147,
+     "en": "v"
+    },
+    {
+     "c": ":set number",
+     "a": [
+      ":set nu",
+      "номера строк",
+      "показать номера строк",
+      "nu",
+      "line numbers"
+     ],
+     "s": 0.0184,
+     "en": ":set number"
+    },
+    {
+     "c": ":%s",
+     "a": [
+      "замена",
+      "substitute",
+      ":%s/old/new/g",
+      "search and replace",
+      "заменить",
+      "sed в vim"
+     ],
+     "s": 0.0184,
+     "en": ":%s/old/new/g"
+    },
+    {
+     "c": "ZZ",
+     "a": [
+      "save and exit",
+      "сохранить и выйти зз"
+     ],
+     "s": 0.00737,
+     "en": "ZZ"
+    },
+    {
+     "c": "dw",
+     "a": [
+      "delete word",
+      "удалить слово"
+     ],
+     "s": 0.00885,
+     "en": "dw"
+    },
+    {
+     "c": "cw",
+     "a": [
+      "change word",
+      "изменить слово"
+     ],
+     "s": 0.0059,
+     "en": "cw"
+    },
+    {
+     "c": "ciw",
+     "a": [
+      "change inner word"
+     ],
+     "s": 0.00442,
+     "en": "ciw"
+    },
+    {
+     "c": "yiw",
+     "a": [
+      "yank inner word"
+     ],
+     "s": 0.00221,
+     "en": "yiw"
+    },
+    {
+     "c": "diw",
+     "a": [
+      "delete inner word"
+     ],
+     "s": 0.00295,
+     "en": "diw"
+    },
+    {
+     "c": "ci\"",
+     "a": [
+      "change inside quotes",
+      "ci quotes"
+     ],
+     "s": 0.00295,
+     "en": "ci\""
+    },
+    {
+     "c": "dap",
+     "a": [
+      "delete a paragraph",
+      "delete paragraph"
+     ],
+     "s": 0.00147,
+     "en": "dap"
+    },
+    {
+     "c": ":help",
+     "a": [
+      "справка",
+      "помощь"
+     ],
+     "s": 0.0147,
+     "en": ":help"
+    },
+    {
+     "c": ":e",
+     "a": [
+      "edit",
+      "открыть файл",
+      "открыть"
+     ],
+     "s": 0.00885,
+     "en": ":e"
+    },
+    {
+     "c": ":sp",
+     "a": [
+      "split",
+      "горизонтальное разделение"
+     ],
+     "s": 0.0059,
+     "en": ":sp"
+    },
+    {
+     "c": ":vsp",
+     "a": [
+      "vsplit",
+      "вертикальное разделение"
+     ],
+     "s": 0.0059,
+     "en": ":vsp"
+    },
+    {
+     "c": "Ctrl+w",
+     "a": [
+      "ctrl w",
+      "переключение окон",
+      "window commands"
+     ],
+     "s": 0.0059,
+     "en": "Ctrl+w"
+    },
+    {
+     "c": "Ctrl+r",
+     "a": [
+      "ctrl r",
+      "redo",
+      "повторить"
+     ],
+     "s": 0.0111,
+     "en": "Ctrl+r"
+    },
+    {
+     "c": "Ctrl+v",
+     "a": [
+      "ctrl v",
+      "блочное выделение",
+      "visual block",
+      "visual block mode"
+     ],
+     "s": 0.00737,
+     "en": "Ctrl+v"
+    },
+    {
+     "c": "Ctrl+f",
+     "a": [
+      "ctrl f",
+      "page down",
+      "страница вниз"
+     ],
+     "s": 0.00295,
+     "en": "Ctrl+f"
+    },
+    {
+     "c": "Ctrl+b",
+     "a": [
+      "ctrl b",
+      "page up",
+      "страница вверх"
+     ],
+     "s": 0.00221,
+     "en": "Ctrl+b"
+    },
+    {
+     "c": "a",
+     "a": [
+      "append",
+      "добавить после курсора",
+      "append mode"
+     ],
+     "s": 0.00885,
+     "en": "a"
+    },
+    {
+     "c": ". (dot command)",
+     "a": [
+      "повтор",
+      "повторить последнюю команду",
+      "repeat",
+      "точка"
+     ],
+     "s": 0.00885,
+     "en": ". (dot command)"
+    },
+    {
+     "c": "0",
+     "a": [
+      "начало строки",
+      "beginning of line",
+      "нуль"
+     ],
+     "s": 0.0059,
+     "en": "0"
+    },
+    {
+     "c": "b",
+     "a": [
+      "back word",
+      "слово назад",
+      "previous word"
+     ],
+     "s": 0.00295,
+     "en": "b"
+    },
+    {
+     "c": "h",
+     "a": [
+      "влево",
+      "left"
+     ],
+     "s": 0.00295,
+     "en": "h"
+    },
+    {
+     "c": "j",
+     "a": [
+      "вниз",
+      "down"
+     ],
+     "s": 0.00295,
+     "en": "j"
+    },
+    {
+     "c": "k",
+     "a": [
+      "вверх",
+      "up"
+     ],
+     "s": 0.00295,
+     "en": "k"
+    },
+    {
+     "c": "l",
+     "a": [
+      "вправо",
+      "right"
+     ],
+     "s": 0.00295,
+     "en": "l"
+    },
+    {
+     "c": ":!cmd",
+     "a": [
+      "shell command",
+      "команда оболочки",
+      "bang"
+     ],
+     "s": 0.00295,
+     "en": ":!cmd"
+    },
+    {
+     "c": ":r",
+     "a": [
+      "read",
+      "вставить файл"
+     ],
+     "s": 0.00147,
+     "en": ":r"
+    },
+    {
+     "c": ":set paste",
+     "a": [
+      "paste mode"
+     ],
+     "s": 0.00295,
+     "en": ":set paste"
+    },
+    {
+     "c": ":noh",
+     "a": [
+      "nohlsearch",
+      "убрать подсветку"
+     ],
+     "s": 0.00295,
+     "en": ":noh"
+    },
+    {
+     "c": ":set hlsearch",
+     "a": [
+      "hlsearch"
+     ],
+     "s": 0.00147,
+     "en": ":set hlsearch"
+    },
+    {
+     "c": ":tabnew",
+     "a": [
+      "новая вкладка",
+      "новый таб"
+     ],
+     "s": 0.00295,
+     "en": ":tabnew"
+    },
+    {
+     "c": ":ls",
+     "a": [
+      "list buffers",
+      "buffers",
+      "список буферов"
+     ],
+     "s": 0.00295,
+     "en": ":ls"
+    },
+    {
+     "c": ":bn",
+     "a": [
+      "bnext",
+      "next buffer"
+     ],
+     "s": 0.00111,
+     "en": ":bn"
+    },
+    {
+     "c": ":cq",
+     "a": [
+      "quit with error"
+     ],
+     "s": 0.000885,
+     "en": ":cq"
+    },
+    {
+     "c": ":help uganda",
+     "a": [
+      "uganda",
+      ":h uganda",
+      ":help iccf",
+      "iccf"
+     ],
+     "s": 0.000885,
+     "en": ":help uganda"
+    },
+    {
+     "c": ":help 42",
+     "a": [
+      ":h 42",
+      "ответ на главный вопрос",
+      "42"
+     ],
+     "s": 0.00059,
+     "en": ":help 42"
+    },
+    {
+     "c": ":smile",
+     "a": [],
+     "s": 0.00059,
+     "en": ":smile"
+    },
+    {
+     "c": ":help holy-grail",
+     "a": [
+      "holy grail",
+      ":help holiy-grail",
+      ":help holyy-grail"
+     ],
+     "s": 0.000442,
+     "en": ":help holy-grail"
+    },
+    {
+     "c": "ga",
+     "a": [
+      "show ascii",
+      "print ascii value"
+     ],
+     "s": 0.000885,
+     "en": "ga"
+    },
+    {
+     "c": "gUU",
+     "a": [
+      "uppercase line",
+      "upper line"
+     ],
+     "s": 0.000737,
+     "en": "gUU"
+    }
+   ],
+   "reject": [
+    "ctrl+c",
+    "ctrl+s",
+    "nano",
+    "sudo",
+    "alt+f4",
+    "emacs"
+   ],
+   "golden": {
+    "c": ":help uganda",
+    "why": "лицензия Vim содержит благотворительные условия (charityware): пользователям, которым нравится Vim, предлагается помогать детям в Уганде; текст открывает команда :help uganda"
+   },
+   "judgeHint": "Засчитывать команды Vim: команды двоеточия (:wq, :q, :w, :set number, :help) и клавиши обычного режима (i, dd, yy, p, u, x, gg, G, /), а также редкие (:help uganda, ga, gUU). Команда с двоеточием и без (:wq и wq) считается одним ответом. Команды других редакторов (nano, Emacs) и оболочки (sudo) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "ctrl+c": "это команда копирования в обычных редакторах, а не Vim",
+    "ctrl+s": "в Vim Ctrl+S замораживает терминал, а не сохраняет",
+    "nano": "nano это другой редактор, а не команда Vim",
+    "sudo": "sudo это команда оболочки, а не Vim",
+    "alt+f4": "это закрытие окна в Windows, а не команда Vim",
+    "emacs": "это другой редактор, а не команда Vim"
+   },
+   "en": {
+    "text": "Name a Vim command",
+    "note": "Like :wq; normal-mode keys count",
+    "hint": "Count Vim commands: colon commands (:wq, :q, :w, :set number, :help) and normal-mode keys (i, dd, yy, p, u, x, gg, G, /) and rare ones (:help uganda, ga, gUU). A command with and without the colon (:wq and wq) is one answer. Commands of other editors (nano, Emacs) and the shell (sudo) do not count. Russian and English names count the same.",
+    "golden": "the Vim license includes charityware clauses encouraging users who enjoy Vim to donate to children in Uganda; the :help uganda command shows that text",
+    "rejectWhy": {
+     "ctrl+c": "a copy command in ordinary editors, not Vim",
+     "ctrl+s": "in Vim Ctrl+S freezes the terminal, it does not save",
+     "nano": "nano is another editor, not a Vim command",
+     "sudo": "sudo is a shell command, not a Vim command",
+     "alt+f4": "a Windows window close, not a Vim command",
+     "emacs": "another editor, not a Vim command"
+    }
+   }
+  },
+  {
+   "id": "i30r6",
+   "text": "Назовите магазин или лаунчер видеоигр",
+   "note": "Как Steam; любая платформа",
+   "strip": [
+    "магазин",
+    "лаунчер",
+    "платформа",
+    "store",
+    "launcher",
+    "platform",
+    "shop",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Steam",
+     "a": [
+      "стим",
+      "steam valve",
+      "valve steam"
+     ],
+     "s": 0.331,
+     "en": "Steam"
+    },
+    {
+     "c": "Epic Games Store",
+     "a": [
+      "epic games",
+      "эпик геймс",
+      "эпик",
+      "egs",
+      "epic store",
+      "epic launcher",
+      "эпик геймс стор",
+      "epic"
+     ],
+     "s": 0.122,
+     "en": "Epic Games Store"
+    },
+    {
+     "c": "GOG",
+     "a": [
+      "gog.com",
+      "good old games",
+      "гог",
+      "gog galaxy",
+      "gog com"
+     ],
+     "s": 0.0696,
+     "en": "GOG"
+    },
+    {
+     "c": "Origin",
+     "a": [
+      "ориджин",
+      "ea origin"
+     ],
+     "s": 0.0435,
+     "en": "Origin"
+    },
+    {
+     "c": "EA app",
+     "a": [
+      "ea desktop",
+      "ea play"
+     ],
+     "s": 0.0348,
+     "en": "EA app"
+    },
+    {
+     "c": "Ubisoft Connect",
+     "a": [
+      "uplay",
+      "юплей",
+      "ubisoft uplay",
+      "ubisoft launcher",
+      "юбисофт коннект",
+      "юбисофт",
+      "ubisoft"
+     ],
+     "s": 0.0348,
+     "en": "Ubisoft Connect"
+    },
+    {
+     "c": "Battle.net",
+     "a": [
+      "батлнет",
+      "battle net",
+      "блицзард лаунчер"
+     ],
+     "s": 0.0348,
+     "en": "Battle.net"
+    },
+    {
+     "c": "Xbox app",
+     "a": [
+      "xbox store",
+      "microsoft store",
+      "xbox game pass",
+      "xbox pc",
+      "microsoft store games",
+      "xbox"
+     ],
+     "s": 0.0261,
+     "en": "Xbox app"
+    },
+    {
+     "c": "PlayStation Store",
+     "a": [
+      "ps store",
+      "плейстейшн стор",
+      "psn store",
+      "playstation network",
+      "psn"
+     ],
+     "s": 0.0261,
+     "en": "PlayStation Store"
+    },
+    {
+     "c": "Nintendo eShop",
+     "a": [
+      "eshop",
+      "нинтендо ешоп",
+      "нинтендо eshop"
+     ],
+     "s": 0.0174,
+     "en": "Nintendo eShop"
+    },
+    {
+     "c": "itch.io",
+     "a": [
+      "itch",
+      "итч"
+     ],
+     "s": 0.0261,
+     "en": "itch.io"
+    },
+    {
+     "c": "Humble Store",
+     "a": [
+      "humble bundle",
+      "хамбл бандл",
+      "humble",
+      "хамбл"
+     ],
+     "s": 0.0218,
+     "en": "Humble Store"
+    },
+    {
+     "c": "App Store",
+     "a": [
+      "апп стор",
+      "apple app store",
+      "app store games"
+     ],
+     "s": 0.0131,
+     "en": "App Store"
+    },
+    {
+     "c": "Google Play",
+     "a": [
+      "гугл плей",
+      "play market",
+      "плей маркет",
+      "google play games",
+      "google play store"
+     ],
+     "s": 0.0131,
+     "en": "Google Play"
+    },
+    {
+     "c": "Amazon Games",
+     "a": [
+      "amazon luna",
+      "amazon gaming"
+     ],
+     "s": 0.00435,
+     "en": "Amazon Games"
+    },
+    {
+     "c": "Rockstar Games Launcher",
+     "a": [
+      "rockstar launcher",
+      "рокстар лаунчер"
+     ],
+     "s": 0.0087,
+     "en": "Rockstar Games Launcher"
+    },
+    {
+     "c": "Bethesda Launcher",
+     "a": [
+      "bethesda.net",
+      "бетесда лаунчер",
+      "bethesda net"
+     ],
+     "s": 0.0087,
+     "en": "Bethesda Launcher"
+    },
+    {
+     "c": "Green Man Gaming",
+     "a": [
+      "gmg",
+      "грин мен гейминг"
+     ],
+     "s": 0.0087,
+     "en": "Green Man Gaming"
+    },
+    {
+     "c": "Fanatical",
+     "a": [
+      "bundle stars",
+      "фанатикал"
+     ],
+     "s": 0.00696,
+     "en": "Fanatical"
+    },
+    {
+     "c": "GamersGate",
+     "a": [
+      "геймерсгейт"
+     ],
+     "s": 0.00522,
+     "en": "GamersGate"
+    },
+    {
+     "c": "Desura",
+     "a": [
+      "десура"
+     ],
+     "s": 0.00348,
+     "en": "Desura"
+    },
+    {
+     "c": "Games for Windows Live",
+     "a": [
+      "gfwl"
+     ],
+     "s": 0.00522,
+     "en": "Games for Windows Live"
+    },
+    {
+     "c": "GameJolt",
+     "a": [
+      "game jolt",
+      "гейм джолт"
+     ],
+     "s": 0.00435,
+     "en": "Game Jolt"
+    },
+    {
+     "c": "VK Play",
+     "a": [
+      "вк плей",
+      "vkplay",
+      "vk play games"
+     ],
+     "s": 0.0087,
+     "en": "VK Play"
+    },
+    {
+     "c": "Wargaming Game Center",
+     "a": [
+      "wgc",
+      "вг геймцентр",
+      "game center"
+     ],
+     "s": 0.00522,
+     "en": "Wargaming Game Center"
+    },
+    {
+     "c": "Playkey",
+     "a": [
+      "плейки",
+      "плей кей"
+     ],
+     "s": 0.00174,
+     "en": "Playkey"
+    },
+    {
+     "c": "Lutris",
+     "a": [
+      "лютрис"
+     ],
+     "s": 0.00348,
+     "en": "Lutris"
+    },
+    {
+     "c": "Heroic Games Launcher",
+     "a": [
+      "heroic",
+      "героик"
+     ],
+     "s": 0.00348,
+     "en": "Heroic Games Launcher"
+    },
+    {
+     "c": "Playnite",
+     "a": [
+      "плейнайт"
+     ],
+     "s": 0.00348,
+     "en": "Playnite"
+    },
+    {
+     "c": "Discord Store",
+     "a": [
+      "discord game store",
+      "дискорд стор"
+     ],
+     "s": 0.00348,
+     "en": "Discord Store"
+    },
+    {
+     "c": "Kartridge",
+     "a": [
+      "картридж",
+      "kartridge kongregate"
+     ],
+     "s": 0.00174,
+     "en": "Kartridge"
+    },
+    {
+     "c": "Zoom Platform",
+     "a": [
+      "zoom-platform.com",
+      "zoom platform games"
+     ],
+     "s": 0.00131,
+     "en": "Zoom Platform"
+    },
+    {
+     "c": "Direct2Drive",
+     "a": [
+      "d2d",
+      "директ ту драйв"
+     ],
+     "s": 0.00261,
+     "en": "Direct2Drive"
+    },
+    {
+     "c": "GameFly",
+     "a": [
+      "гейм флай",
+      "gamefliy",
+      "gameflyy"
+     ],
+     "s": 0.00131,
+     "en": "GameFly"
+    },
+    {
+     "c": "GamesPlanet",
+     "a": [
+      "геймс планет"
+     ],
+     "s": 0.00174,
+     "en": "GamesPlanet"
+    },
+    {
+     "c": "Stardock Central",
+     "a": [
+      "stardock"
+     ],
+     "s": 0.00174,
+     "en": "Stardock Central"
+    },
+    {
+     "c": "Impulse",
+     "a": [
+      "impulse stardock",
+      "импульс",
+      "stardock impulse",
+      "gamestop impulse"
+     ],
+     "s": 0.00104,
+     "en": "Impulse"
+    },
+    {
+     "c": "Nuuvem",
+     "a": [
+      "нувем"
+     ],
+     "s": 0.00087,
+     "en": "Nuuvem"
+    },
+    {
+     "c": "Sega Channel",
+     "a": [
+      "сега канал"
+     ],
+     "s": 0.000696,
+     "en": "Sega Channel"
+    },
+    {
+     "c": "Meta Quest Store",
+     "a": [
+      "oculus store",
+      "quest store",
+      "oculus",
+      "meta store"
+     ],
+     "s": 0.00522,
+     "en": "Meta Quest Store"
+    },
+    {
+     "c": "Indiegala",
+     "a": [
+      "индигала",
+      "indie gala"
+     ],
+     "s": 0.00348,
+     "en": "IndieGala"
+    },
+    {
+     "c": "Nvidia GeForce Now",
+     "a": [
+      "geforce now",
+      "джифорс нау",
+      "gfn"
+     ],
+     "s": 0.0087,
+     "en": "Nvidia GeForce Now"
+    },
+    {
+     "c": "Newegg Games",
+     "a": [
+      "newegg",
+      "ньюэгг"
+     ],
+     "s": 0.000696,
+     "en": "Newegg Games"
+    }
+   ],
+   "reject": [
+    "twitch",
+    "youtube",
+    "amazon",
+    "minecraft",
+    "pirate bay",
+    "ebay"
+   ],
+   "golden": {
+    "c": "Impulse",
+    "why": "Impulse это платформа цифровой дистрибуции от Stardock, купленная GameStop в марте 2011 года; клиент закрыт в апреле 2014 года"
+   },
+   "judgeHint": "Засчитывать магазины и лаунчеры видеоигр на любой платформе: Steam, Epic Games Store, GOG, Origin, Ubisoft Connect, Battle.net, itch.io, Humble Store, PlayStation Store, а также закрытые и редкие (Impulse, Desura, Direct2Drive). Магазин под старым и новым названием (Uplay и Ubisoft Connect) считается одним ответом; Origin и EA app считаются разными ответами. Общие магазины (Amazon), стриминг (Twitch) и игры не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "twitch": "Twitch это стриминговый сервис, а не магазин игр",
+    "youtube": "YouTube это видеохостинг, а не магазин игр",
+    "amazon": "Amazon это общий магазин, а не магазин видеоигр или лаунчер",
+    "minecraft": "Minecraft это игра, а не магазин или лаунчер",
+    "pirate bay": "это торрент-трекер, а не магазин или лаунчер",
+    "ebay": "eBay это общий маркетплейс, а не магазин видеоигр"
+   },
+   "en": {
+    "text": "Name a video game store or launcher",
+    "note": "Like Steam; any platform",
+    "hint": "Count video game stores and launchers on any platform: Steam, Epic Games Store, GOG, Origin, Ubisoft Connect, Battle.net, itch.io, Humble Store, PlayStation Store and closed or rare ones (Impulse, Desura, Direct2Drive). A store under its old and new name (Uplay and Ubisoft Connect are one answer; Origin and EA app are separate answers). General stores (Amazon), streaming (Twitch) and games do not count. Russian and English names count the same.",
+    "golden": "Impulse was a digital distribution platform by Stardock, bought by GameStop in March 2011; the client was discontinued in April 2014",
+    "rejectWhy": {
+     "twitch": "Twitch is a streaming service, not a game store",
+     "youtube": "YouTube is a video platform, not a game store",
+     "amazon": "Amazon is a general store, not a video game store or launcher",
+     "minecraft": "Minecraft is a game, not a store or launcher",
+     "pirate bay": "a torrent tracker, not a store or launcher",
+     "ebay": "eBay is a general marketplace, not a video game store"
+    }
+   }
+  },
+  {
+   "id": "i30r7",
+   "text": "Назовите эмулятор или программу для виртуальных машин",
+   "note": "Как VirtualBox или DOSBox",
+   "strip": [
+    "эмулятор",
+    "виртуальная машина",
+    "программа",
+    "emulator",
+    "virtual machine",
+    "program",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "VirtualBox",
+     "a": [
+      "вируалбокс",
+      "виртуалбокс",
+      "virtual box",
+      "oracle virtualbox",
+      "vbox"
+     ],
+     "s": 0.233,
+     "en": "VirtualBox"
+    },
+    {
+     "c": "VMware",
+     "a": [
+      "вмвар",
+      "vmware workstation",
+      "vmware player",
+      "vmware fusion",
+      "вмваре",
+      "воркстейшн",
+      "vmware esxi",
+      "esxi"
+     ],
+     "s": 0.172,
+     "en": "VMware"
+    },
+    {
+     "c": "QEMU",
+     "a": [
+      "кему",
+      "кьюему",
+      "qemu kvm"
+     ],
+     "s": 0.0603,
+     "en": "QEMU"
+    },
+    {
+     "c": "Hyper-V",
+     "a": [
+      "хайпер-в",
+      "гипер-в",
+      "хайпер ви",
+      "microsoft hyper-v"
+     ],
+     "s": 0.0517,
+     "en": "Hyper-V"
+    },
+    {
+     "c": "DOSBox",
+     "a": [
+      "досбокс",
+      "dos box",
+      "dosbox-x",
+      "dosbox staging"
+     ],
+     "s": 0.0603,
+     "en": "DOSBox"
+    },
+    {
+     "c": "BlueStacks",
+     "a": [
+      "блюстакс",
+      "блю стакс",
+      "blue stacks"
+     ],
+     "s": 0.0301,
+     "en": "BlueStacks"
+    },
+    {
+     "c": "Parallels",
+     "a": [
+      "параллелс",
+      "parallels desktop"
+     ],
+     "s": 0.0258,
+     "en": "Parallels"
+    },
+    {
+     "c": "KVM",
+     "a": [
+      "квм"
+     ],
+     "s": 0.0215,
+     "en": "KVM"
+    },
+    {
+     "c": "MAME",
+     "a": [
+      "маме"
+     ],
+     "s": 0.0172,
+     "en": "MAME"
+    },
+    {
+     "c": "Dolphin",
+     "a": [
+      "долфин",
+      "dolphin emulator"
+     ],
+     "s": 0.0172,
+     "en": "Dolphin"
+    },
+    {
+     "c": "PCSX2",
+     "a": [
+      "пкскс2",
+      "pcsx 2",
+      "пиксиэсикс2"
+     ],
+     "s": 0.0129,
+     "en": "PCSX2"
+    },
+    {
+     "c": "RetroArch",
+     "a": [
+      "ретроарч"
+     ],
+     "s": 0.0129,
+     "en": "RetroArch"
+    },
+    {
+     "c": "Proxmox",
+     "a": [
+      "проксмокс",
+      "proxmox ve"
+     ],
+     "s": 0.0129,
+     "en": "Proxmox"
+    },
+    {
+     "c": "Xen",
+     "a": [
+      "ксен"
+     ],
+     "s": 0.0103,
+     "en": "Xen"
+    },
+    {
+     "c": "Bochs",
+     "a": [
+      "бокс",
+      "bochs ip"
+     ],
+     "s": 0.0103,
+     "en": "Bochs"
+    },
+    {
+     "c": "PPSSPP",
+     "a": [
+      "пппсспп"
+     ],
+     "s": 0.0103,
+     "en": "PPSSPP"
+    },
+    {
+     "c": "RPCS3",
+     "a": [
+      "рпкс3"
+     ],
+     "s": 0.00861,
+     "en": "RPCS3"
+    },
+    {
+     "c": "Yuzu",
+     "a": [
+      "юзу",
+      "iuzu"
+     ],
+     "s": 0.0103,
+     "en": "Yuzu"
+    },
+    {
+     "c": "Citra",
+     "a": [
+      "цитра",
+      "ситра"
+     ],
+     "s": 0.00689,
+     "en": "Citra"
+    },
+    {
+     "c": "Ryujinx",
+     "a": [
+      "рюдзинкс",
+      "riujinx"
+     ],
+     "s": 0.00517,
+     "en": "Ryujinx"
+    },
+    {
+     "c": "Cemu",
+     "a": [
+      "семю"
+     ],
+     "s": 0.00517,
+     "en": "Cemu"
+    },
+    {
+     "c": "Genymotion",
+     "a": [
+      "дженимоушн"
+     ],
+     "s": 0.00861,
+     "en": "Genymotion"
+    },
+    {
+     "c": "Android Emulator",
+     "a": [
+      "android studio emulator",
+      "android avd",
+      "avd",
+      "эмулятор android studio",
+      "эмулятор андроид",
+      "android virtual device"
+     ],
+     "s": 0.0129,
+     "en": "Android Emulator"
+    },
+    {
+     "c": "Nox Player",
+     "a": [
+      "nox",
+      "нокс",
+      "nox app player",
+      "nox plaer"
+     ],
+     "s": 0.00689,
+     "en": "Nox Player"
+    },
+    {
+     "c": "LDPlayer",
+     "a": [
+      "лдплеер",
+      "ldplaer"
+     ],
+     "s": 0.00345,
+     "en": "LDPlayer"
+    },
+    {
+     "c": "UTM",
+     "a": [
+      "утм"
+     ],
+     "s": 0.00517,
+     "en": "UTM"
+    },
+    {
+     "c": "ZSNES",
+     "a": [
+      "зснес"
+     ],
+     "s": 0.00689,
+     "en": "ZSNES"
+    },
+    {
+     "c": "Snes9x",
+     "a": [
+      "снес9х"
+     ],
+     "s": 0.00689,
+     "en": "Snes9x"
+    },
+    {
+     "c": "Nestopia",
+     "a": [
+      "нестопиа"
+     ],
+     "s": 0.00431,
+     "en": "Nestopia"
+    },
+    {
+     "c": "FCEUX",
+     "a": [],
+     "s": 0.00517,
+     "en": "FCEUX"
+    },
+    {
+     "c": "Mesen",
+     "a": [
+      "мезен"
+     ],
+     "s": 0.00345,
+     "en": "Mesen"
+    },
+    {
+     "c": "Project64",
+     "a": [
+      "project 64",
+      "п64"
+     ],
+     "s": 0.00689,
+     "en": "Project64"
+    },
+    {
+     "c": "DeSmuME",
+     "a": [
+      "десмуме"
+     ],
+     "s": 0.00517,
+     "en": "DeSmuME"
+    },
+    {
+     "c": "melonDS",
+     "a": [
+      "мелон"
+     ],
+     "s": 0.00345,
+     "en": "melonDS"
+    },
+    {
+     "c": "Kega Fusion",
+     "a": [
+      "kega",
+      "fusion sega"
+     ],
+     "s": 0.00345,
+     "en": "Kega Fusion"
+    },
+    {
+     "c": "Gens",
+     "a": [
+      "gens sega"
+     ],
+     "s": 0.00258,
+     "en": "Gens"
+    },
+    {
+     "c": "Stella",
+     "a": [
+      "стелла"
+     ],
+     "s": 0.00258,
+     "en": "Stella"
+    },
+    {
+     "c": "Mednafen",
+     "a": [
+      "меднафен"
+     ],
+     "s": 0.00345,
+     "en": "Mednafen"
+    },
+    {
+     "c": "higan",
+     "a": [
+      "хиган",
+      "bsnes"
+     ],
+     "s": 0.00258,
+     "en": "higan"
+    },
+    {
+     "c": "VICE",
+     "a": [
+      "вайс",
+      "vice c64",
+      "vice emulator"
+     ],
+     "s": 0.00517,
+     "en": "VICE"
+    },
+    {
+     "c": "Xenia",
+     "a": [
+      "ксения",
+      "xenia xbox"
+     ],
+     "s": 0.00345,
+     "en": "Xenia"
+    },
+    {
+     "c": "OpenEmu",
+     "a": [
+      "опенему"
+     ],
+     "s": 0.00258,
+     "en": "OpenEmu"
+    },
+    {
+     "c": "Basilisk II",
+     "a": [
+      "basilisk",
+      "базилиск"
+     ],
+     "s": 0.00172,
+     "en": "Basilisk II"
+    },
+    {
+     "c": "Mini vMac",
+     "a": [
+      "миниvmac"
+     ],
+     "s": 0.00129,
+     "en": "Mini vMac"
+    },
+    {
+     "c": "SIMH",
+     "a": [
+      "симх"
+     ],
+     "s": 0.00129,
+     "en": "SIMH"
+    },
+    {
+     "c": "Fuse",
+     "a": [
+      "fuse zx spectrum"
+     ],
+     "s": 0.00129,
+     "en": "Fuse"
+    },
+    {
+     "c": "Hercules",
+     "a": [
+      "hercules emulator",
+      "геркулес",
+      "hercules s/390",
+      "hercules ibm"
+     ],
+     "s": 0.00103,
+     "en": "Hercules"
+    },
+    {
+     "c": "PCem",
+     "a": [
+      "пцем"
+     ],
+     "s": 0.00103,
+     "en": "PCem"
+    },
+    {
+     "c": "86Box",
+     "a": [
+      "86 box"
+     ],
+     "s": 0.00129,
+     "en": "86Box"
+    },
+    {
+     "c": "Hatari",
+     "a": [
+      "хатари"
+     ],
+     "s": 0.000861,
+     "en": "Hatari"
+    },
+    {
+     "c": "WinUAE",
+     "a": [
+      "винюае",
+      "winuae amiga",
+      "uae",
+      "fs-uae"
+     ],
+     "s": 0.00345,
+     "en": "WinUAE"
+    },
+    {
+     "c": "Windows Virtual PC",
+     "a": [
+      "virtual pc",
+      "виртуал пк",
+      "microsoft virtual pc"
+     ],
+     "s": 0.00861,
+     "en": "Windows Virtual PC"
+    },
+    {
+     "c": "Bhyve",
+     "a": [
+      "бхайв"
+     ],
+     "s": 0.00172,
+     "en": "bhyve"
+    },
+    {
+     "c": "Firecracker",
+     "a": [
+      "файркрекер"
+     ],
+     "s": 0.00258,
+     "en": "Firecracker"
+    },
+    {
+     "c": "Multipass",
+     "a": [
+      "мультипасс"
+     ],
+     "s": 0.00172,
+     "en": "Multipass"
+    },
+    {
+     "c": "Lima",
+     "a": [
+      "лима"
+     ],
+     "s": 0.00103,
+     "en": "Lima"
+    },
+    {
+     "c": "Ares",
+     "a": [
+      "арес"
+     ],
+     "s": 0.00103,
+     "en": "ares"
+    }
+   ],
+   "reject": [
+    "docker",
+    "wine",
+    "jvm",
+    "kubernetes",
+    "steam",
+    "photoshop"
+   ],
+   "golden": {
+    "c": "Hercules",
+    "why": "Hercules это эмулятор мейнфреймов IBM, разработка которого началась в 1999 году под руководством Роджера Боулера"
+   },
+   "judgeHint": "Засчитывать эмуляторы и программы виртуализации: VirtualBox, VMware, QEMU, Hyper-V, DOSBox, BlueStacks, MAME, Dolphin, PCSX2, RetroArch, а также редкие (Hercules, SIMH, PCem). Программа под полным и коротким названием (VMware Workstation и VMware) считается одним ответом. Контейнеры (Docker), слои совместимости (Wine) и виртуальные машины языков (JVM) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "docker": "Docker это контейнеры, а не виртуальные машины или эмуляторы",
+    "wine": "Wine это слой совместимости, а не эмулятор (Wine Is Not an Emulator)",
+    "jvm": "JVM это виртуальная машина языка, а не программа для виртуализации или эмуляции систем",
+    "kubernetes": "Kubernetes это оркестратор контейнеров, а не виртуальные машины",
+    "steam": "Steam это магазин игр, а не эмулятор",
+    "photoshop": "Photoshop это не эмулятор"
+   },
+   "en": {
+    "text": "Name an emulator or virtual machine software",
+    "note": "Like VirtualBox or DOSBox",
+    "hint": "Count emulators and virtualization programs: VirtualBox, VMware, QEMU, Hyper-V, DOSBox, BlueStacks, MAME, Dolphin, PCSX2, RetroArch and rare ones (Hercules, SIMH, PCem). A program under its full and short name (VMware Workstation and VMware) is one answer. Containers (Docker), compatibility layers (Wine) and language virtual machines (JVM) do not count. Russian and English names count the same.",
+    "golden": "Hercules is an IBM mainframe emulator whose development started in 1999 by Roger Bowler",
+    "rejectWhy": {
+     "docker": "Docker is containers, not virtual machines or emulators",
+     "wine": "Wine is a compatibility layer, not an emulator (Wine Is Not an Emulator)",
+     "jvm": "the JVM is a language virtual machine, not a system virtualization or emulation program",
+     "kubernetes": "Kubernetes is a container orchestrator, not virtual machines",
+     "steam": "Steam is a game store, not an emulator",
+     "photoshop": "Photoshop is not an emulator"
+    }
+   }
+  }
+ ],
+ "common": []
+}

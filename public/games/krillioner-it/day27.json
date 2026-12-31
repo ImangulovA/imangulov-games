@@ -1,0 +1,4450 @@
+{
+ "day": 27,
+ "rare": [
+  {
+   "id": "i27r1",
+   "text": "Назовите парадигму программирования",
+   "note": "Как объектно-ориентированное программирование",
+   "strip": [
+    "парадигма",
+    "программирование",
+    "парадигма программирования",
+    "paradigm",
+    "programming",
+    "programming paradigm",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Object-oriented programming",
+     "a": [
+      "ооп",
+      "объектно ориентированное программирование",
+      "объектно-ориентированное",
+      "oop",
+      "oo",
+      "объектный",
+      "object oriented",
+      "object orientation"
+     ],
+     "s": 0.27,
+     "en": "Object-oriented programming"
+    },
+    {
+     "c": "Functional programming",
+     "a": [
+      "функциональное",
+      "функциональное программирование",
+      "фп",
+      "fp",
+      "функциональная",
+      "functional"
+     ],
+     "s": 0.2,
+     "en": "Functional programming"
+    },
+    {
+     "c": "Procedural programming",
+     "a": [
+      "процедурное",
+      "процедурное программирование",
+      "процедурная",
+      "procedural"
+     ],
+     "s": 0.07,
+     "en": "Procedural programming"
+    },
+    {
+     "c": "Imperative programming",
+     "a": [
+      "императивное",
+      "императивное программирование",
+      "императивная",
+      "imperative"
+     ],
+     "s": 0.07,
+     "en": "Imperative programming"
+    },
+    {
+     "c": "Declarative programming",
+     "a": [
+      "декларативное",
+      "декларативное программирование",
+      "декларативная",
+      "declarative"
+     ],
+     "s": 0.045,
+     "en": "Declarative programming"
+    },
+    {
+     "c": "Event-driven programming",
+     "a": [
+      "событийное",
+      "событийно-ориентированное программирование",
+      "событийное программирование",
+      "событийно ориентированное",
+      "event driven"
+     ],
+     "s": 0.025,
+     "en": "Event-driven programming"
+    },
+    {
+     "c": "Structured programming",
+     "a": [
+      "структурное",
+      "структурное программирование",
+      "структурная",
+      "structured"
+     ],
+     "s": 0.035,
+     "en": "Structured programming"
+    },
+    {
+     "c": "Logic programming",
+     "a": [
+      "логическое",
+      "логическое программирование",
+      "логическая",
+      "logic",
+      "logical programming"
+     ],
+     "s": 0.015,
+     "en": "Logic programming"
+    },
+    {
+     "c": "Reactive programming",
+     "a": [
+      "реактивное",
+      "реактивное программирование",
+      "реактивная",
+      "reactive"
+     ],
+     "s": 0.015,
+     "en": "Reactive programming"
+    },
+    {
+     "c": "Aspect-oriented programming",
+     "a": [
+      "аспектно-ориентированное программирование",
+      "аоп",
+      "аспектное",
+      "aop",
+      "aspect oriented"
+     ],
+     "s": 0.008,
+     "en": "Aspect-oriented programming"
+    },
+    {
+     "c": "Concurrent programming",
+     "a": [
+      "конкурентное программирование",
+      "конкурентное",
+      "concurrent"
+     ],
+     "s": 0.006,
+     "en": "Concurrent programming"
+    },
+    {
+     "c": "Parallel programming",
+     "a": [
+      "параллельное программирование",
+      "параллельное",
+      "parallel"
+     ],
+     "s": 0.007,
+     "en": "Parallel programming"
+    },
+    {
+     "c": "Generic programming",
+     "a": [
+      "обобщённое программирование",
+      "дженерики",
+      "generics",
+      "generic"
+     ],
+     "s": 0.01,
+     "en": "Generic programming"
+    },
+    {
+     "c": "Metaprogramming",
+     "a": [
+      "метапрограммирование",
+      "мета программирование"
+     ],
+     "s": 0.006,
+     "en": "Metaprogramming"
+    },
+    {
+     "c": "Dataflow programming",
+     "a": [
+      "потоковое программирование",
+      "программирование потоков данных",
+      "dataflow"
+     ],
+     "s": 0.004,
+     "en": "Dataflow programming"
+    },
+    {
+     "c": "Prototype-based programming",
+     "a": [
+      "прототипное программирование",
+      "прототипное",
+      "прототипно ориентированное",
+      "prototype based",
+      "prototypal"
+     ],
+     "s": 0.006,
+     "en": "Prototype-based programming"
+    },
+    {
+     "c": "Component-based programming",
+     "a": [
+      "компонентное программирование",
+      "компонентно-ориентированное",
+      "component based",
+      "component-oriented"
+     ],
+     "s": 0.003,
+     "en": "Component-based programming"
+    },
+    {
+     "c": "Agent-oriented programming",
+     "a": [
+      "агентно-ориентированное программирование",
+      "агентное",
+      "agent oriented"
+     ],
+     "s": 0.0015,
+     "en": "Agent-oriented programming"
+    },
+    {
+     "c": "Array programming",
+     "a": [
+      "программирование массивов",
+      "векторное программирование",
+      "array-oriented"
+     ],
+     "s": 0.002,
+     "en": "Array programming"
+    },
+    {
+     "c": "Concatenative programming",
+     "a": [
+      "конкатенативное программирование",
+      "конкатенативное",
+      "concatenative"
+     ],
+     "s": 0.001,
+     "en": "Concatenative programming"
+    },
+    {
+     "c": "Constraint programming",
+     "a": [
+      "программирование в ограничениях",
+      "констрейнт программирование",
+      "ограничения",
+      "constraint",
+      "constraint-based"
+     ],
+     "s": 0.0015,
+     "en": "Constraint programming"
+    },
+    {
+     "c": "Literate programming",
+     "a": [
+      "грамотное программирование",
+      "литературное программирование",
+      "literate"
+     ],
+     "s": 0.0012,
+     "en": "Literate programming"
+    },
+    {
+     "c": "Actor model",
+     "a": [
+      "модель акторов",
+      "акторная модель",
+      "акторы",
+      "actors",
+      "actor",
+      "actor-based"
+     ],
+     "s": 0.004,
+     "en": "Actor model"
+    },
+    {
+     "c": "Stack-oriented programming",
+     "a": [
+      "стековое программирование",
+      "стек-ориентированное",
+      "stack oriented",
+      "stack based"
+     ],
+     "s": 0.001,
+     "en": "Stack-oriented programming"
+    },
+    {
+     "c": "Automata-based programming",
+     "a": [
+      "автоматное программирование",
+      "программирование на автоматах",
+      "state machine programming",
+      "finite state machine"
+     ],
+     "s": 0.001,
+     "en": "Automata-based programming"
+    },
+    {
+     "c": "Probabilistic programming",
+     "a": [
+      "вероятностное программирование",
+      "probabilistic"
+     ],
+     "s": 0.0008,
+     "en": "Probabilistic programming"
+    },
+    {
+     "c": "Differentiable programming",
+     "a": [
+      "дифференцируемое программирование",
+      "differentiable"
+     ],
+     "s": 0.0006,
+     "en": "Differentiable programming"
+    },
+    {
+     "c": "Quantum programming",
+     "a": [
+      "квантовое программирование",
+      "quantum"
+     ],
+     "s": 0.0008,
+     "en": "Quantum programming"
+    },
+    {
+     "c": "Domain-specific programming",
+     "a": [
+      "предметно-ориентированное программирование",
+      "dsl",
+      "domain specific",
+      "domain-specific language"
+     ],
+     "s": 0.003,
+     "en": "Domain-specific programming"
+    },
+    {
+     "c": "Data-oriented programming",
+     "a": [
+      "data oriented",
+      "data-oriented design",
+      "dod",
+      "ориентированное на данные программирование"
+     ],
+     "s": 0.004,
+     "en": "Data-oriented programming"
+    },
+    {
+     "c": "Design by contract",
+     "a": [
+      "контрактное программирование",
+      "программирование по контракту",
+      "dbc",
+      "contract programming",
+      "design biy contract",
+      "design byy contract"
+     ],
+     "s": 0.002,
+     "en": "Design by contract"
+    },
+    {
+     "c": "Flow-based programming",
+     "a": [
+      "fbp",
+      "программирование на основе потоков",
+      "flow based"
+     ],
+     "s": 0.0012,
+     "en": "Flow-based programming"
+    },
+    {
+     "c": "Reflective programming",
+     "a": [
+      "рефлексивное программирование",
+      "рефлексия",
+      "reflection",
+      "reflective"
+     ],
+     "s": 0.001,
+     "en": "Reflective programming"
+    },
+    {
+     "c": "Rule-based programming",
+     "a": [
+      "продукционное программирование",
+      "rule based",
+      "программирование на правилах"
+     ],
+     "s": 0.0015,
+     "en": "Rule-based programming"
+    },
+    {
+     "c": "Class-based programming",
+     "a": [
+      "классовое программирование",
+      "class based",
+      "class-oriented",
+      "классовое"
+     ],
+     "s": 0.003,
+     "en": "Class-based programming"
+    },
+    {
+     "c": "Modular programming",
+     "a": [
+      "модульное программирование",
+      "модульное",
+      "modular"
+     ],
+     "s": 0.005,
+     "en": "Modular programming"
+    },
+    {
+     "c": "Message passing",
+     "a": [
+      "передача сообщений",
+      "message oriented"
+     ],
+     "s": 0.0008,
+     "en": "Message passing"
+    },
+    {
+     "c": "Tacit programming",
+     "a": [
+      "point-free",
+      "бесточечный стиль",
+      "tacit"
+     ],
+     "s": 0.0008,
+     "en": "Tacit programming"
+    },
+    {
+     "c": "Visual programming",
+     "a": [
+      "визуальное программирование",
+      "визуальное",
+      "visual"
+     ],
+     "s": 0.003,
+     "en": "Visual programming"
+    },
+    {
+     "c": "Role-oriented programming",
+     "a": [
+      "ролевое программирование",
+      "role oriented"
+     ],
+     "s": 0.0005,
+     "en": "Role-oriented programming"
+    },
+    {
+     "c": "Context-oriented programming",
+     "a": [
+      "контекстно-ориентированное программирование",
+      "cop",
+      "context oriented"
+     ],
+     "s": 0.0005,
+     "en": "Context-oriented programming"
+    },
+    {
+     "c": "Subject-oriented programming",
+     "a": [
+      "субъектно-ориентированное программирование",
+      "subject oriented"
+     ],
+     "s": 0.0005,
+     "en": "Subject-oriented programming"
+    },
+    {
+     "c": "Symbolic programming",
+     "a": [
+      "символьное программирование",
+      "символическое",
+      "symbolic"
+     ],
+     "s": 0.0008,
+     "en": "Symbolic programming"
+    },
+    {
+     "c": "Template metaprogramming",
+     "a": [
+      "шаблонное метапрограммирование",
+      "шаблонное программирование",
+      "templates",
+      "template programming"
+     ],
+     "s": 0.001,
+     "en": "Template metaprogramming"
+    },
+    {
+     "c": "Intentional programming",
+     "a": [
+      "интенциональное программирование",
+      "намеренное программирование",
+      "intentional"
+     ],
+     "s": 0.0012,
+     "en": "Intentional programming"
+    },
+    {
+     "c": "Monadic programming",
+     "a": [
+      "монадическое программирование",
+      "монады",
+      "monads",
+      "monadic"
+     ],
+     "s": 0.0004,
+     "en": "Monadic programming"
+    },
+    {
+     "c": "Object-based programming",
+     "a": [
+      "объектное программирование",
+      "объектно-базированное",
+      "object based"
+     ],
+     "s": 0.002,
+     "en": "Object-based programming"
+    },
+    {
+     "c": "Lazy programming",
+     "a": [
+      "ленивые вычисления",
+      "ленивое программирование",
+      "lazy evaluation",
+      "lazy",
+      "laziy programming",
+      "lazyy programming"
+     ],
+     "s": 0.0012,
+     "en": "Lazy programming"
+    },
+    {
+     "c": "Recursive programming",
+     "a": [
+      "рекурсивное программирование",
+      "рекурсия",
+      "recursion",
+      "recursive"
+     ],
+     "s": 0.002,
+     "en": "Recursive programming"
+    }
+   ],
+   "reject": [
+    "agile",
+    "scrum",
+    "waterfall",
+    "python",
+    "java",
+    "devops"
+   ],
+   "golden": {
+    "c": "Intentional programming",
+    "why": "интенциональное программирование разрабатывала в 1990-х команда Microsoft Research под руководством Чарльза Симони; позже, в 2002 году, он основал Intentional Software"
+   },
+   "judgeHint": "Засчитывать парадигмы и стили программирования (объектно-ориентированное, функциональное, процедурное, декларативное, событийное, логическое, реактивное и более редкие, вроде конкатенативного или аспектно-ориентированного). Название с «программирование» и без него считается одним ответом. Языки (Python, Java), методологии (Agile, Scrum) и модели процесса (Waterfall) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "agile": "это методология разработки, а не парадигма программирования",
+    "scrum": "это методология управления, а не парадигма программирования",
+    "waterfall": "это модель процесса разработки, а не парадигма",
+    "python": "это язык программирования, а не парадигма",
+    "java": "это язык программирования, а не парадигма",
+    "devops": "это культура и практики, а не парадигма программирования"
+   },
+   "en": {
+    "text": "Name a programming paradigm",
+    "note": "Like object-oriented programming",
+    "hint": "Count programming paradigms and styles (object-oriented, functional, procedural, declarative, event-driven, logic, reactive and rarer ones such as concatenative or aspect-oriented). With or without the word programming it is one answer. Languages (Python, Java), methodologies (Agile, Scrum) and process models (Waterfall) do not count. Russian and English names count the same.",
+    "golden": "intentional programming was developed in the 1990s by a Microsoft Research team led by Charles Simonyi, who later co-founded Intentional Software in 2002",
+    "rejectWhy": {
+     "agile": "a development methodology, not a programming paradigm",
+     "scrum": "a management methodology, not a programming paradigm",
+     "waterfall": "a process model, not a paradigm",
+     "python": "a programming language, not a paradigm",
+     "java": "a programming language, not a paradigm",
+     "devops": "a culture and practice, not a programming paradigm"
+    }
+   }
+  },
+  {
+   "id": "i27r2",
+   "text": "Назовите кодировку символов",
+   "note": "Как UTF-8 или КОИ-8",
+   "strip": [
+    "кодировка",
+    "кодировка символов",
+    "кодировка текста",
+    "encoding",
+    "character encoding",
+    "charset",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "UTF-8",
+     "a": [
+      "utf8",
+      "ютф-8",
+      "юникод utf-8",
+      "юникод 8"
+     ],
+     "s": 0.32,
+     "en": "UTF-8"
+    },
+    {
+     "c": "ASCII",
+     "a": [
+      "аски",
+      "аскии",
+      "ascii-7",
+      "us-ascii"
+     ],
+     "s": 0.14,
+     "en": "ASCII"
+    },
+    {
+     "c": "Windows-1251",
+     "a": [
+      "cp1251",
+      "win1251",
+      "win-1251",
+      "cp 1251",
+      "виндовс 1251",
+      "винд 1251"
+     ],
+     "s": 0.1,
+     "en": "Windows-1251"
+    },
+    {
+     "c": "KOI8-R",
+     "a": [
+      "кои-8",
+      "кои8",
+      "кои8-р",
+      "koi8",
+      "koi-8",
+      "koi8r",
+      "кои-8р"
+     ],
+     "s": 0.07,
+     "en": "KOI8-R"
+    },
+    {
+     "c": "UTF-16",
+     "a": [
+      "utf16",
+      "ютф-16",
+      "юникод 16"
+     ],
+     "s": 0.06,
+     "en": "UTF-16"
+    },
+    {
+     "c": "CP866",
+     "a": [
+      "dos 866",
+      "alt",
+      "cp 866",
+      "ibm866",
+      "альтернативная кодировка",
+      "866"
+     ],
+     "s": 0.03,
+     "en": "CP866"
+    },
+    {
+     "c": "ISO-8859-1",
+     "a": [
+      "latin-1",
+      "latin1",
+      "латин-1",
+      "iso8859-1"
+     ],
+     "s": 0.03,
+     "en": "ISO-8859-1"
+    },
+    {
+     "c": "Windows-1252",
+     "a": [
+      "cp1252",
+      "win1252"
+     ],
+     "s": 0.02,
+     "en": "Windows-1252"
+    },
+    {
+     "c": "UTF-32",
+     "a": [
+      "utf32",
+      "ютф-32"
+     ],
+     "s": 0.012,
+     "en": "UTF-32"
+    },
+    {
+     "c": "EBCDIC",
+     "a": [
+      "эбцдик",
+      "ebcdic-500"
+     ],
+     "s": 0.01,
+     "en": "EBCDIC"
+    },
+    {
+     "c": "UCS-2",
+     "a": [
+      "ucs2",
+      "юцс-2"
+     ],
+     "s": 0.01,
+     "en": "UCS-2"
+    },
+    {
+     "c": "Shift JIS",
+     "a": [
+      "sjis",
+      "шифт джис"
+     ],
+     "s": 0.006,
+     "en": "Shift JIS"
+    },
+    {
+     "c": "CP437",
+     "a": [
+      "ibm437",
+      "cp 437",
+      "dos latin us",
+      "code page 437"
+     ],
+     "s": 0.006,
+     "en": "CP437"
+    },
+    {
+     "c": "Big5",
+     "a": [
+      "big-5",
+      "биг5"
+     ],
+     "s": 0.004,
+     "en": "Big5"
+    },
+    {
+     "c": "GB2312",
+     "a": [
+      "gb 2312",
+      "гб2312"
+     ],
+     "s": 0.004,
+     "en": "GB2312"
+    },
+    {
+     "c": "GBK",
+     "a": [
+      "гбк"
+     ],
+     "s": 0.003,
+     "en": "GBK"
+    },
+    {
+     "c": "GB18030",
+     "a": [
+      "gb 18030"
+     ],
+     "s": 0.003,
+     "en": "GB18030"
+    },
+    {
+     "c": "MacRoman",
+     "a": [
+      "mac roman",
+      "macintosh",
+      "mac os roman"
+     ],
+     "s": 0.004,
+     "en": "MacRoman"
+    },
+    {
+     "c": "KOI8-U",
+     "a": [
+      "кои8-у",
+      "koi8u",
+      "кои-8у"
+     ],
+     "s": 0.004,
+     "en": "KOI8-U"
+    },
+    {
+     "c": "Windows-1250",
+     "a": [
+      "cp1250",
+      "win1250"
+     ],
+     "s": 0.004,
+     "en": "Windows-1250"
+    },
+    {
+     "c": "Baudot code",
+     "a": [
+      "код бодо",
+      "бодо",
+      "baudot",
+      "ita2",
+      "ита2"
+     ],
+     "s": 0.004,
+     "en": "Baudot code"
+    },
+    {
+     "c": "UTF-7",
+     "a": [
+      "utf7",
+      "ютф-7"
+     ],
+     "s": 0.003,
+     "en": "UTF-7"
+    },
+    {
+     "c": "ISO-8859-15",
+     "a": [
+      "latin-9",
+      "latin9",
+      "iso8859-15"
+     ],
+     "s": 0.003,
+     "en": "ISO-8859-15"
+    },
+    {
+     "c": "ISO-8859-2",
+     "a": [
+      "latin-2",
+      "latin2",
+      "iso8859-2"
+     ],
+     "s": 0.003,
+     "en": "ISO-8859-2"
+    },
+    {
+     "c": "EUC-JP",
+     "a": [],
+     "s": 0.003,
+     "en": "EUC-JP"
+    },
+    {
+     "c": "CP850",
+     "a": [
+      "ibm850",
+      "cp 850",
+      "dos latin 1"
+     ],
+     "s": 0.003,
+     "en": "CP850"
+    },
+    {
+     "c": "EUC-KR",
+     "a": [],
+     "s": 0.002,
+     "en": "EUC-KR"
+    },
+    {
+     "c": "ISO-8859-5",
+     "a": [
+      "iso8859-5",
+      "cyrillic iso"
+     ],
+     "s": 0.005,
+     "en": "ISO-8859-5"
+    },
+    {
+     "c": "MacCyrillic",
+     "a": [
+      "mac cyrillic",
+      "макинтош кириллица"
+     ],
+     "s": 0.001,
+     "en": "MacCyrillic"
+    },
+    {
+     "c": "KOI-7",
+     "a": [
+      "кои-7",
+      "кои7",
+      "koi7"
+     ],
+     "s": 0.0008,
+     "en": "KOI-7"
+    },
+    {
+     "c": "ISO 646",
+     "a": [
+      "iso646",
+      "iso 646 irv"
+     ],
+     "s": 0.0012,
+     "en": "ISO 646"
+    },
+    {
+     "c": "ISO-2022-JP",
+     "a": [
+      "jis",
+      "jis x 0208"
+     ],
+     "s": 0.001,
+     "en": "ISO-2022-JP"
+    },
+    {
+     "c": "TIS-620",
+     "a": [
+      "thai tis"
+     ],
+     "s": 0.0008,
+     "en": "TIS-620"
+    },
+    {
+     "c": "ISCII",
+     "a": [
+      "индийская кодировка"
+     ],
+     "s": 0.0005,
+     "en": "ISCII"
+    },
+    {
+     "c": "PETSCII",
+     "a": [
+      "петскии",
+      "commodore petscii",
+      "petscii commodore"
+     ],
+     "s": 0.0012,
+     "en": "PETSCII"
+    },
+    {
+     "c": "ATASCII",
+     "a": [
+      "атаскии"
+     ],
+     "s": 0.0008,
+     "en": "ATASCII"
+    },
+    {
+     "c": "FIELDATA",
+     "a": [
+      "филдата"
+     ],
+     "s": 0.0006,
+     "en": "FIELDATA"
+    },
+    {
+     "c": "BCDIC",
+     "a": [
+      "бцдик"
+     ],
+     "s": 0.0004,
+     "en": "BCDIC"
+    },
+    {
+     "c": "Radix-50",
+     "a": [
+      "rad50",
+      "радикс 50"
+     ],
+     "s": 0.0006,
+     "en": "Radix-50"
+    },
+    {
+     "c": "GSM 03.38",
+     "a": [
+      "gsm-7",
+      "gsm7",
+      "gsm 7 bit",
+      "gsm 03 38",
+      "gsm charset"
+     ],
+     "s": 0.0012,
+     "en": "GSM 03.38"
+    },
+    {
+     "c": "UCS-4",
+     "a": [
+      "ucs4",
+      "юцс-4"
+     ],
+     "s": 0.001,
+     "en": "UCS-4"
+    },
+    {
+     "c": "CESU-8",
+     "a": [
+      "cesu8"
+     ],
+     "s": 0.0004,
+     "en": "CESU-8"
+    },
+    {
+     "c": "Modified UTF-8",
+     "a": [
+      "m-utf-8",
+      "mutf-8",
+      "модифицированный utf-8"
+     ],
+     "s": 0.0006,
+     "en": "Modified UTF-8"
+    },
+    {
+     "c": "UTF-EBCDIC",
+     "a": [],
+     "s": 0.0004,
+     "en": "UTF-EBCDIC"
+    },
+    {
+     "c": "HZ",
+     "a": [
+      "hz-gb-2312"
+     ],
+     "s": 0.0003,
+     "en": "HZ"
+    },
+    {
+     "c": "TSCII",
+     "a": [
+      "тscii"
+     ],
+     "s": 0.0003,
+     "en": "TSCII"
+    },
+    {
+     "c": "VISCII",
+     "a": [
+      "вискии"
+     ],
+     "s": 0.0003,
+     "en": "VISCII"
+    },
+    {
+     "c": "ISO-8859-7",
+     "a": [
+      "greek iso"
+     ],
+     "s": 0.0006,
+     "en": "ISO-8859-7"
+    },
+    {
+     "c": "ISO-8859-9",
+     "a": [
+      "latin-5",
+      "latin5"
+     ],
+     "s": 0.001,
+     "en": "ISO-8859-9"
+    },
+    {
+     "c": "Windows-1254",
+     "a": [
+      "cp1254",
+      "win1254"
+     ],
+     "s": 0.0008,
+     "en": "Windows-1254"
+    },
+    {
+     "c": "Windows-1256",
+     "a": [
+      "cp1256",
+      "win1256"
+     ],
+     "s": 0.0008,
+     "en": "Windows-1256"
+    },
+    {
+     "c": "ArmSCII",
+     "a": [
+      "armscii-8"
+     ],
+     "s": 0.0003,
+     "en": "ArmSCII"
+    },
+    {
+     "c": "Windows-1253",
+     "a": [
+      "cp1253",
+      "win1253"
+     ],
+     "s": 0.0005,
+     "en": "Windows-1253"
+    },
+    {
+     "c": "Windows-1257",
+     "a": [
+      "cp1257",
+      "win1257",
+      "cp 1257"
+     ],
+     "s": 0.0005,
+     "en": "Windows-1257"
+    },
+    {
+     "c": "CP855",
+     "a": [
+      "ibm855",
+      "cp 855"
+     ],
+     "s": 0.0006,
+     "en": "CP855"
+    },
+    {
+     "c": "CP737",
+     "a": [
+      "ibm737",
+      "cp 737"
+     ],
+     "s": 0.0003,
+     "en": "CP737"
+    }
+   ],
+   "reject": [
+    "unicode",
+    "base64",
+    "hex",
+    "морзе",
+    "url encoding",
+    "html entities",
+    "кириллица",
+    "morse",
+    "cyrillic"
+   ],
+   "golden": {
+    "c": "PETSCII",
+    "why": "кодировку PETSCII применяли компьютеры Commodore начиная с PET в 1977 году, и её в основном разработали Леонард Трамиэл и Чак Педдл"
+   },
+   "judgeHint": "Засчитывать кодировки символов и кодовые страницы: UTF-8, ASCII, Windows-1251, КОИ-8, ISO-8859-x, CP866, UTF-16, EBCDIC, восточные (Shift JIS, GBK, Big5) и исторические (Baudot, PETSCII). Написание с дефисом, пробелом или без (UTF-8, utf8) считается одним ответом. Юникод как набор символов, Base64, шестнадцатеричная запись и азбука Морзе не засчитываются. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "unicode": "Юникод это стандарт набора символов, а не кодировка; нужна конкретная кодировка (UTF-8, UTF-16)",
+    "base64": "Base64 это способ представить двоичные данные текстом, а не кодировка символов",
+    "hex": "шестнадцатеричная запись это система счисления, а не кодировка символов",
+    "морзе": "азбука Морзе это не кодировка компьютерных символов",
+    "url encoding": "процентное кодирование URL это не кодировка символов",
+    "html entities": "HTML-сущности это не кодировка символов",
+    "кириллица": "это алфавит, а не кодировка"
+   },
+   "en": {
+    "text": "Name a character encoding",
+    "note": "Like UTF-8 or KOI8-R",
+    "hint": "Count character encodings and code pages: UTF-8, ASCII, Windows-1251, KOI8, ISO-8859-x, CP866, UTF-16, EBCDIC, East Asian (Shift JIS, GBK, Big5) and historic ones (Baudot, PETSCII). With a hyphen, a space or neither (UTF-8, utf8) it is one answer. Unicode as a character set, Base64, hexadecimal and Morse code do not count. Russian and English names count the same.",
+    "golden": "PETSCII was used by Commodore computers starting with the PET in 1977, and was designed largely by Leonard Tramiel and Chuck Peddle",
+    "rejectWhy": {
+     "unicode": "Unicode is a character set standard, not an encoding; name a specific encoding (UTF-8, UTF-16)",
+     "base64": "Base64 turns binary data into text, it is not a character encoding",
+     "hex": "hexadecimal is a number notation, not a character encoding",
+     "morse": "Morse code is not a computer character encoding",
+     "url encoding": "percent encoding of URLs is not a character encoding",
+     "html entities": "HTML entities are not a character encoding",
+     "cyrillic": "an alphabet, not an encoding"
+    }
+   }
+  },
+  {
+   "id": "i27r3",
+   "text": "Назовите термин из обучения с подкреплением",
+   "note": "Как награда или Q-learning",
+   "strip": [
+    "термин",
+    "обучение с подкреплением",
+    "rl",
+    "term",
+    "reinforcement learning",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Reward",
+     "a": [
+      "награда",
+      "вознаграждение",
+      "reward function",
+      "функция награды",
+      "функция вознаграждения"
+     ],
+     "s": 0.23,
+     "en": "Reward"
+    },
+    {
+     "c": "Q-learning",
+     "a": [
+      "ку-обучение",
+      "q-обучение",
+      "q-learning algorithm"
+     ],
+     "s": 0.124,
+     "en": "Q-learning"
+    },
+    {
+     "c": "Policy",
+     "a": [
+      "политика",
+      "стратегия",
+      "policy function",
+      "policiy",
+      "policyy"
+     ],
+     "s": 0.0708,
+     "en": "Policy"
+    },
+    {
+     "c": "Agent",
+     "a": [
+      "агент"
+     ],
+     "s": 0.0619,
+     "en": "Agent"
+    },
+    {
+     "c": "Environment",
+     "a": [
+      "среда",
+      "окружение",
+      "env"
+     ],
+     "s": 0.0531,
+     "en": "Environment"
+    },
+    {
+     "c": "State",
+     "a": [
+      "состояние",
+      "state space",
+      "пространство состояний"
+     ],
+     "s": 0.0487,
+     "en": "State"
+    },
+    {
+     "c": "Action",
+     "a": [
+      "действие",
+      "action space",
+      "пространство действий"
+     ],
+     "s": 0.0442,
+     "en": "Action"
+    },
+    {
+     "c": "Markov decision process",
+     "a": [
+      "mdp",
+      "марковский процесс принятия решений",
+      "мдп",
+      "марковский процесс"
+     ],
+     "s": 0.0354,
+     "en": "Markov decision process"
+    },
+    {
+     "c": "Value function",
+     "a": [
+      "функция ценности",
+      "функция значения",
+      "v function"
+     ],
+     "s": 0.0265,
+     "en": "Value function"
+    },
+    {
+     "c": "Exploration",
+     "a": [
+      "исследование",
+      "эксплорейшн"
+     ],
+     "s": 0.0177,
+     "en": "Exploration"
+    },
+    {
+     "c": "Exploitation",
+     "a": [
+      "эксплуатация",
+      "эксплуатейшн"
+     ],
+     "s": 0.0133,
+     "en": "Exploitation"
+    },
+    {
+     "c": "Epsilon-greedy",
+     "a": [
+      "эпсилон жадная",
+      "эпсилон-жадная стратегия",
+      "e-greedy",
+      "ε-greedy",
+      "epsilon-greediy",
+      "epsilon-greedyy"
+     ],
+     "s": 0.0177,
+     "en": "Epsilon-greedy"
+    },
+    {
+     "c": "Bellman equation",
+     "a": [
+      "уравнение беллмана",
+      "беллман",
+      "bellman",
+      "bellman optimality"
+     ],
+     "s": 0.0177,
+     "en": "Bellman equation"
+    },
+    {
+     "c": "Discount factor",
+     "a": [
+      "коэффициент дисконтирования",
+      "гамма",
+      "дисконтирование",
+      "discount",
+      "gamma"
+     ],
+     "s": 0.0133,
+     "en": "Discount factor"
+    },
+    {
+     "c": "DQN",
+     "a": [
+      "deep q network",
+      "дкн",
+      "deep q learning"
+     ],
+     "s": 0.0177,
+     "en": "DQN"
+    },
+    {
+     "c": "Policy gradient",
+     "a": [
+      "градиент политики",
+      "policy gradients",
+      "reinforce",
+      "policiy gradient",
+      "policyy gradient"
+     ],
+     "s": 0.0133,
+     "en": "Policy gradient"
+    },
+    {
+     "c": "PPO",
+     "a": [
+      "proximal policy optimization",
+      "ппо"
+     ],
+     "s": 0.0133,
+     "en": "PPO"
+    },
+    {
+     "c": "Actor-critic",
+     "a": [
+      "актор критик"
+     ],
+     "s": 0.00885,
+     "en": "Actor-critic"
+    },
+    {
+     "c": "Episode",
+     "a": [
+      "эпизод"
+     ],
+     "s": 0.00885,
+     "en": "Episode"
+    },
+    {
+     "c": "Multi-armed bandit",
+     "a": [
+      "многорукий бандит",
+      "бандит",
+      "bandit",
+      "k-armed bandit"
+     ],
+     "s": 0.00708,
+     "en": "Multi-armed bandit"
+    },
+    {
+     "c": "Temporal difference",
+     "a": [
+      "td",
+      "td learning",
+      "td-обучение",
+      "временные разности"
+     ],
+     "s": 0.00531,
+     "en": "Temporal difference"
+    },
+    {
+     "c": "Experience replay",
+     "a": [
+      "replay buffer",
+      "буфер воспроизведения",
+      "повтор опыта",
+      "буфер опыта",
+      "replay memory"
+     ],
+     "s": 0.00442,
+     "en": "Experience replay"
+    },
+    {
+     "c": "Value iteration",
+     "a": [
+      "итерация по значениям",
+      "итерации ценности",
+      "итерация ценности"
+     ],
+     "s": 0.00442,
+     "en": "Value iteration"
+    },
+    {
+     "c": "Return",
+     "a": [
+      "возврат",
+      "отдача",
+      "суммарная награда",
+      "cumulative reward"
+     ],
+     "s": 0.00442,
+     "en": "Return"
+    },
+    {
+     "c": "Policy iteration",
+     "a": [
+      "итерация по политикам",
+      "итерации политики",
+      "итерация политики",
+      "policiy iteration",
+      "policyy iteration"
+     ],
+     "s": 0.00354,
+     "en": "Policy iteration"
+    },
+    {
+     "c": "Model-free",
+     "a": [
+      "безмодельное обучение",
+      "безмодельный"
+     ],
+     "s": 0.00354,
+     "en": "Model-free"
+    },
+    {
+     "c": "RLHF",
+     "a": [
+      "обучение с подкреплением от человеческой обратной связи",
+      "рлхф"
+     ],
+     "s": 0.00354,
+     "en": "RLHF"
+    },
+    {
+     "c": "Q-table",
+     "a": [
+      "ку-таблица",
+      "q-таблица",
+      "таблица q"
+     ],
+     "s": 0.00354,
+     "en": "Q-table"
+    },
+    {
+     "c": "Trajectory",
+     "a": [
+      "траектория",
+      "rollout",
+      "trajectoriy",
+      "trajectoryy"
+     ],
+     "s": 0.00354,
+     "en": "Trajectory"
+    },
+    {
+     "c": "A3C",
+     "a": [
+      "asynchronous advantage actor critic",
+      "а3с"
+     ],
+     "s": 0.00354,
+     "en": "A3C"
+    },
+    {
+     "c": "A2C",
+     "a": [
+      "advantage actor critic"
+     ],
+     "s": 0.00354,
+     "en": "A2C"
+    },
+    {
+     "c": "Monte Carlo",
+     "a": [
+      "монте карло",
+      "monte carlo methods",
+      "monte carlo control"
+     ],
+     "s": 0.00354,
+     "en": "Monte Carlo"
+    },
+    {
+     "c": "Model-based",
+     "a": [
+      "модельное обучение",
+      "основанное на модели"
+     ],
+     "s": 0.00265,
+     "en": "Model-based"
+    },
+    {
+     "c": "Markov property",
+     "a": [
+      "марковское свойство",
+      "марковость",
+      "markov propertiy",
+      "markov propertyy"
+     ],
+     "s": 0.00265,
+     "en": "Markov property"
+    },
+    {
+     "c": "On-policy",
+     "a": [
+      "внутриполитический",
+      "on-policiy",
+      "on-policyy"
+     ],
+     "s": 0.00265,
+     "en": "On-policy"
+    },
+    {
+     "c": "Off-policy",
+     "a": [
+      "внеполитический",
+      "off-policiy",
+      "off-policyy"
+     ],
+     "s": 0.00265,
+     "en": "Off-policy"
+    },
+    {
+     "c": "Imitation learning",
+     "a": [
+      "имитационное обучение",
+      "имитация",
+      "behavioral cloning",
+      "behaviour cloning",
+      "клонирование поведения"
+     ],
+     "s": 0.00265,
+     "en": "Imitation learning"
+    },
+    {
+     "c": "Advantage",
+     "a": [
+      "преимущество",
+      "advantage function",
+      "функция преимущества"
+     ],
+     "s": 0.00265,
+     "en": "Advantage"
+    },
+    {
+     "c": "SARSA",
+     "a": [
+      "сарса",
+      "sarsa алгоритм",
+      "sarsa algorithm"
+     ],
+     "s": 0.00177,
+     "en": "SARSA"
+    },
+    {
+     "c": "Inverse reinforcement learning",
+     "a": [
+      "обратное обучение с подкреплением",
+      "irl",
+      "inverse rl",
+      "inverse reinforcement"
+     ],
+     "s": 0.00177,
+     "en": "Inverse reinforcement learning"
+    },
+    {
+     "c": "Reward shaping",
+     "a": [
+      "формирование награды",
+      "шейпинг награды"
+     ],
+     "s": 0.00177,
+     "en": "Reward shaping"
+    },
+    {
+     "c": "Stochastic policy",
+     "a": [
+      "стохастическая политика",
+      "stochastic policiy",
+      "stochastic policyy"
+     ],
+     "s": 0.00177,
+     "en": "Stochastic policy"
+    },
+    {
+     "c": "TRPO",
+     "a": [
+      "trust region policy optimization",
+      "трпо"
+     ],
+     "s": 0.00177,
+     "en": "TRPO"
+    },
+    {
+     "c": "DDPG",
+     "a": [
+      "deep deterministic policy gradient",
+      "ддпг"
+     ],
+     "s": 0.00177,
+     "en": "DDPG"
+    },
+    {
+     "c": "SAC",
+     "a": [
+      "soft actor critic",
+      "сак"
+     ],
+     "s": 0.00177,
+     "en": "SAC"
+    },
+    {
+     "c": "Curiosity",
+     "a": [
+      "любопытство",
+      "intrinsic motivation",
+      "внутренняя мотивация",
+      "curiosity-driven",
+      "curiositiy",
+      "curiosityy"
+     ],
+     "s": 0.00106,
+     "en": "Curiosity"
+    },
+    {
+     "c": "UCB",
+     "a": [
+      "upper confidence bound",
+      "ucb1",
+      "верхняя доверительная граница"
+     ],
+     "s": 0.00106,
+     "en": "UCB"
+    },
+    {
+     "c": "Thompson sampling",
+     "a": [
+      "сэмплирование томпсона",
+      "выборка томпсона"
+     ],
+     "s": 0.00106,
+     "en": "Thompson sampling"
+    },
+    {
+     "c": "Deterministic policy",
+     "a": [
+      "детерминированная политика",
+      "deterministic policiy",
+      "deterministic policyy"
+     ],
+     "s": 0.00106,
+     "en": "Deterministic policy"
+    },
+    {
+     "c": "Bootstrapping",
+     "a": [
+      "бутстрэппинг",
+      "бутстрап",
+      "bootstrap"
+     ],
+     "s": 0.00133,
+     "en": "Bootstrapping"
+    },
+    {
+     "c": "Terminal state",
+     "a": [
+      "терминальное состояние",
+      "конечное состояние"
+     ],
+     "s": 0.000885,
+     "en": "Terminal state"
+    },
+    {
+     "c": "TD3",
+     "a": [
+      "twin delayed ddpg",
+      "twin delayed deep deterministic"
+     ],
+     "s": 0.000885,
+     "en": "TD3"
+    },
+    {
+     "c": "Rainbow",
+     "a": [
+      "rainbow dqn"
+     ],
+     "s": 0.000708,
+     "en": "Rainbow"
+    },
+    {
+     "c": "Dueling DQN",
+     "a": [
+      "dueling network",
+      "dueling dqn network"
+     ],
+     "s": 0.000708,
+     "en": "Dueling DQN"
+    },
+    {
+     "c": "Double Q-learning",
+     "a": [
+      "double dqn",
+      "ddqn"
+     ],
+     "s": 0.000708,
+     "en": "Double Q-learning"
+    },
+    {
+     "c": "Eligibility trace",
+     "a": [
+      "следы приемлемости",
+      "eligibility traces",
+      "td lambda",
+      "eligibilitiy trace",
+      "eligibilityy trace"
+     ],
+     "s": 0.000708,
+     "en": "Eligibility trace"
+    },
+    {
+     "c": "Hindsight experience replay",
+     "a": [
+      "her",
+      "ретроспективный повтор опыта"
+     ],
+     "s": 0.000442,
+     "en": "Hindsight experience replay"
+    },
+    {
+     "c": "Entropy regularization",
+     "a": [
+      "энтропийная регуляризация",
+      "entropy bonus",
+      "entropiy regularization",
+      "entropyy regularization"
+     ],
+     "s": 0.000531,
+     "en": "Entropy regularization"
+    },
+    {
+     "c": "Generalized advantage estimation",
+     "a": [
+      "gae",
+      "обобщённая оценка преимущества"
+     ],
+     "s": 0.000531,
+     "en": "Generalized advantage estimation"
+    }
+   ],
+   "reject": [
+    "нейронная сеть",
+    "градиентный спуск",
+    "supervised learning",
+    "openai gym",
+    "alphago",
+    "neural network",
+    "gradient descent",
+    "обучение с учителем"
+   ],
+   "golden": {
+    "c": "SARSA",
+    "why": "название SARSA предложил Рич Саттон, и в первой публикации оно было лишь упомянуто в сноске; алгоритм обновляет оценку по цепочке состояние, действие, награда, состояние, действие"
+   },
+   "judgeHint": "Засчитывать термины, понятия и алгоритмы обучения с подкреплением: награда, политика, агент, среда, состояние, Q-learning, DQN, PPO, SARSA, функции ценности и другие. Одно понятие под разными названиями (Replay buffer и Experience replay) считается одним ответом. Общие понятия машинного обучения (нейронная сеть, градиентный спуск), другие виды обучения и конкретные системы (AlphaGo) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "нейронная сеть": "нужен термин именно обучения с подкреплением",
+    "градиентный спуск": "это общий метод оптимизации, а не термин обучения с подкреплением",
+    "supervised learning": "это другой вид машинного обучения",
+    "openai gym": "это библиотека, а не термин",
+    "alphago": "это конкретная система, а не термин"
+   },
+   "en": {
+    "text": "Name a term from reinforcement learning",
+    "note": "Like reward or Q-learning",
+    "hint": "Count terms, concepts and algorithms of reinforcement learning: reward, policy, agent, environment, state, Q-learning, DQN, PPO, SARSA, value functions and others. One concept under several names (Replay buffer and Experience replay) is one answer. General machine learning notions (neural network, gradient descent), other kinds of learning and particular systems (AlphaGo) do not count. Russian and English names count the same.",
+    "golden": "the name SARSA, proposed by Rich Sutton, was only mentioned as a footnote in the original paper; the algorithm updates its estimate along the chain state, action, reward, state, action",
+    "rejectWhy": {
+     "neural network": "a term of reinforcement learning is needed",
+     "gradient descent": "a general optimization method, not an RL term",
+     "обучение с учителем": "a different kind of machine learning",
+     "openai gym": "a library, not a term",
+     "alphago": "a particular system, not a term"
+    }
+   }
+  },
+  {
+   "id": "i27r4",
+   "text": "Назовите язык запросов",
+   "note": "Для любой базы или инструмента данных, как SQL или GraphQL; диалекты тоже",
+   "strip": [
+    "язык",
+    "язык запросов",
+    "запросы",
+    "language",
+    "query language",
+    "queries",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "SQL",
+     "a": [
+      "эскюэль",
+      "сиквел",
+      "эс-кью-эль",
+      "структурированный язык запросов",
+      "sql язык",
+      "sequel",
+      "structured query language"
+     ],
+     "s": 0.42,
+     "en": "SQL"
+    },
+    {
+     "c": "GraphQL",
+     "a": [
+      "графкуэль",
+      "графql",
+      "граф кью эль",
+      "graph ql"
+     ],
+     "s": 0.1,
+     "en": "GraphQL"
+    },
+    {
+     "c": "T-SQL",
+     "a": [
+      "tsql",
+      "transact-sql",
+      "т-sql",
+      "тсиквел"
+     ],
+     "s": 0.02,
+     "en": "T-SQL"
+    },
+    {
+     "c": "LINQ",
+     "a": [
+      "линк",
+      "language integrated query"
+     ],
+     "s": 0.02,
+     "en": "LINQ"
+    },
+    {
+     "c": "XPath",
+     "a": [
+      "икс-пас",
+      "xpath запрос"
+     ],
+     "s": 0.02,
+     "en": "XPath"
+    },
+    {
+     "c": "Cypher",
+     "a": [
+      "сайфер",
+      "opencypher",
+      "open cypher",
+      "cypher query language"
+     ],
+     "s": 0.02,
+     "en": "Cypher"
+    },
+    {
+     "c": "SPARQL",
+     "a": [
+      "спаркл"
+     ],
+     "s": 0.02,
+     "en": "SPARQL"
+    },
+    {
+     "c": "KQL",
+     "a": [
+      "kusto",
+      "kusto query language",
+      "kibana query language",
+      "квл"
+     ],
+     "s": 0.012,
+     "en": "KQL"
+    },
+    {
+     "c": "PromQL",
+     "a": [
+      "промкл",
+      "prometheus query language",
+      "prom ql"
+     ],
+     "s": 0.01,
+     "en": "PromQL"
+    },
+    {
+     "c": "MongoDB Query Language",
+     "a": [
+      "mql",
+      "mongodb query",
+      "mongo query",
+      "запросы mongodb",
+      "mongodb",
+      "mongo",
+      "mongodb queriy language",
+      "mongodb queryy language"
+     ],
+     "s": 0.01,
+     "en": "MongoDB Query Language"
+    },
+    {
+     "c": "PL/SQL",
+     "a": [
+      "пл/sql",
+      "пл эскюэль",
+      "pl sql",
+      "plsql"
+     ],
+     "s": 0.01,
+     "en": "PL/SQL"
+    },
+    {
+     "c": "XQuery",
+     "a": [
+      "иксквери",
+      "x query",
+      "xqueriy",
+      "xqueryy"
+     ],
+     "s": 0.01,
+     "en": "XQuery"
+    },
+    {
+     "c": "HiveQL",
+     "a": [
+      "hql hive",
+      "hive ql",
+      "hive",
+      "hive sql"
+     ],
+     "s": 0.008,
+     "en": "HiveQL"
+    },
+    {
+     "c": "CQL",
+     "a": [
+      "cassandra query language",
+      "cql cassandra",
+      "cassandra"
+     ],
+     "s": 0.008,
+     "en": "CQL"
+    },
+    {
+     "c": "HQL",
+     "a": [
+      "hibernate query language",
+      "хкл"
+     ],
+     "s": 0.008,
+     "en": "HQL"
+    },
+    {
+     "c": "Gremlin",
+     "a": [
+      "гремлин",
+      "tinkerpop",
+      "apache tinkerpop"
+     ],
+     "s": 0.006,
+     "en": "Gremlin"
+    },
+    {
+     "c": "Elasticsearch Query DSL",
+     "a": [
+      "query dsl",
+      "elasticsearch dsl",
+      "elastic dsl",
+      "es dsl",
+      "elasticsearch",
+      "elastic",
+      "elasticsearch queriy dsl",
+      "elasticsearch queryy dsl"
+     ],
+     "s": 0.006,
+     "en": "Elasticsearch Query DSL"
+    },
+    {
+     "c": "jq",
+     "a": [
+      "джейкью",
+      "jq query"
+     ],
+     "s": 0.006,
+     "en": "jq"
+    },
+    {
+     "c": "JPQL",
+     "a": [
+      "java persistence query language",
+      "jpa ql"
+     ],
+     "s": 0.005,
+     "en": "JPQL"
+    },
+    {
+     "c": "DAX",
+     "a": [
+      "дакс",
+      "data analysis expressions"
+     ],
+     "s": 0.005,
+     "en": "DAX"
+    },
+    {
+     "c": "Spark SQL",
+     "a": [
+      "sparksql",
+      "спарк sql",
+      "спарк эскюэль"
+     ],
+     "s": 0.004,
+     "en": "Spark SQL"
+    },
+    {
+     "c": "MDX",
+     "a": [
+      "multidimensional expressions",
+      "мдх"
+     ],
+     "s": 0.004,
+     "en": "MDX"
+    },
+    {
+     "c": "JSONPath",
+     "a": [
+      "json path",
+      "jsonpath запрос"
+     ],
+     "s": 0.004,
+     "en": "JSONPath"
+    },
+    {
+     "c": "OData",
+     "a": [
+      "odata query",
+      "о-дата"
+     ],
+     "s": 0.004,
+     "en": "OData"
+    },
+    {
+     "c": "JQL",
+     "a": [
+      "jira query language",
+      "jql jira",
+      "джейкьюэл"
+     ],
+     "s": 0.004,
+     "en": "JQL"
+    },
+    {
+     "c": "PL/pgSQL",
+     "a": [
+      "pl pgsql",
+      "pl/pg sql",
+      "plpgsql"
+     ],
+     "s": 0.003,
+     "en": "PL/pgSQL"
+    },
+    {
+     "c": "SPL",
+     "a": [
+      "search processing language",
+      "splunk spl",
+      "splunk"
+     ],
+     "s": 0.003,
+     "en": "SPL"
+    },
+    {
+     "c": "Datalog",
+     "a": [
+      "датолог"
+     ],
+     "s": 0.003,
+     "en": "Datalog"
+    },
+    {
+     "c": "Lucene query syntax",
+     "a": [
+      "lucene",
+      "lucene query",
+      "lucene syntax",
+      "apache lucene",
+      "solr query",
+      "lucene queriy syntax",
+      "lucene queryy syntax"
+     ],
+     "s": 0.003,
+     "en": "Lucene query syntax"
+    },
+    {
+     "c": "SOQL",
+     "a": [
+      "salesforce object query language",
+      "soql salesforce"
+     ],
+     "s": 0.002,
+     "en": "SOQL"
+    },
+    {
+     "c": "GQL",
+     "a": [
+      "graph query language",
+      "gql standard"
+     ],
+     "s": 0.002,
+     "en": "GQL"
+    },
+    {
+     "c": "AQL",
+     "a": [
+      "arangodb query language",
+      "arangodb aql",
+      "arango query language"
+     ],
+     "s": 0.002,
+     "en": "AQL"
+    },
+    {
+     "c": "Flux",
+     "a": [
+      "influx flux",
+      "influxdb flux",
+      "flux query"
+     ],
+     "s": 0.002,
+     "en": "Flux"
+    },
+    {
+     "c": "InfluxQL",
+     "a": [
+      "influx ql",
+      "influx query language"
+     ],
+     "s": 0.002,
+     "en": "InfluxQL"
+    },
+    {
+     "c": "LogQL",
+     "a": [
+      "loki ql",
+      "loki query language",
+      "loki logql"
+     ],
+     "s": 0.002,
+     "en": "LogQL"
+    },
+    {
+     "c": "Query by Example",
+     "a": [
+      "qbe",
+      "запрос по образцу",
+      "запросы по образцу",
+      "queriy biy example",
+      "queryy byy example"
+     ],
+     "s": 0.0012,
+     "en": "Query by Example"
+    },
+    {
+     "c": "N1QL",
+     "a": [
+      "sqlpp",
+      "couchbase n1ql"
+     ],
+     "s": 0.0012,
+     "en": "N1QL"
+    },
+    {
+     "c": "ReQL",
+     "a": [
+      "rql",
+      "rethinkdb query language",
+      "rethinkdb"
+     ],
+     "s": 0.0012,
+     "en": "ReQL"
+    },
+    {
+     "c": "Presto SQL",
+     "a": [
+      "trino sql",
+      "presto",
+      "trino"
+     ],
+     "s": 0.0012,
+     "en": "Presto SQL"
+    },
+    {
+     "c": "PartiQL",
+     "a": [
+      "partiql dynamodb",
+      "partiql aws"
+     ],
+     "s": 0.001,
+     "en": "PartiQL"
+    },
+    {
+     "c": "BigQuery SQL",
+     "a": [
+      "bigquery",
+      "googlesql",
+      "google sql",
+      "bigqueriy sql",
+      "bigqueryy sql"
+     ],
+     "s": 0.001,
+     "en": "BigQuery SQL"
+    },
+    {
+     "c": "OQL",
+     "a": [
+      "object query language",
+      "odmg oql"
+     ],
+     "s": 0.001,
+     "en": "OQL"
+    },
+    {
+     "c": "GROQ",
+     "a": [
+      "sanity groq",
+      "groq sanity"
+     ],
+     "s": 0.0008,
+     "en": "GROQ"
+    },
+    {
+     "c": "QUEL",
+     "a": [
+      "кваел",
+      "ingres quel"
+     ],
+     "s": 0.0006,
+     "en": "QUEL"
+    },
+    {
+     "c": "SOSL",
+     "a": [
+      "salesforce object search language"
+     ],
+     "s": 0.0006,
+     "en": "SOSL"
+    },
+    {
+     "c": "FQL",
+     "a": [
+      "facebook query language",
+      "fql facebook"
+     ],
+     "s": 0.0006,
+     "en": "FQL"
+    },
+    {
+     "c": "YQL",
+     "a": [
+      "yahoo query language",
+      "yql yahoo"
+     ],
+     "s": 0.0006,
+     "en": "YQL"
+    },
+    {
+     "c": "DQL",
+     "a": [
+      "dgraph query language",
+      "dgraph dql"
+     ],
+     "s": 0.0005,
+     "en": "DQL"
+    },
+    {
+     "c": "EdgeQL",
+     "a": [
+      "edge ql",
+      "edgedb query language"
+     ],
+     "s": 0.0005,
+     "en": "EdgeQL"
+    },
+    {
+     "c": "CAML",
+     "a": [
+      "collaborative application markup language",
+      "caml query"
+     ],
+     "s": 0.0004,
+     "en": "CAML"
+    },
+    {
+     "c": "PRQL",
+     "a": [
+      "pipelined relational query language"
+     ],
+     "s": 0.0004,
+     "en": "PRQL"
+    }
+   ],
+   "reject": [
+    "python",
+    "json",
+    "nosql",
+    "orm",
+    "mysql",
+    "postgresql",
+    "regex"
+   ],
+   "golden": {
+    "c": "Query by Example",
+    "why": "язык Query by Example (QBE) разработал Моше Злуф в IBM Research в середине 1970-х, параллельно с SQL"
+   },
+   "judgeHint": "Засчитывать языки запросов к базам и инструментам данных: SQL и его диалекты (T-SQL, PL/SQL), GraphQL, SPARQL, Cypher, XPath, MongoDB Query Language, PromQL, KQL, LINQ и редкие (QBE, QUEL, N1QL). KQL засчитывается и как Kusto, и как Kibana Query Language. Языки программирования общего назначения, форматы (JSON), СУБД (MySQL) и ORM не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "python": "это язык программирования общего назначения, а не язык запросов",
+    "json": "это формат данных, а не язык запросов",
+    "nosql": "это класс баз данных, а не язык запросов",
+    "orm": "это подход к работе с данными, а не язык запросов",
+    "mysql": "это СУБД, а не язык запросов (язык называется SQL)",
+    "postgresql": "это СУБД, а не язык запросов (язык называется SQL)",
+    "regex": "регулярные выражения это язык шаблонов, а не язык запросов к данным"
+   },
+   "en": {
+    "text": "Name a query language",
+    "note": "For any database or data tool, like SQL or GraphQL; dialects count",
+    "hint": "Count query languages for databases and data tools: SQL and its dialects (T-SQL, PL/SQL), GraphQL, SPARQL, Cypher, XPath, MongoDB Query Language, PromQL, KQL, LINQ and rare ones (QBE, QUEL, N1QL). KQL counts both as Kusto and as Kibana Query Language. General-purpose programming languages, formats (JSON), database systems (MySQL) and ORMs do not count. Russian and English names count the same.",
+    "golden": "Query by Example (QBE) was developed by Moshe Zloof at IBM Research in the mid-1970s, in parallel to SQL",
+    "rejectWhy": {
+     "python": "a general-purpose programming language, not a query language",
+     "json": "a data format, not a query language",
+     "nosql": "a class of databases, not a query language",
+     "orm": "an approach to data access, not a query language",
+     "mysql": "a database system, not a query language (the language is SQL)",
+     "postgresql": "a database system, not a query language (the language is SQL)",
+     "regex": "regular expressions are a pattern language, not a data query language"
+    }
+   }
+  },
+  {
+   "id": "i27r5",
+   "text": "Назовите систему управления проектами или таск-трекер",
+   "note": "Как Jira или Trello",
+   "strip": [
+    "система",
+    "трекер",
+    "таск трекер",
+    "сервис",
+    "программа",
+    "system",
+    "tracker",
+    "task tracker",
+    "service",
+    "app",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Jira",
+     "a": [
+      "джира",
+      "atlassian jira",
+      "жира",
+      "jira software"
+     ],
+     "s": 0.35,
+     "en": "Jira"
+    },
+    {
+     "c": "Trello",
+     "a": [
+      "трелло",
+      "трелло доска"
+     ],
+     "s": 0.194,
+     "en": "Trello"
+    },
+    {
+     "c": "Asana",
+     "a": [
+      "асана",
+      "асана менеджер"
+     ],
+     "s": 0.0583,
+     "en": "Asana"
+    },
+    {
+     "c": "Notion",
+     "a": [
+      "ноушн",
+      "нотион"
+     ],
+     "s": 0.0292,
+     "en": "Notion"
+    },
+    {
+     "c": "ClickUp",
+     "a": [
+      "кликап",
+      "click up",
+      "клик ап"
+     ],
+     "s": 0.0292,
+     "en": "ClickUp"
+    },
+    {
+     "c": "Monday.com",
+     "a": [
+      "monday",
+      "мандей",
+      "monday com"
+     ],
+     "s": 0.0292,
+     "en": "Monday.com"
+    },
+    {
+     "c": "Redmine",
+     "a": [
+      "редмайн",
+      "редмин"
+     ],
+     "s": 0.0243,
+     "en": "Redmine"
+    },
+    {
+     "c": "YouTrack",
+     "a": [
+      "ютрек",
+      "ютрэк",
+      "jetbrains youtrack",
+      "you track",
+      "eutrack"
+     ],
+     "s": 0.0194,
+     "en": "YouTrack"
+    },
+    {
+     "c": "Azure DevOps",
+     "a": [
+      "azure boards",
+      "ado",
+      "tfs",
+      "team foundation server"
+     ],
+     "s": 0.0194,
+     "en": "Azure DevOps"
+    },
+    {
+     "c": "Microsoft Project",
+     "a": [
+      "ms project",
+      "майкрософт проджект",
+      "мс проджект"
+     ],
+     "s": 0.0194,
+     "en": "Microsoft Project"
+    },
+    {
+     "c": "GitHub Projects",
+     "a": [
+      "github issues",
+      "гитхаб проекты",
+      "github project",
+      "github"
+     ],
+     "s": 0.0146,
+     "en": "GitHub Projects"
+    },
+    {
+     "c": "Linear",
+     "a": [
+      "линеар",
+      "linear app"
+     ],
+     "s": 0.0146,
+     "en": "Linear"
+    },
+    {
+     "c": "Basecamp",
+     "a": [
+      "бейскамп",
+      "базекамп"
+     ],
+     "s": 0.0117,
+     "en": "Basecamp"
+    },
+    {
+     "c": "Bitrix24",
+     "a": [
+      "битрикс24",
+      "битрикс",
+      "bitrix",
+      "битрикс 24",
+      "bitrix 24"
+     ],
+     "s": 0.0117,
+     "en": "Bitrix24"
+    },
+    {
+     "c": "GitLab Issues",
+     "a": [
+      "gitlab",
+      "гитлаб",
+      "gitlab boards"
+     ],
+     "s": 0.00972,
+     "en": "GitLab Issues"
+    },
+    {
+     "c": "Wrike",
+     "a": [
+      "райк",
+      "врайк"
+     ],
+     "s": 0.00778,
+     "en": "Wrike"
+    },
+    {
+     "c": "Todoist",
+     "a": [
+      "тудуист",
+      "тудист"
+     ],
+     "s": 0.00778,
+     "en": "Todoist"
+    },
+    {
+     "c": "Bugzilla",
+     "a": [
+      "багзилла"
+     ],
+     "s": 0.00778,
+     "en": "Bugzilla"
+    },
+    {
+     "c": "Microsoft Planner",
+     "a": [
+      "planner",
+      "ms planner",
+      "планнер"
+     ],
+     "s": 0.00583,
+     "en": "Microsoft Planner"
+    },
+    {
+     "c": "Smartsheet",
+     "a": [
+      "смартшит"
+     ],
+     "s": 0.00486,
+     "en": "Smartsheet"
+    },
+    {
+     "c": "Airtable",
+     "a": [
+      "эйртейбл"
+     ],
+     "s": 0.00486,
+     "en": "Airtable"
+    },
+    {
+     "c": "Zoho Projects",
+     "a": [
+      "zoho",
+      "зохо",
+      "zoho project"
+     ],
+     "s": 0.00486,
+     "en": "Zoho Projects"
+    },
+    {
+     "c": "Megaplan",
+     "a": [
+      "мегаплан"
+     ],
+     "s": 0.00389,
+     "en": "Megaplan"
+    },
+    {
+     "c": "Pivotal Tracker",
+     "a": [
+      "pivotal",
+      "пивотал",
+      "pivotaltracker"
+     ],
+     "s": 0.00389,
+     "en": "Pivotal Tracker"
+    },
+    {
+     "c": "Yandex Tracker",
+     "a": [
+      "яндекс трекер",
+      "yandex.tracker",
+      "яндекс.трекер",
+      "трекер яндекса",
+      "iandex tracker"
+     ],
+     "s": 0.00389,
+     "en": "Yandex Tracker"
+    },
+    {
+     "c": "Teamwork",
+     "a": [
+      "тимворк",
+      "teamwork.com",
+      "teamwork projects"
+     ],
+     "s": 0.00389,
+     "en": "Teamwork"
+    },
+    {
+     "c": "Mantis",
+     "a": [
+      "mantisbt",
+      "мантис",
+      "mantis bug tracker"
+     ],
+     "s": 0.00389,
+     "en": "Mantis"
+    },
+    {
+     "c": "Taiga",
+     "a": [
+      "тайга",
+      "taiga.io"
+     ],
+     "s": 0.00389,
+     "en": "Taiga"
+    },
+    {
+     "c": "OpenProject",
+     "a": [
+      "open project",
+      "опенпроджект"
+     ],
+     "s": 0.00389,
+     "en": "OpenProject"
+    },
+    {
+     "c": "Shortcut",
+     "a": [
+      "clubhouse",
+      "shortcut clubhouse",
+      "шорткат"
+     ],
+     "s": 0.00292,
+     "en": "Shortcut"
+    },
+    {
+     "c": "Kanboard",
+     "a": [
+      "канборд"
+     ],
+     "s": 0.00292,
+     "en": "Kanboard"
+    },
+    {
+     "c": "Pyrus",
+     "a": [
+      "пайрус",
+      "пирус"
+     ],
+     "s": 0.00194,
+     "en": "Pyrus"
+    },
+    {
+     "c": "Kaiten",
+     "a": [
+      "кайтен"
+     ],
+     "s": 0.00146,
+     "en": "Kaiten"
+    },
+    {
+     "c": "Planfix",
+     "a": [
+      "планфикс"
+     ],
+     "s": 0.00146,
+     "en": "Planfix"
+    },
+    {
+     "c": "Phabricator",
+     "a": [
+      "фабрикатор",
+      "фабрикейтор",
+      "phacility"
+     ],
+     "s": 0.00117,
+     "en": "Phabricator"
+    },
+    {
+     "c": "Plane",
+     "a": [
+      "plane.so",
+      "плейн"
+     ],
+     "s": 0.00117,
+     "en": "Plane"
+    },
+    {
+     "c": "Rally",
+     "a": [
+      "rally software",
+      "ca agile central",
+      "agile central",
+      "ralliy",
+      "rallyy"
+     ],
+     "s": 0.000972,
+     "en": "Rally"
+    },
+    {
+     "c": "Targetprocess",
+     "a": [
+      "таргетпроцесс",
+      "target process"
+     ],
+     "s": 0.000778,
+     "en": "Targetprocess"
+    },
+    {
+     "c": "VersionOne",
+     "a": [
+      "version one"
+     ],
+     "s": 0.000778,
+     "en": "VersionOne"
+    },
+    {
+     "c": "Podio",
+     "a": [
+      "подио"
+     ],
+     "s": 0.000778,
+     "en": "Podio"
+    },
+    {
+     "c": "Freedcamp",
+     "a": [
+      "фридкамп"
+     ],
+     "s": 0.000778,
+     "en": "Freedcamp"
+    },
+    {
+     "c": "Height",
+     "a": [
+      "height app",
+      "height.app"
+     ],
+     "s": 0.000583,
+     "en": "Height"
+    },
+    {
+     "c": "Hive",
+     "a": [
+      "hive.com",
+      "hive project"
+     ],
+     "s": 0.000583,
+     "en": "Hive"
+    },
+    {
+     "c": "ProofHub",
+     "a": [
+      "пруфхаб"
+     ],
+     "s": 0.000583,
+     "en": "ProofHub"
+    },
+    {
+     "c": "Worksection",
+     "a": [
+      "воркселекшн"
+     ],
+     "s": 0.000583,
+     "en": "Worksection"
+    },
+    {
+     "c": "TeamGantt",
+     "a": [
+      "team gantt",
+      "тимганнт"
+     ],
+     "s": 0.000583,
+     "en": "TeamGantt"
+    },
+    {
+     "c": "Focalboard",
+     "a": [
+      "фокалборд"
+     ],
+     "s": 0.000486,
+     "en": "Focalboard"
+    },
+    {
+     "c": "Wekan",
+     "a": [
+      "векан"
+     ],
+     "s": 0.000486,
+     "en": "Wekan"
+    },
+    {
+     "c": "Planka",
+     "a": [
+      "планка"
+     ],
+     "s": 0.000486,
+     "en": "Planka"
+    },
+    {
+     "c": "Tuleap",
+     "a": [
+      "тулап"
+     ],
+     "s": 0.000389,
+     "en": "Tuleap"
+    },
+    {
+     "c": "Productive",
+     "a": [
+      "productive.io",
+      "продуктив"
+     ],
+     "s": 0.000389,
+     "en": "Productive"
+    },
+    {
+     "c": "Paymo",
+     "a": [
+      "пэймо"
+     ],
+     "s": 0.000389,
+     "en": "Paymo"
+    },
+    {
+     "c": "Nifty",
+     "a": [
+      "nifty pm",
+      "nifty.pm",
+      "niftiy",
+      "niftyy"
+     ],
+     "s": 0.000292,
+     "en": "Nifty"
+    },
+    {
+     "c": "Leantime",
+     "a": [
+      "лeантайм"
+     ],
+     "s": 0.000292,
+     "en": "Leantime"
+    },
+    {
+     "c": "Hansoft",
+     "a": [
+      "хансофт"
+     ],
+     "s": 0.000292,
+     "en": "Hansoft"
+    },
+    {
+     "c": "Scrumwise",
+     "a": [
+      "скамвайз"
+     ],
+     "s": 0.000292,
+     "en": "Scrumwise"
+    }
+   ],
+   "reject": [
+    "slack",
+    "confluence",
+    "excel",
+    "google sheets",
+    "telegram",
+    "scrum",
+    "kanban"
+   ],
+   "golden": {
+    "c": "Phabricator",
+    "why": "Phabricator сначала был внутренним инструментом Facebook под руководством Эвана Пристли; позже сообщество выпустило форк Phorge, стабильная версия которого вышла 7 сентября 2022 года"
+   },
+   "judgeHint": "Засчитывать системы управления проектами, таск-трекеры и баг-трекеры: Jira, Trello, Asana, Notion, ClickUp, Redmine, YouTrack, Linear, Bitrix24, Azure DevOps, Phabricator и подобные. Модули хостингов кода (GitHub Projects, GitLab Issues) засчитываются; мессенджеры (Slack, Telegram), вики (Confluence), таблицы (Excel) и методологии (Scrum, Kanban) нет. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "slack": "это мессенджер, а не трекер задач",
+    "confluence": "это вики для документации, а не трекер задач",
+    "excel": "это электронные таблицы, а не система управления проектами",
+    "google sheets": "это электронные таблицы, а не система управления проектами",
+    "telegram": "это мессенджер, а не трекер задач",
+    "scrum": "это методология, а не система",
+    "kanban": "это метод, а не система"
+   },
+   "en": {
+    "text": "Name a project management or task tracking tool",
+    "note": "Like Jira or Trello",
+    "hint": "Count project management systems, task trackers and bug trackers: Jira, Trello, Asana, Notion, ClickUp, Redmine, YouTrack, Linear, Bitrix24, Azure DevOps, Phabricator and the like. Code hosting modules (GitHub Projects, GitLab Issues) count; messengers (Slack, Telegram), wikis (Confluence), spreadsheets (Excel) and methodologies (Scrum, Kanban) do not. Russian and English names count the same.",
+    "golden": "Phabricator began as an internal tool at Facebook overseen by Evan Priestley; the community later forked it as Phorge, which announced a stable release on 7 September 2022",
+    "rejectWhy": {
+     "slack": "a messenger, not a task tracker",
+     "confluence": "a documentation wiki, not a task tracker",
+     "excel": "a spreadsheet, not a project management system",
+     "google sheets": "a spreadsheet, not a project management system",
+     "telegram": "a messenger, not a task tracker",
+     "scrum": "a methodology, not a system",
+     "kanban": "a method, not a system"
+    }
+   }
+  },
+  {
+   "id": "i27r6",
+   "text": "Назовите вид кибератаки",
+   "note": "Вид атаки, как фишинг, а не конкретный случай",
+   "strip": [
+    "атака",
+    "вид атаки",
+    "кибератака",
+    "угроза",
+    "attack",
+    "type of attack",
+    "cyberattack",
+    "threat",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Phishing",
+     "a": [
+      "фишинг",
+      "фишинговая атака",
+      "phishing attack"
+     ],
+     "s": 0.26,
+     "en": "Phishing"
+    },
+    {
+     "c": "DDoS",
+     "a": [
+      "ддос",
+      "ddos attack",
+      "ddos атака",
+      "распределённая атака",
+      "ддос атака",
+      "distributed denial of service"
+     ],
+     "s": 0.12,
+     "en": "DDoS"
+    },
+    {
+     "c": "SQL injection",
+     "a": [
+      "sql инъекция",
+      "sqli",
+      "sql внедрение",
+      "скл инъекция",
+      "инъекция sql",
+      "sql injection attack"
+     ],
+     "s": 0.07,
+     "en": "SQL injection"
+    },
+    {
+     "c": "Ransomware",
+     "a": [
+      "шифровальщик",
+      "вымогатель",
+      "рансомваре",
+      "программа-вымогатель",
+      "вирус вымогатель",
+      "вымогатели",
+      "ransom",
+      "cryptolocker"
+     ],
+     "s": 0.055,
+     "en": "Ransomware"
+    },
+    {
+     "c": "XSS",
+     "a": [
+      "межсайтовый скриптинг",
+      "cross site scripting",
+      "икс-эс-эс"
+     ],
+     "s": 0.05,
+     "en": "XSS"
+    },
+    {
+     "c": "Man-in-the-middle",
+     "a": [
+      "mitm",
+      "человек посередине",
+      "атака посредника",
+      "человек в середине",
+      "mitm атака"
+     ],
+     "s": 0.04,
+     "en": "Man-in-the-middle"
+    },
+    {
+     "c": "Brute force",
+     "a": [
+      "брутфорс",
+      "перебор",
+      "перебор паролей",
+      "грубая сила",
+      "bruteforce"
+     ],
+     "s": 0.04,
+     "en": "Brute force"
+    },
+    {
+     "c": "Malware",
+     "a": [
+      "вредоносное по",
+      "вредоносная программа",
+      "вредонос"
+     ],
+     "s": 0.03,
+     "en": "Malware"
+    },
+    {
+     "c": "Social engineering",
+     "a": [
+      "социальная инженерия",
+      "социнженерия",
+      "соц инженерия"
+     ],
+     "s": 0.03,
+     "en": "Social engineering"
+    },
+    {
+     "c": "Virus",
+     "a": [
+      "вирус",
+      "компьютерный вирус",
+      "computer virus"
+     ],
+     "s": 0.02,
+     "en": "Virus"
+    },
+    {
+     "c": "Spear phishing",
+     "a": [
+      "спир фишинг",
+      "целевой фишинг",
+      "spearphishing",
+      "таргетированный фишинг"
+     ],
+     "s": 0.015,
+     "en": "Spear phishing"
+    },
+    {
+     "c": "Zero-day exploit",
+     "a": [
+      "zero day",
+      "уязвимость нулевого дня",
+      "0day",
+      "0-day",
+      "эксплойт нулевого дня",
+      "zero day attack"
+     ],
+     "s": 0.015,
+     "en": "Zero-day exploit"
+    },
+    {
+     "c": "CSRF",
+     "a": [
+      "межсайтовая подделка запроса",
+      "xsrf",
+      "cross site request forgery",
+      "подделка межсайтовых запросов"
+     ],
+     "s": 0.015,
+     "en": "CSRF"
+    },
+    {
+     "c": "Trojan",
+     "a": [
+      "троян",
+      "троянский конь",
+      "троянская программа",
+      "trojan horse"
+     ],
+     "s": 0.015,
+     "en": "Trojan"
+    },
+    {
+     "c": "DoS",
+     "a": [
+      "дос атака",
+      "denial of service",
+      "отказ в обслуживании",
+      "дос",
+      "dos attack"
+     ],
+     "s": 0.01,
+     "en": "DoS"
+    },
+    {
+     "c": "Spyware",
+     "a": [
+      "шпионское по",
+      "шпионская программа",
+      "шпион"
+     ],
+     "s": 0.008,
+     "en": "Spyware"
+    },
+    {
+     "c": "Credential stuffing",
+     "a": [
+      "подстановка учётных данных",
+      "подбор по утечкам",
+      "credential stuffing attack"
+     ],
+     "s": 0.006,
+     "en": "Credential stuffing"
+    },
+    {
+     "c": "Keylogging",
+     "a": [
+      "кейлоггер",
+      "кейлогер",
+      "keylogger",
+      "клавиатурный шпион"
+     ],
+     "s": 0.006,
+     "en": "Keylogging"
+    },
+    {
+     "c": "Session hijacking",
+     "a": [
+      "угон сессии",
+      "перехват сессии",
+      "session hijack",
+      "угон cookie",
+      "cookie hijacking"
+     ],
+     "s": 0.006,
+     "en": "Session hijacking"
+    },
+    {
+     "c": "Supply chain attack",
+     "a": [
+      "атака на цепочку поставок",
+      "атака через цепочку поставок",
+      "suppliy chain attack",
+      "supplyy chain attack"
+     ],
+     "s": 0.006,
+     "en": "Supply chain attack"
+    },
+    {
+     "c": "DNS spoofing",
+     "a": [
+      "подмена dns",
+      "dns poisoning",
+      "отравление dns",
+      "dns cache poisoning",
+      "dns подмена"
+     ],
+     "s": 0.005,
+     "en": "DNS spoofing"
+    },
+    {
+     "c": "Buffer overflow",
+     "a": [
+      "переполнение буфера",
+      "переполнение стека"
+     ],
+     "s": 0.004,
+     "en": "Buffer overflow"
+    },
+    {
+     "c": "Cryptojacking",
+     "a": [
+      "криптоджекинг",
+      "скрытый майнинг",
+      "скрытый майнер"
+     ],
+     "s": 0.004,
+     "en": "Cryptojacking"
+    },
+    {
+     "c": "Worm",
+     "a": [
+      "червь",
+      "компьютерный червь",
+      "сетевой червь",
+      "computer worm"
+     ],
+     "s": 0.004,
+     "en": "Worm"
+    },
+    {
+     "c": "Dictionary attack",
+     "a": [
+      "атака по словарю",
+      "перебор по словарю",
+      "словарная атака",
+      "dictionariy attack",
+      "dictionaryy attack"
+     ],
+     "s": 0.004,
+     "en": "Dictionary attack"
+    },
+    {
+     "c": "Password spraying",
+     "a": [
+      "распыление паролей",
+      "password spray"
+     ],
+     "s": 0.003,
+     "en": "Password spraying"
+    },
+    {
+     "c": "ARP spoofing",
+     "a": [
+      "подмена arp",
+      "arp poisoning",
+      "arp отравление",
+      "arp-спуфинг"
+     ],
+     "s": 0.003,
+     "en": "ARP spoofing"
+    },
+    {
+     "c": "IP spoofing",
+     "a": [
+      "подмена ip",
+      "ip подмена",
+      "подмена ip-адреса"
+     ],
+     "s": 0.003,
+     "en": "IP spoofing"
+    },
+    {
+     "c": "Vishing",
+     "a": [
+      "вишинг",
+      "голосовой фишинг",
+      "voice phishing"
+     ],
+     "s": 0.003,
+     "en": "Vishing"
+    },
+    {
+     "c": "Smishing",
+     "a": [
+      "смишинг",
+      "sms фишинг",
+      "смс фишинг",
+      "sms phishing"
+     ],
+     "s": 0.003,
+     "en": "Smishing"
+    },
+    {
+     "c": "Rootkit",
+     "a": [
+      "руткит"
+     ],
+     "s": 0.003,
+     "en": "Rootkit"
+    },
+    {
+     "c": "SYN flood",
+     "a": [
+      "syn-флуд",
+      "syn flood attack",
+      "синфлуд",
+      "syn flooding"
+     ],
+     "s": 0.003,
+     "en": "SYN flood"
+    },
+    {
+     "c": "Prompt injection",
+     "a": [
+      "промпт инъекция",
+      "инъекция промпта",
+      "внедрение промпта"
+     ],
+     "s": 0.003,
+     "en": "Prompt injection"
+    },
+    {
+     "c": "Insider threat",
+     "a": [
+      "внутренняя угроза",
+      "инсайдер",
+      "инсайдерская атака",
+      "insider attack",
+      "insider"
+     ],
+     "s": 0.003,
+     "en": "Insider threat"
+    },
+    {
+     "c": "Business email compromise",
+     "a": [
+      "bec",
+      "компрометация деловой переписки"
+     ],
+     "s": 0.002,
+     "en": "Business email compromise"
+    },
+    {
+     "c": "SIM swapping",
+     "a": [
+      "sim swap",
+      "подмена sim",
+      "подмена сим карты",
+      "sim-своппинг",
+      "sim swap attack"
+     ],
+     "s": 0.002,
+     "en": "SIM swapping"
+    },
+    {
+     "c": "Watering hole",
+     "a": [
+      "атака на водопой",
+      "watering hole attack"
+     ],
+     "s": 0.002,
+     "en": "Watering hole"
+    },
+    {
+     "c": "Whaling",
+     "a": [
+      "китобойный фишинг",
+      "whaling attack"
+     ],
+     "s": 0.002,
+     "en": "Whaling"
+    },
+    {
+     "c": "Pharming",
+     "a": [
+      "фарминг"
+     ],
+     "s": 0.002,
+     "en": "Pharming"
+    },
+    {
+     "c": "Clickjacking",
+     "a": [
+      "кликджекинг",
+      "ui redressing"
+     ],
+     "s": 0.002,
+     "en": "Clickjacking"
+    },
+    {
+     "c": "Command injection",
+     "a": [
+      "инъекция команд",
+      "os command injection",
+      "внедрение команд"
+     ],
+     "s": 0.002,
+     "en": "Command injection"
+    },
+    {
+     "c": "Directory traversal",
+     "a": [
+      "обход каталогов",
+      "path traversal",
+      "обход путей",
+      "directoriy traversal",
+      "directoryy traversal"
+     ],
+     "s": 0.002,
+     "en": "Directory traversal"
+    },
+    {
+     "c": "Replay attack",
+     "a": [
+      "атака повторного воспроизведения",
+      "повторная атака",
+      "replay"
+     ],
+     "s": 0.002,
+     "en": "Replay attack"
+    },
+    {
+     "c": "Side-channel attack",
+     "a": [
+      "атака по сторонним каналам",
+      "spectre",
+      "meltdown",
+      "спектр",
+      "мелтдаун",
+      "side channel"
+     ],
+     "s": 0.002,
+     "en": "Side-channel attack"
+    },
+    {
+     "c": "Rainbow table",
+     "a": [
+      "радужные таблицы",
+      "rainbow tables",
+      "радужная таблица"
+     ],
+     "s": 0.0015,
+     "en": "Rainbow table"
+    },
+    {
+     "c": "Logic bomb",
+     "a": [
+      "логическая бомба"
+     ],
+     "s": 0.0012,
+     "en": "Logic bomb"
+    },
+    {
+     "c": "Ping of death",
+     "a": [
+      "пинг смерти"
+     ],
+     "s": 0.0012,
+     "en": "Ping of death"
+    },
+    {
+     "c": "Evil twin",
+     "a": [
+      "злой двойник",
+      "rogue access point",
+      "rogue ap"
+     ],
+     "s": 0.0012,
+     "en": "Evil twin"
+    },
+    {
+     "c": "Malvertising",
+     "a": [
+      "вредоносная реклама",
+      "malicious advertising"
+     ],
+     "s": 0.0012,
+     "en": "Malvertising"
+    },
+    {
+     "c": "Drive-by download",
+     "a": [
+      "загрузка при посещении",
+      "drive-biy download",
+      "drive-byy download"
+     ],
+     "s": 0.0012,
+     "en": "Drive-by download"
+    },
+    {
+     "c": "Data poisoning",
+     "a": [
+      "отравление данных",
+      "отравление обучающих данных",
+      "training data poisoning"
+     ],
+     "s": 0.0012,
+     "en": "Data poisoning"
+    },
+    {
+     "c": "Typosquatting",
+     "a": [
+      "тайпосквоттинг",
+      "тайпсквоттинг",
+      "url hijacking"
+     ],
+     "s": 0.001,
+     "en": "Typosquatting"
+    },
+    {
+     "c": "Tailgating",
+     "a": [
+      "пигибэкинг",
+      "piggybacking"
+     ],
+     "s": 0.001,
+     "en": "Tailgating"
+    },
+    {
+     "c": "Slowloris",
+     "a": [
+      "слоуарис",
+      "слоулорис",
+      "slow loris",
+      "slowloris attack"
+     ],
+     "s": 0.0008,
+     "en": "Slowloris"
+    },
+    {
+     "c": "Smurf attack",
+     "a": [
+      "smurf",
+      "атака смурфов",
+      "смурф атака",
+      "смурф"
+     ],
+     "s": 0.0008,
+     "en": "Smurf attack"
+    },
+    {
+     "c": "Juice jacking",
+     "a": [
+      "джусджекинг"
+     ],
+     "s": 0.0008,
+     "en": "Juice jacking"
+    },
+    {
+     "c": "Rowhammer",
+     "a": [
+      "row hammer",
+      "роухаммер"
+     ],
+     "s": 0.0008,
+     "en": "Rowhammer"
+    },
+    {
+     "c": "Cache poisoning",
+     "a": [
+      "отравление кэша",
+      "web cache poisoning",
+      "отравление кеша"
+     ],
+     "s": 0.0008,
+     "en": "Cache poisoning"
+    },
+    {
+     "c": "Pass-the-hash",
+     "a": [
+      "передача хеша",
+      "pth"
+     ],
+     "s": 0.0008,
+     "en": "Pass-the-hash"
+    },
+    {
+     "c": "Teardrop attack",
+     "a": [
+      "teardrop",
+      "атака teardrop"
+     ],
+     "s": 0.0006,
+     "en": "Teardrop attack"
+    },
+    {
+     "c": "Bluejacking",
+     "a": [
+      "блюджекинг"
+     ],
+     "s": 0.0006,
+     "en": "Bluejacking"
+    },
+    {
+     "c": "Evil maid attack",
+     "a": [
+      "evil maid",
+      "злая горничная"
+     ],
+     "s": 0.0006,
+     "en": "Evil maid attack"
+    },
+    {
+     "c": "Kerberoasting",
+     "a": [
+      "керберостинг"
+     ],
+     "s": 0.0006,
+     "en": "Kerberoasting"
+    },
+    {
+     "c": "Dumpster diving",
+     "a": [
+      "копание в мусоре",
+      "дампстер дайвинг"
+     ],
+     "s": 0.0006,
+     "en": "Dumpster diving"
+    },
+    {
+     "c": "Bluesnarfing",
+     "a": [
+      "блюснарфинг"
+     ],
+     "s": 0.0005,
+     "en": "Bluesnarfing"
+    },
+    {
+     "c": "Cold boot attack",
+     "a": [
+      "атака холодной перезагрузки",
+      "cold boot"
+     ],
+     "s": 0.0005,
+     "en": "Cold boot attack"
+    },
+    {
+     "c": "DNS tunneling",
+     "a": [
+      "dns туннелирование",
+      "туннелирование dns",
+      "dns tunnelling"
+     ],
+     "s": 0.0005,
+     "en": "DNS tunneling"
+    },
+    {
+     "c": "Magecart",
+     "a": [
+      "магекарт"
+     ],
+     "s": 0.0005,
+     "en": "Magecart"
+    },
+    {
+     "c": "Golden ticket attack",
+     "a": [
+      "golden ticket",
+      "золотой билет"
+     ],
+     "s": 0.0004,
+     "en": "Golden ticket attack"
+    }
+   ],
+   "reject": [
+    "hacking",
+    "взлом",
+    "equifax",
+    "wannacry",
+    "антивирус",
+    "firewall",
+    "hack",
+    "antivirus",
+    "брандмауэр"
+   ],
+   "golden": {
+    "c": "Slowloris",
+    "why": "Slowloris это прототип инструментов медленного DoS: он открывает много соединений с веб-сервером, шлёт неполные запросы и держит соединения как можно дольше"
+   },
+   "judgeHint": "Засчитывать виды кибератак и угроз: фишинг, DDoS, SQL-инъекция, XSS, программа-вымогатель, «человек посередине», брутфорс, социальная инженерия, троян, а также редкие (Slowloris, Smurf, Rowhammer). Вид атаки с аббревиатурой и без (DDoS, распределённая атака) считается одним ответом; DoS и DDoS разные ответы. Конкретные случаи (WannaCry, Equifax), защитные средства и общее слово «взлом» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "hacking": "нужен конкретный вид атаки, а не общее слово «взлом»",
+    "взлом": "нужен конкретный вид атаки, а не общее слово «взлом»",
+    "equifax": "это конкретный случай, а не вид атаки",
+    "wannacry": "это конкретная вредоносная программа, а не вид атаки",
+    "антивирус": "это защита, а не атака",
+    "firewall": "это защита, а не атака"
+   },
+   "en": {
+    "text": "Name a type of cyberattack",
+    "note": "A kind of attack, like phishing, not a named incident",
+    "hint": "Count types of cyberattacks and threats: phishing, DDoS, SQL injection, XSS, ransomware, man-in-the-middle, brute force, social engineering, trojan, and rare ones (Slowloris, Smurf, Rowhammer). An attack under its abbreviation and its full name (DDoS, distributed attack) is one answer; DoS and DDoS are different answers. Particular incidents (WannaCry, Equifax), defences and the general word hacking do not count. Russian and English names count the same.",
+    "golden": "Slowloris is the prototypical slow DoS tool: it opens many connections to a web server, sends partial requests and holds the connections open as long as possible",
+    "rejectWhy": {
+     "hacking": "name a specific type of attack, not the general word hacking",
+     "hack": "name a specific type of attack, not the general word hacking",
+     "equifax": "a particular case, not a type of attack",
+     "wannacry": "a particular program, not a type of attack",
+     "antivirus": "a defence, not an attack",
+     "брандмауэр": "a defence, not an attack"
+    }
+   }
+  },
+  {
+   "id": "i27r7",
+   "text": "Назовите студию-разработчика или издателя видеоигр",
+   "note": "Любой страны, живую или закрытую",
+   "strip": [
+    "студия",
+    "компания",
+    "разработчик",
+    "издатель",
+    "studio",
+    "company",
+    "developer",
+    "publisher",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Ubisoft",
+     "a": [
+      "юбисофт",
+      "убисофт",
+      "ubi soft"
+     ],
+     "s": 0.195,
+     "en": "Ubisoft"
+    },
+    {
+     "c": "Electronic Arts",
+     "a": [
+      "ea",
+      "электроник артс",
+      "еа",
+      "ea games",
+      "ea sports"
+     ],
+     "s": 0.078,
+     "en": "Electronic Arts"
+    },
+    {
+     "c": "Blizzard",
+     "a": [
+      "близзард",
+      "blizzard entertainment",
+      "близард"
+     ],
+     "s": 0.0663,
+     "en": "Blizzard"
+    },
+    {
+     "c": "Valve",
+     "a": [
+      "вальв",
+      "валв",
+      "valve corporation"
+     ],
+     "s": 0.0468,
+     "en": "Valve"
+    },
+    {
+     "c": "Rockstar Games",
+     "a": [
+      "rockstar",
+      "рокстар",
+      "рокстар геймс",
+      "rockstar north"
+     ],
+     "s": 0.0468,
+     "en": "Rockstar Games"
+    },
+    {
+     "c": "CD Projekt Red",
+     "a": [
+      "cd projekt",
+      "cdpr",
+      "сд проект",
+      "сд проект ред",
+      "cd project",
+      "cd project red"
+     ],
+     "s": 0.0351,
+     "en": "CD Projekt Red"
+    },
+    {
+     "c": "Bethesda",
+     "a": [
+      "бетезда",
+      "bethesda softworks",
+      "bethesda game studios"
+     ],
+     "s": 0.0312,
+     "en": "Bethesda"
+    },
+    {
+     "c": "Activision",
+     "a": [
+      "активижн",
+      "activision blizzard",
+      "активижен"
+     ],
+     "s": 0.0234,
+     "en": "Activision"
+    },
+    {
+     "c": "Nintendo",
+     "a": [
+      "нинтендо"
+     ],
+     "s": 0.0234,
+     "en": "Nintendo"
+    },
+    {
+     "c": "Epic Games",
+     "a": [
+      "эпик геймс",
+      "epic",
+      "эпик"
+     ],
+     "s": 0.0156,
+     "en": "Epic Games"
+    },
+    {
+     "c": "Square Enix",
+     "a": [
+      "сквер эникс",
+      "squaresoft",
+      "square",
+      "сквейр эникс"
+     ],
+     "s": 0.0156,
+     "en": "Square Enix"
+    },
+    {
+     "c": "Capcom",
+     "a": [
+      "капком"
+     ],
+     "s": 0.0156,
+     "en": "Capcom"
+    },
+    {
+     "c": "FromSoftware",
+     "a": [
+      "фромсофтвер",
+      "from software",
+      "фромсофт"
+     ],
+     "s": 0.0156,
+     "en": "FromSoftware"
+    },
+    {
+     "c": "Sega",
+     "a": [
+      "сега"
+     ],
+     "s": 0.0156,
+     "en": "Sega"
+    },
+    {
+     "c": "Wargaming",
+     "a": [
+      "варгейминг",
+      "wargaming.net"
+     ],
+     "s": 0.0156,
+     "en": "Wargaming"
+    },
+    {
+     "c": "GSC Game World",
+     "a": [
+      "gsc",
+      "гсц",
+      "гсс геймворлд",
+      "gsc gameworld",
+      "гсц геймворлд"
+     ],
+     "s": 0.0156,
+     "en": "GSC Game World"
+    },
+    {
+     "c": "Sony Interactive Entertainment",
+     "a": [
+      "sony",
+      "сони",
+      "playstation studios",
+      "sie",
+      "sony computer entertainment",
+      "soniy interactive entertainment",
+      "sonyy interactive entertainment"
+     ],
+     "s": 0.0117,
+     "en": "Sony Interactive Entertainment"
+    },
+    {
+     "c": "Konami",
+     "a": [
+      "конами"
+     ],
+     "s": 0.0117,
+     "en": "Konami"
+    },
+    {
+     "c": "BioWare",
+     "a": [
+      "байовэр",
+      "биовар"
+     ],
+     "s": 0.0117,
+     "en": "BioWare"
+    },
+    {
+     "c": "Riot Games",
+     "a": [
+      "риот геймс",
+      "riot",
+      "риот"
+     ],
+     "s": 0.0117,
+     "en": "Riot Games"
+    },
+    {
+     "c": "id Software",
+     "a": [
+      "айди софтвер",
+      "ид софтвер"
+     ],
+     "s": 0.0117,
+     "en": "id Software"
+    },
+    {
+     "c": "Naughty Dog",
+     "a": [
+      "нотти дог",
+      "ноти дог",
+      "naughtiy dog",
+      "naughtyy dog"
+     ],
+     "s": 0.0078,
+     "en": "Naughty Dog"
+    },
+    {
+     "c": "Bandai Namco",
+     "a": [
+      "бандай намко",
+      "namco",
+      "намко",
+      "bandai"
+     ],
+     "s": 0.0078,
+     "en": "Bandai Namco"
+    },
+    {
+     "c": "Paradox Interactive",
+     "a": [
+      "парадокс",
+      "paradox",
+      "парадокс интерактив"
+     ],
+     "s": 0.0078,
+     "en": "Paradox Interactive"
+    },
+    {
+     "c": "Crytek",
+     "a": [
+      "крайтек"
+     ],
+     "s": 0.0078,
+     "en": "Crytek"
+    },
+    {
+     "c": "Supercell",
+     "a": [
+      "суперселл"
+     ],
+     "s": 0.0078,
+     "en": "Supercell"
+    },
+    {
+     "c": "Mojang",
+     "a": [
+      "моджанг",
+      "mojang studios"
+     ],
+     "s": 0.0078,
+     "en": "Mojang"
+    },
+    {
+     "c": "Larian Studios",
+     "a": [
+      "ларианстудиос",
+      "larian",
+      "ларианы"
+     ],
+     "s": 0.0078,
+     "en": "Larian Studios"
+    },
+    {
+     "c": "Obsidian Entertainment",
+     "a": [
+      "обсидиан",
+      "obsidian"
+     ],
+     "s": 0.0078,
+     "en": "Obsidian Entertainment"
+    },
+    {
+     "c": "Rovio",
+     "a": [
+      "ровио",
+      "rovio entertainment"
+     ],
+     "s": 0.0078,
+     "en": "Rovio"
+    },
+    {
+     "c": "Atari",
+     "a": [
+      "атари"
+     ],
+     "s": 0.0078,
+     "en": "Atari"
+    },
+    {
+     "c": "Westwood Studios",
+     "a": [
+      "вествуд",
+      "westwood"
+     ],
+     "s": 0.00624,
+     "en": "Westwood Studios"
+    },
+    {
+     "c": "LucasArts",
+     "a": [
+      "лукасартс",
+      "lucasfilm games"
+     ],
+     "s": 0.00624,
+     "en": "LucasArts"
+    },
+    {
+     "c": "Playrix",
+     "a": [
+      "плейрикс"
+     ],
+     "s": 0.00624,
+     "en": "Playrix"
+    },
+    {
+     "c": "Zynga",
+     "a": [
+      "зинга"
+     ],
+     "s": 0.00624,
+     "en": "Zynga"
+    },
+    {
+     "c": "King",
+     "a": [
+      "кинг",
+      "king digital"
+     ],
+     "s": 0.00624,
+     "en": "King"
+    },
+    {
+     "c": "Remedy Entertainment",
+     "a": [
+      "ремеди",
+      "remedy",
+      "remediy entertainment",
+      "remedyy entertainment"
+     ],
+     "s": 0.00468,
+     "en": "Remedy Entertainment"
+    },
+    {
+     "c": "miHoYo",
+     "a": [
+      "михойо",
+      "hoyoverse",
+      "хойоверс",
+      "mihoe"
+     ],
+     "s": 0.00468,
+     "en": "miHoYo"
+    },
+    {
+     "c": "Sierra Entertainment",
+     "a": [
+      "sierra",
+      "сьерра",
+      "sierra on-line",
+      "sierra online"
+     ],
+     "s": 0.00468,
+     "en": "Sierra Entertainment"
+    },
+    {
+     "c": "Niantic",
+     "a": [
+      "ниантик"
+     ],
+     "s": 0.00468,
+     "en": "Niantic"
+    },
+    {
+     "c": "4A Games",
+     "a": [
+      "4а геймс",
+      "4a",
+      "4а"
+     ],
+     "s": 0.0039,
+     "en": "4A Games"
+    },
+    {
+     "c": "Maxis",
+     "a": [
+      "максис"
+     ],
+     "s": 0.0039,
+     "en": "Maxis"
+    },
+    {
+     "c": "Interplay",
+     "a": [
+      "интерплей",
+      "interplay entertainment"
+     ],
+     "s": 0.0039,
+     "en": "Interplay"
+    },
+    {
+     "c": "Double Fine",
+     "a": [
+      "дабл файн",
+      "double fine productions"
+     ],
+     "s": 0.0039,
+     "en": "Double Fine"
+    },
+    {
+     "c": "Telltale Games",
+     "a": [
+      "теллтейл",
+      "telltale"
+     ],
+     "s": 0.0039,
+     "en": "Telltale Games"
+    },
+    {
+     "c": "Gearbox",
+     "a": [
+      "геабокс",
+      "gearbox software"
+     ],
+     "s": 0.0039,
+     "en": "Gearbox"
+    },
+    {
+     "c": "Respawn Entertainment",
+     "a": [
+      "респаун",
+      "respawn"
+     ],
+     "s": 0.0039,
+     "en": "Respawn Entertainment"
+    },
+    {
+     "c": "1C",
+     "a": [
+      "1с",
+      "1c company",
+      "1с компани",
+      "1с интерес"
+     ],
+     "s": 0.0039,
+     "en": "1C"
+    },
+    {
+     "c": "Rare",
+     "a": [
+      "рэр",
+      "rare ltd"
+     ],
+     "s": 0.00312,
+     "en": "Rare"
+    },
+    {
+     "c": "Bullfrog",
+     "a": [
+      "буллфрог",
+      "bullfrog productions"
+     ],
+     "s": 0.00312,
+     "en": "Bullfrog"
+    },
+    {
+     "c": "Infocom",
+     "a": [
+      "инфоком"
+     ],
+     "s": 0.00312,
+     "en": "Infocom"
+    },
+    {
+     "c": "Ice-Pick Lodge",
+     "a": [
+      "айс пик лодж"
+     ],
+     "s": 0.00312,
+     "en": "Ice-Pick Lodge"
+    },
+    {
+     "c": "Nival",
+     "a": [
+      "нивал",
+      "nival interactive"
+     ],
+     "s": 0.00312,
+     "en": "Nival"
+    },
+    {
+     "c": "Midway",
+     "a": [
+      "мидвей",
+      "midway games"
+     ],
+     "s": 0.00312,
+     "en": "Midway"
+    },
+    {
+     "c": "Tencent",
+     "a": [
+      "тенсент"
+     ],
+     "s": 0.00312,
+     "en": "Tencent"
+    },
+    {
+     "c": "NetEase",
+     "a": [
+      "нетизи",
+      "нетис"
+     ],
+     "s": 0.00312,
+     "en": "NetEase"
+    },
+    {
+     "c": "Team17",
+     "a": [
+      "тим17",
+      "team 17"
+     ],
+     "s": 0.00234,
+     "en": "Team17"
+    },
+    {
+     "c": "Core Design",
+     "a": [
+      "кор дизайн"
+     ],
+     "s": 0.00234,
+     "en": "Core Design"
+    },
+    {
+     "c": "Black Isle Studios",
+     "a": [
+      "black isle",
+      "блэк айл"
+     ],
+     "s": 0.00234,
+     "en": "Black Isle Studios"
+    },
+    {
+     "c": "Ion Storm",
+     "a": [
+      "айон сторм"
+     ],
+     "s": 0.00234,
+     "en": "Ion Storm"
+    },
+    {
+     "c": "Ensemble Studios",
+     "a": [
+      "ансамбль",
+      "ensemble"
+     ],
+     "s": 0.00234,
+     "en": "Ensemble Studios"
+    },
+    {
+     "c": "Frogwares",
+     "a": [
+      "фроггвейрс",
+      "фрогварес"
+     ],
+     "s": 0.00234,
+     "en": "Frogwares"
+    },
+    {
+     "c": "Daedalic Entertainment",
+     "a": [
+      "дедалик",
+      "daedalic"
+     ],
+     "s": 0.00234,
+     "en": "Daedalic Entertainment"
+    },
+    {
+     "c": "Frictional Games",
+     "a": [
+      "фрикшнл",
+      "frictional"
+     ],
+     "s": 0.00234,
+     "en": "Frictional Games"
+    },
+    {
+     "c": "Cyan Worlds",
+     "a": [
+      "сайан",
+      "cyan",
+      "cyan inc",
+      "cian worlds"
+     ],
+     "s": 0.00156,
+     "en": "Cyan Worlds"
+    },
+    {
+     "c": "Zachtronics",
+     "a": [
+      "зачтроникс"
+     ],
+     "s": 0.00156,
+     "en": "Zachtronics"
+    },
+    {
+     "c": "Acclaim Entertainment",
+     "a": [
+      "эклейм",
+      "acclaim"
+     ],
+     "s": 0.00156,
+     "en": "Acclaim Entertainment"
+    },
+    {
+     "c": "Akella",
+     "a": [
+      "акелла"
+     ],
+     "s": 0.00156,
+     "en": "Akella"
+    },
+    {
+     "c": "Spiders",
+     "a": [
+      "спайдерс"
+     ],
+     "s": 0.00156,
+     "en": "Spiders"
+    },
+    {
+     "c": "Psygnosis",
+     "a": [
+      "сигнозис",
+      "психоз"
+     ],
+     "s": 0.00156,
+     "en": "Psygnosis"
+    },
+    {
+     "c": "Looking Glass Studios",
+     "a": [
+      "looking glass",
+      "lookingglass technologies",
+      "looking glass technologies",
+      "лукинг гласс"
+     ],
+     "s": 0.00078,
+     "en": "Looking Glass Studios"
+    },
+    {
+     "c": "Introversion Software",
+     "a": [
+      "introversion",
+      "интроверсия"
+     ],
+     "s": 0.00078,
+     "en": "Introversion Software"
+    },
+    {
+     "c": "Buka Entertainment",
+     "a": [
+      "бука",
+      "buka"
+     ],
+     "s": 0.00117,
+     "en": "Buka Entertainment"
+    },
+    {
+     "c": "Cinemaware",
+     "a": [
+      "синемавер"
+     ],
+     "s": 0.000624,
+     "en": "Cinemaware"
+    },
+    {
+     "c": "Haemimont Games",
+     "a": [
+      "haemimont",
+      "хаймонт"
+     ],
+     "s": 0.000468,
+     "en": "Haemimont Games"
+    }
+   ],
+   "reject": [
+    "steam",
+    "unity",
+    "unreal engine",
+    "playstation",
+    "xbox",
+    "minecraft"
+   ],
+   "golden": {
+    "c": "Looking Glass Studios",
+    "why": "Looking Glass основал Пол Нейрат вместе с Недом Лернером как Blue Sky Productions в 1990 году, а в 1992 году студия слилась с LookingGlass Technologies"
+   },
+   "judgeHint": "Засчитывать студии-разработчиков и издателей видеоигр любой страны, действующие и закрытые: Ubisoft, EA, Blizzard, Valve, Rockstar, CD Projekt Red, GSC Game World, Looking Glass Studios и другие. Студия и её подразделение (Rockstar и Rockstar North) считаются одним ответом. Платформы и магазины (Steam), движки (Unity), консоли и сами игры не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "steam": "Steam это магазин, а не студия или издатель",
+    "unity": "Unity это движок, а не студия-разработчик игр",
+    "unreal engine": "это движок, а не студия",
+    "playstation": "это консоль, а не студия",
+    "xbox": "это консоль и бренд платформы, а не студия",
+    "minecraft": "это игра, а не студия"
+   },
+   "en": {
+    "text": "Name a video game studio or publisher",
+    "note": "Any country, alive or closed",
+    "hint": "Count video game studios and publishers of any country, active or closed: Ubisoft, EA, Blizzard, Valve, Rockstar, CD Projekt Red, GSC Game World, Looking Glass Studios and others. A studio and its division (Rockstar and Rockstar North) are one answer. Platforms and stores (Steam), engines (Unity), consoles and the games themselves do not count. Russian and English names count the same.",
+    "golden": "Looking Glass was founded by Paul Neurath with Ned Lerner as Blue Sky Productions in 1990, and merged in 1992 into LookingGlass Technologies",
+    "rejectWhy": {
+     "steam": "a store, not a studio or publisher",
+     "unity": "an engine, not a game studio",
+     "unreal engine": "an engine, not a studio",
+     "playstation": "a console, not a studio",
+     "xbox": "a console and platform brand, not a studio",
+     "minecraft": "a game, not a studio"
+    }
+   }
+  }
+ ],
+ "common": []
+}

@@ -1,0 +1,5271 @@
+{
+ "day": 25,
+ "rare": [
+  {
+   "id": "i25r1",
+   "text": "Назовите чат-бота, появившегося до ChatGPT",
+   "note": "До ноября 2022 года, как ELIZA; голосовые помощники не считаются",
+   "strip": [
+    "чат-бот",
+    "чатбот",
+    "бот",
+    "программа",
+    "помощник",
+    "chatbot",
+    "chat bot",
+    "bot",
+    "program",
+    "assistant",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "ELIZA",
+     "a": [
+      "элиза",
+      "элайза",
+      "eliza chatbot",
+      "eliza bot"
+     ],
+     "s": 0.3,
+     "en": "ELIZA"
+    },
+    {
+     "c": "Cleverbot",
+     "a": [
+      "клевербот",
+      "клеверботу",
+      "clever bot"
+     ],
+     "s": 0.1,
+     "en": "Cleverbot"
+    },
+    {
+     "c": "Tay",
+     "a": [
+      "тэй",
+      "тай",
+      "microsoft tay",
+      "tay microsoft"
+     ],
+     "s": 0.07,
+     "en": "Tay"
+    },
+    {
+     "c": "Mitsuku",
+     "a": [
+      "мицуку",
+      "митсуку",
+      "kuki",
+      "куки"
+     ],
+     "s": 0.03,
+     "en": "Mitsuku"
+    },
+    {
+     "c": "A.L.I.C.E.",
+     "a": [
+      "алиса chatbot",
+      "alice chatbot",
+      "элис",
+      "alice bot"
+     ],
+     "s": 0.04,
+     "en": "A.L.I.C.E."
+    },
+    {
+     "c": "SmarterChild",
+     "a": [
+      "смартерчайлд",
+      "smarter child"
+     ],
+     "s": 0.03,
+     "en": "SmarterChild"
+    },
+    {
+     "c": "Jabberwacky",
+     "a": [
+      "джабберваки",
+      "jabber wacky",
+      "jabberwackiy",
+      "jabberwackyy"
+     ],
+     "s": 0.015,
+     "en": "Jabberwacky"
+    },
+    {
+     "c": "Replika",
+     "a": [
+      "реплика",
+      "replika ai"
+     ],
+     "s": 0.05,
+     "en": "Replika"
+    },
+    {
+     "c": "Eugene Goostman",
+     "a": [
+      "юджин густман",
+      "евгений густман",
+      "eugene gustman",
+      "женя густман",
+      "eugene"
+     ],
+     "s": 0.035,
+     "en": "Eugene Goostman"
+    },
+    {
+     "c": "Xiaoice",
+     "a": [
+      "сяоайс",
+      "xiaobing",
+      "сяобин",
+      "xiao ice"
+     ],
+     "s": 0.012,
+     "en": "Xiaoice"
+    },
+    {
+     "c": "Evie",
+     "a": [
+      "иви",
+      "evie ai"
+     ],
+     "s": 0.002,
+     "en": "Evie"
+    },
+    {
+     "c": "Zo",
+     "a": [
+      "зо",
+      "zo microsoft"
+     ],
+     "s": 0.004,
+     "en": "Zo"
+    },
+    {
+     "c": "Meena",
+     "a": [
+      "мина",
+      "meena google",
+      "google meena"
+     ],
+     "s": 0.004,
+     "en": "Meena"
+    },
+    {
+     "c": "BlenderBot",
+     "a": [
+      "бленденбот",
+      "blender bot",
+      "блендербот"
+     ],
+     "s": 0.006,
+     "en": "BlenderBot"
+    },
+    {
+     "c": "LaMDA",
+     "a": [
+      "ламда",
+      "lamda google",
+      "lambda"
+     ],
+     "s": 0.02,
+     "en": "LaMDA"
+    },
+    {
+     "c": "DialoGPT",
+     "a": [
+      "диалогпт",
+      "dialo gpt"
+     ],
+     "s": 0.002,
+     "en": "DialoGPT"
+    },
+    {
+     "c": "Rose",
+     "a": [
+      "роуз",
+      "rose chatbot",
+      "suzette"
+     ],
+     "s": 0.0012,
+     "en": "Rose"
+    },
+    {
+     "c": "Racter",
+     "a": [
+      "рактер",
+      "рэктер",
+      "racter bot"
+     ],
+     "s": 0.003,
+     "en": "Racter"
+    },
+    {
+     "c": "PARRY",
+     "a": [
+      "парри",
+      "parry chatbot",
+      "parry colby",
+      "парри колби",
+      "parriy",
+      "parryy"
+     ],
+     "s": 0.002,
+     "en": "PARRY"
+    },
+    {
+     "c": "Albert One",
+     "a": [
+      "albert",
+      "альберт"
+     ],
+     "s": 0.0008,
+     "en": "Albert One"
+    },
+    {
+     "c": "Julia",
+     "a": [
+      "джулия",
+      "julia chatbot",
+      "julia maas-neotek"
+     ],
+     "s": 0.0012,
+     "en": "Julia"
+    },
+    {
+     "c": "Dr. Sbaitso",
+     "a": [
+      "sbaitso",
+      "сбейтсо",
+      "доктор сбайтсо"
+     ],
+     "s": 0.012,
+     "en": "Dr. Sbaitso"
+    },
+    {
+     "c": "Elbot",
+     "a": [
+      "элбот",
+      "el bot"
+     ],
+     "s": 0.003,
+     "en": "Elbot"
+    },
+    {
+     "c": "Ultra Hal",
+     "a": [
+      "ultra hal assistant",
+      "ультра хэл",
+      "hal assistant"
+     ],
+     "s": 0.0012,
+     "en": "Ultra Hal"
+    },
+    {
+     "c": "Ask Jeeves",
+     "a": [
+      "jeeves",
+      "асc джив",
+      "мистер дживс",
+      "ask jeeves bot"
+     ],
+     "s": 0.004,
+     "en": "Ask Jeeves"
+    },
+    {
+     "c": "Anna IKEA",
+     "a": [
+      "анна ikea",
+      "ikea anna",
+      "анна икеа",
+      "anna"
+     ],
+     "s": 0.002,
+     "en": "Anna (IKEA)"
+    },
+    {
+     "c": "Woebot",
+     "a": [
+      "вуботу",
+      "воубот"
+     ],
+     "s": 0.002,
+     "en": "Woebot"
+    },
+    {
+     "c": "Wysa",
+     "a": [
+      "вайса"
+     ],
+     "s": 0.0008,
+     "en": "Wysa"
+    },
+    {
+     "c": "Ellie",
+     "a": [
+      "элли",
+      "ellie darpa",
+      "ellie virtual human"
+     ],
+     "s": 0.0006,
+     "en": "Ellie"
+    },
+    {
+     "c": "MegaHAL",
+     "a": [
+      "мегахал",
+      "mega hal"
+     ],
+     "s": 0.0012,
+     "en": "MegaHAL"
+    },
+    {
+     "c": "Eliza Doctor",
+     "a": [
+      "doctor",
+      "доктор эliza",
+      "doctor script",
+      "доктор",
+      "doctor (eliza script)"
+     ],
+     "s": 0.004,
+     "en": "DOCTOR (ELIZA script)"
+    },
+    {
+     "c": "Emacs Psychotherapist",
+     "a": [
+      "emacs doctor",
+      "m-x doctor",
+      "emacs eliza",
+      "psychotherapist emacs"
+     ],
+     "s": 0.002,
+     "en": "Emacs Psychotherapist"
+    },
+    {
+     "c": "Rinna",
+     "a": [
+      "ринна",
+      "rinna microsoft"
+     ],
+     "s": 0.002,
+     "en": "Rinna"
+    },
+    {
+     "c": "ChatScript",
+     "a": [
+      "чатскрипт",
+      "chat script"
+     ],
+     "s": 0.0012,
+     "en": "ChatScript"
+    },
+    {
+     "c": "Pandorabots",
+     "a": [
+      "пандоработс",
+      "pandora bots"
+     ],
+     "s": 0.0012,
+     "en": "Pandorabots"
+    }
+   ],
+   "reject": [
+    "siri",
+    "alexa",
+    "алиса",
+    "cortana",
+    "chatgpt",
+    "gpt-4",
+    "claude",
+    "gemini",
+    "bard",
+    "grok",
+    "чат-бот",
+    "alisa",
+    "gpt4",
+    "chatbot"
+   ],
+   "golden": {
+    "c": "PARRY",
+    "why": "программа 1972 года психиатра Кеннета Колби из Стэнфорда, которая имитировала человека с параноидной шизофренией; в 1972 году её свели в разговоре с ELIZA"
+   },
+   "judgeHint": "Засчитывать чат-ботов и программы для разговора на естественном языке, вышедших до ноября 2022 года (ELIZA, PARRY, Cleverbot, Tay, Replika). Голосовых помощников (Siri, Alexa, Cortana, Яндекс Алиса) не засчитывать. ChatGPT и боты, вышедшие после (Claude, Gemini, Bard), не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "siri": "это голосовой помощник, а не чат-бот",
+    "alexa": "это голосовой помощник, а не чат-бот",
+    "алиса": "это голосовой помощник, а не чат-бот",
+    "cortana": "это голосовой помощник, а не чат-бот",
+    "chatgpt": "вышел в ноябре 2022 года, не раньше",
+    "gpt-4": "вышел в 2023 году, после ChatGPT",
+    "claude": "вышел в 2023 году, после ChatGPT",
+    "gemini": "вышел в 2023 году, после ChatGPT",
+    "bard": "вышел в 2023 году, после ChatGPT",
+    "grok": "вышел в 2023 году, после ChatGPT",
+    "чат-бот": "нужно назвать конкретного чат-бота"
+   },
+   "en": {
+    "text": "Name a chatbot released before ChatGPT",
+    "note": "Before November 2022, like ELIZA; voice assistants do not count",
+    "hint": "Count chatbots and natural-language conversation programs released before November 2022 (ELIZA, PARRY, Cleverbot, Tay, Replika). Voice assistants (Siri, Alexa, Cortana, Yandex Alice) do not count. ChatGPT and bots released after it (Claude, Gemini, Bard) do not count. Russian and English names count the same.",
+    "golden": "a 1972 program by psychiatrist Kenneth Colby at Stanford that simulated a person with paranoid schizophrenia; it was connected to ELIZA in a conversation in 1972",
+    "rejectWhy": {
+     "siri": "a voice assistant, not a chatbot",
+     "alexa": "a voice assistant, not a chatbot",
+     "alisa": "a voice assistant, not a chatbot",
+     "cortana": "a voice assistant, not a chatbot",
+     "chatgpt": "released in November 2022, not earlier",
+     "gpt4": "released in 2023, after ChatGPT",
+     "claude": "released in 2023, after ChatGPT",
+     "gemini": "released in 2023, after ChatGPT",
+     "bard": "released in 2023, after ChatGPT",
+     "grok": "released in 2023, after ChatGPT",
+     "chatbot": "name a specific chatbot"
+    }
+   }
+  },
+  {
+   "id": "i25r2",
+   "text": "Назовите человека, чьё имя входит в термин из ИИ или машинного обучения",
+   "note": "Достаточно фамилии, как Тьюринг (тест Тьюринга)",
+   "strip": [
+    "человек",
+    "учёный",
+    "ученый",
+    "фамилия",
+    "имя",
+    "person",
+    "scientist",
+    "surname",
+    "name",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Тьюринг",
+     "a": [
+      "turing",
+      "алан тьюринг",
+      "тест тьюринга",
+      "turing test",
+      "тьюринга",
+      "машина тьюринга",
+      "turing machine",
+      "alan turing",
+      "tyuring",
+      "tiuring"
+     ],
+     "s": 0.392,
+     "en": "Turing"
+    },
+    {
+     "c": "Байес",
+     "a": [
+      "bayes",
+      "томас байес",
+      "байесовский",
+      "bayesian",
+      "теорема байеса",
+      "naive bayes",
+      "наивный байес",
+      "bayes theorem",
+      "thomas bayes",
+      "baes"
+     ],
+     "s": 0.0872,
+     "en": "Bayes"
+    },
+    {
+     "c": "Маркова",
+     "a": [
+      "markov",
+      "марков",
+      "марковская цепь",
+      "markov chain",
+      "скрытая марковская модель",
+      "hidden markov",
+      "hmm",
+      "цепи маркова",
+      "hidden markov model",
+      "markov decision process",
+      "markova"
+     ],
+     "s": 0.0523,
+     "en": "Markov"
+    },
+    {
+     "c": "Гаусс",
+     "a": [
+      "gauss",
+      "gaussian",
+      "гауссовский",
+      "гауссиан",
+      "гауссово распределение",
+      "gaussian process",
+      "gaussian mixture"
+     ],
+     "s": 0.0436,
+     "en": "Gauss"
+    },
+    {
+     "c": "Больцман",
+     "a": [
+      "boltzmann",
+      "машина больцмана",
+      "boltzmann machine",
+      "больцмана",
+      "boltsman"
+     ],
+     "s": 0.0105,
+     "en": "Boltzmann"
+    },
+    {
+     "c": "Хопфилд",
+     "a": [
+      "hopfield",
+      "сеть хопфилда",
+      "hopfield network",
+      "хопфилда",
+      "khopfild",
+      "hopfild"
+     ],
+     "s": 0.0218,
+     "en": "Hopfield"
+    },
+    {
+     "c": "Розенблатт",
+     "a": [
+      "rosenblatt",
+      "перцептрон розенблатта",
+      "rosenblatt perceptron",
+      "розенблатта",
+      "rozenblatt"
+     ],
+     "s": 0.0174,
+     "en": "Rosenblatt"
+    },
+    {
+     "c": "Вапник",
+     "a": [
+      "vapnik",
+      "vc dimension",
+      "vc-размерность",
+      "vapnik chervonenkis"
+     ],
+     "s": 0.00523,
+     "en": "Vapnik"
+    },
+    {
+     "c": "Евклид",
+     "a": [
+      "euclid",
+      "euclidean",
+      "евклидово расстояние",
+      "euclidean distance",
+      "евклидова",
+      "yevklid",
+      "evklid"
+     ],
+     "s": 0.0105,
+     "en": "Euclid"
+    },
+    {
+     "c": "Манхэттен",
+     "a": [
+      "manhattan",
+      "манхэттенское расстояние",
+      "manhattan distance",
+      "mankhetten",
+      "manhetten"
+     ],
+     "s": 0.00349,
+     "en": "Manhattan"
+    },
+    {
+     "c": "Минковский",
+     "a": [
+      "minkowski",
+      "расстояние минковского",
+      "minkowski distance",
+      "minkovsky",
+      "minkovskiy",
+      "minkovskyy"
+     ],
+     "s": 0.00261,
+     "en": "Minkowski"
+    },
+    {
+     "c": "Махаланобис",
+     "a": [
+      "mahalanobis",
+      "расстояние махаланобиса",
+      "mahalanobis distance",
+      "makhalanobis"
+     ],
+     "s": 0.00261,
+     "en": "Mahalanobis"
+    },
+    {
+     "c": "Левенштейн",
+     "a": [
+      "levenshtein",
+      "расстояние левенштейна",
+      "levenshtein distance",
+      "levenshteyn"
+     ],
+     "s": 0.0105,
+     "en": "Levenshtein"
+    },
+    {
+     "c": "Жаккар",
+     "a": [
+      "jaccard",
+      "коэффициент жаккара",
+      "jaccard index",
+      "jaccard similarity",
+      "zhakkar"
+     ],
+     "s": 0.00349,
+     "en": "Jaccard"
+    },
+    {
+     "c": "Хэмминг",
+     "a": [
+      "hamming",
+      "расстояние хэмминга",
+      "hamming distance",
+      "код хэмминга",
+      "hamming code",
+      "khemming",
+      "hemming"
+     ],
+     "s": 0.00697,
+     "en": "Hamming"
+    },
+    {
+     "c": "Колмогоров",
+     "a": [
+      "kolmogorov",
+      "сложность колмогорова",
+      "kolmogorov complexity",
+      "колмогорова"
+     ],
+     "s": 0.00523,
+     "en": "Kolmogorov"
+    },
+    {
+     "c": "Шеннон",
+     "a": [
+      "shannon",
+      "клод шеннон",
+      "энтропия шеннона",
+      "shannon entropy",
+      "claude shannon",
+      "shennon"
+     ],
+     "s": 0.0105,
+     "en": "Shannon"
+    },
+    {
+     "c": "Кульбак",
+     "a": [
+      "kullback",
+      "kl divergence",
+      "дивергенция кульбака",
+      "kullback-leibler",
+      "кульбака лейблера",
+      "kulbak"
+     ],
+     "s": 0.00697,
+     "en": "Kullback"
+    },
+    {
+     "c": "Фишер",
+     "a": [
+      "fisher",
+      "критерий фишера",
+      "fisher information",
+      "iris fisher"
+     ],
+     "s": 0.00349,
+     "en": "Fisher"
+    },
+    {
+     "c": "Пирсон",
+     "a": [
+      "pearson",
+      "корреляция пирсона",
+      "pearson correlation",
+      "pirson"
+     ],
+     "s": 0.00697,
+     "en": "Pearson"
+    },
+    {
+     "c": "Спирмен",
+     "a": [
+      "spearman",
+      "корреляция спирмена",
+      "spearman correlation",
+      "spirmen"
+     ],
+     "s": 0.00261,
+     "en": "Spearman"
+    },
+    {
+     "c": "Стьюдент",
+     "a": [
+      "student",
+      "t-тест",
+      "student t",
+      "распределение стьюдента",
+      "student's t",
+      "student's t-test",
+      "styudent",
+      "stiudent"
+     ],
+     "s": 0.00261,
+     "en": "Student"
+    },
+    {
+     "c": "Лаплас",
+     "a": [
+      "laplace",
+      "лапласиан",
+      "laplacian",
+      "laplace smoothing",
+      "laplas"
+     ],
+     "s": 0.00349,
+     "en": "Laplace"
+    },
+    {
+     "c": "Фурье",
+     "a": [
+      "fourier",
+      "преобразование фурье",
+      "fourier transform",
+      "fft",
+      "furye",
+      "fure"
+     ],
+     "s": 0.00697,
+     "en": "Fourier"
+    },
+    {
+     "c": "Ньютон",
+     "a": [
+      "newton",
+      "метод ньютона",
+      "newton method",
+      "nyuton",
+      "niuton"
+     ],
+     "s": 0.00349,
+     "en": "Newton"
+    },
+    {
+     "c": "Ляпунов",
+     "a": [
+      "lyapunov",
+      "ляпунова",
+      "lyapunov function",
+      "liapunov"
+     ],
+     "s": 0.000697,
+     "en": "Lyapunov"
+    },
+    {
+     "c": "Фон Нейман",
+     "a": [
+      "von neumann",
+      "нейман",
+      "архитектура фон неймана",
+      "фон неймана",
+      "neumann",
+      "von neumann architecture",
+      "fon neyman"
+     ],
+     "s": 0.0261,
+     "en": "von Neumann"
+    },
+    {
+     "c": "Маккарти",
+     "a": [
+      "mccarthy",
+      "джон маккарти",
+      "john mccarthy",
+      "makkarti"
+     ],
+     "s": 0.0105,
+     "en": "McCarthy"
+    },
+    {
+     "c": "Минский",
+     "a": [
+      "minsky",
+      "марвин минский",
+      "marvin minsky",
+      "minskiy",
+      "minskyy"
+     ],
+     "s": 0.0105,
+     "en": "Minsky"
+    },
+    {
+     "c": "Хебб",
+     "a": [
+      "hebb",
+      "hebbian",
+      "правило хебба",
+      "hebbian learning",
+      "hebb rule",
+      "khebb"
+     ],
+     "s": 0.0105,
+     "en": "Hebb"
+    },
+    {
+     "c": "Мак-Каллок",
+     "a": [
+      "mcculloch",
+      "mcculloch pitts",
+      "макаллок",
+      "маккаллок",
+      "mcculloch-pitts neuron",
+      "нейрон мак-каллока питтса",
+      "mak-kallok"
+     ],
+     "s": 0.00523,
+     "en": "McCulloch"
+    },
+    {
+     "c": "Питтс",
+     "a": [
+      "pitts",
+      "питс",
+      "walter pitts"
+     ],
+     "s": 0.00174,
+     "en": "Pitts"
+    },
+    {
+     "c": "Вейценбаум",
+     "a": [
+      "weizenbaum",
+      "иозеф вейценбаум",
+      "joseph weizenbaum",
+      "veytsenbaum"
+     ],
+     "s": 0.00261,
+     "en": "Weizenbaum"
+    },
+    {
+     "c": "Сёрл",
+     "a": [
+      "searle",
+      "джон сёрл",
+      "китайская комната",
+      "chinese room",
+      "сёрла",
+      "john searle",
+      "syorl",
+      "serl"
+     ],
+     "s": 0.0131,
+     "en": "Searle"
+    },
+    {
+     "c": "Моравек",
+     "a": [
+      "moravec",
+      "ганс моравек",
+      "парадокс моравека",
+      "moravec's paradox",
+      "moravec paradox",
+      "hans moravec",
+      "moravek"
+     ],
+     "s": 0.00174,
+     "en": "Moravec"
+    },
+    {
+     "c": "Брукс",
+     "a": [
+      "brooks",
+      "родни брукс",
+      "rodney brooks",
+      "bruks"
+     ],
+     "s": 0.00105,
+     "en": "Brooks"
+    },
+    {
+     "c": "Асимов",
+     "a": [
+      "asimov",
+      "айзек азимов",
+      "три закона робототехники",
+      "азимов",
+      "законы азимова",
+      "isaac asimov",
+      "three laws of robotics"
+     ],
+     "s": 0.0261,
+     "en": "Asimov"
+    },
+    {
+     "c": "Чёрч",
+     "a": [
+      "church",
+      "тезис чёрча",
+      "church-turing",
+      "чёрча тьюринга",
+      "alonzo church",
+      "тезис черча тьюринга",
+      "church turing thesis",
+      "chyorch",
+      "cherch"
+     ],
+     "s": 0.00523,
+     "en": "Church"
+    },
+    {
+     "c": "Гёдель",
+     "a": [
+      "godel",
+      "гёделя",
+      "теорема гёделя",
+      "godel's incompleteness",
+      "godel's theorem",
+      "kurt godel",
+      "gyodel",
+      "gedel"
+     ],
+     "s": 0.00349,
+     "en": "Godel"
+    },
+    {
+     "c": "Бэббидж",
+     "a": [
+      "babbage",
+      "бэббиджа",
+      "чарльз бэббидж",
+      "charles babbage",
+      "bebbidzh"
+     ],
+     "s": 0.00174,
+     "en": "Babbage"
+    },
+    {
+     "c": "Ада Лавлейс",
+     "a": [
+      "lovelace",
+      "ada lovelace",
+      "лавлейс",
+      "ады лавлейс",
+      "ada lavleys"
+     ],
+     "s": 0.00697,
+     "en": "Lovelace"
+    },
+    {
+     "c": "Нэш",
+     "a": [
+      "nash",
+      "равновесие нэша",
+      "nash equilibrium",
+      "nesh"
+     ],
+     "s": 0.00349,
+     "en": "Nash"
+    },
+    {
+     "c": "Беллман",
+     "a": [
+      "bellman",
+      "уравнение беллмана",
+      "bellman equation"
+     ],
+     "s": 0.00349,
+     "en": "Bellman"
+    },
+    {
+     "c": "Дейкстра",
+     "a": [
+      "dijkstra",
+      "алгоритм дейкстры",
+      "dijkstra's algorithm",
+      "дейкстры",
+      "deykstra"
+     ],
+     "s": 0.0105,
+     "en": "Dijkstra"
+    },
+    {
+     "c": "Флойд",
+     "a": [
+      "floyd",
+      "флойд-уоршелл",
+      "floyd warshall"
+     ],
+     "s": 0.00105,
+     "en": "Floyd"
+    },
+    {
+     "c": "Монте-Карло",
+     "a": [
+      "monte carlo",
+      "метод монте-карло",
+      "mcts",
+      "monte carlo tree search",
+      "monte carlo method",
+      "monte-karlo"
+     ],
+     "s": 0.0105,
+     "en": "Monte Carlo"
+    },
+    {
+     "c": "Гиббс",
+     "a": [
+      "gibbs",
+      "сэмплирование по гиббсу",
+      "gibbs sampling"
+     ],
+     "s": 0.00261,
+     "en": "Gibbs"
+    },
+    {
+     "c": "Метрополис",
+     "a": [
+      "metropolis",
+      "metropolis hastings",
+      "метрополис-гастингс"
+     ],
+     "s": 0.00174,
+     "en": "Metropolis"
+    },
+    {
+     "c": "Лагранж",
+     "a": [
+      "lagrange",
+      "множители лагранжа",
+      "lagrange multipliers",
+      "lagranzh"
+     ],
+     "s": 0.00261,
+     "en": "Lagrange"
+    },
+    {
+     "c": "Тихонов",
+     "a": [
+      "tikhonov",
+      "регуляризация тихонова",
+      "tikhonov regularization",
+      "tihonov"
+     ],
+     "s": 0.00174,
+     "en": "Tikhonov"
+    },
+    {
+     "c": "Оккам",
+     "a": [
+      "occam",
+      "бритва оккама",
+      "occam's razor",
+      "ockham",
+      "okkam"
+     ],
+     "s": 0.0105,
+     "en": "Occam"
+    },
+    {
+     "c": "Хаффман",
+     "a": [
+      "huffman",
+      "код хаффмана",
+      "huffman coding",
+      "khaffman",
+      "haffman"
+     ],
+     "s": 0.00261,
+     "en": "Huffman"
+    },
+    {
+     "c": "Булев",
+     "a": [
+      "boole",
+      "буль",
+      "булева алгебра",
+      "boolean",
+      "булевы",
+      "george boole",
+      "bulev"
+     ],
+     "s": 0.0105,
+     "en": "Boole"
+    },
+    {
+     "c": "Эйлер",
+     "a": [
+      "euler",
+      "эйлера",
+      "euler method",
+      "eyler"
+     ],
+     "s": 0.00261,
+     "en": "Euler"
+    },
+    {
+     "c": "Коши",
+     "a": [
+      "cauchy",
+      "cauchy distribution",
+      "koshi"
+     ],
+     "s": 0.000697,
+     "en": "Cauchy"
+    },
+    {
+     "c": "Вейвлет Хаар",
+     "a": [
+      "haar",
+      "хаар",
+      "хаара",
+      "haar cascade",
+      "каскады хаара",
+      "haar wavelet",
+      "veyvlet khaar",
+      "veyvlet haar"
+     ],
+     "s": 0.00261,
+     "en": "Haar"
+    },
+    {
+     "c": "Витерби",
+     "a": [
+      "viterbi",
+      "алгоритм витерби",
+      "viterbi algorithm"
+     ],
+     "s": 0.00261,
+     "en": "Viterbi"
+    },
+    {
+     "c": "Калман",
+     "a": [
+      "kalman",
+      "фильтр калмана",
+      "kalman filter"
+     ],
+     "s": 0.0105,
+     "en": "Kalman"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "alexa",
+    "человек",
+    "тест",
+    "person",
+    "test"
+   ],
+   "golden": {
+    "c": "Моравек",
+    "why": "парадокс Моравека: то, что людям даётся трудно (логика, шахматы), машинам проще, а то, что даётся легко (ходить, видеть), машинам тяжело; эту мысль в 1980-х сформулировали Ганс Моравек, Родни Брукс, Марвин Минский и другие"
+   },
+   "judgeHint": "Засчитывать людей, чья фамилия входит в термин, закон, парадокс, сеть, тест или алгоритм из ИИ, машинного обучения и смежной математики (Тьюринг, Байес, Марков, Гаусс, Хопфилд, Моравек). Достаточно фамилии, имя и фамилия засчитываются так же. Людей, у которых нет термина с их именем, и вымышленных персонажей не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это продукт, а не человек",
+    "alexa": "это имя продукта, а не человека из термина",
+    "человек": "нужна конкретная фамилия",
+    "тест": "нужна конкретная фамилия"
+   },
+   "en": {
+    "text": "Name a person whose name is part of a term in AI or machine learning",
+    "note": "Surname is enough, like Turing (Turing test)",
+    "hint": "Count people whose surname is part of a term, law, paradox, network, test or algorithm from AI, machine learning and related mathematics (Turing, Bayes, Markov, Gauss, Hopfield, Moravec). The surname is enough, full names count the same. People without a term named after them and fictional characters do not count. Russian and English names count the same.",
+    "golden": "Moravec's paradox: what is hard for people (logic, chess) is easier for machines, and what is easy (walking, seeing) is hard for machines; this was articulated in the 1980s by Moravec, Rodney Brooks, Marvin Minsky and others",
+    "rejectWhy": {
+     "chatgpt": "a product, not a person",
+     "alexa": "a product name, not a person in a term",
+     "person": "a specific surname is needed",
+     "test": "a specific surname is needed"
+    }
+   }
+  },
+  {
+   "id": "i25r3",
+   "text": "Назовите описательную статистику",
+   "note": "Число, которое описывает данные, как медиана",
+   "strip": [
+    "статистика",
+    "описательная статистика",
+    "показатель",
+    "метрика",
+    "мера",
+    "statistic",
+    "descriptive statistic",
+    "measure",
+    "metric",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Среднее",
+     "a": [
+      "mean",
+      "среднее арифметическое",
+      "average",
+      "arithmetic mean",
+      "средняя",
+      "среднее значение",
+      "avg",
+      "sredneye",
+      "srednee"
+     ],
+     "s": 0.284,
+     "en": "Mean"
+    },
+    {
+     "c": "Медиана",
+     "a": [
+      "median",
+      "медиан",
+      "медианное значение",
+      "median value",
+      "mediana"
+     ],
+     "s": 0.142,
+     "en": "Median"
+    },
+    {
+     "c": "Мода",
+     "a": [
+      "mode",
+      "модальное значение",
+      "модальное",
+      "modal value",
+      "moda"
+     ],
+     "s": 0.071,
+     "en": "Mode"
+    },
+    {
+     "c": "Дисперсия",
+     "a": [
+      "variance",
+      "var",
+      "вариация",
+      "дисперсия выборки",
+      "sample variance",
+      "dispersiya",
+      "dispersiia"
+     ],
+     "s": 0.0497,
+     "en": "Variance"
+    },
+    {
+     "c": "Стандартное отклонение",
+     "a": [
+      "standard deviation",
+      "std",
+      "сигма",
+      "среднеквадратическое отклонение",
+      "стандартное отклонение выборки",
+      "std dev",
+      "sd",
+      "ско",
+      "среднеквадратичное отклонение",
+      "standartnoye otkloneniye",
+      "standartnoe otklonenie"
+     ],
+     "s": 0.071,
+     "en": "Standard deviation"
+    },
+    {
+     "c": "Размах",
+     "a": [
+      "range",
+      "диапазон",
+      "размах выборки",
+      "spread",
+      "razmakh",
+      "razmah"
+     ],
+     "s": 0.0284,
+     "en": "Range"
+    },
+    {
+     "c": "Квартиль",
+     "a": [
+      "quartile",
+      "квартили",
+      "q1",
+      "q3",
+      "quartiles",
+      "kvartil"
+     ],
+     "s": 0.0213,
+     "en": "Quartile"
+    },
+    {
+     "c": "Процентиль",
+     "a": [
+      "percentile",
+      "перцентиль",
+      "процентили",
+      "перцентили",
+      "percentiles",
+      "protsentil"
+     ],
+     "s": 0.0142,
+     "en": "Percentile"
+    },
+    {
+     "c": "Межквартильный размах",
+     "a": [
+      "iqr",
+      "interquartile range",
+      "интерквартильный размах",
+      "межквартильный интервал",
+      "mezhkvartilny razmakh",
+      "mezhkvartilny razmah",
+      "mezhkvartilniy razmakh",
+      "mezhkvartilnyy razmakh"
+     ],
+     "s": 0.0142,
+     "en": "Interquartile range"
+    },
+    {
+     "c": "Минимум",
+     "a": [
+      "min",
+      "минимальное значение",
+      "minimum",
+      "minimum value"
+     ],
+     "s": 0.0213,
+     "en": "Minimum"
+    },
+    {
+     "c": "Максимум",
+     "a": [
+      "max",
+      "максимальное значение",
+      "maximum",
+      "maximum value",
+      "maksimum"
+     ],
+     "s": 0.0213,
+     "en": "Maximum"
+    },
+    {
+     "c": "Корреляция",
+     "a": [
+      "correlation",
+      "коэффициент корреляции",
+      "корреляция пирсона",
+      "pearson correlation",
+      "correlation coefficient",
+      "korrelyatsiya",
+      "korreliatsiia"
+     ],
+     "s": 0.0213,
+     "en": "Correlation"
+    },
+    {
+     "c": "Ковариация",
+     "a": [
+      "covariance",
+      "cov",
+      "kovariatsiya",
+      "kovariatsiia"
+     ],
+     "s": 0.0106,
+     "en": "Covariance"
+    },
+    {
+     "c": "Коэффициент вариации",
+     "a": [
+      "coefficient of variation",
+      "cv",
+      "вариации коэффициент",
+      "koeffitsiyent variatsii",
+      "koeffitsient variatsii"
+     ],
+     "s": 0.00568,
+     "en": "Coefficient of variation"
+    },
+    {
+     "c": "Асимметрия",
+     "a": [
+      "skewness",
+      "skew",
+      "коэффициент асимметрии",
+      "asimmetriya",
+      "asimmetriia"
+     ],
+     "s": 0.0071,
+     "en": "Skewness"
+    },
+    {
+     "c": "Эксцесс",
+     "a": [
+      "kurtosis",
+      "куртозис",
+      "коэффициент эксцесса",
+      "ekstsess"
+     ],
+     "s": 0.0071,
+     "en": "Kurtosis"
+    },
+    {
+     "c": "Сумма",
+     "a": [
+      "sum",
+      "total",
+      "итого",
+      "общая сумма",
+      "summa"
+     ],
+     "s": 0.00852,
+     "en": "Sum"
+    },
+    {
+     "c": "Количество",
+     "a": [
+      "count",
+      "число наблюдений",
+      "n",
+      "объём выборки",
+      "размер выборки",
+      "sample size",
+      "kolichestvo"
+     ],
+     "s": 0.00852,
+     "en": "Count"
+    },
+    {
+     "c": "Среднее геометрическое",
+     "a": [
+      "geometric mean",
+      "геометрическое среднее",
+      "sredneye geometricheskoye",
+      "srednee geometricheskoe"
+     ],
+     "s": 0.00852,
+     "en": "Geometric mean"
+    },
+    {
+     "c": "Среднее гармоническое",
+     "a": [
+      "harmonic mean",
+      "гармоническое среднее",
+      "sredneye garmonicheskoye",
+      "srednee garmonicheskoe"
+     ],
+     "s": 0.00568,
+     "en": "Harmonic mean"
+    },
+    {
+     "c": "Среднее квадратичное",
+     "a": [
+      "quadratic mean",
+      "rms",
+      "root mean square",
+      "среднеквадратичное",
+      "среднее квадратическое",
+      "sredneye kvadratichnoye",
+      "srednee kvadratichnoe"
+     ],
+     "s": 0.00284,
+     "en": "Root mean square"
+    },
+    {
+     "c": "Взвешенное среднее",
+     "a": [
+      "weighted mean",
+      "weighted average",
+      "средневзвешенное",
+      "vzveshennoye sredneye",
+      "vzveshennoe srednee"
+     ],
+     "s": 0.00568,
+     "en": "Weighted mean"
+    },
+    {
+     "c": "Усечённое среднее",
+     "a": [
+      "trimmed mean",
+      "truncated mean",
+      "usechyonnoye sredneye",
+      "usechennoe srednee"
+     ],
+     "s": 0.00213,
+     "en": "Trimmed mean"
+    },
+    {
+     "c": "Винзоризованное среднее",
+     "a": [
+      "winsorized mean",
+      "винзоризация",
+      "winsorized",
+      "vinzorizovannoye sredneye",
+      "vinzorizovannoe srednee"
+     ],
+     "s": 0.000426,
+     "en": "Winsorized mean"
+    },
+    {
+     "c": "Трёхсредняя",
+     "a": [
+      "trimean",
+      "тримин",
+      "трёхсреднее",
+      "tukey trimean",
+      "tryokhsrednyaya",
+      "trehsredniaia"
+     ],
+     "s": 0.00142,
+     "en": "Trimean"
+    },
+    {
+     "c": "Среднее размаха",
+     "a": [
+      "midrange",
+      "середина размаха",
+      "mid-range",
+      "sredneye razmakha",
+      "srednee razmaha"
+     ],
+     "s": 0.000568,
+     "en": "Midrange"
+    },
+    {
+     "c": "Срединное отклонение",
+     "a": [
+      "median absolute deviation",
+      "mad",
+      "медианное абсолютное отклонение",
+      "среднее абсолютное отклонение",
+      "mean absolute deviation",
+      "sredinnoye otkloneniye",
+      "sredinnoe otklonenie"
+     ],
+     "s": 0.00568,
+     "en": "Median absolute deviation"
+    },
+    {
+     "c": "Стандартная ошибка",
+     "a": [
+      "standard error",
+      "sem",
+      "se",
+      "стандартная ошибка среднего",
+      "ошибка среднего",
+      "standartnaya oshibka",
+      "standartnaia oshibka"
+     ],
+     "s": 0.00852,
+     "en": "Standard error"
+    },
+    {
+     "c": "Доверительный интервал",
+     "a": [
+      "confidence interval",
+      "ci",
+      "ди",
+      "doveritelny interval",
+      "doveritelniy interval",
+      "doveritelnyy interval"
+     ],
+     "s": 0.00852,
+     "en": "Confidence interval"
+    },
+    {
+     "c": "Z-оценка",
+     "a": [
+      "z-score",
+      "z-значение",
+      "стандартизованная оценка",
+      "standard score",
+      "z-otsenka"
+     ],
+     "s": 0.00426,
+     "en": "Z-score"
+    },
+    {
+     "c": "Ранг",
+     "a": [
+      "rank",
+      "ранги",
+      "ranks",
+      "rang"
+     ],
+     "s": 0.00284,
+     "en": "Rank"
+    },
+    {
+     "c": "Частота",
+     "a": [
+      "frequency",
+      "частоты",
+      "абсолютная частота",
+      "absolute frequency",
+      "chastota"
+     ],
+     "s": 0.00852,
+     "en": "Frequency"
+    },
+    {
+     "c": "Относительная частота",
+     "a": [
+      "relative frequency",
+      "доля",
+      "доли",
+      "proportion",
+      "otnositelnaya chastota",
+      "otnositelnaia chastota"
+     ],
+     "s": 0.00568,
+     "en": "Relative frequency"
+    },
+    {
+     "c": "Накопленная частота",
+     "a": [
+      "cumulative frequency",
+      "кумулятивная частота",
+      "nakoplennaya chastota",
+      "nakoplennaia chastota"
+     ],
+     "s": 0.00142,
+     "en": "Cumulative frequency"
+    },
+    {
+     "c": "Коэффициент детерминации",
+     "a": [
+      "r squared",
+      "r2",
+      "r-квадрат",
+      "коэффициент детерминации r2",
+      "coefficient of determination",
+      "koeffitsiyent determinatsii",
+      "koeffitsient determinatsii"
+     ],
+     "s": 0.0071,
+     "en": "R-squared"
+    },
+    {
+     "c": "Коэффициент Джини",
+     "a": [
+      "gini",
+      "gini coefficient",
+      "джини",
+      "индекс джини",
+      "gini index",
+      "koeffitsiyent dzhini",
+      "koeffitsient dzhini"
+     ],
+     "s": 0.00568,
+     "en": "Gini coefficient"
+    },
+    {
+     "c": "Энтропия",
+     "a": [
+      "entropy",
+      "шеннона энтропия",
+      "entropy shannon",
+      "shannon entropy",
+      "entropiya",
+      "entropiia"
+     ],
+     "s": 0.00426,
+     "en": "Entropy"
+    },
+    {
+     "c": "Децили",
+     "a": [
+      "decile",
+      "децил",
+      "deciles",
+      "detsili"
+     ],
+     "s": 0.00284,
+     "en": "Decile"
+    },
+    {
+     "c": "Квинтиль",
+     "a": [
+      "quintile",
+      "квинтили",
+      "quintiles",
+      "kvintil"
+     ],
+     "s": 0.00142,
+     "en": "Quintile"
+    },
+    {
+     "c": "Выбросы",
+     "a": [
+      "outlier",
+      "outliers",
+      "выброс",
+      "vybrosy",
+      "vybrosiy",
+      "vybrosyy"
+     ],
+     "s": 0.00426,
+     "en": "Outliers"
+    },
+    {
+     "c": "Автокорреляция",
+     "a": [
+      "autocorrelation",
+      "acf",
+      "автокорреляционная функция",
+      "avtokorrelyatsiya",
+      "avtokorreliatsiia"
+     ],
+     "s": 0.00213,
+     "en": "Autocorrelation"
+    },
+    {
+     "c": "Коэффициент Спирмена",
+     "a": [
+      "spearman correlation",
+      "спирмен",
+      "ранговая корреляция",
+      "spearman",
+      "rank correlation",
+      "koeffitsiyent spirmena",
+      "koeffitsient spirmena"
+     ],
+     "s": 0.00284,
+     "en": "Spearman correlation"
+    },
+    {
+     "c": "Коэффициент Кендалла",
+     "a": [
+      "kendall tau",
+      "кендалл",
+      "tau кендалла",
+      "kendall",
+      "koeffitsiyent kendalla",
+      "koeffitsient kendalla"
+     ],
+     "s": 0.00142,
+     "en": "Kendall tau"
+    },
+    {
+     "c": "Моменты",
+     "a": [
+      "moments",
+      "момент",
+      "moment",
+      "центральный момент",
+      "central moment",
+      "momenty",
+      "momentiy",
+      "momentyy"
+     ],
+     "s": 0.00142,
+     "en": "Moments"
+    },
+    {
+     "c": "Сводка из пяти чисел",
+     "a": [
+      "five-number summary",
+      "пятичисловая сводка",
+      "svodka iz pyati chisel",
+      "svodka iz piati chisel"
+     ],
+     "s": 0.00213,
+     "en": "Five-number summary"
+    },
+    {
+     "c": "Boxplot",
+     "a": [
+      "ящик с усами",
+      "box plot",
+      "боксплот",
+      "ящик с усами диаграмма",
+      "box and whisker"
+     ],
+     "s": 0.00284,
+     "en": "Boxplot"
+    },
+    {
+     "c": "Сумма квадратов",
+     "a": [
+      "sum of squares",
+      "ss",
+      "сумма квадратов отклонений",
+      "sse",
+      "rss",
+      "summa kvadratov"
+     ],
+     "s": 0.00213,
+     "en": "Sum of squares"
+    },
+    {
+     "c": "RMSE",
+     "a": [
+      "среднеквадратичная ошибка",
+      "корень из mse",
+      "root mean squared error"
+     ],
+     "s": 0.00426,
+     "en": "RMSE"
+    },
+    {
+     "c": "MAE",
+     "a": [
+      "средняя абсолютная ошибка",
+      "mean absolute error"
+     ],
+     "s": 0.00284,
+     "en": "MAE"
+    },
+    {
+     "c": "MSE",
+     "a": [
+      "среднеквадратическая ошибка",
+      "mean squared error"
+     ],
+     "s": 0.00284,
+     "en": "MSE"
+    }
+   ],
+   "reject": [
+    "p value",
+    "t-тест",
+    "регрессия",
+    "статистика",
+    "гистограмма",
+    "regression",
+    "statistic",
+    "histogram"
+   ],
+   "golden": {
+    "c": "Трёхсредняя",
+    "why": "мера центра распределения: взвешенное среднее квартилей (Q1 + 2*Q2 + Q3) / 4; её популяризировал Джон Тьюки в книге 1977 года"
+   },
+   "judgeHint": "Засчитывать числовые показатели, которые описывают выборку или распределение: центра (среднее, медиана, мода), разброса (дисперсия, стандартное отклонение, размах), формы (асимметрия, эксцесс), связи (корреляция, ковариация) и положения (квартиль, процентиль). Критерии проверки гипотез, модели и графики не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "p value": "это результат проверки гипотезы, а не описательная статистика",
+    "t-тест": "это критерий проверки гипотез, а не описательная статистика",
+    "регрессия": "это модель, а не описательная статистика",
+    "статистика": "нужна конкретная описательная статистика",
+    "гистограмма": "это график, а не число"
+   },
+   "en": {
+    "text": "Name a descriptive statistic",
+    "note": "A number that summarizes data, like the median",
+    "hint": "Count numerical measures that describe a sample or distribution: center (mean, median, mode), spread (variance, standard deviation, range), shape (skewness, kurtosis), association (correlation, covariance) and position (quartile, percentile). Hypothesis tests, models and charts do not count. Russian and English names count the same.",
+    "golden": "a measure of the center of a distribution, a weighted average of the quartiles (Q1 + 2*Q2 + Q3) / 4, popularized by John Tukey in his 1977 book",
+    "rejectWhy": {
+     "p value": "a hypothesis test result, not a descriptive statistic",
+     "t-тест": "a hypothesis test, not a descriptive statistic",
+     "regression": "a model, not a descriptive statistic",
+     "statistic": "name a specific descriptive statistic",
+     "histogram": "a chart, not a number"
+    }
+   }
+  },
+  {
+   "id": "i25r4",
+   "text": "Назовите инструмент CI/CD или DevOps",
+   "note": "Как Jenkins или Docker",
+   "strip": [
+    "инструмент",
+    "программа",
+    "devops",
+    "ci/cd",
+    "утилита",
+    "tool",
+    "devops tool",
+    "ci/cd tool",
+    "software",
+    "utility",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Docker",
+     "a": [
+      "докер",
+      "docker engine",
+      "docker desktop",
+      "docker compose",
+      "докер компоуз"
+     ],
+     "s": 0.309,
+     "en": "Docker"
+    },
+    {
+     "c": "Jenkins",
+     "a": [
+      "дженкинс",
+      "дженкинс ci",
+      "jenkins ci"
+     ],
+     "s": 0.0686,
+     "en": "Jenkins"
+    },
+    {
+     "c": "Kubernetes",
+     "a": [
+      "кубернетес",
+      "k8s",
+      "кубер",
+      "куб",
+      "к8с",
+      "kubernets",
+      "кубернетис",
+      "kube"
+     ],
+     "s": 0.0686,
+     "en": "Kubernetes"
+    },
+    {
+     "c": "GitHub Actions",
+     "a": [
+      "гитхаб экшнс",
+      "gh actions",
+      "экшны",
+      "гитхаб actions",
+      "actions"
+     ],
+     "s": 0.0514,
+     "en": "GitHub Actions"
+    },
+    {
+     "c": "GitLab CI",
+     "a": [
+      "гитлаб ci",
+      "gitlab ci/cd",
+      "gitlab",
+      "gitlab runner",
+      "гитлаб",
+      "gitlab pipelines"
+     ],
+     "s": 0.0514,
+     "en": "GitLab CI"
+    },
+    {
+     "c": "Terraform",
+     "a": [
+      "терраформ",
+      "тераформ",
+      "hashicorp terraform",
+      "terraform cloud"
+     ],
+     "s": 0.0343,
+     "en": "Terraform"
+    },
+    {
+     "c": "Ansible",
+     "a": [
+      "ансибл",
+      "ансибль",
+      "red hat ansible",
+      "ansible playbook"
+     ],
+     "s": 0.0343,
+     "en": "Ansible"
+    },
+    {
+     "c": "CircleCI",
+     "a": [
+      "серклси",
+      "circle ci",
+      "серкл си ай"
+     ],
+     "s": 0.0154,
+     "en": "CircleCI"
+    },
+    {
+     "c": "Travis CI",
+     "a": [
+      "трэвис",
+      "travis",
+      "трэвис си ай",
+      "тревис"
+     ],
+     "s": 0.0137,
+     "en": "Travis CI"
+    },
+    {
+     "c": "TeamCity",
+     "a": [
+      "тимсити",
+      "team city",
+      "jetbrains teamcity",
+      "teamcitiy",
+      "teamcityy"
+     ],
+     "s": 0.0137,
+     "en": "TeamCity"
+    },
+    {
+     "c": "Bamboo",
+     "a": [
+      "бамбу",
+      "atlassian bamboo",
+      "бамбук"
+     ],
+     "s": 0.00514,
+     "en": "Bamboo"
+    },
+    {
+     "c": "Azure DevOps",
+     "a": [
+      "azure pipelines",
+      "азур девопс",
+      "azure devops services",
+      "tfs",
+      "vsts",
+      "visual studio team services"
+     ],
+     "s": 0.0137,
+     "en": "Azure DevOps"
+    },
+    {
+     "c": "Argo CD",
+     "a": [
+      "argocd",
+      "арго cd",
+      "argo",
+      "арго",
+      "argo cd gitops"
+     ],
+     "s": 0.0103,
+     "en": "Argo CD"
+    },
+    {
+     "c": "Flux",
+     "a": [
+      "flux cd",
+      "флакс",
+      "fluxcd",
+      "flux cd gitops"
+     ],
+     "s": 0.00274,
+     "en": "Flux"
+    },
+    {
+     "c": "Helm",
+     "a": [
+      "хелм",
+      "helm charts",
+      "helm chart"
+     ],
+     "s": 0.0137,
+     "en": "Helm"
+    },
+    {
+     "c": "Puppet",
+     "a": [
+      "паппет",
+      "папет"
+     ],
+     "s": 0.0137,
+     "en": "Puppet"
+    },
+    {
+     "c": "Chef",
+     "a": [
+      "шеф",
+      "chef infra",
+      "chef software"
+     ],
+     "s": 0.012,
+     "en": "Chef"
+    },
+    {
+     "c": "SaltStack",
+     "a": [
+      "солтстек",
+      "salt",
+      "соль",
+      "salt stack",
+      "saltstack project"
+     ],
+     "s": 0.00412,
+     "en": "SaltStack"
+    },
+    {
+     "c": "Vagrant",
+     "a": [
+      "вагрант"
+     ],
+     "s": 0.00857,
+     "en": "Vagrant"
+    },
+    {
+     "c": "Packer",
+     "a": [
+      "пакер",
+      "hashicorp packer"
+     ],
+     "s": 0.00274,
+     "en": "Packer"
+    },
+    {
+     "c": "Prometheus",
+     "a": [
+      "прометей",
+      "прометеус",
+      "prometheus monitoring"
+     ],
+     "s": 0.0137,
+     "en": "Prometheus"
+    },
+    {
+     "c": "Grafana",
+     "a": [
+      "графана",
+      "grafana dashboards"
+     ],
+     "s": 0.0137,
+     "en": "Grafana"
+    },
+    {
+     "c": "Nagios",
+     "a": [
+      "нагиос",
+      "нагиоз"
+     ],
+     "s": 0.00412,
+     "en": "Nagios"
+    },
+    {
+     "c": "Zabbix",
+     "a": [
+      "заббикс",
+      "забикс"
+     ],
+     "s": 0.00857,
+     "en": "Zabbix"
+    },
+    {
+     "c": "Datadog",
+     "a": [
+      "датадог",
+      "дата дог",
+      "datadog apm",
+      "data dog"
+     ],
+     "s": 0.00514,
+     "en": "Datadog"
+    },
+    {
+     "c": "ELK",
+     "a": [
+      "elk stack",
+      "elasticsearch",
+      "elastic stack",
+      "логстеш",
+      "logstash",
+      "kibana",
+      "кибана",
+      "эластик"
+     ],
+     "s": 0.0103,
+     "en": "ELK Stack"
+    },
+    {
+     "c": "Splunk",
+     "a": [
+      "сплунк",
+      "splunk enterprise"
+     ],
+     "s": 0.00274,
+     "en": "Splunk"
+    },
+    {
+     "c": "New Relic",
+     "a": [
+      "нью релик",
+      "new relic apm",
+      "newrelic"
+     ],
+     "s": 0.00206,
+     "en": "New Relic"
+    },
+    {
+     "c": "Sentry",
+     "a": [
+      "сентри",
+      "sentry io",
+      "sentry.io",
+      "sentriy",
+      "sentryy"
+     ],
+     "s": 0.00412,
+     "en": "Sentry"
+    },
+    {
+     "c": "SonarQube",
+     "a": [
+      "сонаркуб",
+      "sonar",
+      "сонар",
+      "sonarcloud",
+      "sonar qube"
+     ],
+     "s": 0.00857,
+     "en": "SonarQube"
+    },
+    {
+     "c": "Nexus",
+     "a": [
+      "нексус",
+      "sonatype nexus",
+      "nexus repository"
+     ],
+     "s": 0.00412,
+     "en": "Nexus"
+    },
+    {
+     "c": "Artifactory",
+     "a": [
+      "артифактори",
+      "jfrog artifactory",
+      "jfrog",
+      "artifactoriy",
+      "artifactoryy"
+     ],
+     "s": 0.00412,
+     "en": "Artifactory"
+    },
+    {
+     "c": "Maven",
+     "a": [
+      "мавен",
+      "apache maven"
+     ],
+     "s": 0.00514,
+     "en": "Maven"
+    },
+    {
+     "c": "Gradle",
+     "a": [
+      "грейдл",
+      "градл",
+      "gradle build"
+     ],
+     "s": 0.00412,
+     "en": "Gradle"
+    },
+    {
+     "c": "Make",
+     "a": [
+      "мейк",
+      "makefile",
+      "make file",
+      "gnu make"
+     ],
+     "s": 0.00274,
+     "en": "Make"
+    },
+    {
+     "c": "Bazel",
+     "a": [
+      "базел",
+      "bazel build",
+      "google bazel"
+     ],
+     "s": 0.00137,
+     "en": "Bazel"
+    },
+    {
+     "c": "npm",
+     "a": [
+      "нпм",
+      "node package manager",
+      "npm scripts"
+     ],
+     "s": 0.00206,
+     "en": "npm"
+    },
+    {
+     "c": "Webpack",
+     "a": [
+      "вебпак",
+      "веб пак",
+      "webpack bundler"
+     ],
+     "s": 0.00103,
+     "en": "Webpack"
+    },
+    {
+     "c": "Spinnaker",
+     "a": [
+      "спиннакер"
+     ],
+     "s": 0.000857,
+     "en": "Spinnaker"
+    },
+    {
+     "c": "Tekton",
+     "a": [
+      "тектон",
+      "tekton pipelines"
+     ],
+     "s": 0.000514,
+     "en": "Tekton"
+    },
+    {
+     "c": "Drone",
+     "a": [
+      "дрон",
+      "drone ci",
+      "drone.io"
+     ],
+     "s": 0.00137,
+     "en": "Drone CI"
+    },
+    {
+     "c": "Buildkite",
+     "a": [
+      "билдкайт",
+      "build kite"
+     ],
+     "s": 0.00103,
+     "en": "Buildkite"
+    },
+    {
+     "c": "Concourse",
+     "a": [
+      "конкорс",
+      "concourse ci"
+     ],
+     "s": 0.000686,
+     "en": "Concourse CI"
+    },
+    {
+     "c": "GoCD",
+     "a": [
+      "го сд",
+      "go cd",
+      "thoughtworks go"
+     ],
+     "s": 0.000857,
+     "en": "GoCD"
+    },
+    {
+     "c": "Codefresh",
+     "a": [
+      "кодфреш",
+      "code fresh"
+     ],
+     "s": 0.000412,
+     "en": "Codefresh"
+    },
+    {
+     "c": "Harness",
+     "a": [
+      "харнесс",
+      "harness.io",
+      "harness ci"
+     ],
+     "s": 0.000686,
+     "en": "Harness"
+    },
+    {
+     "c": "Octopus Deploy",
+     "a": [
+      "октопус деплой",
+      "octopus",
+      "октопус"
+     ],
+     "s": 0.00137,
+     "en": "Octopus Deploy"
+    },
+    {
+     "c": "CruiseControl",
+     "a": [
+      "круиз контрол",
+      "cruise control",
+      "cruisecontrol.net"
+     ],
+     "s": 0.000686,
+     "en": "CruiseControl"
+    },
+    {
+     "c": "Hudson",
+     "a": [
+      "хадсон",
+      "hudson ci",
+      "hudson jenkins"
+     ],
+     "s": 0.000686,
+     "en": "Hudson"
+    },
+    {
+     "c": "Buildbot",
+     "a": [
+      "билдбот",
+      "build bot"
+     ],
+     "s": 0.000686,
+     "en": "Buildbot"
+    },
+    {
+     "c": "AWS CodePipeline",
+     "a": [
+      "codepipeline",
+      "codebuild",
+      "aws codebuild",
+      "aws codedeploy",
+      "codedeploy"
+     ],
+     "s": 0.00274,
+     "en": "AWS CodePipeline"
+    },
+    {
+     "c": "Google Cloud Build",
+     "a": [
+      "cloud build",
+      "gcb",
+      "google cloud build gcp"
+     ],
+     "s": 0.00137,
+     "en": "Google Cloud Build"
+    },
+    {
+     "c": "Bitbucket Pipelines",
+     "a": [
+      "bitbucket",
+      "битбакет",
+      "bitbucket ci"
+     ],
+     "s": 0.00343,
+     "en": "Bitbucket Pipelines"
+    },
+    {
+     "c": "Vault",
+     "a": [
+      "волт",
+      "hashicorp vault",
+      "vault hashicorp"
+     ],
+     "s": 0.00274,
+     "en": "Vault"
+    },
+    {
+     "c": "Consul",
+     "a": [
+      "консул",
+      "hashicorp consul"
+     ],
+     "s": 0.00137,
+     "en": "Consul"
+    },
+    {
+     "c": "Nomad",
+     "a": [
+      "номад",
+      "hashicorp nomad"
+     ],
+     "s": 0.00103,
+     "en": "Nomad"
+    },
+    {
+     "c": "Pulumi",
+     "a": [
+      "пулуми",
+      "пулюми"
+     ],
+     "s": 0.00206,
+     "en": "Pulumi"
+    },
+    {
+     "c": "CloudFormation",
+     "a": [
+      "клауд формейшн",
+      "aws cloudformation",
+      "cfn"
+     ],
+     "s": 0.00412,
+     "en": "CloudFormation"
+    },
+    {
+     "c": "Crossplane",
+     "a": [
+      "кроссплейн",
+      "crossplane io"
+     ],
+     "s": 0.000343,
+     "en": "Crossplane"
+    },
+    {
+     "c": "OpenShift",
+     "a": [
+      "опеншифт",
+      "red hat openshift",
+      "okd"
+     ],
+     "s": 0.00412,
+     "en": "OpenShift"
+    },
+    {
+     "c": "Rancher",
+     "a": [
+      "ранчер",
+      "rancher k3s",
+      "k3s"
+     ],
+     "s": 0.00274,
+     "en": "Rancher"
+    },
+    {
+     "c": "Docker Swarm",
+     "a": [
+      "сворм",
+      "докер сворм",
+      "swarm",
+      "docker swarm mode"
+     ],
+     "s": 0.00412,
+     "en": "Docker Swarm"
+    },
+    {
+     "c": "Podman",
+     "a": [
+      "подман"
+     ],
+     "s": 0.00412,
+     "en": "Podman"
+    },
+    {
+     "c": "Skaffold",
+     "a": [
+      "скаффолд"
+     ],
+     "s": 0.000412,
+     "en": "Skaffold"
+    },
+    {
+     "c": "Tilt",
+     "a": [
+      "тилт",
+      "tilt dev"
+     ],
+     "s": 0.000412,
+     "en": "Tilt"
+    },
+    {
+     "c": "Kustomize",
+     "a": [
+      "кастомайз",
+      "kustomize k8s"
+     ],
+     "s": 0.00137,
+     "en": "Kustomize"
+    },
+    {
+     "c": "Istio",
+     "a": [
+      "истио",
+      "istio mesh",
+      "service mesh istio"
+     ],
+     "s": 0.00206,
+     "en": "Istio"
+    },
+    {
+     "c": "Linkerd",
+     "a": [
+      "линкерд"
+     ],
+     "s": 0.000343,
+     "en": "Linkerd"
+    },
+    {
+     "c": "Trivy",
+     "a": [
+      "триви",
+      "trivy scanner",
+      "triviy",
+      "trivyy"
+     ],
+     "s": 0.00103,
+     "en": "Trivy"
+    },
+    {
+     "c": "Snyk",
+     "a": [
+      "снайк",
+      "снык"
+     ],
+     "s": 0.00206,
+     "en": "Snyk"
+    },
+    {
+     "c": "Checkmarx",
+     "a": [
+      "чекмаркс"
+     ],
+     "s": 0.000412,
+     "en": "Checkmarx"
+    },
+    {
+     "c": "OWASP ZAP",
+     "a": [
+      "zap",
+      "зап",
+      "owasp zap proxy",
+      "zed attack proxy"
+     ],
+     "s": 0.00103,
+     "en": "OWASP ZAP"
+    },
+    {
+     "c": "Selenium",
+     "a": [
+      "селениум",
+      "селен",
+      "selenium webdriver",
+      "selenium grid"
+     ],
+     "s": 0.00857,
+     "en": "Selenium"
+    },
+    {
+     "c": "Cypress",
+     "a": [
+      "сайпресс",
+      "cypress io"
+     ],
+     "s": 0.00206,
+     "en": "Cypress"
+    },
+    {
+     "c": "Playwright",
+     "a": [
+      "плейрайт",
+      "playwright test"
+     ],
+     "s": 0.00137,
+     "en": "Playwright"
+    },
+    {
+     "c": "JUnit",
+     "a": [
+      "джейюнит",
+      "юнит",
+      "j unit"
+     ],
+     "s": 0.00274,
+     "en": "JUnit"
+    },
+    {
+     "c": "pytest",
+     "a": [
+      "пайтест",
+      "питест"
+     ],
+     "s": 0.00274,
+     "en": "pytest"
+    },
+    {
+     "c": "JMeter",
+     "a": [
+      "джеймитер",
+      "jmeter apache",
+      "apache jmeter"
+     ],
+     "s": 0.00412,
+     "en": "JMeter"
+    },
+    {
+     "c": "Gatling",
+     "a": [
+      "гатлинг"
+     ],
+     "s": 0.000686,
+     "en": "Gatling"
+    },
+    {
+     "c": "k6",
+     "a": [
+      "к6",
+      "k6 grafana",
+      "grafana k6"
+     ],
+     "s": 0.00103,
+     "en": "k6"
+    },
+    {
+     "c": "Locust",
+     "a": [
+      "локаст",
+      "locust.io"
+     ],
+     "s": 0.00103,
+     "en": "Locust"
+    },
+    {
+     "c": "PagerDuty",
+     "a": [
+      "пейджердьюти",
+      "pager duty",
+      "pagerdutiy",
+      "pagerdutyy"
+     ],
+     "s": 0.00103,
+     "en": "PagerDuty"
+    },
+    {
+     "c": "Opsgenie",
+     "a": [
+      "опсджини",
+      "ops genie"
+     ],
+     "s": 0.000412,
+     "en": "Opsgenie"
+    },
+    {
+     "c": "Fluentd",
+     "a": [
+      "флюэнтди",
+      "fluentd logs",
+      "fluent bit",
+      "fluentbit"
+     ],
+     "s": 0.000686,
+     "en": "Fluentd"
+    },
+    {
+     "c": "Loki",
+     "a": [
+      "локи",
+      "grafana loki"
+     ],
+     "s": 0.000686,
+     "en": "Loki"
+    },
+    {
+     "c": "Jaeger",
+     "a": [
+      "егер",
+      "джейгер",
+      "jaeger tracing"
+     ],
+     "s": 0.000686,
+     "en": "Jaeger"
+    },
+    {
+     "c": "OpenTelemetry",
+     "a": [
+      "otel",
+      "опентелеметри",
+      "open telemetry",
+      "opentelemetriy",
+      "opentelemetryy"
+     ],
+     "s": 0.00103,
+     "en": "OpenTelemetry"
+    },
+    {
+     "c": "Dependabot",
+     "a": [
+      "депендабот",
+      "dependabot github"
+     ],
+     "s": 0.00137,
+     "en": "Dependabot"
+    },
+    {
+     "c": "Renovate",
+     "a": [
+      "реновейт",
+      "renovate bot"
+     ],
+     "s": 0.000343,
+     "en": "Renovate"
+    },
+    {
+     "c": "Husky",
+     "a": [
+      "хаски",
+      "husky git hooks",
+      "huskiy",
+      "huskyy"
+     ],
+     "s": 0.000412,
+     "en": "Husky"
+    },
+    {
+     "c": "pre-commit",
+     "a": [
+      "пре-коммит",
+      "precommit"
+     ],
+     "s": 0.00103,
+     "en": "pre-commit"
+    }
+   ],
+   "reject": [
+    "python",
+    "linux",
+    "scrum",
+    "devops",
+    "ci/cd",
+    "инструмент",
+    "tool"
+   ],
+   "golden": {
+    "c": "Hudson",
+    "why": "первое имя Jenkins: проект назывался Hudson, пока Oracle в декабре 2010 года не заявил права на название и не подал на торговую марку, после чего 29 января 2011 года сообщество проголосовало за новое имя"
+   },
+   "judgeHint": "Засчитывать инструменты сборки, доставки, контейнеров, оркестрации, инфраструктуры как код, мониторинга и проверки, которыми пользуются в DevOps (Jenkins, Docker, Kubernetes, Terraform, Ansible, Prometheus). Бывшие и переименованные названия (Hudson) засчитывать. Языки программирования, методологии и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "python": "это язык программирования, а не инструмент CI/CD",
+    "linux": "это операционная система, а не инструмент CI/CD",
+    "scrum": "это методология, а не инструмент",
+    "devops": "нужен конкретный инструмент",
+    "ci/cd": "нужен конкретный инструмент",
+    "инструмент": "нужен конкретный инструмент"
+   },
+   "en": {
+    "text": "Name a CI/CD or DevOps tool",
+    "note": "Like Jenkins or Docker",
+    "hint": "Count build, delivery, container, orchestration, infrastructure-as-code, monitoring and testing tools used in DevOps (Jenkins, Docker, Kubernetes, Terraform, Ansible, Prometheus). Former and renamed names (Hudson) count. Programming languages, methodologies and general words do not count. Russian and English names count the same.",
+    "golden": "the first name of Jenkins: the project was called Hudson until Oracle claimed the name and applied for a trademark in December 2010, after which a community vote on 29 January 2011 created Jenkins",
+    "rejectWhy": {
+     "python": "a programming language, not a CI/CD tool",
+     "linux": "an operating system, not a CI/CD tool",
+     "scrum": "a methodology, not a tool",
+     "devops": "a specific tool is needed",
+     "ci cd": "a specific tool is needed",
+     "tool": "a specific tool is needed"
+    }
+   }
+  },
+  {
+   "id": "i25r5",
+   "text": "Назовите город, где находится штаб-квартира крупной IT-компании",
+   "note": "Как Купертино (Apple)",
+   "strip": [
+    "город",
+    "штаб-квартира",
+    "штаб квартира",
+    "city",
+    "town",
+    "headquarters",
+    "hq",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Купертино",
+     "a": [
+      "cupertino",
+      "купертино калифорния",
+      "cupertino california",
+      "kupertino"
+     ],
+     "s": 0.336,
+     "en": "Cupertino"
+    },
+    {
+     "c": "Маунтин-Вью",
+     "a": [
+      "mountain view",
+      "mountain view california",
+      "mauntin-vyu",
+      "mauntin-viu"
+     ],
+     "s": 0.0841,
+     "en": "Mountain View"
+    },
+    {
+     "c": "Редмонд",
+     "a": [
+      "redmond",
+      "редмонд вашингтон",
+      "redmond washington"
+     ],
+     "s": 0.0757,
+     "en": "Redmond"
+    },
+    {
+     "c": "Сиэтл",
+     "a": [
+      "seattle",
+      "сиетл",
+      "сиэтл вашингтон",
+      "seattle washington",
+      "sietl"
+     ],
+     "s": 0.0421,
+     "en": "Seattle"
+    },
+    {
+     "c": "Менло-Парк",
+     "a": [
+      "menlo park",
+      "menlo park california"
+     ],
+     "s": 0.0252,
+     "en": "Menlo Park"
+    },
+    {
+     "c": "Пало-Альто",
+     "a": [
+      "palo alto",
+      "palo alto california"
+     ],
+     "s": 0.0252,
+     "en": "Palo Alto"
+    },
+    {
+     "c": "Санта-Клара",
+     "a": [
+      "santa clara",
+      "santa clara california",
+      "santa-klara"
+     ],
+     "s": 0.021,
+     "en": "Santa Clara"
+    },
+    {
+     "c": "Сан-Франциско",
+     "a": [
+      "san francisco",
+      "сан-франциско калифорния",
+      "sf",
+      "san francisco california",
+      "san-frantsisko"
+     ],
+     "s": 0.021,
+     "en": "San Francisco"
+    },
+    {
+     "c": "Сан-Хосе",
+     "a": [
+      "san jose",
+      "san josé",
+      "san jose california",
+      "san-khose",
+      "san-hose"
+     ],
+     "s": 0.0126,
+     "en": "San Jose"
+    },
+    {
+     "c": "Остин",
+     "a": [
+      "austin",
+      "остин техас",
+      "austin texas",
+      "ostin"
+     ],
+     "s": 0.0105,
+     "en": "Austin"
+    },
+    {
+     "c": "Сьюннивейл",
+     "a": [
+      "sunnyvale",
+      "саннивейл",
+      "саннивэйл",
+      "сани вейл",
+      "sunnyvale california",
+      "syunniveyl",
+      "siunniveyl"
+     ],
+     "s": 0.00505,
+     "en": "Sunnyvale"
+    },
+    {
+     "c": "Редвуд-Сити",
+     "a": [
+      "redwood city",
+      "redwood city california",
+      "redvud-siti"
+     ],
+     "s": 0.00505,
+     "en": "Redwood City"
+    },
+    {
+     "c": "Лос-Гатос",
+     "a": [
+      "los gatos",
+      "los gatos california"
+     ],
+     "s": 0.00505,
+     "en": "Los Gatos"
+    },
+    {
+     "c": "Армонк",
+     "a": [
+      "armonk",
+      "армонк нью-йорк",
+      "armonk new york"
+     ],
+     "s": 0.000841,
+     "en": "Armonk"
+    },
+    {
+     "c": "Нью-Йорк",
+     "a": [
+      "new york",
+      "нью-йорк сити",
+      "nyc",
+      "new york city",
+      "nyu-york",
+      "niu-erk",
+      "new erk"
+     ],
+     "s": 0.00505,
+     "en": "New York"
+    },
+    {
+     "c": "Бостон",
+     "a": [
+      "boston",
+      "бостон массачусетс",
+      "boston massachusetts"
+     ],
+     "s": 0.00336,
+     "en": "Boston"
+    },
+    {
+     "c": "Кембридж",
+     "a": [
+      "cambridge",
+      "кембридж массачусетс",
+      "cambridge massachusetts",
+      "kembridzh"
+     ],
+     "s": 0.00168,
+     "en": "Cambridge"
+    },
+    {
+     "c": "Чикаго",
+     "a": [
+      "chicago",
+      "чикаго иллинойс",
+      "chicago illinois",
+      "chikago"
+     ],
+     "s": 0.00252,
+     "en": "Chicago"
+    },
+    {
+     "c": "Раунд-Рок",
+     "a": [
+      "round rock",
+      "round rock texas",
+      "raund-rok"
+     ],
+     "s": 0.00336,
+     "en": "Round Rock"
+    },
+    {
+     "c": "Хьюстон",
+     "a": [
+      "houston",
+      "хьюстон техас",
+      "houston texas",
+      "khyuston",
+      "hiuston"
+     ],
+     "s": 0.0021,
+     "en": "Houston"
+    },
+    {
+     "c": "Даллас",
+     "a": [
+      "dallas",
+      "даллас техас",
+      "dallas texas"
+     ],
+     "s": 0.00168,
+     "en": "Dallas"
+    },
+    {
+     "c": "Плано",
+     "a": [
+      "plano",
+      "плэно",
+      "plano texas"
+     ],
+     "s": 0.00126,
+     "en": "Plano"
+    },
+    {
+     "c": "Редвуд-Шорс",
+     "a": [
+      "redwood shores",
+      "redwood shores california",
+      "redvud-shors"
+     ],
+     "s": 0.00336,
+     "en": "Redwood Shores"
+    },
+    {
+     "c": "Сан-Матео",
+     "a": [
+      "san mateo",
+      "san mateo california"
+     ],
+     "s": 0.00252,
+     "en": "San Mateo"
+    },
+    {
+     "c": "Милпитас",
+     "a": [
+      "milpitas",
+      "милпитас калифорния",
+      "milpitas california"
+     ],
+     "s": 0.00126,
+     "en": "Milpitas"
+    },
+    {
+     "c": "Фремонт",
+     "a": [
+      "fremont",
+      "фримонт",
+      "fremont california"
+     ],
+     "s": 0.00126,
+     "en": "Fremont"
+    },
+    {
+     "c": "Сан-Рамон",
+     "a": [
+      "san ramon",
+      "san ramon california"
+     ],
+     "s": 0.000631,
+     "en": "San Ramon"
+    },
+    {
+     "c": "Пасадена",
+     "a": [
+      "pasadena",
+      "пасадина",
+      "pasadena california"
+     ],
+     "s": 0.000505,
+     "en": "Pasadena"
+    },
+    {
+     "c": "Лос-Анджелес",
+     "a": [
+      "los angeles",
+      "la",
+      "лос-анджелес калифорния",
+      "los angeles california",
+      "los-andzheles"
+     ],
+     "s": 0.00252,
+     "en": "Los Angeles"
+    },
+    {
+     "c": "Сан-Диего",
+     "a": [
+      "san diego",
+      "san diego california",
+      "san-diyego"
+     ],
+     "s": 0.00505,
+     "en": "San Diego"
+    },
+    {
+     "c": "Бивертон",
+     "a": [
+      "beaverton",
+      "beaverton oregon",
+      "biverton"
+     ],
+     "s": 0.000336,
+     "en": "Beaverton"
+    },
+    {
+     "c": "Хиллсборо",
+     "a": [
+      "hillsboro",
+      "хиллсборо орегон",
+      "hillsboro oregon",
+      "khillsboro"
+     ],
+     "s": 0.000631,
+     "en": "Hillsboro"
+    },
+    {
+     "c": "Портленд",
+     "a": [
+      "portland",
+      "портленд орегон",
+      "portland oregon",
+      "portlend"
+     ],
+     "s": 0.00126,
+     "en": "Portland"
+    },
+    {
+     "c": "Бойсе",
+     "a": [
+      "boise",
+      "бойсе айдахо",
+      "бойс",
+      "boise idaho",
+      "boyse"
+     ],
+     "s": 0.000505,
+     "en": "Boise"
+    },
+    {
+     "c": "Атланта",
+     "a": [
+      "atlanta",
+      "атланта джорджия",
+      "atlanta georgia"
+     ],
+     "s": 0.00168,
+     "en": "Atlanta"
+    },
+    {
+     "c": "Роли",
+     "a": [
+      "raleigh",
+      "ралей",
+      "роли северная каролина",
+      "raleigh north carolina",
+      "roli"
+     ],
+     "s": 0.00126,
+     "en": "Raleigh"
+    },
+    {
+     "c": "Дарем",
+     "a": [
+      "durham",
+      "дарем северная каролина",
+      "durham north carolina",
+      "darem"
+     ],
+     "s": 0.000336,
+     "en": "Durham"
+    },
+    {
+     "c": "Лондон",
+     "a": [
+      "london",
+      "лондон англия",
+      "london england"
+     ],
+     "s": 0.00505,
+     "en": "London"
+    },
+    {
+     "c": "Дублин",
+     "a": [
+      "dublin",
+      "дублин ирландия",
+      "dublin ireland"
+     ],
+     "s": 0.00841,
+     "en": "Dublin"
+    },
+    {
+     "c": "Берлин",
+     "a": [
+      "berlin",
+      "берлин германия",
+      "berlin germany"
+     ],
+     "s": 0.00336,
+     "en": "Berlin"
+    },
+    {
+     "c": "Мюнхен",
+     "a": [
+      "munich",
+      "мюнхен германия",
+      "münchen",
+      "myunkhen",
+      "miunhen"
+     ],
+     "s": 0.00336,
+     "en": "Munich"
+    },
+    {
+     "c": "Вальдорф",
+     "a": [
+      "walldorf",
+      "вальдорф германия",
+      "walldorf germany",
+      "valdorf"
+     ],
+     "s": 0.00505,
+     "en": "Walldorf"
+    },
+    {
+     "c": "Париж",
+     "a": [
+      "paris",
+      "париж франция",
+      "paris france",
+      "parizh"
+     ],
+     "s": 0.00252,
+     "en": "Paris"
+    },
+    {
+     "c": "Амстердам",
+     "a": [
+      "amsterdam",
+      "амстердам нидерланды",
+      "amsterdam netherlands"
+     ],
+     "s": 0.00168,
+     "en": "Amsterdam"
+    },
+    {
+     "c": "Эйндховен",
+     "a": [
+      "eindhoven",
+      "эйндховен нидерланды",
+      "eindhoven netherlands",
+      "eyndkhoven",
+      "eyndhoven"
+     ],
+     "s": 0.00126,
+     "en": "Eindhoven"
+    },
+    {
+     "c": "Хельсинки",
+     "a": [
+      "helsinki",
+      "хельсинки финляндия",
+      "helsinki finland",
+      "khelsinki"
+     ],
+     "s": 0.00252,
+     "en": "Helsinki"
+    },
+    {
+     "c": "Эспоо",
+     "a": [
+      "espoo",
+      "эспоо финляндия",
+      "espoo finland"
+     ],
+     "s": 0.00505,
+     "en": "Espoo"
+    },
+    {
+     "c": "Стокгольм",
+     "a": [
+      "stockholm",
+      "стокгольм швеция",
+      "stockholm sweden",
+      "stokgolm",
+      "stocholm"
+     ],
+     "s": 0.00252,
+     "en": "Stockholm"
+    },
+    {
+     "c": "Тель-Авив",
+     "a": [
+      "tel aviv",
+      "tel aviv israel"
+     ],
+     "s": 0.00168,
+     "en": "Tel Aviv"
+    },
+    {
+     "c": "Хайфа",
+     "a": [
+      "haifa",
+      "хайфа израиль",
+      "haifa israel",
+      "khayfa",
+      "hayfa"
+     ],
+     "s": 0.000841,
+     "en": "Haifa"
+    },
+    {
+     "c": "Москва",
+     "a": [
+      "moscow",
+      "москва россия",
+      "moscow russia",
+      "moskva"
+     ],
+     "s": 0.00841,
+     "en": "Moscow"
+    },
+    {
+     "c": "Санкт-Петербург",
+     "a": [
+      "saint petersburg",
+      "питер",
+      "st petersburg",
+      "спб",
+      "spb",
+      "sankt-peterburg"
+     ],
+     "s": 0.00336,
+     "en": "Saint Petersburg"
+    },
+    {
+     "c": "Киев",
+     "a": [
+      "kyiv",
+      "kiev",
+      "киев украина",
+      "kiyev"
+     ],
+     "s": 0.00252,
+     "en": "Kyiv"
+    },
+    {
+     "c": "Минск",
+     "a": [
+      "minsk",
+      "минск беларусь",
+      "minsk belarus"
+     ],
+     "s": 0.00252,
+     "en": "Minsk"
+    },
+    {
+     "c": "Новосибирск",
+     "a": [
+      "novosibirsk",
+      "новосибирск россия",
+      "novosibirsk russia"
+     ],
+     "s": 0.00126,
+     "en": "Novosibirsk"
+    },
+    {
+     "c": "Токио",
+     "a": [
+      "tokyo",
+      "токио япония",
+      "tokyo japan",
+      "tokio",
+      "toke"
+     ],
+     "s": 0.0168,
+     "en": "Tokyo"
+    },
+    {
+     "c": "Киото",
+     "a": [
+      "kyoto",
+      "киото япония",
+      "kyoto japan",
+      "kioto",
+      "keto"
+     ],
+     "s": 0.0105,
+     "en": "Kyoto"
+    },
+    {
+     "c": "Осака",
+     "a": [
+      "osaka",
+      "осака япония",
+      "osaka japan"
+     ],
+     "s": 0.00252,
+     "en": "Osaka"
+    },
+    {
+     "c": "Йокогама",
+     "a": [
+      "yokohama",
+      "йокогама япония",
+      "yokohama japan",
+      "yokogama",
+      "ekogama",
+      "ekohama"
+     ],
+     "s": 0.00126,
+     "en": "Yokohama"
+    },
+    {
+     "c": "Сеул",
+     "a": [
+      "seoul",
+      "сеул корея",
+      "seoul korea",
+      "seul"
+     ],
+     "s": 0.00631,
+     "en": "Seoul"
+    },
+    {
+     "c": "Сувон",
+     "a": [
+      "suwon",
+      "сувон корея",
+      "suwon korea",
+      "suvon"
+     ],
+     "s": 0.0105,
+     "en": "Suwon"
+    },
+    {
+     "c": "Пангё",
+     "a": [
+      "pangyo",
+      "пангё корея",
+      "пангио",
+      "pangyo korea",
+      "pange"
+     ],
+     "s": 0.000841,
+     "en": "Pangyo"
+    },
+    {
+     "c": "Пекин",
+     "a": [
+      "beijing",
+      "пекин китай",
+      "beijing china",
+      "pekin"
+     ],
+     "s": 0.0168,
+     "en": "Beijing"
+    },
+    {
+     "c": "Шэньчжэнь",
+     "a": [
+      "shenzhen",
+      "шэньчжэнь китай",
+      "шеньжень",
+      "shenzhen china",
+      "shenchzhen"
+     ],
+     "s": 0.021,
+     "en": "Shenzhen"
+    },
+    {
+     "c": "Ханчжоу",
+     "a": [
+      "hangzhou",
+      "ханчжоу китай",
+      "hangzhou china",
+      "khanchzhou",
+      "hanchzhou"
+     ],
+     "s": 0.0168,
+     "en": "Hangzhou"
+    },
+    {
+     "c": "Шанхай",
+     "a": [
+      "shanghai",
+      "шанхай китай",
+      "shanghai china",
+      "shankhay",
+      "shanhay"
+     ],
+     "s": 0.00505,
+     "en": "Shanghai"
+    },
+    {
+     "c": "Гонконг",
+     "a": [
+      "hong kong",
+      "гонконг китай",
+      "hongkong",
+      "gonkong"
+     ],
+     "s": 0.00168,
+     "en": "Hong Kong"
+    },
+    {
+     "c": "Тайбэй",
+     "a": [
+      "taipei",
+      "тайбэй тайвань",
+      "тайпей",
+      "taipei taiwan",
+      "taybey"
+     ],
+     "s": 0.00336,
+     "en": "Taipei"
+    },
+    {
+     "c": "Синьчжу",
+     "a": [
+      "hsinchu",
+      "синьчжу тайвань",
+      "hsinchu taiwan",
+      "sinchzhu"
+     ],
+     "s": 0.00505,
+     "en": "Hsinchu"
+    },
+    {
+     "c": "Сингапур",
+     "a": [
+      "singapore",
+      "singapur"
+     ],
+     "s": 0.00505,
+     "en": "Singapore"
+    },
+    {
+     "c": "Бангалор",
+     "a": [
+      "bangalore",
+      "бангалор индия",
+      "бенгалуру",
+      "bengaluru",
+      "bangalor"
+     ],
+     "s": 0.0105,
+     "en": "Bangalore"
+    },
+    {
+     "c": "Хайдарабад",
+     "a": [
+      "hyderabad",
+      "хайдарабад индия",
+      "хидерабад",
+      "hyderabad india",
+      "khaydarabad",
+      "haydarabad"
+     ],
+     "s": 0.00505,
+     "en": "Hyderabad"
+    },
+    {
+     "c": "Пуна",
+     "a": [
+      "pune",
+      "пуна индия",
+      "pune india",
+      "puna"
+     ],
+     "s": 0.00168,
+     "en": "Pune"
+    },
+    {
+     "c": "Мумбаи",
+     "a": [
+      "mumbai",
+      "мумбаи индия",
+      "бомбей",
+      "mumbai india"
+     ],
+     "s": 0.00168,
+     "en": "Mumbai"
+    },
+    {
+     "c": "Гургаон",
+     "a": [
+      "gurgaon",
+      "гургаон индия",
+      "gurugram",
+      "гуруграм"
+     ],
+     "s": 0.000841,
+     "en": "Gurugram"
+    },
+    {
+     "c": "Ченнаи",
+     "a": [
+      "chennai",
+      "ченнаи индия",
+      "chennai india"
+     ],
+     "s": 0.000631,
+     "en": "Chennai"
+    },
+    {
+     "c": "Сидней",
+     "a": [
+      "sydney",
+      "сидней австралия",
+      "sydney australia",
+      "sidney"
+     ],
+     "s": 0.00126,
+     "en": "Sydney"
+    },
+    {
+     "c": "Торонто",
+     "a": [
+      "toronto",
+      "торонто канада",
+      "toronto canada"
+     ],
+     "s": 0.00168,
+     "en": "Toronto"
+    },
+    {
+     "c": "Ватерлоо",
+     "a": [
+      "waterloo",
+      "ватерлоо канада",
+      "waterloo ontario",
+      "vaterloo"
+     ],
+     "s": 0.00505,
+     "en": "Waterloo"
+    },
+    {
+     "c": "Оттава",
+     "a": [
+      "ottawa",
+      "оттава канада",
+      "ottawa canada",
+      "ottava"
+     ],
+     "s": 0.000841,
+     "en": "Ottawa"
+    },
+    {
+     "c": "Дубай",
+     "a": [
+      "dubai",
+      "дубай оаэ",
+      "dubai uae",
+      "dubay"
+     ],
+     "s": 0.000841,
+     "en": "Dubai"
+    },
+    {
+     "c": "Сан-Паулу",
+     "a": [
+      "sao paulo",
+      "são paulo",
+      "san-paulu"
+     ],
+     "s": 0.000841,
+     "en": "Sao Paulo"
+    }
+   ],
+   "reject": [
+    "кремниевая долина",
+    "калифорния",
+    "сша",
+    "китай",
+    "штаб-квартира",
+    "город",
+    "silicon valley",
+    "california",
+    "usa",
+    "china",
+    "headquarters",
+    "city"
+   ],
+   "golden": {
+    "c": "Армонк",
+    "why": "небольшой населённый пункт (хамлет) в штате Нью-Йорк, в округе Уэстчестер, с населением около 4,5 тысячи человек по переписи 2020 года; здесь штаб-квартира IBM"
+   },
+   "judgeHint": "Засчитывать города и населённые пункты, где находится штаб-квартира крупной IT-компании (Купертино, Маунтин-Вью, Редмонд, Сеул, Шэньчжэнь, Армонк). Достаточно названия, штат или страну можно не добавлять. Регионы (Кремниевая долина), штаты, страны и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "кремниевая долина": "это регион, а не город",
+    "калифорния": "это штат, а не город",
+    "сша": "это страна, а не город",
+    "китай": "это страна, а не город",
+    "штаб-квартира": "нужно назвать город",
+    "город": "нужно назвать конкретный город"
+   },
+   "en": {
+    "text": "Name a city where a major tech company has its headquarters",
+    "note": "Like Cupertino (Apple)",
+    "hint": "Count cities and settlements that host the headquarters of a major tech company (Cupertino, Mountain View, Redmond, Seoul, Shenzhen, Armonk). The name is enough, the state or country is optional. Regions (Silicon Valley), states, countries and general words do not count. Russian and English names count the same.",
+    "golden": "a small hamlet in Westchester County, New York, with a population of about 4,500 at the 2020 census; the corporate headquarters of IBM are here",
+    "rejectWhy": {
+     "silicon valley": "a region, not a city",
+     "california": "a state, not a city",
+     "usa": "a country, not a city",
+     "china": "a country, not a city",
+     "headquarters": "name a city",
+     "city": "name a specific city"
+    }
+   }
+  },
+  {
+   "id": "i25r6",
+   "text": "Назовите сетевое устройство",
+   "note": "Как маршрутизатор или коммутатор",
+   "strip": [
+    "устройство",
+    "сетевое устройство",
+    "прибор",
+    "оборудование",
+    "сетевое оборудование",
+    "device",
+    "networking device",
+    "network device",
+    "equipment",
+    "hardware",
+    "appliance",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Маршрутизатор",
+     "a": [
+      "router",
+      "роутер",
+      "рутер",
+      "маршрутизатор wi-fi",
+      "wifi роутер",
+      "вайфай роутер",
+      "wi-fi роутер",
+      "wi-fi router",
+      "wifi router",
+      "wireless router",
+      "marshrutizator"
+     ],
+     "s": 0.303,
+     "en": "Router"
+    },
+    {
+     "c": "Коммутатор",
+     "a": [
+      "switch",
+      "свитч",
+      "сетевой коммутатор",
+      "network switch",
+      "свич",
+      "ethernet switch",
+      "kommutator"
+     ],
+     "s": 0.189,
+     "en": "Switch"
+    },
+    {
+     "c": "Модем",
+     "a": [
+      "modem",
+      "adsl модем",
+      "dsl модем",
+      "кабельный модем",
+      "cable modem",
+      "dsl modem"
+     ],
+     "s": 0.0908,
+     "en": "Modem"
+    },
+    {
+     "c": "Хаб",
+     "a": [
+      "hub",
+      "концентратор",
+      "network hub",
+      "ethernet hub",
+      "ханб",
+      "khab",
+      "hab"
+     ],
+     "s": 0.0529,
+     "en": "Hub"
+    },
+    {
+     "c": "Точка доступа",
+     "a": [
+      "access point",
+      "wap",
+      "ap",
+      "wi-fi точка доступа",
+      "wifi точка доступа",
+      "wireless access point",
+      "вайфай точка доступа",
+      "tochka dostupa"
+     ],
+     "s": 0.0303,
+     "en": "Access point"
+    },
+    {
+     "c": "Мост",
+     "a": [
+      "bridge",
+      "network bridge",
+      "сетевой мост",
+      "most"
+     ],
+     "s": 0.00908,
+     "en": "Bridge"
+    },
+    {
+     "c": "Репитер",
+     "a": [
+      "repeater",
+      "повторитель",
+      "усилитель сигнала",
+      "wi-fi репитер",
+      "ретранслятор",
+      "extender",
+      "wifi repeater",
+      "wifi extender",
+      "range extender",
+      "repiter"
+     ],
+     "s": 0.0151,
+     "en": "Repeater"
+    },
+    {
+     "c": "Шлюз",
+     "a": [
+      "gateway",
+      "сетевой шлюз",
+      "default gateway",
+      "интернет шлюз",
+      "network gateway",
+      "shlyuz",
+      "shliuz"
+     ],
+     "s": 0.0227,
+     "en": "Gateway"
+    },
+    {
+     "c": "Межсетевой экран",
+     "a": [
+      "firewall",
+      "файервол",
+      "брандмауэр",
+      "фаервол",
+      "файрвол",
+      "firewall appliance",
+      "сетевой экран",
+      "mezhsetevoy ekran"
+     ],
+     "s": 0.0303,
+     "en": "Firewall"
+    },
+    {
+     "c": "Балансировщик нагрузки",
+     "a": [
+      "load balancer",
+      "балансировщик",
+      "лоад балансер",
+      "балансер",
+      "balancer",
+      "balansirovshchik nagruzki",
+      "balansirovschik nagruzki"
+     ],
+     "s": 0.00908,
+     "en": "Load balancer"
+    },
+    {
+     "c": "Сетевая карта",
+     "a": [
+      "network card",
+      "nic",
+      "сетевой адаптер",
+      "ethernet адаптер",
+      "network adapter",
+      "lan карта",
+      "сетевуха",
+      "ethernet adapter",
+      "setevaya karta",
+      "setevaia karta"
+     ],
+     "s": 0.0303,
+     "en": "Network card"
+    },
+    {
+     "c": "Wi-Fi адаптер",
+     "a": [
+      "wifi adapter",
+      "wi-fi adapter",
+      "wifi адаптер",
+      "вайфай адаптер",
+      "wireless adapter"
+     ],
+     "s": 0.00908,
+     "en": "Wi-Fi adapter"
+    },
+    {
+     "c": "Патч-панель",
+     "a": [
+      "patch panel",
+      "патчпанель"
+     ],
+     "s": 0.00756,
+     "en": "Patch panel"
+    },
+    {
+     "c": "Медиаконвертер",
+     "a": [
+      "media converter",
+      "конвертер среды",
+      "оптический конвертер",
+      "mediakonverter"
+     ],
+     "s": 0.00303,
+     "en": "Media converter"
+    },
+    {
+     "c": "Оптический терминал",
+     "a": [
+      "ont",
+      "optical network terminal",
+      "onu",
+      "оптический модем",
+      "gpon терминал",
+      "gpon ont",
+      "оптический роутер",
+      "optichesky terminal",
+      "opticheskiy terminal",
+      "opticheskyy terminal"
+     ],
+     "s": 0.00908,
+     "en": "Optical network terminal"
+    },
+    {
+     "c": "Прокси-сервер",
+     "a": [
+      "proxy",
+      "прокси",
+      "proxy server",
+      "proksi-server"
+     ],
+     "s": 0.00908,
+     "en": "Proxy server"
+    },
+    {
+     "c": "Powerline-адаптер",
+     "a": [
+      "powerline",
+      "powerline adapter",
+      "plc адаптер",
+      "homeplug"
+     ],
+     "s": 0.00227,
+     "en": "Powerline adapter"
+    },
+    {
+     "c": "Mesh-система",
+     "a": [
+      "mesh",
+      "mesh wi-fi",
+      "меш система",
+      "mesh wifi",
+      "меш",
+      "mesh router",
+      "mesh system",
+      "mesh-sistema"
+     ],
+     "s": 0.00908,
+     "en": "Mesh system"
+    },
+    {
+     "c": "Сетевое хранилище",
+     "a": [
+      "nas",
+      "network attached storage",
+      "сетевое хранилище nas",
+      "setevoye khranilishche",
+      "setevoe hranilische"
+     ],
+     "s": 0.00605,
+     "en": "NAS"
+    },
+    {
+     "c": "Принт-сервер",
+     "a": [
+      "print server",
+      "принтсервер"
+     ],
+     "s": 0.00227,
+     "en": "Print server"
+    },
+    {
+     "c": "VoIP-шлюз",
+     "a": [
+      "voip gateway",
+      "ata",
+      "аналоговый телефонный адаптер",
+      "sip шлюз",
+      "sip gateway",
+      "voip-shlyuz",
+      "voip-shliuz"
+     ],
+     "s": 0.00151,
+     "en": "VoIP gateway"
+    },
+    {
+     "c": "DSLAM",
+     "a": [
+      "дслам",
+      "dslam мультиплексор"
+     ],
+     "s": 0.00189,
+     "en": "DSLAM"
+    },
+    {
+     "c": "Мультиплексор",
+     "a": [
+      "multiplexer",
+      "mux",
+      "multipleksor"
+     ],
+     "s": 0.00227,
+     "en": "Multiplexer"
+    },
+    {
+     "c": "Трансивер",
+     "a": [
+      "transceiver",
+      "sfp",
+      "sfp модуль",
+      "sfp трансивер",
+      "qsfp",
+      "sfp module",
+      "transiver"
+     ],
+     "s": 0.00605,
+     "en": "Transceiver"
+    },
+    {
+     "c": "Сетевой тестер",
+     "a": [
+      "cable tester",
+      "lan тестер",
+      "кабельный тестер",
+      "тестер кабеля",
+      "lan tester",
+      "setevoy tester"
+     ],
+     "s": 0.00303,
+     "en": "Cable tester"
+    },
+    {
+     "c": "Диод данных",
+     "a": [
+      "data diode",
+      "дата диод",
+      "однонаправленный шлюз",
+      "unidirectional gateway",
+      "односторонний шлюз",
+      "diod dannykh",
+      "diod dannyh"
+     ],
+     "s": 0.00151,
+     "en": "Data diode"
+    },
+    {
+     "c": "Sniffer",
+     "a": [
+      "сниффер",
+      "packet sniffer",
+      "анализатор трафика",
+      "снифер",
+      "network analyzer",
+      "анализатор пакетов",
+      "network sniffer"
+     ],
+     "s": 0.00227,
+     "en": "Network sniffer"
+    },
+    {
+     "c": "Network tap",
+     "a": [
+      "tap",
+      "сетевой тап",
+      "ответвитель",
+      "тап",
+      "span порт"
+     ],
+     "s": 0.00151,
+     "en": "Network tap"
+    },
+    {
+     "c": "Honeypot",
+     "a": [
+      "ханипот",
+      "хонипот",
+      "ловушка",
+      "honey pot"
+     ],
+     "s": 0.00151,
+     "en": "Honeypot"
+    },
+    {
+     "c": "IDS",
+     "a": [
+      "ips",
+      "система обнаружения вторжений",
+      "ips система",
+      "система предотвращения вторжений",
+      "idps",
+      "ids/ips"
+     ],
+     "s": 0.00605,
+     "en": "IDS/IPS"
+    },
+    {
+     "c": "VPN-концентратор",
+     "a": [
+      "vpn concentrator",
+      "vpn шлюз",
+      "vpn gateway",
+      "впн шлюз",
+      "vpn appliance",
+      "vpn-kontsentrator"
+     ],
+     "s": 0.00303,
+     "en": "VPN concentrator"
+    },
+    {
+     "c": "Контроллер Wi-Fi",
+     "a": [
+      "wlc",
+      "wi-fi контроллер",
+      "wireless lan controller",
+      "wifi контроллер",
+      "wlan controller",
+      "wireless controller",
+      "kontroller wi-fi"
+     ],
+     "s": 0.00303,
+     "en": "Wireless LAN controller"
+    },
+    {
+     "c": "Коммутатор уровня 3",
+     "a": [
+      "layer 3 switch",
+      "l3 коммутатор",
+      "l3 switch",
+      "коммутатор l3",
+      "коммутатор третьего уровня",
+      "kommutator urovnya 3",
+      "kommutator urovnia 3",
+      "laer 3 switch"
+     ],
+     "s": 0.00303,
+     "en": "Layer 3 switch"
+    },
+    {
+     "c": "Ethernet-удлинитель",
+     "a": [
+      "ethernet extender",
+      "lan extender",
+      "lan удлинитель",
+      "ethernet repeater",
+      "ethernet-udlinitel"
+     ],
+     "s": 0.000908,
+     "en": "Ethernet extender"
+    },
+    {
+     "c": "KVM-переключатель",
+     "a": [
+      "kvm",
+      "kvm switch",
+      "квм",
+      "квм переключатель",
+      "квм свитч",
+      "kvm-pereklyuchatel",
+      "kvm-perekliuchatel"
+     ],
+     "s": 0.00151,
+     "en": "KVM switch"
+    },
+    {
+     "c": "PoE-инжектор",
+     "a": [
+      "poe injector",
+      "poe",
+      "пое инжектор",
+      "poe адаптер",
+      "инжектор",
+      "poe adapter",
+      "poe-inzhektor"
+     ],
+     "s": 0.00605,
+     "en": "PoE injector"
+    },
+    {
+     "c": "Сплиттер",
+     "a": [
+      "splitter",
+      "dsl сплиттер",
+      "adsl сплиттер",
+      "дсл сплиттер",
+      "dsl splitter",
+      "adsl splitter"
+     ],
+     "s": 0.00303,
+     "en": "Splitter"
+    },
+    {
+     "c": "Антенна",
+     "a": [
+      "antenna",
+      "wi-fi антенна",
+      "wifi антенна",
+      "антенна wi-fi",
+      "wifi antenna"
+     ],
+     "s": 0.00605,
+     "en": "Antenna"
+    },
+    {
+     "c": "Терминатор",
+     "a": [
+      "terminator",
+      "терминатор шины",
+      "network terminator",
+      "bnc терминатор",
+      "bnc terminator"
+     ],
+     "s": 0.000908,
+     "en": "Terminator"
+    },
+    {
+     "c": "MAU",
+     "a": [
+      "медиа-блок доступа",
+      "medium attachment unit",
+      "media access unit"
+     ],
+     "s": 0.000454,
+     "en": "MAU"
+    },
+    {
+     "c": "Token Ring MSAU",
+     "a": [
+      "msau",
+      "token ring hub"
+     ],
+     "s": 0.000454,
+     "en": "MSAU"
+    },
+    {
+     "c": "Радиомодем",
+     "a": [
+      "radio modem",
+      "радио модем",
+      "radiomodem"
+     ],
+     "s": 0.00151,
+     "en": "Radio modem"
+    },
+    {
+     "c": "Спутниковый терминал",
+     "a": [
+      "satellite terminal",
+      "vsat",
+      "vsat терминал",
+      "спутниковая тарелка",
+      "starlink terminal",
+      "starlink",
+      "sputnikovy terminal",
+      "sputnikoviy terminal",
+      "sputnikovyy terminal"
+     ],
+     "s": 0.00454,
+     "en": "Satellite terminal"
+    },
+    {
+     "c": "Роутер 4G",
+     "a": [
+      "lte роутер",
+      "4g роутер",
+      "lte router",
+      "4g router",
+      "мобильный роутер",
+      "mobile router",
+      "5g роутер",
+      "5g router",
+      "мифи",
+      "mifi",
+      "мобильный wi-fi",
+      "портативный роутер",
+      "карманный роутер",
+      "router 4g"
+     ],
+     "s": 0.0151,
+     "en": "LTE router"
+    },
+    {
+     "c": "ISDN-адаптер",
+     "a": [
+      "isdn adapter",
+      "isdn терминальный адаптер",
+      "isdn ta",
+      "isdn modem",
+      "isdn terminal adapter"
+     ],
+     "s": 0.000605,
+     "en": "ISDN adapter"
+    },
+    {
+     "c": "Брандмауэр веб-приложений",
+     "a": [
+      "waf",
+      "web application firewall",
+      "веб фаервол",
+      "brandmauer veb-prilozheny",
+      "brandmauer veb-prilozheniy",
+      "brandmauer veb-prilozhenyy"
+     ],
+     "s": 0.00151,
+     "en": "Web application firewall"
+    },
+    {
+     "c": "CDN",
+     "a": [
+      "сеть доставки контента",
+      "content delivery network",
+      "cdn node"
+     ],
+     "s": 0.00151,
+     "en": "CDN node"
+    },
+    {
+     "c": "Сервер доступа",
+     "a": [
+      "access server",
+      "терминальный сервер доступа",
+      "ras",
+      "remote access server",
+      "nas сервер доступа",
+      "server dostupa"
+     ],
+     "s": 0.000605,
+     "en": "Access server"
+    },
+    {
+     "c": "Маршрутизатор Cisco",
+     "a": [
+      "cisco router",
+      "cisco",
+      "цисок",
+      "сиско",
+      "cisco маршрутизатор",
+      "marshrutizator cisco"
+     ],
+     "s": 0.00908,
+     "en": "Cisco router"
+    }
+   ],
+   "reject": [
+    "компьютер",
+    "сервер",
+    "смартфон",
+    "кабель",
+    "wi-fi",
+    "интернет",
+    "устройство",
+    "computer",
+    "server",
+    "smartphone",
+    "cable",
+    "wifi",
+    "internet",
+    "device"
+   ],
+   "golden": {
+    "c": "Диод данных",
+    "why": "сетевое устройство, которое пропускает данные только в одну сторону и ставится между сетями разного уровня секретности; требование использовать диоды данных, как отмечено в статье, ввела американская Комиссия по ядерному регулированию (NRC)"
+   },
+   "judgeHint": "Засчитывать устройства, которые передают, соединяют, защищают или проверяют сетевой трафик (маршрутизатор, коммутатор, модем, межсетевой экран, диод данных). Название и разговорное имя (роутер, свитч) считаются одним ответом. Компьютеры, серверы, кабели и технологии не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "компьютер": "это конечное устройство, а не сетевое",
+    "сервер": "это конечное устройство, а не сетевое",
+    "смартфон": "это конечное устройство, а не сетевое",
+    "кабель": "это среда передачи, а не устройство",
+    "wi-fi": "это технология, а не устройство",
+    "интернет": "это сеть, а не устройство",
+    "устройство": "нужно назвать конкретное устройство"
+   },
+   "en": {
+    "text": "Name a networking device",
+    "note": "Like a router or a switch",
+    "hint": "Count devices that carry, connect, protect or inspect network traffic (router, switch, modem, firewall, data diode). A name and its colloquial form (router, switch) are one answer. Computers, servers, cables and technologies do not count. Russian and English names count the same.",
+    "golden": "a network appliance that passes data in one direction only, placed between networks of different security classification; the article notes that the US Nuclear Regulatory Commission (NRC) now mandates data diodes",
+    "rejectWhy": {
+     "computer": "an end device, not a networking device",
+     "server": "an end device, not a networking device",
+     "smartphone": "an end device, not a networking device",
+     "cable": "a transmission medium, not a device",
+     "wifi": "a technology, not a device",
+     "internet": "a network, not a device",
+     "device": "name a specific device"
+    }
+   }
+  },
+  {
+   "id": "i25r7",
+   "text": "Назовите сокращение из интернет-сленга",
+   "note": "По-английски или по-русски, как LOL",
+   "strip": [
+    "сокращение",
+    "сленг",
+    "аббревиатура",
+    "интернет-сленг",
+    "abbreviation",
+    "acronym",
+    "slang",
+    "internet slang",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "LOL",
+     "a": [
+      "лол",
+      "laughing out loud",
+      "lool",
+      "loll"
+     ],
+     "s": 0.228,
+     "en": "LOL"
+    },
+    {
+     "c": "OMG",
+     "a": [
+      "омг",
+      "oh my god",
+      "oh my gosh",
+      "о боже",
+      "omfg"
+     ],
+     "s": 0.0652,
+     "en": "OMG"
+    },
+    {
+     "c": "BRB",
+     "a": [
+      "брб",
+      "be right back",
+      "скоро вернусь"
+     ],
+     "s": 0.0391,
+     "en": "BRB"
+    },
+    {
+     "c": "IMHO",
+     "a": [
+      "имхо",
+      "in my humble opinion"
+     ],
+     "s": 0.0391,
+     "en": "IMHO"
+    },
+    {
+     "c": "BTW",
+     "a": [
+      "кстати",
+      "by the way",
+      "бтв"
+     ],
+     "s": 0.0326,
+     "en": "BTW"
+    },
+    {
+     "c": "LMAO",
+     "a": [
+      "лмао",
+      "laughing my ass off"
+     ],
+     "s": 0.0293,
+     "en": "LMAO"
+    },
+    {
+     "c": "ROFL",
+     "a": [
+      "рофл",
+      "rolling on the floor laughing"
+     ],
+     "s": 0.0261,
+     "en": "ROFL"
+    },
+    {
+     "c": "TL;DR",
+     "a": [
+      "тлдр",
+      "tl dr",
+      "too long didn't read",
+      "слишком длинно не читал"
+     ],
+     "s": 0.0261,
+     "en": "TL;DR"
+    },
+    {
+     "c": "IDK",
+     "a": [
+      "i don't know"
+     ],
+     "s": 0.0163,
+     "en": "IDK"
+    },
+    {
+     "c": "FYI",
+     "a": [
+      "for your information",
+      "фии"
+     ],
+     "s": 0.0196,
+     "en": "FYI"
+    },
+    {
+     "c": "AFK",
+     "a": [
+      "афк",
+      "away from keyboard",
+      "away from keyboard afk"
+     ],
+     "s": 0.0261,
+     "en": "AFK"
+    },
+    {
+     "c": "GG",
+     "a": [
+      "гг",
+      "good game",
+      "gg wp",
+      "ггвп"
+     ],
+     "s": 0.0261,
+     "en": "GG"
+    },
+    {
+     "c": "WP",
+     "a": [
+      "вп",
+      "well played"
+     ],
+     "s": 0.00782,
+     "en": "WP"
+    },
+    {
+     "c": "GLHF",
+     "a": [
+      "good luck have fun",
+      "глхф"
+     ],
+     "s": 0.00782,
+     "en": "GLHF"
+    },
+    {
+     "c": "NSFW",
+     "a": [
+      "нсфв",
+      "not safe for work"
+     ],
+     "s": 0.00978,
+     "en": "NSFW"
+    },
+    {
+     "c": "FOMO",
+     "a": [
+      "фомо",
+      "fear of missing out"
+     ],
+     "s": 0.013,
+     "en": "FOMO"
+    },
+    {
+     "c": "YOLO",
+     "a": [
+      "йоло",
+      "you only live once",
+      "elo"
+     ],
+     "s": 0.013,
+     "en": "YOLO"
+    },
+    {
+     "c": "TBH",
+     "a": [
+      "to be honest",
+      "тбх"
+     ],
+     "s": 0.00978,
+     "en": "TBH"
+    },
+    {
+     "c": "SMH",
+     "a": [
+      "shaking my head"
+     ],
+     "s": 0.00652,
+     "en": "SMH"
+    },
+    {
+     "c": "IRL",
+     "a": [
+      "in real life",
+      "в реальной жизни"
+     ],
+     "s": 0.0163,
+     "en": "IRL"
+    },
+    {
+     "c": "DM",
+     "a": [
+      "дм",
+      "direct message",
+      "личка",
+      "лс",
+      "лички"
+     ],
+     "s": 0.00782,
+     "en": "DM"
+    },
+    {
+     "c": "PM",
+     "a": [
+      "пм",
+      "private message",
+      "личное сообщение"
+     ],
+     "s": 0.00652,
+     "en": "PM"
+    },
+    {
+     "c": "FAQ",
+     "a": [
+      "фак",
+      "часто задаваемые вопросы",
+      "frequently asked questions"
+     ],
+     "s": 0.00978,
+     "en": "FAQ"
+    },
+    {
+     "c": "ASAP",
+     "a": [
+      "асап",
+      "as soon as possible",
+      "как можно скорее"
+     ],
+     "s": 0.013,
+     "en": "ASAP"
+    },
+    {
+     "c": "DIY",
+     "a": [
+      "диай",
+      "do it yourself",
+      "сделай сам"
+     ],
+     "s": 0.00522,
+     "en": "DIY"
+    },
+    {
+     "c": "AMA",
+     "a": [
+      "ама",
+      "ask me anything",
+      "спроси меня о чём угодно"
+     ],
+     "s": 0.00522,
+     "en": "AMA"
+    },
+    {
+     "c": "ELI5",
+     "a": [
+      "explain like i'm five",
+      "объясни как пятилетнему",
+      "explain like im 5"
+     ],
+     "s": 0.00391,
+     "en": "ELI5"
+    },
+    {
+     "c": "TIL",
+     "a": [
+      "today i learned",
+      "сегодня узнал"
+     ],
+     "s": 0.00391,
+     "en": "TIL"
+    },
+    {
+     "c": "OP",
+     "a": [
+      "оп",
+      "original poster",
+      "автор поста",
+      "топикстартер",
+      "тс"
+     ],
+     "s": 0.00978,
+     "en": "OP"
+    },
+    {
+     "c": "IIRC",
+     "a": [
+      "if i recall correctly",
+      "если я правильно помню"
+     ],
+     "s": 0.00196,
+     "en": "IIRC"
+    },
+    {
+     "c": "AFAIK",
+     "a": [
+      "as far as i know",
+      "насколько я знаю"
+     ],
+     "s": 0.00261,
+     "en": "AFAIK"
+    },
+    {
+     "c": "FTW",
+     "a": [
+      "for the win"
+     ],
+     "s": 0.00261,
+     "en": "FTW"
+    },
+    {
+     "c": "WTF",
+     "a": [
+      "втф",
+      "what the fuck",
+      "what the hell"
+     ],
+     "s": 0.0261,
+     "en": "WTF"
+    },
+    {
+     "c": "ILY",
+     "a": [
+      "i love you",
+      "iliy",
+      "ilyy"
+     ],
+     "s": 0.00196,
+     "en": "ILY"
+    },
+    {
+     "c": "ICYMI",
+     "a": [
+      "in case you missed it"
+     ],
+     "s": 0.0013,
+     "en": "ICYMI"
+    },
+    {
+     "c": "TMI",
+     "a": [
+      "too much information"
+     ],
+     "s": 0.00196,
+     "en": "TMI"
+    },
+    {
+     "c": "NVM",
+     "a": [
+      "never mind",
+      "nevermind"
+     ],
+     "s": 0.00196,
+     "en": "NVM"
+    },
+    {
+     "c": "THX",
+     "a": [
+      "thanks"
+     ],
+     "s": 0.00196,
+     "en": "THX"
+    },
+    {
+     "c": "PLS",
+     "a": [
+      "plz",
+      "please"
+     ],
+     "s": 0.00261,
+     "en": "PLS"
+    },
+    {
+     "c": "NP",
+     "a": [
+      "no problem",
+      "не проблема"
+     ],
+     "s": 0.00261,
+     "en": "NP"
+    },
+    {
+     "c": "GTG",
+     "a": [
+      "got to go",
+      "g2g"
+     ],
+     "s": 0.00196,
+     "en": "GTG"
+    },
+    {
+     "c": "TTYL",
+     "a": [
+      "talk to you later"
+     ],
+     "s": 0.0013,
+     "en": "TTYL"
+    },
+    {
+     "c": "BFF",
+     "a": [
+      "бфф",
+      "best friends forever",
+      "лучшие друзья навсегда"
+     ],
+     "s": 0.00261,
+     "en": "BFF"
+    },
+    {
+     "c": "JK",
+     "a": [
+      "just kidding"
+     ],
+     "s": 0.00261,
+     "en": "JK"
+    },
+    {
+     "c": "AYBABTU",
+     "a": [
+      "all your base are belong to us",
+      "all your base",
+      "ваша база принадлежит нам",
+      "база ваша наша"
+     ],
+     "s": 0.0013,
+     "en": "AYBABTU"
+    },
+    {
+     "c": "LMGTFY",
+     "a": [
+      "let me google that for you",
+      "дай погуглю",
+      "lmgtfiy",
+      "lmgtfyy"
+     ],
+     "s": 0.0013,
+     "en": "LMGTFY"
+    },
+    {
+     "c": "WYSIWYG",
+     "a": [
+      "what you see is what you get",
+      "визивиг"
+     ],
+     "s": 0.0013,
+     "en": "WYSIWYG"
+    },
+    {
+     "c": "YMMV",
+     "a": [
+      "your mileage may vary"
+     ],
+     "s": 0.000782,
+     "en": "YMMV"
+    },
+    {
+     "c": "IANAL",
+     "a": [
+      "i am not a lawyer"
+     ],
+     "s": 0.000782,
+     "en": "IANAL"
+    },
+    {
+     "c": "RTFM",
+     "a": [
+      "read the fine manual",
+      "read the manual",
+      "прочти мануал",
+      "прочти инструкцию"
+     ],
+     "s": 0.00391,
+     "en": "RTFM"
+    },
+    {
+     "c": "STFU",
+     "a": [
+      "shut the fuck up"
+     ],
+     "s": 0.00261,
+     "en": "STFU"
+    },
+    {
+     "c": "KISS",
+     "a": [
+      "keep it simple stupid",
+      "keep it simple"
+     ],
+     "s": 0.00196,
+     "en": "KISS"
+    },
+    {
+     "c": "DRY",
+     "a": [
+      "don't repeat yourself",
+      "не повторяйся",
+      "driy",
+      "dryy"
+     ],
+     "s": 0.0013,
+     "en": "DRY"
+    },
+    {
+     "c": "YAGNI",
+     "a": [
+      "you aren't gonna need it",
+      "тебе это не понадобится",
+      "iagni"
+     ],
+     "s": 0.0013,
+     "en": "YAGNI"
+    },
+    {
+     "c": "PEBKAC",
+     "a": [
+      "problem exists between keyboard and chair",
+      "проблема между клавиатурой и стулом"
+     ],
+     "s": 0.00196,
+     "en": "PEBKAC"
+    },
+    {
+     "c": "ПЗДЦ",
+     "a": [
+      "пиздец",
+      "pzdc",
+      "pzdts"
+     ],
+     "s": 0.00782,
+     "en": "PZDC"
+    },
+    {
+     "c": "СПС",
+     "a": [
+      "спасибо",
+      "спасибки",
+      "спасибо сокращённо",
+      "sps",
+      "spasibo"
+     ],
+     "s": 0.0196,
+     "en": "SPS"
+    },
+    {
+     "c": "ПЖЛСТ",
+     "a": [
+      "пожалуйста",
+      "плиз",
+      "пжста",
+      "пжл",
+      "pzhlst",
+      "pozhaluysta"
+     ],
+     "s": 0.013,
+     "en": "PZHLST"
+    },
+    {
+     "c": "ХЗ",
+     "a": [
+      "не знаю",
+      "хз сокращённо",
+      "hz",
+      "khz"
+     ],
+     "s": 0.0261,
+     "en": "HZ"
+    },
+    {
+     "c": "ИМО",
+     "a": [
+      "по моему мнению",
+      "imo",
+      "in my opinion"
+     ],
+     "s": 0.00782,
+     "en": "IMO"
+    },
+    {
+     "c": "Лол кек чебурек",
+     "a": [
+      "кек",
+      "kek",
+      "лол кек",
+      "чебурек",
+      "lol kek",
+      "lol kek cheburek"
+     ],
+     "s": 0.00782,
+     "en": "Kek"
+    },
+    {
+     "c": "Ржу не могу",
+     "a": [
+      "ржунимагу",
+      "рнм",
+      "ржу не магу",
+      "rnm",
+      "rzhunimagu",
+      "rzhu ne mogu"
+     ],
+     "s": 0.00782,
+     "en": "RNM"
+    },
+    {
+     "c": "КМК",
+     "a": [
+      "как мне кажется",
+      "kmk",
+      "as it seems to me"
+     ],
+     "s": 0.00261,
+     "en": "KMK"
+    },
+    {
+     "c": "ЧСВ",
+     "a": [
+      "чувство собственной важности",
+      "chsv",
+      "sense of self-importance"
+     ],
+     "s": 0.00196,
+     "en": "CHSV"
+    },
+    {
+     "c": "ЧЯДНТ",
+     "a": [
+      "что я делаю не так",
+      "chyadnt",
+      "what am i doing wrong",
+      "chiadnt"
+     ],
+     "s": 0.0013,
+     "en": "CHYADNT"
+    },
+    {
+     "c": "Нзч",
+     "a": [
+      "не за что",
+      "nzch",
+      "not at all"
+     ],
+     "s": 0.00261,
+     "en": "NZCH"
+    },
+    {
+     "c": "Сорян",
+     "a": [
+      "сорри",
+      "sorry",
+      "sry",
+      "sry sorry",
+      "soryan",
+      "sorian"
+     ],
+     "s": 0.00782,
+     "en": "SRY"
+    },
+    {
+     "c": "Ку",
+     "a": [
+      "привет",
+      "hi",
+      "hey",
+      "хай",
+      "ku"
+     ],
+     "s": 0.00782,
+     "en": "HI"
+    },
+    {
+     "c": "Бб",
+     "a": [
+      "bb",
+      "bye bye",
+      "bye"
+     ],
+     "s": 0.00782,
+     "en": "BB"
+    },
+    {
+     "c": "ЗЫ",
+     "a": [
+      "ps",
+      "post scriptum",
+      "постскриптум",
+      "п.с.",
+      "zy",
+      "ziy",
+      "zyy"
+     ],
+     "s": 0.00782,
+     "en": "PS"
+    },
+    {
+     "c": "ЕМНИП",
+     "a": [
+      "если мне не изменяет память",
+      "emnip",
+      "if memory serves",
+      "yemnip"
+     ],
+     "s": 0.00261,
+     "en": "EMNIP"
+    }
+   ],
+   "reject": [
+    "emoji",
+    "смайлик",
+    "мем",
+    "сокращение",
+    "эмодзи",
+    "smiley",
+    "meme",
+    "abbreviation"
+   ],
+   "golden": {
+    "c": "AYBABTU",
+    "why": "сокращение мема «All your base are belong to us»: эта корявая английская фраза впервые появилась в европейской версии Zero Wing для Sega Mega Drive, конверсии японской аркадной игры 1989 года"
+   },
+   "judgeHint": "Засчитывать сокращения интернет-сленга и переписки на английском и русском (LOL, BRB, IMHO, СПС, ХЗ), а также сокращения мемов (AYBABTU) и жаргон программистов (RTFM, PEBKAC). Расшифровка и сокращение считаются одним ответом. Смайлики, эмодзи и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "emoji": "это значки, а не сокращение",
+    "смайлик": "это значок, а не сокращение",
+    "мем": "нужно сокращение, а не слово «мем»",
+    "сокращение": "нужно конкретное сокращение"
+   },
+   "en": {
+    "text": "Name a chat slang abbreviation",
+    "note": "English or Russian, like LOL",
+    "hint": "Count internet and chat slang abbreviations in English and Russian (LOL, BRB, IMHO, СПС, ХЗ), including meme acronyms (AYBABTU) and programmer jargon (RTFM, PEBKAC). The expansion and the abbreviation are one answer. Smileys, emoji and general words do not count. Russian and English names count the same.",
+    "golden": "short for the meme \"All your base are belong to us\": the broken English phrase first appeared in the European release of the Sega Mega Drive conversion of the 1989 Japanese arcade game Zero Wing",
+    "rejectWhy": {
+     "эмодзи": "pictographs, not an abbreviation",
+     "smiley": "a pictograph, not an abbreviation",
+     "meme": "an abbreviation is needed, not the word meme",
+     "abbreviation": "name a specific abbreviation"
+    }
+   }
+  }
+ ],
+ "common": []
+}

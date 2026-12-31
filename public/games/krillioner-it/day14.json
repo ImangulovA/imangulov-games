@@ -1,0 +1,4618 @@
+{
+ "day": 14,
+ "rare": [
+  {
+   "id": "i14r1",
+   "text": "Назовите термин, который начинается со слова «data»",
+   "note": "Как data lake; настоящий английский термин",
+   "strip": [
+    "термин",
+    "понятие",
+    "term",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Data science",
+     "a": [
+      "дата сайенс",
+      "наука о данных",
+      "датасайенс",
+      "data sciences"
+     ],
+     "s": 0.2,
+     "en": "Data science"
+    },
+    {
+     "c": "Database",
+     "a": [
+      "data base",
+      "база данных",
+      "бд",
+      "датабаза",
+      "дата база"
+     ],
+     "s": 0.0824,
+     "en": "Database"
+    },
+    {
+     "c": "Data structure",
+     "a": [
+      "data structures",
+      "структура данных",
+      "структуры данных",
+      "дата структура"
+     ],
+     "s": 0.0687,
+     "en": "Data structure"
+    },
+    {
+     "c": "Data warehouse",
+     "a": [
+      "datawarehouse",
+      "хранилище данных",
+      "dwh",
+      "дата варехаус",
+      "дата хаус",
+      "дата склад"
+     ],
+     "s": 0.0481,
+     "en": "Data warehouse"
+    },
+    {
+     "c": "Data lake",
+     "a": [
+      "datalake",
+      "озеро данных",
+      "дата лейк"
+     ],
+     "s": 0.0412,
+     "en": "Data lake"
+    },
+    {
+     "c": "Data mining",
+     "a": [
+      "datamining",
+      "майнинг данных",
+      "интеллектуальный анализ данных",
+      "добыча данных",
+      "дата майнинг"
+     ],
+     "s": 0.0309,
+     "en": "Data mining"
+    },
+    {
+     "c": "Data frame",
+     "a": [
+      "dataframe",
+      "датафрейм",
+      "дата фрейм"
+     ],
+     "s": 0.0343,
+     "en": "Data frame"
+    },
+    {
+     "c": "Dataset",
+     "a": [
+      "data set",
+      "датасет",
+      "набор данных",
+      "дата сет"
+     ],
+     "s": 0.0412,
+     "en": "Dataset"
+    },
+    {
+     "c": "Data center",
+     "a": [
+      "data centre",
+      "datacenter",
+      "дата-центр",
+      "центр обработки данных",
+      "цод",
+      "датацентр"
+     ],
+     "s": 0.024,
+     "en": "Data center"
+    },
+    {
+     "c": "Data type",
+     "a": [
+      "data types",
+      "datatype",
+      "тип данных",
+      "типы данных"
+     ],
+     "s": 0.024,
+     "en": "Data type"
+    },
+    {
+     "c": "Data analysis",
+     "a": [
+      "data analytics",
+      "анализ данных",
+      "дата аналитика",
+      "аналитика данных"
+     ],
+     "s": 0.0275,
+     "en": "Data analysis"
+    },
+    {
+     "c": "Data scientist",
+     "a": [
+      "дата сайентист",
+      "датасайентист",
+      "ученый по данным"
+     ],
+     "s": 0.0172,
+     "en": "Data scientist"
+    },
+    {
+     "c": "Data engineer",
+     "a": [
+      "инженер данных",
+      "дата инженер"
+     ],
+     "s": 0.0137,
+     "en": "Data engineer"
+    },
+    {
+     "c": "Data analyst",
+     "a": [
+      "аналитик данных",
+      "дата аналитик"
+     ],
+     "s": 0.0137,
+     "en": "Data analyst"
+    },
+    {
+     "c": "Data engineering",
+     "a": [
+      "инженерия данных",
+      "дата инжиниринг"
+     ],
+     "s": 0.0172,
+     "en": "Data engineering"
+    },
+    {
+     "c": "Data pipeline",
+     "a": [
+      "data pipelines",
+      "пайплайн данных",
+      "дата пайплайн"
+     ],
+     "s": 0.0172,
+     "en": "Data pipeline"
+    },
+    {
+     "c": "Data model",
+     "a": [
+      "data models",
+      "модель данных"
+     ],
+     "s": 0.0137,
+     "en": "Data model"
+    },
+    {
+     "c": "Data modeling",
+     "a": [
+      "data modelling",
+      "моделирование данных"
+     ],
+     "s": 0.0055,
+     "en": "Data modeling"
+    },
+    {
+     "c": "Data mart",
+     "a": [
+      "datamart",
+      "витрина данных",
+      "дата март",
+      "витрина"
+     ],
+     "s": 0.00824,
+     "en": "Data mart"
+    },
+    {
+     "c": "Data governance",
+     "a": [
+      "управление данными",
+      "дата гавернанс"
+     ],
+     "s": 0.0055,
+     "en": "Data governance"
+    },
+    {
+     "c": "Data quality",
+     "a": [
+      "качество данных",
+      "data qualitiy",
+      "data qualityy"
+     ],
+     "s": 0.00687,
+     "en": "Data quality"
+    },
+    {
+     "c": "Data leakage",
+     "a": [
+      "data leak",
+      "утечка данных",
+      "утечка"
+     ],
+     "s": 0.00824,
+     "en": "Data leakage"
+    },
+    {
+     "c": "Data visualization",
+     "a": [
+      "data visualisation",
+      "data viz",
+      "dataviz",
+      "визуализация данных"
+     ],
+     "s": 0.00687,
+     "en": "Data visualization"
+    },
+    {
+     "c": "Data cleaning",
+     "a": [
+      "data cleansing",
+      "data scrubbing",
+      "очистка данных",
+      "чистка данных"
+     ],
+     "s": 0.0055,
+     "en": "Data cleaning"
+    },
+    {
+     "c": "Data wrangling",
+     "a": [
+      "data munging",
+      "data preparation",
+      "обработка данных вручную"
+     ],
+     "s": 0.00275,
+     "en": "Data wrangling"
+    },
+    {
+     "c": "Data augmentation",
+     "a": [
+      "аугментация данных",
+      "аугментация"
+     ],
+     "s": 0.00687,
+     "en": "Data augmentation"
+    },
+    {
+     "c": "Data drift",
+     "a": [
+      "data shift",
+      "дрейф данных"
+     ],
+     "s": 0.00275,
+     "en": "Data drift"
+    },
+    {
+     "c": "Data lineage",
+     "a": [
+      "линидж данных",
+      "происхождение данных"
+     ],
+     "s": 0.00206,
+     "en": "Data lineage"
+    },
+    {
+     "c": "Data catalog",
+     "a": [
+      "data catalogue",
+      "каталог данных"
+     ],
+     "s": 0.00275,
+     "en": "Data catalog"
+    },
+    {
+     "c": "Data mesh",
+     "a": [
+      "дата меш"
+     ],
+     "s": 0.00275,
+     "en": "Data mesh"
+    },
+    {
+     "c": "Data fabric",
+     "a": [
+      "дата фабрик"
+     ],
+     "s": 0.00137,
+     "en": "Data fabric"
+    },
+    {
+     "c": "Data lakehouse",
+     "a": [
+      "lakehouse",
+      "дата лейкхаус"
+     ],
+     "s": 0.00275,
+     "en": "Data lakehouse"
+    },
+    {
+     "c": "Data vault",
+     "a": [
+      "дата волт"
+     ],
+     "s": 0.00137,
+     "en": "Data vault"
+    },
+    {
+     "c": "Data integrity",
+     "a": [
+      "целостность данных",
+      "data integritiy",
+      "data integrityy"
+     ],
+     "s": 0.00412,
+     "en": "Data integrity"
+    },
+    {
+     "c": "Data security",
+     "a": [
+      "безопасность данных",
+      "data securitiy",
+      "data securityy"
+     ],
+     "s": 0.00275,
+     "en": "Data security"
+    },
+    {
+     "c": "Data privacy",
+     "a": [
+      "приватность данных",
+      "конфиденциальность данных",
+      "data privaciy",
+      "data privacyy"
+     ],
+     "s": 0.00275,
+     "en": "Data privacy"
+    },
+    {
+     "c": "Data protection",
+     "a": [
+      "защита данных"
+     ],
+     "s": 0.00275,
+     "en": "Data protection"
+    },
+    {
+     "c": "Data migration",
+     "a": [
+      "миграция данных"
+     ],
+     "s": 0.00343,
+     "en": "Data migration"
+    },
+    {
+     "c": "Data normalization",
+     "a": [
+      "data normalisation",
+      "нормализация данных"
+     ],
+     "s": 0.00343,
+     "en": "Data normalization"
+    },
+    {
+     "c": "Data architect",
+     "a": [
+      "архитектор данных"
+     ],
+     "s": 0.00206,
+     "en": "Data architect"
+    },
+    {
+     "c": "Data steward",
+     "a": [
+      "дата стюард"
+     ],
+     "s": 0.00055,
+     "en": "Data steward"
+    },
+    {
+     "c": "Data dictionary",
+     "a": [
+      "словарь данных",
+      "data dictionariy",
+      "data dictionaryy"
+     ],
+     "s": 0.00206,
+     "en": "Data dictionary"
+    },
+    {
+     "c": "Data definition language",
+     "a": [
+      "ddl",
+      "язык определения данных"
+     ],
+     "s": 0.00275,
+     "en": "Data definition language"
+    },
+    {
+     "c": "Data manipulation language",
+     "a": [
+      "dml",
+      "язык манипуляции данными"
+     ],
+     "s": 0.00275,
+     "en": "Data manipulation language"
+    },
+    {
+     "c": "Data link layer",
+     "a": [
+      "канальный уровень",
+      "уровень передачи данных",
+      "data link laer"
+     ],
+     "s": 0.00343,
+     "en": "Data link layer"
+    },
+    {
+     "c": "Data segment",
+     "a": [
+      "сегмент данных"
+     ],
+     "s": 0.00137,
+     "en": "Data segment"
+    },
+    {
+     "c": "Data bus",
+     "a": [
+      "шина данных"
+     ],
+     "s": 0.00275,
+     "en": "Data bus"
+    },
+    {
+     "c": "Data race",
+     "a": [
+      "гонка данных"
+     ],
+     "s": 0.00206,
+     "en": "Data race"
+    },
+    {
+     "c": "Data URI",
+     "a": [
+      "data url",
+      "data uri scheme"
+     ],
+     "s": 0.00137,
+     "en": "Data URI"
+    },
+    {
+     "c": "Data class",
+     "a": [
+      "dataclass",
+      "датакласс",
+      "дата класс"
+     ],
+     "s": 0.00824,
+     "en": "Data class"
+    },
+    {
+     "c": "Data matrix",
+     "a": [
+      "datamatrix",
+      "дата матрикс"
+     ],
+     "s": 0.00137,
+     "en": "Data matrix"
+    },
+    {
+     "c": "Data loader",
+     "a": [
+      "dataloader",
+      "дата лоадер"
+     ],
+     "s": 0.00275,
+     "en": "Data loader"
+    },
+    {
+     "c": "Data compression",
+     "a": [
+      "сжатие данных"
+     ],
+     "s": 0.00412,
+     "en": "Data compression"
+    },
+    {
+     "c": "Data encryption",
+     "a": [
+      "шифрование данных"
+     ],
+     "s": 0.00343,
+     "en": "Data encryption"
+    },
+    {
+     "c": "Data Encryption Standard",
+     "a": [
+      "des",
+      "стандарт шифрования данных"
+     ],
+     "s": 0.0055,
+     "en": "Data Encryption Standard"
+    },
+    {
+     "c": "Data Execution Prevention",
+     "a": [
+      "dep"
+     ],
+     "s": 0.000687,
+     "en": "Data Execution Prevention"
+    },
+    {
+     "c": "Data General",
+     "a": [
+      "дата дженерал"
+     ],
+     "s": 0.00055,
+     "en": "Data General"
+    },
+    {
+     "c": "Data diode",
+     "a": [
+      "дата диод"
+     ],
+     "s": 0.000343,
+     "en": "Data diode"
+    },
+    {
+     "c": "Data remanence",
+     "a": [
+      "остаточные данные"
+     ],
+     "s": 0.000412,
+     "en": "Data remanence"
+    },
+    {
+     "c": "Data dredging",
+     "a": [
+      "data fishing",
+      "data snooping",
+      "p-hacking"
+     ],
+     "s": 0.000824,
+     "en": "Data dredging"
+    },
+    {
+     "c": "Data smog",
+     "a": [
+      "дата смог"
+     ],
+     "s": 0.000687,
+     "en": "Data smog"
+    },
+    {
+     "c": "Data deduplication",
+     "a": [
+      "dedup",
+      "дедупликация данных",
+      "дедупликация"
+     ],
+     "s": 0.00137,
+     "en": "Data deduplication"
+    },
+    {
+     "c": "Data sharding",
+     "a": [
+      "шардирование данных",
+      "шардирование"
+     ],
+     "s": 0.00206,
+     "en": "Data sharding"
+    },
+    {
+     "c": "Data replication",
+     "a": [
+      "репликация данных"
+     ],
+     "s": 0.00137,
+     "en": "Data replication"
+    },
+    {
+     "c": "Data sovereignty",
+     "a": [
+      "суверенитет данных",
+      "data sovereigntiy",
+      "data sovereigntyy"
+     ],
+     "s": 0.000687,
+     "en": "Data sovereignty"
+    },
+    {
+     "c": "Data residency",
+     "a": [
+      "data residenciy",
+      "data residencyy"
+     ],
+     "s": 0.000412,
+     "en": "Data residency"
+    },
+    {
+     "c": "Data contract",
+     "a": [
+      "дата контракт"
+     ],
+     "s": 0.00206,
+     "en": "Data contract"
+    },
+    {
+     "c": "Data observability",
+     "a": [
+      "data observabilitiy",
+      "data observabilityy"
+     ],
+     "s": 0.00137,
+     "en": "Data observability"
+    },
+    {
+     "c": "Data product",
+     "a": [
+      "дата продукт"
+     ],
+     "s": 0.00137,
+     "en": "Data product"
+    },
+    {
+     "c": "Data literacy",
+     "a": [
+      "data literaciy",
+      "data literacyy"
+     ],
+     "s": 0.000412,
+     "en": "Data literacy"
+    },
+    {
+     "c": "Data storytelling",
+     "a": [],
+     "s": 0.00103,
+     "en": "Data storytelling"
+    },
+    {
+     "c": "Data journalism",
+     "a": [
+      "дата-журналистика"
+     ],
+     "s": 0.000824,
+     "en": "Data journalism"
+    },
+    {
+     "c": "Data broker",
+     "a": [
+      "брокер данных"
+     ],
+     "s": 0.000687,
+     "en": "Data broker"
+    },
+    {
+     "c": "Data portability",
+     "a": [
+      "data portabilitiy",
+      "data portabilityy"
+     ],
+     "s": 0.000343,
+     "en": "Data portability"
+    },
+    {
+     "c": "Data transfer object",
+     "a": [
+      "dto"
+     ],
+     "s": 0.00206,
+     "en": "Data transfer object"
+    },
+    {
+     "c": "Data access object",
+     "a": [
+      "dao"
+     ],
+     "s": 0.00103,
+     "en": "Data access object"
+    },
+    {
+     "c": "Data mapper",
+     "a": [],
+     "s": 0.000412,
+     "en": "Data mapper"
+    },
+    {
+     "c": "Data hub",
+     "a": [],
+     "s": 0.000687,
+     "en": "Data hub"
+    },
+    {
+     "c": "Data fusion",
+     "a": [],
+     "s": 0.000412,
+     "en": "Data fusion"
+    },
+    {
+     "c": "Data point",
+     "a": [
+      "точка данных"
+     ],
+     "s": 0.00206,
+     "en": "Data point"
+    },
+    {
+     "c": "Data stream",
+     "a": [
+      "data streaming",
+      "поток данных"
+     ],
+     "s": 0.00206,
+     "en": "Data stream"
+    },
+    {
+     "c": "Data processing",
+     "a": [
+      "обработка данных"
+     ],
+     "s": 0.0055,
+     "en": "Data processing"
+    },
+    {
+     "c": "Data collection",
+     "a": [
+      "сбор данных"
+     ],
+     "s": 0.00412,
+     "en": "Data collection"
+    },
+    {
+     "c": "Data labeling",
+     "a": [
+      "data annotation",
+      "data labelling",
+      "разметка данных"
+     ],
+     "s": 0.00412,
+     "en": "Data labeling"
+    },
+    {
+     "c": "Data imputation",
+     "a": [
+      "импутация данных"
+     ],
+     "s": 0.00103,
+     "en": "Data imputation"
+    },
+    {
+     "c": "Data ingestion",
+     "a": [],
+     "s": 0.00275,
+     "en": "Data ingestion"
+    },
+    {
+     "c": "Data transformation",
+     "a": [
+      "преобразование данных"
+     ],
+     "s": 0.00206,
+     "en": "Data transformation"
+    },
+    {
+     "c": "Data profiling",
+     "a": [
+      "профилирование данных"
+     ],
+     "s": 0.00103,
+     "en": "Data profiling"
+    }
+   ],
+   "reject": [
+    "big data",
+    "metadata",
+    "datum",
+    "data",
+    "термин",
+    "bigdata",
+    "meta data",
+    "term"
+   ],
+   "golden": {
+    "c": "Data smog",
+    "why": "термин придумал журналист Дэвид Шенк для своей книги 1997 года, а в 2004 году его добавили в Оксфордский словарь английского языка: так называют информационный перегруз"
+   },
+   "judgeHint": "Засчитывать настоящие английские термины, первое слово которых data (Data lake, Data science, Data frame). Слитные формы (Database, Dataset, DataFrame) засчитываются как Data base, Data set, Data frame. Роли (Data engineer, Data scientist) и области (Data engineering, Data science) считаются разными ответами. Термины с big или meta в начале (Big data, Metadata) и одно слово data не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "big data": "первое слово здесь big, а не data",
+    "metadata": "слово начинается с meta, а не с data",
+    "datum": "это единственное число от data, а не термин",
+    "data": "нужен термин из двух слов, а не одно слово data",
+    "термин": "нужно назвать конкретный термин"
+   },
+   "en": {
+    "text": "Name a term that starts with the word \"data\"",
+    "note": "Like data lake; a real term in English",
+    "hint": "Count real English terms whose first word is data (Data lake, Data science, Data frame). Single-word forms (Database, Dataset, DataFrame) count as Data base, Data set, Data frame. Roles (Data engineer, Data scientist) and fields (Data engineering, Data science) are different answers. Terms starting with big or meta (Big data, Metadata) and the word data alone do not count. Russian and English names count the same.",
+    "golden": "the journalist David Shenk coined it for his 1997 book, and it was added to the Oxford English Dictionary in 2004: it means information overload",
+    "rejectWhy": {
+     "bigdata": "the first word here is big, not data",
+     "meta data": "the word starts with meta, not data",
+     "datum": "the singular of data, not a term",
+     "data": "a term of two words is needed, not the word data alone",
+     "term": "name a specific term"
+    }
+   }
+  },
+  {
+   "id": "i14r2",
+   "text": "Назовите метод выборки (сэмплирования)",
+   "note": "В статистике или ML, как стратифицированная выборка",
+   "strip": [
+    "метод",
+    "выборка",
+    "сэмплирование",
+    "семплирование",
+    "method",
+    "sampling",
+    "sample",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Simple random sampling",
+     "a": [
+      "random sampling",
+      "srs",
+      "простая случайная выборка",
+      "случайная выборка",
+      "случайный отбор",
+      "random sample"
+     ],
+     "s": 0.2,
+     "en": "Simple random sampling"
+    },
+    {
+     "c": "Stratified sampling",
+     "a": [
+      "stratified random sampling",
+      "stratified",
+      "стратифицированная выборка",
+      "стратификация"
+     ],
+     "s": 0.15,
+     "en": "Stratified sampling"
+    },
+    {
+     "c": "Cluster sampling",
+     "a": [
+      "кластерная выборка"
+     ],
+     "s": 0.04,
+     "en": "Cluster sampling"
+    },
+    {
+     "c": "Systematic sampling",
+     "a": [
+      "систематическая выборка"
+     ],
+     "s": 0.04,
+     "en": "Systematic sampling"
+    },
+    {
+     "c": "Convenience sampling",
+     "a": [
+      "удобная выборка"
+     ],
+     "s": 0.025,
+     "en": "Convenience sampling"
+    },
+    {
+     "c": "Snowball sampling",
+     "a": [
+      "метод снежного кома",
+      "снежный ком"
+     ],
+     "s": 0.025,
+     "en": "Snowball sampling"
+    },
+    {
+     "c": "Quota sampling",
+     "a": [
+      "квотная выборка"
+     ],
+     "s": 0.02,
+     "en": "Quota sampling"
+    },
+    {
+     "c": "Bootstrap",
+     "a": [
+      "бутстрэп",
+      "бутстрап",
+      "bootstrapping",
+      "bootstrap sampling"
+     ],
+     "s": 0.05,
+     "en": "Bootstrap"
+    },
+    {
+     "c": "Monte Carlo sampling",
+     "a": [
+      "монте-карло",
+      "метод монте-карло",
+      "monte carlo",
+      "mc sampling"
+     ],
+     "s": 0.035,
+     "en": "Monte Carlo sampling"
+    },
+    {
+     "c": "Importance sampling",
+     "a": [
+      "выборка по значимости"
+     ],
+     "s": 0.02,
+     "en": "Importance sampling"
+    },
+    {
+     "c": "Gibbs sampling",
+     "a": [
+      "сэмплирование по гиббсу",
+      "гиббс",
+      "семплирование гиббса"
+     ],
+     "s": 0.02,
+     "en": "Gibbs sampling"
+    },
+    {
+     "c": "Metropolis-Hastings",
+     "a": [
+      "метрополис-гастингс",
+      "mcmc",
+      "марковская цепь монте карло"
+     ],
+     "s": 0.02,
+     "en": "Metropolis-Hastings"
+    },
+    {
+     "c": "Rejection sampling",
+     "a": [
+      "выборка с отклонением"
+     ],
+     "s": 0.01,
+     "en": "Rejection sampling"
+    },
+    {
+     "c": "Reservoir sampling",
+     "a": [
+      "резервуарная выборка"
+     ],
+     "s": 0.004,
+     "en": "Reservoir sampling"
+    },
+    {
+     "c": "Thompson sampling",
+     "a": [
+      "сэмплирование томпсона",
+      "томпсон",
+      "выборка томпсона"
+     ],
+     "s": 0.0015,
+     "en": "Thompson sampling"
+    },
+    {
+     "c": "Oversampling",
+     "a": [
+      "передискретизация",
+      "оверсэмплинг",
+      "upsampling"
+     ],
+     "s": 0.03,
+     "en": "Oversampling"
+    },
+    {
+     "c": "Undersampling",
+     "a": [
+      "андерсэмплинг",
+      "downsampling"
+     ],
+     "s": 0.03,
+     "en": "Undersampling"
+    },
+    {
+     "c": "SMOTE",
+     "a": [
+      "смоут"
+     ],
+     "s": 0.02,
+     "en": "SMOTE"
+    },
+    {
+     "c": "Latin hypercube sampling",
+     "a": [
+      "lhs",
+      "латинский гиперкуб"
+     ],
+     "s": 0.005,
+     "en": "Latin hypercube sampling"
+    },
+    {
+     "c": "Sobol sequence",
+     "a": [
+      "sobol",
+      "соболь",
+      "последовательность соболя"
+     ],
+     "s": 0.003,
+     "en": "Sobol sequence"
+    },
+    {
+     "c": "Halton sequence",
+     "a": [
+      "halton"
+     ],
+     "s": 0.001,
+     "en": "Halton sequence"
+    },
+    {
+     "c": "Purposive sampling",
+     "a": [
+      "judgmental sampling",
+      "целевая выборка"
+     ],
+     "s": 0.008,
+     "en": "Purposive sampling"
+    },
+    {
+     "c": "Probability sampling",
+     "a": [
+      "вероятностная выборка",
+      "probabilitiy sampling",
+      "probabilityy sampling"
+     ],
+     "s": 0.008,
+     "en": "Probability sampling"
+    },
+    {
+     "c": "Non-probability sampling",
+     "a": [
+      "nonprobability sampling",
+      "non-probabilitiy sampling",
+      "non-probabilityy sampling"
+     ],
+     "s": 0.005,
+     "en": "Non-probability sampling"
+    },
+    {
+     "c": "Multistage sampling",
+     "a": [
+      "multi-stage sampling",
+      "многоступенчатая выборка"
+     ],
+     "s": 0.008,
+     "en": "Multistage sampling"
+    },
+    {
+     "c": "Two-stage sampling",
+     "a": [
+      "двухступенчатая выборка"
+     ],
+     "s": 0.002,
+     "en": "Two-stage sampling"
+    },
+    {
+     "c": "Weighted sampling",
+     "a": [
+      "взвешенная выборка"
+     ],
+     "s": 0.006,
+     "en": "Weighted sampling"
+    },
+    {
+     "c": "Sampling with replacement",
+     "a": [
+      "выборка с возвращением"
+     ],
+     "s": 0.008,
+     "en": "Sampling with replacement"
+    },
+    {
+     "c": "Sampling without replacement",
+     "a": [
+      "выборка без возвращения"
+     ],
+     "s": 0.006,
+     "en": "Sampling without replacement"
+    },
+    {
+     "c": "Probability proportional to size",
+     "a": [
+      "pps",
+      "пропорциональная размеру выборка",
+      "probabilitiy proportional to size",
+      "probabilityy proportional to size"
+     ],
+     "s": 0.002,
+     "en": "Probability proportional to size"
+    },
+    {
+     "c": "Adaptive sampling",
+     "a": [
+      "адаптивная выборка"
+     ],
+     "s": 0.003,
+     "en": "Adaptive sampling"
+    },
+    {
+     "c": "Self-selection sampling",
+     "a": [
+      "voluntary response sampling",
+      "самоотбор"
+     ],
+     "s": 0.003,
+     "en": "Self-selection sampling"
+    },
+    {
+     "c": "Respondent-driven sampling",
+     "a": [
+      "rds"
+     ],
+     "s": 0.0008,
+     "en": "Respondent-driven sampling"
+    },
+    {
+     "c": "Top-k sampling",
+     "a": [
+      "top k",
+      "топ-k"
+     ],
+     "s": 0.008,
+     "en": "Top-k sampling"
+    },
+    {
+     "c": "Top-p sampling",
+     "a": [
+      "nucleus sampling",
+      "top p",
+      "ядерная выборка"
+     ],
+     "s": 0.008,
+     "en": "Top-p sampling"
+    },
+    {
+     "c": "Temperature sampling",
+     "a": [
+      "сэмплирование с температурой"
+     ],
+     "s": 0.004,
+     "en": "Temperature sampling"
+    },
+    {
+     "c": "Slice sampling",
+     "a": [],
+     "s": 0.0012,
+     "en": "Slice sampling"
+    },
+    {
+     "c": "Hamiltonian Monte Carlo",
+     "a": [
+      "hmc",
+      "nuts"
+     ],
+     "s": 0.003,
+     "en": "Hamiltonian Monte Carlo"
+    },
+    {
+     "c": "Sequential Monte Carlo",
+     "a": [
+      "particle filter",
+      "smc",
+      "фильтр частиц"
+     ],
+     "s": 0.0015,
+     "en": "Sequential Monte Carlo"
+    },
+    {
+     "c": "Ancestral sampling",
+     "a": [],
+     "s": 0.0008,
+     "en": "Ancestral sampling"
+    },
+    {
+     "c": "Inverse transform sampling",
+     "a": [
+      "метод обратной функции",
+      "inverse transform"
+     ],
+     "s": 0.003,
+     "en": "Inverse transform sampling"
+    },
+    {
+     "c": "Box-Muller transform",
+     "a": [
+      "box muller",
+      "бокс-мюллер"
+     ],
+     "s": 0.002,
+     "en": "Box-Muller transform"
+    },
+    {
+     "c": "Poisson disk sampling",
+     "a": [
+      "poisson disc"
+     ],
+     "s": 0.0006,
+     "en": "Poisson disk sampling"
+    },
+    {
+     "c": "Negative sampling",
+     "a": [
+      "отрицательное сэмплирование"
+     ],
+     "s": 0.004,
+     "en": "Negative sampling"
+    },
+    {
+     "c": "Subsampling",
+     "a": [
+      "подвыборка",
+      "сабсэмплинг"
+     ],
+     "s": 0.006,
+     "en": "Subsampling"
+    },
+    {
+     "c": "Jackknife",
+     "a": [
+      "джекнайф",
+      "складной нож"
+     ],
+     "s": 0.005,
+     "en": "Jackknife"
+    },
+    {
+     "c": "Proportional sampling",
+     "a": [
+      "пропорциональная выборка"
+     ],
+     "s": 0.003,
+     "en": "Proportional sampling"
+    },
+    {
+     "c": "Panel sampling",
+     "a": [],
+     "s": 0.0006,
+     "en": "Panel sampling"
+    },
+    {
+     "c": "Mini-batch sampling",
+     "a": [
+      "minibatch sampling"
+     ],
+     "s": 0.002,
+     "en": "Mini-batch sampling"
+    },
+    {
+     "c": "Stratified k-fold",
+     "a": [
+      "stratified kfold"
+     ],
+     "s": 0.0015,
+     "en": "Stratified k-fold"
+    },
+    {
+     "c": "Block sampling",
+     "a": [
+      "блочная выборка"
+     ],
+     "s": 0.001,
+     "en": "Block sampling"
+    },
+    {
+     "c": "Spatial sampling",
+     "a": [
+      "пространственная выборка"
+     ],
+     "s": 0.001,
+     "en": "Spatial sampling"
+    },
+    {
+     "c": "Random walk sampling",
+     "a": [],
+     "s": 0.0006,
+     "en": "Random walk sampling"
+    },
+    {
+     "c": "Antithetic sampling",
+     "a": [
+      "antithetic variates"
+     ],
+     "s": 0.0006,
+     "en": "Antithetic sampling"
+    },
+    {
+     "c": "Quasi-Monte Carlo",
+     "a": [
+      "qmc",
+      "квази-монте-карло"
+     ],
+     "s": 0.002,
+     "en": "Quasi-Monte Carlo"
+    },
+    {
+     "c": "Systematic random sampling",
+     "a": [],
+     "s": 0.002,
+     "en": "Systematic random sampling"
+    },
+    {
+     "c": "Uniform sampling",
+     "a": [
+      "равномерная выборка"
+     ],
+     "s": 0.008,
+     "en": "Uniform sampling"
+    }
+   ],
+   "reject": [
+    "cross validation",
+    "опрос",
+    "выборка",
+    "sampling",
+    "a/b тест",
+    "survey",
+    "sample",
+    "ab test"
+   ],
+   "golden": {
+    "c": "Thompson sampling",
+    "why": "метод описал Уильям Томпсон ещё в 1933 году, задолго до машинного обучения; сегодня им выбирают, какой вариант показывать в рекламе и тестах"
+   },
+   "judgeHint": "Засчитывать методы выборки и сэмплирования из статистики и машинного обучения: простая случайная, стратифицированная, кластерная, бутстрэп, методы Монте-Карло и MCMC, сэмплирование токенов (top-k, top-p), балансировка классов (оверсэмплинг, SMOTE). Методы оценки модели (кросс-валидация), опросы и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "cross validation": "это способ оценки модели, а не метод выборки",
+    "опрос": "это способ сбора данных, а не метод выборки",
+    "выборка": "нужно назвать конкретный метод",
+    "sampling": "нужно назвать конкретный метод",
+    "a/b тест": "это эксперимент, а не метод выборки"
+   },
+   "en": {
+    "text": "Name a sampling method",
+    "note": "In statistics or ML, like stratified sampling",
+    "hint": "Count sampling methods from statistics and machine learning: simple random, stratified, cluster, bootstrap, Monte Carlo and MCMC methods, token sampling (top-k, top-p), class balancing (oversampling, SMOTE). Model evaluation methods (cross-validation), surveys and general words do not count. Russian and English names count the same.",
+    "golden": "William Thompson described it back in 1933, long before machine learning; today it is used to choose which option to show in ads and tests",
+    "rejectWhy": {
+     "cross validation": "a way to evaluate a model, not a sampling method",
+     "survey": "a way to collect data, not a sampling method",
+     "sample": "name a specific method",
+     "sampling": "name a specific method",
+     "ab test": "an experiment, not a sampling method"
+    }
+   }
+  },
+  {
+   "id": "i14r3",
+   "text": "Назовите архитектуру нейронной сети",
+   "note": "Конкретная архитектура или семейство, как ResNet или трансформер",
+   "strip": [
+    "архитектура",
+    "нейросеть",
+    "нейронная сеть",
+    "модель",
+    "architecture",
+    "neural network",
+    "network",
+    "model",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Transformer",
+     "a": [
+      "трансформер",
+      "трансформеры",
+      "transformers"
+     ],
+     "s": 0.2,
+     "en": "Transformer"
+    },
+    {
+     "c": "CNN",
+     "a": [
+      "convnet",
+      "сверточная нейронная сеть",
+      "свёрточная нейросеть",
+      "convolutional neural network",
+      "сверточная сеть",
+      "свертка"
+     ],
+     "s": 0.059,
+     "en": "CNN"
+    },
+    {
+     "c": "ResNet",
+     "a": [
+      "резнет",
+      "resnet50",
+      "resnet-50",
+      "residual network"
+     ],
+     "s": 0.0472,
+     "en": "ResNet"
+    },
+    {
+     "c": "LSTM",
+     "a": [
+      "лстм",
+      "long short-term memory"
+     ],
+     "s": 0.0413,
+     "en": "LSTM"
+    },
+    {
+     "c": "RNN",
+     "a": [
+      "рекуррентная нейронная сеть",
+      "рекуррентная сеть",
+      "recurrent neural network"
+     ],
+     "s": 0.0413,
+     "en": "RNN"
+    },
+    {
+     "c": "BERT",
+     "a": [
+      "берт"
+     ],
+     "s": 0.0354,
+     "en": "BERT"
+    },
+    {
+     "c": "GPT",
+     "a": [
+      "gpt-3",
+      "gpt-4",
+      "gpt2",
+      "гпт"
+     ],
+     "s": 0.0413,
+     "en": "GPT"
+    },
+    {
+     "c": "GAN",
+     "a": [
+      "генеративно-состязательная сеть",
+      "ган",
+      "generative adversarial network",
+      "gans"
+     ],
+     "s": 0.0236,
+     "en": "GAN"
+    },
+    {
+     "c": "Autoencoder",
+     "a": [
+      "автоэнкодер",
+      "автокодировщик",
+      "ae"
+     ],
+     "s": 0.0206,
+     "en": "Autoencoder"
+    },
+    {
+     "c": "U-Net",
+     "a": [
+      "unet",
+      "юнет"
+     ],
+     "s": 0.0206,
+     "en": "U-Net"
+    },
+    {
+     "c": "VGG",
+     "a": [
+      "vgg16",
+      "vgg19",
+      "вгг"
+     ],
+     "s": 0.0177,
+     "en": "VGG"
+    },
+    {
+     "c": "AlexNet",
+     "a": [
+      "алекснет"
+     ],
+     "s": 0.0236,
+     "en": "AlexNet"
+    },
+    {
+     "c": "LeNet",
+     "a": [
+      "ленет",
+      "lenet-5"
+     ],
+     "s": 0.0177,
+     "en": "LeNet"
+    },
+    {
+     "c": "GoogLeNet",
+     "a": [
+      "inception",
+      "inception v3",
+      "гуглнет",
+      "инсепшн"
+     ],
+     "s": 0.0147,
+     "en": "GoogLeNet"
+    },
+    {
+     "c": "YOLO",
+     "a": [
+      "йоло",
+      "elo"
+     ],
+     "s": 0.0206,
+     "en": "YOLO"
+    },
+    {
+     "c": "Perceptron",
+     "a": [
+      "персептрон"
+     ],
+     "s": 0.0177,
+     "en": "Perceptron"
+    },
+    {
+     "c": "Multilayer perceptron",
+     "a": [
+      "mlp",
+      "многослойный персептрон",
+      "multilaer perceptron"
+     ],
+     "s": 0.0206,
+     "en": "Multilayer perceptron"
+    },
+    {
+     "c": "GRU",
+     "a": [
+      "гру",
+      "gated recurrent unit"
+     ],
+     "s": 0.0147,
+     "en": "GRU"
+    },
+    {
+     "c": "Variational autoencoder",
+     "a": [
+      "vae",
+      "вариационный автоэнкодер"
+     ],
+     "s": 0.0147,
+     "en": "Variational autoencoder"
+    },
+    {
+     "c": "Diffusion model",
+     "a": [
+      "диффузионная модель",
+      "ddpm",
+      "stable diffusion",
+      "диффузия"
+     ],
+     "s": 0.0118,
+     "en": "Diffusion model"
+    },
+    {
+     "c": "Vision Transformer",
+     "a": [
+      "vit",
+      "вит"
+     ],
+     "s": 0.0118,
+     "en": "Vision Transformer"
+    },
+    {
+     "c": "EfficientNet",
+     "a": [
+      "эффективнет"
+     ],
+     "s": 0.00708,
+     "en": "EfficientNet"
+    },
+    {
+     "c": "MobileNet",
+     "a": [
+      "мобайлнет"
+     ],
+     "s": 0.00708,
+     "en": "MobileNet"
+    },
+    {
+     "c": "DenseNet",
+     "a": [],
+     "s": 0.00354,
+     "en": "DenseNet"
+    },
+    {
+     "c": "Xception",
+     "a": [],
+     "s": 0.00118,
+     "en": "Xception"
+    },
+    {
+     "c": "SqueezeNet",
+     "a": [],
+     "s": 0.00177,
+     "en": "SqueezeNet"
+    },
+    {
+     "c": "ShuffleNet",
+     "a": [],
+     "s": 0.000885,
+     "en": "ShuffleNet"
+    },
+    {
+     "c": "Faster R-CNN",
+     "a": [
+      "rcnn",
+      "r-cnn",
+      "fast r-cnn",
+      "faster rcnn"
+     ],
+     "s": 0.0059,
+     "en": "Faster R-CNN"
+    },
+    {
+     "c": "Mask R-CNN",
+     "a": [
+      "mask rcnn"
+     ],
+     "s": 0.00295,
+     "en": "Mask R-CNN"
+    },
+    {
+     "c": "SSD",
+     "a": [
+      "single shot detector"
+     ],
+     "s": 0.00295,
+     "en": "SSD"
+    },
+    {
+     "c": "RetinaNet",
+     "a": [],
+     "s": 0.00236,
+     "en": "RetinaNet"
+    },
+    {
+     "c": "DETR",
+     "a": [
+      "detection transformer"
+     ],
+     "s": 0.00236,
+     "en": "DETR"
+    },
+    {
+     "c": "SegNet",
+     "a": [],
+     "s": 0.00118,
+     "en": "SegNet"
+    },
+    {
+     "c": "DeepLab",
+     "a": [
+      "диплаб"
+     ],
+     "s": 0.00236,
+     "en": "DeepLab"
+    },
+    {
+     "c": "FCN",
+     "a": [
+      "fully convolutional network"
+     ],
+     "s": 0.00236,
+     "en": "FCN"
+    },
+    {
+     "c": "Seq2Seq",
+     "a": [
+      "sequence to sequence",
+      "seq 2 seq"
+     ],
+     "s": 0.00708,
+     "en": "Seq2Seq"
+    },
+    {
+     "c": "T5",
+     "a": [],
+     "s": 0.0059,
+     "en": "T5"
+    },
+    {
+     "c": "BART",
+     "a": [],
+     "s": 0.00236,
+     "en": "BART"
+    },
+    {
+     "c": "RoBERTa",
+     "a": [
+      "роберта"
+     ],
+     "s": 0.00354,
+     "en": "RoBERTa"
+    },
+    {
+     "c": "DistilBERT",
+     "a": [],
+     "s": 0.00236,
+     "en": "DistilBERT"
+    },
+    {
+     "c": "ALBERT",
+     "a": [],
+     "s": 0.00118,
+     "en": "ALBERT"
+    },
+    {
+     "c": "XLNet",
+     "a": [],
+     "s": 0.00177,
+     "en": "XLNet"
+    },
+    {
+     "c": "ELECTRA",
+     "a": [],
+     "s": 0.00118,
+     "en": "ELECTRA"
+    },
+    {
+     "c": "Llama",
+     "a": [
+      "ллама",
+      "лама",
+      "llama 2"
+     ],
+     "s": 0.0177,
+     "en": "Llama"
+    },
+    {
+     "c": "Mistral",
+     "a": [
+      "мистраль"
+     ],
+     "s": 0.00354,
+     "en": "Mistral"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "джемини"
+     ],
+     "s": 0.00472,
+     "en": "Gemini"
+    },
+    {
+     "c": "Claude",
+     "a": [
+      "клод"
+     ],
+     "s": 0.00472,
+     "en": "Claude"
+    },
+    {
+     "c": "PaLM",
+     "a": [],
+     "s": 0.00177,
+     "en": "PaLM"
+    },
+    {
+     "c": "Mixture of Experts",
+     "a": [
+      "moe",
+      "mixtral"
+     ],
+     "s": 0.00472,
+     "en": "Mixture of Experts"
+    },
+    {
+     "c": "Word2Vec",
+     "a": [
+      "ворд ту век",
+      "w2v"
+     ],
+     "s": 0.00885,
+     "en": "Word2Vec"
+    },
+    {
+     "c": "FastText",
+     "a": [
+      "fast text"
+     ],
+     "s": 0.00236,
+     "en": "FastText"
+    },
+    {
+     "c": "Mamba",
+     "a": [
+      "мамба"
+     ],
+     "s": 0.00354,
+     "en": "Mamba"
+    },
+    {
+     "c": "S4",
+     "a": [
+      "structured state space"
+     ],
+     "s": 0.00059,
+     "en": "S4"
+    },
+    {
+     "c": "Hopfield network",
+     "a": [
+      "сеть хопфилда",
+      "хопфилд"
+     ],
+     "s": 0.00354,
+     "en": "Hopfield network"
+    },
+    {
+     "c": "Boltzmann machine",
+     "a": [
+      "машина больцмана",
+      "rbm",
+      "restricted boltzmann machine"
+     ],
+     "s": 0.00354,
+     "en": "Boltzmann machine"
+    },
+    {
+     "c": "Deep belief network",
+     "a": [
+      "dbn",
+      "сеть глубокого доверия"
+     ],
+     "s": 0.00236,
+     "en": "Deep belief network"
+    },
+    {
+     "c": "Self-organizing map",
+     "a": [
+      "som",
+      "карта кохонена",
+      "сеть кохонена",
+      "кохонен"
+     ],
+     "s": 0.00354,
+     "en": "Self-organizing map"
+    },
+    {
+     "c": "Radial basis function network",
+     "a": [
+      "rbf сеть",
+      "rbf network"
+     ],
+     "s": 0.00118,
+     "en": "Radial basis function network"
+    },
+    {
+     "c": "Capsule network",
+     "a": [
+      "капсульная сеть",
+      "capsnet"
+     ],
+     "s": 0.00236,
+     "en": "Capsule network"
+    },
+    {
+     "c": "Neural ODE",
+     "a": [],
+     "s": 0.00118,
+     "en": "Neural ODE"
+    },
+    {
+     "c": "Graph neural network",
+     "a": [
+      "gnn",
+      "графовая нейросеть",
+      "gcn",
+      "graph convolutional network"
+     ],
+     "s": 0.0118,
+     "en": "Graph neural network"
+    },
+    {
+     "c": "Graph attention network",
+     "a": [
+      "gat"
+     ],
+     "s": 0.00177,
+     "en": "Graph attention network"
+    },
+    {
+     "c": "GraphSAGE",
+     "a": [
+      "graph sage"
+     ],
+     "s": 0.000885,
+     "en": "GraphSAGE"
+    },
+    {
+     "c": "Siamese network",
+     "a": [
+      "сиамская сеть"
+     ],
+     "s": 0.00295,
+     "en": "Siamese network"
+    },
+    {
+     "c": "Neural Turing machine",
+     "a": [
+      "ntm"
+     ],
+     "s": 0.000885,
+     "en": "Neural Turing machine"
+    },
+    {
+     "c": "Memory network",
+     "a": [
+      "memoriy network",
+      "memoryy network"
+     ],
+     "s": 0.000472,
+     "en": "Memory network"
+    },
+    {
+     "c": "Pointer network",
+     "a": [],
+     "s": 0.000472,
+     "en": "Pointer network"
+    },
+    {
+     "c": "Highway network",
+     "a": [],
+     "s": 0.000472,
+     "en": "Highway network"
+    },
+    {
+     "c": "WaveNet",
+     "a": [
+      "вейвнет"
+     ],
+     "s": 0.00236,
+     "en": "WaveNet"
+    },
+    {
+     "c": "Tacotron",
+     "a": [],
+     "s": 0.000885,
+     "en": "Tacotron"
+    },
+    {
+     "c": "Whisper",
+     "a": [
+      "виспер"
+     ],
+     "s": 0.00236,
+     "en": "Whisper"
+    },
+    {
+     "c": "CLIP",
+     "a": [
+      "клип"
+     ],
+     "s": 0.00472,
+     "en": "CLIP"
+    },
+    {
+     "c": "NeRF",
+     "a": [
+      "neural radiance field"
+     ],
+     "s": 0.00236,
+     "en": "NeRF"
+    },
+    {
+     "c": "Neocognitron",
+     "a": [
+      "неокогнитрон"
+     ],
+     "s": 0.000708,
+     "en": "Neocognitron"
+    },
+    {
+     "c": "Echo state network",
+     "a": [
+      "esn"
+     ],
+     "s": 0.00059,
+     "en": "Echo state network"
+    },
+    {
+     "c": "Elman network",
+     "a": [],
+     "s": 0.000472,
+     "en": "Elman network"
+    },
+    {
+     "c": "ELMo",
+     "a": [],
+     "s": 0.00118,
+     "en": "ELMo"
+    },
+    {
+     "c": "Longformer",
+     "a": [],
+     "s": 0.00118,
+     "en": "Longformer"
+    },
+    {
+     "c": "Swin Transformer",
+     "a": [
+      "swin"
+     ],
+     "s": 0.00236,
+     "en": "Swin Transformer"
+    },
+    {
+     "c": "ConvNeXt",
+     "a": [],
+     "s": 0.00118,
+     "en": "ConvNeXt"
+    },
+    {
+     "c": "RegNet",
+     "a": [],
+     "s": 0.000472,
+     "en": "RegNet"
+    },
+    {
+     "c": "NASNet",
+     "a": [],
+     "s": 0.00059,
+     "en": "NASNet"
+    },
+    {
+     "c": "AlphaFold",
+     "a": [
+      "альфафолд"
+     ],
+     "s": 0.00236,
+     "en": "AlphaFold"
+    },
+    {
+     "c": "Reformer",
+     "a": [],
+     "s": 0.000472,
+     "en": "Reformer"
+    },
+    {
+     "c": "Performer",
+     "a": [],
+     "s": 0.000354,
+     "en": "Performer"
+    }
+   ],
+   "reject": [
+    "нейросеть",
+    "deep learning",
+    "pytorch",
+    "tensorflow",
+    "keras",
+    "relu",
+    "adam",
+    "chatgpt",
+    "random forest",
+    "neural network"
+   ],
+   "golden": {
+    "c": "Neocognitron",
+    "why": "в 1979 году Кунихико Фукусима предложил эту иерархическую сеть, и она стала прообразом свёрточных нейросетей"
+   },
+   "judgeHint": "Засчитывать названные архитектуры и семейства моделей нейросетей: свёрточные (ResNet, U-Net), рекуррентные (LSTM, GRU), трансформеры (Transformer, BERT, GPT, Llama), генеративные (GAN, VAE, диффузионные), графовые, старые (Perceptron, Hopfield). Семейство моделей (GPT, Llama) засчитывается одним ответом, версии (GPT-4) считаются тем же ответом. Фреймворки, оптимизаторы, функции активации и классические методы вроде случайного леса не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "нейросеть": "нужно назвать конкретную архитектуру",
+    "deep learning": "это область, а не архитектура",
+    "pytorch": "это фреймворк, а не архитектура",
+    "tensorflow": "это фреймворк, а не архитектура",
+    "keras": "это фреймворк, а не архитектура",
+    "relu": "это функция активации, а не архитектура",
+    "adam": "это оптимизатор, а не архитектура",
+    "chatgpt": "это продукт, а не архитектура; архитектура здесь GPT",
+    "random forest": "это не нейронная сеть"
+   },
+   "en": {
+    "text": "Name a neural network architecture",
+    "note": "A named design or model family, like ResNet or Transformer",
+    "hint": "Count named neural network architectures and model families: convolutional (ResNet, U-Net), recurrent (LSTM, GRU), transformers (Transformer, BERT, GPT, Llama), generative (GAN, VAE, diffusion), graph and older ones (Perceptron, Hopfield). A model family (GPT, Llama) is one answer, its versions (GPT-4) are the same answer. Frameworks, optimizers, activation functions and classic methods such as random forest do not count. Russian and English names count the same.",
+    "golden": "Kunihiko Fukushima proposed this hierarchical network in 1979, and it inspired convolutional neural networks",
+    "rejectWhy": {
+     "neural network": "name a specific architecture",
+     "deep learning": "a field, not an architecture",
+     "pytorch": "a framework, not an architecture",
+     "tensorflow": "a framework, not an architecture",
+     "keras": "a framework, not an architecture",
+     "relu": "an activation function, not an architecture",
+     "adam": "an optimizer, not an architecture",
+     "chatgpt": "a product, not an architecture; the architecture here is GPT",
+     "random forest": "not a neural network"
+    }
+   }
+  },
+  {
+   "id": "i14r4",
+   "text": "Назовите алгоритм, названный в честь человека",
+   "note": "Хватит фамилии, как Дейкстра",
+   "strip": [
+    "алгоритм",
+    "метод",
+    "algorithm",
+    "method",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Dijkstra",
+     "a": [
+      "дейкстра",
+      "алгоритм дейкстры",
+      "dijkstra algorithm",
+      "dijkstras algorithm"
+     ],
+     "s": 0.2,
+     "en": "Dijkstra"
+    },
+    {
+     "c": "Euclid",
+     "a": [
+      "евклид",
+      "алгоритм евклида",
+      "euclidean algorithm"
+     ],
+     "s": 0.0611,
+     "en": "Euclid"
+    },
+    {
+     "c": "Huffman",
+     "a": [
+      "хаффман",
+      "кодирование хаффмана",
+      "алгоритм хаффмана",
+      "huffman coding",
+      "коды хаффмана"
+     ],
+     "s": 0.0428,
+     "en": "Huffman"
+    },
+    {
+     "c": "Kruskal",
+     "a": [
+      "краскал",
+      "алгоритм краскала"
+     ],
+     "s": 0.0367,
+     "en": "Kruskal"
+    },
+    {
+     "c": "Prim",
+     "a": [
+      "прим",
+      "алгоритм прима"
+     ],
+     "s": 0.0336,
+     "en": "Prim"
+    },
+    {
+     "c": "Floyd-Warshall",
+     "a": [
+      "флойд-уоршелл",
+      "флойд",
+      "флойда-уоршелла",
+      "floyd",
+      "warshall",
+      "уоршелл"
+     ],
+     "s": 0.0306,
+     "en": "Floyd-Warshall"
+    },
+    {
+     "c": "Bellman-Ford",
+     "a": [
+      "беллман-форд",
+      "беллмана-форда"
+     ],
+     "s": 0.0214,
+     "en": "Bellman-Ford"
+    },
+    {
+     "c": "Levenshtein",
+     "a": [
+      "левенштейн",
+      "расстояние левенштейна",
+      "levenshtein distance"
+     ],
+     "s": 0.0367,
+     "en": "Levenshtein"
+    },
+    {
+     "c": "Karatsuba",
+     "a": [
+      "карацуба",
+      "алгоритм карацубы"
+     ],
+     "s": 0.0245,
+     "en": "Karatsuba"
+    },
+    {
+     "c": "Eratosthenes",
+     "a": [
+      "эратосфен",
+      "решето эратосфена",
+      "sieve of eratosthenes"
+     ],
+     "s": 0.0275,
+     "en": "Eratosthenes"
+    },
+    {
+     "c": "Knuth-Morris-Pratt",
+     "a": [
+      "kmp",
+      "кнут-моррис-пратт",
+      "kmp algorithm"
+     ],
+     "s": 0.0153,
+     "en": "Knuth-Morris-Pratt"
+    },
+    {
+     "c": "Boyer-Moore",
+     "a": [
+      "бойер-мур",
+      "бойера-мура",
+      "boer-moore"
+     ],
+     "s": 0.011,
+     "en": "Boyer-Moore"
+    },
+    {
+     "c": "Rabin-Karp",
+     "a": [
+      "рабин-карп",
+      "рабина-карпа"
+     ],
+     "s": 0.0122,
+     "en": "Rabin-Karp"
+    },
+    {
+     "c": "Aho-Corasick",
+     "a": [
+      "ахо-корасик"
+     ],
+     "s": 0.00734,
+     "en": "Aho-Corasick"
+    },
+    {
+     "c": "Ford-Fulkerson",
+     "a": [
+      "форд-фалкерсон"
+     ],
+     "s": 0.0122,
+     "en": "Ford-Fulkerson"
+    },
+    {
+     "c": "Edmonds-Karp",
+     "a": [
+      "эдмондс-карп"
+     ],
+     "s": 0.00611,
+     "en": "Edmonds-Karp"
+    },
+    {
+     "c": "Dinic",
+     "a": [
+      "диниц",
+      "алгоритм диница"
+     ],
+     "s": 0.00611,
+     "en": "Dinic"
+    },
+    {
+     "c": "Tarjan",
+     "a": [
+      "тарьян",
+      "тарджан",
+      "tarjan algorithm"
+     ],
+     "s": 0.011,
+     "en": "Tarjan"
+    },
+    {
+     "c": "Kosaraju",
+     "a": [
+      "косараджу"
+     ],
+     "s": 0.00367,
+     "en": "Kosaraju"
+    },
+    {
+     "c": "Kahn",
+     "a": [
+      "кан",
+      "алгоритм кана"
+     ],
+     "s": 0.00306,
+     "en": "Kahn"
+    },
+    {
+     "c": "Hamming",
+     "a": [
+      "хэмминг",
+      "код хэмминга",
+      "hamming code"
+     ],
+     "s": 0.011,
+     "en": "Hamming"
+    },
+    {
+     "c": "Fisher-Yates",
+     "a": [
+      "фишер-йетс",
+      "fisher yates shuffle",
+      "knuth shuffle",
+      "тасование фишера-йетса",
+      "fisher-iates"
+     ],
+     "s": 0.00917,
+     "en": "Fisher-Yates"
+    },
+    {
+     "c": "Gauss",
+     "a": [
+      "гаусс",
+      "метод гаусса",
+      "gaussian elimination",
+      "гауссово исключение"
+     ],
+     "s": 0.0245,
+     "en": "Gauss"
+    },
+    {
+     "c": "Newton",
+     "a": [
+      "ньютон",
+      "метод ньютона",
+      "newton-raphson"
+     ],
+     "s": 0.0183,
+     "en": "Newton"
+    },
+    {
+     "c": "Euler",
+     "a": [
+      "эйлер",
+      "метод эйлера"
+     ],
+     "s": 0.00917,
+     "en": "Euler"
+    },
+    {
+     "c": "Horner",
+     "a": [
+      "горнер",
+      "схема горнера"
+     ],
+     "s": 0.00489,
+     "en": "Horner"
+    },
+    {
+     "c": "Strassen",
+     "a": [
+      "штрассен",
+      "алгоритм штрассена"
+     ],
+     "s": 0.0153,
+     "en": "Strassen"
+    },
+    {
+     "c": "Cooley-Tukey",
+     "a": [
+      "кули-тьюки"
+     ],
+     "s": 0.00734,
+     "en": "Cooley-Tukey"
+    },
+    {
+     "c": "Miller-Rabin",
+     "a": [
+      "миллер-рабин"
+     ],
+     "s": 0.00611,
+     "en": "Miller-Rabin"
+    },
+    {
+     "c": "Diffie-Hellman",
+     "a": [
+      "диффи-хеллман"
+     ],
+     "s": 0.0183,
+     "en": "Diffie-Hellman"
+    },
+    {
+     "c": "RSA",
+     "a": [
+      "ривест шамир адлеман",
+      "rivest shamir adleman",
+      "рса"
+     ],
+     "s": 0.0245,
+     "en": "RSA"
+    },
+    {
+     "c": "Bresenham",
+     "a": [
+      "брезенхэм",
+      "брезенхем",
+      "алгоритм брезенхэма"
+     ],
+     "s": 0.00917,
+     "en": "Bresenham"
+    },
+    {
+     "c": "Lempel-Ziv",
+     "a": [
+      "lz77",
+      "lzw",
+      "лемпель-зив",
+      "lz78"
+     ],
+     "s": 0.0122,
+     "en": "Lempel-Ziv"
+    },
+    {
+     "c": "Viterbi",
+     "a": [
+      "витерби"
+     ],
+     "s": 0.0122,
+     "en": "Viterbi"
+    },
+    {
+     "c": "Kalman",
+     "a": [
+      "калман",
+      "фильтр калмана",
+      "kalman filter"
+     ],
+     "s": 0.0122,
+     "en": "Kalman"
+    },
+    {
+     "c": "Bayes",
+     "a": [
+      "байес",
+      "наивный байес",
+      "naive bayes",
+      "теорема байеса",
+      "baes"
+     ],
+     "s": 0.0153,
+     "en": "Bayes"
+    },
+    {
+     "c": "Lloyd",
+     "a": [
+      "ллойд",
+      "lloyd algorithm"
+     ],
+     "s": 0.00183,
+     "en": "Lloyd"
+    },
+    {
+     "c": "Voronoi",
+     "a": [
+      "вороной",
+      "диаграмма вороного"
+     ],
+     "s": 0.00183,
+     "en": "Voronoi"
+    },
+    {
+     "c": "Delaunay",
+     "a": [
+      "делоне",
+      "триангуляция делоне"
+     ],
+     "s": 0.00306,
+     "en": "Delaunay"
+    },
+    {
+     "c": "Graham scan",
+     "a": [
+      "грэхем",
+      "сканирование грэхема",
+      "graham"
+     ],
+     "s": 0.00489,
+     "en": "Graham scan"
+    },
+    {
+     "c": "Jarvis march",
+     "a": [
+      "джарвис"
+     ],
+     "s": 0.00183,
+     "en": "Jarvis march"
+    },
+    {
+     "c": "Kadane",
+     "a": [
+      "кадане",
+      "алгоритм кадане"
+     ],
+     "s": 0.00734,
+     "en": "Kadane"
+    },
+    {
+     "c": "Manacher",
+     "a": [
+      "манакер"
+     ],
+     "s": 0.00245,
+     "en": "Manacher"
+    },
+    {
+     "c": "Luhn",
+     "a": [
+      "лун",
+      "алгоритм луна",
+      "luhn algorithm"
+     ],
+     "s": 0.00122,
+     "en": "Luhn"
+    },
+    {
+     "c": "Damm",
+     "a": [
+      "damm algorithm"
+     ],
+     "s": 0.000306,
+     "en": "Damm"
+    },
+    {
+     "c": "Verhoeff",
+     "a": [],
+     "s": 0.000367,
+     "en": "Verhoeff"
+    },
+    {
+     "c": "Kahan summation",
+     "a": [
+      "кахан"
+     ],
+     "s": 0.00122,
+     "en": "Kahan summation"
+    },
+    {
+     "c": "Schonhage-Strassen",
+     "a": [
+      "шёнхаге-штрассен"
+     ],
+     "s": 0.000489,
+     "en": "Schonhage-Strassen"
+    },
+    {
+     "c": "Toom-Cook",
+     "a": [],
+     "s": 0.000611,
+     "en": "Toom-Cook"
+    },
+    {
+     "c": "Lamport",
+     "a": [
+      "лэмпорт",
+      "bakery algorithm"
+     ],
+     "s": 0.00122,
+     "en": "Lamport"
+    },
+    {
+     "c": "Peterson",
+     "a": [
+      "питерсон"
+     ],
+     "s": 0.00122,
+     "en": "Peterson"
+    },
+    {
+     "c": "Dekker",
+     "a": [
+      "деккер"
+     ],
+     "s": 0.000734,
+     "en": "Dekker"
+    },
+    {
+     "c": "Needleman-Wunsch",
+     "a": [
+      "нидлман-вунш"
+     ],
+     "s": 0.00245,
+     "en": "Needleman-Wunsch"
+    },
+    {
+     "c": "Smith-Waterman",
+     "a": [
+      "смит-уотерман"
+     ],
+     "s": 0.00245,
+     "en": "Smith-Waterman"
+    },
+    {
+     "c": "Hirschberg",
+     "a": [],
+     "s": 0.000489,
+     "en": "Hirschberg"
+    },
+    {
+     "c": "Gale-Shapley",
+     "a": [
+      "гейл-шепли"
+     ],
+     "s": 0.00183,
+     "en": "Gale-Shapley"
+    },
+    {
+     "c": "Kuhn-Munkres",
+     "a": [
+      "венгерский алгоритм",
+      "hungarian algorithm"
+     ],
+     "s": 0.00245,
+     "en": "Kuhn-Munkres"
+    },
+    {
+     "c": "Hopcroft-Karp",
+     "a": [],
+     "s": 0.00183,
+     "en": "Hopcroft-Karp"
+    },
+    {
+     "c": "Johnson",
+     "a": [
+      "джонсон",
+      "алгоритм джонсона"
+     ],
+     "s": 0.00183,
+     "en": "Johnson"
+    },
+    {
+     "c": "Held-Karp",
+     "a": [],
+     "s": 0.000489,
+     "en": "Held-Karp"
+    },
+    {
+     "c": "Christofides",
+     "a": [],
+     "s": 0.000611,
+     "en": "Christofides"
+    },
+    {
+     "c": "Lin-Kernighan",
+     "a": [],
+     "s": 0.000611,
+     "en": "Lin-Kernighan"
+    },
+    {
+     "c": "Quine-McCluskey",
+     "a": [],
+     "s": 0.000611,
+     "en": "Quine-McCluskey"
+    },
+    {
+     "c": "Buchberger",
+     "a": [],
+     "s": 0.000367,
+     "en": "Buchberger"
+    },
+    {
+     "c": "Gram-Schmidt",
+     "a": [
+      "грам-шмидт"
+     ],
+     "s": 0.00245,
+     "en": "Gram-Schmidt"
+    },
+    {
+     "c": "Householder",
+     "a": [],
+     "s": 0.000489,
+     "en": "Householder"
+    },
+    {
+     "c": "Cholesky",
+     "a": [
+      "холецкий",
+      "разложение холецкого",
+      "choleskiy",
+      "choleskyy"
+     ],
+     "s": 0.00245,
+     "en": "Cholesky"
+    },
+    {
+     "c": "Jacobi",
+     "a": [
+      "якоби",
+      "метод якоби"
+     ],
+     "s": 0.00183,
+     "en": "Jacobi"
+    },
+    {
+     "c": "Gauss-Seidel",
+     "a": [
+      "гаусс-зейдель"
+     ],
+     "s": 0.00122,
+     "en": "Gauss-Seidel"
+    },
+    {
+     "c": "Runge-Kutta",
+     "a": [
+      "рунге-кутта"
+     ],
+     "s": 0.00489,
+     "en": "Runge-Kutta"
+    },
+    {
+     "c": "Simpson",
+     "a": [
+      "симпсон",
+      "метод симпсона"
+     ],
+     "s": 0.00183,
+     "en": "Simpson"
+    },
+    {
+     "c": "Nelder-Mead",
+     "a": [
+      "нелдер-мид"
+     ],
+     "s": 0.00122,
+     "en": "Nelder-Mead"
+    },
+    {
+     "c": "Metropolis-Hastings",
+     "a": [
+      "метрополис-гастингс"
+     ],
+     "s": 0.00245,
+     "en": "Metropolis-Hastings"
+    },
+    {
+     "c": "Bloom",
+     "a": [
+      "фильтр блума",
+      "блум",
+      "bloom filter"
+     ],
+     "s": 0.00428,
+     "en": "Bloom"
+    },
+    {
+     "c": "Merkle",
+     "a": [
+      "меркл",
+      "дерево меркла",
+      "merkle tree"
+     ],
+     "s": 0.00245,
+     "en": "Merkle"
+    },
+    {
+     "c": "Fibonacci",
+     "a": [
+      "фибоначчи"
+     ],
+     "s": 0.00917,
+     "en": "Fibonacci"
+    },
+    {
+     "c": "Floyd cycle detection",
+     "a": [
+      "floyd cycle",
+      "tortoise and hare",
+      "черепаха и заяц"
+     ],
+     "s": 0.00367,
+     "en": "Floyd cycle detection"
+    },
+    {
+     "c": "Lehmer",
+     "a": [],
+     "s": 0.000367,
+     "en": "Lehmer"
+    },
+    {
+     "c": "Zobrist",
+     "a": [],
+     "s": 0.000306,
+     "en": "Zobrist"
+    },
+    {
+     "c": "Chandy-Lamport",
+     "a": [
+      "chandiy-lamport",
+      "chandyy-lamport"
+     ],
+     "s": 0.000367,
+     "en": "Chandy-Lamport"
+    },
+    {
+     "c": "Bentley-Ottmann",
+     "a": [],
+     "s": 0.000611,
+     "en": "Bentley-Ottmann"
+    },
+    {
+     "c": "Booth",
+     "a": [],
+     "s": 0.000611,
+     "en": "Booth"
+    }
+   ],
+   "reject": [
+    "a*",
+    "quicksort",
+    "bubble sort",
+    "sha-256",
+    "алгоритм",
+    "google",
+    "sha256",
+    "algorithm"
+   ],
+   "golden": {
+    "c": "Luhn",
+    "why": "Ганс Петер Лун из IBM придумал контрольную сумму в 1954 году, и сегодня по ней проверяют номера большинства банковских карт"
+   },
+   "judgeHint": "Засчитывать алгоритмы, чьё название содержит фамилию или имя человека (Дейкстра, Хаффман, Левенштейн, Флойд-Уоршелл). Достаточно фамилии, у двойных названий хватит любой из фамилий, если она однозначна. Названия не по человеку (A*, quicksort, SHA-256) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "a*": "это название не по человеку",
+    "quicksort": "название не по человеку",
+    "bubble sort": "название не по человеку",
+    "sha-256": "название не по человеку",
+    "алгоритм": "нужно назвать конкретное имя",
+    "google": "это компания, а не человек"
+   },
+   "en": {
+    "text": "Name an algorithm named after a person",
+    "note": "Surname is enough, like Dijkstra",
+    "hint": "Count algorithms whose name contains the surname or name of a person (Dijkstra, Huffman, Levenshtein, Floyd-Warshall). A surname is enough; for double names either surname is enough if it is unambiguous. Names not after a person (A*, quicksort, SHA-256) do not count. Russian and English names count the same.",
+    "golden": "Hans Peter Luhn of IBM devised this checksum in 1954, and today it validates the numbers of most credit cards",
+    "rejectWhy": {
+     "a*": "the name is not after a person",
+     "quicksort": "the name is not after a person",
+     "bubble sort": "the name is not after a person",
+     "sha256": "the name is not after a person",
+     "algorithm": "name a specific one",
+     "google": "a company, not a person"
+    }
+   }
+  },
+  {
+   "id": "i14r5",
+   "text": "Назовите маркетплейс или интернет-магазин",
+   "note": "Любой страны, как eBay",
+   "strip": [
+    "магазин",
+    "маркетплейс",
+    "интернет-магазин",
+    "сайт",
+    "shop",
+    "store",
+    "marketplace",
+    "site",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Amazon",
+     "a": [
+      "амазон",
+      "amazon.com"
+     ],
+     "s": 0.22,
+     "en": "Amazon"
+    },
+    {
+     "c": "Wildberries",
+     "a": [
+      "вайлдберриз",
+      "вб",
+      "wb",
+      "вайлдберис",
+      "вайлберис"
+     ],
+     "s": 0.0883,
+     "en": "Wildberries"
+    },
+    {
+     "c": "Ozon",
+     "a": [
+      "озон"
+     ],
+     "s": 0.0883,
+     "en": "Ozon"
+    },
+    {
+     "c": "AliExpress",
+     "a": [
+      "алиэкспресс",
+      "али",
+      "алик",
+      "али экспресс"
+     ],
+     "s": 0.0795,
+     "en": "AliExpress"
+    },
+    {
+     "c": "eBay",
+     "a": [
+      "ибей",
+      "ебей",
+      "ебэй"
+     ],
+     "s": 0.0707,
+     "en": "eBay"
+    },
+    {
+     "c": "Яндекс Маркет",
+     "a": [
+      "yandex market",
+      "яндекс.маркет",
+      "маркет",
+      "yandeks market",
+      "iandeks market"
+     ],
+     "s": 0.0265,
+     "en": "Яндекс Маркет"
+    },
+    {
+     "c": "Avito",
+     "a": [
+      "авито"
+     ],
+     "s": 0.0353,
+     "en": "Avito"
+    },
+    {
+     "c": "Alibaba",
+     "a": [
+      "алибаба"
+     ],
+     "s": 0.0221,
+     "en": "Alibaba"
+    },
+    {
+     "c": "Etsy",
+     "a": [
+      "этси",
+      "etsiy",
+      "etsyy"
+     ],
+     "s": 0.0132,
+     "en": "Etsy"
+    },
+    {
+     "c": "Walmart",
+     "a": [
+      "уолмарт",
+      "вальмарт"
+     ],
+     "s": 0.0132,
+     "en": "Walmart"
+    },
+    {
+     "c": "Taobao",
+     "a": [
+      "таобао"
+     ],
+     "s": 0.0132,
+     "en": "Taobao"
+    },
+    {
+     "c": "Temu",
+     "a": [
+      "тему"
+     ],
+     "s": 0.0177,
+     "en": "Temu"
+    },
+    {
+     "c": "Shein",
+     "a": [
+      "шейн"
+     ],
+     "s": 0.0132,
+     "en": "Shein"
+    },
+    {
+     "c": "Tmall",
+     "a": [
+      "тмолл"
+     ],
+     "s": 0.00442,
+     "en": "Tmall"
+    },
+    {
+     "c": "JD.com",
+     "a": [
+      "jd",
+      "цзиндун",
+      "jd com"
+     ],
+     "s": 0.00618,
+     "en": "JD.com"
+    },
+    {
+     "c": "Wish",
+     "a": [
+      "виш"
+     ],
+     "s": 0.00442,
+     "en": "Wish"
+    },
+    {
+     "c": "Rakuten",
+     "a": [
+      "ракутен"
+     ],
+     "s": 0.0053,
+     "en": "Rakuten"
+    },
+    {
+     "c": "Mercado Libre",
+     "a": [
+      "mercadolibre",
+      "меркадо либре"
+     ],
+     "s": 0.00353,
+     "en": "Mercado Libre"
+    },
+    {
+     "c": "Flipkart",
+     "a": [
+      "флипкарт"
+     ],
+     "s": 0.00442,
+     "en": "Flipkart"
+    },
+    {
+     "c": "Shopee",
+     "a": [
+      "шопи"
+     ],
+     "s": 0.00353,
+     "en": "Shopee"
+    },
+    {
+     "c": "Lazada",
+     "a": [
+      "лазада"
+     ],
+     "s": 0.00265,
+     "en": "Lazada"
+    },
+    {
+     "c": "Zalando",
+     "a": [
+      "заландо"
+     ],
+     "s": 0.00442,
+     "en": "Zalando"
+    },
+    {
+     "c": "OLX",
+     "a": [
+      "олх"
+     ],
+     "s": 0.00883,
+     "en": "OLX"
+    },
+    {
+     "c": "Craigslist",
+     "a": [
+      "крейглист"
+     ],
+     "s": 0.00442,
+     "en": "Craigslist"
+    },
+    {
+     "c": "Best Buy",
+     "a": [
+      "бест бай",
+      "bestbuy"
+     ],
+     "s": 0.00442,
+     "en": "Best Buy"
+    },
+    {
+     "c": "Target",
+     "a": [
+      "таргет"
+     ],
+     "s": 0.00177,
+     "en": "Target"
+    },
+    {
+     "c": "Costco",
+     "a": [
+      "костко"
+     ],
+     "s": 0.00177,
+     "en": "Costco"
+    },
+    {
+     "c": "Newegg",
+     "a": [
+      "ньюэгг"
+     ],
+     "s": 0.00265,
+     "en": "Newegg"
+    },
+    {
+     "c": "Allegro",
+     "a": [
+      "аллегро"
+     ],
+     "s": 0.00353,
+     "en": "Allegro"
+    },
+    {
+     "c": "Otto",
+     "a": [],
+     "s": 0.00106,
+     "en": "Otto"
+    },
+    {
+     "c": "Bol.com",
+     "a": [
+      "bol",
+      "bol com"
+     ],
+     "s": 0.00132,
+     "en": "Bol.com"
+    },
+    {
+     "c": "Coupang",
+     "a": [],
+     "s": 0.00177,
+     "en": "Coupang"
+    },
+    {
+     "c": "Gmarket",
+     "a": [],
+     "s": 0.00053,
+     "en": "Gmarket"
+    },
+    {
+     "c": "Kaspi",
+     "a": [
+      "каспи"
+     ],
+     "s": 0.00265,
+     "en": "Kaspi"
+    },
+    {
+     "c": "Lamoda",
+     "a": [
+      "ламода"
+     ],
+     "s": 0.0177,
+     "en": "Lamoda"
+    },
+    {
+     "c": "KazanExpress",
+     "a": [
+      "казань экспресс",
+      "казанэкспресс"
+     ],
+     "s": 0.00132,
+     "en": "KazanExpress"
+    },
+    {
+     "c": "Мегамаркет",
+     "a": [
+      "megamarket",
+      "сбермегамаркет"
+     ],
+     "s": 0.0132,
+     "en": "Мегамаркет"
+    },
+    {
+     "c": "DNS",
+     "a": [
+      "днс"
+     ],
+     "s": 0.00707,
+     "en": "DNS"
+    },
+    {
+     "c": "Citilink",
+     "a": [
+      "ситилинк"
+     ],
+     "s": 0.00707,
+     "en": "Citilink"
+    },
+    {
+     "c": "М.Видео",
+     "a": [
+      "mvideo",
+      "м видео"
+     ],
+     "s": 0.00883,
+     "en": "М.Видео"
+    },
+    {
+     "c": "Эльдорадо",
+     "a": [
+      "eldorado"
+     ],
+     "s": 0.00353,
+     "en": "Эльдорадо"
+    },
+    {
+     "c": "Joom",
+     "a": [
+      "джум"
+     ],
+     "s": 0.00707,
+     "en": "Joom"
+    },
+    {
+     "c": "Vinted",
+     "a": [
+      "винтед"
+     ],
+     "s": 0.00353,
+     "en": "Vinted"
+    },
+    {
+     "c": "Depop",
+     "a": [],
+     "s": 0.00132,
+     "en": "Depop"
+    },
+    {
+     "c": "Poshmark",
+     "a": [],
+     "s": 0.00177,
+     "en": "Poshmark"
+    },
+    {
+     "c": "Mercari",
+     "a": [],
+     "s": 0.00177,
+     "en": "Mercari"
+    },
+    {
+     "c": "Grailed",
+     "a": [],
+     "s": 0.000707,
+     "en": "Grailed"
+    },
+    {
+     "c": "StockX",
+     "a": [
+      "стокс икс"
+     ],
+     "s": 0.00132,
+     "en": "StockX"
+    },
+    {
+     "c": "Gumtree",
+     "a": [],
+     "s": 0.00106,
+     "en": "Gumtree"
+    },
+    {
+     "c": "Trade Me",
+     "a": [
+      "trademe"
+     ],
+     "s": 0.000707,
+     "en": "Trade Me"
+    },
+    {
+     "c": "Overstock",
+     "a": [
+      "оверсток"
+     ],
+     "s": 0.00177,
+     "en": "Overstock"
+    },
+    {
+     "c": "Wayfair",
+     "a": [
+      "вейфейр"
+     ],
+     "s": 0.00265,
+     "en": "Wayfair"
+    },
+    {
+     "c": "Home Depot",
+     "a": [],
+     "s": 0.00132,
+     "en": "Home Depot"
+    },
+    {
+     "c": "IKEA",
+     "a": [
+      "икеа"
+     ],
+     "s": 0.00707,
+     "en": "IKEA"
+    },
+    {
+     "c": "Groupon",
+     "a": [],
+     "s": 0.00132,
+     "en": "Groupon"
+    },
+    {
+     "c": "Trendyol",
+     "a": [
+      "трендиол",
+      "trendel"
+     ],
+     "s": 0.00265,
+     "en": "Trendyol"
+    },
+    {
+     "c": "Hepsiburada",
+     "a": [],
+     "s": 0.00106,
+     "en": "Hepsiburada"
+    },
+    {
+     "c": "Jumia",
+     "a": [
+      "джумия"
+     ],
+     "s": 0.00177,
+     "en": "Jumia"
+    },
+    {
+     "c": "Konga",
+     "a": [],
+     "s": 0.00053,
+     "en": "Konga"
+    },
+    {
+     "c": "Takealot",
+     "a": [],
+     "s": 0.000883,
+     "en": "Takealot"
+    },
+    {
+     "c": "Noon",
+     "a": [
+      "нун"
+     ],
+     "s": 0.000883,
+     "en": "Noon"
+    },
+    {
+     "c": "Souq",
+     "a": [
+      "сук"
+     ],
+     "s": 0.00132,
+     "en": "Souq"
+    },
+    {
+     "c": "Daraz",
+     "a": [],
+     "s": 0.000707,
+     "en": "Daraz"
+    },
+    {
+     "c": "Tokopedia",
+     "a": [
+      "токопедия"
+     ],
+     "s": 0.00177,
+     "en": "Tokopedia"
+    },
+    {
+     "c": "Bukalapak",
+     "a": [],
+     "s": 0.000442,
+     "en": "Bukalapak"
+    },
+    {
+     "c": "Tiki",
+     "a": [],
+     "s": 0.000442,
+     "en": "Tiki"
+    },
+    {
+     "c": "Pinduoduo",
+     "a": [
+      "pdd",
+      "пиндуодуо"
+     ],
+     "s": 0.00442,
+     "en": "Pinduoduo"
+    },
+    {
+     "c": "Xianyu",
+     "a": [
+      "xianiu"
+     ],
+     "s": 0.000707,
+     "en": "Xianyu"
+    },
+    {
+     "c": "Meesho",
+     "a": [],
+     "s": 0.000707,
+     "en": "Meesho"
+    },
+    {
+     "c": "Snapdeal",
+     "a": [],
+     "s": 0.000883,
+     "en": "Snapdeal"
+    },
+    {
+     "c": "Myntra",
+     "a": [],
+     "s": 0.000883,
+     "en": "Myntra"
+    },
+    {
+     "c": "Boo.com",
+     "a": [
+      "boo com"
+     ],
+     "s": 0.000707,
+     "en": "Boo.com"
+    },
+    {
+     "c": "Pets.com",
+     "a": [
+      "pets com"
+     ],
+     "s": 0.000707,
+     "en": "Pets.com"
+    },
+    {
+     "c": "Zappos",
+     "a": [
+      "заппос"
+     ],
+     "s": 0.00177,
+     "en": "Zappos"
+    },
+    {
+     "c": "Chewy",
+     "a": [
+      "chewiy",
+      "chewyy"
+     ],
+     "s": 0.000707,
+     "en": "Chewy"
+    },
+    {
+     "c": "Sears",
+     "a": [],
+     "s": 0.000883,
+     "en": "Sears"
+    },
+    {
+     "c": "Rozetka",
+     "a": [
+      "розетка"
+     ],
+     "s": 0.0053,
+     "en": "Rozetka"
+    },
+    {
+     "c": "Prom.ua",
+     "a": [
+      "prom",
+      "пром"
+     ],
+     "s": 0.00132,
+     "en": "Prom.ua"
+    },
+    {
+     "c": "Kasta",
+     "a": [],
+     "s": 0.000442,
+     "en": "Kasta"
+    },
+    {
+     "c": "Kupivip",
+     "a": [
+      "купивип"
+     ],
+     "s": 0.000707,
+     "en": "Kupivip"
+    },
+    {
+     "c": "Aliexpress Russia",
+     "a": [],
+     "s": 0.000353,
+     "en": "Aliexpress Russia"
+    }
+   ],
+   "reject": [
+    "google play",
+    "app store",
+    "steam",
+    "paypal",
+    "магазин",
+    "маркетплейс",
+    "instagram",
+    "shop",
+    "marketplace"
+   ],
+   "golden": {
+    "c": "Boo.com",
+    "why": "британский магазин одежды запустился осенью 1999 года и потратил около 135 миллионов долларов венчурных денег за 18 месяцев, а 18 мая 2000 года перешёл под внешнее управление: одна из громких неудач эпохи доткомов"
+   },
+   "judgeHint": "Засчитывать маркетплейсы и интернет-магазины любой страны, в том числе закрывшиеся (Boo.com, Pets.com) и сайты объявлений (Avito, OLX). Магазины приложений и игр (Google Play, Steam), платёжные системы, соцсети и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google play": "это магазин приложений, а не маркетплейс",
+    "app store": "это магазин приложений, а не маркетплейс",
+    "steam": "это магазин игр, а не маркетплейс",
+    "paypal": "это платёжная система, а не магазин",
+    "магазин": "нужно назвать конкретный сайт",
+    "маркетплейс": "нужно назвать конкретный сайт",
+    "instagram": "это соцсеть, а не маркетплейс"
+   },
+   "en": {
+    "text": "Name an online marketplace or shopping site",
+    "note": "Any country, like eBay",
+    "hint": "Count online marketplaces and shopping sites of any country, including closed ones (Boo.com, Pets.com) and classified sites (Avito, OLX). App and game stores (Google Play, Steam), payment systems, social networks and general words do not count. Russian and English names count the same.",
+    "golden": "this British fashion shop launched in autumn 1999 and spent about 135 million dollars of venture money in 18 months, then went into receivership on 18 May 2000: a famous dot-com failure",
+    "rejectWhy": {
+     "google play": "an app store, not a marketplace",
+     "app store": "an app store, not a marketplace",
+     "steam": "a game store, not a marketplace",
+     "paypal": "a payment system, not a shop",
+     "shop": "name a specific site",
+     "marketplace": "name a specific site",
+     "instagram": "a social network, not a marketplace"
+    }
+   }
+  },
+  {
+   "id": "i14r6",
+   "text": "Назовите знаменитый баг или IT-сбой",
+   "note": "Реальный случай, как проблема 2000 года",
+   "strip": [
+    "баг",
+    "сбой",
+    "ошибка",
+    "авария",
+    "bug",
+    "outage",
+    "incident",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Y2K",
+     "a": [
+      "проблема 2000",
+      "millennium bug",
+      "баг 2000",
+      "проблема 2000 года",
+      "y2k bug"
+     ],
+     "s": 0.25,
+     "en": "Y2K"
+    },
+    {
+     "c": "CrowdStrike outage",
+     "a": [
+      "crowdstrike",
+      "краудстрайк",
+      "crowdstrike 2024",
+      "синий экран crowdstrike"
+     ],
+     "s": 0.0884,
+     "en": "CrowdStrike outage"
+    },
+    {
+     "c": "Heartbleed",
+     "a": [
+      "хартблид"
+     ],
+     "s": 0.0707,
+     "en": "Heartbleed"
+    },
+    {
+     "c": "Log4Shell",
+     "a": [
+      "log4j",
+      "лог4шелл",
+      "log4j vulnerability"
+     ],
+     "s": 0.053,
+     "en": "Log4Shell"
+    },
+    {
+     "c": "Ariane 5",
+     "a": [
+      "ариан 5",
+      "ariane 5 flight 501"
+     ],
+     "s": 0.053,
+     "en": "Ariane 5"
+    },
+    {
+     "c": "Therac-25",
+     "a": [
+      "терак-25"
+     ],
+     "s": 0.0442,
+     "en": "Therac-25"
+    },
+    {
+     "c": "Pentium FDIV bug",
+     "a": [
+      "fdiv",
+      "pentium bug",
+      "ошибка pentium",
+      "pentium fdiv"
+     ],
+     "s": 0.0486,
+     "en": "Pentium FDIV bug"
+    },
+    {
+     "c": "Mars Climate Orbiter",
+     "a": [
+      "mars orbiter",
+      "марсианский орбитальный аппарат"
+     ],
+     "s": 0.0354,
+     "en": "Mars Climate Orbiter"
+    },
+    {
+     "c": "Facebook outage 2021",
+     "a": [
+      "facebook outage",
+      "сбой facebook",
+      "падение фейсбука",
+      "facebook down",
+      "meta outage"
+     ],
+     "s": 0.0354,
+     "en": "Facebook outage 2021"
+    },
+    {
+     "c": "AWS outage",
+     "a": [
+      "aws s3 outage",
+      "s3 outage",
+      "сбой aws",
+      "падение aws",
+      "amazon s3 outage",
+      "aws us-east-1",
+      "us-east-1"
+     ],
+     "s": 0.0309,
+     "en": "AWS outage"
+    },
+    {
+     "c": "Knight Capital",
+     "a": [
+      "найт капитал"
+     ],
+     "s": 0.0221,
+     "en": "Knight Capital"
+    },
+    {
+     "c": "Spectre and Meltdown",
+     "a": [
+      "meltdown",
+      "spectre",
+      "мельтдаун"
+     ],
+     "s": 0.0309,
+     "en": "Spectre and Meltdown"
+    },
+    {
+     "c": "Cloudflare outage",
+     "a": [
+      "cloudflare"
+     ],
+     "s": 0.00884,
+     "en": "Cloudflare outage"
+    },
+    {
+     "c": "Shellshock",
+     "a": [
+      "шеллшок",
+      "bashbug"
+     ],
+     "s": 0.0106,
+     "en": "Shellshock"
+    },
+    {
+     "c": "Dirty COW",
+     "a": [
+      "грязная корова",
+      "dirtiy cow",
+      "dirtyy cow"
+     ],
+     "s": 0.00354,
+     "en": "Dirty COW"
+    },
+    {
+     "c": "EternalBlue",
+     "a": [
+      "этернал блю"
+     ],
+     "s": 0.00442,
+     "en": "EternalBlue"
+    },
+    {
+     "c": "Cloudbleed",
+     "a": [
+      "клаудблид"
+     ],
+     "s": 0.00354,
+     "en": "Cloudbleed"
+    },
+    {
+     "c": "Toyota unintended acceleration",
+     "a": [
+      "toyota bug",
+      "toeta unintended acceleration"
+     ],
+     "s": 0.0053,
+     "en": "Toyota unintended acceleration"
+    },
+    {
+     "c": "Boeing 737 MAX MCAS",
+     "a": [
+      "mcas",
+      "boeing 737 max",
+      "737 max"
+     ],
+     "s": 0.0177,
+     "en": "Boeing 737 MAX MCAS"
+    },
+    {
+     "c": "Patriot missile failure",
+     "a": [
+      "patriot missile",
+      "ракета патриот",
+      "dhahran"
+     ],
+     "s": 0.00884,
+     "en": "Patriot missile failure"
+    },
+    {
+     "c": "Apollo 11 1202 alarm",
+     "a": [
+      "1202 alarm",
+      "ошибка 1202"
+     ],
+     "s": 0.00354,
+     "en": "Apollo 11 1202 alarm"
+    },
+    {
+     "c": "Northeast blackout 2003",
+     "a": [
+      "blackout 2003",
+      "отключение электричества 2003"
+     ],
+     "s": 0.00265,
+     "en": "Northeast blackout 2003"
+    },
+    {
+     "c": "Windows 95 49.7 days bug",
+     "a": [
+      "win95 49 days",
+      "windows 95 49.7 days"
+     ],
+     "s": 0.00177,
+     "en": "Windows 95 49.7 days bug"
+    },
+    {
+     "c": "Y2038",
+     "a": [
+      "y2k38",
+      "проблема 2038",
+      "year 2038 problem",
+      "2038"
+     ],
+     "s": 0.00884,
+     "en": "Y2038"
+    },
+    {
+     "c": "Intel F00F bug",
+     "a": [
+      "f00f"
+     ],
+     "s": 0.00177,
+     "en": "Intel F00F bug"
+    },
+    {
+     "c": "GitLab database outage 2017",
+     "a": [
+      "gitlab outage",
+      "gitlab incident",
+      "gitlab удалил базу",
+      "gitlab"
+     ],
+     "s": 0.00354,
+     "en": "GitLab database outage 2017"
+    },
+    {
+     "c": "Toy Story 2 deletion",
+     "a": [
+      "toy story 2 rm -rf",
+      "toy story 2",
+      "toy storiy 2 deletion",
+      "toy storyy 2 deletion"
+     ],
+     "s": 0.00177,
+     "en": "Toy Story 2 deletion"
+    },
+    {
+     "c": "Google Cloud outage",
+     "a": [
+      "gcp outage",
+      "сбой google cloud",
+      "google cloud outage 2025"
+     ],
+     "s": 0.0053,
+     "en": "Google Cloud outage"
+    },
+    {
+     "c": "Starliner clock error",
+     "a": [
+      "boeing starliner",
+      "starliner"
+     ],
+     "s": 0.00177,
+     "en": "Starliner clock error"
+    },
+    {
+     "c": "Hawaii false missile alert",
+     "a": [
+      "hawaii missile alert",
+      "ложная тревога на гавайях"
+     ],
+     "s": 0.00177,
+     "en": "Hawaii false missile alert"
+    },
+    {
+     "c": "Mariner 1",
+     "a": [
+      "маринер-1"
+     ],
+     "s": 0.0106,
+     "en": "Mariner 1"
+    },
+    {
+     "c": "Post Office Horizon scandal",
+     "a": [
+      "horizon",
+      "post office horizon",
+      "хорайзон"
+     ],
+     "s": 0.0053,
+     "en": "Post Office Horizon scandal"
+    },
+    {
+     "c": "Healthcare.gov launch",
+     "a": [
+      "healthcare.gov",
+      "healthcare gov"
+     ],
+     "s": 0.00354,
+     "en": "Healthcare.gov launch"
+    },
+    {
+     "c": "Skype outage 2007",
+     "a": [
+      "skype outage"
+     ],
+     "s": 0.00177,
+     "en": "Skype outage 2007"
+    },
+    {
+     "c": "BlackBerry outage 2011",
+     "a": [
+      "blackberry outage",
+      "blackberriy outage 2011",
+      "blackberryy outage 2011"
+     ],
+     "s": 0.00265,
+     "en": "BlackBerry outage 2011"
+    },
+    {
+     "c": "Azure leap day outage",
+     "a": [
+      "azure leap day",
+      "azure 2012"
+     ],
+     "s": 0.000884,
+     "en": "Azure leap day outage"
+    },
+    {
+     "c": "Fail whale",
+     "a": [
+      "twitter fail whale",
+      "падающий кит"
+     ],
+     "s": 0.00265,
+     "en": "Fail whale"
+    },
+    {
+     "c": "Steam Linux rm -rf bug",
+     "a": [
+      "steam rm -rf"
+     ],
+     "s": 0.00177,
+     "en": "Steam Linux rm -rf bug"
+    },
+    {
+     "c": "Excel row limit COVID bug",
+     "a": [
+      "public health england excel"
+     ],
+     "s": 0.00177,
+     "en": "Excel row limit COVID bug"
+    },
+    {
+     "c": "goto fail",
+     "a": [
+      "гото фейл",
+      "apple goto fail"
+     ],
+     "s": 0.00442,
+     "en": "goto fail"
+    },
+    {
+     "c": "Leap second bug",
+     "a": [
+      "leap second",
+      "високосная секунда"
+     ],
+     "s": 0.0053,
+     "en": "Leap second bug"
+    },
+    {
+     "c": "Zune leap year bug",
+     "a": [
+      "zune bug",
+      "zune 30",
+      "zune leap year",
+      "баг zune",
+      "zune",
+      "zune leap ear bug"
+     ],
+     "s": 0.00133,
+     "en": "Zune leap year bug"
+    }
+   ],
+   "reject": [
+    "wannacry",
+    "stuxnet",
+    "notpetya",
+    "solarwinds",
+    "morris worm",
+    "баг",
+    "сбой",
+    "wanna cry",
+    "bug",
+    "outage"
+   ],
+   "golden": {
+    "c": "Zune leap year bug",
+    "why": "в полночь 31 декабря 2008 года зависли многие плееры Zune первого поколения: Microsoft объяснила это тем, как устройство обрабатывает високосный год"
+   },
+   "judgeHint": "Засчитывать реальные известные случаи: программные баги (Y2K, Pentium FDIV, Therac-25), уязвимости как ошибки в коде (Heartbleed, Log4Shell, Spectre) и крупные IT-сбои (CrowdStrike, падение AWS). Один случай под разными названиями считается одним ответом. Вредоносные атаки и вирусы (WannaCry, Stuxnet) и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "wannacry": "это вредоносная атака, а не баг или сбой",
+    "stuxnet": "это вредоносная программа, а не баг или сбой",
+    "notpetya": "это вредоносная атака, а не баг или сбой",
+    "solarwinds": "это атака на цепочку поставок, а не баг или сбой",
+    "morris worm": "это вредоносный червь, а не баг или сбой",
+    "баг": "нужен конкретный случай",
+    "сбой": "нужен конкретный случай"
+   },
+   "en": {
+    "text": "Name a famous software bug or IT outage",
+    "note": "A real incident, like Y2K",
+    "hint": "Count real famous incidents: software bugs (Y2K, Pentium FDIV, Therac-25), vulnerabilities that are code bugs (Heartbleed, Log4Shell, Spectre) and big IT outages (CrowdStrike, an AWS outage). One incident under several names is one answer. Malware attacks and viruses (WannaCry, Stuxnet) and general words do not count. Russian and English names count the same.",
+    "golden": "at midnight on 31 December 2008 many first-generation Zune players froze: Microsoft blamed the way the device handles a leap year",
+    "rejectWhy": {
+     "wanna cry": "a malware attack, not a bug or outage",
+     "stuxnet": "malware, not a bug or outage",
+     "notpetya": "a malware attack, not a bug or outage",
+     "solarwinds": "a supply-chain attack, not a bug or outage",
+     "morris worm": "a malicious worm, not a bug or outage",
+     "bug": "a specific incident is needed",
+     "outage": "a specific incident is needed"
+    }
+   }
+  },
+  {
+   "id": "i14r7",
+   "text": "Назовите хакера или программиста, персонажа фильма или сериала",
+   "note": "Вымышленный персонаж, как Нео",
+   "strip": [
+    "персонаж",
+    "герой",
+    "хакер",
+    "программист",
+    "character",
+    "hacker",
+    "programmer",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Neo",
+     "a": [
+      "нео",
+      "томас андерсон",
+      "thomas anderson",
+      "mr anderson"
+     ],
+     "s": 0.25,
+     "en": "Neo"
+    },
+    {
+     "c": "Elliot Alderson",
+     "a": [
+      "эллиот олдерсон",
+      "эллиот",
+      "elliot",
+      "mr robot",
+      "мистер робот"
+     ],
+     "s": 0.12,
+     "en": "Elliot Alderson"
+    },
+    {
+     "c": "Lisbeth Salander",
+     "a": [
+      "лисбет саландер",
+      "лисбет",
+      "salander"
+     ],
+     "s": 0.05,
+     "en": "Lisbeth Salander"
+    },
+    {
+     "c": "Richard Hendricks",
+     "a": [
+      "ричард хендрикс",
+      "ричард"
+     ],
+     "s": 0.03,
+     "en": "Richard Hendricks"
+    },
+    {
+     "c": "Gilfoyle",
+     "a": [
+      "гилфойл",
+      "бертрам гилфойл"
+     ],
+     "s": 0.03,
+     "en": "Gilfoyle"
+    },
+    {
+     "c": "Trinity",
+     "a": [
+      "тринити",
+      "trinitiy",
+      "trinityy"
+     ],
+     "s": 0.025,
+     "en": "Trinity"
+    },
+    {
+     "c": "Kevin Flynn",
+     "a": [
+      "кевин флинн",
+      "флинн"
+     ],
+     "s": 0.035,
+     "en": "Kevin Flynn"
+    },
+    {
+     "c": "Dennis Nedry",
+     "a": [
+      "деннис недри",
+      "недри",
+      "dennis nedriy",
+      "dennis nedryy"
+     ],
+     "s": 0.035,
+     "en": "Dennis Nedry"
+    },
+    {
+     "c": "Moss",
+     "a": [
+      "мосс",
+      "максвелл мосс",
+      "maxwell moss"
+     ],
+     "s": 0.02,
+     "en": "Moss"
+    },
+    {
+     "c": "Roy",
+     "a": [
+      "рой",
+      "roy trenneman",
+      "рой тренеман"
+     ],
+     "s": 0.01,
+     "en": "Roy"
+    },
+    {
+     "c": "Harold Finch",
+     "a": [
+      "гарольд финч",
+      "финч"
+     ],
+     "s": 0.015,
+     "en": "Harold Finch"
+    },
+    {
+     "c": "Dinesh",
+     "a": [
+      "динеш",
+      "dinesh chugtai"
+     ],
+     "s": 0.012,
+     "en": "Dinesh"
+    },
+    {
+     "c": "Erlich Bachman",
+     "a": [
+      "эрлих бахман",
+      "erlich"
+     ],
+     "s": 0.01,
+     "en": "Erlich Bachman"
+    },
+    {
+     "c": "Penelope Garcia",
+     "a": [
+      "пенелопа гарсия",
+      "гарсия"
+     ],
+     "s": 0.012,
+     "en": "Penelope Garcia"
+    },
+    {
+     "c": "David Lightman",
+     "a": [
+      "дэвид лайтман",
+      "лайтман"
+     ],
+     "s": 0.012,
+     "en": "David Lightman"
+    },
+    {
+     "c": "Lex Murphy",
+     "a": [
+      "лекс мерфи",
+      "лекс",
+      "alexis murphy",
+      "lex murphiy",
+      "lex murphyy"
+     ],
+     "s": 0.012,
+     "en": "Lex Murphy"
+    },
+    {
+     "c": "Felicity Smoak",
+     "a": [
+      "фелисити смок",
+      "фелисити",
+      "felicitiy smoak",
+      "felicityy smoak"
+     ],
+     "s": 0.01,
+     "en": "Felicity Smoak"
+    },
+    {
+     "c": "Acid Burn",
+     "a": [
+      "кейт либби",
+      "kate libby"
+     ],
+     "s": 0.008,
+     "en": "Acid Burn"
+    },
+    {
+     "c": "Aiden Pearce",
+     "a": [
+      "эйден пирс",
+      "айден пирс"
+     ],
+     "s": 0.01,
+     "en": "Aiden Pearce"
+    },
+    {
+     "c": "Lain Iwakura",
+     "a": [
+      "лэйн",
+      "лайн",
+      "лейн",
+      "serial experiments lain",
+      "lain"
+     ],
+     "s": 0.008,
+     "en": "Lain Iwakura"
+    },
+    {
+     "c": "Tyrell Wellick",
+     "a": [
+      "тайрелл веллик"
+     ],
+     "s": 0.006,
+     "en": "Tyrell Wellick"
+    },
+    {
+     "c": "Marcus Holloway",
+     "a": [
+      "маркус холлоуэй"
+     ],
+     "s": 0.006,
+     "en": "Marcus Holloway"
+    },
+    {
+     "c": "Angela Moss",
+     "a": [
+      "анджела мосс"
+     ],
+     "s": 0.005,
+     "en": "Angela Moss"
+    },
+    {
+     "c": "Darlene Alderson",
+     "a": [
+      "дарлин олдерсон",
+      "дарлин"
+     ],
+     "s": 0.005,
+     "en": "Darlene Alderson"
+    },
+    {
+     "c": "Chuck Bartowski",
+     "a": [
+      "чак бартовски",
+      "чак"
+     ],
+     "s": 0.008,
+     "en": "Chuck Bartowski"
+    },
+    {
+     "c": "Walter O'Brien",
+     "a": [
+      "уолтер о'брайен",
+      "scorpion"
+     ],
+     "s": 0.004,
+     "en": "Walter O'Brien"
+    },
+    {
+     "c": "Johnny Mnemonic",
+     "a": [
+      "джонни мнемоник",
+      "johnniy mnemonic",
+      "johnnyy mnemonic"
+     ],
+     "s": 0.005,
+     "en": "Johnny Mnemonic"
+    },
+    {
+     "c": "Case",
+     "a": [
+      "кейс"
+     ],
+     "s": 0.004,
+     "en": "Case"
+    },
+    {
+     "c": "Cypher",
+     "a": [
+      "сайфер"
+     ],
+     "s": 0.003,
+     "en": "Cypher"
+    },
+    {
+     "c": "Tank",
+     "a": [
+      "танк"
+     ],
+     "s": 0.0015,
+     "en": "Tank"
+    },
+    {
+     "c": "Mouse",
+     "a": [],
+     "s": 0.0012,
+     "en": "Mouse"
+    },
+    {
+     "c": "Hiro Protagonist",
+     "a": [
+      "хиро протагонист",
+      "хиро"
+     ],
+     "s": 0.004,
+     "en": "Hiro Protagonist"
+    },
+    {
+     "c": "Alan Bradley",
+     "a": [
+      "алан брэдли"
+     ],
+     "s": 0.005,
+     "en": "Alan Bradley"
+    },
+    {
+     "c": "Sam Flynn",
+     "a": [
+      "сэм флинн"
+     ],
+     "s": 0.003,
+     "en": "Sam Flynn"
+    },
+    {
+     "c": "Stanley Jobson",
+     "a": [
+      "стэнли джобсон"
+     ],
+     "s": 0.004,
+     "en": "Stanley Jobson"
+    },
+    {
+     "c": "Angela Bennett",
+     "a": [
+      "анджела беннет"
+     ],
+     "s": 0.005,
+     "en": "Angela Bennett"
+    },
+    {
+     "c": "Milo Hoffman",
+     "a": [
+      "майло хоффман"
+     ],
+     "s": 0.003,
+     "en": "Milo Hoffman"
+    },
+    {
+     "c": "Matt Farrell",
+     "a": [
+      "мэтт фарелл"
+     ],
+     "s": 0.005,
+     "en": "Matt Farrell"
+    },
+    {
+     "c": "Thomas Gabriel",
+     "a": [
+      "томас габриэль"
+     ],
+     "s": 0.0015,
+     "en": "Thomas Gabriel"
+    },
+    {
+     "c": "Gavin Orsay",
+     "a": [
+      "гэвин орсей"
+     ],
+     "s": 0.002,
+     "en": "Gavin Orsay"
+    },
+    {
+     "c": "Cameron Howe",
+     "a": [
+      "кэмерон хоу"
+     ],
+     "s": 0.006,
+     "en": "Cameron Howe"
+    },
+    {
+     "c": "Joe MacMillan",
+     "a": [
+      "джо макмиллан"
+     ],
+     "s": 0.004,
+     "en": "Joe MacMillan"
+    },
+    {
+     "c": "Gordon Clark",
+     "a": [
+      "гордон кларк"
+     ],
+     "s": 0.003,
+     "en": "Gordon Clark"
+    },
+    {
+     "c": "Big Head",
+     "a": [
+      "большая голова",
+      "нельсон бэг",
+      "nelson bighetti"
+     ],
+     "s": 0.004,
+     "en": "Big Head"
+    },
+    {
+     "c": "Hackerman",
+     "a": [
+      "хакерман"
+     ],
+     "s": 0.004,
+     "en": "Hackerman"
+    },
+    {
+     "c": "Cereal Killer",
+     "a": [],
+     "s": 0.003,
+     "en": "Cereal Killer"
+    },
+    {
+     "c": "Lord Nikon",
+     "a": [],
+     "s": 0.0012,
+     "en": "Lord Nikon"
+    },
+    {
+     "c": "Phantom Phreak",
+     "a": [],
+     "s": 0.0012,
+     "en": "Phantom Phreak"
+    },
+    {
+     "c": "The Plague",
+     "a": [
+      "plague",
+      "чума",
+      "eugene belford"
+     ],
+     "s": 0.002,
+     "en": "The Plague"
+    },
+    {
+     "c": "Radical Edward",
+     "a": [
+      "радикал эдвард",
+      "эд",
+      "ed"
+     ],
+     "s": 0.004,
+     "en": "Radical Edward"
+    },
+    {
+     "c": "Puppet Master",
+     "a": [
+      "кукловод"
+     ],
+     "s": 0.003,
+     "en": "Puppet Master"
+    },
+    {
+     "c": "Root",
+     "a": [
+      "рут",
+      "саманта грув",
+      "samantha groves"
+     ],
+     "s": 0.005,
+     "en": "Root"
+    },
+    {
+     "c": "Wrench",
+     "a": [],
+     "s": 0.002,
+     "en": "Wrench"
+    },
+    {
+     "c": "T-Bone",
+     "a": [],
+     "s": 0.001,
+     "en": "T-Bone"
+    },
+    {
+     "c": "Marcus Yallow",
+     "a": [
+      "marcus",
+      "m1k3y",
+      "marcus iallow"
+     ],
+     "s": 0.002,
+     "en": "Marcus Yallow"
+    },
+    {
+     "c": "Martin Bishop",
+     "a": [
+      "мартин бишоп"
+     ],
+     "s": 0.002,
+     "en": "Martin Bishop"
+    },
+    {
+     "c": "Zero Cool",
+     "a": [
+      "dade murphy",
+      "дейд мерфи",
+      "crash override",
+      "dade"
+     ],
+     "s": 0.002,
+     "en": "Zero Cool"
+    }
+   ],
+   "reject": [
+    "kevin mitnick",
+    "tony stark",
+    "tron",
+    "skynet",
+    "mark zuckerberg",
+    "хакер",
+    "iron man",
+    "hacker"
+   ],
+   "golden": {
+    "c": "Zero Cool",
+    "why": "в фильме «Хакеры» (1995) одиннадцатилетний Дейд Мерфи под ником Zero Cool обрушил 1507 компьютерных систем, и ему запретили пользоваться компьютерами и телефонами до 18 лет"
+   },
+   "judgeHint": "Засчитывать вымышленных хакеров и программистов из фильмов и сериалов (Нео, Эллиот Алдерсон, Гилфойл), в том числе из аниме и игровых экранизаций. Достаточно имени или фамилии, если оно однозначно (Недри, Гилфойл). Реальных людей, ИИ и программы (Skynet, Tron), инженеров без программирования (Тони Старк) и общие слова не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "kevin mitnick": "это реальный человек, а не персонаж",
+    "tony stark": "это инженер, а не хакер или программист",
+    "tron": "это программа внутри фильма, а не человек",
+    "skynet": "это ИИ, а не хакер или программист",
+    "mark zuckerberg": "это реальный человек, а не вымышленный персонаж",
+    "хакер": "нужно назвать конкретного персонажа"
+   },
+   "en": {
+    "text": "Name a hacker or programmer character from a film or TV series",
+    "note": "A fictional character, like Neo",
+    "hint": "Count fictional hackers and programmers from films and TV series (Neo, Elliot Alderson, Gilfoyle), including anime and game-based series. A first name or surname is enough if it is unambiguous (Nedry, Gilfoyle). Real people, AIs and programs (Skynet, Tron), engineers who do not program (Tony Stark) and general words do not count. Russian and English names count the same.",
+    "golden": "in the film Hackers (1995) eleven-year-old Dade Murphy, known as Zero Cool, crashed 1,507 computer systems and was barred from computers and phones until age 18",
+    "rejectWhy": {
+     "kevin mitnick": "a real person, not a character",
+     "iron man": "an engineer, not a hacker or programmer",
+     "tron": "a program inside the film, not a person",
+     "skynet": "an AI, not a hacker or programmer",
+     "mark zuckerberg": "a real person, not a fictional character",
+     "hacker": "name a specific character"
+    }
+   }
+  }
+ ],
+ "common": []
+}
