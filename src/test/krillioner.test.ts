@@ -213,6 +213,13 @@ describe("krillioner matching", () => {
     expect(matchAnswer(prompt, "а".repeat(61))).toEqual({ kind: "length", tooShort: false });
   });
 
+  it("takes a one-letter list answer such as the language C, other one-letter answers are too short", () => {
+    const letters: Prompt = { ...prompt, answers: [{ a: ["си"], c: "C", s: 0.3 }] };
+    expect(matchAnswer(letters, "c")).toEqual({ how: "exact", index: 0, kind: "list" });
+    expect(matchAnswer(letters, "D")).toEqual({ kind: "length", tooShort: true });
+    expect(matchAnswer(letters, "?")).toEqual({ kind: "length", tooShort: true });
+  });
+
   it("corrects one typo in a 6-letter answer to the list answer", () => {
     expect(matchAnswer(prompt, "Гоголл")).toEqual({ how: "fuzzy", index: 2, kind: "list" });
     expect(matchAnswer(prompt, "Лермантов")).toEqual({ how: "fuzzy", index: 1, kind: "list" });

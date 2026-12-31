@@ -169,7 +169,7 @@ export const KRILLIONER_EDITION: KrillionerEdition = {
 };
 
 /** Newest built day of the IT Edition (`public/games/krillioner-it/dayN.json`); `scripts/sync-days.ts` reads it. */
-export const KRILLIONER_IT_LAST_DAY = 6;
+export const KRILLIONER_IT_LAST_DAY = 13;
 
 /**
  * The IT Edition (Amal 2026-12-30): questions on IT, AI and data science, written in English with a Russian
@@ -638,7 +638,8 @@ function nearMiss(
 }
 
 /**
- * Checks an answer against the prompt's list: normalisation, exact match and aliases, exact rejects, one-ending
+ * Checks an answer against the prompt's list: normalisation, exact match and aliases (a one-letter list answer such
+ * as «C» counts; any other one-letter answer is too short), exact rejects, one-ending
  * stems, then near misses within the typo tolerance (one list answer near: taken; a reject entry as near: refused).
  * What is left goes to the judge.
  *
@@ -650,13 +651,16 @@ function nearMiss(
 export function matchAnswer(prompt: Readonly<Prompt>, raw: string, lang: Lang = "ru"): Match {
   const norm = normalise(raw, prompt.strip);
   const length = norm.length;
-  if (length < MIN_LENGTH || length > MAX_LENGTH) {
-    return { kind: "length", tooShort: length < MIN_LENGTH };
+  if (length > MAX_LENGTH) {
+    return { kind: "length", tooShort: false };
   }
   const keys = prompt.answers.map((answer) => keysOf(prompt, answer));
-  const exact = keys.findIndex((list) => list.includes(norm));
+  const exact = length === 0 ? -1 : keys.findIndex((list) => list.includes(norm));
   if (exact !== -1) {
     return { how: "exact", index: exact, kind: "list" };
+  }
+  if (length < MIN_LENGTH) {
+    return { kind: "length", tooShort: true };
   }
   const rejected = prompt.reject.find((entry) => normalise(entry, prompt.strip) === norm);
   if (rejected !== undefined) {

@@ -42,6 +42,13 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-31",
+    games: ["krillioner-it"],
+    id: "krillioner-it-one-letter",
+    text: "Однобуквенные ответы из списка, например языки C и R, теперь засчитываются; раньше игра называла их слишком короткими.",
+    en: "One-letter answers from the list, such as the languages C and R, now count; before, the game called them too short.",
+  },
+  {
+    date: "2026-12-31",
     games: [],
     id: "krillioner-it-launch",
     text: "Новая игра: «Кто хочет стать криллионером? IT Edition». Каждый день 7 вопросов про IT, ИИ и данные; чем реже ваш верный ответ, тем больше денег. Ответы по-русски и по-английски засчитываются одинаково.",
