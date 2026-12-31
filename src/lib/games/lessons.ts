@@ -820,6 +820,70 @@ const KRILLIONER: Lesson = {
   ],
 };
 
+/*
+ * «Кто хочет стать криллионером? IT Edition»: the rarest mode only, so the lesson leaves out the most common mode. The
+ * examples name no sums: the day lists set them.
+ */
+const KRILLIONER_IT: Lesson = {
+  steps: [
+    {
+      bad: "Python называют чаще, поэтому он дешевле.",
+      good: "Haskell дороже: его называют реже. Редкость считается по ответам других игроков.",
+      prompt: "«Назовите язык программирования». Какой ответ дороже?",
+      say: "Чем реже верный ответ, тем выше ступень и больше денег.",
+      task: { correct: 1, kind: "choice", options: ["Python", "Haskell"] },
+    },
+    {
+      bad: "Ответ не из списка сначала проверяет судья.",
+      good: `Верный новый ответ засчитан и приносит миллион, а если судья сочтёт его общеизвестным, 500${NB}000${NB}₽.`,
+      prompt: "Верного ответа нет в нашем списке. Что с ним будет?",
+      say: "30 секунд на задание, попыток сколько угодно. Ответы по-русски и по-английски засчитываются одинаково.",
+      task: { correct: 0, kind: "choice", options: ["Его проверит судья", "Не засчитан"] },
+    },
+    {
+      bad: "Описание не засчитывается, даже если оно верное: нужно название.",
+      good: "PostgreSQL: название, засчитано. Описание той же СУБД судья не примет.",
+      prompt: "«Назовите СУБД». Какой ответ засчитают?",
+      say: "Нужно имя или название. Описание вместо названия не засчитывается.",
+      task: {
+        correct: 0,
+        kind: "choice",
+        options: ["PostgreSQL", "Бесплатная база данных со слоником на логотипе"],
+      },
+    },
+  ],
+};
+
+const KRILLIONER_IT_EN: Lesson = {
+  steps: [
+    {
+      bad: "Python is named more often, so it pays less.",
+      good: "Haskell pays more: fewer players name it. Rarity is measured by other players' answers.",
+      prompt: "“Name a programming language”. Which answer pays more?",
+      say: "The rarer a valid answer, the higher the step and the money.",
+      task: { correct: 1, kind: "choice", options: ["Python", "Haskell"] },
+    },
+    {
+      bad: "An answer off the list goes to the judge first.",
+      good: "A valid new answer counts and wins the million, or half of it if the judge finds it widely known.",
+      prompt: "A valid answer is not on our list. What happens to it?",
+      say: "30 seconds per prompt, as many tries as you like. Answers in English or Russian count the same.",
+      task: { correct: 0, kind: "choice", options: ["A judge checks it", "It does not count"] },
+    },
+    {
+      bad: "A description does not count, even a correct one: give the name.",
+      good: "PostgreSQL: a name, accepted. The judge will not take a description of the same database.",
+      prompt: "“Name a database management system”. Which answer counts?",
+      say: "Give a name. A description instead of a name does not count.",
+      task: {
+        correct: 0,
+        kind: "choice",
+        options: ["PostgreSQL", "The free database with an elephant logo"],
+      },
+    },
+  ],
+};
+
 const KRILLIONER_EN: Lesson = {
   steps: [
     {
@@ -870,6 +934,7 @@ const LESSONS = new Map<string, Lesson>(
     kakuro: KAKURO_LESSON,
     kotoryb: KOTORYB,
     krillioner: KRILLIONER,
+    "krillioner-it": KRILLIONER_IT,
     krugozor: KRUGOZOR,
     "kuda-letim": KUDA_LETIM,
     nurikabe: NURIKABE,
@@ -1319,6 +1384,7 @@ const EN_LESSONS = new Map<string, Lesson>(
     "star-battle": STAR_BATTLE_EN,
     kakuro: KAKURO_LESSON_EN,
     krillioner: KRILLIONER_EN,
+    "krillioner-it": KRILLIONER_IT_EN,
     "train-tracks": TRAIN_TRACKS_EN,
     troix: TROIX_EN,
   }),

@@ -2,15 +2,14 @@ import {
   bankOf,
   canonicalLabel,
   formatRub,
-  KRILLIONER_NAMES,
-  KRILLIONER_PATH,
+  KRILLIONER_EDITION,
   MODE_NAMES,
   shortShare,
   signedRub,
   titleOf,
   TOP_STEP,
 } from "@/lib/games/krillioner";
-import type { DoneAnswer, KrillionerDay, Mode } from "@/lib/games/krillioner";
+import type { DoneAnswer, KrillionerDay, KrillionerEdition, Mode } from "@/lib/games/krillioner";
 import type { Lang } from "@/lib/lang";
 
 import { leaderLabel, shareLink } from "./common";
@@ -83,6 +82,7 @@ function rowOf(
  * @param input.day - The day, to show list answers in the picture's language.
  * @param input.lang - Language of the picture; Russian by default.
  * @param input.leading - Whether the player tops the table of the first played mode (the headline's mode).
+ * @param input.edition - The edition: name, link and file name; the main one when left out.
  * @returns The picture's data.
  */
 export function krillionerCard(input: {
@@ -94,8 +94,10 @@ export function krillionerCard(input: {
   day?: Readonly<KrillionerDay>;
   lang?: Lang;
   leading?: boolean;
+  edition?: Readonly<KrillionerEdition>;
 }): ShareCard {
   const { played, colors, date, day, dayIndex } = input;
+  const edition = input.edition ?? KRILLIONER_EDITION;
   const lang = input.lang ?? "ru";
   const words = lang === "en" ? EN_CARD : RU_CARD;
   const withAnswers = input.answers === true;
@@ -104,16 +106,16 @@ export function krillionerCard(input: {
   const bank = bankOf(mode, main?.answers ?? []);
   const golden = main?.answers.filter((answer) => answer.golden).length ?? 0;
   return {
-    fileName: `krillioner-${String(dayIndex)}${withAnswers ? "-answers" : ""}.png`,
+    fileName: `${edition.id}-${String(dayIndex)}${withAnswers ? "-answers" : ""}.png`,
     frame: {
       caption: titleOf(mode, bank, lang),
       headline: formatRub(bank, NBSP, lang),
       leaderLabel: leaderLabel(lang),
       leading: input.leading === true,
-      link: shareLink(KRILLIONER_PATH),
+      link: shareLink(edition.path),
       note: golden > 0 ? words.golden(golden, main?.answers.length ?? 0) : "",
       subtitle: words.subtitle(date, dayIndex),
-      title: KRILLIONER_NAMES[lang],
+      title: edition.names[lang],
       tone: bank >= GOOD_BANK ? "ok" : "text",
     },
     hero: withAnswers ? rowsHero(played, colors, lang, day) : columnsHero(played, colors, lang),

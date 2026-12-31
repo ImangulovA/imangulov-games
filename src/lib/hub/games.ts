@@ -16,7 +16,12 @@ import nurikabe from "@/assets/mascots/nurikabe-good.webp";
 // Stand-in until the card has its own clay illustration: the calm pose of the prototype's mascot.
 import starBattle from "@/assets/mascots/star-battle-good.webp";
 import { KOTORYB_ANCHOR } from "@/lib/game/calendar";
-import { KRILLIONER_ANCHOR, KRILLIONER_NAMES, KRILLIONER_PATH } from "@/lib/games/krillioner";
+import {
+  KRILLIONER_ANCHOR,
+  KRILLIONER_IT_EDITION,
+  KRILLIONER_NAMES,
+  KRILLIONER_PATH,
+} from "@/lib/games/krillioner";
 import type { Anchor } from "@/lib/game/calendar";
 import { EN_GAMES } from "@/lib/lang";
 import type { Lang } from "@/lib/lang";
@@ -39,7 +44,8 @@ export type GameRoute =
   | "/ru-anagram-daily"
   | "/anagram-daily"
   | "/akari"
-  | typeof KRILLIONER_PATH;
+  | typeof KRILLIONER_PATH
+  | "/krillioner-it";
 
 /** Kind of game, shown on its card and used by the hub filter and the «Мои игры» checklist. */
 export type GameTag = "logic" | "word" | "trivia";
@@ -108,6 +114,25 @@ const NURIKABE_ANCHOR: Anchor = { day: 19, month: 11, year: 2026 };
 
 /** Games of the hub, in the order of the page: the new game, the author's picks, then the rest. */
 export const HUB_GAMES: ReadonlyArray<HubGame> = [
+  {
+    anchor: KRILLIONER_IT_EDITION.anchor,
+    archive: "archive",
+    color: "var(--pb-game-kuda-letim)",
+    id: KRILLIONER_IT_EDITION.id,
+    tags: ["trivia"],
+    // Placeholder until the IT Edition's own art (Amal and Tatiana, 2026-12-30).
+    illustration: krillioner,
+    isNew: true,
+    local: false,
+    en: {
+      name: KRILLIONER_IT_EDITION.names.en,
+      tagline: "Questions on IT, AI and data: the rarer your valid answer, the more money it pays.",
+    },
+    name: KRILLIONER_IT_EDITION.names.ru,
+    path: `${KRILLIONER_IT_EDITION.path}/`,
+    route: KRILLIONER_IT_EDITION.path,
+    tagline: "Вопросы про IT, ИИ и данные: чем реже ваш верный ответ, тем больше денег.",
+  },
   {
     anchor: KRILLIONER_ANCHOR,
     archive: "archive",
@@ -366,7 +391,9 @@ export function hubGamesIn(lang: Lang): ReadonlyArray<HubGame> {
 }
 
 /** Games the author no longer looks after, listed on the games archive page (`/retired`). */
-export const RETIRED_GAMES: ReadonlyArray<HubGame> = HUB_GAMES.filter((game) => game.retired === true);
+export const RETIRED_GAMES: ReadonlyArray<HubGame> = HUB_GAMES.filter(
+  (game) => game.retired === true,
+);
 
 /**
  * A game with the name and line of the given language.

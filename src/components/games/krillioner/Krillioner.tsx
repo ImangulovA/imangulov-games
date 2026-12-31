@@ -19,9 +19,6 @@ import {
   formatRub,
   isFinished,
   isRevealed,
-  KRILLIONER_ID,
-  KRILLIONER_LAST_DAY,
-  KRILLIONER_NAMES,
   krillionerDaySchema,
   MODE_NAMES,
   modeEvents,
@@ -33,11 +30,18 @@ import {
   shownDay,
   startMode,
 } from "@/lib/games/krillioner";
-import type { KrillionerDay, Mode, ModeState, Pose } from "@/lib/games/krillioner";
+import type {
+  KrillionerDay,
+  KrillionerEdition,
+  Mode,
+  ModeState,
+  Pose,
+} from "@/lib/games/krillioner";
 import { lessonOf } from "@/lib/games/lessons";
 import type { Lang } from "@/lib/lang";
 import { shouldShowGameIntro } from "@/lib/onboarding";
 
+import { useEdition } from "./edition";
 import { Finish } from "./Finish";
 import {
   loadIntroSeen,
@@ -128,14 +132,22 @@ const EN_WORDS: Words = {
     `${String(count)} prompts, ${String(seconds)} seconds each.`,
 };
 
+/** The IT Edition's note on languages, in place of the English interface's warning (Amal 2026-12-30). */
+const IT_WARNING: Readonly<Record<Lang, string>> = {
+  en: "Answers in English or Russian count the same.",
+  ru: "Ответы по-русски и по-английски засчитываются одинаково.",
+};
+
 /**
  * Words of the page in one language.
  *
  * @param lang - Language of the interface.
+ * @param edition - The edition; the IT Edition has its own note on languages.
  * @returns The words.
  */
-function wordsOf(lang: Lang): Words {
-  return lang === "en" ? EN_WORDS : RU_WORDS;
+function wordsOf(lang: Lang, edition?: Readonly<KrillionerEdition>): Words {
+  const words = lang === "en" ? EN_WORDS : RU_WORDS;
+  return edition?.id === "krillioner-it" ? { ...words, warning: IT_WARNING[lang] } : words;
 }
 
 /**
@@ -241,7 +253,8 @@ function Start(props: {
   lang: Lang;
 }): ReactElement {
   const { day, states, onPlay, onResults, lang } = props;
-  const words = wordsOf(lang);
+  const edition = useEdition();
+  const words = wordsOf(lang, edition);
   return (
     <div className="kr-stack">
       <p className="pb-body kr-krill-warning">{words.robots}</p>
@@ -252,7 +265,7 @@ function Start(props: {
           <li key={rule}>{rule}</li>
         ))}
       </ul>
-      {MODES.map((mode) => {
+      {edition.modes.map((mode) => {
         const state = states[mode];
         const done = state !== null && isFinished(state, day[mode]);
         return (
@@ -299,12 +312,13 @@ export interface KrillionerProps {
 function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement {
   // Days after today open only for the site owner, up to the newest built day (as `openDay` in the other games).
   const owner = useAccount().user?.admin === true;
-  const dayIndex = shownDay(props.requestedDay, props.today, owner ? KRILLIONER_LAST_DAY : props.today);
+  const edition = useEdition();
+  const dayIndex = shownDay(props.requestedDay, props.today, owner ? edition.lastDay : props.today);
   const archive = dayIndex < props.today;
   const ahead = dayIndex > props.today;
-  const query = useQuery(gameDayQuery(KRILLIONER_ID, dayIndex, krillionerDaySchema));
+  const query = useQuery(gameDayQuery(edition.id, dayIndex, krillionerDaySchema));
   const { lang } = useLang();
-  const words = wordsOf(lang);
+  const words = wordsOf(lang, edition);
   const day = query.data;
   const [states, setStates] = useState<States | null>(null);
   const [view, setView] = useState<View | null>(null);
@@ -321,12 +335,16 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     useCallback(() => {
       setRevision((each) => each + 1);
     }, []),
+    edition,
   );
 
   useEffect(() => {
     const now = Date.now();
     const load = (mode: Mode): ModeState | null => {
-      const saved = loadModeState(mode, dayIndex);
+      if (!edition.modes.includes(mode)) {
+        return null;
+      }
+      const saved = loadModeState(mode, dayIndex, edition);
       return saved === null ? null : resumeClock(saved, now);
     };
     setStates({ common: load("common"), rare: load("rare") });
@@ -335,20 +353,20 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
       fromSync.current = true;
       setView(null);
     }
-  }, [dayIndex, revision]);
+  }, [dayIndex, revision, edition]);
 
   useEffect(() => {
     if (day !== undefined && states !== null && view === null) {
       // The lesson opens by itself once, and never for a player who has started a mode.
       const started = MODES.filter((mode) => states[mode] !== null).length;
-      if (shouldShowGameIntro(loadIntroSeen(), started)) {
-        markIntroSeen();
+      if (shouldShowGameIntro(loadIntroSeen(edition), started)) {
+        markIntroSeen(edition);
         setView("intro");
       } else {
         setView(fromSync.current ? restingView(day, states) : firstView(day, states));
       }
     }
-  }, [day, states, view]);
+  }, [day, states, view, edition]);
 
   const show = (next: View): void => {
     setView(next);
@@ -358,7 +376,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
 
   const tutorial = useTutorial({
     active: view === "intro",
-    lesson: lessonOf(KRILLIONER_ID, lang),
+    lesson: lessonOf(edition.id, lang),
     onDone: () => {
       if (day !== undefined && states !== null) {
         show(firstView(day, states));
@@ -378,12 +396,17 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
   }, [step]);
 
   const change = (mode: Mode, next: ModeState): void => {
-    saveModeState(mode, dayIndex, next);
+    saveModeState(mode, dayIndex, next, edition);
     if (day !== undefined) {
       // Same events as the other games, so the reports count this game too; the mode tells the two apart.
-      const base = { day: dayIndex, game: KRILLIONER_ID, is_today: dayIndex === props.today, mode };
+      const base = { day: dayIndex, game: edition.id, is_today: dayIndex === props.today, mode };
       for (const event of modeEvents(states?.[mode] ?? null, next, day[mode])) {
-        track(event, event === "day_finished" ? { ...base, ms: null, score: bankOf(mode, next.answers) } : base);
+        track(
+          event,
+          event === "day_finished"
+            ? { ...base, ms: null, score: bankOf(mode, next.answers) }
+            : base,
+        );
       }
     }
     const before = states?.[mode]?.answers ?? [];
@@ -400,7 +423,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
     if (day !== undefined && isFinished(next, day[mode])) {
       // The solved marks count today's play only.
       if (dayIndex === props.today) {
-        markSolved(mode);
+        markSolved(mode, edition);
       }
       show("finish");
     }
@@ -513,7 +536,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
             {words.back}
           </Link>
           <div className="kr-krill-head">
-            <h1 className="kr-krill-name">{KRILLIONER_NAMES[lang]}</h1>
+            <h1 className="kr-krill-name">{edition.names[lang]}</h1>
             <p className="pb-caption">{subtitle}</p>
           </div>
           <div className="kr-krill-lang">
@@ -532,7 +555,7 @@ function KrillionerOn(props: KrillionerProps & { today: number }): ReactElement 
             {view === "start" || view === "finish" ? (
               <Link
                 className="pb-btn pb-btn--icon kr-navlink"
-                to="/krillioner/archive"
+                to={`${edition.path}/archive`}
                 aria-label={words.archive}
               >
                 <IconCalendar />

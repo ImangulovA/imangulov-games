@@ -3,7 +3,16 @@ import { describe, expect, it } from "vitest";
 import { hubEntryOf, PROMPTS_PER_MODE } from "@/components/games/krillioner/hub-days";
 import { newModeState } from "@/lib/games/krillioner";
 import type { ModeState } from "@/lib/games/krillioner";
-import { GAME_TAGS, gamesOfTag, HUB_GAMES, hubGamesIn, RETIRED_GAMES, TAG_WORDS, tagsOf, withTag } from "@/lib/hub/games";
+import {
+  GAME_TAGS,
+  gamesOfTag,
+  HUB_GAMES,
+  hubGamesIn,
+  RETIRED_GAMES,
+  TAG_WORDS,
+  tagsOf,
+  withTag,
+} from "@/lib/hub/games";
 import type { GameTag } from "@/lib/hub/games";
 import { EN_GAMES } from "@/lib/lang";
 
@@ -79,12 +88,20 @@ describe("kinds of games on the hub", () => {
     expect(withTag(["a"], games, "logic")).toEqual(["a"]);
   });
 
-  it("marks only «Кто хочет стать криллионером?» as new", () => {
-    expect(HUB_GAMES.filter((game) => game.isNew).map((game) => game.id)).toEqual(["krillioner"]);
+  it("marks only the two «Кто хочет стать криллионером?» games as new", () => {
+    expect(HUB_GAMES.filter((game) => game.isNew).map((game) => game.id)).toEqual([
+      "krillioner-it",
+      "krillioner",
+    ]);
   });
 
-  it("puts the new game first, then the author's picks Кругозор and Акросстих", () => {
-    expect(HUB_GAMES.slice(0, 3).map((game) => game.id)).toEqual(["krillioner", "krugozor", "akrosstih"]);
+  it("puts the new games first (IT Edition, then the main one), then the author's picks Кругозор and Акросстих", () => {
+    expect(HUB_GAMES.slice(0, 4).map((game) => game.id)).toEqual([
+      "krillioner-it",
+      "krillioner",
+      "krugozor",
+      "akrosstih",
+    ]);
     expect(HUB_GAMES.filter((game) => game.isPick === true).map((game) => game.id)).toEqual([
       "krugozor",
       "akrosstih",

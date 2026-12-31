@@ -17,20 +17,17 @@ import {
   formatRub,
   isFinished,
   dateKeyOf,
-  KRILLIONER_ID,
-  KRILLIONER_NAMES,
-  KRILLIONER_TABLES,
   krillionerDaySchema,
   MODE_NAMES,
-  MODES,
   tableResultOf,
 } from "@/lib/games/krillioner";
-import type { Mode, ModeState } from "@/lib/games/krillioner";
+import type { KrillionerEdition, Mode, ModeState } from "@/lib/games/krillioner";
 import type { Lang } from "@/lib/lang";
 import type { ResultsFilter } from "@/lib/results/client";
 import type { ResultsGame } from "@/lib/results/games";
 
 import { GAME_COLOR } from "./colors";
+import { useEdition } from "./edition";
 import { useKrillionerToday } from "./use-today";
 import { loadModeState, useKrillionerSynced } from "./net";
 
@@ -44,14 +41,15 @@ const SCORE_LABEL: Readonly<Record<Lang, string>> = { en: "Money", ru: "Сумм
  *
  * @param mode - The mode.
  * @param lang - Language of the page.
+ * @param edition - The edition.
  * @returns The table's game.
  */
-function tableGame(mode: Mode, lang: Lang): ResultsGame {
+function tableGame(mode: Mode, lang: Lang, edition: Readonly<KrillionerEdition>): ResultsGame {
   return {
     colsOf: () => null,
     formatScore: (score: number) => formatRub(score, NBSP, lang),
     lang,
-    legacyId: KRILLIONER_TABLES[mode],
+    legacyId: edition.tables[mode],
     outcomeOf: () => "solved",
     scoreLabel: SCORE_LABEL[lang],
     scoreOf: () => null,
@@ -64,10 +62,11 @@ function tableGame(mode: Mode, lang: Lang): ResultsGame {
  * Calendar date of a day (`dateKeyOf`).
  *
  * @param day - Day index.
+ * @param edition - The edition.
  * @returns Noon of that day.
  */
-function dateOfDay(day: number): Date {
-  return new Date(`${dateKeyOf(day)}T12:00:00`);
+function dateOfDay(day: number, edition: Readonly<KrillionerEdition>): Date {
+  return new Date(`${dateKeyOf(day, edition)}T12:00:00`);
 }
 
 /** Props of {@link KrillionerResults}. */
@@ -105,10 +104,11 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
   const { requestedDay, mode, today } = props;
   const { lang } = useLang();
   const words = resultsWordsOf(lang);
-  const spec = tableGame(mode, lang);
+  const edition = useEdition();
+  const spec = tableGame(mode, lang, edition);
   const account = useAccount();
   const navigate = useNavigate();
-  const query = useQuery(gameDayQuery(KRILLIONER_ID, today, krillionerDaySchema));
+  const query = useQuery(gameDayQuery(edition.id, today, krillionerDaySchema));
   // Read after mounting, and again when the account sync brings this day from another device.
   const [saved, setSaved] = useState<{ state: ModeState | null } | null>(null);
   const [revision, setRevision] = useState(0);
@@ -117,10 +117,11 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
     useCallback(() => {
       setRevision((each) => each + 1);
     }, []),
+    edition,
   );
   useEffect(() => {
-    setSaved({ state: loadModeState(mode, today) });
-  }, [mode, today, revision]);
+    setSaved({ state: loadModeState(mode, today, edition) });
+  }, [mode, today, revision, edition]);
   const state = saved?.state ?? null;
   const [filter, setFilter] = useState<ResultsFilter>("all");
   const day = Math.max(0, Math.min(requestedDay ?? today, today));
@@ -133,7 +134,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
   const signedIn = account.user !== null;
   const active = filter === "friends" && !signedIn ? "all" : filter;
   const table = useResultsTable(
-    KRILLIONER_TABLES[mode],
+    edition.tables[mode],
     day,
     active,
     day === today ? mine : null,
@@ -150,7 +151,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
       day: "numeric",
       month: "long",
       year: "numeric",
-    }).format(dateOfDay(day));
+    }).format(dateOfDay(day, edition));
     let tableBody: ReactElement;
     if (table.loading) {
       tableBody = (
@@ -200,7 +201,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
       ) : (
         <Link
           className="pb-btn pb-btn--icon"
-          to="/krillioner/results"
+          to={`${edition.path}/results`}
           search={{ day: to === today ? undefined : to, mode }}
           aria-label={label}
         >
@@ -209,24 +210,26 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
       );
     body = (
       <>
-        <div className="pb-chip-group" role="group" aria-label={MODE_GROUP[lang]}>
-          {MODES.map((each) => (
-            <button
-              key={each}
-              type="button"
-              className="pb-chip kr-chip-filter"
-              aria-pressed={each === mode}
-              onClick={() => {
-                void navigate({
-                  search: { day: day === today ? undefined : day, mode: each },
-                  to: "/krillioner/results",
-                });
-              }}
-            >
-              {MODE_NAMES[lang][each]}
-            </button>
-          ))}
-        </div>
+        {edition.modes.length < 2 ? null : (
+          <div className="pb-chip-group" role="group" aria-label={MODE_GROUP[lang]}>
+            {edition.modes.map((each) => (
+              <button
+                key={each}
+                type="button"
+                className="pb-chip kr-chip-filter"
+                aria-pressed={each === mode}
+                onClick={() => {
+                  void navigate({
+                    search: { day: day === today ? undefined : day, mode: each },
+                    to: `${edition.path}/results`,
+                  });
+                }}
+              >
+                {MODE_NAMES[lang][each]}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="kr-daynav">
           {dayLink(day > 0 ? day - 1 : null, words.previous, "←")}
           <p className="kr-card__title" aria-live="polite">
@@ -238,7 +241,7 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
           <div className="kr-card">
             <p className="pb-body">{words.locked}</p>
             <div className="kr-row">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to={edition.path}>
                 {words.play}
               </Link>
             </div>
@@ -273,11 +276,11 @@ function ResultsOn(props: KrillionerResultsProps & { today: number }): ReactElem
         <main id="main" className="kr-page" tabIndex={-1}>
           <div className="kr-page__head">
             <div>
-              <p className="pb-caption pb-muted">{KRILLIONER_NAMES[lang]}</p>
+              <p className="pb-caption pb-muted">{edition.names[lang]}</p>
               <h1 className="pb-title">{words?.title}</h1>
             </div>
             <div className="kr-page__tools">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to={edition.path}>
                 {words?.today}
               </Link>
               <ThemeSwitch />

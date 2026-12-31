@@ -16,9 +16,6 @@ import {
   commonLoss,
   dateKeyOf,
   formatRub,
-  KRILLIONER_ID,
-  KRILLIONER_PATH,
-  KRILLIONER_TABLES,
   KIND_SCALE_DAY,
   listIndexOf,
   MODE_NAMES,
@@ -32,7 +29,7 @@ import {
   titleOf,
   TOP_STEP,
 } from "@/lib/games/krillioner";
-import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
+import type { KrillionerDay, KrillionerEdition, Mode, ModeState } from "@/lib/games/krillioner";
 import { hubGame, LIVE_SITE, localGame } from "@/lib/hub/games";
 import type { Lang } from "@/lib/lang";
 import { leadCup, placeLine, standingOf } from "@/lib/results/lead";
@@ -40,6 +37,7 @@ import { krillionerCard } from "@/lib/share-image/krillioner";
 import type { KrillionerPlayed } from "@/lib/share-image/krillioner";
 
 import { GAME_COLOR, STAGE_TOKENS } from "./colors";
+import { useEdition } from "./edition";
 import { Flap } from "./Flap";
 
 const NBSP = "\u00A0";
@@ -140,13 +138,14 @@ function stageColors(element: Element): Array<string> {
  *
  * @param lang - Language of the picture.
  * @param dayIndex - Day index.
+ * @param edition - The edition.
  * @returns Text.
  */
-function dayDate(lang: Lang, dayIndex: number): string {
+function dayDate(lang: Lang, dayIndex: number, edition: Readonly<KrillionerEdition>): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru", {
     day: "numeric",
     month: "long",
-  }).format(new Date(`${dateKeyOf(dayIndex)}T12:00:00`));
+  }).format(new Date(`${dateKeyOf(dayIndex, edition)}T12:00:00`));
 }
 
 /**
@@ -169,8 +168,9 @@ function TablePlace(props: {
   archive: boolean;
 }): ReactElement {
   const { mode, state, lang, dayIndex, archive } = props;
+  const edition = useEdition();
   const place = useDayPlace(
-    KRILLIONER_TABLES[mode],
+    edition.tables[mode],
     dayIndex,
     tableResultOf(mode, state.answers, archive),
   );
@@ -181,7 +181,7 @@ function TablePlace(props: {
       {text === null ? null : " · "}
       <Link
         className="kr-link"
-        to="/krillioner/results"
+        to={`${edition.path}/results`}
         search={{ day: archive ? dayIndex : undefined, mode }}
       >
         {wordsOf(lang).table}
@@ -401,6 +401,7 @@ export interface FinishProps {
 export function Finish(props: FinishProps): ReactElement {
   const { day, dayIndex, archive, ahead, states, played, onPlay, onAnnounce } = props;
   const { lang } = useLang();
+  const edition = useEdition();
   const words = wordsOf(lang);
   const holder = useRef<HTMLDivElement>(null);
   const [colors, setColors] = useState<ReadonlyArray<string>>([]);
@@ -414,18 +415,18 @@ export function Finish(props: FinishProps): ReactElement {
     const state = states[mode];
     return state === null ? [] : [{ answers: state.answers, mode }];
   });
-  const left = (["rare", "common"] as const).filter((mode) => !played.includes(mode));
+  const left = edition.modes.filter((mode) => !played.includes(mode));
   // Same queries as each mode's TablePlace, so both read one request per mode.
   const resultOf = (mode: Mode): ReturnType<typeof tableResultOf> | null => {
     const state = played.includes(mode) && !ahead ? states[mode] : null;
     return state === null ? null : tableResultOf(mode, state.answers, archive);
   };
   const standings = {
-    common: standingOf(useDayPlace(KRILLIONER_TABLES.common, dayIndex, resultOf("common"))),
-    rare: standingOf(useDayPlace(KRILLIONER_TABLES.rare, dayIndex, resultOf("rare"))),
+    common: standingOf(useDayPlace(edition.tables.common, dayIndex, resultOf("common"))),
+    rare: standingOf(useDayPlace(edition.tables.rare, dayIndex, resultOf("rare"))),
   };
   const main = standings[results[0]?.mode ?? "rare"];
-  const link = `${LIVE_SITE}${KRILLIONER_PATH}`;
+  const link = `${LIVE_SITE}${edition.path}`;
   return (
     <div className="kr-stack" ref={holder}>
       {results.map((result) => {
@@ -503,9 +504,10 @@ export function Finish(props: FinishProps): ReactElement {
           krillionerCard({
             answers: withAnswers,
             colors,
-            date: dayDate(lang, dayIndex),
+            date: dayDate(lang, dayIndex, edition),
             day,
             dayIndex,
+            edition,
             lang,
             leading,
             played: results,
@@ -517,7 +519,7 @@ export function Finish(props: FinishProps): ReactElement {
         onAnnounce={onAnnounce}
       />
       {/* As in the other games: the day before and after (days ahead for the site owner only), the archive, the hub. */}
-      <DayNav game={localGame(hubGame(KRILLIONER_ID), lang)} day={dayIndex} lang={lang} />
+      <DayNav game={localGame(hubGame(edition.id), lang)} day={dayIndex} lang={lang} />
     </div>
   );
 }

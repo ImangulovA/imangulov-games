@@ -13,7 +13,15 @@
  * design zooms the full picture). Logic puzzles (Troix) come from the sandbox `logic-puzzles/<game>/daily/schedule.json`, one
  * file per `day` of the schedule.
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -31,7 +39,9 @@ type Days = Map<number, unknown>;
 const arraySchema = z.object({ DAYS: z.array(z.json()) });
 const keyedSchema = z.object({ DAYS: z.record(z.string(), z.json()) });
 const datedSchema = z.object({ DAYS: z.array(z.looseObject({ day: z.number().int() })) });
-const rankSchema = z.object({ mysteryRank: z.function({ input: [z.number()], output: z.number() }) });
+const rankSchema = z.object({
+  mysteryRank: z.function({ input: [z.number()], output: z.number() }),
+});
 const scheduleSchema = z.array(z.looseObject({ day: z.number().int() }));
 const flightsSchema = z.object({ days: z.record(z.string(), z.object({ mystery: z.number() })) });
 async function daysModule<T>(repo: string, file: string, schema: z.ZodType<T>): Promise<T> {
@@ -44,7 +54,10 @@ const imagePathSchema = z.string().regex(/^img\/[\w./-]+\.(?:jpg|png|webp)$/u);
 const listSchema = z.array(z.json());
 const objectSchema = z.record(z.string(), z.json());
 
-function withOwnImages(value: z.infer<ReturnType<typeof z.json>>, found: Set<string>): z.infer<ReturnType<typeof z.json>> {
+function withOwnImages(
+  value: z.infer<ReturnType<typeof z.json>>,
+  found: Set<string>,
+): z.infer<ReturnType<typeof z.json>> {
   const list = listSchema.safeParse(value);
   if (list.success) {
     return list.data.map((item) => withOwnImages(item, found));
@@ -73,7 +86,8 @@ function syncImages(repo: string, images: ReadonlySet<string>): number {
     const before = readBytes(to);
     if (before === null || !before.equals(readFileSync(from))) {
       changes += 1;
-      process.stdout.write(`${before === null ? "+" : "~"} krugozor/${image} (${String(statSync(from).size)} B)
+      process.stdout
+        .write(`${before === null ? "+" : "~"} krugozor/${image} (${String(statSync(from).size)} B)
 `);
       if (!CHECK) {
         mkdirSync(path.dirname(to), { recursive: true });
@@ -117,12 +131,18 @@ function bySchedule(game: string): Promise<Days> {
   return Promise.resolve(new Map(days.map((day) => [day.day, day])));
 }
 
-function byFile(repo: string, folder = path.join(SOURCE, repo, "app/src/lib/game/data/days")): Promise<Days> {
+function byFile(
+  repo: string,
+  folder = path.join(SOURCE, repo, "app/src/lib/game/data/days"),
+): Promise<Days> {
   const days: Days = new Map();
   for (const name of readdirSync(folder)) {
     const match = /^(?:day)?(-?\d+)\.json$/u.exec(name);
     if (match?.[1] !== undefined) {
-      days.set(Number(match[1]), z.json().parse(JSON.parse(readFileSync(path.join(folder, name), "utf8"))));
+      days.set(
+        Number(match[1]),
+        z.json().parse(JSON.parse(readFileSync(path.join(folder, name), "utf8"))),
+      );
     }
   }
   return Promise.resolve(days);
@@ -159,13 +179,14 @@ function readBytes(file: string): Buffer | null {
  * Newest built day of «Кто хочет стать криллионером?», read from the source rather than imported, so this script
  * needs none of the site's modules.
  *
- * @returns The value of `KRILLIONER_LAST_DAY`.
+ * @param name - The constant: `KRILLIONER_LAST_DAY` or the IT Edition's `KRILLIONER_IT_LAST_DAY`.
+ * @returns Its value.
  */
-function krillionerLastDay(): number {
+function krillionerLastDay(name = "KRILLIONER_LAST_DAY"): number {
   const source = readFileSync(path.join(ROOT, "src/lib/games/krillioner.ts"), "utf8");
-  const match = /export const KRILLIONER_LAST_DAY = (\d+);/u.exec(source);
+  const match = new RegExp(`export const ${name} = (\\d+);`, "u").exec(source);
   if (match?.[1] === undefined) {
-    throw new Error("KRILLIONER_LAST_DAY not found in src/lib/games/krillioner.ts");
+    throw new Error(`${name} not found in src/lib/games/krillioner.ts`);
   }
   return Number(match[1]);
 }
@@ -239,6 +260,7 @@ async function main(): Promise<void> {
   ranges["kuda-letim"] = { first: 0, last: KUDA_LETIM_DAYS - 1 };
   // Built in this repo, not synced: its days run to KRILLIONER_LAST_DAY (`src/lib/games/krillioner.ts`).
   ranges["krillioner"] = { first: 0, last: krillionerLastDay() };
+  ranges["krillioner-it"] = { first: 0, last: krillionerLastDay("KRILLIONER_IT_LAST_DAY") };
   changes += imageChanges + (await checkKudaLetim());
   const text = `${JSON.stringify(ranges, null, 2)}\n`;
   if (readText(RANGES_FILE) !== text) {

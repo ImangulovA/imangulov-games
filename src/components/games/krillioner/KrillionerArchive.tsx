@@ -11,20 +11,13 @@ import { cssVars } from "@/design-system/reading-room/css-vars";
 import { useAccount } from "@/hooks/use-account";
 import { useLang } from "@/hooks/use-lang";
 import { gameDayQuery } from "@/lib/games/day-data";
-import {
-  isFinished,
-  KRILLIONER_ANCHOR,
-  KRILLIONER_ID,
-  KRILLIONER_LAST_DAY,
-  KRILLIONER_NAMES,
-  krillionerDaySchema,
-  MODES,
-} from "@/lib/games/krillioner";
-import type { KrillionerDay, Mode, ModeState } from "@/lib/games/krillioner";
+import { isFinished, KRILLIONER_EDITION, krillionerDaySchema } from "@/lib/games/krillioner";
+import type { KrillionerDay, KrillionerEdition, Mode, ModeState } from "@/lib/games/krillioner";
 import { emptyProgress } from "@/lib/games/progress";
 import type { Progress } from "@/lib/games/progress";
 
 import { GAME_COLOR } from "./colors";
+import { useEdition } from "./edition";
 import { useKrillionerToday } from "./use-today";
 import { loadModeState } from "./net";
 
@@ -64,29 +57,31 @@ type Saved = ReadonlyArray<Record<Mode, ModeState | null>>;
  *
  * @param saved - States of both modes by day index.
  * @param days - Day files by day index; undefined while one loads.
+ * @param edition - The edition; the main one when left out.
  * @returns Progress with the game's days only.
  */
 export function archiveProgress(
   saved: Saved,
   days: ReadonlyArray<Readonly<KrillionerDay> | undefined>,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
 ): Progress {
   const progress = emptyProgress();
   const entries: Progress["days"][string] = {};
   saved.forEach((states, index) => {
     const day = days[index];
-    const started = MODES.filter((mode) => states[mode] !== null);
+    const started = edition.modes.filter((mode) => states[mode] !== null);
     if (started.length === 0) {
       return;
     }
     const finished =
       day !== undefined &&
-      MODES.every((mode) => {
+      edition.modes.every((mode) => {
         const state = states[mode];
         return state !== null && isFinished(state, day[mode]);
       });
     entries[String(index)] = { finished, state: null, summary: "" };
   });
-  progress.days[KRILLIONER_ID] = entries;
+  progress.days[edition.id] = entries;
   return progress;
 }
 
@@ -112,21 +107,22 @@ export function KrillionerArchive(): ReactElement {
 function ArchiveOn(props: { today: number }): ReactElement {
   const { today } = props;
   // Days after today show only for the site owner, up to the newest built day (as the other games' archives).
-  const last = useAccount().user?.admin === true ? KRILLIONER_LAST_DAY : today;
+  const edition = useEdition();
+  const last = useAccount().user?.admin === true ? edition.lastDay : today;
   const { lang } = useLang();
   const words = WORDS[lang];
   const [saved, setSaved] = useState<Saved | null>(null);
   useEffect(() => {
     setSaved(
       Array.from({ length: last + 1 }, (_, day) => ({
-        common: loadModeState("common", day),
-        rare: loadModeState("rare", day),
+        common: edition.modes.includes("common") ? loadModeState("common", day, edition) : null,
+        rare: loadModeState("rare", day, edition),
       })),
     );
-  }, [last]);
+  }, [last, edition]);
   const days = useQueries({
     queries: Array.from({ length: last + 1 }, (_, day) =>
-      gameDayQuery(KRILLIONER_ID, day, krillionerDaySchema),
+      gameDayQuery(edition.id, day, krillionerDaySchema),
     ),
   });
   const loaded = days.every((query) => !query.isPending);
@@ -136,11 +132,11 @@ function ArchiveOn(props: { today: number }): ReactElement {
         <main id="main" className="kr-page" tabIndex={-1}>
           <div className="kr-page__head">
             <div>
-              <p className="pb-caption pb-muted">{KRILLIONER_NAMES[lang]}</p>
+              <p className="pb-caption pb-muted">{edition.names[lang]}</p>
               <h1 className="pb-title">{words.title}</h1>
             </div>
             <div className="kr-page__tools">
-              <Link className="pb-btn pb-btn--secondary kr-solid" to="/krillioner">
+              <Link className="pb-btn pb-btn--secondary kr-solid" to={edition.path}>
                 {words.today}
               </Link>
               <ThemeSwitch />
@@ -151,14 +147,15 @@ function ArchiveOn(props: { today: number }): ReactElement {
             <Loader label={words.loading} />
           ) : (
             <Archive
-              game={{ anchor: KRILLIONER_ANCHOR, id: KRILLIONER_ID }}
-              route="/krillioner"
+              game={{ anchor: edition.anchor, id: edition.id }}
+              route={edition.path}
               day={today}
               today={today}
               last={last}
               progress={archiveProgress(
                 saved,
                 days.map((query) => query.data),
+                edition,
               )}
               words={words}
               neighbours={false}

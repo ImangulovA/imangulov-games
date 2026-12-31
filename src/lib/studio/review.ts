@@ -29,7 +29,7 @@ export const STUDIO_GAMES = [
   { id: "acrosstikh", name: "Акросстих", route: "/acrosstikh" },
   { id: "krillioner", name: "Криллионер", route: "/krillioner" },
   // No game page yet: the IT Edition's questions are reviewed before the game is built.
-  { id: "krillioner-it", name: "Криллионер IT", route: undefined },
+  { id: "krillioner-it", name: "Криллионер IT", route: "/krillioner-it" },
 ] as const;
 
 /**

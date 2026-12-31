@@ -1,0 +1,6182 @@
+{
+ "day": 6,
+ "rare": [
+  {
+   "id": "i6r1",
+   "text": "Назовите расширение файла",
+   "note": "Буквы после точки, как .txt",
+   "strip": [
+    "расширение",
+    "файл",
+    "формат",
+    "расширение файла",
+    "формат файла",
+    "extension",
+    "file",
+    "format",
+    "file extension",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": ".pdf",
+     "a": [
+      "пдф"
+     ],
+     "s": 0.213,
+     "en": ".pdf"
+    },
+    {
+     "c": ".jpg",
+     "a": [
+      "джипег",
+      "жпег",
+      "jpeg",
+      "джпег",
+      "жпг"
+     ],
+     "s": 0.0711,
+     "en": ".jpg"
+    },
+    {
+     "c": ".exe",
+     "a": [
+      "экзе",
+      "экзешник",
+      "ехе"
+     ],
+     "s": 0.0711,
+     "en": ".exe"
+    },
+    {
+     "c": ".txt",
+     "a": [
+      "тхт",
+      "текстовый файл"
+     ],
+     "s": 0.0569,
+     "en": ".txt"
+    },
+    {
+     "c": ".docx",
+     "a": [
+      "докс",
+      "ворд",
+      "doc x"
+     ],
+     "s": 0.0427,
+     "en": ".docx"
+    },
+    {
+     "c": ".png",
+     "a": [
+      "пнг"
+     ],
+     "s": 0.0356,
+     "en": ".png"
+    },
+    {
+     "c": ".mp3",
+     "a": [
+      "мп3",
+      "мп 3"
+     ],
+     "s": 0.0356,
+     "en": ".mp3"
+    },
+    {
+     "c": ".zip",
+     "a": [
+      "зип"
+     ],
+     "s": 0.0284,
+     "en": ".zip"
+    },
+    {
+     "c": ".xlsx",
+     "a": [
+      "иксель",
+      "xls x"
+     ],
+     "s": 0.0213,
+     "en": ".xlsx"
+    },
+    {
+     "c": ".py",
+     "a": [
+      "пай",
+      "питон",
+      "пи уай",
+      ".piy",
+      ".pyy"
+     ],
+     "s": 0.0213,
+     "en": ".py"
+    },
+    {
+     "c": ".html",
+     "a": [
+      "хтмл",
+      "htm"
+     ],
+     "s": 0.0213,
+     "en": ".html"
+    },
+    {
+     "c": ".csv",
+     "a": [
+      "цсв",
+      "сиэсви"
+     ],
+     "s": 0.0178,
+     "en": ".csv"
+    },
+    {
+     "c": ".json",
+     "a": [
+      "джейсон",
+      "жсон",
+      "джсон"
+     ],
+     "s": 0.0178,
+     "en": ".json"
+    },
+    {
+     "c": ".mp4",
+     "a": [
+      "мп4",
+      "мп 4"
+     ],
+     "s": 0.0178,
+     "en": ".mp4"
+    },
+    {
+     "c": ".gif",
+     "a": [
+      "гиф",
+      "джиф"
+     ],
+     "s": 0.0142,
+     "en": ".gif"
+    },
+    {
+     "c": ".doc",
+     "a": [
+      "док"
+     ],
+     "s": 0.0142,
+     "en": ".doc"
+    },
+    {
+     "c": ".xls",
+     "a": [
+      "икселс"
+     ],
+     "s": 0.00853,
+     "en": ".xls"
+    },
+    {
+     "c": ".pptx",
+     "a": [
+      "пптх",
+      "пауэрпоинт"
+     ],
+     "s": 0.00853,
+     "en": ".pptx"
+    },
+    {
+     "c": ".rar",
+     "a": [
+      "рар"
+     ],
+     "s": 0.00711,
+     "en": ".rar"
+    },
+    {
+     "c": ".iso",
+     "a": [
+      "исо",
+      "изо"
+     ],
+     "s": 0.00711,
+     "en": ".iso"
+    },
+    {
+     "c": ".dll",
+     "a": [
+      "длл",
+      "дллка"
+     ],
+     "s": 0.00711,
+     "en": ".dll"
+    },
+    {
+     "c": ".bat",
+     "a": [
+      "бат",
+      "батник"
+     ],
+     "s": 0.00711,
+     "en": ".bat"
+    },
+    {
+     "c": ".js",
+     "a": [
+      "джс",
+      "жс",
+      "джаваскрипт"
+     ],
+     "s": 0.00711,
+     "en": ".js"
+    },
+    {
+     "c": ".css",
+     "a": [
+      "цсс",
+      "сиэсэс"
+     ],
+     "s": 0.00711,
+     "en": ".css"
+    },
+    {
+     "c": ".xml",
+     "a": [
+      "хмл",
+      "иксемель"
+     ],
+     "s": 0.00711,
+     "en": ".xml"
+    },
+    {
+     "c": ".sql",
+     "a": [
+      "эскуэль",
+      "сиквел",
+      "скл"
+     ],
+     "s": 0.00711,
+     "en": ".sql"
+    },
+    {
+     "c": ".svg",
+     "a": [
+      "свг"
+     ],
+     "s": 0.00569,
+     "en": ".svg"
+    },
+    {
+     "c": ".avi",
+     "a": [
+      "ави"
+     ],
+     "s": 0.00569,
+     "en": ".avi"
+    },
+    {
+     "c": ".mov",
+     "a": [
+      "мов"
+     ],
+     "s": 0.00427,
+     "en": ".mov"
+    },
+    {
+     "c": ".wav",
+     "a": [
+      "вав"
+     ],
+     "s": 0.00427,
+     "en": ".wav"
+    },
+    {
+     "c": ".flac",
+     "a": [
+      "флак"
+     ],
+     "s": 0.00427,
+     "en": ".flac"
+    },
+    {
+     "c": ".apk",
+     "a": [
+      "апк"
+     ],
+     "s": 0.00427,
+     "en": ".apk"
+    },
+    {
+     "c": ".dmg",
+     "a": [
+      "дмг"
+     ],
+     "s": 0.00356,
+     "en": ".dmg"
+    },
+    {
+     "c": ".msi",
+     "a": [
+      "мси"
+     ],
+     "s": 0.00356,
+     "en": ".msi"
+    },
+    {
+     "c": ".tar",
+     "a": [
+      "тар"
+     ],
+     "s": 0.00284,
+     "en": ".tar"
+    },
+    {
+     "c": ".gz",
+     "a": [
+      "гз",
+      "gzip"
+     ],
+     "s": 0.00284,
+     "en": ".gz"
+    },
+    {
+     "c": ".7z",
+     "a": [
+      "7zip",
+      "7 zip",
+      "сем зип"
+     ],
+     "s": 0.00356,
+     "en": ".7z"
+    },
+    {
+     "c": ".md",
+     "a": [
+      "маркдаун",
+      "markdown",
+      "мд"
+     ],
+     "s": 0.00356,
+     "en": ".md"
+    },
+    {
+     "c": ".log",
+     "a": [
+      "лог"
+     ],
+     "s": 0.00356,
+     "en": ".log"
+    },
+    {
+     "c": ".ini",
+     "a": [
+      "ини"
+     ],
+     "s": 0.00284,
+     "en": ".ini"
+    },
+    {
+     "c": ".yaml",
+     "a": [
+      "yml",
+      "ямл",
+      "ямль",
+      ".iaml"
+     ],
+     "s": 0.00284,
+     "en": ".yaml"
+    },
+    {
+     "c": ".ipynb",
+     "a": [
+      "айпинб",
+      "юпитер ноутбук"
+     ],
+     "s": 0.00284,
+     "en": ".ipynb"
+    },
+    {
+     "c": ".java",
+     "a": [
+      "джава"
+     ],
+     "s": 0.00284,
+     "en": ".java"
+    },
+    {
+     "c": ".cpp",
+     "a": [
+      "спп",
+      "си плюс плюс"
+     ],
+     "s": 0.00284,
+     "en": ".cpp"
+    },
+    {
+     "c": ".php",
+     "a": [
+      "пхп"
+     ],
+     "s": 0.00284,
+     "en": ".php"
+    },
+    {
+     "c": ".sh",
+     "a": [
+      "баш",
+      "шелл"
+     ],
+     "s": 0.00284,
+     "en": ".sh"
+    },
+    {
+     "c": ".bmp",
+     "a": [
+      "бмп"
+     ],
+     "s": 0.00284,
+     "en": ".bmp"
+    },
+    {
+     "c": ".tiff",
+     "a": [
+      "tif",
+      "тиф"
+     ],
+     "s": 0.00213,
+     "en": ".tiff"
+    },
+    {
+     "c": ".webp",
+     "a": [
+      "вебп"
+     ],
+     "s": 0.00213,
+     "en": ".webp"
+    },
+    {
+     "c": ".heic",
+     "a": [
+      "хейк",
+      "хеик"
+     ],
+     "s": 0.00213,
+     "en": ".heic"
+    },
+    {
+     "c": ".psd",
+     "a": [
+      "псд",
+      "фотошоп"
+     ],
+     "s": 0.00213,
+     "en": ".psd"
+    },
+    {
+     "c": ".rtf",
+     "a": [
+      "ртф"
+     ],
+     "s": 0.00213,
+     "en": ".rtf"
+    },
+    {
+     "c": ".epub",
+     "a": [
+      "епаб",
+      "эпаб"
+     ],
+     "s": 0.00213,
+     "en": ".epub"
+    },
+    {
+     "c": ".fb2",
+     "a": [
+      "фб2",
+      "фб 2"
+     ],
+     "s": 0.00213,
+     "en": ".fb2"
+    },
+    {
+     "c": ".djvu",
+     "a": [
+      "джвю",
+      "дежавю",
+      "джаву"
+     ],
+     "s": 0.00213,
+     "en": ".djvu"
+    },
+    {
+     "c": ".ttf",
+     "a": [
+      "ттф"
+     ],
+     "s": 0.00142,
+     "en": ".ttf"
+    },
+    {
+     "c": ".torrent",
+     "a": [
+      "торрент"
+     ],
+     "s": 0.00213,
+     "en": ".torrent"
+    },
+    {
+     "c": ".lnk",
+     "a": [
+      "лнк",
+      "ярлык"
+     ],
+     "s": 0.00142,
+     "en": ".lnk"
+    },
+    {
+     "c": ".sys",
+     "a": [
+      "сис"
+     ],
+     "s": 0.00142,
+     "en": ".sys"
+    },
+    {
+     "c": ".bak",
+     "a": [
+      "бак"
+     ],
+     "s": 0.00142,
+     "en": ".bak"
+    },
+    {
+     "c": ".tmp",
+     "a": [
+      "тмп"
+     ],
+     "s": 0.00142,
+     "en": ".tmp"
+    },
+    {
+     "c": ".pkl",
+     "a": [
+      "pickle",
+      "пикл",
+      "пикль"
+     ],
+     "s": 0.00142,
+     "en": ".pkl"
+    },
+    {
+     "c": ".parquet",
+     "a": [
+      "паркет"
+     ],
+     "s": 0.00142,
+     "en": ".parquet"
+    },
+    {
+     "c": ".ts",
+     "a": [
+      "тайпскрипт",
+      "typescript"
+     ],
+     "s": 0.00213,
+     "en": ".ts"
+    },
+    {
+     "c": ".rs",
+     "a": [
+      "раст"
+     ],
+     "s": 0.00142,
+     "en": ".rs"
+    },
+    {
+     "c": ".go",
+     "a": [
+      "го"
+     ],
+     "s": 0.00142,
+     "en": ".go"
+    },
+    {
+     "c": ".cs",
+     "a": [
+      "сишарп"
+     ],
+     "s": 0.00142,
+     "en": ".cs"
+    },
+    {
+     "c": ".swf",
+     "a": [
+      "свф",
+      "флэш"
+     ],
+     "s": 0.00142,
+     "en": ".swf"
+    },
+    {
+     "c": ".mkv",
+     "a": [
+      "мкв",
+      "матрёшка",
+      "матроска",
+      "matroska"
+     ],
+     "s": 0.00107,
+     "en": ".mkv"
+    },
+    {
+     "c": ".webm",
+     "a": [
+      "вебм"
+     ],
+     "s": 0.00142,
+     "en": ".webm"
+    },
+    {
+     "c": ".m4a",
+     "a": [
+      "м4а"
+     ],
+     "s": 0.00142,
+     "en": ".m4a"
+    },
+    {
+     "c": ".ogg",
+     "a": [
+      "огг"
+     ],
+     "s": 0.00142,
+     "en": ".ogg"
+    },
+    {
+     "c": ".wmv",
+     "a": [
+      "вмв"
+     ],
+     "s": 0.00142,
+     "en": ".wmv"
+    },
+    {
+     "c": ".flv",
+     "a": [
+      "флв"
+     ],
+     "s": 0.00142,
+     "en": ".flv"
+    },
+    {
+     "c": ".3gp",
+     "a": [
+      "3гп"
+     ],
+     "s": 0.00107,
+     "en": ".3gp"
+    },
+    {
+     "c": ".vmdk",
+     "a": [
+      "вмдк"
+     ],
+     "s": 0.000569,
+     "en": ".vmdk"
+    },
+    {
+     "c": ".jar",
+     "a": [
+      "джар"
+     ],
+     "s": 0.00142,
+     "en": ".jar"
+    },
+    {
+     "c": ".class",
+     "a": [
+      "класс"
+     ],
+     "s": 0.00107,
+     "en": ".class"
+    },
+    {
+     "c": ".pyc",
+     "a": [
+      "пайси"
+     ],
+     "s": 0.00107,
+     "en": ".pyc"
+    },
+    {
+     "c": ".db",
+     "a": [
+      "дб"
+     ],
+     "s": 0.00107,
+     "en": ".db"
+    },
+    {
+     "c": ".sqlite",
+     "a": [
+      "сиквелайт",
+      "эскюлайт"
+     ],
+     "s": 0.00107,
+     "en": ".sqlite"
+    },
+    {
+     "c": ".h5",
+     "a": [
+      "hdf5",
+      "h5py"
+     ],
+     "s": 0.000711,
+     "en": ".h5"
+    },
+    {
+     "c": ".onnx",
+     "a": [
+      "онникс",
+      "онкс"
+     ],
+     "s": 0.000711,
+     "en": ".onnx"
+    },
+    {
+     "c": ".pt",
+     "a": [
+      "pth",
+      "пайторч"
+     ],
+     "s": 0.000711,
+     "en": ".pt"
+    },
+    {
+     "c": ".npy",
+     "a": [
+      "нампай",
+      "ныпай",
+      ".npiy",
+      ".npyy"
+     ],
+     "s": 0.000711,
+     "en": ".npy"
+    },
+    {
+     "c": ".tsv",
+     "a": [
+      "тсв"
+     ],
+     "s": 0.000711,
+     "en": ".tsv"
+    },
+    {
+     "c": ".dwg",
+     "a": [
+      "двг",
+      "автокад"
+     ],
+     "s": 0.00107,
+     "en": ".dwg"
+    },
+    {
+     "c": ".stl",
+     "a": [
+      "стл"
+     ],
+     "s": 0.00107,
+     "en": ".stl"
+    },
+    {
+     "c": ".blend",
+     "a": [
+      "блендер"
+     ],
+     "s": 0.000711,
+     "en": ".blend"
+    },
+    {
+     "c": ".odt",
+     "a": [
+      "одт"
+     ],
+     "s": 0.00107,
+     "en": ".odt"
+    },
+    {
+     "c": ".ods",
+     "a": [
+      "одс"
+     ],
+     "s": 0.000711,
+     "en": ".ods"
+    },
+    {
+     "c": ".mobi",
+     "a": [
+      "моби"
+     ],
+     "s": 0.000711,
+     "en": ".mobi"
+    },
+    {
+     "c": ".eml",
+     "a": [
+      "емл"
+     ],
+     "s": 0.000711,
+     "en": ".eml"
+    },
+    {
+     "c": ".ics",
+     "a": [
+      "икс"
+     ],
+     "s": 0.000711,
+     "en": ".ics"
+    },
+    {
+     "c": ".pem",
+     "a": [
+      "пем"
+     ],
+     "s": 0.000711,
+     "en": ".pem"
+    },
+    {
+     "c": ".deb",
+     "a": [
+      "деб"
+     ],
+     "s": 0.000711,
+     "en": ".deb"
+    },
+    {
+     "c": ".rpm",
+     "a": [
+      "рпм"
+     ],
+     "s": 0.000711,
+     "en": ".rpm"
+    },
+    {
+     "c": ".cab",
+     "a": [
+      "каб"
+     ],
+     "s": 0.000569,
+     "en": ".cab"
+    },
+    {
+     "c": ".toml",
+     "a": [
+      "томл"
+     ],
+     "s": 0.00107,
+     "en": ".toml"
+    },
+    {
+     "c": ".cfg",
+     "a": [
+      "конфиг"
+     ],
+     "s": 0.00107,
+     "en": ".cfg"
+    },
+    {
+     "c": ".mpg",
+     "a": [
+      "mpeg",
+      "мпег",
+      "мпг"
+     ],
+     "s": 0.00107,
+     "en": ".mpg"
+    },
+    {
+     "c": ".aac",
+     "a": [
+      "ааск"
+     ],
+     "s": 0.000711,
+     "en": ".aac"
+    },
+    {
+     "c": ".wma",
+     "a": [
+      "вма"
+     ],
+     "s": 0.000711,
+     "en": ".wma"
+    },
+    {
+     "c": ".hex",
+     "a": [
+      "хекс"
+     ],
+     "s": 0.000569,
+     "en": ".hex"
+    },
+    {
+     "c": ".bin",
+     "a": [
+      "бин"
+     ],
+     "s": 0.00142,
+     "en": ".bin"
+    },
+    {
+     "c": ".img",
+     "a": [
+      "имг"
+     ],
+     "s": 0.00107,
+     "en": ".img"
+    },
+    {
+     "c": ".xps",
+     "a": [
+      "хпс"
+     ],
+     "s": 0.000356,
+     "en": ".xps"
+    },
+    {
+     "c": ".ai",
+     "a": [
+      "эй ай",
+      "иллюстратор",
+      "illustrator"
+     ],
+     "s": 0.00107,
+     "en": ".ai"
+    },
+    {
+     "c": ".key",
+     "a": [
+      "кей"
+     ],
+     "s": 0.000356,
+     "en": ".key"
+    },
+    {
+     "c": ".pages",
+     "a": [
+      "пейджес"
+     ],
+     "s": 0.000356,
+     "en": ".pages"
+    },
+    {
+     "c": ".numbers",
+     "a": [
+      "намберс"
+     ],
+     "s": 0.000356,
+     "en": ".numbers"
+    },
+    {
+     "c": ".vcf",
+     "a": [
+      "вцф",
+      "визитка"
+     ],
+     "s": 0.000569,
+     "en": ".vcf"
+    },
+    {
+     "c": ".obj",
+     "a": [
+      "обж"
+     ],
+     "s": 0.000569,
+     "en": ".obj"
+    },
+    {
+     "c": ".fbx",
+     "a": [
+      "фбх"
+     ],
+     "s": 0.000356,
+     "en": ".fbx"
+    },
+    {
+     "c": ".lock",
+     "a": [
+      "лок"
+     ],
+     "s": 0.000356,
+     "en": ".lock"
+    },
+    {
+     "c": ".war",
+     "a": [
+      "вар"
+     ],
+     "s": 0.000284,
+     "en": ".war"
+    },
+    {
+     "c": ".otf",
+     "a": [
+      "отф"
+     ],
+     "s": 0.000569,
+     "en": ".otf"
+    },
+    {
+     "c": ".crt",
+     "a": [
+      "крт"
+     ],
+     "s": 0.000356,
+     "en": ".crt"
+    },
+    {
+     "c": ".pub",
+     "a": [
+      "паб"
+     ],
+     "s": 0.000284,
+     "en": ".pub"
+    },
+    {
+     "c": ".msg",
+     "a": [
+      "мсг"
+     ],
+     "s": 0.000284,
+     "en": ".msg"
+    },
+    {
+     "c": ".ps",
+     "a": [
+      "постскрипт",
+      "postscript",
+      "пс"
+     ],
+     "s": 0.000356,
+     "en": ".ps"
+    },
+    {
+     "c": ".dat",
+     "a": [
+      "дат"
+     ],
+     "s": 0.00142,
+     "en": ".dat"
+    }
+   ],
+   "reject": [
+    "word",
+    "excel",
+    "python",
+    "photoshop",
+    "www",
+    "ru",
+    "org",
+    "com",
+    "точка",
+    "dot"
+   ],
+   "golden": {
+    "c": ".mkv",
+    "why": "название контейнера Matroska происходит от слова «матрёшка» (по-русски это слово читается как «матроска», то есть матросский костюм); в нём можно держать неограниченное число видео, звуковых и субтитровых дорожек"
+   },
+   "judgeHint": "Засчитывать расширения файлов, то есть буквы после точки в имени файла (.txt, .pdf, .py), с точкой и без неё. Расширение, которое пишут по-разному (.jpg и .jpeg, .yaml и .yml, .html и .htm), считается одним ответом. Названия программ (Word, Photoshop), языков, доменов (.ru, .com) и слово «точка» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "word": "это программа, а не расширение файла",
+    "excel": "это программа, а не расширение файла",
+    "python": "это язык программирования, а не расширение файла",
+    "photoshop": "это программа, а не расширение файла",
+    "www": "это часть адреса сайта, а не расширение файла",
+    "ru": "это домен, а не расширение файла",
+    "org": "это домен, а не расширение файла",
+    "com": "это домен, а не расширение файла",
+    "точка": "нужны сами буквы после точки"
+   },
+   "en": {
+    "text": "Name a file extension",
+    "note": "The letters after the dot, like .txt",
+    "hint": "Count file extensions, that is the letters after the dot in a file name (.txt, .pdf, .py), with or without the dot. An extension spelled in several ways (.jpg and .jpeg, .yaml and .yml, .html and .htm) is one answer. Names of programs (Word, Photoshop), languages, domains (.ru, .com) and the word dot do not count. Russian and English names count the same.",
+    "golden": "the Matroska container is named after the matryoshka doll, and the word also reads as the Russian for a sailor suit; it can hold an unlimited number of video, audio and subtitle tracks",
+    "rejectWhy": {
+     "word": "a program, not a file extension",
+     "excel": "a program, not a file extension",
+     "python": "a programming language, not a file extension",
+     "photoshop": "a program, not a file extension",
+     "www": "part of a web address, not a file extension",
+     "ru": "a domain, not a file extension",
+     "org": "a domain, not a file extension",
+     "com": "a domain, not a file extension",
+     "dot": "the letters after the dot are needed"
+    }
+   }
+  },
+  {
+   "id": "i6r2",
+   "text": "Назовите компанию, которая обучает собственные большие модели ИИ",
+   "note": "Собственные базовые модели, а не только приложения поверх чужих",
+   "strip": [
+    "компания",
+    "фирма",
+    "ии",
+    "ai",
+    "company",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "OpenAI",
+     "a": [
+      "опенаи",
+      "оупенэйай",
+      "опен ай",
+      "open ai"
+     ],
+     "s": 0.248,
+     "en": "OpenAI"
+    },
+    {
+     "c": "Google",
+     "a": [
+      "гугл",
+      "google deepmind",
+      "deepmind",
+      "дипмайнд",
+      "гугл дипмайнд",
+      "google ai",
+      "гугл брейн",
+      "google brain"
+     ],
+     "s": 0.138,
+     "en": "Google"
+    },
+    {
+     "c": "Anthropic",
+     "a": [
+      "антропик"
+     ],
+     "s": 0.0918,
+     "en": "Anthropic"
+    },
+    {
+     "c": "Meta",
+     "a": [
+      "мета",
+      "фейсбук",
+      "facebook",
+      "meta ai",
+      "мета ай"
+     ],
+     "s": 0.0827,
+     "en": "Meta"
+    },
+    {
+     "c": "xAI",
+     "a": [
+      "икс эй ай",
+      "иксаи",
+      "x ai"
+     ],
+     "s": 0.0367,
+     "en": "xAI"
+    },
+    {
+     "c": "Microsoft",
+     "a": [
+      "майкрософт",
+      "микрософт"
+     ],
+     "s": 0.0367,
+     "en": "Microsoft"
+    },
+    {
+     "c": "DeepSeek",
+     "a": [
+      "дипсик",
+      "дип сик",
+      "deep seek"
+     ],
+     "s": 0.0276,
+     "en": "DeepSeek"
+    },
+    {
+     "c": "Mistral AI",
+     "a": [
+      "мистраль",
+      "mistral",
+      "мистраль аи"
+     ],
+     "s": 0.023,
+     "en": "Mistral AI"
+    },
+    {
+     "c": "Alibaba",
+     "a": [
+      "алибаба",
+      "alibaba cloud",
+      "qwen",
+      "квен",
+      "alibaba qwen"
+     ],
+     "s": 0.0138,
+     "en": "Alibaba"
+    },
+    {
+     "c": "Baidu",
+     "a": [
+      "байду",
+      "ernie",
+      "baidu ernie"
+     ],
+     "s": 0.011,
+     "en": "Baidu"
+    },
+    {
+     "c": "NVIDIA",
+     "a": [
+      "нвидиа",
+      "энвидиа",
+      "нвидия"
+     ],
+     "s": 0.0138,
+     "en": "NVIDIA"
+    },
+    {
+     "c": "Yandex",
+     "a": [
+      "яндекс",
+      "yandexgpt",
+      "яндексгпт",
+      "iandex"
+     ],
+     "s": 0.0184,
+     "en": "Yandex"
+    },
+    {
+     "c": "Сбер",
+     "a": [
+      "sber",
+      "сбербанк",
+      "gigachat",
+      "гигачат",
+      "sberbank"
+     ],
+     "s": 0.0184,
+     "en": "Sber"
+    },
+    {
+     "c": "Amazon",
+     "a": [
+      "амазон",
+      "aws",
+      "amazon web services",
+      "амазон нова",
+      "amazon nova"
+     ],
+     "s": 0.011,
+     "en": "Amazon"
+    },
+    {
+     "c": "Apple",
+     "a": [
+      "эппл",
+      "эпл"
+     ],
+     "s": 0.00918,
+     "en": "Apple"
+    },
+    {
+     "c": "IBM",
+     "a": [
+      "айбиэм",
+      "ибм",
+      "ibm watson",
+      "watson",
+      "ватсон"
+     ],
+     "s": 0.00918,
+     "en": "IBM"
+    },
+    {
+     "c": "Tencent",
+     "a": [
+      "тенсент",
+      "тэнсэнт"
+     ],
+     "s": 0.00735,
+     "en": "Tencent"
+    },
+    {
+     "c": "ByteDance",
+     "a": [
+      "байтданс",
+      "tiktok",
+      "тикток",
+      "doubao",
+      "дубао"
+     ],
+     "s": 0.00735,
+     "en": "ByteDance"
+    },
+    {
+     "c": "Stability AI",
+     "a": [
+      "стабилити",
+      "stability",
+      "стабилити ай",
+      "stabilitiy ai",
+      "stabilityy ai"
+     ],
+     "s": 0.00735,
+     "en": "Stability AI"
+    },
+    {
+     "c": "Midjourney",
+     "a": [
+      "миджорни",
+      "мидджорни",
+      "миджорней"
+     ],
+     "s": 0.00735,
+     "en": "Midjourney"
+    },
+    {
+     "c": "Hugging Face",
+     "a": [
+      "хаггинг фейс",
+      "huggingface",
+      "хагинг фейс"
+     ],
+     "s": 0.00735,
+     "en": "Hugging Face"
+    },
+    {
+     "c": "Samsung",
+     "a": [
+      "самсунг",
+      "samsung gauss"
+     ],
+     "s": 0.00643,
+     "en": "Samsung"
+    },
+    {
+     "c": "Huawei",
+     "a": [
+      "хуавэй",
+      "хуавей",
+      "pangu"
+     ],
+     "s": 0.00551,
+     "en": "Huawei"
+    },
+    {
+     "c": "Moonshot AI",
+     "a": [
+      "moonshot",
+      "муншот",
+      "kimi",
+      "кими"
+     ],
+     "s": 0.00459,
+     "en": "Moonshot AI"
+    },
+    {
+     "c": "Zhipu AI",
+     "a": [
+      "zhipu",
+      "жипу",
+      "glm"
+     ],
+     "s": 0.00367,
+     "en": "Zhipu AI"
+    },
+    {
+     "c": "MiniMax",
+     "a": [
+      "минимакс",
+      "mini max"
+     ],
+     "s": 0.00367,
+     "en": "MiniMax"
+    },
+    {
+     "c": "Databricks",
+     "a": [
+      "датабрикс",
+      "dbrx"
+     ],
+     "s": 0.00459,
+     "en": "Databricks"
+    },
+    {
+     "c": "Salesforce",
+     "a": [
+      "сейлсфорс",
+      "salesforce ai research"
+     ],
+     "s": 0.00459,
+     "en": "Salesforce"
+    },
+    {
+     "c": "Runway",
+     "a": [
+      "рэнвей",
+      "ранвей",
+      "runway ml",
+      "runwayml"
+     ],
+     "s": 0.00367,
+     "en": "Runway"
+    },
+    {
+     "c": "ElevenLabs",
+     "a": [
+      "элевенлабс",
+      "eleven labs"
+     ],
+     "s": 0.00367,
+     "en": "ElevenLabs"
+    },
+    {
+     "c": "Character.AI",
+     "a": [
+      "character ai",
+      "кэрактер ай"
+     ],
+     "s": 0.00276,
+     "en": "Character.AI"
+    },
+    {
+     "c": "Inflection AI",
+     "a": [
+      "inflection",
+      "инфлекшн"
+     ],
+     "s": 0.00276,
+     "en": "Inflection AI"
+    },
+    {
+     "c": "AI21 Labs",
+     "a": [
+      "ai21",
+      "ай21"
+     ],
+     "s": 0.00276,
+     "en": "AI21 Labs"
+    },
+    {
+     "c": "Suno",
+     "a": [
+      "суно",
+      "suno ai"
+     ],
+     "s": 0.00276,
+     "en": "Suno"
+    },
+    {
+     "c": "Tesla",
+     "a": [
+      "тесла"
+     ],
+     "s": 0.00276,
+     "en": "Tesla"
+    },
+    {
+     "c": "Black Forest Labs",
+     "a": [
+      "bfl",
+      "блэк форест лабс",
+      "flux",
+      "флюкс"
+     ],
+     "s": 0.00276,
+     "en": "Black Forest Labs"
+    },
+    {
+     "c": "Allen Institute for AI",
+     "a": [
+      "ai2",
+      "allen ai",
+      "олмо",
+      "olmo",
+      "allen institute"
+     ],
+     "s": 0.00276,
+     "en": "Allen Institute for AI"
+    },
+    {
+     "c": "EleutherAI",
+     "a": [
+      "элеутер",
+      "eleuther",
+      "элеутерай"
+     ],
+     "s": 0.00276,
+     "en": "EleutherAI"
+    },
+    {
+     "c": "Т-Банк",
+     "a": [
+      "тинькофф",
+      "tinkoff",
+      "t-bank"
+     ],
+     "s": 0.00276,
+     "en": "T-Bank"
+    },
+    {
+     "c": "Kuaishou",
+     "a": [
+      "куайшоу",
+      "kling",
+      "клинг",
+      "kling ai"
+     ],
+     "s": 0.00276,
+     "en": "Kuaishou"
+    },
+    {
+     "c": "Sakana AI",
+     "a": [
+      "sakana",
+      "сакана"
+     ],
+     "s": 0.00184,
+     "en": "Sakana AI"
+    },
+    {
+     "c": "Naver",
+     "a": [
+      "навер",
+      "hyperclova",
+      "naver hyperclova"
+     ],
+     "s": 0.00184,
+     "en": "Naver"
+    },
+    {
+     "c": "LG",
+     "a": [
+      "элджи",
+      "lg ai research",
+      "exaone",
+      "эксаон"
+     ],
+     "s": 0.00184,
+     "en": "LG"
+    },
+    {
+     "c": "Technology Innovation Institute",
+     "a": [
+      "tii",
+      "falcon",
+      "фалкон",
+      "tii abu dhabi",
+      "technologiy innovation institute",
+      "technologyy innovation institute"
+     ],
+     "s": 0.00184,
+     "en": "Technology Innovation Institute"
+    },
+    {
+     "c": "iFlytek",
+     "a": [
+      "айфлайтек",
+      "ifly tek",
+      "xunfei"
+     ],
+     "s": 0.00184,
+     "en": "iFlytek"
+    },
+    {
+     "c": "SenseTime",
+     "a": [
+      "сенстайм",
+      "sense time",
+      "sensenova"
+     ],
+     "s": 0.00184,
+     "en": "SenseTime"
+    },
+    {
+     "c": "01.AI",
+     "a": [
+      "01 ai",
+      "zero one ai",
+      "01 аи"
+     ],
+     "s": 0.00184,
+     "en": "01.AI"
+    },
+    {
+     "c": "Xiaomi",
+     "a": [
+      "сяоми",
+      "xiaomi mimo",
+      "mimo"
+     ],
+     "s": 0.00184,
+     "en": "Xiaomi"
+    },
+    {
+     "c": "Cerebras",
+     "a": [
+      "церебрас",
+      "cerebras systems"
+     ],
+     "s": 0.00184,
+     "en": "Cerebras"
+    },
+    {
+     "c": "Cohere",
+     "a": [
+      "кохир",
+      "кохер",
+      "коэр",
+      "коуэр",
+      "cohere ai"
+     ],
+     "s": 0.00138,
+     "en": "Cohere"
+    },
+    {
+     "c": "Luma AI",
+     "a": [
+      "luma",
+      "лума"
+     ],
+     "s": 0.00184,
+     "en": "Luma AI"
+    },
+    {
+     "c": "Pika",
+     "a": [
+      "пика",
+      "pika labs"
+     ],
+     "s": 0.00138,
+     "en": "Pika"
+    },
+    {
+     "c": "Lightricks",
+     "a": [
+      "лайтрикс",
+      "ltx",
+      "ltx video"
+     ],
+     "s": 0.00138,
+     "en": "Lightricks"
+    },
+    {
+     "c": "Nous Research",
+     "a": [
+      "nous",
+      "ноус"
+     ],
+     "s": 0.00138,
+     "en": "Nous Research"
+    },
+    {
+     "c": "MosaicML",
+     "a": [
+      "мозаик мл",
+      "mosaic",
+      "mosaic ml"
+     ],
+     "s": 0.00138,
+     "en": "MosaicML"
+    },
+    {
+     "c": "Reka AI",
+     "a": [
+      "reka",
+      "рэка"
+     ],
+     "s": 0.000918,
+     "en": "Reka AI"
+    },
+    {
+     "c": "Adept",
+     "a": [
+      "adept ai",
+      "адепт"
+     ],
+     "s": 0.000918,
+     "en": "Adept"
+    },
+    {
+     "c": "Liquid AI",
+     "a": [
+      "liquid",
+      "ликвид ай"
+     ],
+     "s": 0.000918,
+     "en": "Liquid AI"
+    },
+    {
+     "c": "Preferred Networks",
+     "a": [
+      "pfn",
+      "preferred"
+     ],
+     "s": 0.000918,
+     "en": "Preferred Networks"
+    },
+    {
+     "c": "Kakao",
+     "a": [
+      "какао",
+      "kakaobrain",
+      "kakao brain"
+     ],
+     "s": 0.000918,
+     "en": "Kakao"
+    },
+    {
+     "c": "StepFun",
+     "a": [
+      "step fun",
+      "степфан"
+     ],
+     "s": 0.000918,
+     "en": "StepFun"
+    },
+    {
+     "c": "Baichuan",
+     "a": [
+      "байчуань",
+      "baichuan ai",
+      "baichuan intelligence"
+     ],
+     "s": 0.000918,
+     "en": "Baichuan"
+    },
+    {
+     "c": "Poolside",
+     "a": [
+      "пулсайд",
+      "poolside ai"
+     ],
+     "s": 0.000735,
+     "en": "Poolside"
+    },
+    {
+     "c": "Zyphra",
+     "a": [
+      "зайфра"
+     ],
+     "s": 0.000735,
+     "en": "Zyphra"
+    },
+    {
+     "c": "Together AI",
+     "a": [
+      "together",
+      "тугезер"
+     ],
+     "s": 0.000918,
+     "en": "Together AI"
+    },
+    {
+     "c": "G42",
+     "a": [
+      "джи42",
+      "jais"
+     ],
+     "s": 0.000918,
+     "en": "G42"
+    },
+    {
+     "c": "Synthesia",
+     "a": [
+      "синтезия",
+      "синтезиа"
+     ],
+     "s": 0.000918,
+     "en": "Synthesia"
+    },
+    {
+     "c": "Arcee AI",
+     "a": [
+      "arcee",
+      "арси"
+     ],
+     "s": 0.000459,
+     "en": "Arcee AI"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "claude",
+    "gemini",
+    "llama",
+    "gpt",
+    "grok",
+    "copilot",
+    "sora",
+    "dall-e",
+    "ии",
+    "нейросеть",
+    "ai",
+    "neural network"
+   ],
+   "golden": {
+    "c": "Cohere",
+    "why": "его сооснователь и глава Эйдан Гомес, когда ему было 20 лет и он был стажёром Google Brain, оказался одним из восьми авторов статьи «Attention Is All You Need», с которой начались трансформеры"
+   },
+   "judgeHint": "Засчитывать компании и лаборатории, которые сами обучают большие модели ИИ (языковые, изображений, видео, звука, мультимодальные), в том числе подразделения крупных компаний (Google DeepMind считается как Google). Названия самих моделей и продуктов (ChatGPT, Claude, Gemini, Llama) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это продукт, а не компания",
+    "claude": "это модель, а не компания",
+    "gemini": "это модель, а не компания",
+    "llama": "это модель, а не компания",
+    "gpt": "это модель, а не компания",
+    "grok": "это модель, а не компания",
+    "copilot": "это продукт, а не компания",
+    "sora": "это модель, а не компания",
+    "dall-e": "это модель, а не компания",
+    "ии": "нужно назвать конкретную компанию",
+    "нейросеть": "нужно назвать конкретную компанию"
+   },
+   "en": {
+    "text": "Name a company that trains its own large AI models",
+    "note": "Its own foundation models, not only apps on top of others'",
+    "hint": "Count companies and labs that train large AI models themselves (language, image, video, audio, multimodal), including divisions of big companies (Google DeepMind counts as Google). Names of the models and products themselves (ChatGPT, Claude, Gemini, Llama) do not count. Russian and English names count the same.",
+    "golden": "its co-founder and CEO Aidan Gomez was a 20-year-old Google Brain intern when he became one of the eight authors of Attention Is All You Need, the paper that introduced transformers",
+    "rejectWhy": {
+     "chatgpt": "a product, not a company",
+     "claude": "a model, not a company",
+     "gemini": "a model, not a company",
+     "llama": "a model, not a company",
+     "gpt": "a model, not a company",
+     "grok": "a model, not a company",
+     "copilot": "a product, not a company",
+     "sora": "a model, not a company",
+     "dall-e": "a model, not a company",
+     "ai": "name a specific company",
+     "neural network": "name a specific company"
+    }
+   }
+  },
+  {
+   "id": "i6r3",
+   "text": "Назовите деталь компьютера",
+   "note": "Внутри корпуса или подключённую к нему",
+   "strip": [
+    "деталь",
+    "компьютера",
+    "комплектующая",
+    "комплектующие",
+    "компонент",
+    "устройство",
+    "part",
+    "component",
+    "computer",
+    "of a computer",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Процессор",
+     "a": [
+      "cpu",
+      "цпу",
+      "центральный процессор",
+      "проц",
+      "камень",
+      "central processing unit",
+      "processor",
+      "protsessor"
+     ],
+     "s": 0.178,
+     "en": "CPU"
+    },
+    {
+     "c": "Видеокарта",
+     "a": [
+      "gpu",
+      "гпу",
+      "графический процессор",
+      "видеоадаптер",
+      "графическая карта",
+      "video card",
+      "graphics card",
+      "videokarta"
+     ],
+     "s": 0.113,
+     "en": "GPU"
+    },
+    {
+     "c": "Оперативная память",
+     "a": [
+      "ram",
+      "рам",
+      "озу",
+      "оперативка",
+      "dram",
+      "планка памяти",
+      "ddr",
+      "memory stick",
+      "operativnaya pamyat",
+      "operativnaia pamiat"
+     ],
+     "s": 0.105,
+     "en": "RAM"
+    },
+    {
+     "c": "Материнская плата",
+     "a": [
+      "motherboard",
+      "мать",
+      "мамка",
+      "материнка",
+      "мейнборд",
+      "mainboard",
+      "materinskaya plata",
+      "materinskaia plata"
+     ],
+     "s": 0.097,
+     "en": "Motherboard"
+    },
+    {
+     "c": "Жёсткий диск",
+     "a": [
+      "hdd",
+      "хдд",
+      "винчестер",
+      "винт",
+      "hard drive",
+      "hard disk",
+      "hard disk drive",
+      "zhyostky disk",
+      "zhestky disk",
+      "zhyostkiy disk",
+      "zhyostkyy disk"
+     ],
+     "s": 0.0566,
+     "en": "Hard disk drive"
+    },
+    {
+     "c": "SSD",
+     "a": [
+      "ссд",
+      "твердотельный накопитель",
+      "твердотельный диск",
+      "solid state drive",
+      "nvme",
+      "м2",
+      "m2"
+     ],
+     "s": 0.0566,
+     "en": "SSD"
+    },
+    {
+     "c": "Блок питания",
+     "a": [
+      "psu",
+      "бп",
+      "power supply",
+      "пауэр саплай",
+      "blok pitaniya",
+      "blok pitaniia"
+     ],
+     "s": 0.0404,
+     "en": "Power supply"
+    },
+    {
+     "c": "Кулер",
+     "a": [
+      "cooler",
+      "вентилятор",
+      "fan",
+      "система охлаждения",
+      "охлаждение",
+      "cpu cooler",
+      "kuler"
+     ],
+     "s": 0.0323,
+     "en": "Cooler"
+    },
+    {
+     "c": "Корпус",
+     "a": [
+      "case",
+      "системный блок",
+      "tower",
+      "системник",
+      "pc case",
+      "korpus"
+     ],
+     "s": 0.0243,
+     "en": "Case"
+    },
+    {
+     "c": "Монитор",
+     "a": [
+      "дисплей",
+      "экран",
+      "display",
+      "monitor",
+      "screen"
+     ],
+     "s": 0.0243,
+     "en": "Monitor"
+    },
+    {
+     "c": "Клавиатура",
+     "a": [
+      "keyboard",
+      "клава",
+      "klaviatura"
+     ],
+     "s": 0.0243,
+     "en": "Keyboard"
+    },
+    {
+     "c": "Мышь",
+     "a": [
+      "мышка",
+      "mouse",
+      "компьютерная мышь",
+      "computer mouse",
+      "mysh"
+     ],
+     "s": 0.0243,
+     "en": "Mouse"
+    },
+    {
+     "c": "Звуковая карта",
+     "a": [
+      "sound card",
+      "саунд карта",
+      "звуковуха",
+      "аудиокарта",
+      "audio card",
+      "zvukovaya karta",
+      "zvukovaia karta"
+     ],
+     "s": 0.00808,
+     "en": "Sound card"
+    },
+    {
+     "c": "Сетевая карта",
+     "a": [
+      "network card",
+      "nic",
+      "сетевуха",
+      "сетевой адаптер",
+      "lan card",
+      "ethernet card",
+      "network adapter",
+      "setevaya karta",
+      "setevaia karta"
+     ],
+     "s": 0.00808,
+     "en": "Network card"
+    },
+    {
+     "c": "Дисковод",
+     "a": [
+      "cd rom",
+      "оптический привод",
+      "dvd привод",
+      "оптический дисковод",
+      "cd drive",
+      "optical drive",
+      "dvd drive",
+      "diskovod"
+     ],
+     "s": 0.00808,
+     "en": "Optical drive"
+    },
+    {
+     "c": "Колонки",
+     "a": [
+      "speakers",
+      "динамики",
+      "акустика",
+      "speaker",
+      "kolonki"
+     ],
+     "s": 0.00647,
+     "en": "Speakers"
+    },
+    {
+     "c": "Веб-камера",
+     "a": [
+      "webcam",
+      "вебка",
+      "камера",
+      "web camera",
+      "veb-kamera"
+     ],
+     "s": 0.00647,
+     "en": "Webcam"
+    },
+    {
+     "c": "Микрофон",
+     "a": [
+      "microphone",
+      "mic",
+      "mikrofon"
+     ],
+     "s": 0.00647,
+     "en": "Microphone"
+    },
+    {
+     "c": "Наушники",
+     "a": [
+      "headphones",
+      "headset",
+      "гарнитура",
+      "naushniki"
+     ],
+     "s": 0.00566,
+     "en": "Headphones"
+    },
+    {
+     "c": "Принтер",
+     "a": [
+      "printer"
+     ],
+     "s": 0.00566,
+     "en": "Printer"
+    },
+    {
+     "c": "Сканер",
+     "a": [
+      "scanner",
+      "skaner"
+     ],
+     "s": 0.00404,
+     "en": "Scanner"
+    },
+    {
+     "c": "Чипсет",
+     "a": [
+      "chipset",
+      "северный мост",
+      "южный мост",
+      "northbridge",
+      "southbridge"
+     ],
+     "s": 0.00485,
+     "en": "Chipset"
+    },
+    {
+     "c": "Термопаста",
+     "a": [
+      "thermal paste",
+      "термоинтерфейс",
+      "thermal compound",
+      "termopasta"
+     ],
+     "s": 0.00485,
+     "en": "Thermal paste"
+    },
+    {
+     "c": "Радиатор",
+     "a": [
+      "heatsink",
+      "heat sink",
+      "теплоотвод",
+      "radiator"
+     ],
+     "s": 0.00485,
+     "en": "Heatsink"
+    },
+    {
+     "c": "Разъём USB",
+     "a": [
+      "usb",
+      "юсб",
+      "usb порт",
+      "порт usb",
+      "usb port",
+      "razyom usb",
+      "razem usb"
+     ],
+     "s": 0.00485,
+     "en": "USB port"
+    },
+    {
+     "c": "Слот PCIe",
+     "a": [
+      "pci",
+      "pci express",
+      "pcie",
+      "слот pci",
+      "pci e",
+      "pcie slot",
+      "slot pcie"
+     ],
+     "s": 0.00404,
+     "en": "PCIe slot"
+    },
+    {
+     "c": "Кабель SATA",
+     "a": [
+      "sata",
+      "сата",
+      "sata cable",
+      "kabel sata"
+     ],
+     "s": 0.00323,
+     "en": "SATA cable"
+    },
+    {
+     "c": "Шлейф",
+     "a": [
+      "ribbon cable",
+      "ide кабель",
+      "ide",
+      "flat cable",
+      "ide cable",
+      "shleyf"
+     ],
+     "s": 0.00323,
+     "en": "Ribbon cable"
+    },
+    {
+     "c": "Кнопка питания",
+     "a": [
+      "power button",
+      "кнопка включения",
+      "кнопка power",
+      "knopka pitaniya",
+      "knopka pitaniia"
+     ],
+     "s": 0.00323,
+     "en": "Power button"
+    },
+    {
+     "c": "Джойстик",
+     "a": [
+      "joystick",
+      "геймпад",
+      "gamepad",
+      "dzhoystik"
+     ],
+     "s": 0.00323,
+     "en": "Joystick"
+    },
+    {
+     "c": "Тачпад",
+     "a": [
+      "touchpad",
+      "трекпад",
+      "сенсорная панель",
+      "trackpad",
+      "tachpad"
+     ],
+     "s": 0.00323,
+     "en": "Touchpad"
+    },
+    {
+     "c": "Батарея",
+     "a": [
+      "аккумулятор",
+      "battery",
+      "акб",
+      "batareya",
+      "batareia"
+     ],
+     "s": 0.00323,
+     "en": "Battery"
+    },
+    {
+     "c": "Кэш",
+     "a": [
+      "cache",
+      "кеш",
+      "кэш память",
+      "кеш память",
+      "cache memory",
+      "kesh"
+     ],
+     "s": 0.00243,
+     "en": "Cache"
+    },
+    {
+     "c": "Конденсатор",
+     "a": [
+      "capacitor",
+      "кондёр",
+      "kondensator"
+     ],
+     "s": 0.00243,
+     "en": "Capacitor"
+    },
+    {
+     "c": "Жидкостное охлаждение",
+     "a": [
+      "водянка",
+      "сво",
+      "liquid cooling",
+      "aio",
+      "water cooling",
+      "водяное охлаждение",
+      "zhidkostnoye okhlazhdeniye",
+      "zhidkostnoe ohlazhdenie"
+     ],
+     "s": 0.00243,
+     "en": "Liquid cooling"
+    },
+    {
+     "c": "Модем",
+     "a": [
+      "modem"
+     ],
+     "s": 0.00243,
+     "en": "Modem"
+    },
+    {
+     "c": "Роутер",
+     "a": [
+      "router",
+      "маршрутизатор"
+     ],
+     "s": 0.00243,
+     "en": "Router"
+    },
+    {
+     "c": "Wi-Fi адаптер",
+     "a": [
+      "wifi адаптер",
+      "wifi",
+      "вайфай",
+      "wifi card",
+      "wireless adapter",
+      "wi-fi adapter",
+      "wifi adapter"
+     ],
+     "s": 0.00243,
+     "en": "Wi-Fi adapter"
+    },
+    {
+     "c": "Картридер",
+     "a": [
+      "card reader",
+      "кардридер",
+      "kartrider"
+     ],
+     "s": 0.00243,
+     "en": "Card reader"
+    },
+    {
+     "c": "Трекбол",
+     "a": [
+      "trackball",
+      "trekbol"
+     ],
+     "s": 0.00162,
+     "en": "Trackball"
+    },
+    {
+     "c": "Графический планшет",
+     "a": [
+      "graphics tablet",
+      "wacom",
+      "вакомм",
+      "digitizer",
+      "grafichesky planshet",
+      "graficheskiy planshet",
+      "graficheskyy planshet"
+     ],
+     "s": 0.00162,
+     "en": "Graphics tablet"
+    },
+    {
+     "c": "Нейропроцессор",
+     "a": [
+      "npu",
+      "нпу",
+      "нейроускоритель",
+      "tpu",
+      "тпу",
+      "neyroprotsessor"
+     ],
+     "s": 0.00162,
+     "en": "NPU"
+    },
+    {
+     "c": "Батарейка CMOS",
+     "a": [
+      "cmos battery",
+      "cmos",
+      "батарейка на материнке",
+      "батарейка bios",
+      "cr2032",
+      "batareyka cmos"
+     ],
+     "s": 0.00162,
+     "en": "CMOS battery"
+    },
+    {
+     "c": "Джампер",
+     "a": [
+      "jumper",
+      "перемычка",
+      "jumper block",
+      "dzhamper"
+     ],
+     "s": 0.00202,
+     "en": "Jumper"
+    },
+    {
+     "c": "Порт HDMI",
+     "a": [
+      "hdmi",
+      "хдми",
+      "hdmi port",
+      "port hdmi"
+     ],
+     "s": 0.00162,
+     "en": "HDMI port"
+    },
+    {
+     "c": "Порт VGA",
+     "a": [
+      "vga",
+      "вга",
+      "vga port",
+      "port vga"
+     ],
+     "s": 0.00162,
+     "en": "VGA port"
+    },
+    {
+     "c": "Звуковой разъём",
+     "a": [
+      "audio jack",
+      "jack",
+      "джек",
+      "разъём 3.5",
+      "аудиовыход",
+      "zvukovoy razyom",
+      "zvukovoy razem"
+     ],
+     "s": 0.00162,
+     "en": "Audio jack"
+    },
+    {
+     "c": "Порт Ethernet",
+     "a": [
+      "ethernet",
+      "эзернет",
+      "lan port",
+      "rj45",
+      "rj 45",
+      "порт lan",
+      "ethernet port",
+      "port ethernet"
+     ],
+     "s": 0.00162,
+     "en": "Ethernet port"
+    },
+    {
+     "c": "Флоппи-дисковод",
+     "a": [
+      "floppy drive",
+      "флоппи",
+      "дисковод для дискет",
+      "floppy disk drive",
+      "floppi-diskovod"
+     ],
+     "s": 0.00243,
+     "en": "Floppy drive"
+    },
+    {
+     "c": "Сопроцессор",
+     "a": [
+      "coprocessor",
+      "математический сопроцессор",
+      "fpu",
+      "фпу",
+      "math coprocessor",
+      "soprotsessor"
+     ],
+     "s": 0.00121,
+     "en": "Math coprocessor"
+    },
+    {
+     "c": "Пищалка",
+     "a": [
+      "pc speaker",
+      "спикер",
+      "системный динамик",
+      "buzzer",
+      "system speaker",
+      "pishchalka",
+      "pischalka"
+     ],
+     "s": 0.00121,
+     "en": "PC speaker"
+    },
+    {
+     "c": "Слот ISA",
+     "a": [
+      "isa",
+      "иса",
+      "isa slot",
+      "slot isa"
+     ],
+     "s": 0.00097,
+     "en": "ISA slot"
+    },
+    {
+     "c": "Слот AGP",
+     "a": [
+      "агп",
+      "agp slot",
+      "agp",
+      "slot agp"
+     ],
+     "s": 0.00097,
+     "en": "AGP slot"
+    },
+    {
+     "c": "Блок VRM",
+     "a": [
+      "vrm",
+      "врм",
+      "питание процессора",
+      "фазы питания",
+      "voltage regulator module",
+      "blok vrm"
+     ],
+     "s": 0.00097,
+     "en": "VRM"
+    },
+    {
+     "c": "Тепловая трубка",
+     "a": [
+      "heat pipe",
+      "тепловые трубки",
+      "heatpipe",
+      "teplovaya trubka",
+      "teplovaia trubka"
+     ],
+     "s": 0.00097,
+     "en": "Heat pipe"
+    },
+    {
+     "c": "TPM",
+     "a": [
+      "tpm модуль",
+      "доверенный платформенный модуль",
+      "трм",
+      "tpm module"
+     ],
+     "s": 0.000808,
+     "en": "TPM"
+    },
+    {
+     "c": "Турбо-кнопка",
+     "a": [
+      "turbo button",
+      "кнопка турбо",
+      "турбо",
+      "turbo",
+      "turbo-knopka"
+     ],
+     "s": 0.00121,
+     "en": "Turbo button"
+    },
+    {
+     "c": "Сканер отпечатков",
+     "a": [
+      "fingerprint reader",
+      "сканер отпечатка пальца",
+      "fingerprint scanner",
+      "skaner otpechatkov"
+     ],
+     "s": 0.000808,
+     "en": "Fingerprint reader"
+    },
+    {
+     "c": "Райзер",
+     "a": [
+      "riser",
+      "riser card",
+      "райзер pcie",
+      "rayzer"
+     ],
+     "s": 0.000647,
+     "en": "Riser"
+    },
+    {
+     "c": "DIP-переключатель",
+     "a": [
+      "dip switch",
+      "dip switches",
+      "дип переключатель",
+      "dip-pereklyuchatel",
+      "dip-perekliuchatel"
+     ],
+     "s": 0.000485,
+     "en": "DIP switch"
+    },
+    {
+     "c": "Шина",
+     "a": [
+      "bus",
+      "системная шина",
+      "data bus",
+      "front side bus",
+      "fsb",
+      "system bus",
+      "shina"
+     ],
+     "s": 0.00162,
+     "en": "Bus"
+    },
+    {
+     "c": "Стилус",
+     "a": [
+      "stylus",
+      "stilus"
+     ],
+     "s": 0.00121,
+     "en": "Stylus"
+    },
+    {
+     "c": "Проектор",
+     "a": [
+      "projector",
+      "proyektor",
+      "proektor"
+     ],
+     "s": 0.00121,
+     "en": "Projector"
+    },
+    {
+     "c": "ИБП",
+     "a": [
+      "ups",
+      "упс",
+      "бесперебойник",
+      "источник бесперебойного питания",
+      "uninterruptible power supply",
+      "ibp"
+     ],
+     "s": 0.00121,
+     "en": "UPS"
+    },
+    {
+     "c": "Светодиодный индикатор",
+     "a": [
+      "drive led",
+      "hdd led",
+      "индикатор диска",
+      "led индикатор",
+      "светодиод",
+      "svetodiodny indikator",
+      "svetodiodniy indikator",
+      "svetodiodnyy indikator"
+     ],
+     "s": 0.000647,
+     "en": "Drive LED"
+    },
+    {
+     "c": "Теплораспределитель",
+     "a": [
+      "ihs",
+      "heat spreader",
+      "крышка процессора",
+      "teploraspredelitel"
+     ],
+     "s": 0.000647,
+     "en": "Heat spreader"
+    },
+    {
+     "c": "Разъём PS/2",
+     "a": [
+      "ps2",
+      "ps 2",
+      "пс2",
+      "ps/2 port",
+      "razyom ps/2",
+      "razem ps/2"
+     ],
+     "s": 0.000647,
+     "en": "PS/2 port"
+    },
+    {
+     "c": "Пылевой фильтр",
+     "a": [
+      "dust filter",
+      "фильтр от пыли",
+      "pylevoy filtr"
+     ],
+     "s": 0.000323,
+     "en": "Dust filter"
+    }
+   ],
+   "reject": [
+    "bios",
+    "uefi",
+    "windows",
+    "операционная система",
+    "драйвер",
+    "компьютер",
+    "ноутбук",
+    "диск",
+    "память",
+    "интернет",
+    "облако",
+    "operating system",
+    "driver",
+    "computer",
+    "laptop",
+    "disk",
+    "memory",
+    "internet",
+    "cloud"
+   ],
+   "golden": {
+    "c": "Турбо-кнопка",
+    "why": "на компьютерах 1990-х эта кнопка включала высокую тактовую частоту, а выключенная переводила машину на скорость, близкую к Intel 8086, чтобы старые игры не шли слишком быстро"
+   },
+   "judgeHint": "Засчитывать физические детали и устройства компьютера: внутри корпуса (процессор, плата, память), снаружи (монитор, мышь, принтер), разъёмы и кабели, а также исторические (дисковод для дискет, ISA-слот). Модели одной детали (Intel и AMD, DDR4 и DDR5) считаются одним ответом. Программы (BIOS, драйверы, Windows), компьютер целиком, облако и слишком общие слова «диск» и «память» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "bios": "это программа на плате, а не деталь",
+    "uefi": "это программа на плате, а не деталь",
+    "windows": "это программа, а не деталь",
+    "операционная система": "это программа, а не деталь",
+    "драйвер": "это программа, а не деталь",
+    "компьютер": "это сам компьютер, а не его деталь",
+    "ноутбук": "это целое устройство, а не деталь",
+    "диск": "нужен конкретный тип диска",
+    "память": "нужен конкретный вид памяти",
+    "интернет": "это сеть, а не деталь",
+    "облако": "это сервис, а не деталь"
+   },
+   "en": {
+    "text": "Name a part of a computer",
+    "note": "Inside the case or plugged into it",
+    "hint": "Count physical parts and devices of a computer: inside the case (processor, board, memory), outside (monitor, mouse, printer), ports and cables, and historical ones (floppy drive, ISA slot). Models of one part (Intel and AMD, DDR4 and DDR5) are one answer. Software (BIOS, drivers, Windows), the whole computer, the cloud and the too-general words disk and memory do not count. Russian and English names count the same.",
+    "golden": "on 1990s PCs this button toggled the fast clock speed, and switching it off dropped the machine to a speed close to the Intel 8086, so old games would not run too fast",
+    "rejectWhy": {
+     "bios": "firmware, not a physical part",
+     "uefi": "firmware, not a physical part",
+     "windows": "software, not a part",
+     "operating system": "software, not a part",
+     "driver": "software, not a part",
+     "computer": "the whole machine, not a part of it",
+     "laptop": "a whole device, not a part",
+     "disk": "a specific kind of drive is needed",
+     "memory": "a specific kind of memory is needed",
+     "internet": "a network, not a part",
+     "cloud": "a service, not a part"
+    }
+   }
+  },
+  {
+   "id": "i6r4",
+   "text": "Назовите человека, в честь которого назван статистический метод, закон или распределение",
+   "note": "Хватит фамилии, как Байес",
+   "strip": [
+    "человек",
+    "учёный",
+    "ученый",
+    "закон",
+    "распределение",
+    "тест",
+    "метод",
+    "критерий",
+    "person",
+    "scientist",
+    "law",
+    "distribution",
+    "test",
+    "method",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Байес",
+     "a": [
+      "bayes",
+      "thomas bayes",
+      "томас байес",
+      "байеса",
+      "теорема байеса",
+      "baes"
+     ],
+     "s": 0.199,
+     "en": "Bayes"
+    },
+    {
+     "c": "Гаусс",
+     "a": [
+      "gauss",
+      "карл гаусс",
+      "carl friedrich gauss",
+      "gaussian"
+     ],
+     "s": 0.141,
+     "en": "Gauss"
+    },
+    {
+     "c": "Пуассон",
+     "a": [
+      "poisson",
+      "симеон пуассон",
+      "simeon poisson",
+      "simeon denis poisson",
+      "puasson"
+     ],
+     "s": 0.083,
+     "en": "Poisson"
+    },
+    {
+     "c": "Фишер",
+     "a": [
+      "fisher",
+      "рональд фишер",
+      "ronald fisher",
+      "r a fisher"
+     ],
+     "s": 0.083,
+     "en": "Fisher"
+    },
+    {
+     "c": "Пирсон",
+     "a": [
+      "pearson",
+      "карл пирсон",
+      "karl pearson",
+      "pirson"
+     ],
+     "s": 0.0664,
+     "en": "Pearson"
+    },
+    {
+     "c": "Стьюдент",
+     "a": [
+      "student",
+      "госсет",
+      "gosset",
+      "william gosset",
+      "уильям госсет",
+      "william sealy gosset",
+      "styudent",
+      "stiudent"
+     ],
+     "s": 0.0415,
+     "en": "Student"
+    },
+    {
+     "c": "Колмогоров",
+     "a": [
+      "kolmogorov",
+      "андрей колмогоров",
+      "колмогоров смирнов",
+      "kolmogorov smirnov",
+      "andrey kolmogorov"
+     ],
+     "s": 0.0249,
+     "en": "Kolmogorov"
+    },
+    {
+     "c": "Спирмен",
+     "a": [
+      "spearman",
+      "чарльз спирмен",
+      "charles spearman",
+      "spirmen"
+     ],
+     "s": 0.0208,
+     "en": "Spearman"
+    },
+    {
+     "c": "Бернулли",
+     "a": [
+      "bernoulli",
+      "якоб бернулли",
+      "jacob bernoulli",
+      "bernulli"
+     ],
+     "s": 0.0208,
+     "en": "Bernoulli"
+    },
+    {
+     "c": "Лаплас",
+     "a": [
+      "laplace",
+      "пьер симон лаплас",
+      "pierre simon laplace",
+      "laplas"
+     ],
+     "s": 0.0166,
+     "en": "Laplace"
+    },
+    {
+     "c": "Марков",
+     "a": [
+      "markov",
+      "андрей марков",
+      "andrey markov",
+      "цепи маркова"
+     ],
+     "s": 0.0208,
+     "en": "Markov"
+    },
+    {
+     "c": "Уилкоксон",
+     "a": [
+      "wilcoxon",
+      "фрэнк уилкоксон",
+      "frank wilcoxon",
+      "uilkokson"
+     ],
+     "s": 0.00996,
+     "en": "Wilcoxon"
+    },
+    {
+     "c": "Манн",
+     "a": [
+      "mann",
+      "генри манн",
+      "henry mann"
+     ],
+     "s": 0.00664,
+     "en": "Mann"
+    },
+    {
+     "c": "Уитни",
+     "a": [
+      "whitney",
+      "дональд уитни",
+      "donald whitney",
+      "ransom whitney",
+      "uitni"
+     ],
+     "s": 0.00664,
+     "en": "Whitney"
+    },
+    {
+     "c": "Чебышёв",
+     "a": [
+      "chebyshev",
+      "чебышева",
+      "пафнутий чебышёв",
+      "pafnuty chebyshev",
+      "chebyshyov"
+     ],
+     "s": 0.0083,
+     "en": "Chebyshev"
+    },
+    {
+     "c": "Коши",
+     "a": [
+      "cauchy",
+      "огюстен коши",
+      "augustin cauchy",
+      "koshi"
+     ],
+     "s": 0.0083,
+     "en": "Cauchy"
+    },
+    {
+     "c": "Вейбулл",
+     "a": [
+      "weibull",
+      "валодди вейбулл",
+      "waloddi weibull",
+      "veybull"
+     ],
+     "s": 0.0083,
+     "en": "Weibull"
+    },
+    {
+     "c": "Тьюки",
+     "a": [
+      "tukey",
+      "джон тьюки",
+      "john tukey",
+      "tyuki",
+      "tiuki"
+     ],
+     "s": 0.00664,
+     "en": "Tukey"
+    },
+    {
+     "c": "Шапиро",
+     "a": [
+      "shapiro",
+      "сэмюэл шапиро",
+      "samuel shapiro"
+     ],
+     "s": 0.00498,
+     "en": "Shapiro"
+    },
+    {
+     "c": "Уилк",
+     "a": [
+      "wilk",
+      "мартин уилк",
+      "martin wilk",
+      "uilk"
+     ],
+     "s": 0.00332,
+     "en": "Wilk"
+    },
+    {
+     "c": "Бонферрони",
+     "a": [
+      "bonferroni",
+      "карло бонферрони",
+      "carlo bonferroni"
+     ],
+     "s": 0.00498,
+     "en": "Bonferroni"
+    },
+    {
+     "c": "Кокс",
+     "a": [
+      "cox",
+      "дэвид кокс",
+      "david cox",
+      "koks"
+     ],
+     "s": 0.00498,
+     "en": "Cox"
+    },
+    {
+     "c": "Каплан",
+     "a": [
+      "kaplan",
+      "эдвард каплан",
+      "edward kaplan"
+     ],
+     "s": 0.00249,
+     "en": "Kaplan"
+    },
+    {
+     "c": "Мейер",
+     "a": [
+      "meier",
+      "пол мейер",
+      "paul meier",
+      "meyer",
+      "meer"
+     ],
+     "s": 0.00249,
+     "en": "Meier"
+    },
+    {
+     "c": "Смирнов",
+     "a": [
+      "smirnov",
+      "николай смирнов",
+      "nikolai smirnov"
+     ],
+     "s": 0.00498,
+     "en": "Smirnov"
+    },
+    {
+     "c": "Дирихле",
+     "a": [
+      "dirichlet",
+      "густав дирихле",
+      "gustav dirichlet",
+      "dirikhle",
+      "dirihle"
+     ],
+     "s": 0.00498,
+     "en": "Dirichlet"
+    },
+    {
+     "c": "Кендалл",
+     "a": [
+      "kendall",
+      "морис кендалл",
+      "maurice kendall",
+      "тау кендалла"
+     ],
+     "s": 0.00415,
+     "en": "Kendall"
+    },
+    {
+     "c": "Махаланобис",
+     "a": [
+      "mahalanobis",
+      "прасанта махаланобис",
+      "prasanta mahalanobis",
+      "prasanta chandra mahalanobis",
+      "makhalanobis"
+     ],
+     "s": 0.00415,
+     "en": "Mahalanobis"
+    },
+    {
+     "c": "Парето",
+     "a": [
+      "pareto",
+      "вильфредо парето",
+      "vilfredo pareto"
+     ],
+     "s": 0.0083,
+     "en": "Pareto"
+    },
+    {
+     "c": "Зипф",
+     "a": [
+      "zipf",
+      "джордж зипф",
+      "george zipf"
+     ],
+     "s": 0.00498,
+     "en": "Zipf"
+    },
+    {
+     "c": "Бенфорд",
+     "a": [
+      "benford",
+      "фрэнк бенфорд",
+      "frank benford"
+     ],
+     "s": 0.00498,
+     "en": "Benford"
+    },
+    {
+     "c": "Джини",
+     "a": [
+      "gini",
+      "коррадо джини",
+      "corrado gini",
+      "dzhini"
+     ],
+     "s": 0.00664,
+     "en": "Gini"
+    },
+    {
+     "c": "Лоренц",
+     "a": [
+      "lorenz",
+      "макс лоренц",
+      "max lorenz",
+      "lorents"
+     ],
+     "s": 0.00249,
+     "en": "Lorenz"
+    },
+    {
+     "c": "Эрланг",
+     "a": [
+      "erlang",
+      "агнер эрланг",
+      "agner erlang",
+      "agner krarup erlang"
+     ],
+     "s": 0.00332,
+     "en": "Erlang"
+    },
+    {
+     "c": "Релей",
+     "a": [
+      "rayleigh",
+      "рэлей",
+      "лорд рэлей",
+      "lord rayleigh",
+      "reley"
+     ],
+     "s": 0.00332,
+     "en": "Rayleigh"
+    },
+    {
+     "c": "Гальтон",
+     "a": [
+      "galton",
+      "фрэнсис гальтон",
+      "francis galton"
+     ],
+     "s": 0.00415,
+     "en": "Galton"
+    },
+    {
+     "c": "Дарбин",
+     "a": [
+      "durbin",
+      "джеймс дарбин",
+      "james durbin",
+      "darbin"
+     ],
+     "s": 0.00249,
+     "en": "Durbin"
+    },
+    {
+     "c": "Уотсон",
+     "a": [
+      "watson",
+      "джефри уотсон",
+      "geoffrey watson",
+      "uotson"
+     ],
+     "s": 0.00249,
+     "en": "Watson"
+    },
+    {
+     "c": "Бокс",
+     "a": [
+      "box",
+      "джордж бокс",
+      "george box",
+      "boks"
+     ],
+     "s": 0.00332,
+     "en": "Box"
+    },
+    {
+     "c": "Дженкинс",
+     "a": [
+      "jenkins",
+      "гвилим дженкинс",
+      "gwilym jenkins",
+      "dzhenkins"
+     ],
+     "s": 0.00249,
+     "en": "Jenkins"
+    },
+    {
+     "c": "Холт",
+     "a": [
+      "holt",
+      "чарльз холт",
+      "charles holt",
+      "kholt"
+     ],
+     "s": 0.00166,
+     "en": "Holt"
+    },
+    {
+     "c": "Винтерс",
+     "a": [
+      "winters",
+      "питер винтерс",
+      "peter winters",
+      "vinters"
+     ],
+     "s": 0.00166,
+     "en": "Winters"
+    },
+    {
+     "c": "Калман",
+     "a": [
+      "kalman",
+      "рудольф калман",
+      "rudolf kalman"
+     ],
+     "s": 0.00498,
+     "en": "Kalman"
+    },
+    {
+     "c": "Вальд",
+     "a": [
+      "wald",
+      "абрахам вальд",
+      "abraham wald",
+      "vald"
+     ],
+     "s": 0.00332,
+     "en": "Wald"
+    },
+    {
+     "c": "Нейман",
+     "a": [
+      "neyman",
+      "ежи нейман",
+      "jerzy neyman"
+     ],
+     "s": 0.00498,
+     "en": "Neyman"
+    },
+    {
+     "c": "Хьюбер",
+     "a": [
+      "huber",
+      "питер хьюбер",
+      "peter huber",
+      "khyuber",
+      "hiuber"
+     ],
+     "s": 0.00249,
+     "en": "Huber"
+    },
+    {
+     "c": "Хотеллинг",
+     "a": [
+      "hotelling",
+      "гарольд хотеллинг",
+      "harold hotelling",
+      "khotelling"
+     ],
+     "s": 0.00332,
+     "en": "Hotelling"
+    },
+    {
+     "c": "Краскел",
+     "a": [
+      "kruskal",
+      "уильям краскел",
+      "william kruskal",
+      "kraskel"
+     ],
+     "s": 0.00332,
+     "en": "Kruskal"
+    },
+    {
+     "c": "Уоллис",
+     "a": [
+      "wallis",
+      "аллен уоллис",
+      "w allen wallis",
+      "allen wallis",
+      "uollis"
+     ],
+     "s": 0.00249,
+     "en": "Wallis"
+    },
+    {
+     "c": "Андерсон",
+     "a": [
+      "anderson",
+      "теодор андерсон",
+      "theodore anderson"
+     ],
+     "s": 0.00249,
+     "en": "Anderson"
+    },
+    {
+     "c": "Дарлинг",
+     "a": [
+      "darling",
+      "дональд дарлинг",
+      "donald darling"
+     ],
+     "s": 0.00166,
+     "en": "Darling"
+    },
+    {
+     "c": "Левен",
+     "a": [
+      "levene",
+      "говард левен",
+      "howard levene",
+      "leven"
+     ],
+     "s": 0.00249,
+     "en": "Levene"
+    },
+    {
+     "c": "Бартлетт",
+     "a": [
+      "bartlett",
+      "морис бартлетт",
+      "maurice bartlett"
+     ],
+     "s": 0.00249,
+     "en": "Bartlett"
+    },
+    {
+     "c": "Кук",
+     "a": [
+      "cook",
+      "деннис кук",
+      "dennis cook",
+      "kuk"
+     ],
+     "s": 0.00166,
+     "en": "Cook"
+    },
+    {
+     "c": "Брейш",
+     "a": [
+      "breusch",
+      "трев брейш",
+      "trevor breusch",
+      "breysh"
+     ],
+     "s": 0.00125,
+     "en": "Breusch"
+    },
+    {
+     "c": "Паган",
+     "a": [
+      "pagan",
+      "адриан паган",
+      "adrian pagan"
+     ],
+     "s": 0.00125,
+     "en": "Pagan"
+    },
+    {
+     "c": "Дикки",
+     "a": [
+      "dickey",
+      "дэвид дикки",
+      "david dickey",
+      "dikki"
+     ],
+     "s": 0.00166,
+     "en": "Dickey"
+    },
+    {
+     "c": "Фуллер",
+     "a": [
+      "fuller",
+      "уэйн фуллер",
+      "wayne fuller"
+     ],
+     "s": 0.00166,
+     "en": "Fuller"
+    },
+    {
+     "c": "Метрополис",
+     "a": [
+      "metropolis",
+      "николас метрополис",
+      "nicholas metropolis"
+     ],
+     "s": 0.00332,
+     "en": "Metropolis"
+    },
+    {
+     "c": "Гастингс",
+     "a": [
+      "hastings",
+      "кит гастингс",
+      "w k hastings",
+      "gastings"
+     ],
+     "s": 0.00249,
+     "en": "Hastings"
+    },
+    {
+     "c": "Гиббс",
+     "a": [
+      "gibbs",
+      "джозайя гиббс",
+      "josiah willard gibbs",
+      "willard gibbs"
+     ],
+     "s": 0.00332,
+     "en": "Gibbs"
+    },
+    {
+     "c": "Мак-Немар",
+     "a": [
+      "mcnemar",
+      "куинн макнемар",
+      "quinn mcnemar",
+      "макнемар",
+      "mak-nemar"
+     ],
+     "s": 0.00166,
+     "en": "McNemar"
+    },
+    {
+     "c": "Крамер",
+     "a": [
+      "cramer",
+      "харальд крамер",
+      "harald cramer",
+      "cramér",
+      "kramer"
+     ],
+     "s": 0.00332,
+     "en": "Cramér"
+    },
+    {
+     "c": "Фреше",
+     "a": [
+      "frechet",
+      "морис фреше",
+      "maurice frechet",
+      "fréchet",
+      "freshe"
+     ],
+     "s": 0.00166,
+     "en": "Fréchet"
+    },
+    {
+     "c": "Накагами",
+     "a": [
+      "nakagami",
+      "минору накагами",
+      "minoru nakagami"
+     ],
+     "s": 0.00125,
+     "en": "Nakagami"
+    },
+    {
+     "c": "Гомпертц",
+     "a": [
+      "gompertz",
+      "бенджамин гомпертц",
+      "benjamin gompertz",
+      "gompertts"
+     ],
+     "s": 0.00166,
+     "en": "Gompertz"
+    },
+    {
+     "c": "Вишарт",
+     "a": [
+      "wishart",
+      "джон вишарт",
+      "john wishart",
+      "vishart"
+     ],
+     "s": 0.00166,
+     "en": "Wishart"
+    },
+    {
+     "c": "Гумбель",
+     "a": [
+      "gumbel",
+      "эмиль гумбель",
+      "emil gumbel",
+      "emil julius gumbel",
+      "эмиль юлиус гумбель"
+     ],
+     "s": 0.00125,
+     "en": "Gumbel"
+    }
+   ],
+   "reject": [
+    "тьюринг",
+    "эйнштейн",
+    "ньютон",
+    "монте карло",
+    "хи квадрат",
+    "бутстрап",
+    "лассо",
+    "p-value",
+    "turing",
+    "einstein",
+    "newton",
+    "monte carlo",
+    "chi square",
+    "bootstrap",
+    "lasso"
+   ],
+   "golden": {
+    "c": "Гумбель",
+    "why": "Эмиль Гумбель писал о политических убийствах в Веймарской Германии, в 1933 году потерял работу в Гейдельберге и был лишён немецкого гражданства в первом списке; распределение для экстремальных значений названо в его честь"
+   },
+   "judgeHint": "Засчитывать людей, чьё имя дало название статистическому методу, тесту, закону, распределению, показателю или модели; достаточно фамилии (Байес, Пуассон). Если человек известен несколькими названиями, он считается одним ответом. Не засчитывать людей, известных не статистикой, места (Монте-Карло) и методы без имени человека (бутстрап, лассо). Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "тьюринг": "известен не статистическим методом",
+    "эйнштейн": "известен не статистическим методом",
+    "ньютон": "известен не статистическим методом",
+    "монте карло": "это место, а не человек",
+    "хи квадрат": "это название буквы и величины, а не человека",
+    "бутстрап": "это метод без человека в названии",
+    "лассо": "это метод без человека в названии",
+    "p-value": "это метод без человека в названии"
+   },
+   "en": {
+    "text": "Name a person a statistical method, law or distribution is named after",
+    "note": "Surname is enough, like Bayes",
+    "hint": "Count people whose name gave a statistical method, test, law, distribution, measure or model its name; a surname is enough (Bayes, Poisson). A person known for several names is one answer. People not known for statistics, places (Monte Carlo) and methods with no person's name (bootstrap, lasso) do not count. Russian and English names count the same.",
+    "golden": "Emil Gumbel wrote about political murders in Weimar Germany, lost his Heidelberg post in 1933 and was stripped of German citizenship in the first list; the distribution for extreme values is named after him",
+    "rejectWhy": {
+     "turing": "not known for a statistical method",
+     "einstein": "not known for a statistical method",
+     "newton": "not known for a statistical method",
+     "monte carlo": "a place, not a person",
+     "chi square": "a letter and a quantity, not a person",
+     "bootstrap": "a method with no person in its name",
+     "lasso": "a method with no person in its name",
+     "p value": "a method with no person in its name"
+    }
+   }
+  },
+  {
+   "id": "i6r5",
+   "text": "Назовите паттерн проектирования",
+   "note": "Как Одиночка (Singleton)",
+   "strip": [
+    "паттерн",
+    "шаблон",
+    "паттерн проектирования",
+    "шаблон проектирования",
+    "pattern",
+    "design pattern",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Одиночка",
+     "a": [
+      "singleton",
+      "синглтон",
+      "сингл тон",
+      "singleton pattern",
+      "odinochka"
+     ],
+     "s": 0.19,
+     "en": "Singleton"
+    },
+    {
+     "c": "Наблюдатель",
+     "a": [
+      "observer",
+      "обсервер",
+      "publish subscribe",
+      "pub sub",
+      "pubsub",
+      "издатель подписчик",
+      "подписчик",
+      "nablyudatel",
+      "nabliudatel"
+     ],
+     "s": 0.103,
+     "en": "Observer"
+    },
+    {
+     "c": "Фабричный метод",
+     "a": [
+      "factory method",
+      "фабрика",
+      "factory",
+      "фабричный",
+      "фабрика объектов",
+      "factory pattern",
+      "fabrichny metod",
+      "fabrichniy metod",
+      "fabrichnyy metod"
+     ],
+     "s": 0.0775,
+     "en": "Factory Method"
+    },
+    {
+     "c": "Стратегия",
+     "a": [
+      "strategy",
+      "стратегия поведения",
+      "strategiya",
+      "strategiia"
+     ],
+     "s": 0.0603,
+     "en": "Strategy"
+    },
+    {
+     "c": "MVC",
+     "a": [
+      "model view controller",
+      "модель вид контроллер",
+      "мвц",
+      "эмвиси"
+     ],
+     "s": 0.0689,
+     "en": "MVC"
+    },
+    {
+     "c": "Декоратор",
+     "a": [
+      "decorator",
+      "обёртка",
+      "wrapper",
+      "dekorator"
+     ],
+     "s": 0.0431,
+     "en": "Decorator"
+    },
+    {
+     "c": "Адаптер",
+     "a": [
+      "adapter"
+     ],
+     "s": 0.0345,
+     "en": "Adapter"
+    },
+    {
+     "c": "Строитель",
+     "a": [
+      "builder",
+      "билдер",
+      "builder pattern",
+      "stroitel"
+     ],
+     "s": 0.0345,
+     "en": "Builder"
+    },
+    {
+     "c": "Фасад",
+     "a": [
+      "facade",
+      "фасад паттерн",
+      "facade pattern",
+      "fasad"
+     ],
+     "s": 0.0258,
+     "en": "Facade"
+    },
+    {
+     "c": "Итератор",
+     "a": [
+      "iterator"
+     ],
+     "s": 0.0172,
+     "en": "Iterator"
+    },
+    {
+     "c": "Прототип",
+     "a": [
+      "prototype",
+      "prototype pattern",
+      "prototip"
+     ],
+     "s": 0.0172,
+     "en": "Prototype"
+    },
+    {
+     "c": "Заместитель",
+     "a": [
+      "proxy",
+      "прокси",
+      "proxy pattern",
+      "zamestitel"
+     ],
+     "s": 0.0172,
+     "en": "Proxy"
+    },
+    {
+     "c": "Команда",
+     "a": [
+      "command",
+      "команда паттерн",
+      "command pattern",
+      "komanda"
+     ],
+     "s": 0.0172,
+     "en": "Command"
+    },
+    {
+     "c": "Состояние",
+     "a": [
+      "state",
+      "стейт",
+      "state pattern",
+      "sostoyaniye",
+      "sostoianie"
+     ],
+     "s": 0.0129,
+     "en": "State"
+    },
+    {
+     "c": "Абстрактная фабрика",
+     "a": [
+      "abstract factory",
+      "abstraktnaya fabrika",
+      "abstraktnaia fabrika"
+     ],
+     "s": 0.0258,
+     "en": "Abstract Factory"
+    },
+    {
+     "c": "Шаблонный метод",
+     "a": [
+      "template method",
+      "темплейт метод",
+      "shablonny metod",
+      "shablonniy metod",
+      "shablonnyy metod"
+     ],
+     "s": 0.0129,
+     "en": "Template Method"
+    },
+    {
+     "c": "Цепочка обязанностей",
+     "a": [
+      "chain of responsibility",
+      "цепочка ответственности",
+      "chain",
+      "tsepochka obyazannostey",
+      "tsepochka obiazannostey"
+     ],
+     "s": 0.0103,
+     "en": "Chain of Responsibility"
+    },
+    {
+     "c": "Посредник",
+     "a": [
+      "mediator",
+      "медиатор",
+      "mediator pattern",
+      "posrednik"
+     ],
+     "s": 0.0103,
+     "en": "Mediator"
+    },
+    {
+     "c": "Компоновщик",
+     "a": [
+      "composite",
+      "композит",
+      "composite pattern",
+      "komponovshchik",
+      "komponovschik"
+     ],
+     "s": 0.0103,
+     "en": "Composite"
+    },
+    {
+     "c": "Мост",
+     "a": [
+      "bridge",
+      "бридж",
+      "bridge pattern",
+      "most"
+     ],
+     "s": 0.00862,
+     "en": "Bridge"
+    },
+    {
+     "c": "Посетитель",
+     "a": [
+      "visitor",
+      "визитор",
+      "visitor pattern",
+      "posetitel"
+     ],
+     "s": 0.00862,
+     "en": "Visitor"
+    },
+    {
+     "c": "Хранитель",
+     "a": [
+      "memento",
+      "мементо",
+      "снимок",
+      "khranitel",
+      "hranitel"
+     ],
+     "s": 0.00689,
+     "en": "Memento"
+    },
+    {
+     "c": "Интерпретатор",
+     "a": [
+      "interpreter",
+      "interpreter pattern",
+      "interpretator"
+     ],
+     "s": 0.00517,
+     "en": "Interpreter"
+    },
+    {
+     "c": "Внедрение зависимостей",
+     "a": [
+      "dependency injection",
+      "di",
+      "инъекция зависимостей",
+      "ди",
+      "vnedreniye zavisimostey",
+      "vnedrenie zavisimostey"
+     ],
+     "s": 0.0172,
+     "en": "Dependency Injection"
+    },
+    {
+     "c": "Репозиторий",
+     "a": [
+      "repository",
+      "репозиторий паттерн",
+      "repository pattern",
+      "repozitory",
+      "repozitoriy",
+      "repozitoryy"
+     ],
+     "s": 0.0129,
+     "en": "Repository"
+    },
+    {
+     "c": "MVVM",
+     "a": [
+      "model view viewmodel",
+      "мввм"
+     ],
+     "s": 0.00862,
+     "en": "MVVM"
+    },
+    {
+     "c": "MVP",
+     "a": [
+      "model view presenter",
+      "мвп"
+     ],
+     "s": 0.00689,
+     "en": "MVP"
+    },
+    {
+     "c": "Пул объектов",
+     "a": [
+      "object pool",
+      "объектный пул",
+      "pool",
+      "pul obyektov",
+      "pul obektov"
+     ],
+     "s": 0.00345,
+     "en": "Object Pool"
+    },
+    {
+     "c": "Нулевой объект",
+     "a": [
+      "null object",
+      "null object pattern",
+      "nulevoy obyekt",
+      "nulevoy obekt"
+     ],
+     "s": 0.00345,
+     "en": "Null Object"
+    },
+    {
+     "c": "Unit of Work",
+     "a": [
+      "единица работы",
+      "юнит оф ворк",
+      "uow"
+     ],
+     "s": 0.00258,
+     "en": "Unit of Work"
+    },
+    {
+     "c": "Service Locator",
+     "a": [
+      "сервис локатор",
+      "локатор служб"
+     ],
+     "s": 0.00258,
+     "en": "Service Locator"
+    },
+    {
+     "c": "Active Record",
+     "a": [
+      "актив рекорд",
+      "активная запись"
+     ],
+     "s": 0.00345,
+     "en": "Active Record"
+    },
+    {
+     "c": "Data Mapper",
+     "a": [
+      "датамаппер",
+      "дата маппер",
+      "datamapper"
+     ],
+     "s": 0.00258,
+     "en": "Data Mapper"
+    },
+    {
+     "c": "Спецификация",
+     "a": [
+      "specification",
+      "specification pattern",
+      "spetsifikatsiya",
+      "spetsifikatsiia"
+     ],
+     "s": 0.00258,
+     "en": "Specification"
+    },
+    {
+     "c": "CQRS",
+     "a": [
+      "сикьюарэс",
+      "command query responsibility segregation"
+     ],
+     "s": 0.00258,
+     "en": "CQRS"
+    },
+    {
+     "c": "Event Sourcing",
+     "a": [
+      "ивент сорсинг",
+      "источник событий",
+      "событийный сорсинг"
+     ],
+     "s": 0.00172,
+     "en": "Event Sourcing"
+    },
+    {
+     "c": "Circuit Breaker",
+     "a": [
+      "предохранитель",
+      "автоматический выключатель"
+     ],
+     "s": 0.00258,
+     "en": "Circuit Breaker"
+    },
+    {
+     "c": "Saga",
+     "a": [
+      "сага",
+      "saga pattern"
+     ],
+     "s": 0.00172,
+     "en": "Saga"
+    },
+    {
+     "c": "Ленивая загрузка",
+     "a": [
+      "lazy loading",
+      "lazy initialization",
+      "ленивая инициализация",
+      "lazy load",
+      "lenivaya zagruzka",
+      "lenivaia zagruzka"
+     ],
+     "s": 0.00258,
+     "en": "Lazy Loading"
+    },
+    {
+     "c": "Приспособленец",
+     "a": [
+      "flyweight",
+      "легковес",
+      "флайвейт",
+      "легковесный",
+      "flyweight pattern",
+      "prisposoblenets"
+     ],
+     "s": 0.00129,
+     "en": "Flyweight"
+    },
+    {
+     "c": "Пул потоков",
+     "a": [
+      "thread pool",
+      "тредпул",
+      "threadpool",
+      "pul potokov"
+     ],
+     "s": 0.00172,
+     "en": "Thread Pool"
+    },
+    {
+     "c": "Double-Checked Locking",
+     "a": [
+      "двойная проверка блокировки",
+      "dcl"
+     ],
+     "s": 0.000862,
+     "en": "Double-Checked Locking"
+    },
+    {
+     "c": "Monostate",
+     "a": [
+      "моностейт"
+     ],
+     "s": 0.000689,
+     "en": "Monostate"
+    },
+    {
+     "c": "Extension Object",
+     "a": [
+      "объект расширения"
+     ],
+     "s": 0.000431,
+     "en": "Extension Object"
+    },
+    {
+     "c": "Front Controller",
+     "a": [
+      "фронт контроллер",
+      "единая точка входа"
+     ],
+     "s": 0.00172,
+     "en": "Front Controller"
+    },
+    {
+     "c": "Page Object",
+     "a": [
+      "пейдж обджект",
+      "page object model",
+      "pom"
+     ],
+     "s": 0.00172,
+     "en": "Page Object"
+    },
+    {
+     "c": "Реестр",
+     "a": [
+      "registry",
+      "реджистри",
+      "reyestr",
+      "reestr"
+     ],
+     "s": 0.00129,
+     "en": "Registry"
+    },
+    {
+     "c": "Multiton",
+     "a": [
+      "мультитон"
+     ],
+     "s": 0.000689,
+     "en": "Multiton"
+    },
+    {
+     "c": "Marker Interface",
+     "a": [
+      "маркерный интерфейс",
+      "интерфейс маркер",
+      "tag interface"
+     ],
+     "s": 0.000862,
+     "en": "Marker Interface"
+    },
+    {
+     "c": "Data Transfer Object",
+     "a": [
+      "dto",
+      "дто",
+      "объект передачи данных"
+     ],
+     "s": 0.00345,
+     "en": "Data Transfer Object"
+    },
+    {
+     "c": "Value Object",
+     "a": [
+      "объект значение",
+      "value object pattern"
+     ],
+     "s": 0.00172,
+     "en": "Value Object"
+    },
+    {
+     "c": "Производитель-потребитель",
+     "a": [
+      "producer consumer",
+      "продюсер консьюмер",
+      "proizvoditel-potrebitel"
+     ],
+     "s": 0.00258,
+     "en": "Producer-Consumer"
+    },
+    {
+     "c": "Reactor",
+     "a": [
+      "реактор",
+      "reactor pattern"
+     ],
+     "s": 0.00129,
+     "en": "Reactor"
+    },
+    {
+     "c": "Proactor",
+     "a": [
+      "проактор"
+     ],
+     "s": 0.000431,
+     "en": "Proactor"
+    },
+    {
+     "c": "Interceptor",
+     "a": [
+      "перехватчик",
+      "интерсептор"
+     ],
+     "s": 0.00129,
+     "en": "Interceptor"
+    },
+    {
+     "c": "Strangler Fig",
+     "a": [
+      "душащая смоковница",
+      "strangler"
+     ],
+     "s": 0.000689,
+     "en": "Strangler Fig"
+    },
+    {
+     "c": "Sidecar",
+     "a": [
+      "сайдкар",
+      "коляска"
+     ],
+     "s": 0.000689,
+     "en": "Sidecar"
+    },
+    {
+     "c": "Bulkhead",
+     "a": [
+      "переборка",
+      "балкхед",
+      "bulhead"
+     ],
+     "s": 0.000517,
+     "en": "Bulkhead"
+    },
+    {
+     "c": "Pipes and Filters",
+     "a": [
+      "трубы и фильтры",
+      "конвейер",
+      "pipeline"
+     ],
+     "s": 0.00258,
+     "en": "Pipes and Filters"
+    },
+    {
+     "c": "Hexagonal Architecture",
+     "a": [
+      "гексагональная архитектура",
+      "ports and adapters",
+      "порты и адаптеры"
+     ],
+     "s": 0.00258,
+     "en": "Hexagonal Architecture"
+    },
+    {
+     "c": "Blackboard",
+     "a": [
+      "доска объявлений",
+      "блэкборд"
+     ],
+     "s": 0.000689,
+     "en": "Blackboard"
+    },
+    {
+     "c": "Microkernel",
+     "a": [
+      "микроядро",
+      "микрокернел"
+     ],
+     "s": 0.000689,
+     "en": "Microkernel"
+    },
+    {
+     "c": "Retry",
+     "a": [
+      "повтор",
+      "ретрай",
+      "повторная попытка",
+      "retriy",
+      "retryy"
+     ],
+     "s": 0.00129,
+     "en": "Retry"
+    },
+    {
+     "c": "Delegation",
+     "a": [
+      "делегирование"
+     ],
+     "s": 0.00129,
+     "en": "Delegation"
+    },
+    {
+     "c": "Transactional Outbox",
+     "a": [
+      "outbox",
+      "аутбокс"
+     ],
+     "s": 0.000431,
+     "en": "Transactional Outbox"
+    },
+    {
+     "c": "Leader Election",
+     "a": [
+      "выбор лидера"
+     ],
+     "s": 0.000431,
+     "en": "Leader Election"
+    }
+   ],
+   "reject": [
+    "solid",
+    "dry",
+    "kiss",
+    "ооп",
+    "микросервисы",
+    "паттерн",
+    "наследование",
+    "полиморфизм",
+    "oop",
+    "microservices",
+    "pattern",
+    "inheritance",
+    "polymorphism"
+   ],
+   "golden": {
+    "c": "Приспособленец",
+    "why": "термин и идею в 1990 году впервые подробно описали Пол Колдер и Марк Линтон, когда делали редактор документов с экранным видом, совпадающим с печатью, и им нужно было экономно хранить данные о символах"
+   },
+   "judgeHint": "Засчитывать паттерны проектирования: порождающие, структурные и поведенческие из книги «банды четырёх» (Singleton, Observer, Factory), а также известные архитектурные и корпоративные паттерны (MVC, Repository, CQRS, Circuit Breaker). Фабрика без уточнения считается Фабричным методом. Принципы (SOLID, DRY, KISS), парадигмы (ООП) и механизмы языков (наследование) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "solid": "это набор принципов, а не один паттерн",
+    "dry": "это принцип, а не паттерн",
+    "kiss": "это принцип, а не паттерн",
+    "ооп": "это парадигма, а не паттерн",
+    "микросервисы": "это архитектурный стиль, а не паттерн проектирования",
+    "паттерн": "нужно назвать конкретный паттерн",
+    "наследование": "это механизм языка, а не паттерн",
+    "полиморфизм": "это механизм языка, а не паттерн"
+   },
+   "en": {
+    "text": "Name a software design pattern",
+    "note": "Like Singleton",
+    "hint": "Count design patterns: creational, structural and behavioural ones from the Gang of Four book (Singleton, Observer, Factory), as well as well-known architectural and enterprise patterns (MVC, Repository, CQRS, Circuit Breaker). Factory without detail counts as Factory Method. Principles (SOLID, DRY, KISS), paradigms (OOP) and language mechanisms (inheritance) do not count. Russian and English names count the same.",
+    "golden": "the idea was coined and first explored in depth in 1990 by Paul Calder and Mark Linton, who needed to store glyph data efficiently in a WYSIWYG document editor",
+    "rejectWhy": {
+     "solid": "a set of principles, not one pattern",
+     "dry": "a principle, not a pattern",
+     "kiss": "a principle, not a pattern",
+     "oop": "a paradigm, not a pattern",
+     "microservices": "an architectural style, not a design pattern",
+     "pattern": "name a specific pattern",
+     "inheritance": "a language mechanism, not a pattern",
+     "polymorphism": "a language mechanism, not a pattern"
+    }
+   }
+  },
+  {
+   "id": "i6r6",
+   "text": "Назовите закон или принцип из мира IT, названный в честь человека",
+   "note": "Как закон Мура",
+   "strip": [
+    "закон",
+    "принцип",
+    "правило",
+    "теорема",
+    "law",
+    "principle",
+    "rule",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Закон Мура",
+     "a": [
+      "moore",
+      "moores law",
+      "мур",
+      "мура",
+      "гордон мур",
+      "gordon moore",
+      "zakon mura"
+     ],
+     "s": 0.28,
+     "en": "Moore's law"
+    },
+    {
+     "c": "Закон Амдала",
+     "a": [
+      "amdahl",
+      "amdahls law",
+      "амдал",
+      "амдала",
+      "джин амдал",
+      "zakon amdala"
+     ],
+     "s": 0.08,
+     "en": "Amdahl's law"
+    },
+    {
+     "c": "Закон Конвея",
+     "a": [
+      "conway",
+      "conways law",
+      "конвей",
+      "конвея",
+      "мелвин конвей",
+      "zakon konveya",
+      "zakon konveia"
+     ],
+     "s": 0.07,
+     "en": "Conway's law"
+    },
+    {
+     "c": "Закон Брукса",
+     "a": [
+      "brooks",
+      "brooks law",
+      "brooks's law",
+      "брукс",
+      "брукса",
+      "фред брукс",
+      "zakon bruksa"
+     ],
+     "s": 0.06,
+     "en": "Brooks's law"
+    },
+    {
+     "c": "Закон Меткалфа",
+     "a": [
+      "metcalfe",
+      "metcalfes law",
+      "меткалф",
+      "меткалфа",
+      "роберт меткалф",
+      "zakon metkalfa"
+     ],
+     "s": 0.06,
+     "en": "Metcalfe's law"
+    },
+    {
+     "c": "Закон Годвина",
+     "a": [
+      "godwin",
+      "godwins law",
+      "годвин",
+      "годвина",
+      "zakon godvina"
+     ],
+     "s": 0.04,
+     "en": "Godwin's law"
+    },
+    {
+     "c": "Закон Вирта",
+     "a": [
+      "wirth",
+      "wirths law",
+      "вирт",
+      "вирта",
+      "никлаус вирт",
+      "zakon virta"
+     ],
+     "s": 0.02,
+     "en": "Wirth's law"
+    },
+    {
+     "c": "Закон Гудхарта",
+     "a": [
+      "goodhart",
+      "goodharts law",
+      "гудхарт",
+      "гудхарта",
+      "zakon gudkharta",
+      "zakon gudharta"
+     ],
+     "s": 0.025,
+     "en": "Goodhart's law"
+    },
+    {
+     "c": "Закон Линуса",
+     "a": [
+      "linus",
+      "linus's law",
+      "linus law",
+      "линус",
+      "линуса",
+      "zakon linusa"
+     ],
+     "s": 0.015,
+     "en": "Linus's law"
+    },
+    {
+     "c": "Принцип Керкгоффса",
+     "a": [
+      "kerckhoffs",
+      "kerckhoffs principle",
+      "kerckhoffs's principle",
+      "керкгоффс",
+      "керкгоффса",
+      "керкхофф",
+      "printsip kerkgoffsa",
+      "kerchoffs's principle"
+     ],
+     "s": 0.015,
+     "en": "Kerckhoffs's principle"
+    },
+    {
+     "c": "Закон Хофштадтера",
+     "a": [
+      "hofstadter",
+      "hofstadter's law",
+      "хофштадтер",
+      "хофштадтера",
+      "zakon khofshtadtera",
+      "zakon hofshtadtera"
+     ],
+     "s": 0.015,
+     "en": "Hofstadter's law"
+    },
+    {
+     "c": "Закон Постела",
+     "a": [
+      "postel",
+      "postel's law",
+      "постел",
+      "постела",
+      "принцип устойчивости",
+      "robustness principle",
+      "zakon postela"
+     ],
+     "s": 0.012,
+     "en": "Postel's law"
+    },
+    {
+     "c": "Закон Галла",
+     "a": [
+      "gall",
+      "gall's law",
+      "галл",
+      "галла",
+      "zakon galla"
+     ],
+     "s": 0.008,
+     "en": "Gall's law"
+    },
+    {
+     "c": "Закон Хайрама",
+     "a": [
+      "hyrum",
+      "hyrum's law",
+      "хайрам",
+      "хайрама",
+      "zakon khayrama",
+      "zakon hayrama"
+     ],
+     "s": 0.008,
+     "en": "Hyrum's law"
+    },
+    {
+     "c": "Принцип подстановки Лисков",
+     "a": [
+      "liskov",
+      "liskov substitution",
+      "liskov substitution principle",
+      "лисков",
+      "барбара лисков",
+      "lsp",
+      "printsip podstanovki liskov"
+     ],
+     "s": 0.02,
+     "en": "Liskov substitution principle"
+    },
+    {
+     "c": "Закон Кернигана",
+     "a": [
+      "kernighan",
+      "kernighan's law",
+      "керниган",
+      "кернигана",
+      "брайан керниган",
+      "zakon kernigana"
+     ],
+     "s": 0.008,
+     "en": "Kernighan's law"
+    },
+    {
+     "c": "Закон Кнута",
+     "a": [
+      "knuth",
+      "knuth's law",
+      "кнут",
+      "кнута",
+      "дональд кнут",
+      "premature optimization",
+      "zakon knuta"
+     ],
+     "s": 0.015,
+     "en": "Knuth's law"
+    },
+    {
+     "c": "Закон Гроша",
+     "a": [
+      "grosch",
+      "grosch's law",
+      "грош",
+      "гроша",
+      "zakon grosha"
+     ],
+     "s": 0.003,
+     "en": "Grosch's law"
+    },
+    {
+     "c": "Закон Белла",
+     "a": [
+      "bell",
+      "bell's law",
+      "белл",
+      "белла",
+      "гордон белл",
+      "zakon bella"
+     ],
+     "s": 0.004,
+     "en": "Bell's law"
+    },
+    {
+     "c": "Закон Рока",
+     "a": [
+      "rock",
+      "rock's law",
+      "артур рок",
+      "zakon roka"
+     ],
+     "s": 0.003,
+     "en": "Rock's law"
+    },
+    {
+     "c": "Закон Деннарда",
+     "a": [
+      "dennard",
+      "dennard scaling",
+      "dennard's law",
+      "деннард",
+      "деннарда",
+      "роберт деннард",
+      "zakon dennarda"
+     ],
+     "s": 0.006,
+     "en": "Dennard scaling"
+    },
+    {
+     "c": "Закон Густафсона",
+     "a": [
+      "gustafson",
+      "gustafson's law",
+      "густафсон",
+      "густафсона",
+      "zakon gustafsona"
+     ],
+     "s": 0.006,
+     "en": "Gustafson's law"
+    },
+    {
+     "c": "Закон Литтла",
+     "a": [
+      "little",
+      "little's law",
+      "литтл",
+      "литтла",
+      "zakon littla"
+     ],
+     "s": 0.004,
+     "en": "Little's law"
+    },
+    {
+     "c": "Закон Куми",
+     "a": [
+      "koomey",
+      "koomey's law",
+      "кумми",
+      "куми",
+      "джонатан куми",
+      "zakon kumi"
+     ],
+     "s": 0.003,
+     "en": "Koomey's law"
+    },
+    {
+     "c": "Закон Крайдера",
+     "a": [
+      "kryder",
+      "kryder's law",
+      "крайдер",
+      "крайдера",
+      "марк крайдер",
+      "zakon kraydera"
+     ],
+     "s": 0.003,
+     "en": "Kryder's law"
+    },
+    {
+     "c": "Закон Рида",
+     "a": [
+      "reed",
+      "reed's law",
+      "рид",
+      "рида",
+      "дэвид рид",
+      "zakon rida"
+     ],
+     "s": 0.003,
+     "en": "Reed's law"
+    },
+    {
+     "c": "Закон Сарнова",
+     "a": [
+      "sarnoff",
+      "sarnoff's law",
+      "сарнов",
+      "сарнова",
+      "zakon sarnova"
+     ],
+     "s": 0.002,
+     "en": "Sarnoff's law"
+    },
+    {
+     "c": "Закон Фиттса",
+     "a": [
+      "fitts",
+      "fitts's law",
+      "fitts law",
+      "фиттс",
+      "фиттса",
+      "пол фиттс",
+      "zakon fittsa"
+     ],
+     "s": 0.006,
+     "en": "Fitts's law"
+    },
+    {
+     "c": "Закон Хика",
+     "a": [
+      "hick",
+      "hick's law",
+      "хик",
+      "хика",
+      "hick hyman law",
+      "закон хика хаймана",
+      "zakon khika",
+      "zakon hika"
+     ],
+     "s": 0.006,
+     "en": "Hick's law"
+    },
+    {
+     "c": "Закон Миллера",
+     "a": [
+      "miller",
+      "miller's law",
+      "миллер",
+      "миллера",
+      "магическое число семь",
+      "zakon millera"
+     ],
+     "s": 0.006,
+     "en": "Miller's law"
+    },
+    {
+     "c": "Закон Теслера",
+     "a": [
+      "tesler",
+      "tesler's law",
+      "теслер",
+      "теслера",
+      "ларри теслер",
+      "conservation of complexity",
+      "zakon teslera"
+     ],
+     "s": 0.003,
+     "en": "Tesler's law"
+    },
+    {
+     "c": "Закон Якоба",
+     "a": [
+      "jakob",
+      "jakob's law",
+      "якоб нильсен",
+      "jakob nielsen",
+      "zakon yakoba",
+      "zakon iakoba"
+     ],
+     "s": 0.003,
+     "en": "Jakob's law"
+    },
+    {
+     "c": "Закон Нильсена",
+     "a": [
+      "nielsen",
+      "nielsen's law",
+      "нильсен",
+      "нильсена",
+      "zakon nilsena"
+     ],
+     "s": 0.003,
+     "en": "Nielsen's law"
+    },
+    {
+     "c": "Закон Шнайера",
+     "a": [
+      "schneier",
+      "schneier's law",
+      "шнайер",
+      "шнайера",
+      "брюс шнайер",
+      "zakon shnayera",
+      "zakon shnaera"
+     ],
+     "s": 0.002,
+     "en": "Schneier's law"
+    },
+    {
+     "c": "Закон Этвуда",
+     "a": [
+      "atwood",
+      "atwood's law",
+      "этвуд",
+      "этвуда",
+      "джефф этвуд",
+      "zakon etvuda"
+     ],
+     "s": 0.004,
+     "en": "Atwood's law"
+    },
+    {
+     "c": "Закон Поу",
+     "a": [
+      "poe",
+      "poe's law",
+      "закон эдгара по",
+      "zakon pou"
+     ],
+     "s": 0.002,
+     "en": "Poe's law"
+    },
+    {
+     "c": "Десятое правило Гринспена",
+     "a": [
+      "greenspun",
+      "greenspun's tenth rule",
+      "гринспен",
+      "гринспена",
+      "правило гринспена",
+      "desyatoye pravilo grinspena",
+      "desiatoe pravilo grinspena"
+     ],
+     "s": 0.002,
+     "en": "Greenspun's tenth rule"
+    },
+    {
+     "c": "Законы Лемана",
+     "a": [
+      "lehman",
+      "lehman's laws",
+      "леман",
+      "лемана",
+      "закон лемана",
+      "zakony lemana",
+      "zakoniy lemana",
+      "zakonyy lemana"
+     ],
+     "s": 0.002,
+     "en": "Lehman's laws"
+    },
+    {
+     "c": "Закон Завински",
+     "a": [
+      "zawinski",
+      "zawinski's law",
+      "завински",
+      "цавински",
+      "джейми завински",
+      "zakon zavinski"
+     ],
+     "s": 0.002,
+     "en": "Zawinski's law"
+    },
+    {
+     "c": "Закон Гейтса",
+     "a": [
+      "gates",
+      "gates's law",
+      "gates law",
+      "гейтс",
+      "гейтса",
+      "zakon geytsa"
+     ],
+     "s": 0.003,
+     "en": "Gates's law"
+    },
+    {
+     "c": "Закон Джоя",
+     "a": [
+      "joy",
+      "joy's law",
+      "джой",
+      "джоя",
+      "билл джой",
+      "zakon dzhoya",
+      "zakon dzhoia"
+     ],
+     "s": 0.002,
+     "en": "Joy's law"
+    },
+    {
+     "c": "Закон Каннингема",
+     "a": [
+      "cunningham",
+      "cunningham's law",
+      "каннингем",
+      "каннингема",
+      "уорд каннингем",
+      "правило каннингема",
+      "zakon kanningema"
+     ],
+     "s": 0.0008,
+     "en": "Cunningham's law"
+    },
+    {
+     "c": "Закон Вадлера",
+     "a": [
+      "wadler",
+      "wadler's law",
+      "вадлер",
+      "вадлера",
+      "филип вадлер",
+      "zakon vadlera"
+     ],
+     "s": 0.0008,
+     "en": "Wadler's law"
+    },
+    {
+     "c": "Принцип Парнаса",
+     "a": [
+      "parnas",
+      "parnas's principle",
+      "parnas principle",
+      "парнас",
+      "дэвид парнас",
+      "information hiding",
+      "printsip parnasa"
+     ],
+     "s": 0.0015,
+     "en": "Parnas's principle"
+    },
+    {
+     "c": "Закон Эшби",
+     "a": [
+      "ashby",
+      "ashby's law",
+      "эшби",
+      "requisite variety",
+      "zakon eshbi"
+     ],
+     "s": 0.0005,
+     "en": "Ashby's law"
+    },
+    {
+     "c": "Теорема Шеннона",
+     "a": [
+      "shannon",
+      "shannon's law",
+      "шеннон",
+      "шеннона",
+      "клод шеннон",
+      "shannon limit",
+      "предел шеннона",
+      "shannon's limit",
+      "teorema shennona"
+     ],
+     "s": 0.004,
+     "en": "Shannon's limit"
+    },
+    {
+     "c": "Тезис Чёрча-Тьюринга",
+     "a": [
+      "church",
+      "church's thesis",
+      "church turing thesis",
+      "тезис чёрча",
+      "church turing",
+      "tezis chyorcha-tyuringa",
+      "tezis chercha-tiuringa"
+     ],
+     "s": 0.003,
+     "en": "Church-Turing thesis"
+    },
+    {
+     "c": "Закон Гилдера",
+     "a": [
+      "gilder",
+      "gilder's law",
+      "гилдер",
+      "гилдера",
+      "джордж гилдер",
+      "zakon gildera"
+     ],
+     "s": 0.0015,
+     "en": "Gilder's law"
+    },
+    {
+     "c": "Закон Пейджа",
+     "a": [
+      "page",
+      "page's law",
+      "ларри пейдж",
+      "larry page",
+      "zakon peydzha"
+     ],
+     "s": 0.0015,
+     "en": "Page's law"
+    },
+    {
+     "c": "Закон Амары",
+     "a": [
+      "amara",
+      "amara's law",
+      "амара",
+      "рой амара",
+      "zakon amary",
+      "zakon amariy",
+      "zakon amaryy"
+     ],
+     "s": 0.0015,
+     "en": "Amara's law"
+    },
+    {
+     "c": "Законы Кранцберга",
+     "a": [
+      "kranzberg",
+      "kranzberg's laws",
+      "кранцберг",
+      "zakony krantsberga",
+      "zakoniy krantsberga",
+      "zakonyy krantsberga"
+     ],
+     "s": 0.0008,
+     "en": "Kranzberg's laws"
+    },
+    {
+     "c": "Теорема Брюера",
+     "a": [
+      "brewer",
+      "cap theorem",
+      "cap",
+      "теорема cap",
+      "кап теорема",
+      "эрик брюер",
+      "eric brewer",
+      "brewer's theorem",
+      "teorema bryuyera",
+      "teorema briuera"
+     ],
+     "s": 0.008,
+     "en": "CAP theorem"
+    },
+    {
+     "c": "Теорема Котельникова",
+     "a": [
+      "nyquist",
+      "найквист",
+      "nyquist shannon",
+      "теорема найквиста шеннона",
+      "sampling theorem",
+      "теорема отсчётов",
+      "котельников",
+      "nyquist-shannon sampling theorem",
+      "teorema kotelnikova"
+     ],
+     "s": 0.004,
+     "en": "Nyquist-Shannon sampling theorem"
+    },
+    {
+     "c": "Парадокс Моравека",
+     "a": [
+      "moravec",
+      "moravec's paradox",
+      "моравек",
+      "ханс моравек",
+      "paradoks moraveka"
+     ],
+     "s": 0.004,
+     "en": "Moravec's paradox"
+    },
+    {
+     "c": "Правило Хебба",
+     "a": [
+      "hebb",
+      "hebb's rule",
+      "хебб",
+      "хебба",
+      "hebbian learning",
+      "обучение хебба",
+      "pravilo khebba",
+      "pravilo hebba"
+     ],
+     "s": 0.004,
+     "en": "Hebb's rule"
+    },
+    {
+     "c": "Закон Сегала",
+     "a": [
+      "segal",
+      "segal's law",
+      "сегал",
+      "zakon segala"
+     ],
+     "s": 0.0008,
+     "en": "Segal's law"
+    },
+    {
+     "c": "Модель Белла-Лападулы",
+     "a": [
+      "bell lapadula",
+      "белл лападула",
+      "лападула",
+      "bell-lapadula model",
+      "model bella-lapaduly",
+      "model bella-lapaduliy",
+      "model bella-lapadulyy"
+     ],
+     "s": 0.0008,
+     "en": "Bell-LaPadula model"
+    },
+    {
+     "c": "Закон Хипса",
+     "a": [
+      "heaps",
+      "heaps' law",
+      "хипс",
+      "хипса",
+      "zakon khipsa",
+      "zakon hipsa"
+     ],
+     "s": 0.0008,
+     "en": "Heaps' law"
+    },
+    {
+     "c": "Правило Поллака",
+     "a": [
+      "pollack",
+      "pollack's rule",
+      "поллак",
+      "поллака",
+      "фред поллак",
+      "pravilo pollaka"
+     ],
+     "s": 0.0008,
+     "en": "Pollack's rule"
+    },
+    {
+     "c": "Закон Бекстрома",
+     "a": [
+      "beckstrom",
+      "beckstrom's law",
+      "бекстром",
+      "zakon bekstroma"
+     ],
+     "s": 0.0005,
+     "en": "Beckstrom's law"
+    },
+    {
+     "c": "Закон Купера",
+     "a": [
+      "cooper",
+      "cooper's law",
+      "купер",
+      "мартин купер",
+      "zakon kupera"
+     ],
+     "s": 0.0008,
+     "en": "Cooper's law"
+    },
+    {
+     "c": "Закон Эдхолма",
+     "a": [
+      "edholm",
+      "edholm's law",
+      "эдхолм",
+      "zakon edkholma",
+      "zakon edholma"
+     ],
+     "s": 0.0005,
+     "en": "Edholm's law"
+    },
+    {
+     "c": "Закон Баттерса",
+     "a": [
+      "butters",
+      "butters' law",
+      "баттерс",
+      "zakon battersa"
+     ],
+     "s": 0.0004,
+     "en": "Butters' law"
+    },
+    {
+     "c": "Закон Хуанга",
+     "a": [
+      "huang",
+      "huang's law",
+      "хуанг",
+      "дженсен хуанг",
+      "jensen huang",
+      "zakon khuanga",
+      "zakon huanga"
+     ],
+     "s": 0.003,
+     "en": "Huang's law"
+    },
+    {
+     "c": "Закон Хайца",
+     "a": [
+      "haitz",
+      "haitz's law",
+      "хайц",
+      "zakon khaytsa",
+      "zakon haytsa"
+     ],
+     "s": 0.0004,
+     "en": "Haitz's law"
+    },
+    {
+     "c": "Закон Мурса",
+     "a": [
+      "mooers",
+      "mooers' law",
+      "мурс",
+      "zakon mursa"
+     ],
+     "s": 0.0004,
+     "en": "Mooers' law"
+    }
+   ],
+   "reject": [
+    "мёрфи",
+    "паркинсон",
+    "парето",
+    "оккам",
+    "дарвин",
+    "ом",
+    "азимов",
+    "питер",
+    "даннинг крюгер",
+    "закон",
+    "murphy",
+    "parkinson",
+    "pareto",
+    "occam",
+    "darwin",
+    "ohm",
+    "asimov",
+    "peter",
+    "dunning kruger",
+    "law"
+   ],
+   "golden": {
+    "c": "Закон Каннингема",
+    "why": "Уорд Каннингем, создавший первую вики, говорил, что лучший способ получить правильный ответ в интернете состоит не в том, чтобы задать вопрос, а в том, чтобы выложить неправильный ответ; сам он называет это неточной цитатой"
+   },
+   "judgeHint": "Засчитывать законы, принципы и правила из мира IT, разработки и взаимодействия с компьютером, названные по имени человека (закон Мура, закон Конвея, принцип Лисков). Достаточно фамилии, если она указывает на такой закон. Общие законы (Мёрфи, Паркинсона), законы физики и биологии, законы Азимова и слово «закон» без имени не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "мёрфи": "это общий закон, а не закон мира IT",
+    "паркинсон": "это общий закон, а не закон мира IT",
+    "парето": "это общий принцип, а не закон мира IT",
+    "оккам": "это общий принцип, а не закон мира IT",
+    "дарвин": "это закон биологии, а не мира IT",
+    "ом": "это закон физики, а не мира IT",
+    "азимов": "это законы из фантастики, а не мира IT",
+    "питер": "это общий принцип, а не закон мира IT",
+    "даннинг крюгер": "это общий эффект, а не закон мира IT",
+    "закон": "нужно назвать конкретный закон"
+   },
+   "en": {
+    "text": "Name a law or principle of computing named after a person",
+    "note": "Like Moore's law",
+    "hint": "Count laws, principles and rules of computing, software development and human-computer interaction named after a person (Moore's law, Conway's law, the Liskov principle). A surname is enough when it points to such a law. General laws (Murphy, Parkinson), laws of physics and biology, Asimov's laws and the bare word law do not count. Russian and English names count the same.",
+    "golden": "Ward Cunningham, who built the first wiki, is credited with the idea that the best way to get the right answer online is not to ask a question but to post the wrong answer; he himself calls it a misquote",
+    "rejectWhy": {
+     "murphy": "a general law, not an IT law",
+     "parkinson": "a general law, not an IT law",
+     "pareto": "a general principle, not an IT law",
+     "occam": "a general principle, not an IT law",
+     "darwin": "a law of biology, not of IT",
+     "ohm": "a law of physics, not of IT",
+     "asimov": "laws from fiction, not from IT",
+     "peter": "a general principle, not an IT law",
+     "dunning kruger": "a general effect, not an IT law",
+     "law": "name a specific law"
+    }
+   }
+  },
+  {
+   "id": "i6r7",
+   "text": "Назовите носитель информации",
+   "note": "Как дискета; любой эпохи",
+   "strip": [
+    "носитель",
+    "носитель информации",
+    "накопитель",
+    "хранилище",
+    "medium",
+    "storage",
+    "storage medium",
+    "drive",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Дискета",
+     "a": [
+      "floppy",
+      "floppy disk",
+      "флоппи диск",
+      "floppy disc",
+      "гибкий диск",
+      "disketa"
+     ],
+     "s": 0.181,
+     "en": "Floppy disk"
+    },
+    {
+     "c": "Флешка",
+     "a": [
+      "flash drive",
+      "usb flash",
+      "usb флешка",
+      "usb накопитель",
+      "флеш накопитель",
+      "флэшка",
+      "флэш",
+      "usb stick",
+      "thumb drive",
+      "usb flash drive",
+      "fleshka"
+     ],
+     "s": 0.136,
+     "en": "USB flash drive"
+    },
+    {
+     "c": "CD",
+     "a": [
+      "компакт диск",
+      "compact disc",
+      "cd rom",
+      "сидишка",
+      "сиди",
+      "cd диск",
+      "cd r",
+      "cd rw"
+     ],
+     "s": 0.109,
+     "en": "CD"
+    },
+    {
+     "c": "Жёсткий диск",
+     "a": [
+      "hdd",
+      "хдд",
+      "винчестер",
+      "винт",
+      "hard drive",
+      "hard disk",
+      "hard disk drive",
+      "zhyostky disk",
+      "zhestky disk",
+      "zhyostkiy disk",
+      "zhyostkyy disk"
+     ],
+     "s": 0.0906,
+     "en": "Hard disk drive"
+    },
+    {
+     "c": "DVD",
+     "a": [
+      "двд",
+      "dvd диск",
+      "дивиди",
+      "dvd rom",
+      "dvd r",
+      "dvd rw"
+     ],
+     "s": 0.0725,
+     "en": "DVD"
+    },
+    {
+     "c": "SSD",
+     "a": [
+      "ссд",
+      "твердотельный накопитель",
+      "solid state drive",
+      "nvme",
+      "твердотельный диск"
+     ],
+     "s": 0.0544,
+     "en": "SSD"
+    },
+    {
+     "c": "Карта памяти",
+     "a": [
+      "sd card",
+      "sd карта",
+      "microsd",
+      "микро sd",
+      "memory card",
+      "sd",
+      "secure digital",
+      "sdhc",
+      "карта sd",
+      "karta pamyati",
+      "karta pamiati"
+     ],
+     "s": 0.0453,
+     "en": "SD card"
+    },
+    {
+     "c": "Магнитная лента",
+     "a": [
+      "tape",
+      "магнитофонная лента",
+      "лента",
+      "magnetic tape",
+      "ленточный накопитель",
+      "streamer",
+      "стример",
+      "tape drive",
+      "magnitnaya lenta",
+      "magnitnaia lenta"
+     ],
+     "s": 0.0272,
+     "en": "Magnetic tape"
+    },
+    {
+     "c": "Перфокарта",
+     "a": [
+      "punch card",
+      "punched card",
+      "перфокарты",
+      "ibm card",
+      "ibm punch card",
+      "perfokarta"
+     ],
+     "s": 0.0272,
+     "en": "Punched card"
+    },
+    {
+     "c": "Blu-ray",
+     "a": [
+      "блю рей",
+      "блюрей",
+      "bd",
+      "bluray"
+     ],
+     "s": 0.0181,
+     "en": "Blu-ray"
+    },
+    {
+     "c": "Бумага",
+     "a": [
+      "paper",
+      "лист бумаги",
+      "бумажный носитель",
+      "bumaga"
+     ],
+     "s": 0.0136,
+     "en": "Paper"
+    },
+    {
+     "c": "Аудиокассета",
+     "a": [
+      "cassette",
+      "кассета",
+      "compact cassette",
+      "магнитофонная кассета",
+      "компакт кассета",
+      "tape cassette",
+      "audio cassette",
+      "audiokasseta"
+     ],
+     "s": 0.0181,
+     "en": "Compact cassette"
+    },
+    {
+     "c": "Перфолента",
+     "a": [
+      "punched tape",
+      "paper tape",
+      "perforated tape",
+      "перфорированная лента",
+      "бумажная лента",
+      "perfolenta"
+     ],
+     "s": 0.0109,
+     "en": "Punched tape"
+    },
+    {
+     "c": "Грампластинка",
+     "a": [
+      "vinyl",
+      "винил",
+      "пластинка",
+      "vinyl record",
+      "виниловая пластинка",
+      "gramophone record",
+      "gramplastinka"
+     ],
+     "s": 0.0109,
+     "en": "Vinyl record"
+    },
+    {
+     "c": "Видеокассета",
+     "a": [
+      "vhs",
+      "вхс",
+      "видеокассеты",
+      "videotape",
+      "video cassette",
+      "videokasseta"
+     ],
+     "s": 0.0109,
+     "en": "VHS"
+    },
+    {
+     "c": "ROM-картридж",
+     "a": [
+      "cartridge",
+      "картридж",
+      "game cartridge",
+      "игровой картридж",
+      "rom cartridge",
+      "картридж для приставки",
+      "rom-kartridzh"
+     ],
+     "s": 0.00725,
+     "en": "ROM cartridge"
+    },
+    {
+     "c": "Zip-дискета",
+     "a": [
+      "zip disk",
+      "zip drive",
+      "iomega zip",
+      "zip диск",
+      "zip драйв",
+      "zip-disketa"
+     ],
+     "s": 0.00453,
+     "en": "Zip disk"
+    },
+    {
+     "c": "MiniDisc",
+     "a": [
+      "минидиск",
+      "мини диск",
+      "md"
+     ],
+     "s": 0.00453,
+     "en": "MiniDisc"
+    },
+    {
+     "c": "LaserDisc",
+     "a": [
+      "лазердиск",
+      "лазерный диск",
+      "laser disc",
+      "ld"
+     ],
+     "s": 0.00363,
+     "en": "LaserDisc"
+    },
+    {
+     "c": "Memory Stick",
+     "a": [
+      "мемори стик",
+      "sony memory stick",
+      "memoriy stick",
+      "memoryy stick"
+     ],
+     "s": 0.00363,
+     "en": "Memory Stick"
+    },
+    {
+     "c": "CompactFlash",
+     "a": [
+      "cf card",
+      "compact flash",
+      "cf карта",
+      "cf"
+     ],
+     "s": 0.00363,
+     "en": "CompactFlash"
+    },
+    {
+     "c": "Глиняная табличка",
+     "a": [
+      "clay tablet",
+      "глина",
+      "глиняные таблички",
+      "clay",
+      "glinyanaya tablichka",
+      "glinianaia tablichka"
+     ],
+     "s": 0.00363,
+     "en": "Clay tablet"
+    },
+    {
+     "c": "Папирус",
+     "a": [
+      "papyrus",
+      "папирусный свиток",
+      "papirus"
+     ],
+     "s": 0.00453,
+     "en": "Papyrus"
+    },
+    {
+     "c": "Пергамент",
+     "a": [
+      "parchment",
+      "vellum",
+      "pergament"
+     ],
+     "s": 0.00272,
+     "en": "Parchment"
+    },
+    {
+     "c": "Каменная плита",
+     "a": [
+      "stone",
+      "stone tablet",
+      "камень",
+      "наскальная живопись",
+      "клинопись",
+      "kamennaya plita",
+      "kamennaia plita"
+     ],
+     "s": 0.00272,
+     "en": "Stone tablet"
+    },
+    {
+     "c": "Береста",
+     "a": [
+      "birch bark",
+      "берестяная грамота",
+      "берестяные грамоты",
+      "birch bark letter",
+      "beresta"
+     ],
+     "s": 0.00272,
+     "en": "Birch bark"
+    },
+    {
+     "c": "ROM",
+     "a": [
+      "ром",
+      "постоянная память",
+      "rom chip",
+      "пзу",
+      "read only memory"
+     ],
+     "s": 0.00363,
+     "en": "ROM"
+    },
+    {
+     "c": "RAM",
+     "a": [
+      "рам",
+      "озу",
+      "оперативная память",
+      "оперативка",
+      "dram",
+      "random access memory"
+     ],
+     "s": 0.00906,
+     "en": "RAM"
+    },
+    {
+     "c": "EEPROM",
+     "a": [
+      "еепром",
+      "eeprom chip"
+     ],
+     "s": 0.00181,
+     "en": "EEPROM"
+    },
+    {
+     "c": "Ферритовая память",
+     "a": [
+      "core memory",
+      "магнитный сердечник",
+      "ферритовые кольца",
+      "ферритовые сердечники",
+      "magnetic core memory",
+      "ferritovaya pamyat",
+      "ferritovaia pamiat"
+     ],
+     "s": 0.00272,
+     "en": "Magnetic-core memory"
+    },
+    {
+     "c": "Магнитный барабан",
+     "a": [
+      "drum memory",
+      "magnetic drum",
+      "барабанная память",
+      "барабан",
+      "magnitny baraban",
+      "magnitniy baraban",
+      "magnitnyy baraban"
+     ],
+     "s": 0.00181,
+     "en": "Drum memory"
+    },
+    {
+     "c": "Магнитный диск",
+     "a": [
+      "magnetic disk",
+      "магнитные диски",
+      "magnetic disc",
+      "magnitny disk",
+      "magnitniy disk",
+      "magnitnyy disk"
+     ],
+     "s": 0.00272,
+     "en": "Magnetic disk"
+    },
+    {
+     "c": "Оптический диск",
+     "a": [
+      "optical disc",
+      "optical disk",
+      "оптические диски",
+      "optichesky disk",
+      "opticheskiy disk",
+      "opticheskyy disk"
+     ],
+     "s": 0.00272,
+     "en": "Optical disc"
+    },
+    {
+     "c": "Пузырьковая память",
+     "a": [
+      "bubble memory",
+      "магнитно-доменная память",
+      "цилиндрические магнитные домены",
+      "magnetic bubble memory",
+      "puzyrkovaya pamyat",
+      "puzyrkovaia pamiat"
+     ],
+     "s": 0.00136,
+     "en": "Bubble memory"
+    },
+    {
+     "c": "Jaz",
+     "a": [
+      "jaz drive",
+      "iomega jaz",
+      "джаз диск"
+     ],
+     "s": 0.00136,
+     "en": "Jaz drive"
+    },
+    {
+     "c": "SyQuest",
+     "a": [
+      "сайквест",
+      "syquest cartridge"
+     ],
+     "s": 0.000906,
+     "en": "SyQuest cartridge"
+    },
+    {
+     "c": "Optane",
+     "a": [
+      "интел оптейн",
+      "intel optane",
+      "3d xpoint",
+      "оптан"
+     ],
+     "s": 0.00181,
+     "en": "Optane"
+    },
+    {
+     "c": "eMMC",
+     "a": [
+      "еммс",
+      "emmc flash"
+     ],
+     "s": 0.00181,
+     "en": "eMMC"
+    },
+    {
+     "c": "Ленточный картридж LTO",
+     "a": [
+      "lto",
+      "лто",
+      "tape cartridge",
+      "ленточный картридж",
+      "lto tape",
+      "lentochny kartridzh lto",
+      "lentochniy kartridzh lto",
+      "lentochnyy kartridzh lto"
+     ],
+     "s": 0.00272,
+     "en": "LTO tape"
+    },
+    {
+     "c": "ДНК",
+     "a": [
+      "dna",
+      "днк хранилище",
+      "dna storage",
+      "молекула днк",
+      "dnk"
+     ],
+     "s": 0.00181,
+     "en": "DNA storage"
+    },
+    {
+     "c": "Голографическая память",
+     "a": [
+      "holographic storage",
+      "голографический диск",
+      "holographic memory",
+      "голографическое хранилище",
+      "golograficheskaya pamyat",
+      "golograficheskaia pamiat"
+     ],
+     "s": 0.00136,
+     "en": "Holographic storage"
+    },
+    {
+     "c": "Микрофильм",
+     "a": [
+      "microfilm",
+      "микрофиша",
+      "microfiche",
+      "mikrofilm"
+     ],
+     "s": 0.00181,
+     "en": "Microfilm"
+    },
+    {
+     "c": "Восковой цилиндр",
+     "a": [
+      "wax cylinder",
+      "фонографический цилиндр",
+      "phonograph cylinder",
+      "цилиндр эдисона",
+      "voskovoy tsilindr"
+     ],
+     "s": 0.00136,
+     "en": "Wax cylinder"
+    },
+    {
+     "c": "Магнитная проволока",
+     "a": [
+      "wire recording",
+      "стальная проволока",
+      "wire recorder",
+      "magnitnaya provoloka",
+      "magnitnaia provoloka"
+     ],
+     "s": 0.000725,
+     "en": "Wire recording"
+    },
+    {
+     "c": "Восьмидорожечная кассета",
+     "a": [
+      "eight track",
+      "8 track",
+      "восьмидорожечная лента",
+      "eight-track tape",
+      "vosmidorozhechnaya kasseta",
+      "vosmidorozhechnaia kasseta"
+     ],
+     "s": 0.000725,
+     "en": "Eight-track tape"
+    },
+    {
+     "c": "DAT",
+     "a": [
+      "дат",
+      "цифровая аудиолента",
+      "digital audio tape"
+     ],
+     "s": 0.000725,
+     "en": "DAT"
+    },
+    {
+     "c": "Видео CD",
+     "a": [
+      "video cd",
+      "vcd",
+      "видео сиди",
+      "вцд"
+     ],
+     "s": 0.00136,
+     "en": "Video CD"
+    },
+    {
+     "c": "Super Audio CD",
+     "a": [
+      "sacd",
+      "сакд",
+      "супер аудио сд"
+     ],
+     "s": 0.000725,
+     "en": "Super Audio CD"
+    },
+    {
+     "c": "HD DVD",
+     "a": [
+      "эйчди двд",
+      "hddvd"
+     ],
+     "s": 0.00136,
+     "en": "HD DVD"
+    },
+    {
+     "c": "UMD",
+     "a": [
+      "юмд",
+      "universal media disc",
+      "sony umd"
+     ],
+     "s": 0.00136,
+     "en": "UMD"
+    },
+    {
+     "c": "SmartMedia",
+     "a": [
+      "смартмедиа",
+      "smart media"
+     ],
+     "s": 0.000906,
+     "en": "SmartMedia"
+    },
+    {
+     "c": "xD-карта",
+     "a": [
+      "xd picture card",
+      "xd card",
+      "хд карта",
+      "xd-karta"
+     ],
+     "s": 0.000906,
+     "en": "xD-Picture Card"
+    },
+    {
+     "c": "MultiMediaCard",
+     "a": [
+      "mmc",
+      "ммс",
+      "multi media card",
+      "мультимедиа карта"
+     ],
+     "s": 0.00136,
+     "en": "MultiMediaCard"
+    },
+    {
+     "c": "Стримерная кассета",
+     "a": [
+      "qic",
+      "qic кассета",
+      "quarter inch cartridge",
+      "qic tape",
+      "strimernaya kasseta",
+      "strimernaia kasseta"
+     ],
+     "s": 0.000453,
+     "en": "QIC tape"
+    },
+    {
+     "c": "Датасетте",
+     "a": [
+      "датасетт",
+      "commodore datasette",
+      "datasette"
+     ],
+     "s": 0.000725,
+     "en": "Datasette"
+    },
+    {
+     "c": "Floptical",
+     "a": [
+      "флоптикал"
+     ],
+     "s": 0.000453,
+     "en": "Floptical"
+    },
+    {
+     "c": "Twiggy",
+     "a": [
+      "твигги",
+      "twiggy drive",
+      "twiggy disk",
+      "twiggiy",
+      "twiggyy"
+     ],
+     "s": 0.000363,
+     "en": "Twiggy disk"
+    },
+    {
+     "c": "Трубка Уильямса",
+     "a": [
+      "williams tube",
+      "williams-kilburn tube",
+      "трубка вильямса",
+      "трубка уильямса килберна",
+      "вильямса трубка",
+      "электронно лучевая трубка памяти",
+      "trubka uilyamsa",
+      "trubka uiliamsa"
+     ],
+     "s": 0.00136,
+     "en": "Williams tube"
+    },
+    {
+     "c": "Селектрон",
+     "a": [
+      "selectron",
+      "трубка селектрон",
+      "selectron tube",
+      "selektron"
+     ],
+     "s": 0.000725,
+     "en": "Selectron tube"
+    },
+    {
+     "c": "Ртутная линия задержки",
+     "a": [
+      "delay line memory",
+      "mercury delay line",
+      "линия задержки",
+      "акустическая линия задержки",
+      "rtutnaya liniya zaderzhki",
+      "rtutnaia liniia zaderzhki"
+     ],
+     "s": 0.00109,
+     "en": "Delay-line memory"
+    },
+    {
+     "c": "Магнитострикционная линия задержки",
+     "a": [
+      "magnetostrictive delay line",
+      "magnitostriktsionnaya liniya zaderzhki",
+      "magnitostriktsionnaia liniia zaderzhki"
+     ],
+     "s": 0.000272,
+     "en": "Magnetostrictive delay line"
+    },
+    {
+     "c": "Восьмидюймовая дискета",
+     "a": [
+      "8 inch floppy",
+      "8-дюймовая дискета",
+      "8-inch floppy disk",
+      "vosmidyuymovaya disketa",
+      "vosmidiuymovaia disketa"
+     ],
+     "s": 0.000453,
+     "en": "8-inch floppy disk"
+    },
+    {
+     "c": "Оптическое хранение 5D",
+     "a": [
+      "5d crystal",
+      "5d storage",
+      "сверхдолговечное стекло",
+      "superman memory crystal",
+      "5d optical storage",
+      "opticheskoye khraneniye 5d",
+      "opticheskoe hranenie 5d"
+     ],
+     "s": 0.000363,
+     "en": "5D optical storage"
+    },
+    {
+     "c": "Project Silica",
+     "a": [
+      "silica",
+      "силика",
+      "стекло silica"
+     ],
+     "s": 0.000272,
+     "en": "Project Silica"
+    },
+    {
+     "c": "Книга",
+     "a": [
+      "book",
+      "книги",
+      "books",
+      "kniga"
+     ],
+     "s": 0.00272,
+     "en": "Book"
+    },
+    {
+     "c": "Стела",
+     "a": [
+      "stele",
+      "stela"
+     ],
+     "s": 0.000272,
+     "en": "Stele"
+    },
+    {
+     "c": "Узелковое письмо",
+     "a": [
+      "quipu",
+      "кипу",
+      "khipu",
+      "uzelkovoye pismo",
+      "uzelkovoe pismo"
+     ],
+     "s": 0.000272,
+     "en": "Quipu"
+    }
+   ],
+   "reject": [
+    "облако",
+    "google drive",
+    "dropbox",
+    "яндекс диск",
+    "nas",
+    "raid",
+    "сервер",
+    "диск",
+    "память",
+    "носитель",
+    "интернет",
+    "cloud",
+    "yandex disk",
+    "server",
+    "disk",
+    "memory",
+    "medium",
+    "internet"
+   ],
+   "golden": {
+    "c": "Трубка Уильямса",
+    "why": "это первое в мире цифровое запоминающее устройство с произвольным доступом; на ней в 1948 году выполнила первую программу первая электронная машина с хранимой программой, Manchester Baby"
+   },
+   "judgeHint": "Засчитывать носители информации любой эпохи: магнитные, оптические, электронные и исторические (перфокарта, лента, глиняная табличка, папирус, береста, ДНК). Варианты одного носителя (CD-R и CD-RW, SD и microSD) считаются одним ответом. Сервисы (облако, Google Drive), сетевые устройства (NAS), способы объединения дисков (RAID) и слишком общие слова «диск» и «память» не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "облако": "это сервис, а не носитель",
+    "google drive": "это сервис, а не носитель",
+    "dropbox": "это сервис, а не носитель",
+    "яндекс диск": "это сервис, а не носитель",
+    "nas": "это сетевое устройство, а не вид носителя",
+    "raid": "это способ объединять диски, а не вид носителя",
+    "сервер": "это компьютер, а не носитель",
+    "диск": "нужен конкретный вид диска",
+    "память": "нужен конкретный вид памяти",
+    "носитель": "нужно назвать конкретный носитель",
+    "интернет": "это сеть, а не носитель"
+   },
+   "en": {
+    "text": "Name a data storage medium",
+    "note": "Like a floppy disk; any era",
+    "hint": "Count data storage media of any era: magnetic, optical, electronic and historical (punched card, tape, clay tablet, papyrus, birch bark, DNA). Variants of one medium (CD-R and CD-RW, SD and microSD) are one answer. Services (cloud, Google Drive), network devices (NAS), ways of combining drives (RAID) and the too-general words disk and memory do not count. Russian and English names count the same.",
+    "golden": "it was the world's first random-access digital storage device; in 1948 it held the first program run on the first electronic stored-program computer, the Manchester Baby",
+    "rejectWhy": {
+     "cloud": "a service, not a medium",
+     "google drive": "a service, not a medium",
+     "dropbox": "a service, not a medium",
+     "yandex disk": "a service, not a medium",
+     "nas": "a network device, not a kind of medium",
+     "raid": "a way of combining drives, not a kind of medium",
+     "server": "a computer, not a medium",
+     "disk": "a specific kind of disk is needed",
+     "memory": "a specific kind of memory is needed",
+     "medium": "name a specific medium",
+     "internet": "a network, not a medium"
+    }
+   }
+  }
+ ],
+ "common": []
+}

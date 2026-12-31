@@ -67,7 +67,7 @@ const FAMOUS_SHARE = 0.0015;
  * @returns Day number or null.
  */
 export function promptDay(id: string): number | null {
-  const match = /^d(\d+)[rc]\d+$/.exec(id);
+  const match = /^[di](\d+)[rc]\d+$/u.exec(id);
   return match === null ? null : Number(match[1]);
 }
 
@@ -80,7 +80,8 @@ export function promptDay(id: string): number | null {
  */
 export function newAnswerStep(promptId: string, share: number): number {
   const day = promptDay(promptId);
-  if (day !== null && day >= KIND_SCALE_DAY) {
+  // The IT Edition (ids `i<day>r<n>`) started after the kind scale, so all its days use it.
+  if (day !== null && (promptId.startsWith("i") || day >= KIND_SCALE_DAY)) {
     return share > FAMOUS_SHARE ? TOP_STEP - 1 : TOP_STEP;
   }
   return rareStep(share);
@@ -134,6 +135,60 @@ const FUZZY_MEDIUM = 8;
 export type Mode = "rare" | "common";
 export const MODES: ReadonlyArray<Mode> = ["rare", "common"];
 
+/**
+ * One edition of the game: the main «Кто хочет стать криллионером?» or the IT Edition (Amal 2026-12-30: a separate
+ * game with its own card, address and tables of the day on the same engine; daily, rarest mode only, day 0 is
+ * 31 December 2026). Components read the edition from `EditionContext` (`src/components/games/krillioner/edition.ts`).
+ */
+export interface KrillionerEdition {
+  /** Game id: data folder `public/games/<id>/`, localStorage and account keys; never changes. */
+  id: "krillioner" | "krillioner-it";
+  /** Name of the game in each language. */
+  names: Readonly<Record<Lang, string>>;
+  /** Day 0 of the edition (months count from 0). */
+  anchor: Anchor;
+  /** Newest day with a built day file. */
+  lastDay: number;
+  /** Path of the game on the site. */
+  path: "/krillioner" | "/krillioner-it";
+  /** Modes the edition plays, in the order of the start screen. */
+  modes: ReadonlyArray<Mode>;
+  /** Game keys of the tables of the day in games-accounts `RANK`, one per mode. */
+  tables: Readonly<Record<Mode, string>>;
+}
+
+/** The main edition: two modes, Russian prompts with an English layer. */
+export const KRILLIONER_EDITION: KrillionerEdition = {
+  anchor: KRILLIONER_ANCHOR,
+  id: KRILLIONER_ID,
+  lastDay: KRILLIONER_LAST_DAY,
+  modes: MODES,
+  names: KRILLIONER_NAMES,
+  path: KRILLIONER_PATH,
+  tables: { common: "krillioner-common", rare: "krillioner-rare" },
+};
+
+/** Newest built day of the IT Edition (`public/games/krillioner-it/dayN.json`); `scripts/sync-days.ts` reads it. */
+export const KRILLIONER_IT_LAST_DAY = 6;
+
+/**
+ * The IT Edition (Amal 2026-12-30): questions on IT, AI and data science, written in English with a Russian
+ * translation (`text` is Russian, `en.text` English, as in the main edition); answers in either language count.
+ * Day files: `public/games/krillioner-it/dayN.json`, prompt ids `i<day>r<n>`, `common` empty.
+ */
+export const KRILLIONER_IT_EDITION: KrillionerEdition = {
+  anchor: { day: 31, month: 11, year: 2026 },
+  id: "krillioner-it",
+  lastDay: KRILLIONER_IT_LAST_DAY,
+  modes: ["rare"],
+  names: {
+    en: "Who Wants to Be a Krillioner? IT Edition",
+    ru: "Кто хочет стать криллионером? IT Edition",
+  },
+  path: "/krillioner-it",
+  tables: { common: "krillioner-it-common", rare: "krillioner-it-rare" },
+};
+
 /** Name of a mode as the start screen shows it, per language. */
 export const MODE_NAMES: Readonly<Record<Lang, Readonly<Record<Mode, string>>>> = {
   en: { common: "Most common", rare: "Rarest" },
@@ -179,7 +234,8 @@ const promptSchema = z.object({
 
 /** One day: seven prompts per mode (BUILD_SPEC § 1). */
 export const krillionerDaySchema = z.object({
-  common: z.array(promptSchema).min(1),
+  // Empty in the IT Edition, which plays the rarest mode only.
+  common: z.array(promptSchema).default([]),
   day: z.number().int(),
   rare: z.array(promptSchema).min(1),
 });
@@ -248,10 +304,14 @@ function pad(value: number): string {
  * Calendar date of a day, counted from {@link KRILLIONER_ANCHOR}.
  *
  * @param day - Day index.
+ * @param edition - The edition; the main one when left out.
  * @returns `YYYY-MM-DD`, such as `2026-12-20` for day 0.
  */
-export function dateKeyOf(day: number): string {
-  const date = dateSince(KRILLIONER_ANCHOR, day);
+export function dateKeyOf(
+  day: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): string {
+  const date = dateSince(edition.anchor, day);
   return `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
@@ -274,10 +334,14 @@ export function shownDay(requested: number | undefined, today: number, last = to
  * newest built day.
  *
  * @param now - Time in ms.
+ * @param edition - The edition; the main one when left out.
  * @returns Day index.
  */
-export function krillionerToday(now: number): number {
-  return Math.max(0, Math.min(dayIndexSince(KRILLIONER_ANCHOR, now), KRILLIONER_LAST_DAY));
+export function krillionerToday(
+  now: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): number {
+  return Math.max(0, Math.min(dayIndexSince(edition.anchor, now), edition.lastDay));
 }
 
 /**
@@ -285,10 +349,15 @@ export function krillionerToday(now: number): number {
  *
  * @param mode - The mode.
  * @param day - Day index.
+ * @param edition - The edition; the main one when left out.
  * @returns Key such as `krillioner_2026-12-20_rare`: by date, so a new day never reads an old day's record.
  */
-export function stateKey(mode: Mode, day: number): string {
-  return `${KRILLIONER_ID}_${dateKeyOf(day)}_${mode}`;
+export function stateKey(
+  mode: Mode,
+  day: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): string {
+  return `${edition.id}_${dateKeyOf(day, edition)}_${mode}`;
 }
 
 /**
@@ -296,10 +365,15 @@ export function stateKey(mode: Mode, day: number): string {
  *
  * @param mode - The mode.
  * @param day - Day index.
+ * @param edition - The edition; the main one when left out.
  * @returns `krillioner_day1_rare` for day 0, else null.
  */
-export function legacyStateKey(mode: Mode, day: number): string | null {
-  return day === 0 ? `${LEGACY_DAY0_PREFIX}${mode}` : null;
+export function legacyStateKey(
+  mode: Mode,
+  day: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): string | null {
+  return day === 0 && edition.id === KRILLIONER_ID ? `${LEGACY_DAY0_PREFIX}${mode}` : null;
 }
 
 /**
@@ -1193,10 +1267,7 @@ export function resumeClock(state: Readonly<ModeState>, now: number): ModeState 
  * Game keys of the tables of the day in games-accounts `RANK`: one table per mode, Russian and English players
  * together (owner decisions 2026-12-21).
  */
-export const KRILLIONER_TABLES: Readonly<Record<Mode, string>> = {
-  common: "krillioner-common",
-  rare: "krillioner-rare",
-};
+export const KRILLIONER_TABLES: Readonly<Record<Mode, string>> = KRILLIONER_EDITION.tables;
 
 /**
  * A finished mode as the table of the day takes it: money of the day, higher first; the game has no overall timer,

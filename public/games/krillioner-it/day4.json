@@ -1,0 +1,4355 @@
+{
+ "day": 4,
+ "rare": [
+  {
+   "id": "i4r1",
+   "text": "Назовите мессенджер",
+   "note": "Любой эпохи; электронная почта не считается",
+   "strip": [
+    "мессенджер",
+    "messenger",
+    "приложение",
+    "app"
+   ],
+   "answers": [
+    {
+     "c": "WhatsApp",
+     "a": [
+      "ватсап",
+      "вотсап",
+      "ватсапп",
+      "вацап",
+      "whats app"
+     ],
+     "s": 0.213,
+     "en": "WhatsApp"
+    },
+    {
+     "c": "Telegram",
+     "a": [
+      "телеграм",
+      "телега",
+      "тг",
+      "tg"
+     ],
+     "s": 0.178,
+     "en": "Telegram"
+    },
+    {
+     "c": "Viber",
+     "a": [
+      "вайбер",
+      "вибер"
+     ],
+     "s": 0.0568,
+     "en": "Viber"
+    },
+    {
+     "c": "Skype",
+     "a": [
+      "скайп"
+     ],
+     "s": 0.0568,
+     "en": "Skype"
+    },
+    {
+     "c": "ICQ",
+     "a": [
+      "аська",
+      "исикью",
+      "ася"
+     ],
+     "s": 0.0426,
+     "en": "ICQ"
+    },
+    {
+     "c": "Signal",
+     "a": [
+      "сигнал"
+     ],
+     "s": 0.0355,
+     "en": "Signal"
+    },
+    {
+     "c": "Facebook Messenger",
+     "a": [
+      "мессенджер фейсбука",
+      "messenger",
+      "фейсбук мессенджер",
+      "fb messenger"
+     ],
+     "s": 0.0355,
+     "en": "Facebook Messenger"
+    },
+    {
+     "c": "iMessage",
+     "a": [
+      "аймесседж",
+      "имесседж"
+     ],
+     "s": 0.0284,
+     "en": "iMessage"
+    },
+    {
+     "c": "WeChat",
+     "a": [
+      "вичат",
+      "вэчат"
+     ],
+     "s": 0.0249,
+     "en": "WeChat"
+    },
+    {
+     "c": "Discord",
+     "a": [
+      "дискорд"
+     ],
+     "s": 0.0213,
+     "en": "Discord"
+    },
+    {
+     "c": "Slack",
+     "a": [
+      "слак"
+     ],
+     "s": 0.0213,
+     "en": "Slack"
+    },
+    {
+     "c": "Microsoft Teams",
+     "a": [
+      "тимс",
+      "teams",
+      "майкрософт тимс",
+      "ms teams"
+     ],
+     "s": 0.0178,
+     "en": "Microsoft Teams"
+    },
+    {
+     "c": "Line",
+     "a": [
+      "лайн"
+     ],
+     "s": 0.0142,
+     "en": "Line"
+    },
+    {
+     "c": "VK Мессенджер",
+     "a": [
+      "вк",
+      "вконтакте",
+      "vk",
+      "vkontakte",
+      "vk messenger",
+      "vk messendzher"
+     ],
+     "s": 0.0142,
+     "en": "VK Messenger"
+    },
+    {
+     "c": "Google Hangouts",
+     "a": [
+      "хэнгаутс",
+      "хангаутс",
+      "hangouts",
+      "гугл хэнгаутс"
+     ],
+     "s": 0.0142,
+     "en": "Google Hangouts"
+    },
+    {
+     "c": "Google Talk",
+     "a": [
+      "gtalk",
+      "гугл толк"
+     ],
+     "s": 0.00852,
+     "en": "Google Talk"
+    },
+    {
+     "c": "MSN Messenger",
+     "a": [
+      "эм-эс-эн",
+      "msn",
+      "windows live messenger",
+      "live messenger"
+     ],
+     "s": 0.0107,
+     "en": "MSN Messenger"
+    },
+    {
+     "c": "Yahoo Messenger",
+     "a": [
+      "ямессенджер",
+      "yahoo",
+      "ymessenger",
+      "iahoo messenger"
+     ],
+     "s": 0.00852,
+     "en": "Yahoo Messenger"
+    },
+    {
+     "c": "AIM",
+     "a": [
+      "aol instant messenger",
+      "аим",
+      "aol"
+     ],
+     "s": 0.00852,
+     "en": "AOL Instant Messenger"
+    },
+    {
+     "c": "Kik",
+     "a": [
+      "кик"
+     ],
+     "s": 0.0071,
+     "en": "Kik"
+    },
+    {
+     "c": "Snapchat",
+     "a": [
+      "снэпчат",
+      "снепчат",
+      "snap"
+     ],
+     "s": 0.0071,
+     "en": "Snapchat"
+    },
+    {
+     "c": "Mail.ru Агент",
+     "a": [
+      "майл агент",
+      "mail agent",
+      "мэйл агент",
+      "агент",
+      "mail.ru agent"
+     ],
+     "s": 0.0071,
+     "en": "Mail.ru Agent"
+    },
+    {
+     "c": "Jabber",
+     "a": [
+      "xmpp",
+      "джаббер"
+     ],
+     "s": 0.0071,
+     "en": "Jabber"
+    },
+    {
+     "c": "Threema",
+     "a": [],
+     "s": 0.00568,
+     "en": "Threema"
+    },
+    {
+     "c": "Element",
+     "a": [
+      "matrix",
+      "element matrix",
+      "riot"
+     ],
+     "s": 0.00426,
+     "en": "Element (Matrix)"
+    },
+    {
+     "c": "Max",
+     "a": [
+      "макс",
+      "max мессенджер",
+      "мессенджер max",
+      "max messenger"
+     ],
+     "s": 0.0142,
+     "en": "Max"
+    },
+    {
+     "c": "ТамТам",
+     "a": [
+      "tamtam",
+      "там там",
+      "tam tam"
+     ],
+     "s": 0.0071,
+     "en": "TamTam"
+    },
+    {
+     "c": "KakaoTalk",
+     "a": [
+      "kakao",
+      "какао токи",
+      "какао"
+     ],
+     "s": 0.00568,
+     "en": "KakaoTalk"
+    },
+    {
+     "c": "BlackBerry Messenger",
+     "a": [
+      "bbm",
+      "блэкберри мессенджер",
+      "bbm мессенджер",
+      "blackberriy messenger",
+      "blackberryy messenger"
+     ],
+     "s": 0.00426,
+     "en": "BlackBerry Messenger"
+    },
+    {
+     "c": "Google Chat",
+     "a": [
+      "hangouts chat",
+      "гугл чат"
+     ],
+     "s": 0.00426,
+     "en": "Google Chat"
+    },
+    {
+     "c": "Яндекс Мессенджер",
+     "a": [
+      "yandex messenger",
+      "yandeks messendzher",
+      "iandeks messendzher",
+      "iandex messenger"
+     ],
+     "s": 0.00426,
+     "en": "Yandex Messenger"
+    },
+    {
+     "c": "DingTalk",
+     "a": [
+      "диндин"
+     ],
+     "s": 0.00213,
+     "en": "DingTalk"
+    },
+    {
+     "c": "Miranda",
+     "a": [
+      "миранда",
+      "miranda im"
+     ],
+     "s": 0.00213,
+     "en": "Miranda IM"
+    },
+    {
+     "c": "Pidgin",
+     "a": [
+      "пиджин"
+     ],
+     "s": 0.00213,
+     "en": "Pidgin"
+    },
+    {
+     "c": "QIP",
+     "a": [
+      "куип",
+      "qip infium"
+     ],
+     "s": 0.00284,
+     "en": "QIP"
+    },
+    {
+     "c": "Trillian",
+     "a": [],
+     "s": 0.00142,
+     "en": "Trillian"
+    },
+    {
+     "c": "Wire",
+     "a": [],
+     "s": 0.00284,
+     "en": "Wire"
+    },
+    {
+     "c": "Mattermost",
+     "a": [],
+     "s": 0.00284,
+     "en": "Mattermost"
+    },
+    {
+     "c": "Rocket.Chat",
+     "a": [],
+     "s": 0.00284,
+     "en": "Rocket.Chat"
+    },
+    {
+     "c": "Zulip",
+     "a": [],
+     "s": 0.00213,
+     "en": "Zulip"
+    },
+    {
+     "c": "Tox",
+     "a": [],
+     "s": 0.00213,
+     "en": "Tox"
+    },
+    {
+     "c": "Jami",
+     "a": [],
+     "s": 0.00142,
+     "en": "Jami"
+    },
+    {
+     "c": "Session",
+     "a": [],
+     "s": 0.00213,
+     "en": "Session"
+    },
+    {
+     "c": "Wickr",
+     "a": [],
+     "s": 0.00213,
+     "en": "Wickr"
+    },
+    {
+     "c": "Keybase",
+     "a": [],
+     "s": 0.00213,
+     "en": "Keybase"
+    },
+    {
+     "c": "Microsoft Lync",
+     "a": [
+      "lync"
+     ],
+     "s": 0.00213,
+     "en": "Microsoft Lync"
+    },
+    {
+     "c": "Сфера",
+     "a": [
+      "sfera"
+     ],
+     "s": 0.00142,
+     "en": "Sfera"
+    },
+    {
+     "c": "Zalo",
+     "a": [],
+     "s": 0.00142,
+     "en": "Zalo"
+    },
+    {
+     "c": "Hike",
+     "a": [],
+     "s": 0.00142,
+     "en": "Hike"
+    },
+    {
+     "c": "Psi",
+     "a": [],
+     "s": 0.00071,
+     "en": "Psi"
+    },
+    {
+     "c": "Adium",
+     "a": [],
+     "s": 0.00071,
+     "en": "Adium"
+    },
+    {
+     "c": "Briar",
+     "a": [
+      "бриар"
+     ],
+     "s": 0.000355,
+     "en": "Briar"
+    },
+    {
+     "c": "Ricochet",
+     "a": [],
+     "s": 0.000355,
+     "en": "Ricochet"
+    },
+    {
+     "c": "Bitmessage",
+     "a": [],
+     "s": 0.000284,
+     "en": "Bitmessage"
+    },
+    {
+     "c": "Cwtch",
+     "a": [],
+     "s": 0.000213,
+     "en": "Cwtch"
+    },
+    {
+     "c": "Berty",
+     "a": [
+      "bertiy",
+      "bertyy"
+     ],
+     "s": 0.000213,
+     "en": "Berty"
+    },
+    {
+     "c": "Status",
+     "a": [
+      "status.im"
+     ],
+     "s": 0.000284,
+     "en": "Status"
+    },
+    {
+     "c": "Olvid",
+     "a": [],
+     "s": 0.000284,
+     "en": "Olvid"
+    },
+    {
+     "c": "Delta Chat",
+     "a": [
+      "deltachat"
+     ],
+     "s": 0.000284,
+     "en": "Delta Chat"
+    },
+    {
+     "c": "Silent Circle",
+     "a": [
+      "silent phone"
+     ],
+     "s": 0.000213,
+     "en": "Silent Circle"
+    },
+    {
+     "c": "Bridgefy",
+     "a": [
+      "bridgefiy",
+      "bridgefyy"
+     ],
+     "s": 0.000213,
+     "en": "Bridgefy"
+    }
+   ],
+   "reject": [
+    "gmail",
+    "почта",
+    "email",
+    "e-mail",
+    "outlook",
+    "sms",
+    "смс"
+   ],
+   "golden": {
+    "c": "Briar",
+    "why": "у него нет центральных серверов: сообщения идут напрямую между устройствами по Bluetooth, Wi-Fi или Tor, а иногда и на флешке"
+   },
+   "judgeHint": "Засчитывать мессенджеры и чат-приложения любой эпохи, в том числе устаревшие (ICQ, MSN) и корпоративные (Slack, Teams). Электронную почту и SMS не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "gmail": "это электронная почта",
+    "почта": "это электронная почта",
+    "email": "это электронная почта",
+    "e-mail": "это электронная почта",
+    "outlook": "это электронная почта",
+    "sms": "это не приложение-мессенджер",
+    "смс": "это не приложение-мессенджер"
+   },
+   "en": {
+    "text": "Name a messenger app",
+    "note": "Any era; email does not count",
+    "hint": "Count messenger and chat apps of any era, including dead ones (ICQ, MSN) and workplace ones (Slack, Teams). Email and SMS do not count. Russian and English names count the same.",
+    "golden": "it has no central servers: messages go straight between devices over Bluetooth, Wi-Fi or Tor, and can even travel on a USB stick",
+    "rejectWhy": {
+     "gmail": "email, not a messenger",
+     "email": "email, not a messenger",
+     "e-mail": "email, not a messenger",
+     "outlook": "email, not a messenger",
+     "sms": "not a messenger app"
+    }
+   }
+  },
+  {
+   "id": "i4r2",
+   "text": "Назовите статистический критерий",
+   "note": "Как t-критерий Стьюдента",
+   "strip": [
+    "критерий",
+    "тест",
+    "test",
+    "statistical test",
+    "статистический",
+    "criterion"
+   ],
+   "answers": [
+    {
+     "c": "t-критерий Стьюдента",
+     "a": [
+      "t-тест",
+      "t test",
+      "критерий стьюдента",
+      "тест стьюдента",
+      "ттест",
+      "t критерий",
+      "student's t-test",
+      "student t test",
+      "t-kritery styudenta",
+      "t-kritery stiudenta",
+      "t-kriteriy styudenta",
+      "t-kriteryy styudenta"
+     ],
+     "s": 0.283,
+     "en": "Student's t-test"
+    },
+    {
+     "c": "Хи-квадрат",
+     "a": [
+      "chi-squared",
+      "chi square",
+      "критерий пирсона",
+      "хи-квадрат пирсона",
+      "критерий хи-квадрат",
+      "chi-squared test",
+      "pearson",
+      "khi-kvadrat",
+      "hi-kvadrat"
+     ],
+     "s": 0.141,
+     "en": "Chi-squared test"
+    },
+    {
+     "c": "ANOVA",
+     "a": [
+      "дисперсионный анализ",
+      "анова",
+      "analysis of variance"
+     ],
+     "s": 0.0753,
+     "en": "ANOVA"
+    },
+    {
+     "c": "Критерий Манна-Уитни",
+     "a": [
+      "манна-уитни",
+      "mann-whitney",
+      "манн уитни",
+      "u-критерий",
+      "u-тест",
+      "wilcoxon rank-sum",
+      "mann-whitney u test",
+      "u test",
+      "kritery manna-uitni",
+      "kriteriy manna-uitni",
+      "kriteryy manna-uitni"
+     ],
+     "s": 0.0565,
+     "en": "Mann-Whitney U test"
+    },
+    {
+     "c": "Критерий Шапиро-Уилка",
+     "a": [
+      "шапиро-уилк",
+      "шапиро уилка",
+      "shapiro-wilk",
+      "тест шапиро",
+      "shapiro-wilk test",
+      "shapiro",
+      "kritery shapiro-uilka",
+      "kriteriy shapiro-uilka",
+      "kriteryy shapiro-uilka"
+     ],
+     "s": 0.0471,
+     "en": "Shapiro-Wilk test"
+    },
+    {
+     "c": "Критерий Колмогорова-Смирнова",
+     "a": [
+      "колмогорова-смирнова",
+      "колмогоров смирнов",
+      "kolmogorov-smirnov",
+      "ks test",
+      "ks-тест",
+      "тест колмогорова",
+      "kolmogorov-smirnov test",
+      "kritery kolmogorova-smirnova",
+      "kriteriy kolmogorova-smirnova",
+      "kriteryy kolmogorova-smirnova"
+     ],
+     "s": 0.0377,
+     "en": "Kolmogorov-Smirnov test"
+    },
+    {
+     "c": "Z-тест",
+     "a": [
+      "z-критерий",
+      "z test"
+     ],
+     "s": 0.0377,
+     "en": "Z-test"
+    },
+    {
+     "c": "Критерий Уилкоксона",
+     "a": [
+      "уилкоксон",
+      "wilcoxon",
+      "критерий знаковых рангов",
+      "wilcoxon signed-rank test",
+      "signed-rank test",
+      "kritery uilkoksona",
+      "kriteriy uilkoksona",
+      "kriteryy uilkoksona"
+     ],
+     "s": 0.0283,
+     "en": "Wilcoxon signed-rank test"
+    },
+    {
+     "c": "Парный t-критерий",
+     "a": [
+      "paired t-test",
+      "парный t-тест",
+      "парный тест",
+      "parny t-kritery",
+      "parniy t-kriteriy",
+      "parnyy t-kriteryy"
+     ],
+     "s": 0.0188,
+     "en": "Paired t-test"
+    },
+    {
+     "c": "Критерий Краскела-Уоллиса",
+     "a": [
+      "краскела-уоллиса",
+      "kruskal-wallis",
+      "kruskal-wallis test",
+      "kritery kraskela-uollisa",
+      "kriteriy kraskela-uollisa",
+      "kriteryy kraskela-uollisa"
+     ],
+     "s": 0.0188,
+     "en": "Kruskal-Wallis test"
+    },
+    {
+     "c": "Критерий Левена",
+     "a": [
+      "тест левена",
+      "levene",
+      "levene test",
+      "levene's test",
+      "kritery levena",
+      "kriteriy levena",
+      "kriteryy levena"
+     ],
+     "s": 0.0113,
+     "en": "Levene's test"
+    },
+    {
+     "c": "F-критерий Фишера",
+     "a": [
+      "f-тест",
+      "f test",
+      "критерий фишера",
+      "f-критерий",
+      "fisher f-test",
+      "f-kritery fishera",
+      "f-kriteriy fishera",
+      "f-kriteryy fishera"
+     ],
+     "s": 0.0113,
+     "en": "F-test"
+    },
+    {
+     "c": "Тест Тьюки",
+     "a": [
+      "tukey",
+      "критерий тьюки",
+      "tukey hsd",
+      "tukey test",
+      "tukey's test",
+      "test tyuki",
+      "test tiuki"
+     ],
+     "s": 0.0113,
+     "en": "Tukey's test"
+    },
+    {
+     "c": "Критерий Бартлетта",
+     "a": [
+      "bartlett",
+      "тест бартлетта",
+      "bartlett test",
+      "bartlett's test",
+      "kritery bartletta",
+      "kriteriy bartletta",
+      "kriteryy bartletta"
+     ],
+     "s": 0.00753,
+     "en": "Bartlett's test"
+    },
+    {
+     "c": "Критерий Дарбина-Уотсона",
+     "a": [
+      "дарбин-уотсон",
+      "durbin-watson",
+      "дарбина-уотсона",
+      "durbin-watson test",
+      "kritery darbina-uotsona",
+      "kriteriy darbina-uotsona",
+      "kriteryy darbina-uotsona"
+     ],
+     "s": 0.00753,
+     "en": "Durbin-Watson test"
+    },
+    {
+     "c": "Корреляция Пирсона",
+     "a": [
+      "критерий пирсона для корреляции",
+      "pearson correlation",
+      "коэффициент пирсона",
+      "pearson correlation test",
+      "korrelyatsiya pirsona",
+      "korreliatsiia pirsona"
+     ],
+     "s": 0.00942,
+     "en": "Pearson correlation test"
+    },
+    {
+     "c": "Корреляция Спирмена",
+     "a": [
+      "критерий спирмена",
+      "spearman",
+      "spearman correlation",
+      "ранговая корреляция",
+      "spearman's rank correlation test",
+      "korrelyatsiya spirmena",
+      "korreliatsiia spirmena"
+     ],
+     "s": 0.00942,
+     "en": "Spearman's rank correlation test"
+    },
+    {
+     "c": "Критерий знаков",
+     "a": [
+      "sign test",
+      "kritery znakov",
+      "kriteriy znakov",
+      "kriteryy znakov"
+     ],
+     "s": 0.00565,
+     "en": "Sign test"
+    },
+    {
+     "c": "Критерий Фридмана",
+     "a": [
+      "friedman",
+      "friedman test",
+      "kritery fridmana",
+      "kriteriy fridmana",
+      "kriteryy fridmana"
+     ],
+     "s": 0.00565,
+     "en": "Friedman test"
+    },
+    {
+     "c": "Поправка Бонферрони",
+     "a": [
+      "тест бонферрони",
+      "bonferroni",
+      "bonferroni correction",
+      "bonferroni test",
+      "popravka bonferroni"
+     ],
+     "s": 0.00942,
+     "en": "Bonferroni test"
+    },
+    {
+     "c": "Тест Дики-Фуллера",
+     "a": [
+      "дики-фуллер",
+      "dickey-fuller",
+      "adf",
+      "adf test",
+      "adf-тест",
+      "dickey-fuller test",
+      "test diki-fullera"
+     ],
+     "s": 0.00753,
+     "en": "Dickey-Fuller test"
+    },
+    {
+     "c": "Критерий Андерсона-Дарлинга",
+     "a": [
+      "андерсона-дарлинга",
+      "anderson-darling",
+      "anderson-darling test",
+      "kritery andersona-darlinga",
+      "kriteriy andersona-darlinga",
+      "kriteryy andersona-darlinga"
+     ],
+     "s": 0.00565,
+     "en": "Anderson-Darling test"
+    },
+    {
+     "c": "Тест Гранжера",
+     "a": [
+      "granger",
+      "granger causality",
+      "причинность по гранжеру",
+      "granger causality test",
+      "test granzhera"
+     ],
+     "s": 0.00565,
+     "en": "Granger causality test"
+    },
+    {
+     "c": "Тест Бреуша-Пагана",
+     "a": [
+      "breusch-pagan",
+      "бреуш-паган",
+      "breusch-pagan test",
+      "test breusha-pagana"
+     ],
+     "s": 0.00377,
+     "en": "Breusch-Pagan test"
+    },
+    {
+     "c": "Тест Уайта",
+     "a": [
+      "white test",
+      "white's test",
+      "test uayta"
+     ],
+     "s": 0.00283,
+     "en": "White test"
+    },
+    {
+     "c": "Критерий Крамера-фон Мизеса",
+     "a": [
+      "cramer-von mises",
+      "крамер фон мизес",
+      "cramer-von mises test",
+      "kritery kramera-fon mizesa",
+      "kriteriy kramera-fon mizesa",
+      "kriteryy kramera-fon mizesa"
+     ],
+     "s": 0.00283,
+     "en": "Cramer-von Mises test"
+    },
+    {
+     "c": "Критерий Лиллиефорса",
+     "a": [
+      "lilliefors",
+      "lilliefors test",
+      "kritery lilliyeforsa",
+      "kritery lillieforsa",
+      "kriteriy lilliyeforsa",
+      "kriteryy lilliyeforsa"
+     ],
+     "s": 0.00283,
+     "en": "Lilliefors test"
+    },
+    {
+     "c": "Критерий Харке-Бера",
+     "a": [
+      "jarque-bera",
+      "харке-бера",
+      "jarque-bera test",
+      "kritery kharke-bera",
+      "kritery harke-bera",
+      "kriteriy kharke-bera",
+      "kriteryy kharke-bera"
+     ],
+     "s": 0.00377,
+     "en": "Jarque-Bera test"
+    },
+    {
+     "c": "Критерий Мак-Немара",
+     "a": [
+      "mcnemar",
+      "макнемара",
+      "критерий макнемара",
+      "mcnemar's test",
+      "kritery mak-nemara",
+      "kriteriy mak-nemara",
+      "kriteryy mak-nemara"
+     ],
+     "s": 0.00377,
+     "en": "McNemar's test"
+    },
+    {
+     "c": "Критерий Кохрана",
+     "a": [
+      "cochran",
+      "cochran's q",
+      "q-тест кохрана",
+      "cochran's q test",
+      "kritery kokhrana",
+      "kritery kohrana",
+      "kriteriy kokhrana",
+      "kriteryy kokhrana"
+     ],
+     "s": 0.00283,
+     "en": "Cochran's Q test"
+    },
+    {
+     "c": "Критерий Мантеля-Хензеля",
+     "a": [
+      "mantel-haenszel",
+      "мантель хензель",
+      "cochran-mantel-haenszel test",
+      "kritery mantelya-khenzelya",
+      "kritery mantelia-henzelia",
+      "kriteriy mantelya-khenzelya",
+      "kriteryy mantelya-khenzelya"
+     ],
+     "s": 0.00188,
+     "en": "Cochran-Mantel-Haenszel test"
+    },
+    {
+     "c": "Критерий Граббса",
+     "a": [
+      "grubbs",
+      "grubbs test",
+      "grubbs's test",
+      "kritery grabbsa",
+      "kriteriy grabbsa",
+      "kriteryy grabbsa"
+     ],
+     "s": 0.00283,
+     "en": "Grubbs's test"
+    },
+    {
+     "c": "Критерий Диксона",
+     "a": [
+      "dixon",
+      "dixon q test",
+      "q-тест диксона",
+      "dixon's q test",
+      "kritery diksona",
+      "kriteriy diksona",
+      "kriteryy diksona"
+     ],
+     "s": 0.00188,
+     "en": "Dixon's Q test"
+    },
+    {
+     "c": "Критерий Хотеллинга",
+     "a": [
+      "hotelling",
+      "hotelling t2",
+      "t2 хотеллинга",
+      "hotelling's t-squared test",
+      "kritery khotellinga",
+      "kritery hotellinga",
+      "kriteriy khotellinga",
+      "kriteryy khotellinga"
+     ],
+     "s": 0.00283,
+     "en": "Hotelling's T-squared test"
+    },
+    {
+     "c": "Критерий Брауна-Форсайта",
+     "a": [
+      "brown-forsythe",
+      "brown-forsythe test",
+      "kritery brauna-forsayta",
+      "kriteriy brauna-forsayta",
+      "kriteryy brauna-forsayta"
+     ],
+     "s": 0.00188,
+     "en": "Brown-Forsythe test"
+    },
+    {
+     "c": "Критерий Уэлча",
+     "a": [
+      "welch",
+      "welch t-test",
+      "тест уэлча",
+      "t-критерий уэлча",
+      "welch's t-test",
+      "welch test",
+      "kritery uelcha",
+      "kriteriy uelcha",
+      "kriteryy uelcha"
+     ],
+     "s": 0.00942,
+     "en": "Welch's t-test"
+    },
+    {
+     "c": "Критерий Ансари-Брэдли",
+     "a": [
+      "ansari-bradley",
+      "ansari-bradley test",
+      "kritery ansari-bredli",
+      "kriteriy ansari-bredli",
+      "kriteryy ansari-bredli"
+     ],
+     "s": 0.000942,
+     "en": "Ansari-Bradley test"
+    },
+    {
+     "c": "Медианный критерий Муда",
+     "a": [
+      "mood test",
+      "mood's test",
+      "mood's median test",
+      "medianny kritery muda",
+      "medianniy kriteriy muda",
+      "mediannyy kriteryy muda"
+     ],
+     "s": 0.000942,
+     "en": "Mood's median test"
+    },
+    {
+     "c": "Тест Вальда",
+     "a": [
+      "wald test",
+      "критерий вальда",
+      "wald",
+      "test valda"
+     ],
+     "s": 0.00377,
+     "en": "Wald test"
+    },
+    {
+     "c": "Критерий отношения правдоподобия",
+     "a": [
+      "likelihood ratio test",
+      "lrt",
+      "тест отношения правдоподобия",
+      "kritery otnosheniya pravdopodobiya",
+      "kritery otnosheniia pravdopodobiia",
+      "kriteriy otnosheniya pravdopodobiya",
+      "kriteryy otnosheniya pravdopodobiya"
+     ],
+     "s": 0.00377,
+     "en": "Likelihood ratio test"
+    },
+    {
+     "c": "Тест множителей Лагранжа",
+     "a": [
+      "lagrange multiplier test",
+      "lm test",
+      "test mnozhiteley lagranzha"
+     ],
+     "s": 0.00188,
+     "en": "Lagrange multiplier test"
+    },
+    {
+     "c": "Тест Хаусмана",
+     "a": [
+      "hausman",
+      "hausman test",
+      "test khausmana",
+      "test hausmana"
+     ],
+     "s": 0.00188,
+     "en": "Hausman test"
+    },
+    {
+     "c": "Тест Рамсея",
+     "a": [
+      "ramsey reset",
+      "reset test",
+      "ramsey reset test",
+      "test ramseya",
+      "test ramseia"
+     ],
+     "s": 0.00141,
+     "en": "Ramsey RESET test"
+    },
+    {
+     "c": "Критерий Чоу",
+     "a": [
+      "chow test",
+      "тест чоу",
+      "chow",
+      "kritery chou",
+      "kriteriy chou",
+      "kriteryy chou"
+     ],
+     "s": 0.00141,
+     "en": "Chow test"
+    },
+    {
+     "c": "Тест KPSS",
+     "a": [
+      "kpss",
+      "kpss test",
+      "test kpss"
+     ],
+     "s": 0.00141,
+     "en": "KPSS test"
+    },
+    {
+     "c": "Тест Филлипса-Перрона",
+     "a": [
+      "phillips-perron",
+      "pp test",
+      "phillips-perron test",
+      "test fillipsa-perrona"
+     ],
+     "s": 0.00141,
+     "en": "Phillips-Perron test"
+    },
+    {
+     "c": "Критерий Льюнга-Бокса",
+     "a": [
+      "ljung-box",
+      "box-ljung",
+      "льюнга-бокса",
+      "ljung-box test",
+      "kritery lyunga-boksa",
+      "kritery liunga-boksa",
+      "kriteriy lyunga-boksa",
+      "kriteryy lyunga-boksa"
+     ],
+     "s": 0.00188,
+     "en": "Ljung-Box test"
+    },
+    {
+     "c": "Точный критерий Фишера",
+     "a": [
+      "fisher exact",
+      "fisher's exact test",
+      "fisher exact test",
+      "тест фишера точный",
+      "tochny kritery fishera",
+      "tochniy kriteriy fishera",
+      "tochnyy kriteryy fishera"
+     ],
+     "s": 0.00188,
+     "en": "Fisher's exact test"
+    },
+    {
+     "c": "Тест Шеффе",
+     "a": [
+      "scheffe",
+      "scheffe test",
+      "scheffe's test",
+      "test sheffe"
+     ],
+     "s": 0.00113,
+     "en": "Scheffe's test"
+    },
+    {
+     "c": "Критерий Даннета",
+     "a": [
+      "dunnett",
+      "dunnett test",
+      "dunnett's test",
+      "kritery danneta",
+      "kriteriy danneta",
+      "kriteryy danneta"
+     ],
+     "s": 0.00113,
+     "en": "Dunnett's test"
+    },
+    {
+     "c": "Критерий Дана",
+     "a": [
+      "dunn",
+      "dunn test",
+      "dunn's test",
+      "kritery dana",
+      "kriteriy dana",
+      "kriteryy dana"
+     ],
+     "s": 0.000942,
+     "en": "Dunn's test"
+    },
+    {
+     "c": "Критерий Ньюмена-Кейлса",
+     "a": [
+      "newman-keuls",
+      "student-newman-keuls",
+      "newman-keuls test",
+      "kritery nyumena-keylsa",
+      "kritery niumena-keylsa",
+      "kriteriy nyumena-keylsa",
+      "kriteryy nyumena-keylsa"
+     ],
+     "s": 0.000753,
+     "en": "Newman-Keuls test"
+    },
+    {
+     "c": "Метод Холма",
+     "a": [
+      "holm",
+      "holm-bonferroni",
+      "поправка холма",
+      "holm-bonferroni method",
+      "metod kholma",
+      "metod holma"
+     ],
+     "s": 0.00188,
+     "en": "Holm-Bonferroni method"
+    },
+    {
+     "c": "Метод Бенджамини-Хохберга",
+     "a": [
+      "benjamini-hochberg",
+      "fdr",
+      "benjamini-hochberg procedure",
+      "metod bendzhamini-khokhberga",
+      "metod bendzhamini-hohberga"
+     ],
+     "s": 0.00113,
+     "en": "Benjamini-Hochberg procedure"
+    },
+    {
+     "c": "Критерий Пейджа",
+     "a": [
+      "page test",
+      "page's trend test",
+      "kritery peydzha",
+      "kriteriy peydzha",
+      "kriteryy peydzha"
+     ],
+     "s": 0.000565,
+     "en": "Page's trend test"
+    },
+    {
+     "c": "Критерий Джонкхиера",
+     "a": [
+      "jonckheere",
+      "jonckheere-terpstra",
+      "jonckheere's trend test",
+      "kritery dzhonkkhiyera",
+      "kritery dzhonkhiera",
+      "joncheere's trend test",
+      "kriteriy dzhonkkhiyera",
+      "kriteryy dzhonkkhiyera"
+     ],
+     "s": 0.000565,
+     "en": "Jonckheere's trend test"
+    },
+    {
+     "c": "Критерий Мозеса",
+     "a": [
+      "moses test",
+      "kritery mozesa",
+      "kriteriy mozesa",
+      "kriteryy mozesa"
+     ],
+     "s": 0.000377,
+     "en": "Moses test"
+    },
+    {
+     "c": "Критерий Зигеля-Тьюки",
+     "a": [
+      "siegel-tukey",
+      "siegel-tukey test",
+      "kritery zigelya-tyuki",
+      "kritery zigelia-tiuki",
+      "kriteriy zigelya-tyuki",
+      "kriteryy zigelya-tyuki"
+     ],
+     "s": 0.000377,
+     "en": "Siegel-Tukey test"
+    },
+    {
+     "c": "Критерий Кендалла",
+     "a": [
+      "kendall",
+      "kendall tau",
+      "тау кендалла",
+      "kendall rank correlation test",
+      "kritery kendalla",
+      "kriteriy kendalla",
+      "kriteryy kendalla"
+     ],
+     "s": 0.00283,
+     "en": "Kendall rank correlation test"
+    },
+    {
+     "c": "Критерий Шапиро-Франсиа",
+     "a": [
+      "shapiro-francia",
+      "shapiro-francia test",
+      "kritery shapiro-fransia",
+      "kriteriy shapiro-fransia",
+      "kriteryy shapiro-fransia"
+     ],
+     "s": 0.000377,
+     "en": "Shapiro-Francia test"
+    },
+    {
+     "c": "Критерий Эппса-Палли",
+     "a": [
+      "epps-pulley",
+      "epps-pulley test",
+      "kritery eppsa-palli",
+      "kriteriy eppsa-palli",
+      "kriteryy eppsa-palli"
+     ],
+     "s": 0.000283,
+     "en": "Epps-Pulley test"
+    },
+    {
+     "c": "Критерий Баумгартнера-Вайса-Шиндлера",
+     "a": [
+      "baumgartner-weiss-schindler",
+      "bws test",
+      "baumgartner-weiss-schindler test",
+      "kritery baumgartnera-vaysa-shindlera",
+      "kriteriy baumgartnera-vaysa-shindlera",
+      "kriteryy baumgartnera-vaysa-shindlera"
+     ],
+     "s": 0.000283,
+     "en": "Baumgartner-Weiss-Schindler test"
+    }
+   ],
+   "reject": [
+    "p-value",
+    "p value",
+    "среднее",
+    "дисперсия",
+    "regression",
+    "регрессия",
+    "корреляция",
+    "mean",
+    "variance",
+    "correlation"
+   ],
+   "golden": {
+    "c": "Точный критерий Фишера",
+    "why": "Рональд Фишер придумал его, когда Мюриэл Бристоль заявила, что по вкусу отличит чай, в который налили молоко сначала, от чая, в который молоко добавили потом"
+   },
+   "judgeHint": "Засчитывать статистические критерии и тесты гипотез (параметрические и непараметрические), в том числе тесты нормальности, стационарности и поправки на множественные сравнения. Меры (среднее), модели (регрессия) и p-value не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "p-value": "это не критерий, а число",
+    "p value": "это не критерий, а число",
+    "среднее": "это не критерий",
+    "дисперсия": "это не критерий",
+    "regression": "это модель, а не критерий",
+    "регрессия": "это модель, а не критерий",
+    "корреляция": "это мера связи, а не критерий"
+   },
+   "en": {
+    "text": "Name a statistical test",
+    "note": "Like the t-test",
+    "hint": "Count statistical tests and hypothesis tests (parametric and non-parametric), including normality and stationarity tests and multiple-comparison corrections. Measures (the mean), models (regression) and p-values do not count. Russian and English names count the same.",
+    "golden": "Ronald Fisher devised it after Muriel Bristol claimed she could taste whether the milk or the tea went into the cup first",
+    "rejectWhy": {
+     "p-value": "a number, not a test",
+     "mean": "not a test",
+     "variance": "not a test",
+     "regression": "a model, not a test",
+     "correlation": "a measure, not a test"
+    }
+   }
+  },
+  {
+   "id": "i4r3",
+   "text": "Назовите дистрибутив Linux",
+   "note": "Для компьютера, сервера или телефона",
+   "strip": [
+    "дистрибутив",
+    "distribution",
+    "distro",
+    "linux",
+    "линукс",
+    "os",
+    "ос"
+   ],
+   "answers": [
+    {
+     "c": "Ubuntu",
+     "a": [
+      "убунту"
+     ],
+     "s": 0.23,
+     "en": "Ubuntu"
+    },
+    {
+     "c": "Debian",
+     "a": [
+      "дебиан"
+     ],
+     "s": 0.0921,
+     "en": "Debian"
+    },
+    {
+     "c": "Arch Linux",
+     "a": [
+      "арч",
+      "arch",
+      "арч линукс"
+     ],
+     "s": 0.0768,
+     "en": "Arch Linux"
+    },
+    {
+     "c": "Fedora",
+     "a": [
+      "федора"
+     ],
+     "s": 0.0614,
+     "en": "Fedora"
+    },
+    {
+     "c": "Linux Mint",
+     "a": [
+      "минт",
+      "mint",
+      "линукс минт"
+     ],
+     "s": 0.0614,
+     "en": "Linux Mint"
+    },
+    {
+     "c": "CentOS",
+     "a": [
+      "центос",
+      "сентос",
+      "cent os"
+     ],
+     "s": 0.0461,
+     "en": "CentOS"
+    },
+    {
+     "c": "Red Hat Enterprise Linux",
+     "a": [
+      "rhel",
+      "ред хат",
+      "red hat",
+      "редхат"
+     ],
+     "s": 0.0384,
+     "en": "Red Hat Enterprise Linux"
+    },
+    {
+     "c": "openSUSE",
+     "a": [
+      "опенсьюзе",
+      "suse",
+      "опенсузе",
+      "sles"
+     ],
+     "s": 0.023,
+     "en": "openSUSE"
+    },
+    {
+     "c": "Kali Linux",
+     "a": [
+      "кали",
+      "kali",
+      "кали линукс"
+     ],
+     "s": 0.0307,
+     "en": "Kali Linux"
+    },
+    {
+     "c": "Gentoo",
+     "a": [
+      "генту"
+     ],
+     "s": 0.023,
+     "en": "Gentoo"
+    },
+    {
+     "c": "Manjaro",
+     "a": [
+      "манжаро"
+     ],
+     "s": 0.023,
+     "en": "Manjaro"
+    },
+    {
+     "c": "Android",
+     "a": [
+      "андроид"
+     ],
+     "s": 0.0154,
+     "en": "Android"
+    },
+    {
+     "c": "Elementary OS",
+     "a": [
+      "элементари",
+      "elementary",
+      "elementariy os",
+      "elementaryy os"
+     ],
+     "s": 0.00921,
+     "en": "elementary OS"
+    },
+    {
+     "c": "Pop!_OS",
+     "a": [
+      "pop os",
+      "поп ос"
+     ],
+     "s": 0.0115,
+     "en": "Pop!_OS"
+    },
+    {
+     "c": "Alpine Linux",
+     "a": [
+      "альпайн",
+      "alpine"
+     ],
+     "s": 0.0115,
+     "en": "Alpine Linux"
+    },
+    {
+     "c": "Rocky Linux",
+     "a": [
+      "rocky",
+      "роки линукс",
+      "rockiy linux",
+      "rockyy linux"
+     ],
+     "s": 0.00921,
+     "en": "Rocky Linux"
+    },
+    {
+     "c": "AlmaLinux",
+     "a": [
+      "alma",
+      "альма",
+      "альмалинукс"
+     ],
+     "s": 0.00768,
+     "en": "AlmaLinux"
+    },
+    {
+     "c": "Astra Linux",
+     "a": [
+      "астра",
+      "astra",
+      "астра линукс"
+     ],
+     "s": 0.00921,
+     "en": "Astra Linux"
+    },
+    {
+     "c": "ALT Linux",
+     "a": [
+      "альт",
+      "alt",
+      "альт линукс"
+     ],
+     "s": 0.00768,
+     "en": "ALT Linux"
+    },
+    {
+     "c": "РЕД ОС",
+     "a": [
+      "red os"
+     ],
+     "s": 0.00461,
+     "en": "RED OS"
+    },
+    {
+     "c": "Mandriva",
+     "a": [
+      "мандрива",
+      "mandrake",
+      "мандрейк"
+     ],
+     "s": 0.00768,
+     "en": "Mandriva"
+    },
+    {
+     "c": "Slackware",
+     "a": [
+      "слакварь",
+      "слэкваре",
+      "слакваре"
+     ],
+     "s": 0.00154,
+     "en": "Slackware"
+    },
+    {
+     "c": "Zorin OS",
+     "a": [
+      "zorin",
+      "зорин"
+     ],
+     "s": 0.00614,
+     "en": "Zorin OS"
+    },
+    {
+     "c": "MX Linux",
+     "a": [
+      "mx",
+      "эмикс"
+     ],
+     "s": 0.00614,
+     "en": "MX Linux"
+    },
+    {
+     "c": "Void Linux",
+     "a": [
+      "void",
+      "войд"
+     ],
+     "s": 0.00461,
+     "en": "Void Linux"
+    },
+    {
+     "c": "NixOS",
+     "a": [
+      "nix",
+      "никс"
+     ],
+     "s": 0.00614,
+     "en": "NixOS"
+    },
+    {
+     "c": "Tails",
+     "a": [
+      "тейлс"
+     ],
+     "s": 0.00614,
+     "en": "Tails"
+    },
+    {
+     "c": "Qubes OS",
+     "a": [
+      "qubes",
+      "кубес"
+     ],
+     "s": 0.00461,
+     "en": "Qubes OS"
+    },
+    {
+     "c": "Linux Lite",
+     "a": [],
+     "s": 0.0023,
+     "en": "Linux Lite"
+    },
+    {
+     "c": "Puppy Linux",
+     "a": [
+      "puppy",
+      "паппи",
+      "puppiy linux",
+      "puppyy linux"
+     ],
+     "s": 0.00384,
+     "en": "Puppy Linux"
+    },
+    {
+     "c": "Knoppix",
+     "a": [
+      "кноппикс"
+     ],
+     "s": 0.00461,
+     "en": "Knoppix"
+    },
+    {
+     "c": "Raspberry Pi OS",
+     "a": [
+      "raspbian",
+      "распбиан",
+      "raspberriy pi os",
+      "raspberryy pi os"
+     ],
+     "s": 0.00768,
+     "en": "Raspberry Pi OS"
+    },
+    {
+     "c": "ChromeOS",
+     "a": [
+      "chrome os",
+      "хром ос"
+     ],
+     "s": 0.00461,
+     "en": "ChromeOS"
+    },
+    {
+     "c": "Tizen",
+     "a": [
+      "тизен"
+     ],
+     "s": 0.00307,
+     "en": "Tizen"
+    },
+    {
+     "c": "Sailfish OS",
+     "a": [
+      "sailfish",
+      "сейлфиш"
+     ],
+     "s": 0.0023,
+     "en": "Sailfish OS"
+    },
+    {
+     "c": "Ubuntu Touch",
+     "a": [],
+     "s": 0.00154,
+     "en": "Ubuntu Touch"
+    },
+    {
+     "c": "postmarketOS",
+     "a": [
+      "postmarket",
+      "постмаркет"
+     ],
+     "s": 0.00154,
+     "en": "postmarketOS"
+    },
+    {
+     "c": "Deepin",
+     "a": [
+      "дипин"
+     ],
+     "s": 0.00307,
+     "en": "Deepin"
+    },
+    {
+     "c": "Solus",
+     "a": [
+      "солус"
+     ],
+     "s": 0.0023,
+     "en": "Solus"
+    },
+    {
+     "c": "EndeavourOS",
+     "a": [
+      "endeavour",
+      "эндевор"
+     ],
+     "s": 0.00307,
+     "en": "EndeavourOS"
+    },
+    {
+     "c": "Garuda Linux",
+     "a": [
+      "garuda",
+      "гаруда"
+     ],
+     "s": 0.0023,
+     "en": "Garuda Linux"
+    },
+    {
+     "c": "Artix Linux",
+     "a": [
+      "artix"
+     ],
+     "s": 0.00115,
+     "en": "Artix Linux"
+    },
+    {
+     "c": "Parrot OS",
+     "a": [
+      "parrot",
+      "паррот"
+     ],
+     "s": 0.00307,
+     "en": "Parrot OS"
+    },
+    {
+     "c": "BackTrack",
+     "a": [
+      "бэктрек"
+     ],
+     "s": 0.00307,
+     "en": "BackTrack"
+    },
+    {
+     "c": "Clear Linux",
+     "a": [
+      "clear"
+     ],
+     "s": 0.00154,
+     "en": "Clear Linux"
+    },
+    {
+     "c": "Oracle Linux",
+     "a": [
+      "oracle"
+     ],
+     "s": 0.00461,
+     "en": "Oracle Linux"
+    },
+    {
+     "c": "Amazon Linux",
+     "a": [
+      "amazon"
+     ],
+     "s": 0.00307,
+     "en": "Amazon Linux"
+    },
+    {
+     "c": "Scientific Linux",
+     "a": [
+      "scientific"
+     ],
+     "s": 0.0023,
+     "en": "Scientific Linux"
+    },
+    {
+     "c": "Yellow Dog Linux",
+     "a": [
+      "yellow dog",
+      "ellow dog linux"
+     ],
+     "s": 0.000768,
+     "en": "Yellow Dog Linux"
+    },
+    {
+     "c": "Mageia",
+     "a": [],
+     "s": 0.00154,
+     "en": "Mageia"
+    },
+    {
+     "c": "PCLinuxOS",
+     "a": [
+      "pclos"
+     ],
+     "s": 0.00154,
+     "en": "PCLinuxOS"
+    },
+    {
+     "c": "Sabayon",
+     "a": [
+      "сабайон",
+      "sabaen"
+     ],
+     "s": 0.00154,
+     "en": "Sabayon"
+    },
+    {
+     "c": "Lubuntu",
+     "a": [
+      "лубунту"
+     ],
+     "s": 0.00384,
+     "en": "Lubuntu"
+    },
+    {
+     "c": "Xubuntu",
+     "a": [
+      "хубунту"
+     ],
+     "s": 0.00384,
+     "en": "Xubuntu"
+    },
+    {
+     "c": "Kubuntu",
+     "a": [
+      "кубунту"
+     ],
+     "s": 0.00384,
+     "en": "Kubuntu"
+    },
+    {
+     "c": "Ubuntu MATE",
+     "a": [],
+     "s": 0.00154,
+     "en": "Ubuntu MATE"
+    },
+    {
+     "c": "Trisquel",
+     "a": [],
+     "s": 0.000768,
+     "en": "Trisquel"
+    },
+    {
+     "c": "Parabola",
+     "a": [
+      "parabola gnu/linux-libre"
+     ],
+     "s": 0.000614,
+     "en": "Parabola GNU/Linux-libre"
+    },
+    {
+     "c": "Slax",
+     "a": [],
+     "s": 0.000614,
+     "en": "Slax"
+    },
+    {
+     "c": "Tiny Core Linux",
+     "a": [
+      "tiny core",
+      "tiniy core linux",
+      "tinyy core linux"
+     ],
+     "s": 0.000614,
+     "en": "Tiny Core Linux"
+    },
+    {
+     "c": "Damn Small Linux",
+     "a": [
+      "dsl"
+     ],
+     "s": 0.000614,
+     "en": "Damn Small Linux"
+    },
+    {
+     "c": "Bodhi Linux",
+     "a": [
+      "bodhi"
+     ],
+     "s": 0.000614,
+     "en": "Bodhi Linux"
+    },
+    {
+     "c": "CRUX",
+     "a": [],
+     "s": 0.000461,
+     "en": "CRUX"
+    },
+    {
+     "c": "Salix",
+     "a": [],
+     "s": 0.000461,
+     "en": "Salix"
+    },
+    {
+     "c": "Zenwalk",
+     "a": [],
+     "s": 0.000384,
+     "en": "Zenwalk"
+    },
+    {
+     "c": "Vector Linux",
+     "a": [],
+     "s": 0.000384,
+     "en": "Vector Linux"
+    },
+    {
+     "c": "Porteus",
+     "a": [],
+     "s": 0.000384,
+     "en": "Porteus"
+    },
+    {
+     "c": "Absolute Linux",
+     "a": [],
+     "s": 0.000307,
+     "en": "Absolute Linux"
+    },
+    {
+     "c": "Linux From Scratch",
+     "a": [
+      "lfs"
+     ],
+     "s": 0.0023,
+     "en": "Linux From Scratch"
+    },
+    {
+     "c": "Calculate Linux",
+     "a": [
+      "calculate"
+     ],
+     "s": 0.000768,
+     "en": "Calculate Linux"
+    },
+    {
+     "c": "ROSA Linux",
+     "a": [
+      "rosa",
+      "роса"
+     ],
+     "s": 0.00307,
+     "en": "ROSA Linux"
+    },
+    {
+     "c": "Simply Linux",
+     "a": [
+      "simpliy linux",
+      "simplyy linux"
+     ],
+     "s": 0.00115,
+     "en": "Simply Linux"
+    },
+    {
+     "c": "Turbolinux",
+     "a": [],
+     "s": 0.000614,
+     "en": "Turbolinux"
+    },
+    {
+     "c": "Caldera OpenLinux",
+     "a": [
+      "caldera"
+     ],
+     "s": 0.000614,
+     "en": "Caldera OpenLinux"
+    },
+    {
+     "c": "Corel Linux",
+     "a": [
+      "corel"
+     ],
+     "s": 0.000384,
+     "en": "Corel Linux"
+    }
+   ],
+   "reject": [
+    "windows",
+    "macos",
+    "mac os",
+    "linux",
+    "gnu",
+    "ядро",
+    "kernel",
+    "unix",
+    "freebsd",
+    "ios"
+   ],
+   "golden": {
+    "c": "Slackware",
+    "why": "самый старый дистрибутив, который до сих пор выпускается: Патрик Фолькердинг выпустил первую версию 17 июля 1993 года"
+   },
+   "judgeHint": "Засчитывать дистрибутивы на ядре Linux: настольные, серверные, мобильные и специализированные, в том числе производные (Lubuntu, Rocky) и российские (Astra, ALT). Windows, macOS, FreeBSD и сам Linux как слово не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "windows": "это не Linux",
+    "macos": "это не Linux",
+    "mac os": "это не Linux",
+    "linux": "нужен конкретный дистрибутив",
+    "gnu": "это проект, а не дистрибутив",
+    "ядро": "нужен конкретный дистрибутив",
+    "kernel": "нужен конкретный дистрибутив",
+    "unix": "это не Linux",
+    "freebsd": "это не Linux",
+    "ios": "это не Linux"
+   },
+   "en": {
+    "text": "Name a Linux distribution",
+    "note": "Desktop, server or phone",
+    "hint": "Count distributions built on the Linux kernel: desktop, server, mobile and specialised, including derivatives (Lubuntu, Rocky) and Russian ones (Astra, ALT). Windows, macOS, FreeBSD and the word Linux alone do not count. Russian and English names count the same.",
+    "golden": "the oldest distribution still maintained: Patrick Volkerding released the first version on 17 July 1993",
+    "rejectWhy": {
+     "windows": "not Linux",
+     "macos": "not Linux",
+     "mac os": "not Linux",
+     "linux": "a specific distribution is needed",
+     "gnu": "a project, not a distribution",
+     "kernel": "a specific distribution is needed",
+     "unix": "not Linux",
+     "freebsd": "not Linux",
+     "ios": "not Linux"
+    }
+   }
+  },
+  {
+   "id": "i4r4",
+   "text": "Назовите компьютер, выпущенный до 1990 года",
+   "note": "Модель или машину, любой страны",
+   "strip": [
+    "компьютер",
+    "computer",
+    "эвм",
+    "пк",
+    "pc",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "IBM PC",
+     "a": [
+      "ibm 5150",
+      "айбиэм пк",
+      "ibm personal computer"
+     ],
+     "s": 0.195,
+     "en": "IBM PC"
+    },
+    {
+     "c": "Commodore 64",
+     "a": [
+      "c64",
+      "комодор 64",
+      "коммодор 64",
+      "комодор"
+     ],
+     "s": 0.0837,
+     "en": "Commodore 64"
+    },
+    {
+     "c": "ZX Spectrum",
+     "a": [
+      "спектрум",
+      "zx",
+      "зх спектрум",
+      "sinclair zx spectrum",
+      "синклер",
+      "spectrum",
+      "sinclair"
+     ],
+     "s": 0.0781,
+     "en": "ZX Spectrum"
+    },
+    {
+     "c": "Apple II",
+     "a": [
+      "эппл 2",
+      "apple 2",
+      "эппл ii"
+     ],
+     "s": 0.0669,
+     "en": "Apple II"
+    },
+    {
+     "c": "ENIAC",
+     "a": [
+      "эниак"
+     ],
+     "s": 0.0558,
+     "en": "ENIAC"
+    },
+    {
+     "c": "Macintosh",
+     "a": [
+      "макинтош",
+      "mac",
+      "первый mac",
+      "apple macintosh",
+      "мак"
+     ],
+     "s": 0.0446,
+     "en": "Macintosh"
+    },
+    {
+     "c": "Altair 8800",
+     "a": [
+      "альтаир",
+      "altair",
+      "альтаир 8800"
+     ],
+     "s": 0.0391,
+     "en": "Altair 8800"
+    },
+    {
+     "c": "Atari 800",
+     "a": [
+      "атари 800",
+      "atari",
+      "атари"
+     ],
+     "s": 0.0223,
+     "en": "Atari 800"
+    },
+    {
+     "c": "UNIVAC",
+     "a": [
+      "юнивак",
+      "univac i"
+     ],
+     "s": 0.0223,
+     "en": "UNIVAC"
+    },
+    {
+     "c": "Apple I",
+     "a": [
+      "эппл 1",
+      "apple 1"
+     ],
+     "s": 0.0167,
+     "en": "Apple I"
+    },
+    {
+     "c": "Amiga",
+     "a": [
+      "амига",
+      "commodore amiga",
+      "amiga 1000"
+     ],
+     "s": 0.0167,
+     "en": "Amiga"
+    },
+    {
+     "c": "Электроника БК-0010",
+     "a": [
+      "бк-0010",
+      "бк",
+      "электроника бк",
+      "elektronika bk-0010",
+      "bk-0010"
+     ],
+     "s": 0.0167,
+     "en": "Elektronika BK-0010"
+    },
+    {
+     "c": "БЭСМ-6",
+     "a": [
+      "бэсм",
+      "бэсм6",
+      "besm-6",
+      "besm"
+     ],
+     "s": 0.0167,
+     "en": "BESM-6"
+    },
+    {
+     "c": "Atari ST",
+     "a": [
+      "атари st"
+     ],
+     "s": 0.0112,
+     "en": "Atari ST"
+    },
+    {
+     "c": "BBC Micro",
+     "a": [
+      "bbc",
+      "би-би-си микро"
+     ],
+     "s": 0.0112,
+     "en": "BBC Micro"
+    },
+    {
+     "c": "Amstrad CPC",
+     "a": [
+      "amstrad",
+      "амстрад"
+     ],
+     "s": 0.00837,
+     "en": "Amstrad CPC"
+    },
+    {
+     "c": "TRS-80",
+     "a": [
+      "trs80"
+     ],
+     "s": 0.0112,
+     "en": "TRS-80"
+    },
+    {
+     "c": "Commodore PET",
+     "a": [
+      "pet",
+      "коммодор пет"
+     ],
+     "s": 0.00837,
+     "en": "Commodore PET"
+    },
+    {
+     "c": "Apple Lisa",
+     "a": [
+      "lisa",
+      "лиза"
+     ],
+     "s": 0.00837,
+     "en": "Apple Lisa"
+    },
+    {
+     "c": "IBM System/360",
+     "a": [
+      "ibm 360",
+      "ibm system 360",
+      "system/360"
+     ],
+     "s": 0.0112,
+     "en": "IBM System/360"
+    },
+    {
+     "c": "PDP-11",
+     "a": [
+      "pdp11",
+      "пдп-11"
+     ],
+     "s": 0.0112,
+     "en": "PDP-11"
+    },
+    {
+     "c": "PDP-1",
+     "a": [
+      "pdp1",
+      "пдп-1"
+     ],
+     "s": 0.00669,
+     "en": "PDP-1"
+    },
+    {
+     "c": "Колосс",
+     "a": [
+      "colossus",
+      "колоссус",
+      "colossus computer",
+      "koloss"
+     ],
+     "s": 0.00837,
+     "en": "Colossus"
+    },
+    {
+     "c": "Zuse Z3",
+     "a": [
+      "z3",
+      "цузе z3",
+      "z3 цузе"
+     ],
+     "s": 0.00837,
+     "en": "Zuse Z3"
+    },
+    {
+     "c": "Harvard Mark I",
+     "a": [
+      "гарвард марк 1",
+      "mark 1",
+      "марк 1",
+      "mark i"
+     ],
+     "s": 0.00669,
+     "en": "Harvard Mark I"
+    },
+    {
+     "c": "EDSAC",
+     "a": [
+      "эдсак"
+     ],
+     "s": 0.00558,
+     "en": "EDSAC"
+    },
+    {
+     "c": "Cray-1",
+     "a": [
+      "крэй 1",
+      "cray"
+     ],
+     "s": 0.00837,
+     "en": "Cray-1"
+    },
+    {
+     "c": "Osborne 1",
+     "a": [
+      "osborne",
+      "осборн"
+     ],
+     "s": 0.00446,
+     "en": "Osborne 1"
+    },
+    {
+     "c": "Sinclair ZX81",
+     "a": [
+      "zx81",
+      "зх81",
+      "zx 81"
+     ],
+     "s": 0.00837,
+     "en": "Sinclair ZX81"
+    },
+    {
+     "c": "Sinclair ZX80",
+     "a": [
+      "zx80",
+      "зх80"
+     ],
+     "s": 0.00335,
+     "en": "Sinclair ZX80"
+    },
+    {
+     "c": "Sinclair QL",
+     "a": [
+      "ql"
+     ],
+     "s": 0.00223,
+     "en": "Sinclair QL"
+    },
+    {
+     "c": "Acorn Archimedes",
+     "a": [
+      "acorn",
+      "archimedes",
+      "арчимедес"
+     ],
+     "s": 0.00335,
+     "en": "Acorn Archimedes"
+    },
+    {
+     "c": "Apple III",
+     "a": [
+      "apple 3",
+      "эппл 3"
+     ],
+     "s": 0.00335,
+     "en": "Apple III"
+    },
+    {
+     "c": "MSX",
+     "a": [
+      "эмэсикс"
+     ],
+     "s": 0.00669,
+     "en": "MSX"
+    },
+    {
+     "c": "Агат",
+     "a": [
+      "agat",
+      "agat computer"
+     ],
+     "s": 0.00446,
+     "en": "Agat"
+    },
+    {
+     "c": "Корвет",
+     "a": [
+      "korvet",
+      "korvet computer"
+     ],
+     "s": 0.00223,
+     "en": "Korvet"
+    },
+    {
+     "c": "Радио-86РК",
+     "a": [
+      "радио 86",
+      "radio-86rk"
+     ],
+     "s": 0.00669,
+     "en": "Radio-86RK"
+    },
+    {
+     "c": "Специалист",
+     "a": [
+      "specialist",
+      "specialist computer",
+      "spetsialist"
+     ],
+     "s": 0.00167,
+     "en": "Specialist"
+    },
+    {
+     "c": "Вектор-06Ц",
+     "a": [
+      "вектор",
+      "vector-06c",
+      "vektor-06ts"
+     ],
+     "s": 0.00335,
+     "en": "Vector-06C"
+    },
+    {
+     "c": "Орион-128",
+     "a": [
+      "orion-128",
+      "орион",
+      "orion"
+     ],
+     "s": 0.00279,
+     "en": "Orion-128"
+    },
+    {
+     "c": "Микроша",
+     "a": [
+      "mikrosha",
+      "mikrosha computer"
+     ],
+     "s": 0.00167,
+     "en": "Mikrosha"
+    },
+    {
+     "c": "Apple IIGS",
+     "a": [
+      "iigs"
+     ],
+     "s": 0.00335,
+     "en": "Apple IIGS"
+    },
+    {
+     "c": "Commodore VIC-20",
+     "a": [
+      "vic-20",
+      "вик 20",
+      "vic20"
+     ],
+     "s": 0.00837,
+     "en": "Commodore VIC-20"
+    },
+    {
+     "c": "Commodore 128",
+     "a": [
+      "c128",
+      "комодор 128"
+     ],
+     "s": 0.00446,
+     "en": "Commodore 128"
+    },
+    {
+     "c": "Tandy 1000",
+     "a": [
+      "tandy",
+      "tandiy 1000",
+      "tandyy 1000"
+     ],
+     "s": 0.00223,
+     "en": "Tandy 1000"
+    },
+    {
+     "c": "Compaq Portable",
+     "a": [
+      "compaq",
+      "компак"
+     ],
+     "s": 0.00335,
+     "en": "Compaq Portable"
+    },
+    {
+     "c": "IBM PC AT",
+     "a": [
+      "ibm at",
+      "ibm 5170",
+      "pc at"
+     ],
+     "s": 0.00446,
+     "en": "IBM PC AT"
+    },
+    {
+     "c": "IBM PC XT",
+     "a": [
+      "ibm xt",
+      "pc xt"
+     ],
+     "s": 0.00558,
+     "en": "IBM PC XT"
+    },
+    {
+     "c": "IBM 704",
+     "a": [
+      "ibm 701",
+      "ibm 700"
+     ],
+     "s": 0.00223,
+     "en": "IBM 704"
+    },
+    {
+     "c": "Компьютер Атанасова-Берри",
+     "a": [
+      "abc",
+      "atanasoff-berry",
+      "atanasoff berry computer",
+      "kompyuter atanasova-berri",
+      "kompiuter atanasova-berri"
+     ],
+     "s": 0.00335,
+     "en": "Atanasoff-Berry Computer"
+    },
+    {
+     "c": "МЭСМ",
+     "a": [
+      "mesm"
+     ],
+     "s": 0.00669,
+     "en": "MESM"
+    },
+    {
+     "c": "Урал-1",
+     "a": [
+      "ural-1",
+      "урал",
+      "ural"
+     ],
+     "s": 0.00223,
+     "en": "Ural-1"
+    },
+    {
+     "c": "Минск-2",
+     "a": [
+      "minsk-2",
+      "минск",
+      "minsk"
+     ],
+     "s": 0.00223,
+     "en": "Minsk-2"
+    },
+    {
+     "c": "Стрела",
+     "a": [
+      "strela",
+      "strela computer"
+     ],
+     "s": 0.00167,
+     "en": "Strela"
+    },
+    {
+     "c": "М-20",
+     "a": [
+      "m-20",
+      "м20"
+     ],
+     "s": 0.00167,
+     "en": "M-20"
+    },
+    {
+     "c": "Whirlwind",
+     "a": [
+      "whirlwind i",
+      "вирлвинд"
+     ],
+     "s": 0.00223,
+     "en": "Whirlwind"
+    },
+    {
+     "c": "Manchester Baby",
+     "a": [
+      "baby",
+      "manchester mark 1",
+      "ssem",
+      "манчестерский малыш",
+      "manchester babiy",
+      "manchester babyy"
+     ],
+     "s": 0.00223,
+     "en": "Manchester Baby"
+    },
+    {
+     "c": "LEO I",
+     "a": [
+      "leo",
+      "leo 1"
+     ],
+     "s": 0.00112,
+     "en": "LEO I"
+    },
+    {
+     "c": "Apollo Guidance Computer",
+     "a": [
+      "agc",
+      "компьютер аполлона"
+     ],
+     "s": 0.00223,
+     "en": "Apollo Guidance Computer"
+    },
+    {
+     "c": "ILLIAC",
+     "a": [
+      "иллиак",
+      "illiac i"
+     ],
+     "s": 0.00112,
+     "en": "ILLIAC"
+    },
+    {
+     "c": "CDC 6600",
+     "a": [
+      "cdc"
+     ],
+     "s": 0.00335,
+     "en": "CDC 6600"
+    },
+    {
+     "c": "Xerox Alto",
+     "a": [
+      "alto",
+      "альто"
+     ],
+     "s": 0.00335,
+     "en": "Xerox Alto"
+    },
+    {
+     "c": "NeXT Computer",
+     "a": [
+      "next",
+      "некст",
+      "next cube",
+      "nextcube"
+     ],
+     "s": 0.00335,
+     "en": "NeXT Computer"
+    },
+    {
+     "c": "Symbolics 3600",
+     "a": [
+      "symbolics"
+     ],
+     "s": 0.000558,
+     "en": "Symbolics 3600"
+    },
+    {
+     "c": "Ferranti Mark 1",
+     "a": [
+      "ferranti"
+     ],
+     "s": 0.000558,
+     "en": "Ferranti Mark 1"
+    },
+    {
+     "c": "BINAC",
+     "a": [],
+     "s": 0.000558,
+     "en": "BINAC"
+    },
+    {
+     "c": "Zuse Z1",
+     "a": [
+      "z1",
+      "цузе z1"
+     ],
+     "s": 0.00167,
+     "en": "Zuse Z1"
+    },
+    {
+     "c": "Сетунь",
+     "a": [
+      "setun",
+      "сетунь-1",
+      "setun-1",
+      "троичный компьютер",
+      "троичная эвм",
+      "ternary computer"
+     ],
+     "s": 0.00112,
+     "en": "Setun"
+    }
+   ],
+   "reject": [
+    "iphone",
+    "macbook",
+    "raspberry pi",
+    "playstation",
+    "dendy",
+    "nes",
+    "atari 2600",
+    "game boy"
+   ],
+   "golden": {
+    "c": "Сетунь",
+    "why": "троичный компьютер, который в 1958 году построили в МГУ под руководством Николая Брусенцова; выпустили всего около 50 штук"
+   },
+   "judgeHint": "Засчитывать конкретные модели компьютеров и ЭВМ, выпущенные до 1990 года, в любой стране, от ламповых машин до домашних (ZX Spectrum, БК-0010). Игровые приставки и модели после 1990 года не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "iphone": "вышел позже 1990 года",
+    "macbook": "вышел позже 1990 года",
+    "raspberry pi": "вышел позже 1990 года",
+    "playstation": "это приставка, вышла позже 1990 года",
+    "dendy": "это приставка",
+    "nes": "это приставка",
+    "atari 2600": "это приставка",
+    "game boy": "это приставка"
+   },
+   "en": {
+    "text": "Name a computer released before 1990",
+    "note": "A model or machine, any country",
+    "hint": "Count specific computer models released before 1990 in any country, from tube machines to home computers (ZX Spectrum, BK-0010). Game consoles and models after 1990 do not count. Russian and English names count the same.",
+    "golden": "a ternary computer built in 1958 at Moscow State University under Nikolay Brusentsov; only about 50 were made",
+    "rejectWhy": {
+     "iphone": "came out after 1990",
+     "macbook": "came out after 1990",
+     "raspberry pi": "came out after 1990",
+     "playstation": "a console, after 1990",
+     "dendy": "a console",
+     "nes": "a console",
+     "atari 2600": "a console",
+     "game boy": "a console"
+    }
+   }
+  },
+  {
+   "id": "i4r5",
+   "text": "Назовите голосового помощника",
+   "note": "В телефоне, колонке, машине или компьютере",
+   "strip": [
+    "помощник",
+    "голосовой помощник",
+    "assistant",
+    "voice assistant",
+    "ассистент",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Siri",
+     "a": [
+      "сири"
+     ],
+     "s": 0.3,
+     "en": "Siri"
+    },
+    {
+     "c": "Alexa",
+     "a": [
+      "алекса",
+      "амазон алекса",
+      "amazon alexa"
+     ],
+     "s": 0.2,
+     "en": "Alexa"
+    },
+    {
+     "c": "Google Assistant",
+     "a": [
+      "гугл ассистент",
+      "ok google",
+      "окей гугл",
+      "гугл помощник",
+      "google now",
+      "assistant",
+      "ассистент",
+      "hey google"
+     ],
+     "s": 0.15,
+     "en": "Google Assistant"
+    },
+    {
+     "c": "Алиса",
+     "a": [
+      "alisa",
+      "яндекс алиса",
+      "yandex alice",
+      "алиса яндекса",
+      "alice"
+     ],
+     "s": 0.08,
+     "en": "Alice"
+    },
+    {
+     "c": "Cortana",
+     "a": [
+      "кортана"
+     ],
+     "s": 0.05,
+     "en": "Cortana"
+    },
+    {
+     "c": "Маруся",
+     "a": [
+      "marusya",
+      "маруся vk",
+      "маруся mail.ru",
+      "marusia",
+      "vk marusya"
+     ],
+     "s": 0.03,
+     "en": "Marusya"
+    },
+    {
+     "c": "Салют",
+     "a": [
+      "salute",
+      "sber salute",
+      "салют сбер",
+      "сбер салют",
+      "salute (sber)",
+      "salyut",
+      "saliut"
+     ],
+     "s": 0.02,
+     "en": "Salute (Sber)"
+    },
+    {
+     "c": "Bixby",
+     "a": [
+      "биксби",
+      "bixbiy",
+      "bixbyy"
+     ],
+     "s": 0.025,
+     "en": "Bixby"
+    },
+    {
+     "c": "Copilot",
+     "a": [
+      "копилот",
+      "microsoft copilot"
+     ],
+     "s": 0.008,
+     "en": "Copilot"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "джемини",
+      "google gemini"
+     ],
+     "s": 0.01,
+     "en": "Gemini"
+    },
+    {
+     "c": "S Voice",
+     "a": [],
+     "s": 0.004,
+     "en": "S Voice"
+    },
+    {
+     "c": "Clova",
+     "a": [],
+     "s": 0.003,
+     "en": "Clova"
+    },
+    {
+     "c": "AliGenie",
+     "a": [
+      "алиджини",
+      "tmall genie"
+     ],
+     "s": 0.003,
+     "en": "AliGenie"
+    },
+    {
+     "c": "Xiao AI",
+     "a": [
+      "xiaoai",
+      "сяо ай"
+     ],
+     "s": 0.004,
+     "en": "Xiao AI"
+    },
+    {
+     "c": "Xiaodu",
+     "a": [],
+     "s": 0.002,
+     "en": "Xiaodu"
+    },
+    {
+     "c": "Xiaowei",
+     "a": [],
+     "s": 0.0012,
+     "en": "Xiaowei"
+    },
+    {
+     "c": "Celia",
+     "a": [
+      "celia (huawei)"
+     ],
+     "s": 0.002,
+     "en": "Celia (Huawei)"
+    },
+    {
+     "c": "Джой",
+     "a": [
+      "joy",
+      "сбер джой",
+      "joy (sber)",
+      "dzhoy"
+     ],
+     "s": 0.003,
+     "en": "Joy (Sber)"
+    },
+    {
+     "c": "Афина",
+     "a": [
+      "afina",
+      "afina (sber)"
+     ],
+     "s": 0.002,
+     "en": "Afina (Sber)"
+    },
+    {
+     "c": "Home Assistant Assist",
+     "a": [
+      "assist",
+      "home assistant"
+     ],
+     "s": 0.004,
+     "en": "Home Assistant Assist"
+    },
+    {
+     "c": "Voice Mate",
+     "a": [
+      "voice mate (lg)"
+     ],
+     "s": 0.0015,
+     "en": "Voice Mate (LG)"
+    },
+    {
+     "c": "Hey Mercedes",
+     "a": [
+      "mbux",
+      "мерседес mbux",
+      "hey mercedes (mbux)"
+     ],
+     "s": 0.003,
+     "en": "Hey Mercedes (MBUX)"
+    },
+    {
+     "c": "Nina",
+     "a": [
+      "nina (nuance)"
+     ],
+     "s": 0.0008,
+     "en": "Nina (Nuance)"
+    },
+    {
+     "c": "Evi",
+     "a": [],
+     "s": 0.001,
+     "en": "Evi"
+    },
+    {
+     "c": "Hound",
+     "a": [
+      "soundhound"
+     ],
+     "s": 0.0008,
+     "en": "Hound"
+    },
+    {
+     "c": "Viv",
+     "a": [],
+     "s": 0.0008,
+     "en": "Viv"
+    },
+    {
+     "c": "Vlingo",
+     "a": [],
+     "s": 0.0005,
+     "en": "Vlingo"
+    },
+    {
+     "c": "Sherpa",
+     "a": [],
+     "s": 0.0004,
+     "en": "Sherpa"
+    },
+    {
+     "c": "Speaktoit",
+     "a": [],
+     "s": 0.0006,
+     "en": "Speaktoit"
+    },
+    {
+     "c": "Braina",
+     "a": [],
+     "s": 0.0004,
+     "en": "Braina"
+    },
+    {
+     "c": "Mycroft",
+     "a": [
+      "майкрофт",
+      "mycroft ai"
+     ],
+     "s": 0.0015,
+     "en": "Mycroft"
+    },
+    {
+     "c": "Rhasspy",
+     "a": [
+      "rhasspiy",
+      "rhasspyy"
+     ],
+     "s": 0.0008,
+     "en": "Rhasspy"
+    },
+    {
+     "c": "Jasper",
+     "a": [],
+     "s": 0.0008,
+     "en": "Jasper"
+    },
+    {
+     "c": "Almond",
+     "a": [],
+     "s": 0.0005,
+     "en": "Almond"
+    },
+    {
+     "c": "Leon",
+     "a": [],
+     "s": 0.0004,
+     "en": "Leon"
+    },
+    {
+     "c": "Kalliope",
+     "a": [],
+     "s": 0.0004,
+     "en": "Kalliope"
+    },
+    {
+     "c": "Dragon Drive",
+     "a": [],
+     "s": 0.0004,
+     "en": "Dragon Drive"
+    }
+   ],
+   "reject": [
+    "chatgpt",
+    "чатгпт",
+    "jarvis",
+    "джарвис",
+    "hal 9000",
+    "echo",
+    "homepod",
+    "google home",
+    "яндекс станция",
+    "станция",
+    "yandex station"
+   ],
+   "golden": {
+    "c": "Mycroft",
+    "why": "открытый голосовой помощник; назван по имени вымышленного компьютера из романа Хайнлайна «Луна - суровая хозяйка» 1966 года"
+   },
+   "judgeHint": "Засчитывать голосовых и виртуальных помощников, в том числе открытых и устаревших. Колонки и устройства (Echo, HomePod), чат-ботов и вымышленных помощников не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "chatgpt": "это чат-бот, а не голосовой помощник",
+    "чатгпт": "это чат-бот, а не голосовой помощник",
+    "jarvis": "вымышленный помощник",
+    "джарвис": "вымышленный помощник",
+    "hal 9000": "вымышленный помощник",
+    "echo": "это колонка, а не помощник",
+    "homepod": "это колонка, а не помощник",
+    "google home": "это колонка, а не помощник",
+    "яндекс станция": "это колонка, а не помощник",
+    "станция": "это колонка, а не помощник"
+   },
+   "en": {
+    "text": "Name a voice assistant",
+    "note": "On a phone, speaker, car or computer",
+    "hint": "Count voice and virtual assistants, including open-source and retired ones. Speakers and devices (Echo, HomePod), chatbots and fictional assistants do not count. Russian and English names count the same.",
+    "golden": "an open-source voice assistant named after the fictional computer in Heinlein's 1966 novel The Moon Is a Harsh Mistress",
+    "rejectWhy": {
+     "chatgpt": "a chatbot, not a voice assistant",
+     "jarvis": "a fictional assistant",
+     "hal 9000": "a fictional assistant",
+     "echo": "a speaker, not an assistant",
+     "homepod": "a speaker, not an assistant",
+     "google home": "a speaker, not an assistant",
+     "yandex station": "a speaker, not an assistant"
+    }
+   }
+  },
+  {
+   "id": "i4r6",
+   "text": "Назовите IT-аббревиатуру",
+   "note": "Сами буквы, как API; настоящий термин, которым пользуются",
+   "strip": [
+    "аббревиатура",
+    "acronym",
+    "abbreviation",
+    "сокращение"
+   ],
+   "answers": [
+    {
+     "c": "API",
+     "a": [
+      "апи",
+      "ап и",
+      "application programming interface"
+     ],
+     "s": 0.197,
+     "en": "API"
+    },
+    {
+     "c": "HTML",
+     "a": [
+      "хтмл",
+      "эйч ти эм эль"
+     ],
+     "s": 0.0438,
+     "en": "HTML"
+    },
+    {
+     "c": "CPU",
+     "a": [
+      "цпу",
+      "процессор",
+      "central processing unit"
+     ],
+     "s": 0.0438,
+     "en": "CPU"
+    },
+    {
+     "c": "HTTP",
+     "a": [
+      "хттп",
+      "эйч ти ти пи"
+     ],
+     "s": 0.035,
+     "en": "HTTP"
+    },
+    {
+     "c": "SQL",
+     "a": [
+      "эскьюэль",
+      "сиквел",
+      "эс кью эль",
+      "sequel"
+     ],
+     "s": 0.035,
+     "en": "SQL"
+    },
+    {
+     "c": "GPU",
+     "a": [
+      "гпу",
+      "видеокарта",
+      "graphics processing unit"
+     ],
+     "s": 0.0307,
+     "en": "GPU"
+    },
+    {
+     "c": "RAM",
+     "a": [
+      "озу",
+      "оперативная память",
+      "рам",
+      "random access memory"
+     ],
+     "s": 0.0307,
+     "en": "RAM"
+    },
+    {
+     "c": "USB",
+     "a": [
+      "юсб",
+      "ю эс би"
+     ],
+     "s": 0.0307,
+     "en": "USB"
+    },
+    {
+     "c": "URL",
+     "a": [
+      "урл",
+      "ю ар эл"
+     ],
+     "s": 0.0219,
+     "en": "URL"
+    },
+    {
+     "c": "CSS",
+     "a": [
+      "цсс",
+      "си эс эс"
+     ],
+     "s": 0.0219,
+     "en": "CSS"
+    },
+    {
+     "c": "AI",
+     "a": [
+      "ии",
+      "ай эй",
+      "искусственный интеллект",
+      "artificial intelligence"
+     ],
+     "s": 0.0219,
+     "en": "AI"
+    },
+    {
+     "c": "JSON",
+     "a": [
+      "джейсон",
+      "джсон"
+     ],
+     "s": 0.0219,
+     "en": "JSON"
+    },
+    {
+     "c": "IDE",
+     "a": [
+      "иде",
+      "айди-и"
+     ],
+     "s": 0.0175,
+     "en": "IDE"
+    },
+    {
+     "c": "SSD",
+     "a": [
+      "ссд"
+     ],
+     "s": 0.0175,
+     "en": "SSD"
+    },
+    {
+     "c": "HDD",
+     "a": [
+      "хдд"
+     ],
+     "s": 0.0131,
+     "en": "HDD"
+    },
+    {
+     "c": "DNS",
+     "a": [
+      "днс"
+     ],
+     "s": 0.0175,
+     "en": "DNS"
+    },
+    {
+     "c": "VPN",
+     "a": [
+      "впн"
+     ],
+     "s": 0.0175,
+     "en": "VPN"
+    },
+    {
+     "c": "OS",
+     "a": [
+      "ос",
+      "операционная система",
+      "operating system"
+     ],
+     "s": 0.0131,
+     "en": "OS"
+    },
+    {
+     "c": "TCP",
+     "a": [
+      "тсп",
+      "ти си пи"
+     ],
+     "s": 0.0131,
+     "en": "TCP"
+    },
+    {
+     "c": "IP",
+     "a": [
+      "ай пи"
+     ],
+     "s": 0.0131,
+     "en": "IP"
+    },
+    {
+     "c": "LAN",
+     "a": [
+      "лан"
+     ],
+     "s": 0.00876,
+     "en": "LAN"
+    },
+    {
+     "c": "WAN",
+     "a": [
+      "ван"
+     ],
+     "s": 0.00657,
+     "en": "WAN"
+    },
+    {
+     "c": "SaaS",
+     "a": [
+      "саас",
+      "сас"
+     ],
+     "s": 0.00657,
+     "en": "SaaS"
+    },
+    {
+     "c": "SSH",
+     "a": [
+      "ссш",
+      "эс эс эйч"
+     ],
+     "s": 0.00876,
+     "en": "SSH"
+    },
+    {
+     "c": "SDK",
+     "a": [
+      "сдк"
+     ],
+     "s": 0.00876,
+     "en": "SDK"
+    },
+    {
+     "c": "CLI",
+     "a": [
+      "клай"
+     ],
+     "s": 0.00876,
+     "en": "CLI"
+    },
+    {
+     "c": "GUI",
+     "a": [
+      "гуи"
+     ],
+     "s": 0.00876,
+     "en": "GUI"
+    },
+    {
+     "c": "UI",
+     "a": [
+      "юай",
+      "ю ай"
+     ],
+     "s": 0.00876,
+     "en": "UI"
+    },
+    {
+     "c": "UX",
+     "a": [
+      "юикс",
+      "ю экс"
+     ],
+     "s": 0.00876,
+     "en": "UX"
+    },
+    {
+     "c": "XML",
+     "a": [
+      "хмл",
+      "икс эм эль"
+     ],
+     "s": 0.0131,
+     "en": "XML"
+    },
+    {
+     "c": "PDF",
+     "a": [
+      "пдф"
+     ],
+     "s": 0.00876,
+     "en": "PDF"
+    },
+    {
+     "c": "ASCII",
+     "a": [
+      "аски"
+     ],
+     "s": 0.00876,
+     "en": "ASCII"
+    },
+    {
+     "c": "BIOS",
+     "a": [
+      "биос"
+     ],
+     "s": 0.00876,
+     "en": "BIOS"
+    },
+    {
+     "c": "CRUD",
+     "a": [
+      "крад"
+     ],
+     "s": 0.00525,
+     "en": "CRUD"
+    },
+    {
+     "c": "REST",
+     "a": [
+      "рест"
+     ],
+     "s": 0.00657,
+     "en": "REST"
+    },
+    {
+     "c": "SOAP",
+     "a": [
+      "соап"
+     ],
+     "s": 0.0035,
+     "en": "SOAP"
+    },
+    {
+     "c": "FTP",
+     "a": [
+      "фтп"
+     ],
+     "s": 0.00657,
+     "en": "FTP"
+    },
+    {
+     "c": "SMTP",
+     "a": [
+      "смтп"
+     ],
+     "s": 0.00438,
+     "en": "SMTP"
+    },
+    {
+     "c": "SSL",
+     "a": [
+      "ссл"
+     ],
+     "s": 0.00438,
+     "en": "SSL"
+    },
+    {
+     "c": "TLS",
+     "a": [
+      "тлс"
+     ],
+     "s": 0.00438,
+     "en": "TLS"
+    },
+    {
+     "c": "HTTPS",
+     "a": [
+      "хттпс"
+     ],
+     "s": 0.00525,
+     "en": "HTTPS"
+    },
+    {
+     "c": "CDN",
+     "a": [
+      "цдн"
+     ],
+     "s": 0.00438,
+     "en": "CDN"
+    },
+    {
+     "c": "CI/CD",
+     "a": [
+      "ci cd",
+      "ci"
+     ],
+     "s": 0.00657,
+     "en": "CI/CD"
+    },
+    {
+     "c": "ORM",
+     "a": [
+      "орм"
+     ],
+     "s": 0.0035,
+     "en": "ORM"
+    },
+    {
+     "c": "MVC",
+     "a": [
+      "мвс"
+     ],
+     "s": 0.0035,
+     "en": "MVC"
+    },
+    {
+     "c": "OOP",
+     "a": [
+      "ооп"
+     ],
+     "s": 0.00438,
+     "en": "OOP"
+    },
+    {
+     "c": "DOM",
+     "a": [
+      "дом"
+     ],
+     "s": 0.00438,
+     "en": "DOM"
+    },
+    {
+     "c": "NLP",
+     "a": [
+      "нлп"
+     ],
+     "s": 0.00438,
+     "en": "NLP"
+    },
+    {
+     "c": "ML",
+     "a": [
+      "мл",
+      "машинное обучение",
+      "machine learning"
+     ],
+     "s": 0.00657,
+     "en": "ML"
+    },
+    {
+     "c": "LLM",
+     "a": [
+      "ллм"
+     ],
+     "s": 0.00525,
+     "en": "LLM"
+    },
+    {
+     "c": "GAN",
+     "a": [
+      "ган"
+     ],
+     "s": 0.00219,
+     "en": "GAN"
+    },
+    {
+     "c": "CNN",
+     "a": [
+      "цнн"
+     ],
+     "s": 0.00219,
+     "en": "CNN"
+    },
+    {
+     "c": "RNN",
+     "a": [
+      "рнн"
+     ],
+     "s": 0.00175,
+     "en": "RNN"
+    },
+    {
+     "c": "LSTM",
+     "a": [
+      "лстм"
+     ],
+     "s": 0.00131,
+     "en": "LSTM"
+    },
+    {
+     "c": "GPT",
+     "a": [
+      "гпт",
+      "джипити"
+     ],
+     "s": 0.00525,
+     "en": "GPT"
+    },
+    {
+     "c": "VM",
+     "a": [
+      "вм",
+      "виртуальная машина",
+      "virtual machine"
+     ],
+     "s": 0.0035,
+     "en": "VM"
+    },
+    {
+     "c": "VPS",
+     "a": [
+      "впс"
+     ],
+     "s": 0.0035,
+     "en": "VPS"
+    },
+    {
+     "c": "AWS",
+     "a": [
+      "авс"
+     ],
+     "s": 0.00438,
+     "en": "AWS"
+    },
+    {
+     "c": "IoT",
+     "a": [
+      "иот"
+     ],
+     "s": 0.0035,
+     "en": "IoT"
+    },
+    {
+     "c": "RAID",
+     "a": [
+      "рейд"
+     ],
+     "s": 0.00438,
+     "en": "RAID"
+    },
+    {
+     "c": "NAS",
+     "a": [
+      "нас"
+     ],
+     "s": 0.00263,
+     "en": "NAS"
+    },
+    {
+     "c": "IMAP",
+     "a": [
+      "имап"
+     ],
+     "s": 0.00175,
+     "en": "IMAP"
+    },
+    {
+     "c": "DHCP",
+     "a": [
+      "дхцп"
+     ],
+     "s": 0.00263,
+     "en": "DHCP"
+    },
+    {
+     "c": "NAT",
+     "a": [
+      "нат"
+     ],
+     "s": 0.00263,
+     "en": "NAT"
+    },
+    {
+     "c": "ARP",
+     "a": [
+      "арп"
+     ],
+     "s": 0.00131,
+     "en": "ARP"
+    },
+    {
+     "c": "BGP",
+     "a": [],
+     "s": 0.000876,
+     "en": "BGP"
+    },
+    {
+     "c": "OSPF",
+     "a": [],
+     "s": 0.000657,
+     "en": "OSPF"
+    },
+    {
+     "c": "VLAN",
+     "a": [
+      "влан"
+     ],
+     "s": 0.00175,
+     "en": "VLAN"
+    },
+    {
+     "c": "ACID",
+     "a": [],
+     "s": 0.00175,
+     "en": "ACID"
+    },
+    {
+     "c": "SOLID",
+     "a": [
+      "солид"
+     ],
+     "s": 0.00219,
+     "en": "SOLID"
+    },
+    {
+     "c": "DRY",
+     "a": [
+      "драй",
+      "driy",
+      "dryy"
+     ],
+     "s": 0.00131,
+     "en": "DRY"
+    },
+    {
+     "c": "KISS",
+     "a": [
+      "кисс"
+     ],
+     "s": 0.00131,
+     "en": "KISS"
+    },
+    {
+     "c": "YAGNI",
+     "a": [
+      "ягни",
+      "iagni"
+     ],
+     "s": 0.000876,
+     "en": "YAGNI"
+    },
+    {
+     "c": "LGTM",
+     "a": [],
+     "s": 0.000876,
+     "en": "LGTM"
+    },
+    {
+     "c": "WYSIWYG",
+     "a": [
+      "вюсивюг",
+      "визивиг"
+     ],
+     "s": 0.00131,
+     "en": "WYSIWYG"
+    },
+    {
+     "c": "GNU",
+     "a": [
+      "гну"
+     ],
+     "s": 0.00175,
+     "en": "GNU"
+    },
+    {
+     "c": "LAMP",
+     "a": [],
+     "s": 0.000876,
+     "en": "LAMP"
+    },
+    {
+     "c": "JWT",
+     "a": [],
+     "s": 0.00131,
+     "en": "JWT"
+    },
+    {
+     "c": "OAuth",
+     "a": [
+      "оаут"
+     ],
+     "s": 0.00131,
+     "en": "OAuth"
+    },
+    {
+     "c": "SAML",
+     "a": [],
+     "s": 0.000657,
+     "en": "SAML"
+    },
+    {
+     "c": "LDAP",
+     "a": [
+      "лдап"
+     ],
+     "s": 0.000876,
+     "en": "LDAP"
+    },
+    {
+     "c": "PEBKAC",
+     "a": [],
+     "s": 0.00035,
+     "en": "PEBKAC"
+    },
+    {
+     "c": "RTFM",
+     "a": [],
+     "s": 0.000525,
+     "en": "RTFM"
+    },
+    {
+     "c": "SIMD",
+     "a": [],
+     "s": 0.000219,
+     "en": "SIMD"
+    },
+    {
+     "c": "POSIX",
+     "a": [
+      "позикс"
+     ],
+     "s": 0.000657,
+     "en": "POSIX"
+    },
+    {
+     "c": "PNG",
+     "a": [],
+     "s": 0.00263,
+     "en": "PNG"
+    },
+    {
+     "c": "JPEG",
+     "a": [
+      "джейпег"
+     ],
+     "s": 0.00263,
+     "en": "JPEG"
+    },
+    {
+     "c": "GIF",
+     "a": [
+      "гиф",
+      "джиф"
+     ],
+     "s": 0.00263,
+     "en": "GIF"
+    },
+    {
+     "c": "YAML",
+     "a": [
+      "ямл",
+      "ямль",
+      "iaml"
+     ],
+     "s": 0.000876,
+     "en": "YAML"
+    },
+    {
+     "c": "TOML",
+     "a": [
+      "томл"
+     ],
+     "s": 0.000657,
+     "en": "TOML"
+    },
+    {
+     "c": "WINE",
+     "a": [
+      "вайн"
+     ],
+     "s": 0.000263,
+     "en": "WINE"
+    },
+    {
+     "c": "GNOME",
+     "a": [
+      "гном"
+     ],
+     "s": 0.00035,
+     "en": "GNOME"
+    },
+    {
+     "c": "PHP",
+     "a": [
+      "пхп"
+     ],
+     "s": 0.00175,
+     "en": "PHP"
+    }
+   ],
+   "reject": [
+    "что угодно",
+    "lol",
+    "лол",
+    "asap",
+    "faq"
+   ],
+   "golden": {
+    "c": "YAML",
+    "why": "сначала расшифровывалось как «Yet Another Markup Language», а в 2001-2002 годах стало рекурсивным «YAML Ain't Markup Language»"
+   },
+   "judgeHint": "Засчитывать настоящие IT-аббревиатуры (протоколы, форматы, принципы, сети, железо), можно называть сами буквы или расшифровку. Сетевой сленг (LOL) и не-IT сокращения не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "что угодно": "нужен настоящий термин",
+    "lol": "это сетевой сленг, а не IT-термин",
+    "лол": "это сетевой сленг, а не IT-термин",
+    "asap": "это не IT-термин",
+    "faq": "это не IT-термин"
+   },
+   "en": {
+    "text": "Name an IT acronym",
+    "note": "The letters, like API; a real term people use",
+    "hint": "Count real IT acronyms (protocols, formats, principles, networking, hardware); the letters or the expansion are both fine. Internet slang (LOL) and non-IT abbreviations do not count. Russian and English names count the same.",
+    "golden": "it first stood for Yet Another Markup Language, and in 2001-2002 became the recursive YAML Ain't Markup Language",
+    "rejectWhy": {
+     "lol": "slang, not an IT term",
+     "asap": "not an IT term",
+     "faq": "not an IT term"
+    }
+   }
+  },
+  {
+   "id": "i4r7",
+   "text": "Назовите игру, которая шла в комплекте с Windows",
+   "note": "Любой версии Windows",
+   "strip": [
+    "игра",
+    "game",
+    "windows",
+    "виндовс"
+   ],
+   "answers": [
+    {
+     "c": "Косынка",
+     "a": [
+      "solitaire",
+      "пасьянс",
+      "klondike",
+      "windows solitaire",
+      "пасьянс косынка",
+      "пасьянс солитер",
+      "kosynka"
+     ],
+     "s": 0.267,
+     "en": "Solitaire"
+    },
+    {
+     "c": "Сапёр",
+     "a": [
+      "minesweeper",
+      "mine sweeper",
+      "sapyor",
+      "saper"
+     ],
+     "s": 0.2,
+     "en": "Minesweeper"
+    },
+    {
+     "c": "Пинбол",
+     "a": [
+      "pinball",
+      "space cadet",
+      "3d pinball",
+      "космический кадет",
+      "пинбол космический кадет",
+      "3d pinball: space cadet",
+      "pinbol"
+     ],
+     "s": 0.1,
+     "en": "3D Pinball: Space Cadet"
+    },
+    {
+     "c": "Червы",
+     "a": [
+      "hearts",
+      "chervy",
+      "cherviy",
+      "chervyy"
+     ],
+     "s": 0.0668,
+     "en": "Hearts"
+    },
+    {
+     "c": "Паук",
+     "a": [
+      "spider",
+      "spider solitaire",
+      "пасьянс паук",
+      "pauk"
+     ],
+     "s": 0.0801,
+     "en": "Spider Solitaire"
+    },
+    {
+     "c": "Свободная ячейка",
+     "a": [
+      "freecell",
+      "фрикелл",
+      "free cell",
+      "svobodnaya yacheyka",
+      "svobodnaia iacheyka"
+     ],
+     "s": 0.0668,
+     "en": "FreeCell"
+    },
+    {
+     "c": "Chess Titans",
+     "a": [
+      "шахматы",
+      "титаны",
+      "chess"
+     ],
+     "s": 0.0267,
+     "en": "Chess Titans"
+    },
+    {
+     "c": "Mahjong Titans",
+     "a": [
+      "маджонг",
+      "mahjong"
+     ],
+     "s": 0.0267,
+     "en": "Mahjong Titans"
+    },
+    {
+     "c": "Purble Place",
+     "a": [
+      "пурбл плейс",
+      "purble"
+     ],
+     "s": 0.02,
+     "en": "Purble Place"
+    },
+    {
+     "c": "Интернет-нарды",
+     "a": [
+      "internet backgammon",
+      "нарды",
+      "backgammon",
+      "internet-nardy",
+      "internet-nardiy",
+      "internet-nardyy"
+     ],
+     "s": 0.0134,
+     "en": "Internet Backgammon"
+    },
+    {
+     "c": "Интернет-шашки",
+     "a": [
+      "internet checkers",
+      "шашки",
+      "checkers",
+      "internet-shashki"
+     ],
+     "s": 0.0134,
+     "en": "Internet Checkers"
+    },
+    {
+     "c": "Интернет-пики",
+     "a": [
+      "internet spades",
+      "spades",
+      "пики",
+      "internet-piki"
+     ],
+     "s": 0.01,
+     "en": "Internet Spades"
+    },
+    {
+     "c": "Candy Crush",
+     "a": [
+      "кэнди краш",
+      "candy crush saga",
+      "candy crush soda saga",
+      "candiy crush",
+      "candyy crush"
+     ],
+     "s": 0.00534,
+     "en": "Candy Crush Saga"
+    },
+    {
+     "c": "Microsoft Solitaire Collection",
+     "a": [
+      "solitaire collection",
+      "коллекция пасьянсов"
+     ],
+     "s": 0.00801,
+     "en": "Microsoft Solitaire Collection"
+    },
+    {
+     "c": "InkBall",
+     "a": [
+      "инкбол",
+      "ink ball"
+     ],
+     "s": 0.00401,
+     "en": "InkBall"
+    },
+    {
+     "c": "Hold 'Em",
+     "a": [
+      "texas hold em",
+      "холдем",
+      "холдэм",
+      "texas hold'em"
+     ],
+     "s": 0.00267,
+     "en": "Hold 'Em"
+    },
+    {
+     "c": "Tinker",
+     "a": [
+      "тинкер"
+     ],
+     "s": 0.002,
+     "en": "Tinker"
+    },
+    {
+     "c": "Реверси",
+     "a": [
+      "reversi",
+      "интернет-реверси",
+      "internet reversi"
+     ],
+     "s": 0.00134,
+     "en": "Reversi"
+    },
+    {
+     "c": "Disney Magic Kingdoms",
+     "a": [
+      "magic kingdoms"
+     ],
+     "s": 0.00134,
+     "en": "Disney Magic Kingdoms"
+    },
+    {
+     "c": "FarmVille 2",
+     "a": [
+      "фермвилль",
+      "farmville 2 country escape",
+      "farmville"
+     ],
+     "s": 0.002,
+     "en": "FarmVille 2: Country Escape"
+    },
+    {
+     "c": "Bubble Witch 3 Saga",
+     "a": [
+      "bubble witch"
+     ],
+     "s": 0.002,
+     "en": "Bubble Witch 3 Saga"
+    },
+    {
+     "c": "March of Empires",
+     "a": [],
+     "s": 0.001,
+     "en": "March of Empires"
+    },
+    {
+     "c": "Microsoft Mahjong",
+     "a": [],
+     "s": 0.00267,
+     "en": "Microsoft Mahjong"
+    },
+    {
+     "c": "Microsoft Jigsaw",
+     "a": [
+      "jigsaw",
+      "пазл",
+      "пазлы"
+     ],
+     "s": 0.00134,
+     "en": "Microsoft Jigsaw"
+    },
+    {
+     "c": "Microsoft Sudoku",
+     "a": [
+      "sudoku",
+      "судоку"
+     ],
+     "s": 0.002,
+     "en": "Microsoft Sudoku"
+    },
+    {
+     "c": "Rebound",
+     "a": [
+      "rebound (microsoft touch pack)"
+     ],
+     "s": 0.000534,
+     "en": "Rebound (Microsoft Touch Pack)"
+    },
+    {
+     "c": "Royal Revolt 2",
+     "a": [
+      "roial revolt 2"
+     ],
+     "s": 0.000534,
+     "en": "Royal Revolt 2"
+    },
+    {
+     "c": "Asphalt 8",
+     "a": [
+      "асфальт 8",
+      "asphalt"
+     ],
+     "s": 0.00134,
+     "en": "Asphalt 8"
+    },
+    {
+     "c": "Age of Empires: Castle Siege",
+     "a": [
+      "castle siege"
+     ],
+     "s": 0.000401,
+     "en": "Age of Empires: Castle Siege"
+    }
+   ],
+   "reject": [
+    "tetris",
+    "тетрис",
+    "doom",
+    "дум",
+    "skifree",
+    "pong",
+    "snake",
+    "змейка",
+    "dave",
+    "prince of persia",
+    "counter-strike",
+    "minecraft",
+    "dota"
+   ],
+   "golden": {
+    "c": "Реверси",
+    "why": "одна из самых первых: она шла уже с Windows 1.0 в 1985 году, задолго до Косынки"
+   },
+   "judgeHint": "Засчитывать игры, которые поставлялись вместе с Windows любой версии, от Windows 1.0 до Windows 11, в том числе предустановленные игры Windows 10 (Candy Crush). Игры, которые Windows не включала (Тетрис, Doom, Змейка), не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "tetris": "с Windows не поставлялся",
+    "тетрис": "с Windows не поставлялся",
+    "doom": "с Windows не поставлялся",
+    "дум": "с Windows не поставлялся",
+    "skifree": "с Windows не поставлялся",
+    "pong": "с Windows не поставлялся",
+    "snake": "с Windows не поставлялся",
+    "змейка": "с Windows не поставлялся",
+    "dave": "с Windows не поставлялся",
+    "prince of persia": "с Windows не поставлялся",
+    "counter-strike": "с Windows не поставлялся",
+    "minecraft": "с Windows не поставлялся",
+    "dota": "с Windows не поставлялся"
+   },
+   "en": {
+    "text": "Name a game that came with Windows",
+    "note": "Any version of Windows",
+    "hint": "Count games that shipped with any version of Windows, from Windows 1.0 to Windows 11, including the preinstalled Windows 10 games (Candy Crush). Games Windows never included (Tetris, Doom, Snake) do not count. Russian and English names count the same.",
+    "golden": "one of the very first: it shipped with Windows 1.0 in 1985, long before Solitaire",
+    "rejectWhy": {
+     "tetris": "never came with Windows",
+     "doom": "never came with Windows",
+     "skifree": "never came with Windows",
+     "pong": "never came with Windows",
+     "snake": "never came with Windows",
+     "dave": "never came with Windows",
+     "prince of persia": "never came with Windows",
+     "counter-strike": "never came with Windows",
+     "minecraft": "never came with Windows",
+     "dota": "never came with Windows"
+    }
+   }
+  }
+ ],
+ "common": []
+}

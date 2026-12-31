@@ -17,6 +17,7 @@ export const EN_GAMES: ReadonlySet<string> = new Set([
   "star-battle",
   "kakuro",
   "krillioner",
+  "krillioner-it",
 ]);
 
 /** Games whose content is English whatever the site's language. */
@@ -32,6 +33,7 @@ const EN_PATHS = [
   /^\/(train-tracks|battleships|anagram-daily|troix|akari|nurikabe|star-battle|kakuro)(\/.*)?$/u,
   /^\/u(\/.*)?$/u,
   /^\/krillioner$/u,
+  /^\/krillioner-it$/u,
 ];
 
 /**

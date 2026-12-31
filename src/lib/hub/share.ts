@@ -11,6 +11,7 @@ import { HUB_GAMES, LIVE_SITE, localGame } from "./games";
 
 const GAME_EMOJI = new Map([
   ["krillioner", "💰"],
+  ["krillioner-it", "💻"],
   ["krugozor", "🔮"],
   ["kuda-letim", "✈️"],
   ["akrosstih", "✍️"],

@@ -1,0 +1,5890 @@
+{
+ "day": 5,
+ "rare": [
+  {
+   "id": "i5r1",
+   "text": "Назовите операционную систему",
+   "note": "Для любого устройства, любой эпохи",
+   "strip": [
+    "операционная система",
+    "оперативная система",
+    "operating system",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Windows",
+     "a": [
+      "виндовс",
+      "винда",
+      "винды",
+      "windows 3.1",
+      "windows 3.11",
+      "windows 95",
+      "windows 98",
+      "windows me",
+      "windows 2000",
+      "windows xp",
+      "windows vista",
+      "windows 7",
+      "windows 8",
+      "windows 8.1",
+      "windows 10",
+      "windows 11",
+      "microsoft windows",
+      "ms windows",
+      "win",
+      "win10",
+      "win11",
+      "win7",
+      "win xp"
+     ],
+     "s": 0.2,
+     "en": "Windows"
+    },
+    {
+     "c": "Linux",
+     "a": [
+      "линукс",
+      "линух",
+      "gnu linux",
+      "гну линукс",
+      "ядро linux",
+      "linux kernel"
+     ],
+     "s": 0.15,
+     "en": "Linux"
+    },
+    {
+     "c": "macOS",
+     "a": [
+      "мак ос",
+      "макос",
+      "mac os",
+      "mac os x",
+      "os x",
+      "osx",
+      "макинтош ос",
+      "мак",
+      "mac"
+     ],
+     "s": 0.1,
+     "en": "macOS"
+    },
+    {
+     "c": "Android",
+     "a": [
+      "андроид"
+     ],
+     "s": 0.08,
+     "en": "Android"
+    },
+    {
+     "c": "iOS",
+     "a": [
+      "айос",
+      "айфон ос",
+      "iphone os"
+     ],
+     "s": 0.07,
+     "en": "iOS"
+    },
+    {
+     "c": "Ubuntu",
+     "a": [
+      "убунту",
+      "убунта",
+      "ubuntu linux"
+     ],
+     "s": 0.06,
+     "en": "Ubuntu"
+    },
+    {
+     "c": "Debian",
+     "a": [
+      "дебиан",
+      "дебьян"
+     ],
+     "s": 0.02,
+     "en": "Debian"
+    },
+    {
+     "c": "Unix",
+     "a": [
+      "юникс"
+     ],
+     "s": 0.02,
+     "en": "Unix"
+    },
+    {
+     "c": "MS-DOS",
+     "a": [
+      "dos",
+      "дос",
+      "мс дос",
+      "мсдос",
+      "msdos"
+     ],
+     "s": 0.02,
+     "en": "MS-DOS"
+    },
+    {
+     "c": "Arch Linux",
+     "a": [
+      "арч",
+      "арч линукс",
+      "арчлинукс",
+      "arch"
+     ],
+     "s": 0.012,
+     "en": "Arch Linux"
+    },
+    {
+     "c": "Fedora",
+     "a": [
+      "федора"
+     ],
+     "s": 0.01,
+     "en": "Fedora"
+    },
+    {
+     "c": "Chrome OS",
+     "a": [
+      "chromeos",
+      "хром ос",
+      "хромос",
+      "chromium os"
+     ],
+     "s": 0.008,
+     "en": "Chrome OS"
+    },
+    {
+     "c": "Red Hat Enterprise Linux",
+     "a": [
+      "rhel",
+      "red hat",
+      "redhat",
+      "ред хат",
+      "редхат"
+     ],
+     "s": 0.006,
+     "en": "Red Hat Enterprise Linux"
+    },
+    {
+     "c": "CentOS",
+     "a": [
+      "центос",
+      "сентос"
+     ],
+     "s": 0.006,
+     "en": "CentOS"
+    },
+    {
+     "c": "Kali Linux",
+     "a": [
+      "кали",
+      "кали линукс",
+      "kali"
+     ],
+     "s": 0.006,
+     "en": "Kali Linux"
+    },
+    {
+     "c": "FreeBSD",
+     "a": [
+      "фрибсд",
+      "free bsd"
+     ],
+     "s": 0.006,
+     "en": "FreeBSD"
+    },
+    {
+     "c": "Linux Mint",
+     "a": [
+      "минт",
+      "линукс минт",
+      "mint"
+     ],
+     "s": 0.005,
+     "en": "Linux Mint"
+    },
+    {
+     "c": "Solaris",
+     "a": [
+      "соларис",
+      "oracle solaris",
+      "sun solaris"
+     ],
+     "s": 0.005,
+     "en": "Solaris"
+    },
+    {
+     "c": "OpenBSD",
+     "a": [
+      "опенбсд",
+      "open bsd"
+     ],
+     "s": 0.004,
+     "en": "OpenBSD"
+    },
+    {
+     "c": "Windows Phone",
+     "a": [
+      "виндовс фон",
+      "windows mobile",
+      "виндовс мобайл"
+     ],
+     "s": 0.004,
+     "en": "Windows Phone"
+    },
+    {
+     "c": "HarmonyOS",
+     "a": [
+      "хармони",
+      "хармони ос",
+      "harmony os",
+      "openharmony",
+      "harmonyos next",
+      "harmones"
+     ],
+     "s": 0.004,
+     "en": "HarmonyOS"
+    },
+    {
+     "c": "Symbian",
+     "a": [
+      "симбиан",
+      "symbian os"
+     ],
+     "s": 0.003,
+     "en": "Symbian"
+    },
+    {
+     "c": "Gentoo",
+     "a": [
+      "генту",
+      "gentoo linux"
+     ],
+     "s": 0.003,
+     "en": "Gentoo"
+    },
+    {
+     "c": "Alpine Linux",
+     "a": [
+      "alpine",
+      "альпайн"
+     ],
+     "s": 0.003,
+     "en": "Alpine Linux"
+    },
+    {
+     "c": "OS/2",
+     "a": [
+      "ос 2",
+      "os 2"
+     ],
+     "s": 0.003,
+     "en": "OS/2"
+    },
+    {
+     "c": "BSD",
+     "a": [
+      "бсд"
+     ],
+     "s": 0.003,
+     "en": "BSD"
+    },
+    {
+     "c": "Astra Linux",
+     "a": [
+      "астра",
+      "астра линукс",
+      "astra"
+     ],
+     "s": 0.003,
+     "en": "Astra Linux"
+    },
+    {
+     "c": "Windows Server",
+     "a": [
+      "виндовс сервер",
+      "windows server 2019",
+      "windows server 2022"
+     ],
+     "s": 0.003,
+     "en": "Windows Server"
+    },
+    {
+     "c": "Tizen",
+     "a": [
+      "тайзен"
+     ],
+     "s": 0.002,
+     "en": "Tizen"
+    },
+    {
+     "c": "Fuchsia",
+     "a": [
+      "фуксия",
+      "google fuchsia"
+     ],
+     "s": 0.002,
+     "en": "Fuchsia"
+    },
+    {
+     "c": "openSUSE",
+     "a": [
+      "опенсьюзе",
+      "suse",
+      "сусе",
+      "suse linux",
+      "opensuse leap",
+      "tumbleweed"
+     ],
+     "s": 0.002,
+     "en": "openSUSE"
+    },
+    {
+     "c": "Manjaro",
+     "a": [
+      "манжаро"
+     ],
+     "s": 0.002,
+     "en": "Manjaro"
+    },
+    {
+     "c": "NixOS",
+     "a": [
+      "никс ос",
+      "nix os"
+     ],
+     "s": 0.002,
+     "en": "NixOS"
+    },
+    {
+     "c": "Palm OS",
+     "a": [
+      "палм ос",
+      "palmos"
+     ],
+     "s": 0.002,
+     "en": "Palm OS"
+    },
+    {
+     "c": "AmigaOS",
+     "a": [
+      "амига",
+      "amiga",
+      "амигаос",
+      "amiga os"
+     ],
+     "s": 0.002,
+     "en": "AmigaOS"
+    },
+    {
+     "c": "QNX",
+     "a": [
+      "кьюэнэкс"
+     ],
+     "s": 0.002,
+     "en": "QNX"
+    },
+    {
+     "c": "FreeRTOS",
+     "a": [
+      "free rtos",
+      "фри ртос"
+     ],
+     "s": 0.002,
+     "en": "FreeRTOS"
+    },
+    {
+     "c": "CP/M",
+     "a": [
+      "cp m",
+      "цп м",
+      "cpm"
+     ],
+     "s": 0.002,
+     "en": "CP/M"
+    },
+    {
+     "c": "Raspberry Pi OS",
+     "a": [
+      "raspbian",
+      "распбиан",
+      "распберри пай ос",
+      "raspberry os",
+      "raspberriy pi os",
+      "raspberryy pi os"
+     ],
+     "s": 0.002,
+     "en": "Raspberry Pi OS"
+    },
+    {
+     "c": "iPadOS",
+     "a": [
+      "айпадос",
+      "ipad os"
+     ],
+     "s": 0.002,
+     "en": "iPadOS"
+    },
+    {
+     "c": "ReactOS",
+     "a": [
+      "реакт ос",
+      "реактос"
+     ],
+     "s": 0.001,
+     "en": "ReactOS"
+    },
+    {
+     "c": "watchOS",
+     "a": [
+      "watch os"
+     ],
+     "s": 0.001,
+     "en": "watchOS"
+    },
+    {
+     "c": "tvOS",
+     "a": [
+      "tv os"
+     ],
+     "s": 0.001,
+     "en": "tvOS"
+    },
+    {
+     "c": "BlackBerry OS",
+     "a": [
+      "blackberry",
+      "блэкберри",
+      "blackberry 10",
+      "blackberriy os",
+      "blackberryy os"
+     ],
+     "s": 0.0015,
+     "en": "BlackBerry OS"
+    },
+    {
+     "c": "AIX",
+     "a": [
+      "айикс",
+      "ibm aix"
+     ],
+     "s": 0.0015,
+     "en": "AIX"
+    },
+    {
+     "c": "Minix",
+     "a": [
+      "минникс",
+      "минукс",
+      "minix 3"
+     ],
+     "s": 0.0015,
+     "en": "Minix"
+    },
+    {
+     "c": "Slackware",
+     "a": [
+      "слаквер",
+      "слакварь"
+     ],
+     "s": 0.0015,
+     "en": "Slackware"
+    },
+    {
+     "c": "NetBSD",
+     "a": [
+      "нетбсд",
+      "net bsd"
+     ],
+     "s": 0.0015,
+     "en": "NetBSD"
+    },
+    {
+     "c": "TempleOS",
+     "a": [
+      "темпл ос"
+     ],
+     "s": 0.0015,
+     "en": "TempleOS"
+    },
+    {
+     "c": "Plan 9",
+     "a": [
+      "plan 9 from bell labs",
+      "план 9",
+      "план девять"
+     ],
+     "s": 0.001,
+     "en": "Plan 9"
+    },
+    {
+     "c": "Multics",
+     "a": [
+      "мультикс"
+     ],
+     "s": 0.001,
+     "en": "Multics"
+    },
+    {
+     "c": "BeOS",
+     "a": [
+      "бе ос",
+      "беос"
+     ],
+     "s": 0.001,
+     "en": "BeOS"
+    },
+    {
+     "c": "Classic Mac OS",
+     "a": [
+      "mac os 9",
+      "mac os classic",
+      "system 7",
+      "system 6",
+      "классическая mac os"
+     ],
+     "s": 0.001,
+     "en": "Classic Mac OS"
+    },
+    {
+     "c": "KaiOS",
+     "a": [
+      "кай ос"
+     ],
+     "s": 0.001,
+     "en": "KaiOS"
+    },
+    {
+     "c": "Sailfish OS",
+     "a": [
+      "sailfish",
+      "сэйлфиш",
+      "сейлфиш"
+     ],
+     "s": 0.001,
+     "en": "Sailfish OS"
+    },
+    {
+     "c": "webOS",
+     "a": [
+      "web os",
+      "lg webos",
+      "palm webos"
+     ],
+     "s": 0.001,
+     "en": "webOS"
+    },
+    {
+     "c": "Windows NT",
+     "a": [
+      "виндовс нт"
+     ],
+     "s": 0.001,
+     "en": "Windows NT"
+    },
+    {
+     "c": "VxWorks",
+     "a": [
+      "vx works",
+      "вксворкс"
+     ],
+     "s": 0.001,
+     "en": "VxWorks"
+    },
+    {
+     "c": "HP-UX",
+     "a": [
+      "hpux"
+     ],
+     "s": 0.001,
+     "en": "HP-UX"
+    },
+    {
+     "c": "Pop!_OS",
+     "a": [
+      "поп ос"
+     ],
+     "s": 0.001,
+     "en": "Pop!_OS"
+    },
+    {
+     "c": "Haiku",
+     "a": [
+      "хайку"
+     ],
+     "s": 0.0008,
+     "en": "Haiku"
+    },
+    {
+     "c": "Windows CE",
+     "a": [
+      "виндовс се",
+      "windows embedded"
+     ],
+     "s": 0.0008,
+     "en": "Windows CE"
+    },
+    {
+     "c": "Aurora OS",
+     "a": [
+      "аврора",
+      "ос аврора",
+      "аврора ос",
+      "aurora"
+     ],
+     "s": 0.0008,
+     "en": "Aurora OS"
+    },
+    {
+     "c": "ALT Linux",
+     "a": [
+      "альт линукс",
+      "альт",
+      "alt"
+     ],
+     "s": 0.0008,
+     "en": "ALT Linux"
+    },
+    {
+     "c": "Rocky Linux",
+     "a": [
+      "rocky",
+      "роки линукс",
+      "rockiy linux",
+      "rockyy linux"
+     ],
+     "s": 0.0008,
+     "en": "Rocky Linux"
+    },
+    {
+     "c": "Darwin",
+     "a": [
+      "дарвин"
+     ],
+     "s": 0.0008,
+     "en": "Darwin"
+    },
+    {
+     "c": "Wear OS",
+     "a": [
+      "wearos",
+      "android wear"
+     ],
+     "s": 0.0007,
+     "en": "Wear OS"
+    },
+    {
+     "c": "Zephyr",
+     "a": [
+      "zephyr rtos",
+      "zephyr os"
+     ],
+     "s": 0.0007,
+     "en": "Zephyr"
+    },
+    {
+     "c": "elementary OS",
+     "a": [
+      "elementary",
+      "элементари",
+      "elementariy os",
+      "elementaryy os"
+     ],
+     "s": 0.0007,
+     "en": "elementary OS"
+    },
+    {
+     "c": "AlmaLinux",
+     "a": [
+      "alma linux",
+      "алма линукс"
+     ],
+     "s": 0.0006,
+     "en": "AlmaLinux"
+    },
+    {
+     "c": "KolibriOS",
+     "a": [
+      "колибри",
+      "колибри ос",
+      "колибриос",
+      "kolibri"
+     ],
+     "s": 0.0006,
+     "en": "KolibriOS"
+    },
+    {
+     "c": "Tails",
+     "a": [
+      "tails os"
+     ],
+     "s": 0.0005,
+     "en": "Tails"
+    },
+    {
+     "c": "Qubes OS",
+     "a": [
+      "qubes",
+      "кубс"
+     ],
+     "s": 0.0005,
+     "en": "Qubes OS"
+    },
+    {
+     "c": "OpenWrt",
+     "a": [
+      "open wrt"
+     ],
+     "s": 0.0005,
+     "en": "OpenWrt"
+    },
+    {
+     "c": "SerenityOS",
+     "a": [
+      "serenity os",
+      "serenity",
+      "serenites"
+     ],
+     "s": 0.0005,
+     "en": "SerenityOS"
+    },
+    {
+     "c": "visionOS",
+     "a": [
+      "vision os"
+     ],
+     "s": 0.0005,
+     "en": "visionOS"
+    },
+    {
+     "c": "ROSA Linux",
+     "a": [
+      "роса",
+      "rosa"
+     ],
+     "s": 0.0005,
+     "en": "ROSA Linux"
+    },
+    {
+     "c": "Void Linux",
+     "a": [
+      "void"
+     ],
+     "s": 0.0004,
+     "en": "Void Linux"
+    },
+    {
+     "c": "Redox OS",
+     "a": [
+      "redox"
+     ],
+     "s": 0.0004,
+     "en": "Redox OS"
+    },
+    {
+     "c": "Ubuntu Touch",
+     "a": [
+      "убунту тач"
+     ],
+     "s": 0.0004,
+     "en": "Ubuntu Touch"
+    },
+    {
+     "c": "Deepin",
+     "a": [
+      "дипин"
+     ],
+     "s": 0.0004,
+     "en": "Deepin"
+    },
+    {
+     "c": "Zorin OS",
+     "a": [
+      "zorin",
+      "зорин"
+     ],
+     "s": 0.0004,
+     "en": "Zorin OS"
+    },
+    {
+     "c": "MenuetOS",
+     "a": [
+      "menuet os",
+      "менуэт"
+     ],
+     "s": 0.0003,
+     "en": "MenuetOS"
+    },
+    {
+     "c": "Inferno",
+     "a": [
+      "inferno os"
+     ],
+     "s": 0.0003,
+     "en": "Inferno"
+    },
+    {
+     "c": "Oberon",
+     "a": [
+      "oberon os",
+      "оберон"
+     ],
+     "s": 0.0003,
+     "en": "Oberon"
+    },
+    {
+     "c": "RTEMS",
+     "a": [],
+     "s": 0.0003,
+     "en": "RTEMS"
+    },
+    {
+     "c": "Contiki",
+     "a": [
+      "contiki os"
+     ],
+     "s": 0.0003,
+     "en": "Contiki"
+    },
+    {
+     "c": "Lisa OS",
+     "a": [
+      "apple lisa os"
+     ],
+     "s": 0.0003,
+     "en": "Lisa OS"
+    }
+   ],
+   "reject": [
+    "bios",
+    "uefi",
+    "chrome",
+    "microsoft",
+    "apple",
+    "google",
+    "bash",
+    "docker",
+    "ос",
+    "операционная система",
+    "os",
+    "operating system"
+   ],
+   "golden": {
+    "c": "TempleOS",
+    "why": "её написал один человек, Терри Дэвис, и считал, что требования к ней продиктовал Бог: разрешение 640 на 480, 16 цветов и один голос звука; в ней нет разделения ядра и пользователя, всё работает в кольце 0"
+   },
+   "judgeHint": "Засчитывать операционные системы любой эпохи и любого устройства: настольные, мобильные, серверные, встроенные, учебные и любительские. Отдельные дистрибутивы Linux (Ubuntu, Arch) засчитываются каждый как отдельная система, само семейство Linux тоже; версии одной системы (Windows 10, Windows 11) считаются одним ответом. Оболочки (bash), BIOS и UEFI, браузеры, виртуальные машины, контейнеры и компании не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "bios": "это микропрограмма на плате, а не операционная система",
+    "uefi": "это микропрограмма на плате, а не операционная система",
+    "chrome": "это браузер, а не операционная система",
+    "microsoft": "это компания, а не операционная система",
+    "apple": "это компания, а не операционная система",
+    "google": "это компания, а не операционная система",
+    "bash": "это оболочка командной строки, а не операционная система",
+    "docker": "это платформа контейнеров, а не операционная система",
+    "ос": "нужно назвать конкретную систему",
+    "операционная система": "нужно назвать конкретную систему"
+   },
+   "en": {
+    "text": "Name an operating system",
+    "note": "For any device, any era",
+    "hint": "Count operating systems of any era and any device: desktop, mobile, server, embedded, teaching and hobby ones. Individual Linux distributions (Ubuntu, Arch) each count as a separate system, and the Linux family itself counts too; versions of one system (Windows 10, Windows 11) are one answer. Shells (bash), BIOS and UEFI, browsers, virtual machines, containers and companies do not count. Russian and English names count the same.",
+    "golden": "one man, Terry Davis, wrote it alone and said God dictated its requirements: 640 by 480 resolution, 16 colours and a single voice of audio; it has no kernel-user separation, everything runs in ring 0",
+    "rejectWhy": {
+     "bios": "firmware on the board, not an operating system",
+     "uefi": "firmware on the board, not an operating system",
+     "chrome": "a browser, not an operating system",
+     "microsoft": "a company, not an operating system",
+     "apple": "a company, not an operating system",
+     "google": "a company, not an operating system",
+     "bash": "a command shell, not an operating system",
+     "docker": "a container platform, not an operating system",
+     "os": "name a specific system",
+     "operating system": "name a specific system"
+    }
+   }
+  },
+  {
+   "id": "i5r2",
+   "text": "Назовите датасет или бенчмарк для машинного обучения",
+   "note": "С названием, как MNIST",
+   "strip": [
+    "датасет",
+    "бенчмарк",
+    "набор данных",
+    "корпус",
+    "dataset",
+    "benchmark",
+    "data set",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "MNIST",
+     "a": [
+      "мнист",
+      "эмнист цифры",
+      "mnist digits",
+      "рукописные цифры"
+     ],
+     "s": 0.2,
+     "en": "MNIST"
+    },
+    {
+     "c": "ImageNet",
+     "a": [
+      "имиджнет",
+      "имеджнет",
+      "image net",
+      "imagenet 1k",
+      "ilsvrc",
+      "imagenet 21k"
+     ],
+     "s": 0.15,
+     "en": "ImageNet"
+    },
+    {
+     "c": "Титаник",
+     "a": [
+      "titanic",
+      "титаник кэггл",
+      "kaggle titanic",
+      "titanik"
+     ],
+     "s": 0.1,
+     "en": "Titanic"
+    },
+    {
+     "c": "Ирисы Фишера",
+     "a": [
+      "iris",
+      "ирисы",
+      "iris dataset",
+      "fisher iris",
+      "fisher's iris",
+      "ирис",
+      "irisy fishera",
+      "irisiy fishera",
+      "irisyy fishera"
+     ],
+     "s": 0.09,
+     "en": "Iris dataset"
+    },
+    {
+     "c": "CIFAR-10",
+     "a": [
+      "cifar",
+      "cifar10",
+      "сифар",
+      "сифар 10"
+     ],
+     "s": 0.06,
+     "en": "CIFAR-10"
+    },
+    {
+     "c": "COCO",
+     "a": [
+      "microsoft coco",
+      "ms coco",
+      "коко",
+      "common objects in context",
+      "мс коко"
+     ],
+     "s": 0.04,
+     "en": "COCO"
+    },
+    {
+     "c": "MMLU",
+     "a": [
+      "ммлу",
+      "massive multitask language understanding"
+     ],
+     "s": 0.02,
+     "en": "MMLU"
+    },
+    {
+     "c": "Boston Housing",
+     "a": [
+      "boston",
+      "бостон",
+      "бостонские цены",
+      "boston house prices",
+      "boston dataset"
+     ],
+     "s": 0.02,
+     "en": "Boston Housing"
+    },
+    {
+     "c": "GLUE",
+     "a": [
+      "глю"
+     ],
+     "s": 0.015,
+     "en": "GLUE"
+    },
+    {
+     "c": "SQuAD",
+     "a": [
+      "сквад",
+      "squad 2.0",
+      "squad2",
+      "stanford question answering dataset"
+     ],
+     "s": 0.015,
+     "en": "SQuAD"
+    },
+    {
+     "c": "HumanEval",
+     "a": [
+      "хьюман эвал",
+      "human eval"
+     ],
+     "s": 0.01,
+     "en": "HumanEval"
+    },
+    {
+     "c": "GSM8K",
+     "a": [
+      "gsm 8k",
+      "гсм8к",
+      "gsm8"
+     ],
+     "s": 0.01,
+     "en": "GSM8K"
+    },
+    {
+     "c": "CIFAR-100",
+     "a": [
+      "cifar100",
+      "сифар 100"
+     ],
+     "s": 0.01,
+     "en": "CIFAR-100"
+    },
+    {
+     "c": "Common Crawl",
+     "a": [
+      "commoncrawl",
+      "коммон кроул"
+     ],
+     "s": 0.008,
+     "en": "Common Crawl"
+    },
+    {
+     "c": "IMDb Reviews",
+     "a": [
+      "imdb",
+      "имдб",
+      "aclimdb",
+      "large movie review dataset",
+      "отзывы imdb"
+     ],
+     "s": 0.006,
+     "en": "IMDb Reviews"
+    },
+    {
+     "c": "HellaSwag",
+     "a": [
+      "хелласвэг",
+      "hella swag"
+     ],
+     "s": 0.005,
+     "en": "HellaSwag"
+    },
+    {
+     "c": "The Pile",
+     "a": [
+      "pile",
+      "пайл"
+     ],
+     "s": 0.004,
+     "en": "The Pile"
+    },
+    {
+     "c": "LAION-5B",
+     "a": [
+      "laion",
+      "лайон",
+      "laion 400m"
+     ],
+     "s": 0.004,
+     "en": "LAION-5B"
+    },
+    {
+     "c": "SuperGLUE",
+     "a": [
+      "супергллю",
+      "super glue"
+     ],
+     "s": 0.004,
+     "en": "SuperGLUE"
+    },
+    {
+     "c": "ARC-AGI",
+     "a": [
+      "arc prize",
+      "arc"
+     ],
+     "s": 0.004,
+     "en": "ARC-AGI"
+    },
+    {
+     "c": "Chatbot Arena",
+     "a": [
+      "lmsys arena",
+      "lmarena",
+      "lmsys chatbot arena",
+      "арена чатботов"
+     ],
+     "s": 0.004,
+     "en": "Chatbot Arena"
+    },
+    {
+     "c": "MovieLens",
+     "a": [
+      "мовилэнс",
+      "мовиленс",
+      "movie lens"
+     ],
+     "s": 0.004,
+     "en": "MovieLens"
+    },
+    {
+     "c": "LibriSpeech",
+     "a": [
+      "либриспич",
+      "libri speech"
+     ],
+     "s": 0.003,
+     "en": "LibriSpeech"
+    },
+    {
+     "c": "Pascal VOC",
+     "a": [
+      "voc",
+      "pascal",
+      "паскаль voc",
+      "pascal voc 2012"
+     ],
+     "s": 0.003,
+     "en": "Pascal VOC"
+    },
+    {
+     "c": "Open Images",
+     "a": [
+      "open images dataset",
+      "опен имиджес"
+     ],
+     "s": 0.003,
+     "en": "Open Images"
+    },
+    {
+     "c": "CelebA",
+     "a": [
+      "celeb a",
+      "celeba hq",
+      "celebfaces"
+     ],
+     "s": 0.003,
+     "en": "CelebA"
+    },
+    {
+     "c": "20 Newsgroups",
+     "a": [
+      "20newsgroups",
+      "20 news groups",
+      "twenty newsgroups"
+     ],
+     "s": 0.003,
+     "en": "20 Newsgroups"
+    },
+    {
+     "c": "TruthfulQA",
+     "a": [
+      "truthful qa"
+     ],
+     "s": 0.003,
+     "en": "TruthfulQA"
+    },
+    {
+     "c": "SWE-bench",
+     "a": [
+      "свебенч"
+     ],
+     "s": 0.003,
+     "en": "SWE-bench"
+    },
+    {
+     "c": "Humanity's Last Exam",
+     "a": [
+      "hle",
+      "последний экзамен человечества",
+      "humanitiy's last exam",
+      "humanityy's last exam"
+     ],
+     "s": 0.003,
+     "en": "Humanity's Last Exam"
+    },
+    {
+     "c": "MATH",
+     "a": [
+      "math dataset",
+      "math benchmark",
+      "математический датасет"
+     ],
+     "s": 0.003,
+     "en": "MATH"
+    },
+    {
+     "c": "Cora",
+     "a": [
+      "cora dataset",
+      "кора"
+     ],
+     "s": 0.002,
+     "en": "Cora"
+    },
+    {
+     "c": "WikiText-103",
+     "a": [
+      "wikitext",
+      "wikitext2",
+      "wikitext 2"
+     ],
+     "s": 0.002,
+     "en": "WikiText"
+    },
+    {
+     "c": "Penn Treebank",
+     "a": [
+      "ptb",
+      "penn tree bank",
+      "пенн трибанк"
+     ],
+     "s": 0.002,
+     "en": "Penn Treebank"
+    },
+    {
+     "c": "Fashion-MNIST",
+     "a": [
+      "фэшн мнист",
+      "фешн мнист"
+     ],
+     "s": 0.002,
+     "en": "Fashion-MNIST"
+    },
+    {
+     "c": "BIG-bench",
+     "a": [
+      "bigbench",
+      "beyond the imitation game"
+     ],
+     "s": 0.002,
+     "en": "BIG-bench"
+    },
+    {
+     "c": "MT-Bench",
+     "a": [],
+     "s": 0.002,
+     "en": "MT-Bench"
+    },
+    {
+     "c": "GPQA",
+     "a": [
+      "gpqa diamond"
+     ],
+     "s": 0.002,
+     "en": "GPQA"
+    },
+    {
+     "c": "FFHQ",
+     "a": [
+      "ффхк",
+      "flickr faces hq"
+     ],
+     "s": 0.002,
+     "en": "FFHQ"
+    },
+    {
+     "c": "LFW",
+     "a": [
+      "labeled faces in the wild",
+      "lfw dataset"
+     ],
+     "s": 0.002,
+     "en": "LFW"
+    },
+    {
+     "c": "KITTI",
+     "a": [
+      "китти"
+     ],
+     "s": 0.002,
+     "en": "KITTI"
+    },
+    {
+     "c": "Cityscapes",
+     "a": [
+      "ситискейпс",
+      "city scapes"
+     ],
+     "s": 0.002,
+     "en": "Cityscapes"
+    },
+    {
+     "c": "SVHN",
+     "a": [
+      "street view house numbers"
+     ],
+     "s": 0.002,
+     "en": "SVHN"
+    },
+    {
+     "c": "Adult Census Income",
+     "a": [
+      "adult",
+      "adult dataset",
+      "census income",
+      "uci adult"
+     ],
+     "s": 0.002,
+     "en": "Adult Census Income"
+    },
+    {
+     "c": "Wine Quality",
+     "a": [
+      "wine dataset",
+      "качество вина",
+      "wine",
+      "wine qualitiy",
+      "wine qualityy"
+     ],
+     "s": 0.002,
+     "en": "Wine Quality"
+    },
+    {
+     "c": "Breast Cancer Wisconsin",
+     "a": [
+      "wisconsin breast cancer",
+      "wdbc",
+      "рак груди висконсин"
+     ],
+     "s": 0.002,
+     "en": "Breast Cancer Wisconsin"
+    },
+    {
+     "c": "California Housing",
+     "a": [
+      "california houses",
+      "жильё калифорнии",
+      "калифорнийское жильё"
+     ],
+     "s": 0.002,
+     "en": "California Housing"
+    },
+    {
+     "c": "MS MARCO",
+     "a": [
+      "ms марко",
+      "msmarco"
+     ],
+     "s": 0.002,
+     "en": "MS MARCO"
+    },
+    {
+     "c": "MTEB",
+     "a": [
+      "massive text embedding benchmark"
+     ],
+     "s": 0.002,
+     "en": "MTEB"
+    },
+    {
+     "c": "Common Voice",
+     "a": [
+      "mozilla common voice",
+      "коммон войс"
+     ],
+     "s": 0.002,
+     "en": "Common Voice"
+    },
+    {
+     "c": "Netflix Prize",
+     "a": [
+      "netflix prize dataset",
+      "приз нетфликса"
+     ],
+     "s": 0.002,
+     "en": "Netflix Prize"
+    },
+    {
+     "c": "Pima Indians Diabetes",
+     "a": [
+      "pima",
+      "pima indians",
+      "diabetes dataset",
+      "диабет пима"
+     ],
+     "s": 0.0015,
+     "en": "Pima Indians Diabetes"
+    },
+    {
+     "c": "CoNLL-2003",
+     "a": [
+      "conll",
+      "конлл"
+     ],
+     "s": 0.0015,
+     "en": "CoNLL-2003"
+    },
+    {
+     "c": "SNLI",
+     "a": [
+      "stanford natural language inference"
+     ],
+     "s": 0.0015,
+     "en": "SNLI"
+    },
+    {
+     "c": "WMT",
+     "a": [
+      "wmt14",
+      "wmt 14",
+      "вмт"
+     ],
+     "s": 0.0015,
+     "en": "WMT"
+    },
+    {
+     "c": "C4",
+     "a": [
+      "colossal clean crawled corpus",
+      "c4 dataset"
+     ],
+     "s": 0.0015,
+     "en": "C4"
+    },
+    {
+     "c": "BookCorpus",
+     "a": [
+      "book corpus"
+     ],
+     "s": 0.0015,
+     "en": "BookCorpus"
+    },
+    {
+     "c": "Natural Questions",
+     "a": [
+      "nq",
+      "natural questions dataset"
+     ],
+     "s": 0.0015,
+     "en": "Natural Questions"
+    },
+    {
+     "c": "Winograd Schema Challenge",
+     "a": [
+      "winograd",
+      "wsc"
+     ],
+     "s": 0.001,
+     "en": "Winograd Schema Challenge"
+    },
+    {
+     "c": "WinoGrande",
+     "a": [
+      "wino grande"
+     ],
+     "s": 0.001,
+     "en": "WinoGrande"
+    },
+    {
+     "c": "MultiNLI",
+     "a": [
+      "mnli",
+      "multi nli"
+     ],
+     "s": 0.001,
+     "en": "MultiNLI"
+    },
+    {
+     "c": "Visual Genome",
+     "a": [
+      "visual genome dataset"
+     ],
+     "s": 0.001,
+     "en": "Visual Genome"
+    },
+    {
+     "c": "Kinetics",
+     "a": [
+      "kinetics 400",
+      "kinetics 700"
+     ],
+     "s": 0.001,
+     "en": "Kinetics"
+    },
+    {
+     "c": "ShapeNet",
+     "a": [
+      "shape net"
+     ],
+     "s": 0.001,
+     "en": "ShapeNet"
+    },
+    {
+     "c": "CNN/DailyMail",
+     "a": [
+      "cnn dailymail",
+      "cnn daily mail"
+     ],
+     "s": 0.001,
+     "en": "CNN/DailyMail"
+    },
+    {
+     "c": "Reuters-21578",
+     "a": [
+      "reuters",
+      "reuters21578",
+      "рейтерс"
+     ],
+     "s": 0.001,
+     "en": "Reuters-21578"
+    },
+    {
+     "c": "OpenWebText",
+     "a": [
+      "open web text"
+     ],
+     "s": 0.001,
+     "en": "OpenWebText"
+    },
+    {
+     "c": "RedPajama",
+     "a": [
+      "red pajama"
+     ],
+     "s": 0.001,
+     "en": "RedPajama"
+    },
+    {
+     "c": "FineWeb",
+     "a": [
+      "fine web"
+     ],
+     "s": 0.001,
+     "en": "FineWeb"
+    },
+    {
+     "c": "TriviaQA",
+     "a": [
+      "trivia qa"
+     ],
+     "s": 0.001,
+     "en": "TriviaQA"
+    },
+    {
+     "c": "HotpotQA",
+     "a": [
+      "hotpot qa"
+     ],
+     "s": 0.001,
+     "en": "HotpotQA"
+    },
+    {
+     "c": "HELM",
+     "a": [
+      "helm benchmark"
+     ],
+     "s": 0.001,
+     "en": "HELM"
+    },
+    {
+     "c": "Yelp Reviews",
+     "a": [
+      "yelp",
+      "yelp dataset",
+      "отзывы yelp",
+      "elp reviews"
+     ],
+     "s": 0.001,
+     "en": "Yelp Reviews"
+    },
+    {
+     "c": "Amazon Reviews",
+     "a": [
+      "amazon reviews dataset",
+      "отзывы amazon"
+     ],
+     "s": 0.001,
+     "en": "Amazon Reviews"
+    },
+    {
+     "c": "Sentiment140",
+     "a": [
+      "sentiment 140"
+     ],
+     "s": 0.001,
+     "en": "Sentiment140"
+    },
+    {
+     "c": "MBPP",
+     "a": [
+      "mostly basic python problems"
+     ],
+     "s": 0.001,
+     "en": "MBPP"
+    },
+    {
+     "c": "Caltech-101",
+     "a": [
+      "caltech101"
+     ],
+     "s": 0.0008,
+     "en": "Caltech-101"
+    },
+    {
+     "c": "Omniglot",
+     "a": [
+      "омниглот"
+     ],
+     "s": 0.0008,
+     "en": "Omniglot"
+    },
+    {
+     "c": "UCF101",
+     "a": [
+      "ucf 101"
+     ],
+     "s": 0.0008,
+     "en": "UCF101"
+    },
+    {
+     "c": "Waymo Open Dataset",
+     "a": [
+      "waymo open",
+      "waymo dataset"
+     ],
+     "s": 0.0008,
+     "en": "Waymo Open Dataset"
+    },
+    {
+     "c": "nuScenes",
+     "a": [
+      "nu scenes",
+      "нускинс"
+     ],
+     "s": 0.0008,
+     "en": "nuScenes"
+    },
+    {
+     "c": "Tiny ImageNet",
+     "a": [
+      "tiny image net",
+      "tiniy imagenet",
+      "tinyy imagenet"
+     ],
+     "s": 0.0008,
+     "en": "Tiny ImageNet"
+    },
+    {
+     "c": "ADE20K",
+     "a": [
+      "ade 20k"
+     ],
+     "s": 0.0008,
+     "en": "ADE20K"
+    },
+    {
+     "c": "AG News",
+     "a": [
+      "ag news dataset"
+     ],
+     "s": 0.0008,
+     "en": "AG News"
+    },
+    {
+     "c": "The Stack",
+     "a": [
+      "the stack dataset"
+     ],
+     "s": 0.0008,
+     "en": "The Stack"
+    },
+    {
+     "c": "Open Graph Benchmark",
+     "a": [
+      "ogb"
+     ],
+     "s": 0.0007,
+     "en": "Open Graph Benchmark"
+    },
+    {
+     "c": "BIG-Bench Hard",
+     "a": [
+      "bbh"
+     ],
+     "s": 0.0007,
+     "en": "BIG-Bench Hard"
+    },
+    {
+     "c": "LAMBADA",
+     "a": [
+      "ламбада"
+     ],
+     "s": 0.0007,
+     "en": "LAMBADA"
+    },
+    {
+     "c": "Quick, Draw!",
+     "a": [
+      "quickdraw",
+      "quick draw dataset"
+     ],
+     "s": 0.0007,
+     "en": "Quick, Draw!"
+    },
+    {
+     "c": "BEIR",
+     "a": [
+      "беир"
+     ],
+     "s": 0.0007,
+     "en": "BEIR"
+    },
+    {
+     "c": "RuSuperGLUE",
+     "a": [
+      "russian superglue",
+      "русский superglue",
+      "русуперглю",
+      "russuperglue"
+     ],
+     "s": 0.0007,
+     "en": "Russian SuperGLUE"
+    },
+    {
+     "c": "IFEval",
+     "a": [
+      "if eval"
+     ],
+     "s": 0.0006,
+     "en": "IFEval"
+    },
+    {
+     "c": "LiveCodeBench",
+     "a": [
+      "live code bench"
+     ],
+     "s": 0.0006,
+     "en": "LiveCodeBench"
+    },
+    {
+     "c": "Food-101",
+     "a": [
+      "food101"
+     ],
+     "s": 0.0005,
+     "en": "Food-101"
+    },
+    {
+     "c": "EMNIST",
+     "a": [
+      "эмнист"
+     ],
+     "s": 0.0005,
+     "en": "EMNIST"
+    },
+    {
+     "c": "STL-10",
+     "a": [
+      "stl10"
+     ],
+     "s": 0.0005,
+     "en": "STL-10"
+    },
+    {
+     "c": "APPS",
+     "a": [
+      "apps benchmark"
+     ],
+     "s": 0.0005,
+     "en": "APPS"
+    },
+    {
+     "c": "PIQA",
+     "a": [
+      "пика"
+     ],
+     "s": 0.0005,
+     "en": "PIQA"
+    },
+    {
+     "c": "XSum",
+     "a": [
+      "x sum"
+     ],
+     "s": 0.0005,
+     "en": "XSum"
+    },
+    {
+     "c": "DROP",
+     "a": [
+      "drop benchmark"
+     ],
+     "s": 0.0005,
+     "en": "DROP"
+    },
+    {
+     "c": "Stanford Alpaca",
+     "a": [
+      "alpaca dataset",
+      "alpaca",
+      "альпака"
+     ],
+     "s": 0.0005,
+     "en": "Stanford Alpaca"
+    },
+    {
+     "c": "SberQuAD",
+     "a": [
+      "сберквад",
+      "sber quad"
+     ],
+     "s": 0.0005,
+     "en": "SberQuAD"
+    },
+    {
+     "c": "MERA",
+     "a": [
+      "мера"
+     ],
+     "s": 0.0004,
+     "en": "MERA"
+    },
+    {
+     "c": "BoolQ",
+     "a": [
+      "bool q"
+     ],
+     "s": 0.0004,
+     "en": "BoolQ"
+    },
+    {
+     "c": "KMNIST",
+     "a": [
+      "kuzushiji mnist"
+     ],
+     "s": 0.0003,
+     "en": "KMNIST"
+    }
+   ],
+   "reject": [
+    "bert",
+    "gpt",
+    "chatgpt",
+    "resnet",
+    "kaggle",
+    "hugging face",
+    "tensorflow",
+    "pytorch",
+    "sklearn",
+    "csv",
+    "датасет",
+    "dataset"
+   ],
+   "golden": {
+    "c": "Fashion-MNIST",
+    "why": "его выпустили как замену MNIST: тот же размер картинок, тот же формат и то же деление на обучение и тест, но вместо цифр 60 тысяч обучающих снимков одежды из каталога Zalando в 10 классах"
+   },
+   "judgeHint": "Засчитывать именованные наборы данных и бенчмарки для машинного обучения любой области (изображения, текст, звук, табличные данные, код, рекомендации). Версии одного набора (ImageNet-1k, ImageNet-21k) считаются одним ответом, а CIFAR-10 и CIFAR-100, GLUE и SuperGLUE, MMLU и MMLU-Pro считаются разными. Модели, платформы (Kaggle, Hugging Face), фреймворки и форматы файлов не засчитывать; общее слово «датасет» тоже. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "bert": "это модель, а не набор данных",
+    "gpt": "это модель, а не набор данных",
+    "chatgpt": "это продукт, а не набор данных",
+    "resnet": "это модель, а не набор данных",
+    "kaggle": "это платформа с соревнованиями, а не набор данных",
+    "hugging face": "это платформа, а не набор данных",
+    "tensorflow": "это фреймворк, а не набор данных",
+    "pytorch": "это фреймворк, а не набор данных",
+    "sklearn": "это библиотека, а не набор данных",
+    "csv": "это формат файла, а не набор данных",
+    "датасет": "нужно назвать набор данных по имени"
+   },
+   "en": {
+    "text": "Name a dataset or benchmark used in machine learning",
+    "note": "A named one, like MNIST",
+    "hint": "Count named datasets and benchmarks for machine learning in any field (images, text, audio, tabular data, code, recommendation). Versions of one set (ImageNet-1k, ImageNet-21k) are one answer, while CIFAR-10 and CIFAR-100, GLUE and SuperGLUE count as different. Models, platforms (Kaggle, Hugging Face), frameworks and file formats do not count, nor does the bare word dataset. Russian and English names count the same.",
+    "golden": "it was released as a drop-in replacement for MNIST: the same image size, format and train/test split, but instead of digits it holds 60,000 training photos of clothing from the Zalando catalogue in 10 classes",
+    "rejectWhy": {
+     "bert": "a model, not a dataset",
+     "gpt": "a model, not a dataset",
+     "chatgpt": "a product, not a dataset",
+     "resnet": "a model, not a dataset",
+     "kaggle": "a platform, not a dataset",
+     "hugging face": "a platform, not a dataset",
+     "tensorflow": "a framework, not a dataset",
+     "pytorch": "a framework, not a dataset",
+     "sklearn": "a library, not a dataset",
+     "csv": "a file format, not a dataset",
+     "dataset": "name a dataset by its name"
+    }
+   }
+  },
+  {
+   "id": "i5r3",
+   "text": "Назовите редактор кода или среду разработки",
+   "note": "Текстовые редакторы тоже, если в них пишут код",
+   "strip": [
+    "редактор",
+    "ide",
+    "иде",
+    "среда разработки",
+    "editor",
+    "code editor",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "VS Code",
+     "a": [
+      "vscode",
+      "visual studio code",
+      "вс код",
+      "вскод",
+      "код",
+      "code"
+     ],
+     "s": 0.238,
+     "en": "VS Code"
+    },
+    {
+     "c": "Visual Studio",
+     "a": [
+      "визуал студио",
+      "vs",
+      "microsoft visual studio",
+      "студия",
+      "вижуал студио"
+     ],
+     "s": 0.0761,
+     "en": "Visual Studio"
+    },
+    {
+     "c": "PyCharm",
+     "a": [
+      "пайчарм",
+      "пучарм",
+      "pycharm community",
+      "pycharm professional"
+     ],
+     "s": 0.0952,
+     "en": "PyCharm"
+    },
+    {
+     "c": "IntelliJ IDEA",
+     "a": [
+      "idea",
+      "интеллиджи",
+      "интеллиджей",
+      "интеллиджи идея",
+      "intellij",
+      "идея",
+      "jetbrains idea"
+     ],
+     "s": 0.0571,
+     "en": "IntelliJ IDEA"
+    },
+    {
+     "c": "Vim",
+     "a": [
+      "вим",
+      "vi",
+      "ви",
+      "вим редактор"
+     ],
+     "s": 0.0476,
+     "en": "Vim"
+    },
+    {
+     "c": "Notepad++",
+     "a": [
+      "notepad plus plus",
+      "нотепад++",
+      "нотепад плюс плюс",
+      "notepadpp"
+     ],
+     "s": 0.0381,
+     "en": "Notepad++"
+    },
+    {
+     "c": "Jupyter Notebook",
+     "a": [
+      "jupyter",
+      "юпитер",
+      "юпитер ноутбук",
+      "jupyterlab",
+      "jupyter lab",
+      "юпитер лаб",
+      "ноутбук jupyter"
+     ],
+     "s": 0.0381,
+     "en": "Jupyter Notebook"
+    },
+    {
+     "c": "Emacs",
+     "a": [
+      "емакс",
+      "имакс",
+      "эмакс",
+      "gnu emacs"
+     ],
+     "s": 0.0285,
+     "en": "Emacs"
+    },
+    {
+     "c": "Sublime Text",
+     "a": [
+      "сублайм",
+      "саблайм",
+      "sublime",
+      "сублайм текст"
+     ],
+     "s": 0.0285,
+     "en": "Sublime Text"
+    },
+    {
+     "c": "Eclipse",
+     "a": [
+      "эклипс",
+      "eclipse ide"
+     ],
+     "s": 0.0285,
+     "en": "Eclipse"
+    },
+    {
+     "c": "Neovim",
+     "a": [
+      "нвим",
+      "неовим",
+      "nvim",
+      "нео вим"
+     ],
+     "s": 0.019,
+     "en": "Neovim"
+    },
+    {
+     "c": "Android Studio",
+     "a": [
+      "андроид студио",
+      "android studio ide"
+     ],
+     "s": 0.019,
+     "en": "Android Studio"
+    },
+    {
+     "c": "Xcode",
+     "a": [
+      "иксод",
+      "икскод",
+      "экскод"
+     ],
+     "s": 0.019,
+     "en": "Xcode"
+    },
+    {
+     "c": "Блокнот",
+     "a": [
+      "windows notepad",
+      "виндовс блокнот",
+      "notepad exe",
+      "bloknot"
+     ],
+     "s": 0.0143,
+     "en": "Windows Notepad"
+    },
+    {
+     "c": "WebStorm",
+     "a": [
+      "вебшторм",
+      "веб шторм",
+      "web storm"
+     ],
+     "s": 0.0143,
+     "en": "WebStorm"
+    },
+    {
+     "c": "Cursor",
+     "a": [
+      "курсор",
+      "cursor ai",
+      "cursor ide"
+     ],
+     "s": 0.0114,
+     "en": "Cursor"
+    },
+    {
+     "c": "RStudio",
+     "a": [
+      "r studio",
+      "ар студио",
+      "рстудио"
+     ],
+     "s": 0.0114,
+     "en": "RStudio"
+    },
+    {
+     "c": "CLion",
+     "a": [
+      "клион",
+      "си лайон",
+      "c lion"
+     ],
+     "s": 0.00952,
+     "en": "CLion"
+    },
+    {
+     "c": "Nano",
+     "a": [
+      "нано",
+      "gnu nano"
+     ],
+     "s": 0.00952,
+     "en": "Nano"
+    },
+    {
+     "c": "Google Colab",
+     "a": [
+      "colab",
+      "колаб",
+      "google colaboratory",
+      "коллаб",
+      "колаборатори"
+     ],
+     "s": 0.00952,
+     "en": "Google Colab"
+    },
+    {
+     "c": "Spyder",
+     "a": [
+      "спайдер"
+     ],
+     "s": 0.00761,
+     "en": "Spyder"
+    },
+    {
+     "c": "PhpStorm",
+     "a": [
+      "пхпшторм",
+      "php storm"
+     ],
+     "s": 0.00666,
+     "en": "PhpStorm"
+    },
+    {
+     "c": "Rider",
+     "a": [
+      "райдер",
+      "jetbrains rider"
+     ],
+     "s": 0.00571,
+     "en": "Rider"
+    },
+    {
+     "c": "GoLand",
+     "a": [
+      "голанд",
+      "го ленд"
+     ],
+     "s": 0.00571,
+     "en": "GoLand"
+    },
+    {
+     "c": "NetBeans",
+     "a": [
+      "нетбинс",
+      "netbeans ide",
+      "apache netbeans"
+     ],
+     "s": 0.00571,
+     "en": "NetBeans"
+    },
+    {
+     "c": "Delphi",
+     "a": [
+      "делфи",
+      "embarcadero delphi",
+      "borland delphi"
+     ],
+     "s": 0.00571,
+     "en": "Delphi"
+    },
+    {
+     "c": "IDLE",
+     "a": [
+      "айдл",
+      "python idle"
+     ],
+     "s": 0.00571,
+     "en": "IDLE"
+    },
+    {
+     "c": "DataGrip",
+     "a": [
+      "датагрип",
+      "дата грип",
+      "data grip"
+     ],
+     "s": 0.00476,
+     "en": "DataGrip"
+    },
+    {
+     "c": "Windsurf",
+     "a": [
+      "виндсерф",
+      "codeium windsurf"
+     ],
+     "s": 0.00381,
+     "en": "Windsurf"
+    },
+    {
+     "c": "RubyMine",
+     "a": [
+      "рубимайн",
+      "руби майн",
+      "ruby mine"
+     ],
+     "s": 0.00381,
+     "en": "RubyMine"
+    },
+    {
+     "c": "Code::Blocks",
+     "a": [
+      "code blocks",
+      "кодблокс",
+      "код блокс"
+     ],
+     "s": 0.00381,
+     "en": "Code::Blocks"
+    },
+    {
+     "c": "Qt Creator",
+     "a": [
+      "qtcreator",
+      "кьют креатор"
+     ],
+     "s": 0.00381,
+     "en": "Qt Creator"
+    },
+    {
+     "c": "Arduino IDE",
+     "a": [
+      "arduino",
+      "ардуино",
+      "ардуино иде",
+      "ардуино ide"
+     ],
+     "s": 0.00381,
+     "en": "Arduino IDE"
+    },
+    {
+     "c": "Dev-C++",
+     "a": [
+      "devcpp",
+      "dev cpp",
+      "дев си плюс плюс"
+     ],
+     "s": 0.00285,
+     "en": "Dev-C++"
+    },
+    {
+     "c": "Turbo Pascal",
+     "a": [
+      "турбо паскаль",
+      "turbo pascal ide"
+     ],
+     "s": 0.00285,
+     "en": "Turbo Pascal"
+    },
+    {
+     "c": "PascalABC.NET",
+     "a": [
+      "pascalabc",
+      "паскаль абс",
+      "pascal abc",
+      "pascalabc net"
+     ],
+     "s": 0.00285,
+     "en": "PascalABC.NET"
+    },
+    {
+     "c": "Zed",
+     "a": [
+      "зед",
+      "zed editor"
+     ],
+     "s": 0.00285,
+     "en": "Zed"
+    },
+    {
+     "c": "Replit",
+     "a": [
+      "реплит",
+      "repl it"
+     ],
+     "s": 0.00285,
+     "en": "Replit"
+    },
+    {
+     "c": "Atom",
+     "a": [
+      "атом",
+      "atom editor",
+      "атом редактор"
+     ],
+     "s": 0.00238,
+     "en": "Atom"
+    },
+    {
+     "c": "Brackets",
+     "a": [
+      "брекетс",
+      "adobe brackets"
+     ],
+     "s": 0.0019,
+     "en": "Brackets"
+    },
+    {
+     "c": "Helix",
+     "a": [
+      "хеликс",
+      "helix editor"
+     ],
+     "s": 0.0019,
+     "en": "Helix"
+    },
+    {
+     "c": "gedit",
+     "a": [
+      "гедит",
+      "g edit"
+     ],
+     "s": 0.0019,
+     "en": "gedit"
+    },
+    {
+     "c": "Geany",
+     "a": [
+      "гиани",
+      "джиани",
+      "geaniy",
+      "geanyy"
+     ],
+     "s": 0.0019,
+     "en": "Geany"
+    },
+    {
+     "c": "Lazarus",
+     "a": [
+      "лазарус",
+      "lazarus ide"
+     ],
+     "s": 0.0019,
+     "en": "Lazarus"
+    },
+    {
+     "c": "Thonny",
+     "a": [
+      "тонни",
+      "thonniy",
+      "thonnyy"
+     ],
+     "s": 0.0019,
+     "en": "Thonny"
+    },
+    {
+     "c": "GitHub Codespaces",
+     "a": [
+      "codespaces",
+      "коудспейсес",
+      "github codespace"
+     ],
+     "s": 0.0019,
+     "en": "GitHub Codespaces"
+    },
+    {
+     "c": "Kate",
+     "a": [
+      "кейт"
+     ],
+     "s": 0.00143,
+     "en": "Kate"
+    },
+    {
+     "c": "TextMate",
+     "a": [
+      "текстмейт",
+      "text mate"
+     ],
+     "s": 0.00143,
+     "en": "TextMate"
+    },
+    {
+     "c": "BBEdit",
+     "a": [
+      "би би эдит",
+      "bb edit"
+     ],
+     "s": 0.00143,
+     "en": "BBEdit"
+    },
+    {
+     "c": "CodeSandbox",
+     "a": [
+      "code sandbox",
+      "кодсэндбокс"
+     ],
+     "s": 0.00143,
+     "en": "CodeSandbox"
+    },
+    {
+     "c": "BlueJ",
+     "a": [
+      "блюджей",
+      "blue j"
+     ],
+     "s": 0.000952,
+     "en": "BlueJ"
+    },
+    {
+     "c": "UltraEdit",
+     "a": [
+      "ультраэдит",
+      "ultra edit"
+     ],
+     "s": 0.000952,
+     "en": "UltraEdit"
+    },
+    {
+     "c": "AppCode",
+     "a": [
+      "аппкод",
+      "app code"
+     ],
+     "s": 0.000952,
+     "en": "AppCode"
+    },
+    {
+     "c": "MonoDevelop",
+     "a": [
+      "моно девелоп",
+      "mono develop"
+     ],
+     "s": 0.000952,
+     "en": "MonoDevelop"
+    },
+    {
+     "c": "Fleet",
+     "a": [
+      "флит",
+      "jetbrains fleet"
+     ],
+     "s": 0.000952,
+     "en": "Fleet"
+    },
+    {
+     "c": "StackBlitz",
+     "a": [
+      "stack blitz",
+      "стекблиц"
+     ],
+     "s": 0.000952,
+     "en": "StackBlitz"
+    },
+    {
+     "c": "PyDev",
+     "a": [
+      "пай дев",
+      "py dev"
+     ],
+     "s": 0.000952,
+     "en": "PyDev"
+    },
+    {
+     "c": "AWS Cloud9",
+     "a": [
+      "cloud9",
+      "клауд9",
+      "cloud 9"
+     ],
+     "s": 0.000952,
+     "en": "AWS Cloud9"
+    },
+    {
+     "c": "Turbo C",
+     "a": [
+      "турбо си"
+     ],
+     "s": 0.000952,
+     "en": "Turbo C"
+    },
+    {
+     "c": "Komodo",
+     "a": [
+      "komodo edit",
+      "komodo ide",
+      "комодо"
+     ],
+     "s": 0.000761,
+     "en": "Komodo"
+    },
+    {
+     "c": "Gitpod",
+     "a": [
+      "гитпод",
+      "git pod"
+     ],
+     "s": 0.000761,
+     "en": "Gitpod"
+    },
+    {
+     "c": "ed",
+     "a": [
+      "ед",
+      "ed editor"
+     ],
+     "s": 0.000666,
+     "en": "ed"
+    },
+    {
+     "c": "Bluefish",
+     "a": [
+      "блуфиш",
+      "блюфиш"
+     ],
+     "s": 0.000476,
+     "en": "Bluefish"
+    },
+    {
+     "c": "EditPlus",
+     "a": [
+      "эдитплюс",
+      "edit plus"
+     ],
+     "s": 0.000476,
+     "en": "EditPlus"
+    },
+    {
+     "c": "Pico",
+     "a": [
+      "пико",
+      "pico editor"
+     ],
+     "s": 0.000476,
+     "en": "Pico"
+    },
+    {
+     "c": "KDevelop",
+     "a": [
+      "k develop",
+      "кдевелоп"
+     ],
+     "s": 0.000476,
+     "en": "KDevelop"
+    },
+    {
+     "c": "Kakoune",
+     "a": [
+      "какун",
+      "какуне"
+     ],
+     "s": 0.000476,
+     "en": "Kakoune"
+    },
+    {
+     "c": "Acme",
+     "a": [
+      "акме",
+      "plan 9 acme"
+     ],
+     "s": 0.000381,
+     "en": "Acme"
+    },
+    {
+     "c": "mcedit",
+     "a": [
+      "midnight commander editor",
+      "мцедит"
+     ],
+     "s": 0.000381,
+     "en": "mcedit"
+    },
+    {
+     "c": "Light Table",
+     "a": [
+      "lighttable",
+      "лайт тейбл"
+     ],
+     "s": 0.000285,
+     "en": "Light Table"
+    },
+    {
+     "c": "Edlin",
+     "a": [
+      "эдлин"
+     ],
+     "s": 0.000285,
+     "en": "Edlin"
+    },
+    {
+     "c": "TECO",
+     "a": [
+      "теко"
+     ],
+     "s": 0.000285,
+     "en": "TECO"
+    },
+    {
+     "c": "Anjuta",
+     "a": [
+      "анджута"
+     ],
+     "s": 0.000285,
+     "en": "Anjuta"
+    }
+   ],
+   "reject": [
+    "copilot",
+    "github copilot",
+    "chatgpt",
+    "word",
+    "microsoft word",
+    "excel",
+    "git",
+    "github",
+    "терминал",
+    "docker",
+    "terminal"
+   ],
+   "golden": {
+    "c": "Atom",
+    "why": "каркас Electron, на котором потом писали и другие настольные приложения, создали именно для этого редактора и сначала назвали Atom Shell; сам редактор давно закрыт"
+   },
+   "judgeHint": "Засчитывать редакторы кода и среды разработки любой эпохи и платформы, в том числе консольные (Vim, Nano) и онлайн (Replit, Colab). Блокнот и Jupyter засчитываются, так как в них пишут код. Расширения и помощники (GitHub Copilot), чат-боты, текстовые процессоры (Word), терминалы и системы контроля версий не засчитывать. Отдельные редакции одного продукта (PyCharm Community и Professional) считаются одним ответом. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "copilot": "это помощник-расширение, а не редактор",
+    "github copilot": "это помощник-расширение, а не редактор",
+    "chatgpt": "это чат-бот, а не редактор кода",
+    "word": "это текстовый процессор, не для кода",
+    "microsoft word": "это текстовый процессор, не для кода",
+    "excel": "это электронные таблицы, а не редактор кода",
+    "git": "это система контроля версий, а не редактор",
+    "github": "это сервис хостинга кода, а не редактор",
+    "терминал": "это окно командной строки, а не редактор",
+    "docker": "это платформа контейнеров, а не редактор"
+   },
+   "en": {
+    "text": "Name a code editor or IDE",
+    "note": "Text editors count if people write code in them",
+    "hint": "Count code editors and IDEs of any era and platform, including console (Vim, Nano) and online (Replit, Colab) ones. Notepad and Jupyter count, since people write code in them. Plugins and assistants (GitHub Copilot), chatbots, word processors (Word), terminals and version control systems do not count. Editions of one product (PyCharm Community and Professional) are one answer. Russian and English names count the same.",
+    "golden": "the Electron framework, later used for other desktop apps too, was built for this very editor and first called Atom Shell; the editor itself has since been discontinued",
+    "rejectWhy": {
+     "copilot": "an assistant plugin, not an editor",
+     "github copilot": "an assistant plugin, not an editor",
+     "chatgpt": "a chatbot, not a code editor",
+     "word": "a word processor, not for code",
+     "microsoft word": "a word processor, not for code",
+     "excel": "a spreadsheet, not a code editor",
+     "git": "version control, not an editor",
+     "github": "a code hosting service, not an editor",
+     "terminal": "a command line window, not an editor",
+     "docker": "a container platform, not an editor"
+    }
+   }
+  },
+  {
+   "id": "i5r4",
+   "text": "Назовите продукт Apple",
+   "note": "Устройство или программу, нынешнюю или снятую с производства",
+   "strip": [
+    "продукт",
+    "apple",
+    "эпл",
+    "эппл",
+    "от apple",
+    "product",
+    "the",
+    "a",
+    "by apple"
+   ],
+   "answers": [
+    {
+     "c": "iPhone",
+     "a": [
+      "айфон",
+      "айфон 15",
+      "iphone 15",
+      "iphone 16",
+      "iphone se",
+      "айфон про",
+      "iphone pro"
+     ],
+     "s": 0.242,
+     "en": "iPhone"
+    },
+    {
+     "c": "MacBook",
+     "a": [
+      "макбук",
+      "макбук про",
+      "макбук эйр",
+      "macbook pro",
+      "macbook air",
+      "macbook m1"
+     ],
+     "s": 0.0968,
+     "en": "MacBook"
+    },
+    {
+     "c": "iPad",
+     "a": [
+      "айпад",
+      "ipad pro",
+      "ipad air",
+      "ipad mini",
+      "айпад про"
+     ],
+     "s": 0.0807,
+     "en": "iPad"
+    },
+    {
+     "c": "Mac",
+     "a": [
+      "мак",
+      "mac computer"
+     ],
+     "s": 0.0646,
+     "en": "Mac"
+    },
+    {
+     "c": "Apple Watch",
+     "a": [
+      "эпл вотч",
+      "эппл вотч",
+      "apple watch ultra",
+      "часы apple",
+      "часы эппл",
+      "вотч",
+      "watch"
+     ],
+     "s": 0.0484,
+     "en": "Apple Watch"
+    },
+    {
+     "c": "AirPods",
+     "a": [
+      "аирподс",
+      "эйрподс",
+      "airpods pro",
+      "airpods max",
+      "наушники apple",
+      "наушники эппл"
+     ],
+     "s": 0.0484,
+     "en": "AirPods"
+    },
+    {
+     "c": "iMac",
+     "a": [
+      "имак",
+      "аймак"
+     ],
+     "s": 0.0323,
+     "en": "iMac"
+    },
+    {
+     "c": "iPod",
+     "a": [
+      "айпод",
+      "ipod classic",
+      "ipod nano",
+      "ipod touch",
+      "ipod shuffle",
+      "ipod mini"
+     ],
+     "s": 0.0323,
+     "en": "iPod"
+    },
+    {
+     "c": "macOS",
+     "a": [
+      "мак ос",
+      "макос",
+      "mac os x",
+      "os x"
+     ],
+     "s": 0.0161,
+     "en": "macOS"
+    },
+    {
+     "c": "iOS",
+     "a": [
+      "айос"
+     ],
+     "s": 0.0161,
+     "en": "iOS"
+    },
+    {
+     "c": "Apple TV",
+     "a": [
+      "эпл тв",
+      "эппл тв",
+      "appletv",
+      "apple tv plus"
+     ],
+     "s": 0.0161,
+     "en": "Apple TV"
+    },
+    {
+     "c": "Safari",
+     "a": [
+      "сафари"
+     ],
+     "s": 0.0161,
+     "en": "Safari"
+    },
+    {
+     "c": "iTunes",
+     "a": [
+      "айтюнс"
+     ],
+     "s": 0.0161,
+     "en": "iTunes"
+    },
+    {
+     "c": "Mac mini",
+     "a": [
+      "мак мини",
+      "macmini"
+     ],
+     "s": 0.0121,
+     "en": "Mac mini"
+    },
+    {
+     "c": "Mac Pro",
+     "a": [
+      "мак про",
+      "macpro"
+     ],
+     "s": 0.00807,
+     "en": "Mac Pro"
+    },
+    {
+     "c": "Apple Vision Pro",
+     "a": [
+      "vision pro",
+      "вижн про",
+      "apple vision",
+      "виженпро"
+     ],
+     "s": 0.00807,
+     "en": "Apple Vision Pro"
+    },
+    {
+     "c": "iCloud",
+     "a": [
+      "айклауд"
+     ],
+     "s": 0.00807,
+     "en": "iCloud"
+    },
+    {
+     "c": "Siri",
+     "a": [
+      "сири"
+     ],
+     "s": 0.00807,
+     "en": "Siri"
+    },
+    {
+     "c": "Apple Silicon",
+     "a": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "м1",
+      "м2",
+      "м3",
+      "apple m1",
+      "apple m2",
+      "эппл силикон",
+      "эпл силикон",
+      "чип m1"
+     ],
+     "s": 0.00646,
+     "en": "Apple Silicon"
+    },
+    {
+     "c": "HomePod",
+     "a": [
+      "хоумпод",
+      "homepod mini"
+     ],
+     "s": 0.00646,
+     "en": "HomePod"
+    },
+    {
+     "c": "AirTag",
+     "a": [
+      "аиртэг",
+      "эйртэг",
+      "airtags"
+     ],
+     "s": 0.00646,
+     "en": "AirTag"
+    },
+    {
+     "c": "Apple Pencil",
+     "a": [
+      "эпл пенсил",
+      "пенсил",
+      "эппл пенсил",
+      "pencil"
+     ],
+     "s": 0.00646,
+     "en": "Apple Pencil"
+    },
+    {
+     "c": "Apple Pay",
+     "a": [
+      "эпл пей",
+      "эппл пей",
+      "apple wallet"
+     ],
+     "s": 0.00646,
+     "en": "Apple Pay"
+    },
+    {
+     "c": "App Store",
+     "a": [
+      "апп стор",
+      "аппстор",
+      "эпп стор",
+      "appstore"
+     ],
+     "s": 0.00646,
+     "en": "App Store"
+    },
+    {
+     "c": "FaceTime",
+     "a": [
+      "фейстайм",
+      "фэйстайм",
+      "face time"
+     ],
+     "s": 0.00646,
+     "en": "FaceTime"
+    },
+    {
+     "c": "Apple Music",
+     "a": [
+      "эпл мьюзик",
+      "эппл мьюзик"
+     ],
+     "s": 0.00646,
+     "en": "Apple Music"
+    },
+    {
+     "c": "Swift",
+     "a": [
+      "свифт",
+      "swift language",
+      "swiftui"
+     ],
+     "s": 0.00484,
+     "en": "Swift"
+    },
+    {
+     "c": "Apple II",
+     "a": [
+      "apple 2",
+      "эппл 2",
+      "эппл ii",
+      "apple ii plus",
+      "apple iie",
+      "apple iigs"
+     ],
+     "s": 0.00484,
+     "en": "Apple II"
+    },
+    {
+     "c": "Mac Studio",
+     "a": [
+      "мак студио"
+     ],
+     "s": 0.00484,
+     "en": "Mac Studio"
+    },
+    {
+     "c": "iMessage",
+     "a": [
+      "айменcедж",
+      "имеседж"
+     ],
+     "s": 0.00484,
+     "en": "iMessage"
+    },
+    {
+     "c": "Macintosh",
+     "a": [
+      "макинтош",
+      "macintosh 128k",
+      "original mac",
+      "mac 128k"
+     ],
+     "s": 0.00484,
+     "en": "Macintosh"
+    },
+    {
+     "c": "Apple Maps",
+     "a": [
+      "карты apple",
+      "эппл карты",
+      "apple карты"
+     ],
+     "s": 0.00323,
+     "en": "Apple Maps"
+    },
+    {
+     "c": "Final Cut Pro",
+     "a": [
+      "final cut",
+      "файнал кат",
+      "финал кат"
+     ],
+     "s": 0.00323,
+     "en": "Final Cut Pro"
+    },
+    {
+     "c": "GarageBand",
+     "a": [
+      "гаражбэнд",
+      "гараж бэнд",
+      "garage band"
+     ],
+     "s": 0.00323,
+     "en": "GarageBand"
+    },
+    {
+     "c": "Xcode",
+     "a": [
+      "иксод",
+      "икскод"
+     ],
+     "s": 0.00323,
+     "en": "Xcode"
+    },
+    {
+     "c": "Keynote",
+     "a": [
+      "кейнот"
+     ],
+     "s": 0.00323,
+     "en": "Keynote"
+    },
+    {
+     "c": "Newton",
+     "a": [
+      "ньютон",
+      "apple newton",
+      "messagepad",
+      "меседжпад"
+     ],
+     "s": 0.00323,
+     "en": "Newton"
+    },
+    {
+     "c": "PowerBook",
+     "a": [
+      "пауэрбук",
+      "powerbook g4",
+      "powerbook g3"
+     ],
+     "s": 0.00323,
+     "en": "PowerBook"
+    },
+    {
+     "c": "CarPlay",
+     "a": [
+      "карплей",
+      "car play",
+      "apple carplay"
+     ],
+     "s": 0.00323,
+     "en": "CarPlay"
+    },
+    {
+     "c": "AirDrop",
+     "a": [
+      "аирдроп",
+      "эйрдроп",
+      "air drop"
+     ],
+     "s": 0.00323,
+     "en": "AirDrop"
+    },
+    {
+     "c": "Apple Intelligence",
+     "a": [
+      "эпл интеллидженс",
+      "эппл интеллиджент",
+      "apple ai"
+     ],
+     "s": 0.00323,
+     "en": "Apple Intelligence"
+    },
+    {
+     "c": "Apple I",
+     "a": [
+      "apple 1",
+      "эппл 1",
+      "apple one"
+     ],
+     "s": 0.00242,
+     "en": "Apple I"
+    },
+    {
+     "c": "Pages",
+     "a": [
+      "пейджес"
+     ],
+     "s": 0.00242,
+     "en": "Pages"
+    },
+    {
+     "c": "Magic Mouse",
+     "a": [
+      "мэджик маус",
+      "мэджик мышь",
+      "magic mouse 2"
+     ],
+     "s": 0.00242,
+     "en": "Magic Mouse"
+    },
+    {
+     "c": "Magic Keyboard",
+     "a": [
+      "мэджик кейборд"
+     ],
+     "s": 0.00242,
+     "en": "Magic Keyboard"
+    },
+    {
+     "c": "Apple Card",
+     "a": [
+      "эпл кард",
+      "эппл кард"
+     ],
+     "s": 0.00242,
+     "en": "Apple Card"
+    },
+    {
+     "c": "MagSafe",
+     "a": [
+      "магсейф",
+      "mag safe"
+     ],
+     "s": 0.00242,
+     "en": "MagSafe"
+    },
+    {
+     "c": "Lisa",
+     "a": [
+      "лиза",
+      "apple lisa",
+      "эппл лиза",
+      "lisa apple"
+     ],
+     "s": 0.00202,
+     "en": "Apple Lisa"
+    },
+    {
+     "c": "Numbers",
+     "a": [
+      "намберс"
+     ],
+     "s": 0.00161,
+     "en": "Numbers"
+    },
+    {
+     "c": "Logic Pro",
+     "a": [
+      "логик",
+      "logic",
+      "логик про"
+     ],
+     "s": 0.00161,
+     "en": "Logic Pro"
+    },
+    {
+     "c": "iBook",
+     "a": [
+      "айбук",
+      "ibook g4"
+     ],
+     "s": 0.00161,
+     "en": "iBook"
+    },
+    {
+     "c": "Time Machine",
+     "a": [
+      "тайм машин",
+      "тайм машина"
+     ],
+     "s": 0.00161,
+     "en": "Time Machine"
+    },
+    {
+     "c": "AirPort",
+     "a": [
+      "airport extreme",
+      "airport express",
+      "аирпорт"
+     ],
+     "s": 0.00161,
+     "en": "AirPort"
+    },
+    {
+     "c": "Lightning",
+     "a": [
+      "lightning cable",
+      "лайтнинг",
+      "кабель lightning"
+     ],
+     "s": 0.00161,
+     "en": "Lightning"
+    },
+    {
+     "c": "Apple Arcade",
+     "a": [
+      "эпл аркейд",
+      "эппл аркейд"
+     ],
+     "s": 0.00161,
+     "en": "Apple Arcade"
+    },
+    {
+     "c": "iWork",
+     "a": [
+      "айворк",
+      "i work"
+     ],
+     "s": 0.00161,
+     "en": "iWork"
+    },
+    {
+     "c": "Apple Mail",
+     "a": [
+      "mail app",
+      "apple почта",
+      "почта apple"
+     ],
+     "s": 0.00161,
+     "en": "Apple Mail"
+    },
+    {
+     "c": "Finder",
+     "a": [
+      "файндер"
+     ],
+     "s": 0.00161,
+     "en": "Finder"
+    },
+    {
+     "c": "Magic Trackpad",
+     "a": [
+      "мэджик трекпад",
+      "трекпад apple"
+     ],
+     "s": 0.00121,
+     "en": "Magic Trackpad"
+    },
+    {
+     "c": "Time Capsule",
+     "a": [
+      "тайм капсула",
+      "apple time capsule"
+     ],
+     "s": 0.00121,
+     "en": "Time Capsule"
+    },
+    {
+     "c": "Spotlight",
+     "a": [
+      "спотлайт"
+     ],
+     "s": 0.00121,
+     "en": "Spotlight"
+    },
+    {
+     "c": "Apple III",
+     "a": [
+      "apple 3",
+      "эппл 3"
+     ],
+     "s": 0.000807,
+     "en": "Apple III"
+    },
+    {
+     "c": "Pippin",
+     "a": [
+      "apple pippin",
+      "пиппин",
+      "эппл пиппин",
+      "bandai pippin"
+     ],
+     "s": 0.000807,
+     "en": "Pippin"
+    },
+    {
+     "c": "Find My",
+     "a": [
+      "найти iphone",
+      "find my iphone",
+      "find my mac",
+      "find miy",
+      "find myy"
+     ],
+     "s": 0.000807,
+     "en": "Find My"
+    },
+    {
+     "c": "Power Mac G4 Cube",
+     "a": [
+      "g4 cube",
+      "куб g4",
+      "g4 куб"
+     ],
+     "s": 0.000807,
+     "en": "Power Mac G4 Cube"
+    },
+    {
+     "c": "Macintosh Classic",
+     "a": [
+      "mac classic",
+      "макинтош классик"
+     ],
+     "s": 0.000807,
+     "en": "Macintosh Classic"
+    },
+    {
+     "c": "Apple Podcasts",
+     "a": [
+      "эпл подкастс",
+      "podcasts"
+     ],
+     "s": 0.000807,
+     "en": "Apple Podcasts"
+    },
+    {
+     "c": "Apple Books",
+     "a": [
+      "ibooks",
+      "apple ibooks",
+      "эпл букс"
+     ],
+     "s": 0.000807,
+     "en": "Apple Books"
+    },
+    {
+     "c": "Apple News",
+     "a": [
+      "эпл ньюс"
+     ],
+     "s": 0.000807,
+     "en": "Apple News"
+    },
+    {
+     "c": "HomeKit",
+     "a": [
+      "хоумкит",
+      "home kit"
+     ],
+     "s": 0.000807,
+     "en": "HomeKit"
+    },
+    {
+     "c": "Pro Display XDR",
+     "a": [
+      "pro display",
+      "xdr дисплей"
+     ],
+     "s": 0.000646,
+     "en": "Pro Display XDR"
+    },
+    {
+     "c": "Studio Display",
+     "a": [
+      "студио дисплей"
+     ],
+     "s": 0.000646,
+     "en": "Studio Display"
+    },
+    {
+     "c": "Rosetta",
+     "a": [
+      "rosetta 2",
+      "розетта"
+     ],
+     "s": 0.000646,
+     "en": "Rosetta"
+    },
+    {
+     "c": "TestFlight",
+     "a": [
+      "тестфлайт",
+      "test flight"
+     ],
+     "s": 0.000646,
+     "en": "TestFlight"
+    },
+    {
+     "c": "QuickTake",
+     "a": [
+      "quick take",
+      "квиктейк"
+     ],
+     "s": 0.000646,
+     "en": "QuickTake"
+    },
+    {
+     "c": "iLife",
+     "a": [
+      "айлайф",
+      "i life"
+     ],
+     "s": 0.000646,
+     "en": "iLife"
+    },
+    {
+     "c": "Macintosh Plus",
+     "a": [
+      "mac plus",
+      "макинтош плюс"
+     ],
+     "s": 0.000646,
+     "en": "Macintosh Plus"
+    },
+    {
+     "c": "AirPower",
+     "a": [
+      "эйрпауэр",
+      "air power"
+     ],
+     "s": 0.000484,
+     "en": "AirPower"
+    },
+    {
+     "c": "Shortcuts",
+     "a": [
+      "команды apple",
+      "apple shortcuts",
+      "быстрые команды"
+     ],
+     "s": 0.000484,
+     "en": "Shortcuts"
+    },
+    {
+     "c": "iSight",
+     "a": [
+      "айсайт",
+      "i sight"
+     ],
+     "s": 0.000403,
+     "en": "iSight"
+    },
+    {
+     "c": "Apple Remote",
+     "a": [
+      "apple remote control",
+      "пульт apple"
+     ],
+     "s": 0.000403,
+     "en": "Apple Remote"
+    },
+    {
+     "c": "ARKit",
+     "a": [
+      "арикит",
+      "ar kit"
+     ],
+     "s": 0.000403,
+     "en": "ARKit"
+    },
+    {
+     "c": "Core ML",
+     "a": [
+      "coreml",
+      "кор мл"
+     ],
+     "s": 0.000403,
+     "en": "Core ML"
+    },
+    {
+     "c": "eMate",
+     "a": [
+      "emate 300",
+      "емейт"
+     ],
+     "s": 0.000323,
+     "en": "eMate"
+    },
+    {
+     "c": "iPod Hi-Fi",
+     "a": [
+      "ipod hifi",
+      "айпод хай-фай"
+     ],
+     "s": 0.000242,
+     "en": "iPod Hi-Fi"
+    }
+   ],
+   "reject": [
+    "android",
+    "windows",
+    "samsung",
+    "steve jobs",
+    "стив джобс",
+    "apple",
+    "эпл",
+    "яблоко",
+    "foxconn",
+    "apple fruit"
+   ],
+   "golden": {
+    "c": "Lisa",
+    "why": "в 1989 году Apple закопала на охраняемой свалке в штате Юта около 2700 нераспроданных компьютеров Lisa ради списания налога; а название официально расшифровывали как Local Integrated Software Architecture, хотя дочь Стива Джобса звали Лиза"
+   },
+   "judgeHint": "Засчитывать устройства, программы, сервисы и аксессуары Apple, нынешние и снятые с производства, а также чипы Apple Silicon и язык Swift. Модели одной линейки (iPhone 15, iPhone 16; MacBook Air и Pro) считаются одним ответом. Название компании, людей (Стив Джобс), чужие устройства и продукты других компаний не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "android": "это система Google, а не Apple",
+    "windows": "это система Microsoft, а не Apple",
+    "samsung": "это другая компания",
+    "steve jobs": "это человек, а не продукт",
+    "стив джобс": "это человек, а не продукт",
+    "apple": "это название самой компании",
+    "эпл": "это название самой компании",
+    "яблоко": "это название компании или фрукт, а не продукт",
+    "foxconn": "это производитель, а не продукт Apple"
+   },
+   "en": {
+    "text": "Name an Apple product",
+    "note": "A device or software, current or discontinued",
+    "hint": "Count Apple devices, software, services and accessories, current and discontinued, as well as Apple Silicon chips and the Swift language. Models of one line (iPhone 15, iPhone 16; MacBook Air and Pro) are one answer. The company name, people (Steve Jobs), other makers' devices and other companies' products do not count. Russian and English names count the same.",
+    "golden": "in 1989 Apple buried about 2,700 unsold Lisa computers in a guarded landfill in Utah as a tax write-off; the name was officially an acronym for Local Integrated Software Architecture, though Steve Jobs's daughter was called Lisa",
+    "rejectWhy": {
+     "android": "Google's system, not Apple's",
+     "windows": "Microsoft's system, not Apple's",
+     "samsung": "a different company",
+     "steve jobs": "a person, not a product",
+     "apple": "the name of the company itself",
+     "эпл": "the name of the company itself",
+     "apple fruit": "a company or a fruit, not a product",
+     "foxconn": "a manufacturer, not an Apple product"
+    }
+   }
+  },
+  {
+   "id": "i5r5",
+   "text": "Назовите инструмент для больших данных",
+   "note": "Хранение, обработка, стриминг или оркестрация",
+   "strip": [
+    "инструмент",
+    "apache",
+    "апач",
+    "tool",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Apache Spark",
+     "a": [
+      "спарк",
+      "pyspark",
+      "пайспарк",
+      "spark",
+      "apache спарк",
+      "spark sql",
+      "spark streaming"
+     ],
+     "s": 0.202,
+     "en": "Apache Spark"
+    },
+    {
+     "c": "Hadoop",
+     "a": [
+      "хадуп",
+      "хадупп",
+      "apache hadoop"
+     ],
+     "s": 0.138,
+     "en": "Hadoop"
+    },
+    {
+     "c": "Apache Kafka",
+     "a": [
+      "кафка",
+      "kafka",
+      "apache кафка",
+      "kafka streams",
+      "kafka connect"
+     ],
+     "s": 0.128,
+     "en": "Apache Kafka"
+    },
+    {
+     "c": "Apache Airflow",
+     "a": [
+      "airflow",
+      "эйрфлоу",
+      "афлоу",
+      "apache эйрфлоу"
+     ],
+     "s": 0.0734,
+     "en": "Apache Airflow"
+    },
+    {
+     "c": "Apache Hive",
+     "a": [
+      "hive",
+      "хайв",
+      "apache хайв"
+     ],
+     "s": 0.0367,
+     "en": "Apache Hive"
+    },
+    {
+     "c": "ClickHouse",
+     "a": [
+      "кликхаус",
+      "клик хаус",
+      "click house",
+      "clichouse"
+     ],
+     "s": 0.0321,
+     "en": "ClickHouse"
+    },
+    {
+     "c": "Apache Flink",
+     "a": [
+      "flink",
+      "флинк"
+     ],
+     "s": 0.0275,
+     "en": "Apache Flink"
+    },
+    {
+     "c": "Snowflake",
+     "a": [
+      "сноуфлейк",
+      "сноуфлэйк"
+     ],
+     "s": 0.0229,
+     "en": "Snowflake"
+    },
+    {
+     "c": "HDFS",
+     "a": [
+      "хдфс",
+      "hadoop distributed file system"
+     ],
+     "s": 0.0183,
+     "en": "HDFS"
+    },
+    {
+     "c": "MapReduce",
+     "a": [
+      "мапредьюс",
+      "мап редьюс",
+      "map reduce",
+      "мапреду"
+     ],
+     "s": 0.0183,
+     "en": "MapReduce"
+    },
+    {
+     "c": "Databricks",
+     "a": [
+      "датабрикс",
+      "датабрикс lakehouse",
+      "databricks lakehouse"
+     ],
+     "s": 0.0183,
+     "en": "Databricks"
+    },
+    {
+     "c": "Google BigQuery",
+     "a": [
+      "bigquery",
+      "big query",
+      "бигквери",
+      "бигкьюери",
+      "google big query",
+      "google bigqueriy",
+      "google bigqueryy"
+     ],
+     "s": 0.0183,
+     "en": "Google BigQuery"
+    },
+    {
+     "c": "Apache Cassandra",
+     "a": [
+      "cassandra",
+      "кассандра"
+     ],
+     "s": 0.011,
+     "en": "Apache Cassandra"
+    },
+    {
+     "c": "Elasticsearch",
+     "a": [
+      "elastic",
+      "эластик",
+      "эластиксерч",
+      "elk",
+      "elastic search",
+      "elk stack"
+     ],
+     "s": 0.011,
+     "en": "Elasticsearch"
+    },
+    {
+     "c": "dbt",
+     "a": [
+      "дбт",
+      "data build tool"
+     ],
+     "s": 0.00917,
+     "en": "dbt"
+    },
+    {
+     "c": "Apache HBase",
+     "a": [
+      "hbase",
+      "хбейс",
+      "эйчбейс"
+     ],
+     "s": 0.00917,
+     "en": "Apache HBase"
+    },
+    {
+     "c": "Parquet",
+     "a": [
+      "паркет",
+      "apache parquet"
+     ],
+     "s": 0.00917,
+     "en": "Parquet"
+    },
+    {
+     "c": "Amazon S3",
+     "a": [
+      "s3",
+      "с3",
+      "aws s3",
+      "amazon s3 storage"
+     ],
+     "s": 0.00917,
+     "en": "Amazon S3"
+    },
+    {
+     "c": "Amazon Redshift",
+     "a": [
+      "redshift",
+      "редшифт",
+      "aws redshift"
+     ],
+     "s": 0.00734,
+     "en": "Amazon Redshift"
+    },
+    {
+     "c": "Delta Lake",
+     "a": [
+      "delta",
+      "дельта лейк",
+      "дельта",
+      "delta lake format"
+     ],
+     "s": 0.0055,
+     "en": "Delta Lake"
+    },
+    {
+     "c": "Apache Iceberg",
+     "a": [
+      "iceberg",
+      "айсберг"
+     ],
+     "s": 0.00459,
+     "en": "Apache Iceberg"
+    },
+    {
+     "c": "Dask",
+     "a": [
+      "даск"
+     ],
+     "s": 0.00367,
+     "en": "Dask"
+    },
+    {
+     "c": "Apache Beam",
+     "a": [
+      "beam",
+      "бим"
+     ],
+     "s": 0.00367,
+     "en": "Apache Beam"
+    },
+    {
+     "c": "Apache Storm",
+     "a": [
+      "storm",
+      "шторм"
+     ],
+     "s": 0.00367,
+     "en": "Apache Storm"
+    },
+    {
+     "c": "Apache Impala",
+     "a": [
+      "impala",
+      "импала"
+     ],
+     "s": 0.00367,
+     "en": "Apache Impala"
+    },
+    {
+     "c": "Apache Pig",
+     "a": [
+      "pig",
+      "пиг"
+     ],
+     "s": 0.00367,
+     "en": "Apache Pig"
+    },
+    {
+     "c": "Amazon Kinesis",
+     "a": [
+      "kinesis",
+      "кинезис",
+      "aws kinesis"
+     ],
+     "s": 0.00367,
+     "en": "Amazon Kinesis"
+    },
+    {
+     "c": "Avro",
+     "a": [
+      "авро",
+      "apache avro"
+     ],
+     "s": 0.00367,
+     "en": "Avro"
+    },
+    {
+     "c": "RabbitMQ",
+     "a": [
+      "рэббит",
+      "раббит",
+      "кролик",
+      "rabbit mq",
+      "rabbit"
+     ],
+     "s": 0.00367,
+     "en": "RabbitMQ"
+    },
+    {
+     "c": "Greenplum",
+     "a": [
+      "гринплам"
+     ],
+     "s": 0.00367,
+     "en": "Greenplum"
+    },
+    {
+     "c": "Vertica",
+     "a": [
+      "вертика"
+     ],
+     "s": 0.00367,
+     "en": "Vertica"
+    },
+    {
+     "c": "Teradata",
+     "a": [
+      "терадата"
+     ],
+     "s": 0.00367,
+     "en": "Teradata"
+    },
+    {
+     "c": "Dagster",
+     "a": [
+      "дагстер"
+     ],
+     "s": 0.00367,
+     "en": "Dagster"
+    },
+    {
+     "c": "Amazon EMR",
+     "a": [
+      "emr",
+      "elastic mapreduce",
+      "aws emr"
+     ],
+     "s": 0.00367,
+     "en": "Amazon EMR"
+    },
+    {
+     "c": "Ray",
+     "a": [
+      "рей",
+      "ray core"
+     ],
+     "s": 0.00275,
+     "en": "Ray"
+    },
+    {
+     "c": "Apache Pulsar",
+     "a": [
+      "pulsar",
+      "пульсар"
+     ],
+     "s": 0.00275,
+     "en": "Apache Pulsar"
+    },
+    {
+     "c": "Apache NiFi",
+     "a": [
+      "nifi",
+      "нифи"
+     ],
+     "s": 0.00275,
+     "en": "Apache NiFi"
+    },
+    {
+     "c": "Apache Druid",
+     "a": [
+      "druid",
+      "друид"
+     ],
+     "s": 0.00275,
+     "en": "Apache Druid"
+    },
+    {
+     "c": "Apache ZooKeeper",
+     "a": [
+      "zookeeper",
+      "зукипер",
+      "зукипэр"
+     ],
+     "s": 0.00275,
+     "en": "Apache ZooKeeper"
+    },
+    {
+     "c": "Prefect",
+     "a": [
+      "префект"
+     ],
+     "s": 0.00275,
+     "en": "Prefect"
+    },
+    {
+     "c": "Splunk",
+     "a": [
+      "сплунк"
+     ],
+     "s": 0.00275,
+     "en": "Splunk"
+    },
+    {
+     "c": "Cloudera",
+     "a": [
+      "клаудера"
+     ],
+     "s": 0.00275,
+     "en": "Cloudera"
+    },
+    {
+     "c": "Amazon Athena",
+     "a": [
+      "athena",
+      "афина",
+      "aws athena"
+     ],
+     "s": 0.00275,
+     "en": "Amazon Athena"
+    },
+    {
+     "c": "Azure Data Factory",
+     "a": [
+      "adf",
+      "data factory",
+      "азур дата фактори",
+      "azure data factoriy",
+      "azure data factoryy"
+     ],
+     "s": 0.00275,
+     "en": "Azure Data Factory"
+    },
+    {
+     "c": "Debezium",
+     "a": [
+      "дебезиум"
+     ],
+     "s": 0.00275,
+     "en": "Debezium"
+    },
+    {
+     "c": "Airbyte",
+     "a": [
+      "эйрбайт"
+     ],
+     "s": 0.00275,
+     "en": "Airbyte"
+    },
+    {
+     "c": "Presto",
+     "a": [
+      "prestodb",
+      "prestosql",
+      "presto sql",
+      "престо",
+      "trino",
+      "трино"
+     ],
+     "s": 0.00229,
+     "en": "Presto"
+    },
+    {
+     "c": "Apache Zeppelin",
+     "a": [
+      "zeppelin",
+      "зеппелин"
+     ],
+     "s": 0.00183,
+     "en": "Apache Zeppelin"
+    },
+    {
+     "c": "Luigi",
+     "a": [
+      "луиджи"
+     ],
+     "s": 0.00183,
+     "en": "Luigi"
+    },
+    {
+     "c": "Google Pub/Sub",
+     "a": [
+      "pubsub",
+      "pub sub",
+      "паб саб",
+      "google pubsub"
+     ],
+     "s": 0.00183,
+     "en": "Google Pub/Sub"
+    },
+    {
+     "c": "AWS Glue",
+     "a": [
+      "glue",
+      "глю"
+     ],
+     "s": 0.00183,
+     "en": "AWS Glue"
+    },
+    {
+     "c": "Google Dataflow",
+     "a": [
+      "dataflow",
+      "датафлоу"
+     ],
+     "s": 0.00183,
+     "en": "Google Dataflow"
+    },
+    {
+     "c": "Google Dataproc",
+     "a": [
+      "dataproc",
+      "датапрок"
+     ],
+     "s": 0.00183,
+     "en": "Google Dataproc"
+    },
+    {
+     "c": "Fivetran",
+     "a": [
+      "файвтран",
+      "five tran"
+     ],
+     "s": 0.00183,
+     "en": "Fivetran"
+    },
+    {
+     "c": "Informatica",
+     "a": [
+      "информатика",
+      "informatica powercenter"
+     ],
+     "s": 0.00183,
+     "en": "Informatica"
+    },
+    {
+     "c": "MinIO",
+     "a": [
+      "миньо",
+      "мини-о",
+      "min io"
+     ],
+     "s": 0.00183,
+     "en": "MinIO"
+    },
+    {
+     "c": "OpenSearch",
+     "a": [
+      "опенсерч",
+      "open search"
+     ],
+     "s": 0.00183,
+     "en": "OpenSearch"
+    },
+    {
+     "c": "ORC",
+     "a": [
+      "apache orc",
+      "орк"
+     ],
+     "s": 0.00183,
+     "en": "ORC"
+    },
+    {
+     "c": "Apache Hudi",
+     "a": [
+      "hudi",
+      "худи"
+     ],
+     "s": 0.00138,
+     "en": "Apache Hudi"
+    },
+    {
+     "c": "Apache Samza",
+     "a": [
+      "samza",
+      "самза"
+     ],
+     "s": 0.00138,
+     "en": "Apache Samza"
+    },
+    {
+     "c": "Azure Synapse",
+     "a": [
+      "synapse",
+      "синапс",
+      "азур синапс"
+     ],
+     "s": 0.00138,
+     "en": "Azure Synapse"
+    },
+    {
+     "c": "Apache Pinot",
+     "a": [
+      "pinot",
+      "пино"
+     ],
+     "s": 0.000917,
+     "en": "Apache Pinot"
+    },
+    {
+     "c": "Apache Sqoop",
+     "a": [
+      "sqoop",
+      "скуп"
+     ],
+     "s": 0.000917,
+     "en": "Apache Sqoop"
+    },
+    {
+     "c": "Apache Flume",
+     "a": [
+      "flume",
+      "флюм"
+     ],
+     "s": 0.000917,
+     "en": "Apache Flume"
+    },
+    {
+     "c": "Dremio",
+     "a": [
+      "дремио"
+     ],
+     "s": 0.000917,
+     "en": "Dremio"
+    },
+    {
+     "c": "YTsaurus",
+     "a": [
+      "yt",
+      "ютзавр",
+      "ит завр",
+      "ытзавр"
+     ],
+     "s": 0.000917,
+     "en": "YTsaurus"
+    },
+    {
+     "c": "Arenadata",
+     "a": [
+      "арена дата",
+      "arenadata hadoop"
+     ],
+     "s": 0.000917,
+     "en": "Arenadata"
+    },
+    {
+     "c": "Argo Workflows",
+     "a": [
+      "argo",
+      "арго",
+      "argo workflow"
+     ],
+     "s": 0.000917,
+     "en": "Argo Workflows"
+    },
+    {
+     "c": "Talend",
+     "a": [
+      "талэнд"
+     ],
+     "s": 0.000917,
+     "en": "Talend"
+    },
+    {
+     "c": "Apache Oozie",
+     "a": [
+      "oozie",
+      "узи",
+      "оози"
+     ],
+     "s": 0.000734,
+     "en": "Apache Oozie"
+    },
+    {
+     "c": "Apache Kudu",
+     "a": [
+      "kudu",
+      "куду"
+     ],
+     "s": 0.000734,
+     "en": "Apache Kudu"
+    },
+    {
+     "c": "SSIS",
+     "a": [
+      "sql server integration services",
+      "ссис"
+     ],
+     "s": 0.000734,
+     "en": "SSIS"
+    },
+    {
+     "c": "ksqlDB",
+     "a": [
+      "ksql",
+      "ксклдб"
+     ],
+     "s": 0.000642,
+     "en": "ksqlDB"
+    },
+    {
+     "c": "Apache Tez",
+     "a": [
+      "tez",
+      "тез"
+     ],
+     "s": 0.000459,
+     "en": "Apache Tez"
+    },
+    {
+     "c": "Apache Drill",
+     "a": [
+      "drill",
+      "дрилл"
+     ],
+     "s": 0.000459,
+     "en": "Apache Drill"
+    },
+    {
+     "c": "Apache Mahout",
+     "a": [
+      "mahout",
+      "махаут"
+     ],
+     "s": 0.000459,
+     "en": "Apache Mahout"
+    },
+    {
+     "c": "Apache Kylin",
+     "a": [
+      "kylin",
+      "килин"
+     ],
+     "s": 0.000367,
+     "en": "Apache Kylin"
+    },
+    {
+     "c": "Alluxio",
+     "a": [
+      "аллюксио"
+     ],
+     "s": 0.000367,
+     "en": "Alluxio"
+    },
+    {
+     "c": "Apache Phoenix",
+     "a": [
+      "phoenix",
+      "феникс apache"
+     ],
+     "s": 0.000275,
+     "en": "Apache Phoenix"
+    },
+    {
+     "c": "Apache Heron",
+     "a": [
+      "heron",
+      "херон"
+     ],
+     "s": 0.000275,
+     "en": "Apache Heron"
+    }
+   ],
+   "reject": [
+    "pandas",
+    "polars",
+    "duckdb",
+    "excel",
+    "mongodb",
+    "postgresql",
+    "mysql",
+    "redis",
+    "tableau",
+    "power bi",
+    "sql",
+    "python",
+    "data lake",
+    "озеро данных"
+   ],
+   "golden": {
+    "c": "Presto",
+    "why": "его создали в Facebook, чтобы заменить Hive для SQL-запросов к хранилищу в много петабайт; позже одну из веток переименовали в Trino"
+   },
+   "judgeHint": "Засчитывать конкретные инструменты и сервисы для данных, не помещающихся на одной машине, или для потоков данных: хранение (HDFS, S3, Parquet), обработка (Spark, Flink, Dask), потоки и очереди (Kafka, Pulsar), оркестрация (Airflow, Dagster), хранилища и облачные платформы (ClickHouse, Snowflake, BigQuery). Версии и форки одного продукта (Presto и Trino) считаются одним ответом. Универсальные базы данных (PostgreSQL, MongoDB), инструменты на одной машине (pandas, Polars, DuckDB, Excel), отчётные системы, языки и общие понятия («озеро данных») не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "pandas": "работает на одной машине в её памяти",
+    "polars": "работает на одной машине в её памяти",
+    "duckdb": "работает на одной машине, не распределённая система",
+    "excel": "это электронные таблицы, а не инструмент больших данных",
+    "mongodb": "это универсальная база данных, а не специальный инструмент для больших данных",
+    "postgresql": "это универсальная база данных, а не специальный инструмент для больших данных",
+    "mysql": "это универсальная база данных, а не специальный инструмент для больших данных",
+    "redis": "это хранилище в памяти для кэша, а не инструмент больших данных",
+    "tableau": "это система отчётов, а не инструмент хранения или обработки",
+    "power bi": "это система отчётов, а не инструмент хранения или обработки",
+    "sql": "это язык запросов, а не инструмент",
+    "python": "это язык программирования, а не инструмент больших данных",
+    "data lake": "это идея, а не конкретный инструмент"
+   },
+   "en": {
+    "text": "Name a big data tool",
+    "note": "Storage, processing, streaming or orchestration",
+    "hint": "Count specific tools and services for data too big for one machine or for data streams: storage (HDFS, S3, Parquet), processing (Spark, Flink, Dask), streams and queues (Kafka, Pulsar), orchestration (Airflow, Dagster), warehouses and cloud platforms (ClickHouse, Snowflake, BigQuery). Versions and forks of one product (Presto and Trino) are one answer. General-purpose databases (PostgreSQL, MongoDB), single-machine tools (pandas, Polars, DuckDB, Excel), reporting tools, languages and general concepts (data lake) do not count. Russian and English names count the same.",
+    "golden": "it was built at Facebook to replace Hive for SQL queries over a multi-petabyte warehouse; one of its branches was later renamed Trino",
+    "rejectWhy": {
+     "pandas": "runs on one machine, in its memory",
+     "polars": "runs on one machine, in its memory",
+     "duckdb": "runs on one machine, not a distributed system",
+     "excel": "a spreadsheet, not a big data tool",
+     "mongodb": "a general-purpose database, not a dedicated big data tool",
+     "postgresql": "a general-purpose database, not a dedicated big data tool",
+     "mysql": "a general-purpose database, not a dedicated big data tool",
+     "redis": "an in-memory cache store, not a big data tool",
+     "tableau": "a reporting tool, not a storage or processing tool",
+     "power bi": "a reporting tool, not a storage or processing tool",
+     "sql": "a query language, not a tool",
+     "python": "a programming language, not a big data tool",
+     "озеро данных": "a concept, not a specific tool"
+    }
+   }
+  },
+  {
+   "id": "i5r6",
+   "text": "Назовите женщину, вошедшую в историю компьютеров и программирования",
+   "note": "Учёного, инженера, программистку или основательницу; хватит фамилии",
+   "strip": [
+    "женщина",
+    "программистка",
+    "учёная",
+    "ученая",
+    "woman",
+    "programmer",
+    "scientist",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "Ада Лавлейс",
+     "a": [
+      "лавлейс",
+      "ada lovelace",
+      "lovelace",
+      "ада",
+      "ada",
+      "августа ада кинг",
+      "ада байрон",
+      "ada byron",
+      "ada lavleys"
+     ],
+     "s": 0.28,
+     "en": "Ada Lovelace"
+    },
+    {
+     "c": "Грейс Хоппер",
+     "a": [
+      "хоппер",
+      "grace hopper",
+      "hopper",
+      "грейс мюррей хоппер",
+      "grace murray hopper",
+      "greys khopper",
+      "greys hopper"
+     ],
+     "s": 0.15,
+     "en": "Grace Hopper"
+    },
+    {
+     "c": "Маргарет Гамильтон",
+     "a": [
+      "гамильтон",
+      "margaret hamilton",
+      "hamilton",
+      "margaret gamilton"
+     ],
+     "s": 0.06,
+     "en": "Margaret Hamilton"
+    },
+    {
+     "c": "Кэтрин Джонсон",
+     "a": [
+      "джонсон",
+      "katherine johnson",
+      "johnson",
+      "катерина джонсон",
+      "ketrin dzhonson"
+     ],
+     "s": 0.04,
+     "en": "Katherine Johnson"
+    },
+    {
+     "c": "Хеди Ламарр",
+     "a": [
+      "ламарр",
+      "hedy lamarr",
+      "lamarr",
+      "khedi lamarr",
+      "hedi lamarr"
+     ],
+     "s": 0.03,
+     "en": "Hedy Lamarr"
+    },
+    {
+     "c": "Фэй-Фэй Ли",
+     "a": [
+      "фей фей ли",
+      "ли фэй фэй",
+      "fei-fei li",
+      "ли фей фей",
+      "li fei fei",
+      "fey-fey li"
+     ],
+     "s": 0.01,
+     "en": "Fei-Fei Li"
+    },
+    {
+     "c": "Радиа Перлман",
+     "a": [
+      "перлман",
+      "radia perlman",
+      "perlman"
+     ],
+     "s": 0.01,
+     "en": "Radia Perlman"
+    },
+    {
+     "c": "Дороти Воэн",
+     "a": [
+      "воэн",
+      "воон",
+      "dorothy vaughan",
+      "vaughan",
+      "doroti voen"
+     ],
+     "s": 0.01,
+     "en": "Dorothy Vaughan"
+    },
+    {
+     "c": "Лиза Су",
+     "a": [
+      "су",
+      "lisa su",
+      "su",
+      "liza su"
+     ],
+     "s": 0.008,
+     "en": "Lisa Su"
+    },
+    {
+     "c": "Барбара Лисков",
+     "a": [
+      "лисков",
+      "barbara liskov",
+      "liskov"
+     ],
+     "s": 0.008,
+     "en": "Barbara Liskov"
+    },
+    {
+     "c": "Сьюзен Каре",
+     "a": [
+      "каре",
+      "susan kare",
+      "kare",
+      "сьюзан каре",
+      "syuzen kare",
+      "siuzen kare"
+     ],
+     "s": 0.005,
+     "en": "Susan Kare"
+    },
+    {
+     "c": "Софи Уилсон",
+     "a": [
+      "уилсон",
+      "sophie wilson",
+      "wilson",
+      "sofi uilson"
+     ],
+     "s": 0.005,
+     "en": "Sophie Wilson"
+    },
+    {
+     "c": "Джин Бартик",
+     "a": [
+      "бартик",
+      "jean bartik",
+      "bartik",
+      "dzhin bartik"
+     ],
+     "s": 0.004,
+     "en": "Jean Bartik"
+    },
+    {
+     "c": "Фрэнсис Аллен",
+     "a": [
+      "френсис аллен",
+      "аллен",
+      "frances allen",
+      "allen",
+      "фрэнсис эллен",
+      "frensis allen"
+     ],
+     "s": 0.003,
+     "en": "Frances Allen"
+    },
+    {
+     "c": "Адель Голдберг",
+     "a": [
+      "голдберг",
+      "adele goldberg",
+      "goldberg",
+      "adel goldberg"
+     ],
+     "s": 0.003,
+     "en": "Adele Goldberg"
+    },
+    {
+     "c": "Линн Конвей",
+     "a": [
+      "конвей",
+      "lynn conway",
+      "conway",
+      "linn konvey"
+     ],
+     "s": 0.003,
+     "en": "Lynn Conway"
+    },
+    {
+     "c": "Тимнит Гебру",
+     "a": [
+      "гебру",
+      "timnit gebru",
+      "gebru"
+     ],
+     "s": 0.003,
+     "en": "Timnit Gebru"
+    },
+    {
+     "c": "Дафна Коллер",
+     "a": [
+      "коллер",
+      "daphne koller",
+      "koller",
+      "dafna koller"
+     ],
+     "s": 0.003,
+     "en": "Daphne Koller"
+    },
+    {
+     "c": "Бетти Холбертон",
+     "a": [
+      "холбертон",
+      "betty holberton",
+      "holberton",
+      "betti kholberton",
+      "betti holberton"
+     ],
+     "s": 0.002,
+     "en": "Betty Holberton"
+    },
+    {
+     "c": "Анита Борг",
+     "a": [
+      "борг",
+      "anita borg",
+      "borg"
+     ],
+     "s": 0.002,
+     "en": "Anita Borg"
+    },
+    {
+     "c": "Карен Спарк Джонс",
+     "a": [
+      "спарк джонс",
+      "karen sparck jones",
+      "sparck jones",
+      "karen spärck jones",
+      "spärck jones",
+      "karen spark dzhons"
+     ],
+     "s": 0.002,
+     "en": "Karen Spärck Jones"
+    },
+    {
+     "c": "Шафи Голдвассер",
+     "a": [
+      "голдвассер",
+      "shafi goldwasser",
+      "goldwasser",
+      "shafi goldvasser"
+     ],
+     "s": 0.002,
+     "en": "Shafi Goldwasser"
+    },
+    {
+     "c": "Джой Буоламвини",
+     "a": [
+      "буоламвини",
+      "joy buolamwini",
+      "buolamwini",
+      "dzhoy buolamvini"
+     ],
+     "s": 0.002,
+     "en": "Joy Buolamwini"
+    },
+    {
+     "c": "Роберта Уильямс",
+     "a": [
+      "роберта вильямс",
+      "roberta williams",
+      "williams",
+      "roberta uilyams",
+      "roberta uiliams"
+     ],
+     "s": 0.002,
+     "en": "Roberta Williams"
+    },
+    {
+     "c": "Джин Саммет",
+     "a": [
+      "саммет",
+      "jean sammet",
+      "sammet",
+      "dzhin sammet"
+     ],
+     "s": 0.002,
+     "en": "Jean Sammet"
+    },
+    {
+     "c": "Екатерина Ющенко",
+     "a": [
+      "ющенко",
+      "катерина ющенко",
+      "kateryna yushchenko",
+      "yushchenko",
+      "katerina yushchenko",
+      "yekaterina yushchenko",
+      "ekaterina iuschenko",
+      "kateryna iuschenko"
+     ],
+     "s": 0.0015,
+     "en": "Kateryna Yushchenko"
+    },
+    {
+     "c": "Кей Макналти",
+     "a": [
+      "макналти",
+      "kay mcnulty",
+      "mcnulty",
+      "кэй макналти",
+      "key maknalti"
+     ],
+     "s": 0.001,
+     "en": "Kay McNulty"
+    },
+    {
+     "c": "Синтия Бризил",
+     "a": [
+      "бризил",
+      "cynthia breazeal",
+      "breazeal",
+      "sintiya brizil",
+      "sintiia brizil"
+     ],
+     "s": 0.001,
+     "en": "Cynthia Breazeal"
+    },
+    {
+     "c": "Стефани Ширли",
+     "a": [
+      "ширли",
+      "stephanie shirley",
+      "steve shirley",
+      "dame stephanie shirley",
+      "shirley",
+      "stefani shirli"
+     ],
+     "s": 0.0015,
+     "en": "Stephanie Shirley"
+    },
+    {
+     "c": "Мэри Аллен Уилкс",
+     "a": [
+      "уилкс",
+      "mary allen wilkes",
+      "wilkes",
+      "meri allen uilks"
+     ],
+     "s": 0.0008,
+     "en": "Mary Allen Wilkes"
+    },
+    {
+     "c": "Фрэнсис Спенс",
+     "a": [
+      "спенс",
+      "frances spence",
+      "spence",
+      "frensis spens"
+     ],
+     "s": 0.0006,
+     "en": "Frances Spence"
+    },
+    {
+     "c": "Мэри Кеннет Келлер",
+     "a": [
+      "келлер",
+      "mary kenneth keller",
+      "keller",
+      "meri kennet keller"
+     ],
+     "s": 0.0008,
+     "en": "Mary Kenneth Keller"
+    },
+    {
+     "c": "Клара Дан фон Нейман",
+     "a": [
+      "клари фон нейман",
+      "клара фон нейман",
+      "klara dan",
+      "klara von neumann",
+      "klári von neumann",
+      "клари дан",
+      "klára dán von neumann",
+      "klari von neumann",
+      "klara dan fon neyman"
+     ],
+     "s": 0.0008,
+     "en": "Klára Dán von Neumann"
+    },
+    {
+     "c": "Кэтлин Бут",
+     "a": [
+      "бут",
+      "kathleen booth",
+      "booth",
+      "ketlin but"
+     ],
+     "s": 0.0008,
+     "en": "Kathleen Booth"
+    },
+    {
+     "c": "Эвелин Берецин",
+     "a": [
+      "берецин",
+      "evelyn berezin",
+      "berezin",
+      "evelin beretsin"
+     ],
+     "s": 0.0008,
+     "en": "Evelyn Berezin"
+    },
+    {
+     "c": "Кэрол Шоу",
+     "a": [
+      "шоу",
+      "carol shaw",
+      "shaw",
+      "kerol shou"
+     ],
+     "s": 0.0006,
+     "en": "Carol Shaw"
+    },
+    {
+     "c": "Сэнди Лернер",
+     "a": [
+      "лернер",
+      "sandy lerner",
+      "lerner",
+      "sendi lerner"
+     ],
+     "s": 0.0006,
+     "en": "Sandy Lerner"
+    },
+    {
+     "c": "Митчелл Бейкер",
+     "a": [
+      "бейкер",
+      "mitchell baker",
+      "baker",
+      "mitchell beyker"
+     ],
+     "s": 0.0006,
+     "en": "Mitchell Baker"
+    },
+    {
+     "c": "Лимор Фрид",
+     "a": [
+      "фрид",
+      "limor fried",
+      "ladyada",
+      "fried",
+      "limor frid"
+     ],
+     "s": 0.0006,
+     "en": "Limor Fried"
+    },
+    {
+     "c": "Марлин Весткофф",
+     "a": [
+      "весткофф",
+      "marlyn wescoff",
+      "wescoff",
+      "марлин мельцер",
+      "marlyn meltzer",
+      "marlin vestkoff"
+     ],
+     "s": 0.0005,
+     "en": "Marlyn Wescoff"
+    },
+    {
+     "c": "Рут Тейтельбаум",
+     "a": [
+      "тейтельбаум",
+      "ruth teitelbaum",
+      "teitelbaum",
+      "rut teytelbaum"
+     ],
+     "s": 0.0005,
+     "en": "Ruth Teitelbaum"
+    },
+    {
+     "c": "Элизабет Файнлер",
+     "a": [
+      "файнлер",
+      "elizabeth feinler",
+      "feinler",
+      "elizabet faynler"
+     ],
+     "s": 0.0005,
+     "en": "Elizabeth Feinler"
+    },
+    {
+     "c": "Эрна Гувер",
+     "a": [
+      "гувер",
+      "erna hoover",
+      "hoover",
+      "erna guver"
+     ],
+     "s": 0.0005,
+     "en": "Erna Hoover"
+    },
+    {
+     "c": "Лоис Хайбт",
+     "a": [
+      "хайбт",
+      "lois haibt",
+      "haibt",
+      "lois khaybt",
+      "lois haybt"
+     ],
+     "s": 0.0003,
+     "en": "Lois Haibt"
+    },
+    {
+     "c": "Дина Сент-Джонстон",
+     "a": [
+      "сент джонстон",
+      "dina st johnston",
+      "st johnston",
+      "dina sent-dzhonston"
+     ],
+     "s": 0.0004,
+     "en": "Dina St Johnston"
+    },
+    {
+     "c": "Эльси Шатт",
+     "a": [
+      "шатт",
+      "elsie shutt",
+      "shutt",
+      "elsi shatt"
+     ],
+     "s": 0.0003,
+     "en": "Elsie Shutt"
+    },
+    {
+     "c": "Мира Мурати",
+     "a": [
+      "мурати",
+      "mira murati",
+      "murati"
+     ],
+     "s": 0.002,
+     "en": "Mira Murati"
+    },
+    {
+     "c": "Сьюзан Войжицки",
+     "a": [
+      "войжицки",
+      "susan wojcicki",
+      "wojcicki",
+      "сьюзен вожицки",
+      "syuzan voyzhitski",
+      "siuzan voyzhitski"
+     ],
+     "s": 0.002,
+     "en": "Susan Wojcicki"
+    },
+    {
+     "c": "Марисса Майер",
+     "a": [
+      "майер",
+      "marissa mayer",
+      "mayer",
+      "marissa maer"
+     ],
+     "s": 0.002,
+     "en": "Marissa Mayer"
+    },
+    {
+     "c": "Джинни Рометти",
+     "a": [
+      "рометти",
+      "ginni rometty",
+      "rometty",
+      "dzhinni rometti"
+     ],
+     "s": 0.0015,
+     "en": "Ginni Rometty"
+    },
+    {
+     "c": "Сафра Кац",
+     "a": [
+      "кац",
+      "safra catz",
+      "catz",
+      "safra kats"
+     ],
+     "s": 0.0008,
+     "en": "Safra Catz"
+    },
+    {
+     "c": "Синтия Соломон",
+     "a": [
+      "соломон",
+      "cynthia solomon",
+      "solomon",
+      "sintiya solomon",
+      "sintiia solomon"
+     ],
+     "s": 0.0008,
+     "en": "Cynthia Solomon"
+    },
+    {
+     "c": "Барбара Грош",
+     "a": [
+      "грош",
+      "barbara grosz",
+      "grosz",
+      "barbara grosh"
+     ],
+     "s": 0.0008,
+     "en": "Barbara Grosz"
+    },
+    {
+     "c": "Жаннет Уинг",
+     "a": [
+      "уинг",
+      "jeannette wing",
+      "wing",
+      "zhannet uing"
+     ],
+     "s": 0.0008,
+     "en": "Jeannette Wing"
+    },
+    {
+     "c": "Эллен Уллман",
+     "a": [
+      "уллман",
+      "ellen ullman",
+      "ullman"
+     ],
+     "s": 0.0006,
+     "en": "Ellen Ullman"
+    },
+    {
+     "c": "Даниэла Амодеи",
+     "a": [
+      "амодеи",
+      "daniela amodei",
+      "amodei"
+     ],
+     "s": 0.0005,
+     "en": "Daniela Amodei"
+    },
+    {
+     "c": "Решма Саджани",
+     "a": [
+      "саджани",
+      "reshma saujani",
+      "saujani",
+      "reshma sadzhani"
+     ],
+     "s": 0.0005,
+     "en": "Reshma Saujani"
+    },
+    {
+     "c": "Наталья Касперская",
+     "a": [
+      "касперская",
+      "natalya kaspersky",
+      "natalya kasperskaya",
+      "kasperskaya",
+      "natalia kasperskaia"
+     ],
+     "s": 0.0008,
+     "en": "Natalya Kasperskaya"
+    },
+    {
+     "c": "Энни Исли",
+     "a": [
+      "исли",
+      "annie easley",
+      "easley",
+      "enni isli"
+     ],
+     "s": 0.0005,
+     "en": "Annie Easley"
+    },
+    {
+     "c": "Эвелин Бойд Гренвилл",
+     "a": [
+      "гренвилл",
+      "evelyn boyd granville",
+      "granville",
+      "evelin boyd grenvill"
+     ],
+     "s": 0.0004,
+     "en": "Evelyn Boyd Granville"
+    }
+   ],
+   "reject": [
+    "стив джобс",
+    "билл гейтс",
+    "алан тьюринг",
+    "сири",
+    "алиса",
+    "alexa",
+    "лара крофт",
+    "элизабет холмс",
+    "steve jobs",
+    "bill gates",
+    "alan turing",
+    "siri",
+    "alice",
+    "lara croft",
+    "elizabeth holmes"
+   ],
+   "golden": {
+    "c": "Екатерина Ющенко",
+    "why": "в 1955 году создала Адресный язык программирования, один из первых в мире языков высокого уровня с косвенной адресацией, а затем стала первой в СССР женщиной, получившей степень доктора физико-математических наук по программированию"
+   },
+   "judgeHint": "Засчитывать реальных женщин, внёсших вклад в историю вычислительной техники, программирования и ИИ: учёных, инженеров, программисток, основательниц компаний. Фамилию без имени засчитывать, если она однозначно указывает на такую женщину (Хоппер, Лавлейс). Мужчин, вымышленных персонажей и голосовых помощников не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "стив джобс": "это мужчина",
+    "билл гейтс": "это мужчина",
+    "алан тьюринг": "это мужчина",
+    "сири": "это голосовой помощник, а не человек",
+    "алиса": "это голосовой помощник, а не человек",
+    "alexa": "это голосовой помощник, а не человек",
+    "лара крофт": "это вымышленный персонаж",
+    "элизабет холмс": "основательница Theranos, а не компьютерной науки"
+   },
+   "en": {
+    "text": "Name a woman who made history in computing",
+    "note": "Scientist, engineer, programmer or founder; surname is enough",
+    "hint": "Count real women who contributed to the history of computing, programming and AI: scientists, engineers, programmers, company founders. A surname alone counts when it clearly points to such a woman (Hopper, Lovelace). Men, fictional characters and voice assistants do not count. Russian and English names count the same.",
+    "golden": "she created the Address programming language, one of the world's first high-level languages with indirect addressing, and became the first woman in the USSR to earn a doctorate in physical and mathematical sciences in programming",
+    "rejectWhy": {
+     "steve jobs": "a man",
+     "bill gates": "a man",
+     "alan turing": "a man",
+     "siri": "a voice assistant, not a person",
+     "alice": "a voice assistant, not a person",
+     "alexa": "a voice assistant, not a person",
+     "lara croft": "a fictional character",
+     "elizabeth holmes": "founder of Theranos, not of computing"
+    }
+   }
+  },
+  {
+   "id": "i5r7",
+   "text": "Назовите функцию активации нейросетей",
+   "note": "Как ReLU",
+   "strip": [
+    "функция активации",
+    "функция",
+    "активация",
+    "activation function",
+    "activation",
+    "function",
+    "the",
+    "a"
+   ],
+   "answers": [
+    {
+     "c": "ReLU",
+     "a": [
+      "релу",
+      "rectified linear unit",
+      "rectifier",
+      "ректифаер",
+      "ramp function",
+      "функция рампы"
+     ],
+     "s": 0.28,
+     "en": "ReLU"
+    },
+    {
+     "c": "Sigmoid",
+     "a": [
+      "сигмоида",
+      "сигмоид",
+      "сигмоидальная",
+      "логистическая функция",
+      "logistic",
+      "logistic function",
+      "sigmoid function",
+      "логистическая"
+     ],
+     "s": 0.22,
+     "en": "Sigmoid"
+    },
+    {
+     "c": "Tanh",
+     "a": [
+      "гиперболический тангенс",
+      "тангенс гиперболический",
+      "тан-аш",
+      "танх",
+      "tangent hyperbolic",
+      "hyperbolic tangent",
+      "тангенс"
+     ],
+     "s": 0.12,
+     "en": "Tanh"
+    },
+    {
+     "c": "Softmax",
+     "a": [
+      "софтмакс",
+      "софт макс",
+      "soft max",
+      "нормированная экспонента"
+     ],
+     "s": 0.08,
+     "en": "Softmax"
+    },
+    {
+     "c": "Leaky ReLU",
+     "a": [
+      "лики релу",
+      "leakyrelu",
+      "лики relu",
+      "leakiy relu",
+      "leakyy relu"
+     ],
+     "s": 0.04,
+     "en": "Leaky ReLU"
+    },
+    {
+     "c": "GELU",
+     "a": [
+      "гелу",
+      "gaussian error linear unit"
+     ],
+     "s": 0.015,
+     "en": "GELU"
+    },
+    {
+     "c": "ELU",
+     "a": [
+      "элю",
+      "exponential linear unit"
+     ],
+     "s": 0.01,
+     "en": "ELU"
+    },
+    {
+     "c": "Ступенчатая функция",
+     "a": [
+      "step",
+      "функция хевисайда",
+      "heaviside",
+      "хевисайд",
+      "пороговая функция",
+      "threshold",
+      "binary step",
+      "функция ступенька",
+      "step function",
+      "stupenchataya funktsiya",
+      "stupenchataia funktsiia"
+     ],
+     "s": 0.01,
+     "en": "Step function"
+    },
+    {
+     "c": "Линейная функция",
+     "a": [
+      "linear",
+      "identity",
+      "тождественная",
+      "тождественная функция",
+      "линейная",
+      "без активации",
+      "identity function",
+      "linear function",
+      "lineynaya funktsiya",
+      "lineynaia funktsiia"
+     ],
+     "s": 0.01,
+     "en": "Linear function"
+    },
+    {
+     "c": "Softplus",
+     "a": [
+      "софтплюс",
+      "софт плюс",
+      "soft plus"
+     ],
+     "s": 0.008,
+     "en": "Softplus"
+    },
+    {
+     "c": "SELU",
+     "a": [
+      "селу",
+      "scaled exponential linear unit",
+      "scaled elu"
+     ],
+     "s": 0.006,
+     "en": "SELU"
+    },
+    {
+     "c": "PReLU",
+     "a": [
+      "прелу",
+      "parametric relu",
+      "parametric rectified linear unit"
+     ],
+     "s": 0.005,
+     "en": "PReLU"
+    },
+    {
+     "c": "ReLU6",
+     "a": [
+      "релу6",
+      "релу 6",
+      "relu 6"
+     ],
+     "s": 0.003,
+     "en": "ReLU6"
+    },
+    {
+     "c": "Арктангенс",
+     "a": [
+      "atan",
+      "arctan",
+      "арктан",
+      "arctangent",
+      "inverse tangent",
+      "обратный тангенс",
+      "arktangens"
+     ],
+     "s": 0.003,
+     "en": "Arctan"
+    },
+    {
+     "c": "Swish",
+     "a": [
+      "свиш",
+      "silu",
+      "силу",
+      "sigmoid linear unit",
+      "sigmoid weighted linear unit",
+      "swish-1"
+     ],
+     "s": 0.0025,
+     "en": "Swish"
+    },
+    {
+     "c": "Maxout",
+     "a": [
+      "максаут",
+      "макс аут",
+      "max out"
+     ],
+     "s": 0.002,
+     "en": "Maxout"
+    },
+    {
+     "c": "Mish",
+     "a": [
+      "миш"
+     ],
+     "s": 0.002,
+     "en": "Mish"
+    },
+    {
+     "c": "Hard sigmoid",
+     "a": [
+      "hardsigmoid",
+      "жёсткая сигмоида",
+      "линейная аппроксимация сигмоиды"
+     ],
+     "s": 0.002,
+     "en": "Hard sigmoid"
+    },
+    {
+     "c": "Sign",
+     "a": [
+      "функция знака",
+      "сигнум",
+      "signum",
+      "sgn",
+      "sign function",
+      "знак"
+     ],
+     "s": 0.002,
+     "en": "Sign function"
+    },
+    {
+     "c": "Softsign",
+     "a": [
+      "софтсайн",
+      "soft sign"
+     ],
+     "s": 0.0015,
+     "en": "Softsign"
+    },
+    {
+     "c": "Hard tanh",
+     "a": [
+      "hardtanh",
+      "хард тан",
+      "жёсткий тангенс"
+     ],
+     "s": 0.0008,
+     "en": "Hard tanh"
+    },
+    {
+     "c": "Hardswish",
+     "a": [
+      "hard swish",
+      "h-swish",
+      "hswish",
+      "хардсвиш"
+     ],
+     "s": 0.0008,
+     "en": "Hardswish"
+    },
+    {
+     "c": "Гауссова функция",
+     "a": [
+      "gaussian",
+      "гаусс",
+      "гауссиана",
+      "гауссов",
+      "gaussian function",
+      "gaussova funktsiya",
+      "gaussova funktsiia"
+     ],
+     "s": 0.0008,
+     "en": "Gaussian"
+    },
+    {
+     "c": "Радиально-базисная функция",
+     "a": [
+      "rbf",
+      "радиальная базисная функция",
+      "радиальная функция",
+      "radial basis function",
+      "radialno-bazisnaya funktsiya",
+      "radialno-bazisnaia funktsiia"
+     ],
+     "s": 0.001,
+     "en": "Radial basis function"
+    },
+    {
+     "c": "Синус",
+     "a": [
+      "sine",
+      "sin",
+      "sine activation",
+      "синусоида",
+      "sinus"
+     ],
+     "s": 0.001,
+     "en": "Sine"
+    },
+    {
+     "c": "SwiGLU",
+     "a": [
+      "свиглу",
+      "swi glu"
+     ],
+     "s": 0.0008,
+     "en": "SwiGLU"
+    },
+    {
+     "c": "Экспонента",
+     "a": [
+      "exponential",
+      "exp",
+      "exponent",
+      "экспоненциальная",
+      "eksponenta"
+     ],
+     "s": 0.0008,
+     "en": "Exponential"
+    },
+    {
+     "c": "GLU",
+     "a": [
+      "gated linear unit",
+      "глу"
+     ],
+     "s": 0.0005,
+     "en": "GLU"
+    },
+    {
+     "c": "LogSoftmax",
+     "a": [
+      "log softmax",
+      "логсофтмакс"
+     ],
+     "s": 0.0005,
+     "en": "LogSoftmax"
+    },
+    {
+     "c": "SIREN",
+     "a": [
+      "сирена",
+      "siren network"
+     ],
+     "s": 0.0005,
+     "en": "SIREN"
+    },
+    {
+     "c": "Log-sigmoid",
+     "a": [
+      "logsigmoid",
+      "логсигмоид"
+     ],
+     "s": 0.0004,
+     "en": "Log-sigmoid"
+    },
+    {
+     "c": "CELU",
+     "a": [
+      "селу continuously",
+      "continuously differentiable elu"
+     ],
+     "s": 0.0004,
+     "en": "CELU"
+    },
+    {
+     "c": "RReLU",
+     "a": [
+      "randomized leaky relu",
+      "рандомизированный лики релу"
+     ],
+     "s": 0.0004,
+     "en": "RReLU"
+    },
+    {
+     "c": "Thresholded ReLU",
+     "a": [
+      "trelu",
+      "пороговый релу"
+     ],
+     "s": 0.0004,
+     "en": "Thresholded ReLU"
+    },
+    {
+     "c": "Squared ReLU",
+     "a": [
+      "relu squared",
+      "relu в квадрате"
+     ],
+     "s": 0.0004,
+     "en": "Squared ReLU"
+    },
+    {
+     "c": "Sparsemax",
+     "a": [
+      "спарсмакс",
+      "sparse max"
+     ],
+     "s": 0.0004,
+     "en": "Sparsemax"
+    },
+    {
+     "c": "Erf",
+     "a": [
+      "функция ошибок",
+      "error function",
+      "erf function"
+     ],
+     "s": 0.0004,
+     "en": "Erf"
+    },
+    {
+     "c": "GeGLU",
+     "a": [
+      "геглу",
+      "ge glu"
+     ],
+     "s": 0.0003,
+     "en": "GeGLU"
+    },
+    {
+     "c": "CReLU",
+     "a": [
+      "concatenated relu",
+      "concatenated rectified linear unit"
+     ],
+     "s": 0.0003,
+     "en": "CReLU"
+    },
+    {
+     "c": "Snake",
+     "a": [
+      "snake activation",
+      "змейка"
+     ],
+     "s": 0.0003,
+     "en": "Snake"
+    },
+    {
+     "c": "Bent identity",
+     "a": [
+      "bent identity function",
+      "изогнутая тождественная",
+      "bent identitiy",
+      "bent identityy"
+     ],
+     "s": 0.0003,
+     "en": "Bent identity"
+    },
+    {
+     "c": "Softshrink",
+     "a": [
+      "soft shrink",
+      "softshrinkage"
+     ],
+     "s": 0.0003,
+     "en": "Softshrink"
+    },
+    {
+     "c": "Hardshrink",
+     "a": [
+      "hard shrink",
+      "hardshrinkage"
+     ],
+     "s": 0.0003,
+     "en": "Hardshrink"
+    },
+    {
+     "c": "Tanhshrink",
+     "a": [
+      "tanh shrink"
+     ],
+     "s": 0.0003,
+     "en": "Tanhshrink"
+    },
+    {
+     "c": "SoftExponential",
+     "a": [
+      "soft exponential",
+      "софтэкспоненциальная"
+     ],
+     "s": 0.0003,
+     "en": "SoftExponential"
+    },
+    {
+     "c": "Probit",
+     "a": [
+      "пробит"
+     ],
+     "s": 0.0003,
+     "en": "Probit"
+    },
+    {
+     "c": "Dynamic ReLU",
+     "a": [
+      "динамический релу"
+     ],
+     "s": 0.0003,
+     "en": "Dynamic ReLU"
+    },
+    {
+     "c": "Кусочно-линейная функция",
+     "a": [
+      "piecewise linear",
+      "piecewise linear function",
+      "кусочно линейная",
+      "kusochno-lineynaya funktsiya",
+      "kusochno-lineynaia funktsiia"
+     ],
+     "s": 0.001,
+     "en": "Piecewise linear function"
+    },
+    {
+     "c": "Sinc",
+     "a": [
+      "синк",
+      "sinc function",
+      "функция sinc"
+     ],
+     "s": 0.0004,
+     "en": "Sinc"
+    },
+    {
+     "c": "Squareplus",
+     "a": [
+      "сквэрплюс",
+      "square plus"
+     ],
+     "s": 0.0003,
+     "en": "Squareplus"
+    },
+    {
+     "c": "Smish",
+     "a": [
+      "смиш"
+     ],
+     "s": 0.0003,
+     "en": "Smish"
+    },
+    {
+     "c": "GCU",
+     "a": [
+      "growing cosine unit",
+      "растущий косинус"
+     ],
+     "s": 0.0003,
+     "en": "GCU"
+    },
+    {
+     "c": "ISRU",
+     "a": [
+      "inverse square root unit"
+     ],
+     "s": 0.0003,
+     "en": "ISRU"
+    },
+    {
+     "c": "ISRLU",
+     "a": [
+      "inverse square root linear unit"
+     ],
+     "s": 0.0003,
+     "en": "ISRLU"
+    },
+    {
+     "c": "Softmin",
+     "a": [
+      "софтмин",
+      "soft min"
+     ],
+     "s": 0.0004,
+     "en": "Softmin"
+    },
+    {
+     "c": "Модуль",
+     "a": [
+      "abs",
+      "absolute value",
+      "абсолютное значение",
+      "абс",
+      "absolute",
+      "modul"
+     ],
+     "s": 0.0006,
+     "en": "Absolute value"
+    },
+    {
+     "c": "LiSHT",
+     "a": [
+      "лишт",
+      "linearly scaled hyperbolic tangent"
+     ],
+     "s": 0.0003,
+     "en": "LiSHT"
+    },
+    {
+     "c": "Serf",
+     "a": [
+      "серф"
+     ],
+     "s": 0.0003,
+     "en": "Serf"
+    },
+    {
+     "c": "TanhExp",
+     "a": [
+      "tanh exp",
+      "танэксп"
+     ],
+     "s": 0.0003,
+     "en": "TanhExp"
+    },
+    {
+     "c": "Noisy ReLU",
+     "a": [
+      "зашумлённый релу",
+      "noisiy relu",
+      "noisyy relu"
+     ],
+     "s": 0.0003,
+     "en": "Noisy ReLU"
+    }
+   ],
+   "reject": [
+    "adam",
+    "sgd",
+    "dropout",
+    "batchnorm",
+    "batch normalization",
+    "cross entropy",
+    "mse",
+    "perceptron",
+    "персептрон",
+    "backpropagation",
+    "градиентный спуск",
+    "l2",
+    "gradient descent"
+   ],
+   "golden": {
+    "c": "Swish",
+    "why": "в 2017 году исследователи Google проверили её на данных ImageNet и показали, что она работает лучше, чем ReLU и сигмоида; её же называют SiLU"
+   },
+   "judgeHint": "Засчитывать функции активации, которые применяются в нейронных сетях, включая классические (сигмоида, tanh, ступенчатая), семейство ReLU, гладкие варианты (GELU, Swish, Mish), выходные (softmax) и редкие. Одна функция под разными названиями (Swish и SiLU, сигмоида и логистическая функция) считается одним ответом. Оптимизаторы, функции потерь, слои нормализации и сами модели не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "adam": "это оптимизатор, а не функция активации",
+    "sgd": "это оптимизатор, а не функция активации",
+    "dropout": "это приём регуляризации, а не функция активации",
+    "batchnorm": "это слой нормализации, а не функция активации",
+    "batch normalization": "это слой нормализации, а не функция активации",
+    "cross entropy": "это функция потерь, а не функция активации",
+    "mse": "это функция потерь, а не функция активации",
+    "perceptron": "это модель нейрона, а не функция активации",
+    "персептрон": "это модель нейрона, а не функция активации",
+    "backpropagation": "это алгоритм обучения, а не функция активации",
+    "градиентный спуск": "это метод обучения, а не функция активации",
+    "l2": "это регуляризация, а не функция активации"
+   },
+   "en": {
+    "text": "Name an activation function used in neural networks",
+    "note": "Like ReLU",
+    "hint": "Count activation functions used in neural networks: classic (sigmoid, tanh, step), the ReLU family, smooth variants (GELU, Swish, Mish), output ones (softmax) and rare ones. One function under different names (Swish and SiLU, sigmoid and the logistic function) is one answer. Optimizers, loss functions, normalisation layers and models do not count. Russian and English names count the same.",
+    "golden": "in 2017 Google researchers tested it on ImageNet data and showed that it performs better than ReLU and sigmoid; it is also called SiLU",
+    "rejectWhy": {
+     "adam": "an optimizer, not an activation function",
+     "sgd": "an optimizer, not an activation function",
+     "dropout": "a regularisation technique, not an activation function",
+     "batchnorm": "a normalisation layer, not an activation function",
+     "batch normalization": "a normalisation layer, not an activation function",
+     "cross entropy": "a loss function, not an activation function",
+     "mse": "a loss function, not an activation function",
+     "perceptron": "a neuron model, not an activation function",
+     "backpropagation": "a training algorithm, not an activation function",
+     "gradient descent": "a training method, not an activation function",
+     "l2": "a regulariser, not an activation function"
+    }
+   }
+  }
+ ],
+ "common": []
+}

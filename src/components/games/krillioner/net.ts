@@ -5,14 +5,22 @@ import { useEffect } from "react";
 import { queuePush, SYNCED_EVENT } from "@/lib/account/sync";
 import {
   JUDGE_MAX_MS,
+  KRILLIONER_EDITION,
   KRILLIONER_ID,
+  KRILLIONER_IT_EDITION,
   KRILLIONER_LAST_DAY,
   modeStateSchema,
   MODES,
   legacyStateKey,
   stateKey,
 } from "@/lib/games/krillioner";
-import type { JudgeVerdict, Mode, ModeState, Source } from "@/lib/games/krillioner";
+import type {
+  JudgeVerdict,
+  KrillionerEdition,
+  Mode,
+  ModeState,
+  Source,
+} from "@/lib/games/krillioner";
 import type { Lang } from "@/lib/lang";
 
 /** The judge Worker (BUILD_SPEC § 4). */
@@ -41,26 +49,36 @@ const PROMPTS_PER_MODE = 7;
  * go through `POST /api/sync` (`src/lib/account/sync.ts`), so a day played on one device opens finished on another.
  *
  * @param mode - The mode.
- * @returns `krillioner-rare` or `krillioner-common`.
+ * @param edition - The edition; the main one when left out.
+ * @returns `krillioner-rare`, `krillioner-common` or `krillioner-it-rare`.
  */
-export function accountGameOf(mode: Mode): string {
-  return `${KRILLIONER_ID}-${mode}`;
+export function accountGameOf(
+  mode: Mode,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): string {
+  return `${edition.id}-${mode}`;
 }
 
-/** Account game ids of both modes, for the first sync of a page. */
-export const KRILLIONER_ACCOUNT_GAMES: ReadonlyArray<string> = MODES.map((mode) =>
-  accountGameOf(mode),
-);
+/** Account game ids of every mode of both editions, for the first sync of a page. */
+export const KRILLIONER_ACCOUNT_GAMES: ReadonlyArray<string> = [
+  KRILLIONER_EDITION,
+  KRILLIONER_IT_EDITION,
+].flatMap((edition) => edition.modes.map((mode) => accountGameOf(mode, edition)));
 
 /**
  * localStorage key of a mode's day in the account format.
  *
  * @param mode - The mode.
  * @param day - Day index.
+ * @param edition - The edition; the main one when left out.
  * @returns Key such as `krillioner-rare_day3`.
  */
-export function syncKey(mode: Mode, day: number): string {
-  return `${accountGameOf(mode)}_day${String(day)}`;
+export function syncKey(
+  mode: Mode,
+  day: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): string {
+  return `${accountGameOf(mode, edition)}_day${String(day)}`;
 }
 
 const syncMetaSchema = z.object({
@@ -111,14 +129,19 @@ function savedFinishedAt(key: string): number | null {
  *
  * @param mode - The mode.
  * @param day - Day index.
+ * @param edition - The edition; the main one when left out.
  * @returns The state or null.
  */
-export function loadModeState(mode: Mode, day: number): ModeState | null {
+export function loadModeState(
+  mode: Mode,
+  day: number,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): ModeState | null {
   try {
-    const legacy = legacyStateKey(mode, day);
+    const legacy = legacyStateKey(mode, day, edition);
     return (
-      readSaved(syncKey(mode, day)) ??
-      readSaved(stateKey(mode, day)) ??
+      readSaved(syncKey(mode, day, edition)) ??
+      readSaved(stateKey(mode, day, edition)) ??
       (legacy === null ? null : readSaved(legacy))
     );
   } catch {
@@ -133,14 +156,20 @@ export function loadModeState(mode: Mode, day: number): ModeState | null {
  * @param mode - The mode.
  * @param day - Day index.
  * @param state - The state.
+ * @param edition - The edition; the main one when left out.
  */
-export function saveModeState(mode: Mode, day: number, state: Readonly<ModeState>): void {
+export function saveModeState(
+  mode: Mode,
+  day: number,
+  state: Readonly<ModeState>,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): void {
   try {
-    const key = syncKey(mode, day);
+    const key = syncKey(mode, day, edition);
     const before = savedFinishedAt(key);
     window.localStorage.setItem(key, syncBlob(state, Date.now(), before));
-    window.localStorage.setItem(stateKey(mode, day), JSON.stringify(state));
-    queuePush(accountGameOf(mode), day, before === null && state.qi >= PROMPTS_PER_MODE);
+    window.localStorage.setItem(stateKey(mode, day, edition), JSON.stringify(state));
+    queuePush(accountGameOf(mode, edition), day, before === null && state.qi >= PROMPTS_PER_MODE);
   } catch {
     /* Storage is full or blocked: the game goes on without saving. */
   }
@@ -153,14 +182,19 @@ const syncedSchema = z.object({ changed: z.array(z.number()), game: z.string() }
  *
  * @param day - Day index shown.
  * @param onChanged - Reads the saved states again.
+ * @param edition - The edition; the main one when left out.
  */
-export function useKrillionerSynced(day: number, onChanged: () => void): void {
+export function useKrillionerSynced(
+  day: number,
+  onChanged: () => void,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): void {
   useEffect(() => {
     const listener = (event: Event): void => {
       const parsed = syncedSchema.safeParse("detail" in event ? event.detail : null);
       if (
         parsed.success &&
-        KRILLIONER_ACCOUNT_GAMES.includes(parsed.data.game) &&
+        edition.modes.some((mode) => accountGameOf(mode, edition) === parsed.data.game) &&
         parsed.data.changed.includes(day)
       ) {
         onChanged();
@@ -170,7 +204,7 @@ export function useKrillionerSynced(day: number, onChanged: () => void): void {
     return (): void => {
       window.removeEventListener(SYNCED_EVENT, listener);
     };
-  }, [day, onChanged]);
+  }, [day, onChanged, edition]);
 }
 
 /**
@@ -202,41 +236,59 @@ export function migrateToAccountRecords(): void {
  * Marks a mode as played for the purgatory hub.
  *
  * @param mode - The finished mode.
+ * @param edition - The edition; the main one when left out.
  */
-export function markSolved(mode: Mode): void {
+export function markSolved(
+  mode: Mode,
+  edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION,
+): void {
   try {
-    const saved = window.localStorage.getItem(SOLVED_KEY);
+    const key = `${edition.id}-solved`;
+    const saved = window.localStorage.getItem(key);
     const parsed = solvedSchema.safeParse(saved === null ? {} : JSON.parse(saved));
     const solved = parsed.success ? parsed.data : {};
     const next = Object.fromEntries(
-      MODES.flatMap((each) => (each === mode || each in solved ? [[each, 1]] : [])),
+      edition.modes.flatMap((each) => (each === mode || each in solved ? [[each, 1]] : [])),
     );
-    window.localStorage.setItem(SOLVED_KEY, JSON.stringify(next));
+    window.localStorage.setItem(key, JSON.stringify(next));
   } catch {
     /* Storage is full or blocked. */
   }
 }
 
-/** Set once the «Как играть» lesson opened by itself; not `_dayN`, so it never reads as a played day. */
-const INTRO_KEY = `${KRILLIONER_ID}_intro_seen`;
+/**
+ * Key set once the «Как играть» lesson opened by itself, one per edition; not `_dayN`, so it never reads as a played day.
+ *
+ * @param edition - The edition; the main one when left out.
+ * @returns `krillioner_intro_seen` or `krillioner-it_intro_seen`.
+ */
+function introKey(edition: Readonly<KrillionerEdition>): string {
+  return `${edition.id}_intro_seen`;
+}
 
 /**
  * Whether the lesson already opened by itself in this browser; a blocked storage reads as not seen.
  *
+ *
+ * @param edition - The edition; the main one when left out.
  * @returns True once seen.
  */
-export function loadIntroSeen(): boolean {
+export function loadIntroSeen(edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION): boolean {
   try {
-    return window.localStorage.getItem(INTRO_KEY) === "1";
+    return window.localStorage.getItem(introKey(edition)) === "1";
   } catch {
     return false;
   }
 }
 
-/** Marks the lesson as seen; a full or blocked storage is skipped. */
-export function markIntroSeen(): void {
+/**
+ * Marks the lesson as seen; a full or blocked storage is skipped.
+ *
+ * @param edition - The edition; the main one when left out.
+ */
+export function markIntroSeen(edition: Readonly<KrillionerEdition> = KRILLIONER_EDITION): void {
   try {
-    window.localStorage.setItem(INTRO_KEY, "1");
+    window.localStorage.setItem(introKey(edition), "1");
   } catch {
     /* Storage is full or blocked: the lesson may open again next time. */
   }

@@ -1,0 +1,4105 @@
+{
+ "day": 1,
+ "rare": [
+  {
+   "id": "i1r1",
+   "text": "Назовите социальную сеть",
+   "note": "Любой страны, живую или закрытую",
+   "strip": [
+    "соцсеть",
+    "социальная сеть",
+    "сеть",
+    "social network",
+    "network",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Facebook",
+     "a": [
+      "фейсбук",
+      "фб",
+      "фэйсбук",
+      "fb"
+     ],
+     "s": 0.2,
+     "en": "Facebook"
+    },
+    {
+     "c": "ВКонтакте",
+     "a": [
+      "вк",
+      "vk",
+      "контакт",
+      "в контакте",
+      "vkontakte",
+      "vk.com"
+     ],
+     "s": 0.142,
+     "en": "VKontakte"
+    },
+    {
+     "c": "Instagram",
+     "a": [
+      "инстаграм",
+      "инста",
+      "инстаграмм",
+      "insta",
+      "ig"
+     ],
+     "s": 0.089,
+     "en": "Instagram"
+    },
+    {
+     "c": "Twitter",
+     "a": [
+      "твиттер",
+      "x",
+      "икс",
+      "твитер",
+      "x.com"
+     ],
+     "s": 0.0712,
+     "en": "Twitter"
+    },
+    {
+     "c": "TikTok",
+     "a": [
+      "тикток",
+      "тик ток",
+      "tik tok"
+     ],
+     "s": 0.0534,
+     "en": "TikTok"
+    },
+    {
+     "c": "LinkedIn",
+     "a": [
+      "линкедин",
+      "линкдин",
+      "linked in"
+     ],
+     "s": 0.0534,
+     "en": "LinkedIn"
+    },
+    {
+     "c": "Одноклассники",
+     "a": [
+      "ок",
+      "odnoklassniki",
+      "ok.ru",
+      "одноклассники ру",
+      "ok"
+     ],
+     "s": 0.0534,
+     "en": "Odnoklassniki"
+    },
+    {
+     "c": "Reddit",
+     "a": [
+      "реддит"
+     ],
+     "s": 0.0267,
+     "en": "Reddit"
+    },
+    {
+     "c": "MySpace",
+     "a": [
+      "майспейс",
+      "май спейс",
+      "my space"
+     ],
+     "s": 0.0267,
+     "en": "MySpace"
+    },
+    {
+     "c": "YouTube",
+     "a": [
+      "ютуб",
+      "ютьюб",
+      "you tube",
+      "eutube"
+     ],
+     "s": 0.0223,
+     "en": "YouTube"
+    },
+    {
+     "c": "LiveJournal",
+     "a": [
+      "живой журнал",
+      "жж",
+      "лайвджорнал",
+      "lj"
+     ],
+     "s": 0.0178,
+     "en": "LiveJournal"
+    },
+    {
+     "c": "Snapchat",
+     "a": [
+      "снэпчат",
+      "снапчат",
+      "snap"
+     ],
+     "s": 0.0178,
+     "en": "Snapchat"
+    },
+    {
+     "c": "Pinterest",
+     "a": [
+      "пинтерест"
+     ],
+     "s": 0.0178,
+     "en": "Pinterest"
+    },
+    {
+     "c": "Google+",
+     "a": [
+      "гугл плюс",
+      "гугл+",
+      "google plus",
+      "g+"
+     ],
+     "s": 0.0134,
+     "en": "Google+"
+    },
+    {
+     "c": "Tumblr",
+     "a": [
+      "тумблр"
+     ],
+     "s": 0.0089,
+     "en": "Tumblr"
+    },
+    {
+     "c": "Threads",
+     "a": [
+      "тредс"
+     ],
+     "s": 0.0089,
+     "en": "Threads"
+    },
+    {
+     "c": "Orkut",
+     "a": [
+      "оркут"
+     ],
+     "s": 0.0089,
+     "en": "Orkut"
+    },
+    {
+     "c": "Мой Мир",
+     "a": [
+      "мой мир@mail.ru",
+      "moi mir",
+      "my world",
+      "moy mir"
+     ],
+     "s": 0.00712,
+     "en": "Moi Mir"
+    },
+    {
+     "c": "Mastodon",
+     "a": [
+      "мастодон"
+     ],
+     "s": 0.00712,
+     "en": "Mastodon"
+    },
+    {
+     "c": "Bluesky",
+     "a": [
+      "блюскай",
+      "блу скай",
+      "blue sky",
+      "blueskiy",
+      "blueskyy"
+     ],
+     "s": 0.00712,
+     "en": "Bluesky"
+    },
+    {
+     "c": "WeChat",
+     "a": [
+      "вичат",
+      "вичет",
+      "we chat",
+      "weixin"
+     ],
+     "s": 0.00712,
+     "en": "WeChat"
+    },
+    {
+     "c": "Weibo",
+     "a": [
+      "вейбо",
+      "сина вейбо",
+      "sina weibo"
+     ],
+     "s": 0.00534,
+     "en": "Weibo"
+    },
+    {
+     "c": "Flickr",
+     "a": [
+      "фликр"
+     ],
+     "s": 0.00534,
+     "en": "Flickr"
+    },
+    {
+     "c": "Vine",
+     "a": [
+      "вайн"
+     ],
+     "s": 0.00534,
+     "en": "Vine"
+    },
+    {
+     "c": "Friendster",
+     "a": [
+      "френдстер"
+     ],
+     "s": 0.00445,
+     "en": "Friendster"
+    },
+    {
+     "c": "Pikabu",
+     "a": [
+      "пикабу"
+     ],
+     "s": 0.00445,
+     "en": "Pikabu"
+    },
+    {
+     "c": "BeReal",
+     "a": [
+      "бирил",
+      "бириал",
+      "be real"
+     ],
+     "s": 0.00356,
+     "en": "BeReal"
+    },
+    {
+     "c": "Clubhouse",
+     "a": [
+      "клабхаус"
+     ],
+     "s": 0.00356,
+     "en": "Clubhouse"
+    },
+    {
+     "c": "Ask.fm",
+     "a": [
+      "аск фм",
+      "аск"
+     ],
+     "s": 0.00356,
+     "en": "Ask.fm"
+    },
+    {
+     "c": "Truth Social",
+     "a": [
+      "трут сошиал"
+     ],
+     "s": 0.00267,
+     "en": "Truth Social"
+    },
+    {
+     "c": "Фотострана",
+     "a": [
+      "fotostrana"
+     ],
+     "s": 0.00267,
+     "en": "Fotostrana"
+    },
+    {
+     "c": "Badoo",
+     "a": [
+      "баду"
+     ],
+     "s": 0.00267,
+     "en": "Badoo"
+    },
+    {
+     "c": "Bebo",
+     "a": [
+      "бебо"
+     ],
+     "s": 0.00267,
+     "en": "Bebo"
+    },
+    {
+     "c": "Likee",
+     "a": [
+      "лайки видео"
+     ],
+     "s": 0.00178,
+     "en": "Likee"
+    },
+    {
+     "c": "Мой Круг",
+     "a": [
+      "moy krug",
+      "moi krug"
+     ],
+     "s": 0.00178,
+     "en": "Moi Krug"
+    },
+    {
+     "c": "DeviantArt",
+     "a": [
+      "девиантарт",
+      "deviant art"
+     ],
+     "s": 0.00178,
+     "en": "DeviantArt"
+    },
+    {
+     "c": "Hi5",
+     "a": [
+      "хай5",
+      "хай файв",
+      "hi five"
+     ],
+     "s": 0.00178,
+     "en": "hi5"
+    },
+    {
+     "c": "Foursquare",
+     "a": [
+      "форсквер"
+     ],
+     "s": 0.00178,
+     "en": "Foursquare"
+    },
+    {
+     "c": "Xing",
+     "a": [
+      "ксинг"
+     ],
+     "s": 0.00089,
+     "en": "Xing"
+    },
+    {
+     "c": "Behance",
+     "a": [
+      "бихэнс"
+     ],
+     "s": 0.00089,
+     "en": "Behance"
+    },
+    {
+     "c": "Last.fm",
+     "a": [
+      "ластфм",
+      "ласт фм"
+     ],
+     "s": 0.00089,
+     "en": "Last.fm"
+    },
+    {
+     "c": "Douyin",
+     "a": [
+      "доуинь",
+      "дуйинь"
+     ],
+     "s": 0.00089,
+     "en": "Douyin"
+    },
+    {
+     "c": "Лепрозорий",
+     "a": [
+      "leprosorium",
+      "лепра",
+      "lepra",
+      "leprozory",
+      "leprozoriy",
+      "leprozoryy"
+     ],
+     "s": 0.00089,
+     "en": "Leprosorium"
+    },
+    {
+     "c": "Classmates",
+     "a": [
+      "классмейтс",
+      "classmates.com"
+     ],
+     "s": 0.000712,
+     "en": "Classmates.com"
+    },
+    {
+     "c": "Friends Reunited",
+     "a": [
+      "френдс реюнитед"
+     ],
+     "s": 0.000712,
+     "en": "Friends Reunited"
+    },
+    {
+     "c": "Renren",
+     "a": [
+      "жэньжэнь",
+      "ренрен"
+     ],
+     "s": 0.000712,
+     "en": "Renren"
+    },
+    {
+     "c": "Nextdoor",
+     "a": [
+      "некстдор"
+     ],
+     "s": 0.000712,
+     "en": "Nextdoor"
+    },
+    {
+     "c": "Yik Yak",
+     "a": [
+      "йик як",
+      "yikyak",
+      "yik iak"
+     ],
+     "s": 0.000712,
+     "en": "Yik Yak"
+    },
+    {
+     "c": "Qzone",
+     "a": [
+      "кьюзон"
+     ],
+     "s": 0.000534,
+     "en": "Qzone"
+    },
+    {
+     "c": "Cyworld",
+     "a": [
+      "сайворлд"
+     ],
+     "s": 0.000534,
+     "en": "Cyworld"
+    },
+    {
+     "c": "Gab",
+     "a": [
+      "гэб"
+     ],
+     "s": 0.000534,
+     "en": "Gab"
+    },
+    {
+     "c": "Parler",
+     "a": [
+      "парлер"
+     ],
+     "s": 0.000534,
+     "en": "Parler"
+    },
+    {
+     "c": "Ello",
+     "a": [
+      "элло"
+     ],
+     "s": 0.000534,
+     "en": "Ello"
+    },
+    {
+     "c": "Mixi",
+     "a": [
+      "микси"
+     ],
+     "s": 0.000445,
+     "en": "Mixi"
+    },
+    {
+     "c": "Diaspora",
+     "a": [
+      "диаспора"
+     ],
+     "s": 0.000445,
+     "en": "Diaspora"
+    },
+    {
+     "c": "Kuaishou",
+     "a": [
+      "куайшоу"
+     ],
+     "s": 0.000445,
+     "en": "Kuaishou"
+    },
+    {
+     "c": "MeWe",
+     "a": [
+      "ми ви"
+     ],
+     "s": 0.000356,
+     "en": "MeWe"
+    },
+    {
+     "c": "Vero",
+     "a": [
+      "веро"
+     ],
+     "s": 0.000356,
+     "en": "Vero"
+    },
+    {
+     "c": "SixDegrees",
+     "a": [
+      "six degrees",
+      "сикс дегриз",
+      "шесть рукопожатий",
+      "sixdegrees.com"
+     ],
+     "s": 0.00134,
+     "en": "SixDegrees"
+    }
+   ],
+   "reject": [
+    "whatsapp",
+    "viber",
+    "telegram",
+    "skype",
+    "gmail"
+   ],
+   "golden": {
+    "c": "SixDegrees",
+    "why": "в декабре 1999 года её купили за 125 млн долларов, а ровно через год, 30 декабря 2000, закрыли"
+   },
+   "judgeHint": "Засчитывать социальные сети любой страны, действующие и закрытые (Facebook, ВКонтакте, MySpace). Мессенджеры (WhatsApp, Telegram) и почту не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "whatsapp": "это мессенджер, а не социальная сеть",
+    "viber": "это мессенджер, а не социальная сеть",
+    "telegram": "это мессенджер, а не социальная сеть",
+    "skype": "это программа для звонков, а не социальная сеть",
+    "gmail": "это почта, а не социальная сеть"
+   },
+   "en": {
+    "text": "Name a social network",
+    "note": "Any country, alive or shut down",
+    "hint": "Count social networks of any country, alive or shut down (Facebook, VKontakte, MySpace). Messengers (WhatsApp, Telegram) and email do not count. Russian and English names count the same.",
+    "golden": "it was bought for $125 million in December 1999 and shut down a year later, on 30 December 2000",
+    "rejectWhy": {
+     "whatsapp": "it is a messenger, not a social network",
+     "viber": "it is a messenger, not a social network",
+     "telegram": "it is a messenger, not a social network",
+     "skype": "it is a calling program, not a social network",
+     "gmail": "it is an email service, not a social network"
+    }
+   }
+  },
+  {
+   "id": "i1r2",
+   "text": "Назовите тип диаграммы или графика",
+   "note": "Способ нарисовать данные, как круговая диаграмма",
+   "strip": [
+    "диаграмма",
+    "график",
+    "chart",
+    "graph",
+    "plot",
+    "diagram",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Круговая диаграмма",
+     "a": [
+      "pie chart",
+      "pie",
+      "пирог",
+      "пай",
+      "пирожок",
+      "pie graph",
+      "krugovaya diagramma",
+      "krugovaia diagramma"
+     ],
+     "s": 0.2,
+     "en": "Pie chart"
+    },
+    {
+     "c": "Линейный график",
+     "a": [
+      "line chart",
+      "line graph",
+      "линейная диаграмма",
+      "график функции",
+      "line plot",
+      "lineyny grafik",
+      "lineyniy grafik",
+      "lineynyy grafik"
+     ],
+     "s": 0.15,
+     "en": "Line chart"
+    },
+    {
+     "c": "Столбчатая диаграмма",
+     "a": [
+      "bar chart",
+      "барчарт",
+      "столбиковая диаграмма",
+      "столбчатая",
+      "столбики",
+      "bar graph",
+      "column chart",
+      "stolbchataya diagramma",
+      "stolbchataia diagramma"
+     ],
+     "s": 0.14,
+     "en": "Bar chart"
+    },
+    {
+     "c": "Гистограмма",
+     "a": [
+      "histogram",
+      "gistogramma"
+     ],
+     "s": 0.07,
+     "en": "Histogram"
+    },
+    {
+     "c": "Диаграмма рассеяния",
+     "a": [
+      "scatter plot",
+      "scatter",
+      "скаттерплот",
+      "точечная диаграмма",
+      "точечный график",
+      "разброс",
+      "scatterplot",
+      "scatter chart",
+      "diagramma rasseyaniya",
+      "diagramma rasseianiia"
+     ],
+     "s": 0.06,
+     "en": "Scatter plot"
+    },
+    {
+     "c": "Ящик с усами",
+     "a": [
+      "box plot",
+      "boxplot",
+      "боксплот",
+      "коробчатая диаграмма",
+      "диаграмма размаха",
+      "box and whisker",
+      "whisker plot",
+      "yashchik s usami",
+      "iaschik s usami"
+     ],
+     "s": 0.05,
+     "en": "Box plot"
+    },
+    {
+     "c": "Тепловая карта",
+     "a": [
+      "heatmap",
+      "heat map",
+      "хитмап",
+      "teplovaya karta",
+      "teplovaia karta"
+     ],
+     "s": 0.04,
+     "en": "Heatmap"
+    },
+    {
+     "c": "Диаграмма Ганта",
+     "a": [
+      "gantt",
+      "gantt chart",
+      "гант",
+      "гантт",
+      "diagramma ganta"
+     ],
+     "s": 0.025,
+     "en": "Gantt chart"
+    },
+    {
+     "c": "Диаграмма с областями",
+     "a": [
+      "area chart",
+      "график с областями",
+      "area graph",
+      "diagramma s oblastyami",
+      "diagramma s oblastiami"
+     ],
+     "s": 0.02,
+     "en": "Area chart"
+    },
+    {
+     "c": "Кольцевая диаграмма",
+     "a": [
+      "donut chart",
+      "donut",
+      "пончик",
+      "бублик",
+      "doughnut chart",
+      "koltsevaya diagramma",
+      "koltsevaia diagramma"
+     ],
+     "s": 0.012,
+     "en": "Donut chart"
+    },
+    {
+     "c": "Пузырьковая диаграмма",
+     "a": [
+      "bubble chart",
+      "bubble",
+      "пузырьковая",
+      "bubble plot",
+      "puzyrkovaya diagramma",
+      "puzyrkovaia diagramma"
+     ],
+     "s": 0.015,
+     "en": "Bubble chart"
+    },
+    {
+     "c": "Лепестковая диаграмма",
+     "a": [
+      "radar chart",
+      "радар",
+      "паутина",
+      "паучья диаграмма",
+      "spider chart",
+      "паутинная диаграмма",
+      "web chart",
+      "lepestkovaya diagramma",
+      "lepestkovaia diagramma"
+     ],
+     "s": 0.015,
+     "en": "Radar chart"
+    },
+    {
+     "c": "Древовидная карта",
+     "a": [
+      "treemap",
+      "tree map",
+      "drevovidnaya karta",
+      "drevovidnaia karta"
+     ],
+     "s": 0.01,
+     "en": "Treemap"
+    },
+    {
+     "c": "Воронка",
+     "a": [
+      "funnel chart",
+      "funnel",
+      "воронка продаж",
+      "voronka"
+     ],
+     "s": 0.01,
+     "en": "Funnel chart"
+    },
+    {
+     "c": "Диаграмма с накоплением",
+     "a": [
+      "stacked bar",
+      "stacked chart",
+      "stacked bar chart",
+      "накопительная диаграмма",
+      "diagramma s nakopleniyem",
+      "diagramma s nakopleniem"
+     ],
+     "s": 0.01,
+     "en": "Stacked bar chart"
+    },
+    {
+     "c": "Водопад",
+     "a": [
+      "waterfall chart",
+      "waterfall",
+      "каскадная диаграмма",
+      "vodopad"
+     ],
+     "s": 0.008,
+     "en": "Waterfall chart"
+    },
+    {
+     "c": "Диаграмма Санкея",
+     "a": [
+      "sankey",
+      "sankey diagram",
+      "санкей",
+      "санки",
+      "diagramma sankeya",
+      "diagramma sankeia"
+     ],
+     "s": 0.008,
+     "en": "Sankey diagram"
+    },
+    {
+     "c": "Скрипичная диаграмма",
+     "a": [
+      "violin plot",
+      "violin",
+      "виолин",
+      "skripichnaya diagramma",
+      "skripichnaia diagramma"
+     ],
+     "s": 0.008,
+     "en": "Violin plot"
+    },
+    {
+     "c": "Японские свечи",
+     "a": [
+      "candlestick",
+      "candlestick chart",
+      "свечной график",
+      "свечи",
+      "candles",
+      "yaponskiye svechi",
+      "iaponskie svechi"
+     ],
+     "s": 0.008,
+     "en": "Candlestick chart"
+    },
+    {
+     "c": "Диаграмма Парето",
+     "a": [
+      "pareto chart",
+      "парето",
+      "pareto",
+      "diagramma pareto"
+     ],
+     "s": 0.006,
+     "en": "Pareto chart"
+    },
+    {
+     "c": "Облако слов",
+     "a": [
+      "word cloud",
+      "wordcloud",
+      "облако тегов",
+      "tag cloud",
+      "oblako slov"
+     ],
+     "s": 0.006,
+     "en": "Word cloud"
+    },
+    {
+     "c": "Сетевой график",
+     "a": [
+      "network graph",
+      "граф",
+      "network diagram",
+      "node link diagram",
+      "setevoy grafik"
+     ],
+     "s": 0.004,
+     "en": "Network graph"
+    },
+    {
+     "c": "Спидометр",
+     "a": [
+      "gauge",
+      "gauge chart",
+      "индикатор",
+      "шкала",
+      "speedometer",
+      "spidometr"
+     ],
+     "s": 0.004,
+     "en": "Gauge chart"
+    },
+    {
+     "c": "Солнечные лучи",
+     "a": [
+      "sunburst",
+      "sunburst chart",
+      "солнечная диаграмма",
+      "solnechnyye luchi",
+      "solnechnye luchi"
+     ],
+     "s": 0.004,
+     "en": "Sunburst chart"
+    },
+    {
+     "c": "Хордовая диаграмма",
+     "a": [
+      "chord diagram",
+      "chord",
+      "khordovaya diagramma",
+      "hordovaia diagramma"
+     ],
+     "s": 0.002,
+     "en": "Chord diagram"
+    },
+    {
+     "c": "Точечная диаграмма Кливленда",
+     "a": [
+      "dot plot",
+      "dot chart",
+      "кливленд",
+      "cleveland dot plot",
+      "tochechnaya diagramma klivlenda",
+      "tochechnaia diagramma klivlenda"
+     ],
+     "s": 0.003,
+     "en": "Dot plot"
+    },
+    {
+     "c": "Картограмма",
+     "a": [
+      "choropleth",
+      "choropleth map",
+      "хороплет",
+      "kartogramma"
+     ],
+     "s": 0.003,
+     "en": "Choropleth map"
+    },
+    {
+     "c": "Пиктограмма",
+     "a": [
+      "pictogram",
+      "pictograph",
+      "piktogramma"
+     ],
+     "s": 0.002,
+     "en": "Pictogram"
+    },
+    {
+     "c": "Ствол и листья",
+     "a": [
+      "stem and leaf",
+      "stem-and-leaf plot",
+      "ствол листья",
+      "стебель лист",
+      "stemplot",
+      "stvol i listya",
+      "stvol i listia"
+     ],
+     "s": 0.002,
+     "en": "Stem-and-leaf plot"
+    },
+    {
+     "c": "Роза Найтингейл",
+     "a": [
+      "nightingale rose",
+      "polar area",
+      "полярная диаграмма",
+      "роза ветров",
+      "coxcomb",
+      "polar area diagram",
+      "roza naytingeyl"
+     ],
+     "s": 0.001,
+     "en": "Nightingale rose"
+    },
+    {
+     "c": "Параллельные координаты",
+     "a": [
+      "parallel coordinates",
+      "parallelnyye koordinaty",
+      "parallelnye koordinaty",
+      "parallelnyye koordinatiy",
+      "parallelnyye koordinatyy"
+     ],
+     "s": 0.001,
+     "en": "Parallel coordinates"
+    },
+    {
+     "c": "Контрольная карта",
+     "a": [
+      "control chart",
+      "карта шухарта",
+      "карта шьюхарта",
+      "shewhart chart",
+      "kontrolnaya karta",
+      "kontrolnaia karta"
+     ],
+     "s": 0.0008,
+     "en": "Control chart"
+    },
+    {
+     "c": "Леденцовая диаграмма",
+     "a": [
+      "lollipop chart",
+      "lollipop",
+      "ledentsovaya diagramma",
+      "ledentsovaia diagramma"
+     ],
+     "s": 0.0008,
+     "en": "Lollipop chart"
+    },
+    {
+     "c": "Вафельная диаграмма",
+     "a": [
+      "waffle chart",
+      "waffle",
+      "vafelnaya diagramma",
+      "vafelnaia diagramma"
+     ],
+     "s": 0.0008,
+     "en": "Waffle chart"
+    },
+    {
+     "c": "Хексбин",
+     "a": [
+      "hexbin",
+      "hexbin plot",
+      "шестиугольная диаграмма",
+      "kheksbin",
+      "heksbin"
+     ],
+     "s": 0.0008,
+     "en": "Hexbin plot"
+    },
+    {
+     "c": "Контурный график",
+     "a": [
+      "contour plot",
+      "contour",
+      "изолинии",
+      "konturny grafik",
+      "konturniy grafik",
+      "konturnyy grafik"
+     ],
+     "s": 0.0008,
+     "en": "Contour plot"
+    },
+    {
+     "c": "Буллет-график",
+     "a": [
+      "bullet chart",
+      "bullet graph",
+      "bullet-grafik"
+     ],
+     "s": 0.0008,
+     "en": "Bullet chart"
+    },
+    {
+     "c": "Слоуп-чарт",
+     "a": [
+      "slope chart",
+      "slopegraph",
+      "sloup-chart"
+     ],
+     "s": 0.0008,
+     "en": "Slope chart"
+    },
+    {
+     "c": "Ridgeline",
+     "a": [
+      "ridgeline plot",
+      "joyplot",
+      "джойплот",
+      "хребтовая диаграмма"
+     ],
+     "s": 0.0008,
+     "en": "Ridgeline plot"
+    },
+    {
+     "c": "Диаграмма Мариммеко",
+     "a": [
+      "marimekko",
+      "mekko chart",
+      "мекко",
+      "marimekko chart",
+      "diagramma marimmeko"
+     ],
+     "s": 0.0005,
+     "en": "Marimekko chart"
+    },
+    {
+     "c": "Потоковый график",
+     "a": [
+      "streamgraph",
+      "stream graph",
+      "potokovy grafik",
+      "potokoviy grafik",
+      "potokovyy grafik"
+     ],
+     "s": 0.0006,
+     "en": "Streamgraph"
+    },
+    {
+     "c": "Point and figure",
+     "a": [
+      "крестики-нолики график",
+      "p&f",
+      "point and figure chart"
+     ],
+     "s": 0.0004,
+     "en": "Point and figure chart"
+    },
+    {
+     "c": "Renko",
+     "a": [
+      "ренко",
+      "renko chart"
+     ],
+     "s": 0.0003,
+     "en": "Renko chart"
+    },
+    {
+     "c": "Kagi",
+     "a": [
+      "каги",
+      "kagi chart"
+     ],
+     "s": 0.0003,
+     "en": "Kagi chart"
+    },
+    {
+     "c": "Лица Чернова",
+     "a": [
+      "chernoff faces",
+      "chernoff face",
+      "litsa chernova"
+     ],
+     "s": 0.0008,
+     "en": "Chernoff faces"
+    }
+   ],
+   "reject": [
+    "диаграмма венна",
+    "блок-схема",
+    "диаграмма",
+    "график",
+    "excel",
+    "venn diagram",
+    "flowchart",
+    "chart",
+    "graph"
+   ],
+   "golden": {
+    "c": "Лица Чернова",
+    "why": "их придумал в 1973 году Герман Чернов: каждая черта лица кодирует отдельную переменную, ведь люди легко замечают малейшие изменения лица"
+   },
+   "judgeHint": "Засчитывать конкретные типы диаграмм и графиков, то есть способы нарисовать данные (круговая, ящик с усами, санкей). Диаграммы без данных (Венна, блок-схема) и слова «диаграмма» или «график» без уточнения не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "диаграмма венна": "это схема отношений множеств, а не способ нарисовать данные",
+    "блок-схема": "это схема алгоритма, а не способ нарисовать данные",
+    "диаграмма": "нужен конкретный тип",
+    "график": "нужен конкретный тип",
+    "excel": "это программа, а не тип диаграммы"
+   },
+   "en": {
+    "text": "Name a type of chart or graph",
+    "note": "A way to draw data, like a pie chart",
+    "hint": "Count specific types of charts and graphs, ways to draw data (pie, box plot, Sankey). Diagrams that do not draw data (Venn, flowchart) and the bare words \"chart\" or \"graph\" do not count. Russian and English names count the same.",
+    "golden": "Herman Chernoff invented them in 1973: each facial feature encodes a variable, since people readily notice small changes in a face",
+    "rejectWhy": {
+     "venn diagram": "it shows relations between sets, it does not draw data",
+     "flowchart": "it shows an algorithm, it does not draw data",
+     "chart": "name a specific type",
+     "graph": "name a specific type",
+     "excel": "it is a program, not a type of chart"
+    }
+   }
+  },
+  {
+   "id": "i1r3",
+   "text": "Назовите команду git",
+   "note": "Слово после git, как в git commit",
+   "strip": [
+    "git",
+    "гит",
+    "команда",
+    "command"
+   ],
+   "answers": [
+    {
+     "c": "git commit",
+     "a": [
+      "commit",
+      "коммит",
+      "git commit -m"
+     ],
+     "s": 0.18,
+     "en": "git commit"
+    },
+    {
+     "c": "git push",
+     "a": [
+      "push",
+      "пуш",
+      "push origin"
+     ],
+     "s": 0.119,
+     "en": "git push"
+    },
+    {
+     "c": "git clone",
+     "a": [
+      "clone",
+      "клон",
+      "клонировать"
+     ],
+     "s": 0.0893,
+     "en": "git clone"
+    },
+    {
+     "c": "git pull",
+     "a": [
+      "pull",
+      "пулл",
+      "пул"
+     ],
+     "s": 0.0745,
+     "en": "git pull"
+    },
+    {
+     "c": "git add",
+     "a": [
+      "add"
+     ],
+     "s": 0.0745,
+     "en": "git add"
+    },
+    {
+     "c": "git status",
+     "a": [
+      "status",
+      "статус"
+     ],
+     "s": 0.0596,
+     "en": "git status"
+    },
+    {
+     "c": "git checkout",
+     "a": [
+      "checkout",
+      "чекаут"
+     ],
+     "s": 0.0447,
+     "en": "git checkout"
+    },
+    {
+     "c": "git merge",
+     "a": [
+      "merge",
+      "мердж"
+     ],
+     "s": 0.0372,
+     "en": "git merge"
+    },
+    {
+     "c": "git branch",
+     "a": [
+      "branch",
+      "бранч"
+     ],
+     "s": 0.0298,
+     "en": "git branch"
+    },
+    {
+     "c": "git init",
+     "a": [
+      "init",
+      "инит"
+     ],
+     "s": 0.0298,
+     "en": "git init"
+    },
+    {
+     "c": "git log",
+     "a": [
+      "log",
+      "лог"
+     ],
+     "s": 0.0223,
+     "en": "git log"
+    },
+    {
+     "c": "git diff",
+     "a": [
+      "diff",
+      "дифф"
+     ],
+     "s": 0.0223,
+     "en": "git diff"
+    },
+    {
+     "c": "git rebase",
+     "a": [
+      "rebase",
+      "ребейз",
+      "ребэйз"
+     ],
+     "s": 0.0223,
+     "en": "git rebase"
+    },
+    {
+     "c": "git reset",
+     "a": [
+      "reset",
+      "ресет"
+     ],
+     "s": 0.0223,
+     "en": "git reset"
+    },
+    {
+     "c": "git stash",
+     "a": [
+      "stash",
+      "стэш",
+      "стеш",
+      "stash pop"
+     ],
+     "s": 0.0149,
+     "en": "git stash"
+    },
+    {
+     "c": "git fetch",
+     "a": [
+      "fetch",
+      "фетч"
+     ],
+     "s": 0.0149,
+     "en": "git fetch"
+    },
+    {
+     "c": "git cherry-pick",
+     "a": [
+      "cherry-pick",
+      "черри пик",
+      "черрипик",
+      "cherrypick",
+      "git cherriy-pick",
+      "git cherryy-pick"
+     ],
+     "s": 0.0112,
+     "en": "git cherry-pick"
+    },
+    {
+     "c": "git revert",
+     "a": [
+      "revert",
+      "реверт"
+     ],
+     "s": 0.00745,
+     "en": "git revert"
+    },
+    {
+     "c": "git tag",
+     "a": [
+      "tag",
+      "тэг",
+      "тег"
+     ],
+     "s": 0.00596,
+     "en": "git tag"
+    },
+    {
+     "c": "git remote",
+     "a": [
+      "remote",
+      "ремоут"
+     ],
+     "s": 0.00596,
+     "en": "git remote"
+    },
+    {
+     "c": "git blame",
+     "a": [
+      "blame",
+      "бэйм",
+      "блейм"
+     ],
+     "s": 0.00447,
+     "en": "git blame"
+    },
+    {
+     "c": "git bisect",
+     "a": [
+      "bisect",
+      "бисект"
+     ],
+     "s": 0.00447,
+     "en": "git bisect"
+    },
+    {
+     "c": "git switch",
+     "a": [
+      "switch",
+      "свитч"
+     ],
+     "s": 0.00447,
+     "en": "git switch"
+    },
+    {
+     "c": "git restore",
+     "a": [
+      "restore",
+      "рестор"
+     ],
+     "s": 0.00298,
+     "en": "git restore"
+    },
+    {
+     "c": "git show",
+     "a": [
+      "show",
+      "шоу"
+     ],
+     "s": 0.00298,
+     "en": "git show"
+    },
+    {
+     "c": "git config",
+     "a": [
+      "config",
+      "конфиг"
+     ],
+     "s": 0.00298,
+     "en": "git config"
+    },
+    {
+     "c": "git reflog",
+     "a": [
+      "reflog",
+      "рефлог"
+     ],
+     "s": 0.00298,
+     "en": "git reflog"
+    },
+    {
+     "c": "git rm",
+     "a": [
+      "rm"
+     ],
+     "s": 0.00223,
+     "en": "git rm"
+    },
+    {
+     "c": "git submodule",
+     "a": [
+      "submodule",
+      "сабмодуль"
+     ],
+     "s": 0.00223,
+     "en": "git submodule"
+    },
+    {
+     "c": "git help",
+     "a": [
+      "help",
+      "хелп"
+     ],
+     "s": 0.00223,
+     "en": "git help"
+    },
+    {
+     "c": "git clean",
+     "a": [
+      "clean",
+      "клин"
+     ],
+     "s": 0.00149,
+     "en": "git clean"
+    },
+    {
+     "c": "git worktree",
+     "a": [
+      "worktree",
+      "ворктри"
+     ],
+     "s": 0.00149,
+     "en": "git worktree"
+    },
+    {
+     "c": "git mv",
+     "a": [
+      "mv"
+     ],
+     "s": 0.000745,
+     "en": "git mv"
+    },
+    {
+     "c": "git gc",
+     "a": [
+      "gc",
+      "сборка мусора",
+      "garbage collection"
+     ],
+     "s": 0.000745,
+     "en": "git gc"
+    },
+    {
+     "c": "git apply",
+     "a": [
+      "apply",
+      "git appliy",
+      "git applyy"
+     ],
+     "s": 0.000745,
+     "en": "git apply"
+    },
+    {
+     "c": "git fsck",
+     "a": [
+      "fsck",
+      "фсек"
+     ],
+     "s": 0.000596,
+     "en": "git fsck"
+    },
+    {
+     "c": "git grep",
+     "a": [
+      "grep"
+     ],
+     "s": 0.000596,
+     "en": "git grep"
+    },
+    {
+     "c": "git filter-branch",
+     "a": [
+      "filter-branch"
+     ],
+     "s": 0.000447,
+     "en": "git filter-branch"
+    },
+    {
+     "c": "git format-patch",
+     "a": [
+      "format-patch"
+     ],
+     "s": 0.000447,
+     "en": "git format-patch"
+    },
+    {
+     "c": "git archive",
+     "a": [
+      "archive"
+     ],
+     "s": 0.000447,
+     "en": "git archive"
+    },
+    {
+     "c": "git shortlog",
+     "a": [
+      "shortlog"
+     ],
+     "s": 0.000447,
+     "en": "git shortlog"
+    },
+    {
+     "c": "git describe",
+     "a": [
+      "describe"
+     ],
+     "s": 0.000372,
+     "en": "git describe"
+    },
+    {
+     "c": "git bundle",
+     "a": [
+      "bundle"
+     ],
+     "s": 0.000223,
+     "en": "git bundle"
+    },
+    {
+     "c": "git notes",
+     "a": [
+      "notes"
+     ],
+     "s": 0.000223,
+     "en": "git notes"
+    },
+    {
+     "c": "git whatchanged",
+     "a": [
+      "whatchanged"
+     ],
+     "s": 0.000223,
+     "en": "git whatchanged"
+    },
+    {
+     "c": "git range-diff",
+     "a": [
+      "range-diff"
+     ],
+     "s": 0.000149,
+     "en": "git range-diff"
+    },
+    {
+     "c": "git request-pull",
+     "a": [
+      "request-pull"
+     ],
+     "s": 0.000149,
+     "en": "git request-pull"
+    },
+    {
+     "c": "git instaweb",
+     "a": [
+      "instaweb"
+     ],
+     "s": 0.000372,
+     "en": "git instaweb"
+    }
+   ],
+   "reject": [
+    "git flow",
+    "pull request",
+    "merge request",
+    "gitignore",
+    "github"
+   ],
+   "golden": {
+    "c": "git instaweb",
+    "why": "одна команда поднимает gitweb и веб-сервер, чтобы смотреть локальный репозиторий в браузере"
+   },
+   "judgeHint": "Засчитывать подкоманды git: слово после git, с префиксом git или без (commit, git rebase). Опции вроде --amend сами по себе, сервисы (GitHub) и соглашения (Git Flow) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "git flow": "это набор соглашений о ветках, а не команда git",
+    "pull request": "это функция GitHub, а не команда git",
+    "merge request": "это функция GitLab, а не команда git",
+    "gitignore": "это файл, а не команда",
+    "github": "это сервис, а не команда git"
+   },
+   "en": {
+    "text": "Name a git command",
+    "note": "The word after git, like git commit",
+    "hint": "Count git subcommands: the word after git, with or without the git prefix (commit, git rebase). Options such as --amend alone, services (GitHub) and conventions (Git Flow) do not count. Russian and English names count the same.",
+    "golden": "one command sets up gitweb and a web server so you can browse the local repository in a browser",
+    "rejectWhy": {
+     "git flow": "it is a branching convention, not a git command",
+     "pull request": "it is a GitHub feature, not a git command",
+     "merge request": "it is a GitLab feature, not a git command",
+     "gitignore": "it is a file, not a command",
+     "github": "it is a service, not a git command"
+    }
+   }
+  },
+  {
+   "id": "i1r4",
+   "text": "Назовите игру, в которой компьютер обыгрывал лучших игроков-людей",
+   "note": "Настольную, карточную, видеоигру или телевикторину",
+   "strip": [
+    "игра",
+    "game",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Шахматы",
+     "a": [
+      "chess",
+      "deep blue",
+      "дип блю",
+      "shakhmaty",
+      "shahmaty",
+      "shakhmatiy",
+      "shakhmatyy"
+     ],
+     "s": 0.26,
+     "en": "Chess"
+    },
+    {
+     "c": "Го",
+     "a": [
+      "go",
+      "weiqi",
+      "alphago",
+      "алфаго",
+      "альфа го",
+      "игра го",
+      "baduk"
+     ],
+     "s": 0.22,
+     "en": "Go"
+    },
+    {
+     "c": "Jeopardy!",
+     "a": [
+      "своя игра",
+      "джеопарди",
+      "свояк",
+      "watson",
+      "ватсон",
+      "jeopardiy!",
+      "jeopardyy!"
+     ],
+     "s": 0.04,
+     "en": "Jeopardy!"
+    },
+    {
+     "c": "Dota 2",
+     "a": [
+      "дота",
+      "дота 2",
+      "dota",
+      "openai five"
+     ],
+     "s": 0.04,
+     "en": "Dota 2"
+    },
+    {
+     "c": "Покер",
+     "a": [
+      "poker",
+      "холдем",
+      "техасский холдем",
+      "texas holdem",
+      "libratus",
+      "pluribus"
+     ],
+     "s": 0.04,
+     "en": "Poker"
+    },
+    {
+     "c": "StarCraft II",
+     "a": [
+      "старкрафт",
+      "старкрафт 2",
+      "starcraft",
+      "starcraft 2",
+      "alphastar"
+     ],
+     "s": 0.03,
+     "en": "StarCraft II"
+    },
+    {
+     "c": "Шашки",
+     "a": [
+      "checkers",
+      "draughts",
+      "chinook",
+      "чинук",
+      "shashki"
+     ],
+     "s": 0.03,
+     "en": "Checkers"
+    },
+    {
+     "c": "Сёги",
+     "a": [
+      "shogi",
+      "японские шахматы",
+      "japanese chess",
+      "syogi",
+      "segi"
+     ],
+     "s": 0.008,
+     "en": "Shogi"
+    },
+    {
+     "c": "Нарды",
+     "a": [
+      "backgammon",
+      "бэкгаммон",
+      "nardy",
+      "nardiy",
+      "nardyy"
+     ],
+     "s": 0.006,
+     "en": "Backgammon"
+    },
+    {
+     "c": "Реверси",
+     "a": [
+      "othello",
+      "отелло",
+      "reversi"
+     ],
+     "s": 0.006,
+     "en": "Othello"
+    },
+    {
+     "c": "Четыре в ряд",
+     "a": [
+      "connect four",
+      "connect 4",
+      "4 в ряд",
+      "chetyre v ryad",
+      "chetyre v riad"
+     ],
+     "s": 0.003,
+     "en": "Connect Four"
+    },
+    {
+     "c": "Gran Turismo",
+     "a": [
+      "гран туризмо",
+      "gt sophy"
+     ],
+     "s": 0.0015,
+     "en": "Gran Turismo"
+    },
+    {
+     "c": "Arimaa",
+     "a": [
+      "аримаа"
+     ],
+     "s": 0.0008,
+     "en": "Arimaa"
+    }
+   ],
+   "reject": [
+    "тест тьюринга",
+    "turing test",
+    "chatgpt"
+   ],
+   "golden": {
+    "c": "Arimaa",
+    "why": "её придумал Омар Сайед в 1997-2002 годах специально, чтобы компьютеру было трудно, а человеку легко; в 2015 году вызов Arimaa Challenge выиграла программа Sharp"
+   },
+   "judgeHint": "Засчитывать игры, в которых компьютерная программа выиграла у сильнейших игроков-людей или чемпионов мира, в том числе телевикторины (Jeopardy!). Игры без такой победы и тесты (тест Тьюринга) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "тест тьюринга": "это проверка, а не игра",
+    "turing test": "это проверка, а не игра",
+    "chatgpt": "это программа, а не игра"
+   },
+   "en": {
+    "text": "Name a game in which a computer has beaten the best human players",
+    "note": "Board, card, video game or quiz show",
+    "hint": "Count games in which a computer program beat the best human players or world champions, including quiz shows (Jeopardy!). Games without such a win and tests (the Turing test) do not count. Russian and English names count the same.",
+    "golden": "Omar Syed invented it between 1997 and 2002 to be hard for computers and easy for humans; in 2015 the program Sharp won the Arimaa Challenge",
+    "rejectWhy": {
+     "turing test": "it is a test, not a game",
+     "chatgpt": "it is a program, not a game"
+    }
+   }
+  },
+  {
+   "id": "i1r5",
+   "text": "Назовите компьютерный вирус или другую вредоносную программу",
+   "note": "Конкретную, с именем, а не тип вроде трояна",
+   "strip": [
+    "вирус",
+    "червь",
+    "троян",
+    "virus",
+    "worm",
+    "trojan",
+    "malware",
+    "ransomware",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "ILOVEYOU",
+     "a": [
+      "i love you",
+      "лавбаг",
+      "love bug",
+      "lovebug",
+      "я тебя люблю",
+      "iloveeu"
+     ],
+     "s": 0.18,
+     "en": "ILOVEYOU"
+    },
+    {
+     "c": "WannaCry",
+     "a": [
+      "ванакрай",
+      "ванна край",
+      "вонакрай",
+      "wanna cry",
+      "wcry",
+      "wannacrypt",
+      "wannacriy",
+      "wannacryy"
+     ],
+     "s": 0.12,
+     "en": "WannaCry"
+    },
+    {
+     "c": "Stuxnet",
+     "a": [
+      "стакснет",
+      "стукснет",
+      "стуксент"
+     ],
+     "s": 0.08,
+     "en": "Stuxnet"
+    },
+    {
+     "c": "NotPetya",
+     "a": [
+      "не петя",
+      "петя",
+      "petya",
+      "nopetya",
+      "not petya",
+      "notpetia"
+     ],
+     "s": 0.05,
+     "en": "NotPetya"
+    },
+    {
+     "c": "Melissa",
+     "a": [
+      "мелисса"
+     ],
+     "s": 0.035,
+     "en": "Melissa"
+    },
+    {
+     "c": "Mydoom",
+     "a": [
+      "майдум",
+      "мидум",
+      "my doom"
+     ],
+     "s": 0.03,
+     "en": "Mydoom"
+    },
+    {
+     "c": "Червь Морриса",
+     "a": [
+      "morris worm",
+      "моррис",
+      "morris",
+      "cherv morrisa"
+     ],
+     "s": 0.03,
+     "en": "Morris worm"
+    },
+    {
+     "c": "Conficker",
+     "a": [
+      "конфикер",
+      "downadup"
+     ],
+     "s": 0.03,
+     "en": "Conficker"
+    },
+    {
+     "c": "Sasser",
+     "a": [
+      "сассер"
+     ],
+     "s": 0.02,
+     "en": "Sasser"
+    },
+    {
+     "c": "CryptoLocker",
+     "a": [
+      "криптолокер",
+      "crypto locker"
+     ],
+     "s": 0.02,
+     "en": "CryptoLocker"
+    },
+    {
+     "c": "Mirai",
+     "a": [
+      "мирай"
+     ],
+     "s": 0.02,
+     "en": "Mirai"
+    },
+    {
+     "c": "Zeus",
+     "a": [
+      "зевс",
+      "zbot"
+     ],
+     "s": 0.02,
+     "en": "Zeus"
+    },
+    {
+     "c": "Emotet",
+     "a": [
+      "эмотет"
+     ],
+     "s": 0.02,
+     "en": "Emotet"
+    },
+    {
+     "c": "Pegasus",
+     "a": [
+      "пегас",
+      "пегасус",
+      "nso pegasus"
+     ],
+     "s": 0.02,
+     "en": "Pegasus"
+    },
+    {
+     "c": "CIH",
+     "a": [
+      "чернобыль",
+      "chernobyl",
+      "чернобыльский вирус"
+     ],
+     "s": 0.02,
+     "en": "CIH"
+    },
+    {
+     "c": "Creeper",
+     "a": [
+      "криппер",
+      "крипер"
+     ],
+     "s": 0.015,
+     "en": "Creeper"
+    },
+    {
+     "c": "Code Red",
+     "a": [
+      "код ред",
+      "красный код",
+      "codered"
+     ],
+     "s": 0.015,
+     "en": "Code Red"
+    },
+    {
+     "c": "Blaster",
+     "a": [
+      "блэстер",
+      "бластер",
+      "msblast",
+      "lovesan"
+     ],
+     "s": 0.015,
+     "en": "Blaster"
+    },
+    {
+     "c": "SQL Slammer",
+     "a": [
+      "slammer",
+      "слэммер",
+      "слеммер",
+      "sql слэммер"
+     ],
+     "s": 0.012,
+     "en": "SQL Slammer"
+    },
+    {
+     "c": "Brain",
+     "a": [
+      "брейн",
+      "брэйн",
+      "brain virus"
+     ],
+     "s": 0.008,
+     "en": "Brain"
+    },
+    {
+     "c": "Nimda",
+     "a": [
+      "нимда"
+     ],
+     "s": 0.008,
+     "en": "Nimda"
+    },
+    {
+     "c": "LockBit",
+     "a": [
+      "локбит",
+      "lock bit"
+     ],
+     "s": 0.008,
+     "en": "LockBit"
+    },
+    {
+     "c": "Flame",
+     "a": [
+      "флейм",
+      "фламе",
+      "flamer"
+     ],
+     "s": 0.006,
+     "en": "Flame"
+    },
+    {
+     "c": "Locky",
+     "a": [
+      "локи",
+      "lockiy",
+      "lockyy"
+     ],
+     "s": 0.006,
+     "en": "Locky"
+    },
+    {
+     "c": "Michelangelo",
+     "a": [
+      "микеланджело"
+     ],
+     "s": 0.005,
+     "en": "Michelangelo"
+    },
+    {
+     "c": "Anna Kournikova",
+     "a": [
+      "анна курникова",
+      "курникова",
+      "kournikova"
+     ],
+     "s": 0.005,
+     "en": "Anna Kournikova"
+    },
+    {
+     "c": "REvil",
+     "a": [
+      "ревил",
+      "sodinokibi",
+      "содинокиби"
+     ],
+     "s": 0.005,
+     "en": "REvil"
+    },
+    {
+     "c": "Bad Rabbit",
+     "a": [
+      "бэд рэббит",
+      "плохой кролик"
+     ],
+     "s": 0.004,
+     "en": "Bad Rabbit"
+    },
+    {
+     "c": "Duqu",
+     "a": [
+      "дуку"
+     ],
+     "s": 0.004,
+     "en": "Duqu"
+    },
+    {
+     "c": "Sobig",
+     "a": [
+      "собиг"
+     ],
+     "s": 0.004,
+     "en": "Sobig"
+    },
+    {
+     "c": "Back Orifice",
+     "a": [
+      "бэк орифис",
+      "bo"
+     ],
+     "s": 0.004,
+     "en": "Back Orifice"
+    },
+    {
+     "c": "Storm Worm",
+     "a": [
+      "шторм",
+      "storm",
+      "червь шторм"
+     ],
+     "s": 0.004,
+     "en": "Storm Worm"
+    },
+    {
+     "c": "Shamoon",
+     "a": [
+      "шамун"
+     ],
+     "s": 0.004,
+     "en": "Shamoon"
+    },
+    {
+     "c": "Ryuk",
+     "a": [
+      "рюк",
+      "riuk"
+     ],
+     "s": 0.004,
+     "en": "Ryuk"
+    },
+    {
+     "c": "TrickBot",
+     "a": [
+      "трикбот",
+      "trick bot"
+     ],
+     "s": 0.004,
+     "en": "TrickBot"
+    },
+    {
+     "c": "DarkSide",
+     "a": [
+      "дарксайд",
+      "dark side"
+     ],
+     "s": 0.004,
+     "en": "DarkSide"
+    },
+    {
+     "c": "SubSeven",
+     "a": [
+      "сабсэвен",
+      "sub7",
+      "sub 7",
+      "sub seven"
+     ],
+     "s": 0.003,
+     "en": "SubSeven"
+    },
+    {
+     "c": "Klez",
+     "a": [
+      "клез"
+     ],
+     "s": 0.003,
+     "en": "Klez"
+    },
+    {
+     "c": "Bagle",
+     "a": [
+      "бэйгл",
+      "beagle"
+     ],
+     "s": 0.003,
+     "en": "Bagle"
+    },
+    {
+     "c": "Netsky",
+     "a": [
+      "нетскай",
+      "netskiy",
+      "netskyy"
+     ],
+     "s": 0.003,
+     "en": "Netsky"
+    },
+    {
+     "c": "Koobface",
+     "a": [
+      "кубфейс"
+     ],
+     "s": 0.003,
+     "en": "Koobface"
+    },
+    {
+     "c": "BlackEnergy",
+     "a": [
+      "блэкэнерджи",
+      "black energy",
+      "blackenergiy",
+      "blackenergyy"
+     ],
+     "s": 0.003,
+     "en": "BlackEnergy"
+    },
+    {
+     "c": "GandCrab",
+     "a": [
+      "гэндкраб",
+      "gand crab"
+     ],
+     "s": 0.003,
+     "en": "GandCrab"
+    },
+    {
+     "c": "Conti",
+     "a": [
+      "конти"
+     ],
+     "s": 0.003,
+     "en": "Conti"
+    },
+    {
+     "c": "Dridex",
+     "a": [
+      "дридекс"
+     ],
+     "s": 0.003,
+     "en": "Dridex"
+    },
+    {
+     "c": "Jerusalem",
+     "a": [
+      "иерусалим"
+     ],
+     "s": 0.003,
+     "en": "Jerusalem"
+    },
+    {
+     "c": "NetBus",
+     "a": [
+      "нетбас",
+      "net bus"
+     ],
+     "s": 0.002,
+     "en": "NetBus"
+    },
+    {
+     "c": "Regin",
+     "a": [
+      "регин"
+     ],
+     "s": 0.002,
+     "en": "Regin"
+    },
+    {
+     "c": "Industroyer",
+     "a": [
+      "индустроер",
+      "crashoverride",
+      "industroer"
+     ],
+     "s": 0.002,
+     "en": "Industroyer"
+    },
+    {
+     "c": "Cabir",
+     "a": [
+      "кабир"
+     ],
+     "s": 0.002,
+     "en": "Cabir"
+    },
+    {
+     "c": "Cerber",
+     "a": [
+      "цербер"
+     ],
+     "s": 0.002,
+     "en": "Cerber"
+    },
+    {
+     "c": "Maze",
+     "a": [
+      "мейз"
+     ],
+     "s": 0.002,
+     "en": "Maze"
+    },
+    {
+     "c": "Qakbot",
+     "a": [
+      "куакбот",
+      "qbot"
+     ],
+     "s": 0.002,
+     "en": "Qakbot"
+    },
+    {
+     "c": "Stoned",
+     "a": [
+      "стоунд"
+     ],
+     "s": 0.002,
+     "en": "Stoned"
+    },
+    {
+     "c": "Gh0st RAT",
+     "a": [
+      "ghost rat",
+      "гост рат",
+      "gh0st"
+     ],
+     "s": 0.0015,
+     "en": "Gh0st RAT"
+    },
+    {
+     "c": "Poison Ivy",
+     "a": [
+      "ядовитый плющ",
+      "poison iviy",
+      "poison ivyy"
+     ],
+     "s": 0.0015,
+     "en": "Poison Ivy"
+    },
+    {
+     "c": "Carbanak",
+     "a": [
+      "карбанак"
+     ],
+     "s": 0.001,
+     "en": "Carbanak"
+    },
+    {
+     "c": "Clop",
+     "a": [
+      "клоп",
+      "cl0p"
+     ],
+     "s": 0.001,
+     "en": "Clop"
+    },
+    {
+     "c": "Black Basta",
+     "a": [
+      "блэк баста"
+     ],
+     "s": 0.001,
+     "en": "Black Basta"
+    },
+    {
+     "c": "BlackCat",
+     "a": [
+      "блэккэт",
+      "alphv"
+     ],
+     "s": 0.001,
+     "en": "BlackCat"
+    },
+    {
+     "c": "ZeroAccess",
+     "a": [
+      "зероаксесс"
+     ],
+     "s": 0.001,
+     "en": "ZeroAccess"
+    },
+    {
+     "c": "Sality",
+     "a": [
+      "салити",
+      "salitiy",
+      "salityy"
+     ],
+     "s": 0.001,
+     "en": "Sality"
+    },
+    {
+     "c": "FinFisher",
+     "a": [
+      "финфишер",
+      "finspy"
+     ],
+     "s": 0.001,
+     "en": "FinFisher"
+    },
+    {
+     "c": "Cascade",
+     "a": [
+      "каскад"
+     ],
+     "s": 0.001,
+     "en": "Cascade"
+    },
+    {
+     "c": "Happy99",
+     "a": [
+      "хэппи99"
+     ],
+     "s": 0.001,
+     "en": "Happy99"
+    },
+    {
+     "c": "SpyEye",
+     "a": [
+      "спайай",
+      "spy eye",
+      "spee"
+     ],
+     "s": 0.001,
+     "en": "SpyEye"
+    },
+    {
+     "c": "Triton",
+     "a": [
+      "тритон",
+      "trisis"
+     ],
+     "s": 0.0008,
+     "en": "Triton"
+    },
+    {
+     "c": "Agent.BTZ",
+     "a": [
+      "agent btz"
+     ],
+     "s": 0.0008,
+     "en": "Agent.BTZ"
+    },
+    {
+     "c": "Necurs",
+     "a": [
+      "некурс"
+     ],
+     "s": 0.0008,
+     "en": "Necurs"
+    },
+    {
+     "c": "Triada",
+     "a": [
+      "триада"
+     ],
+     "s": 0.0005,
+     "en": "Triada"
+    },
+    {
+     "c": "Raspberry Robin",
+     "a": [
+      "распберри робин",
+      "raspberriy robin",
+      "raspberryy robin"
+     ],
+     "s": 0.0004,
+     "en": "Raspberry Robin"
+    },
+    {
+     "c": "Elk Cloner",
+     "a": [
+      "элк клонер"
+     ],
+     "s": 0.001,
+     "en": "Elk Cloner"
+    }
+   ],
+   "reject": [
+    "троян",
+    "вирус",
+    "червь",
+    "антивирус",
+    "heartbleed",
+    "metasploit",
+    "trojan",
+    "virus",
+    "worm",
+    "antivirus"
+   ],
+   "golden": {
+    "c": "Elk Cloner",
+    "why": "его написал в 1982 году 15-летний школьник Рич Скрента для Apple II: он расходился по дискетам и на каждый 50-й запуск показывал стихотворение «The Program with a Personality»"
+   },
+   "judgeHint": "Засчитывать конкретные вредоносные программы с именем (ILOVEYOU, Stuxnet, Pegasus), в том числе шпионские и вымогатели. Типы (троян, вирус, червь), уязвимости и антивирусы не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "троян": "это тип вредоносной программы, а не конкретная",
+    "вирус": "это тип вредоносной программы, а не конкретная",
+    "червь": "это тип вредоносной программы, а не конкретная",
+    "антивирус": "это защита, а не вредоносная программа",
+    "heartbleed": "это уязвимость, а не программа-вредитель",
+    "metasploit": "это инструмент для проверки защиты, а не вредоносная программа"
+   },
+   "en": {
+    "text": "Name a computer virus or other malware",
+    "note": "A specific named one, not a type like trojan",
+    "hint": "Count specific named malware (ILOVEYOU, Stuxnet, Pegasus), including spyware and ransomware. Types (trojan, virus, worm), vulnerabilities and antivirus programs do not count. Russian and English names count the same.",
+    "golden": "15-year-old Rich Skrenta wrote it around 1982 for the Apple II: it spread on floppy disks and showed a poem, \"The Program with a Personality\", every 50th run",
+    "rejectWhy": {
+     "trojan": "it is a type of malware, not a specific one",
+     "virus": "it is a type of malware, not a specific one",
+     "worm": "it is a type of malware, not a specific one",
+     "antivirus": "it is protection, not malware",
+     "heartbleed": "it is a vulnerability, not a malicious program",
+     "metasploit": "it is a security testing tool, not malware"
+    }
+   }
+  },
+  {
+   "id": "i1r6",
+   "text": "Назовите должность в IT",
+   "note": "Настоящую должность, которая бывает в LinkedIn или на hh.ru",
+   "strip": [
+    "должность",
+    "специалист",
+    "job",
+    "title",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Разработчик",
+     "a": [
+      "программист",
+      "developer",
+      "software engineer",
+      "software developer",
+      "разработчик по",
+      "программер",
+      "инженер программист",
+      "dev",
+      "swe",
+      "programmer",
+      "razrabotchik"
+     ],
+     "s": 0.2,
+     "en": "Software engineer"
+    },
+    {
+     "c": "Системный администратор",
+     "a": [
+      "сисадмин",
+      "sysadmin",
+      "system administrator",
+      "администратор",
+      "сис админ",
+      "it администратор",
+      "sys admin",
+      "it administrator",
+      "sistemny administrator",
+      "sistemniy administrator",
+      "sistemnyy administrator"
+     ],
+     "s": 0.0384,
+     "en": "System administrator"
+    },
+    {
+     "c": "Тестировщик",
+     "a": [
+      "qa",
+      "qa engineer",
+      "тестер",
+      "инженер по тестированию",
+      "qa инженер",
+      "tester",
+      "quality assurance",
+      "test engineer",
+      "testirovshchik",
+      "testirovschik"
+     ],
+     "s": 0.0384,
+     "en": "QA engineer"
+    },
+    {
+     "c": "Data Scientist",
+     "a": [
+      "дата сайентист",
+      "датасайентист",
+      "специалист по данным",
+      "data science",
+      "учёный по данным"
+     ],
+     "s": 0.0447,
+     "en": "Data scientist"
+    },
+    {
+     "c": "Аналитик данных",
+     "a": [
+      "data analyst",
+      "дата аналитик",
+      "аналитик",
+      "analyst",
+      "analitik dannykh",
+      "analitik dannyh"
+     ],
+     "s": 0.0384,
+     "en": "Data analyst"
+    },
+    {
+     "c": "Frontend-разработчик",
+     "a": [
+      "frontend",
+      "фронтенд",
+      "фронтендер",
+      "фронт",
+      "frontend developer",
+      "фронтенд разработчик",
+      "front end",
+      "front-end developer",
+      "frontend-razrabotchik"
+     ],
+     "s": 0.0384,
+     "en": "Frontend developer"
+    },
+    {
+     "c": "Backend-разработчик",
+     "a": [
+      "backend",
+      "бэкенд",
+      "бэкендер",
+      "бэк",
+      "backend developer",
+      "бэкенд разработчик",
+      "back end",
+      "back-end developer",
+      "backend-razrabotchik"
+     ],
+     "s": 0.0384,
+     "en": "Backend developer"
+    },
+    {
+     "c": "DevOps-инженер",
+     "a": [
+      "devops",
+      "девопс",
+      "девопс инженер",
+      "devops engineer",
+      "devops-inzhener"
+     ],
+     "s": 0.032,
+     "en": "DevOps engineer"
+    },
+    {
+     "c": "Product manager",
+     "a": [
+      "продакт менеджер",
+      "менеджер продукта",
+      "продакт",
+      "pm",
+      "продуктовый менеджер",
+      "product owner pm"
+     ],
+     "s": 0.032,
+     "en": "Product manager"
+    },
+    {
+     "c": "Fullstack-разработчик",
+     "a": [
+      "fullstack",
+      "фулстек",
+      "фуллстек",
+      "full stack",
+      "фулстек разработчик",
+      "fullstack developer",
+      "full-stack developer",
+      "fullstack-razrabotchik"
+     ],
+     "s": 0.032,
+     "en": "Full-stack developer"
+    },
+    {
+     "c": "Data engineer",
+     "a": [
+      "дата инженер",
+      "инженер данных",
+      "de"
+     ],
+     "s": 0.032,
+     "en": "Data engineer"
+    },
+    {
+     "c": "Project manager",
+     "a": [
+      "проджект менеджер",
+      "менеджер проекта",
+      "проджект",
+      "руководитель проекта",
+      "пм",
+      "project lead"
+     ],
+     "s": 0.0256,
+     "en": "Project manager"
+    },
+    {
+     "c": "Machine learning engineer",
+     "a": [
+      "ml engineer",
+      "ml инженер",
+      "инженер машинного обучения",
+      "ml",
+      "мл инженер"
+     ],
+     "s": 0.0256,
+     "en": "Machine learning engineer"
+    },
+    {
+     "c": "UX/UI дизайнер",
+     "a": [
+      "ui дизайнер",
+      "ux дизайнер",
+      "дизайнер интерфейсов",
+      "ux",
+      "ui",
+      "ui/ux дизайнер",
+      "продуктовый дизайнер",
+      "ux/ui designer",
+      "ui designer",
+      "ux designer",
+      "ui ux designer",
+      "product designer",
+      "ux/ui dizayner"
+     ],
+     "s": 0.0256,
+     "en": "UX/UI designer"
+    },
+    {
+     "c": "Team lead",
+     "a": [
+      "тимлид",
+      "тим лид",
+      "руководитель команды",
+      "team leader",
+      "teamlead"
+     ],
+     "s": 0.0192,
+     "en": "Team lead"
+    },
+    {
+     "c": "Бизнес-аналитик",
+     "a": [
+      "business analyst",
+      "ba",
+      "biznes-analitik"
+     ],
+     "s": 0.0192,
+     "en": "Business analyst"
+    },
+    {
+     "c": "CTO",
+     "a": [
+      "технический директор",
+      "директор по технологиям",
+      "ст о",
+      "chief technology officer",
+      "technical director"
+     ],
+     "s": 0.0128,
+     "en": "CTO"
+    },
+    {
+     "c": "Scrum master",
+     "a": [
+      "скрам мастер",
+      "скрам",
+      "scrum"
+     ],
+     "s": 0.0128,
+     "en": "Scrum master"
+    },
+    {
+     "c": "Архитектор",
+     "a": [
+      "architect",
+      "software architect",
+      "архитектор по",
+      "arkhitektor",
+      "arhitektor"
+     ],
+     "s": 0.0128,
+     "en": "Software architect"
+    },
+    {
+     "c": "Security engineer",
+     "a": [
+      "инженер по безопасности",
+      "специалист по иб",
+      "безопасник",
+      "иб",
+      "security",
+      "инженер иб",
+      "infosec engineer",
+      "securitiy engineer",
+      "securityy engineer"
+     ],
+     "s": 0.0128,
+     "en": "Security engineer"
+    },
+    {
+     "c": "Мобильный разработчик",
+     "a": [
+      "mobile developer",
+      "android разработчик",
+      "ios разработчик",
+      "андроид разработчик",
+      "android developer",
+      "ios developer",
+      "mobilny razrabotchik",
+      "mobilniy razrabotchik",
+      "mobilnyy razrabotchik"
+     ],
+     "s": 0.0128,
+     "en": "Mobile developer"
+    },
+    {
+     "c": "Системный аналитик",
+     "a": [
+      "system analyst",
+      "системный analytics",
+      "сис аналитик",
+      "systems analyst",
+      "sistemny analitik",
+      "sistemniy analitik",
+      "sistemnyy analitik"
+     ],
+     "s": 0.0128,
+     "en": "Systems analyst"
+    },
+    {
+     "c": "DBA",
+     "a": [
+      "администратор баз данных",
+      "администратор бд",
+      "database administrator",
+      "дба"
+     ],
+     "s": 0.0128,
+     "en": "Database administrator"
+    },
+    {
+     "c": "Product owner",
+     "a": [
+      "продакт оунер",
+      "владелец продукта",
+      "po"
+     ],
+     "s": 0.00959,
+     "en": "Product owner"
+    },
+    {
+     "c": "Tech lead",
+     "a": [
+      "техлид",
+      "тех лид",
+      "технический лидер",
+      "technical lead",
+      "techlead"
+     ],
+     "s": 0.00959,
+     "en": "Tech lead"
+    },
+    {
+     "c": "Engineering manager",
+     "a": [
+      "em",
+      "инженерный менеджер",
+      "руководитель разработки"
+     ],
+     "s": 0.00639,
+     "en": "Engineering manager"
+    },
+    {
+     "c": "Network engineer",
+     "a": [
+      "сетевой инженер",
+      "сетевик",
+      "инженер сетей",
+      "network admin"
+     ],
+     "s": 0.00639,
+     "en": "Network engineer"
+    },
+    {
+     "c": "Support engineer",
+     "a": [
+      "инженер поддержки",
+      "техподдержка",
+      "специалист поддержки",
+      "support",
+      "support specialist",
+      "tech support",
+      "helpdesk"
+     ],
+     "s": 0.00639,
+     "en": "Support engineer"
+    },
+    {
+     "c": "Cloud engineer",
+     "a": [
+      "облачный инженер",
+      "cloud",
+      "инженер облачных систем",
+      "cloud architect"
+     ],
+     "s": 0.00639,
+     "en": "Cloud engineer"
+    },
+    {
+     "c": "SRE",
+     "a": [
+      "site reliability engineer",
+      "сре",
+      "инженер надёжности"
+     ],
+     "s": 0.00639,
+     "en": "Site reliability engineer"
+    },
+    {
+     "c": "Game developer",
+     "a": [
+      "разработчик игр",
+      "гейм девелопер",
+      "геймдев",
+      "game dev",
+      "gamedev"
+     ],
+     "s": 0.00639,
+     "en": "Game developer"
+    },
+    {
+     "c": "Пентестер",
+     "a": [
+      "pentester",
+      "penetration tester",
+      "специалист по пентесту",
+      "этичный хакер",
+      "pen tester"
+     ],
+     "s": 0.00639,
+     "en": "Penetration tester"
+    },
+    {
+     "c": "AI engineer",
+     "a": [
+      "ai инженер",
+      "инженер ии",
+      "ии инженер"
+     ],
+     "s": 0.00639,
+     "en": "AI engineer"
+    },
+    {
+     "c": "Prompt engineer",
+     "a": [
+      "промпт инженер",
+      "инженер промптов"
+     ],
+     "s": 0.00511,
+     "en": "Prompt engineer"
+    },
+    {
+     "c": "Technical writer",
+     "a": [
+      "технический писатель",
+      "техписатель",
+      "техрайтер",
+      "tech writer"
+     ],
+     "s": 0.00511,
+     "en": "Technical writer"
+    },
+    {
+     "c": "Embedded engineer",
+     "a": [
+      "embedded разработчик",
+      "разработчик встраиваемых систем",
+      "встройщик",
+      "embedded developer"
+     ],
+     "s": 0.00511,
+     "en": "Embedded engineer"
+    },
+    {
+     "c": "Solution architect",
+     "a": [
+      "solutions architect",
+      "солюшн архитектор"
+     ],
+     "s": 0.00511,
+     "en": "Solutions architect"
+    },
+    {
+     "c": "CIO",
+     "a": [
+      "директор по информационным технологиям",
+      "chief information officer"
+     ],
+     "s": 0.00384,
+     "en": "CIO"
+    },
+    {
+     "c": "1С-программист",
+     "a": [
+      "программист 1с",
+      "1с разработчик",
+      "1с",
+      "1c developer",
+      "1c programmer",
+      "1s-programmist"
+     ],
+     "s": 0.0032,
+     "en": "1C developer"
+    },
+    {
+     "c": "Web developer",
+     "a": [
+      "веб разработчик",
+      "веб девелопер",
+      "web dev"
+     ],
+     "s": 0.0128,
+     "en": "Web developer"
+    },
+    {
+     "c": "Research scientist",
+     "a": [
+      "исследователь",
+      "ресерчер",
+      "научный сотрудник",
+      "researcher"
+     ],
+     "s": 0.0032,
+     "en": "Research scientist"
+    },
+    {
+     "c": "Автоматизатор тестирования",
+     "a": [
+      "automation qa",
+      "sdet",
+      "qa automation",
+      "test automation engineer",
+      "avtomatizator testirovaniya",
+      "avtomatizator testirovaniia"
+     ],
+     "s": 0.0032,
+     "en": "Automation QA"
+    },
+    {
+     "c": "Systems engineer",
+     "a": [
+      "системный инженер"
+     ],
+     "s": 0.0032,
+     "en": "Systems engineer"
+    },
+    {
+     "c": "Agile coach",
+     "a": [
+      "аджайл коуч"
+     ],
+     "s": 0.00256,
+     "en": "Agile coach"
+    },
+    {
+     "c": "Delivery manager",
+     "a": [
+      "деливери менеджер",
+      "deliveriy manager",
+      "deliveryy manager"
+     ],
+     "s": 0.00256,
+     "en": "Delivery manager"
+    },
+    {
+     "c": "Platform engineer",
+     "a": [
+      "платформенный инженер"
+     ],
+     "s": 0.00256,
+     "en": "Platform engineer"
+    },
+    {
+     "c": "MLOps engineer",
+     "a": [
+      "mlops",
+      "млопс"
+     ],
+     "s": 0.00256,
+     "en": "MLOps engineer"
+    },
+    {
+     "c": "BI-разработчик",
+     "a": [
+      "bi developer",
+      "bi analyst",
+      "bi аналитик",
+      "bi-razrabotchik"
+     ],
+     "s": 0.00256,
+     "en": "BI developer"
+    },
+    {
+     "c": "Staff engineer",
+     "a": [
+      "стафф инженер"
+     ],
+     "s": 0.00192,
+     "en": "Staff engineer"
+    },
+    {
+     "c": "Principal engineer",
+     "a": [
+      "принципал инженер",
+      "главный инженер"
+     ],
+     "s": 0.00192,
+     "en": "Principal engineer"
+    },
+    {
+     "c": "SOC analyst",
+     "a": [
+      "аналитик soc",
+      "soc аналитик",
+      "аналитик сока"
+     ],
+     "s": 0.00192,
+     "en": "SOC analyst"
+    },
+    {
+     "c": "ETL-разработчик",
+     "a": [
+      "etl developer",
+      "etl-razrabotchik"
+     ],
+     "s": 0.00192,
+     "en": "ETL developer"
+    },
+    {
+     "c": "Release manager",
+     "a": [
+      "релиз менеджер",
+      "менеджер релизов"
+     ],
+     "s": 0.00192,
+     "en": "Release manager"
+    },
+    {
+     "c": "SAP консультант",
+     "a": [
+      "sap consultant",
+      "sap",
+      "sap konsultant"
+     ],
+     "s": 0.00192,
+     "en": "SAP consultant"
+    },
+    {
+     "c": "Technical program manager",
+     "a": [
+      "tpm",
+      "технический менеджер программ"
+     ],
+     "s": 0.00128,
+     "en": "Technical program manager"
+    },
+    {
+     "c": "Computer vision engineer",
+     "a": [
+      "cv инженер",
+      "инженер по компьютерному зрению",
+      "cv engineer"
+     ],
+     "s": 0.00128,
+     "en": "Computer vision engineer"
+    },
+    {
+     "c": "NLP engineer",
+     "a": [
+      "nlp инженер",
+      "инженер nlp"
+     ],
+     "s": 0.00128,
+     "en": "NLP engineer"
+    },
+    {
+     "c": "Blockchain developer",
+     "a": [
+      "блокчейн разработчик"
+     ],
+     "s": 0.00128,
+     "en": "Blockchain developer"
+    },
+    {
+     "c": "Analytics engineer",
+     "a": [
+      "аналитик-инженер"
+     ],
+     "s": 0.00128,
+     "en": "Analytics engineer"
+    },
+    {
+     "c": "Firmware engineer",
+     "a": [
+      "прошивочник",
+      "инженер по прошивкам"
+     ],
+     "s": 0.00128,
+     "en": "Firmware engineer"
+    },
+    {
+     "c": "Technical evangelist",
+     "a": [
+      "евангелист",
+      "tech evangelist",
+      "software evangelist",
+      "developer evangelist",
+      "технологический евангелист",
+      "evangelist"
+     ],
+     "s": 0.000959,
+     "en": "Technical evangelist"
+    },
+    {
+     "c": "Developer advocate",
+     "a": [
+      "девелопер адвокат",
+      "devrel",
+      "developer relations",
+      "dev advocate"
+     ],
+     "s": 0.00128,
+     "en": "Developer advocate"
+    },
+    {
+     "c": "Chief data officer",
+     "a": [
+      "cdo",
+      "директор по данным"
+     ],
+     "s": 0.000959,
+     "en": "Chief data officer"
+    },
+    {
+     "c": "Reverse engineer",
+     "a": [
+      "реверс инженер",
+      "реверсер",
+      "reverser"
+     ],
+     "s": 0.000639,
+     "en": "Reverse engineer"
+    },
+    {
+     "c": "Quant developer",
+     "a": [
+      "квант разработчик",
+      "quant"
+     ],
+     "s": 0.000639,
+     "en": "Quant developer"
+    },
+    {
+     "c": "Sales engineer",
+     "a": [
+      "пресейл",
+      "пресейл инженер",
+      "presales"
+     ],
+     "s": 0.000639,
+     "en": "Sales engineer"
+    },
+    {
+     "c": "Malware analyst",
+     "a": [
+      "аналитик вредоносного по",
+      "вирусный аналитик"
+     ],
+     "s": 0.000639,
+     "en": "Malware analyst"
+    },
+    {
+     "c": "Data modeler",
+     "a": [
+      "дата моделлер",
+      "моделлер данных"
+     ],
+     "s": 0.000511,
+     "en": "Data modeler"
+    },
+    {
+     "c": "Cryptographer",
+     "a": [
+      "криптограф"
+     ],
+     "s": 0.000511,
+     "en": "Cryptographer"
+    },
+    {
+     "c": "Distinguished engineer",
+     "a": [
+      "выдающийся инженер"
+     ],
+     "s": 0.000511,
+     "en": "Distinguished engineer"
+    },
+    {
+     "c": "Chief AI officer",
+     "a": [
+      "caio",
+      "директор по ии"
+     ],
+     "s": 0.00032,
+     "en": "Chief AI officer"
+    },
+    {
+     "c": "Release train engineer",
+     "a": [
+      "rte",
+      "инженер релизного поезда"
+     ],
+     "s": 0.00032,
+     "en": "Release train engineer"
+    },
+    {
+     "c": "Compiler engineer",
+     "a": [
+      "инженер по компиляторам"
+     ],
+     "s": 0.00032,
+     "en": "Compiler engineer"
+    },
+    {
+     "c": "Kernel developer",
+     "a": [
+      "разработчик ядра",
+      "kernel engineer"
+     ],
+     "s": 0.00032,
+     "en": "Kernel developer"
+    },
+    {
+     "c": "FinOps специалист",
+     "a": [
+      "finops",
+      "финопс",
+      "finops specialist",
+      "finops spetsialist"
+     ],
+     "s": 0.00032,
+     "en": "FinOps specialist"
+    }
+   ],
+   "reject": [
+    "хакер",
+    "кодер",
+    "айтишник",
+    "it специалист",
+    "ceo",
+    "hacker",
+    "coder",
+    "it specialist",
+    "it guy"
+   ],
+   "golden": {
+    "c": "Technical evangelist",
+    "why": "термин «software evangelist» придумал в начале 1980-х Майк Мюррей из команды Macintosh в Apple: евангелисты уговаривали сторонних разработчиков писать программы под Mac"
+   },
+   "judgeHint": "Засчитывать настоящие названия должностей в IT, которые бывают в вакансиях и на LinkedIn, по-русски и по-английски (разработчик, тимлид, DevOps-инженер). Общие слова («айтишник») и шутливые прозвища не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "хакер": "это не должность из вакансий",
+    "кодер": "это не должность из вакансий",
+    "айтишник": "это общее название, нужна конкретная должность",
+    "it специалист": "это общее название, нужна конкретная должность",
+    "ceo": "это должность не только в IT"
+   },
+   "en": {
+    "text": "Name a job title in IT",
+    "note": "A real job title people have on LinkedIn",
+    "hint": "Count real IT job titles from job ads and LinkedIn, in Russian or English (developer, team lead, DevOps engineer). General words (\"IT guy\") and joke nicknames do not count. Russian and English names count the same.",
+    "golden": "the term \"software evangelist\" was coined in the early 1980s by Mike Murray of Apple's Macintosh division: evangelists persuaded outside developers to write software for the Mac",
+    "rejectWhy": {
+     "hacker": "it is not a title from job ads",
+     "coder": "it is not a title from job ads",
+     "it specialist": "that is a general name, name a specific title",
+     "it guy": "that is a general name, name a specific title",
+     "ceo": "it is a title outside IT as well"
+    }
+   }
+  },
+  {
+   "id": "i1r7",
+   "text": "Назовите систему управления базами данных",
+   "note": "Реляционную или нет, открытую или платную",
+   "strip": [
+    "субд",
+    "база данных",
+    "бд",
+    "dbms",
+    "database",
+    "db",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "PostgreSQL",
+     "a": [
+      "постгрес",
+      "постгрескуэл",
+      "постгресql",
+      "postgres",
+      "пг",
+      "постгре",
+      "pg",
+      "psql"
+     ],
+     "s": 0.2,
+     "en": "PostgreSQL"
+    },
+    {
+     "c": "MySQL",
+     "a": [
+      "майскл",
+      "майэскюэль",
+      "май эс кью эл",
+      "my sql"
+     ],
+     "s": 0.165,
+     "en": "MySQL"
+    },
+    {
+     "c": "Oracle",
+     "a": [
+      "оракл",
+      "oracle database",
+      "оракл дб",
+      "oracle db"
+     ],
+     "s": 0.0734,
+     "en": "Oracle Database"
+    },
+    {
+     "c": "Microsoft SQL Server",
+     "a": [
+      "sql server",
+      "mssql",
+      "ms sql",
+      "мс скл",
+      "мссql",
+      "микрософт sql"
+     ],
+     "s": 0.0734,
+     "en": "Microsoft SQL Server"
+    },
+    {
+     "c": "SQLite",
+     "a": [
+      "сиквелайт",
+      "эскюэлайт",
+      "sqlite3",
+      "sql lite"
+     ],
+     "s": 0.0643,
+     "en": "SQLite"
+    },
+    {
+     "c": "MongoDB",
+     "a": [
+      "монго",
+      "монгодб",
+      "mongo"
+     ],
+     "s": 0.0643,
+     "en": "MongoDB"
+    },
+    {
+     "c": "Redis",
+     "a": [
+      "редис"
+     ],
+     "s": 0.0459,
+     "en": "Redis"
+    },
+    {
+     "c": "ClickHouse",
+     "a": [
+      "кликхаус",
+      "клик хаус",
+      "click house",
+      "clichouse"
+     ],
+     "s": 0.0275,
+     "en": "ClickHouse"
+    },
+    {
+     "c": "MariaDB",
+     "a": [
+      "мариадб",
+      "мария дб"
+     ],
+     "s": 0.0184,
+     "en": "MariaDB"
+    },
+    {
+     "c": "Cassandra",
+     "a": [
+      "кассандра",
+      "apache cassandra"
+     ],
+     "s": 0.0184,
+     "en": "Cassandra"
+    },
+    {
+     "c": "Elasticsearch",
+     "a": [
+      "эластик",
+      "эластиксёрч",
+      "elastic",
+      "es"
+     ],
+     "s": 0.0184,
+     "en": "Elasticsearch"
+    },
+    {
+     "c": "Microsoft Access",
+     "a": [
+      "access",
+      "аксесс",
+      "мс аксесс",
+      "ms access"
+     ],
+     "s": 0.0138,
+     "en": "Microsoft Access"
+    },
+    {
+     "c": "DynamoDB",
+     "a": [
+      "динамо",
+      "динамодб",
+      "dynamo"
+     ],
+     "s": 0.011,
+     "en": "DynamoDB"
+    },
+    {
+     "c": "BigQuery",
+     "a": [
+      "биг квери",
+      "бигквери",
+      "big query",
+      "bigqueriy",
+      "bigqueryy"
+     ],
+     "s": 0.00918,
+     "en": "BigQuery"
+    },
+    {
+     "c": "Neo4j",
+     "a": [
+      "нео4дж",
+      "нео форж",
+      "neo"
+     ],
+     "s": 0.00918,
+     "en": "Neo4j"
+    },
+    {
+     "c": "IBM Db2",
+     "a": [
+      "db2",
+      "дб2"
+     ],
+     "s": 0.00918,
+     "en": "IBM Db2"
+    },
+    {
+     "c": "Snowflake",
+     "a": [
+      "сноуфлейк"
+     ],
+     "s": 0.00734,
+     "en": "Snowflake"
+    },
+    {
+     "c": "Tarantool",
+     "a": [
+      "тарантул",
+      "тарантула"
+     ],
+     "s": 0.00551,
+     "en": "Tarantool"
+    },
+    {
+     "c": "Firebird",
+     "a": [
+      "файрберд",
+      "фаербёрд"
+     ],
+     "s": 0.00459,
+     "en": "Firebird"
+    },
+    {
+     "c": "InfluxDB",
+     "a": [
+      "инфлюкс",
+      "influx"
+     ],
+     "s": 0.00459,
+     "en": "InfluxDB"
+    },
+    {
+     "c": "Redshift",
+     "a": [
+      "редшифт",
+      "amazon redshift"
+     ],
+     "s": 0.00459,
+     "en": "Amazon Redshift"
+    },
+    {
+     "c": "DuckDB",
+     "a": [
+      "дакдб",
+      "дак"
+     ],
+     "s": 0.00459,
+     "en": "DuckDB"
+    },
+    {
+     "c": "Vertica",
+     "a": [
+      "вертика"
+     ],
+     "s": 0.00367,
+     "en": "Vertica"
+    },
+    {
+     "c": "Greenplum",
+     "a": [
+      "гринплам"
+     ],
+     "s": 0.00367,
+     "en": "Greenplum"
+    },
+    {
+     "c": "CockroachDB",
+     "a": [
+      "кокроач",
+      "cockroach"
+     ],
+     "s": 0.00367,
+     "en": "CockroachDB"
+    },
+    {
+     "c": "CouchDB",
+     "a": [
+      "каучдб"
+     ],
+     "s": 0.00367,
+     "en": "CouchDB"
+    },
+    {
+     "c": "HBase",
+     "a": [
+      "эйчбейс"
+     ],
+     "s": 0.00367,
+     "en": "HBase"
+    },
+    {
+     "c": "Teradata",
+     "a": [
+      "терадата"
+     ],
+     "s": 0.00367,
+     "en": "Teradata"
+    },
+    {
+     "c": "SAP HANA",
+     "a": [
+      "hana",
+      "хана",
+      "сап хана"
+     ],
+     "s": 0.00367,
+     "en": "SAP HANA"
+    },
+    {
+     "c": "TimescaleDB",
+     "a": [
+      "таймскейл",
+      "timescale"
+     ],
+     "s": 0.00367,
+     "en": "TimescaleDB"
+    },
+    {
+     "c": "Couchbase",
+     "a": [
+      "каучбейс"
+     ],
+     "s": 0.00275,
+     "en": "Couchbase"
+    },
+    {
+     "c": "FoxPro",
+     "a": [
+      "фоксpro",
+      "фокспро",
+      "visual foxpro"
+     ],
+     "s": 0.00275,
+     "en": "FoxPro"
+    },
+    {
+     "c": "dBase",
+     "a": [
+      "дбейс"
+     ],
+     "s": 0.00275,
+     "en": "dBase"
+    },
+    {
+     "c": "Firestore",
+     "a": [
+      "файрстор",
+      "firebase"
+     ],
+     "s": 0.00275,
+     "en": "Firestore"
+    },
+    {
+     "c": "Amazon Aurora",
+     "a": [
+      "аврора",
+      "aurora"
+     ],
+     "s": 0.00275,
+     "en": "Amazon Aurora"
+    },
+    {
+     "c": "Google Spanner",
+     "a": [
+      "spanner",
+      "спаннер"
+     ],
+     "s": 0.00275,
+     "en": "Spanner"
+    },
+    {
+     "c": "Azure Cosmos DB",
+     "a": [
+      "cosmos db",
+      "космос дб",
+      "cosmosdb"
+     ],
+     "s": 0.00275,
+     "en": "Azure Cosmos DB"
+    },
+    {
+     "c": "TiDB",
+     "a": [
+      "тайдб"
+     ],
+     "s": 0.00184,
+     "en": "TiDB"
+    },
+    {
+     "c": "Sybase",
+     "a": [
+      "сайбэйс"
+     ],
+     "s": 0.00184,
+     "en": "Sybase"
+    },
+    {
+     "c": "Informix",
+     "a": [
+      "информикс"
+     ],
+     "s": 0.00184,
+     "en": "Informix"
+    },
+    {
+     "c": "H2",
+     "a": [
+      "h2 database"
+     ],
+     "s": 0.00184,
+     "en": "H2"
+    },
+    {
+     "c": "ScyllaDB",
+     "a": [
+      "сцилла",
+      "scylla"
+     ],
+     "s": 0.00184,
+     "en": "ScyllaDB"
+    },
+    {
+     "c": "Yandex Database",
+     "a": [
+      "ydb",
+      "ядб",
+      "yandex ydb",
+      "iandex database"
+     ],
+     "s": 0.00184,
+     "en": "YDB"
+    },
+    {
+     "c": "Postgres Pro",
+     "a": [
+      "постгрес про",
+      "postgrespro"
+     ],
+     "s": 0.00184,
+     "en": "Postgres Pro"
+    },
+    {
+     "c": "Ingres",
+     "a": [
+      "ингрес"
+     ],
+     "s": 0.00138,
+     "en": "Ingres"
+    },
+    {
+     "c": "Paradox",
+     "a": [
+      "парадокс"
+     ],
+     "s": 0.000918,
+     "en": "Paradox"
+    },
+    {
+     "c": "HSQLDB",
+     "a": [],
+     "s": 0.000918,
+     "en": "HSQLDB"
+    },
+    {
+     "c": "SingleStore",
+     "a": [
+      "сингл стор",
+      "memsql",
+      "мемскл"
+     ],
+     "s": 0.000918,
+     "en": "SingleStore"
+    },
+    {
+     "c": "Aerospike",
+     "a": [
+      "аэроспайк"
+     ],
+     "s": 0.000918,
+     "en": "Aerospike"
+    },
+    {
+     "c": "ArangoDB",
+     "a": [
+      "арангодб"
+     ],
+     "s": 0.000918,
+     "en": "ArangoDB"
+    },
+    {
+     "c": "Realm",
+     "a": [
+      "реалм"
+     ],
+     "s": 0.000918,
+     "en": "Realm"
+    },
+    {
+     "c": "Prometheus",
+     "a": [
+      "прометей",
+      "прометеус"
+     ],
+     "s": 0.000918,
+     "en": "Prometheus"
+    },
+    {
+     "c": "Pinecone",
+     "a": [
+      "пайнкон"
+     ],
+     "s": 0.000918,
+     "en": "Pinecone"
+    },
+    {
+     "c": "Derby",
+     "a": [
+      "дерби",
+      "apache derby",
+      "derbiy",
+      "derbyy"
+     ],
+     "s": 0.000734,
+     "en": "Apache Derby"
+    },
+    {
+     "c": "Berkeley DB",
+     "a": [
+      "беркли дб",
+      "bdb"
+     ],
+     "s": 0.000734,
+     "en": "Berkeley DB"
+    },
+    {
+     "c": "InterSystems Caché",
+     "a": [
+      "cache",
+      "каше",
+      "intersystems iris",
+      "iris",
+      "intersystems cache"
+     ],
+     "s": 0.000734,
+     "en": "InterSystems Caché"
+    },
+    {
+     "c": "OrientDB",
+     "a": [
+      "ориентдб"
+     ],
+     "s": 0.000734,
+     "en": "OrientDB"
+    },
+    {
+     "c": "RavenDB",
+     "a": [
+      "рейвен"
+     ],
+     "s": 0.000734,
+     "en": "RavenDB"
+    },
+    {
+     "c": "Riak",
+     "a": [
+      "риак"
+     ],
+     "s": 0.000734,
+     "en": "Riak"
+    },
+    {
+     "c": "QuestDB",
+     "a": [
+      "квестдб"
+     ],
+     "s": 0.000459,
+     "en": "QuestDB"
+    },
+    {
+     "c": "VictoriaMetrics",
+     "a": [
+      "виктория метрикс"
+     ],
+     "s": 0.000459,
+     "en": "VictoriaMetrics"
+    },
+    {
+     "c": "Milvus",
+     "a": [
+      "милвус"
+     ],
+     "s": 0.000459,
+     "en": "Milvus"
+    },
+    {
+     "c": "Qdrant",
+     "a": [
+      "кдрант"
+     ],
+     "s": 0.000459,
+     "en": "Qdrant"
+    },
+    {
+     "c": "Weaviate",
+     "a": [
+      "вивиэйт"
+     ],
+     "s": 0.000459,
+     "en": "Weaviate"
+    },
+    {
+     "c": "Chroma",
+     "a": [
+      "хрома",
+      "chromadb"
+     ],
+     "s": 0.000459,
+     "en": "Chroma"
+    }
+   ],
+   "reject": [
+    "sql",
+    "excel",
+    "memcached",
+    "hadoop",
+    "supabase"
+   ],
+   "golden": {
+    "c": "Ingres",
+    "why": "проект начали в Беркли Майкл Стоунбрейкер и Юджин Вонг, а его преемник Postgres («Post Ingres») потом стал PostgreSQL"
+   },
+   "judgeHint": "Засчитывать системы управления базами данных любого типа (реляционные, документные, колоночные, графовые, векторные), открытые и платные, в том числе встраиваемые и облачные. Язык SQL, табличные редакторы и кэши не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "sql": "это язык запросов, а не система управления базами данных",
+    "excel": "это табличный редактор, а не СУБД",
+    "memcached": "это кэш в памяти, а не СУБД",
+    "hadoop": "это платформа для вычислений и хранения файлов, а не СУБД",
+    "supabase": "это сервис-обёртка, а не отдельная СУБД"
+   },
+   "en": {
+    "text": "Name a database management system",
+    "note": "Relational or not, open source or commercial",
+    "hint": "Count database management systems of any type (relational, document, columnar, graph, vector), open source and commercial, embedded and cloud ones included. The SQL language, spreadsheet editors and caches do not count. Russian and English names count the same.",
+    "golden": "Michael Stonebraker and Eugene Wong started it at Berkeley, and its successor Postgres (\"Post Ingres\") later became PostgreSQL",
+    "rejectWhy": {
+     "sql": "it is a query language, not a database management system",
+     "excel": "it is a spreadsheet editor, not a DBMS",
+     "memcached": "it is an in-memory cache, not a DBMS",
+     "hadoop": "it is a compute and file storage platform, not a DBMS",
+     "supabase": "it is a service wrapped around one, not a separate DBMS"
+    }
+   }
+  }
+ ],
+ "common": []
+}

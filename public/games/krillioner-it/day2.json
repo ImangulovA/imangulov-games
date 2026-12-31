@@ -1,0 +1,4822 @@
+{
+ "day": 2,
+ "rare": [
+  {
+   "id": "i2r1",
+   "text": "Назовите браузер",
+   "note": "Любой эпохи и для любого устройства",
+   "strip": [
+    "браузер",
+    "browser",
+    "web browser",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Google Chrome",
+     "a": [
+      "chrome",
+      "хром",
+      "гугл хром",
+      "гугл хроме"
+     ],
+     "s": 0.28,
+     "en": "Google Chrome"
+    },
+    {
+     "c": "Firefox",
+     "a": [
+      "файрфокс",
+      "фаерфокс",
+      "мозилла",
+      "mozilla firefox",
+      "mozilla",
+      "лиса"
+     ],
+     "s": 0.12,
+     "en": "Firefox"
+    },
+    {
+     "c": "Safari",
+     "a": [
+      "сафари"
+     ],
+     "s": 0.08,
+     "en": "Safari"
+    },
+    {
+     "c": "Microsoft Edge",
+     "a": [
+      "edge",
+      "эдж",
+      "эйдж",
+      "едж"
+     ],
+     "s": 0.08,
+     "en": "Microsoft Edge"
+    },
+    {
+     "c": "Opera",
+     "a": [
+      "опера"
+     ],
+     "s": 0.07,
+     "en": "Opera"
+    },
+    {
+     "c": "Internet Explorer",
+     "a": [
+      "ie",
+      "эксплорер",
+      "интернет эксплорер",
+      "explorer",
+      "осёл"
+     ],
+     "s": 0.07,
+     "en": "Internet Explorer"
+    },
+    {
+     "c": "Яндекс Браузер",
+     "a": [
+      "yandex browser",
+      "yandex",
+      "яндекс",
+      "yandeks brauzer",
+      "iandeks brauzer",
+      "iandex browser"
+     ],
+     "s": 0.05,
+     "en": "Yandex Browser"
+    },
+    {
+     "c": "Opera Mini",
+     "a": [
+      "опера мини"
+     ],
+     "s": 0.01,
+     "en": "Opera Mini"
+    },
+    {
+     "c": "Tor Browser",
+     "a": [
+      "tor",
+      "тор",
+      "тор браузер"
+     ],
+     "s": 0.012,
+     "en": "Tor Browser"
+    },
+    {
+     "c": "Netscape Navigator",
+     "a": [
+      "netscape",
+      "нетскейп",
+      "навигатор"
+     ],
+     "s": 0.012,
+     "en": "Netscape Navigator"
+    },
+    {
+     "c": "Brave",
+     "a": [
+      "брейв"
+     ],
+     "s": 0.015,
+     "en": "Brave"
+    },
+    {
+     "c": "Vivaldi",
+     "a": [
+      "вивальди"
+     ],
+     "s": 0.01,
+     "en": "Vivaldi"
+    },
+    {
+     "c": "Chromium",
+     "a": [
+      "хромиум"
+     ],
+     "s": 0.008,
+     "en": "Chromium"
+    },
+    {
+     "c": "Opera GX",
+     "a": [
+      "опера gx"
+     ],
+     "s": 0.006,
+     "en": "Opera GX"
+    },
+    {
+     "c": "Mosaic",
+     "a": [
+      "ncsa mosaic",
+      "мозаик"
+     ],
+     "s": 0.006,
+     "en": "NCSA Mosaic"
+    },
+    {
+     "c": "Samsung Internet",
+     "a": [
+      "самсунг интернет"
+     ],
+     "s": 0.004,
+     "en": "Samsung Internet"
+    },
+    {
+     "c": "Maxthon",
+     "a": [
+      "максотон"
+     ],
+     "s": 0.004,
+     "en": "Maxthon"
+    },
+    {
+     "c": "Arc",
+     "a": [
+      "arc browser",
+      "арк"
+     ],
+     "s": 0.003,
+     "en": "Arc"
+    },
+    {
+     "c": "UC Browser",
+     "a": [
+      "uc",
+      "юси браузер"
+     ],
+     "s": 0.003,
+     "en": "UC Browser"
+    },
+    {
+     "c": "Amigo",
+     "a": [
+      "амиго"
+     ],
+     "s": 0.003,
+     "en": "Amigo"
+    },
+    {
+     "c": "Konqueror",
+     "a": [
+      "конкерор"
+     ],
+     "s": 0.003,
+     "en": "Konqueror"
+    },
+    {
+     "c": "Спутник",
+     "a": [
+      "sputnik",
+      "sputnik browser"
+     ],
+     "s": 0.002,
+     "en": "Sputnik Browser"
+    },
+    {
+     "c": "Atom",
+     "a": [
+      "атом",
+      "atom (vk browser)"
+     ],
+     "s": 0.002,
+     "en": "Atom (VK browser)"
+    },
+    {
+     "c": "Midori",
+     "a": [
+      "мидори"
+     ],
+     "s": 0.002,
+     "en": "Midori"
+    },
+    {
+     "c": "Pale Moon",
+     "a": [
+      "пейл мун"
+     ],
+     "s": 0.002,
+     "en": "Pale Moon"
+    },
+    {
+     "c": "Lynx",
+     "a": [
+      "линкс"
+     ],
+     "s": 0.002,
+     "en": "Lynx"
+    },
+    {
+     "c": "SeaMonkey",
+     "a": [
+      "симанки"
+     ],
+     "s": 0.0015,
+     "en": "SeaMonkey"
+    },
+    {
+     "c": "Dolphin",
+     "a": [
+      "дельфин браузер",
+      "dolphin browser"
+     ],
+     "s": 0.0015,
+     "en": "Dolphin Browser"
+    },
+    {
+     "c": "Kiwi Browser",
+     "a": [
+      "киви",
+      "kiwi"
+     ],
+     "s": 0.0015,
+     "en": "Kiwi Browser"
+    },
+    {
+     "c": "Orbitum",
+     "a": [
+      "орбитум"
+     ],
+     "s": 0.0015,
+     "en": "Orbitum"
+    },
+    {
+     "c": "Epiphany",
+     "a": [
+      "gnome web",
+      "epiphany (gnome web)",
+      "epiphaniy",
+      "epiphanyy"
+     ],
+     "s": 0.001,
+     "en": "Epiphany (GNOME Web)"
+    },
+    {
+     "c": "Waterfox",
+     "a": [],
+     "s": 0.001,
+     "en": "Waterfox"
+    },
+    {
+     "c": "Links",
+     "a": [],
+     "s": 0.0008,
+     "en": "Links"
+    },
+    {
+     "c": "w3m",
+     "a": [],
+     "s": 0.0008,
+     "en": "w3m"
+    },
+    {
+     "c": "Flock",
+     "a": [],
+     "s": 0.0008,
+     "en": "Flock"
+    },
+    {
+     "c": "Puffin",
+     "a": [],
+     "s": 0.0008,
+     "en": "Puffin"
+    },
+    {
+     "c": "Нихром",
+     "a": [
+      "nichrome",
+      "nikhrom",
+      "nihrom"
+     ],
+     "s": 0.0008,
+     "en": "Nichrome"
+    },
+    {
+     "c": "Camino",
+     "a": [],
+     "s": 0.0006,
+     "en": "Camino"
+    },
+    {
+     "c": "Torch",
+     "a": [],
+     "s": 0.0006,
+     "en": "Torch"
+    },
+    {
+     "c": "SRWare Iron",
+     "a": [
+      "iron"
+     ],
+     "s": 0.0006,
+     "en": "SRWare Iron"
+    },
+    {
+     "c": "Comodo Dragon",
+     "a": [],
+     "s": 0.0006,
+     "en": "Comodo Dragon"
+    },
+    {
+     "c": "QQ Browser",
+     "a": [],
+     "s": 0.0006,
+     "en": "QQ Browser"
+    },
+    {
+     "c": "WorldWideWeb",
+     "a": [
+      "nexus",
+      "worldwideweb (nexus)"
+     ],
+     "s": 0.0006,
+     "en": "WorldWideWeb (Nexus)"
+    },
+    {
+     "c": "K-Meleon",
+     "a": [],
+     "s": 0.0005,
+     "en": "K-Meleon"
+    },
+    {
+     "c": "Avant Browser",
+     "a": [],
+     "s": 0.0005,
+     "en": "Avant Browser"
+    },
+    {
+     "c": "Orion",
+     "a": [],
+     "s": 0.0005,
+     "en": "Orion"
+    },
+    {
+     "c": "Aloha",
+     "a": [
+      "aloha browser"
+     ],
+     "s": 0.0005,
+     "en": "Aloha Browser"
+    },
+    {
+     "c": "Falkon",
+     "a": [],
+     "s": 0.0005,
+     "en": "Falkon"
+    },
+    {
+     "c": "Coc Coc",
+     "a": [
+      "коккок",
+      "cốc cốc"
+     ],
+     "s": 0.0005,
+     "en": "Coc Coc"
+    },
+    {
+     "c": "Rockmelt",
+     "a": [],
+     "s": 0.0004,
+     "en": "Rockmelt"
+    },
+    {
+     "c": "Slimjet",
+     "a": [],
+     "s": 0.0004,
+     "en": "Slimjet"
+    },
+    {
+     "c": "Epic Privacy Browser",
+     "a": [
+      "epic",
+      "epic privaciy browser",
+      "epic privacyy browser"
+     ],
+     "s": 0.0004,
+     "en": "Epic Privacy Browser"
+    },
+    {
+     "c": "Baidu Browser",
+     "a": [],
+     "s": 0.0004,
+     "en": "Baidu Browser"
+    },
+    {
+     "c": "HotJava",
+     "a": [
+      "хотджава"
+     ],
+     "s": 0.0004,
+     "en": "HotJava"
+    },
+    {
+     "c": "NetSurf",
+     "a": [],
+     "s": 0.0004,
+     "en": "NetSurf"
+    },
+    {
+     "c": "qutebrowser",
+     "a": [],
+     "s": 0.0004,
+     "en": "qutebrowser"
+    },
+    {
+     "c": "Cello",
+     "a": [],
+     "s": 0.0003,
+     "en": "Cello"
+    },
+    {
+     "c": "ViolaWWW",
+     "a": [
+      "viola"
+     ],
+     "s": 0.0003,
+     "en": "ViolaWWW"
+    },
+    {
+     "c": "Erwise",
+     "a": [],
+     "s": 0.0003,
+     "en": "Erwise"
+    },
+    {
+     "c": "Nyxt",
+     "a": [],
+     "s": 0.0003,
+     "en": "Nyxt"
+    },
+    {
+     "c": "Lunascape",
+     "a": [],
+     "s": 0.0003,
+     "en": "Lunascape"
+    },
+    {
+     "c": "Sleipnir",
+     "a": [],
+     "s": 0.0003,
+     "en": "Sleipnir"
+    }
+   ],
+   "reject": [
+    "google",
+    "гугл",
+    "bing",
+    "yahoo",
+    "duckduckgo",
+    "windows",
+    "chrome os",
+    "chromeos",
+    "android",
+    "electron"
+   ],
+   "golden": {
+    "c": "Lynx",
+    "why": "это самый старый браузер, который до сих пор поддерживают: он появился в 1992 году и показывает страницы только текстом"
+   },
+   "judgeHint": "Засчитывать программы для просмотра сайтов: современные и старые, для компьютера и телефона, включая текстовые (Lynx). Поисковики (Google, Bing), операционные системы и фреймворки (Electron) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "google": "это поисковик, а не браузер",
+    "гугл": "это поисковик, а не браузер",
+    "bing": "это поисковик",
+    "yahoo": "это поисковик",
+    "duckduckgo": "это поисковик",
+    "windows": "это операционная система",
+    "chrome os": "это операционная система",
+    "chromeos": "это операционная система",
+    "android": "это операционная система",
+    "electron": "это фреймворк для приложений, а не браузер"
+   },
+   "en": {
+    "text": "Name a web browser",
+    "note": "Any era, any device",
+    "hint": "Count programs for viewing websites: modern and old, desktop and mobile, text-only ones included (Lynx). Search engines (Google, Bing), operating systems and frameworks (Electron) do not count. Russian and English names count the same.",
+    "golden": "it is the oldest web browser still being maintained: it started in 1992 and shows pages as text only",
+    "rejectWhy": {
+     "google": "a search engine, not a browser",
+     "bing": "a search engine",
+     "yahoo": "a search engine",
+     "duckduckgo": "a search engine",
+     "windows": "an operating system",
+     "chrome os": "an operating system",
+     "chromeos": "an operating system",
+     "android": "an operating system",
+     "electron": "an app framework, not a browser"
+    }
+   }
+  },
+  {
+   "id": "i2r2",
+   "text": "Назовите большую языковую модель",
+   "note": "Семейство моделей или конкретную версию, а не просто компанию",
+   "strip": [
+    "модель",
+    "llm",
+    "model",
+    "нейросеть",
+    "language model",
+    "large language model",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "ChatGPT",
+     "a": [
+      "чатгпт",
+      "чат гпт",
+      "чат джипити",
+      "чатджипити",
+      "chat gpt"
+     ],
+     "s": 0.165,
+     "en": "ChatGPT"
+    },
+    {
+     "c": "Claude",
+     "a": [
+      "клод",
+      "клауд"
+     ],
+     "s": 0.116,
+     "en": "Claude"
+    },
+    {
+     "c": "Gemini",
+     "a": [
+      "джемини",
+      "гемини"
+     ],
+     "s": 0.0826,
+     "en": "Gemini"
+    },
+    {
+     "c": "LLaMA",
+     "a": [
+      "лама",
+      "ллама",
+      "llama (llama)"
+     ],
+     "s": 0.0661,
+     "en": "LLaMA (Llama)"
+    },
+    {
+     "c": "GPT-4",
+     "a": [
+      "gpt4",
+      "гпт 4",
+      "гпт4"
+     ],
+     "s": 0.0661,
+     "en": "GPT-4"
+    },
+    {
+     "c": "DeepSeek",
+     "a": [
+      "дипсик",
+      "дипсек",
+      "deep seek"
+     ],
+     "s": 0.0578,
+     "en": "DeepSeek"
+    },
+    {
+     "c": "Grok",
+     "a": [
+      "грок"
+     ],
+     "s": 0.0413,
+     "en": "Grok"
+    },
+    {
+     "c": "GPT",
+     "a": [
+      "гпт",
+      "джипити"
+     ],
+     "s": 0.033,
+     "en": "GPT"
+    },
+    {
+     "c": "GigaChat",
+     "a": [
+      "гигачат"
+     ],
+     "s": 0.033,
+     "en": "GigaChat"
+    },
+    {
+     "c": "GPT-3",
+     "a": [
+      "gpt3",
+      "гпт 3",
+      "гпт3"
+     ],
+     "s": 0.0289,
+     "en": "GPT-3"
+    },
+    {
+     "c": "YandexGPT",
+     "a": [
+      "яндекс гпт",
+      "яндексгпт",
+      "yandex gpt",
+      "iandexgpt"
+     ],
+     "s": 0.0248,
+     "en": "YandexGPT"
+    },
+    {
+     "c": "Qwen",
+     "a": [
+      "квен",
+      "кьюэн"
+     ],
+     "s": 0.0248,
+     "en": "Qwen"
+    },
+    {
+     "c": "Mistral",
+     "a": [
+      "мистраль",
+      "мистрал",
+      "mistral 7b"
+     ],
+     "s": 0.0207,
+     "en": "Mistral"
+    },
+    {
+     "c": "GPT-4o",
+     "a": [
+      "gpt4o",
+      "гпт 4о"
+     ],
+     "s": 0.0165,
+     "en": "GPT-4o"
+    },
+    {
+     "c": "Bard",
+     "a": [
+      "бард"
+     ],
+     "s": 0.0165,
+     "en": "Bard"
+    },
+    {
+     "c": "BERT",
+     "a": [
+      "берт"
+     ],
+     "s": 0.0124,
+     "en": "BERT"
+    },
+    {
+     "c": "GPT-3.5",
+     "a": [
+      "gpt35",
+      "гпт 3.5"
+     ],
+     "s": 0.0124,
+     "en": "GPT-3.5"
+    },
+    {
+     "c": "GPT-5",
+     "a": [
+      "gpt5",
+      "гпт 5"
+     ],
+     "s": 0.0124,
+     "en": "GPT-5"
+    },
+    {
+     "c": "Llama 3",
+     "a": [
+      "llama3",
+      "лама 3",
+      "ллама 3"
+     ],
+     "s": 0.00991,
+     "en": "Llama 3"
+    },
+    {
+     "c": "Llama 2",
+     "a": [
+      "llama2",
+      "лама 2",
+      "ллама 2"
+     ],
+     "s": 0.00826,
+     "en": "Llama 2"
+    },
+    {
+     "c": "PaLM",
+     "a": [
+      "палм"
+     ],
+     "s": 0.00661,
+     "en": "PaLM"
+    },
+    {
+     "c": "GPT-2",
+     "a": [
+      "gpt2",
+      "гпт 2"
+     ],
+     "s": 0.00661,
+     "en": "GPT-2"
+    },
+    {
+     "c": "LaMDA",
+     "a": [
+      "ламда"
+     ],
+     "s": 0.00496,
+     "en": "LaMDA"
+    },
+    {
+     "c": "o1",
+     "a": [
+      "о1",
+      "openai o1"
+     ],
+     "s": 0.0033,
+     "en": "OpenAI o1"
+    },
+    {
+     "c": "Claude Sonnet",
+     "a": [
+      "клод сонет",
+      "sonnet",
+      "сонет"
+     ],
+     "s": 0.0033,
+     "en": "Claude Sonnet"
+    },
+    {
+     "c": "Gemma",
+     "a": [
+      "джемма"
+     ],
+     "s": 0.0033,
+     "en": "Gemma"
+    },
+    {
+     "c": "Kimi",
+     "a": [
+      "кими"
+     ],
+     "s": 0.0033,
+     "en": "Kimi"
+    },
+    {
+     "c": "Mixtral",
+     "a": [
+      "миксраль",
+      "миксстрал"
+     ],
+     "s": 0.00413,
+     "en": "Mixtral"
+    },
+    {
+     "c": "ERNIE",
+     "a": [
+      "эрни",
+      "ernie bot"
+     ],
+     "s": 0.0033,
+     "en": "ERNIE"
+    },
+    {
+     "c": "Falcon",
+     "a": [
+      "фалкон",
+      "сокол"
+     ],
+     "s": 0.0033,
+     "en": "Falcon"
+    },
+    {
+     "c": "T5",
+     "a": [
+      "т5"
+     ],
+     "s": 0.0033,
+     "en": "T5"
+    },
+    {
+     "c": "Alpaca",
+     "a": [
+      "альпака"
+     ],
+     "s": 0.00248,
+     "en": "Alpaca"
+    },
+    {
+     "c": "Claude Opus",
+     "a": [
+      "клод опус",
+      "opus",
+      "опус"
+     ],
+     "s": 0.00248,
+     "en": "Claude Opus"
+    },
+    {
+     "c": "o3",
+     "a": [
+      "о3",
+      "openai o3"
+     ],
+     "s": 0.00165,
+     "en": "OpenAI o3"
+    },
+    {
+     "c": "Claude Haiku",
+     "a": [
+      "клод хайку",
+      "haiku",
+      "хайку"
+     ],
+     "s": 0.00165,
+     "en": "Claude Haiku"
+    },
+    {
+     "c": "Vicuna",
+     "a": [
+      "викунья"
+     ],
+     "s": 0.00165,
+     "en": "Vicuna"
+    },
+    {
+     "c": "Phi",
+     "a": [
+      "фи",
+      "phi 3"
+     ],
+     "s": 0.00165,
+     "en": "Phi"
+    },
+    {
+     "c": "RoBERTa",
+     "a": [
+      "роберта"
+     ],
+     "s": 0.00165,
+     "en": "RoBERTa"
+    },
+    {
+     "c": "Codex",
+     "a": [
+      "кодекс"
+     ],
+     "s": 0.00165,
+     "en": "Codex"
+    },
+    {
+     "c": "Cohere Command",
+     "a": [
+      "command r",
+      "cohere",
+      "command"
+     ],
+     "s": 0.00165,
+     "en": "Cohere Command"
+    },
+    {
+     "c": "ruGPT-3",
+     "a": [
+      "ругпт",
+      "ругпт 3",
+      "rugpt",
+      "rugpt3"
+     ],
+     "s": 0.00165,
+     "en": "ruGPT-3"
+    },
+    {
+     "c": "BLOOM",
+     "a": [
+      "блум"
+     ],
+     "s": 0.00165,
+     "en": "BLOOM"
+    },
+    {
+     "c": "Chinchilla",
+     "a": [
+      "шиншилла"
+     ],
+     "s": 0.00124,
+     "en": "Chinchilla"
+    },
+    {
+     "c": "Gopher",
+     "a": [],
+     "s": 0.000991,
+     "en": "Gopher"
+    },
+    {
+     "c": "GLM",
+     "a": [
+      "chatglm",
+      "glm (chatglm)"
+     ],
+     "s": 0.00165,
+     "en": "GLM (ChatGLM)"
+    },
+    {
+     "c": "Code Llama",
+     "a": [
+      "кодлама"
+     ],
+     "s": 0.000826,
+     "en": "Code Llama"
+    },
+    {
+     "c": "Dolly",
+     "a": [
+      "dolliy",
+      "dollyy"
+     ],
+     "s": 0.000661,
+     "en": "Dolly"
+    },
+    {
+     "c": "StableLM",
+     "a": [],
+     "s": 0.000661,
+     "en": "StableLM"
+    },
+    {
+     "c": "GPT-J",
+     "a": [
+      "gptj"
+     ],
+     "s": 0.000661,
+     "en": "GPT-J"
+    },
+    {
+     "c": "OPT",
+     "a": [],
+     "s": 0.000661,
+     "en": "OPT"
+    },
+    {
+     "c": "Titan",
+     "a": [
+      "amazon titan"
+     ],
+     "s": 0.000661,
+     "en": "Amazon Titan"
+    },
+    {
+     "c": "Nova",
+     "a": [
+      "amazon nova"
+     ],
+     "s": 0.000661,
+     "en": "Amazon Nova"
+    },
+    {
+     "c": "Granite",
+     "a": [
+      "ibm granite"
+     ],
+     "s": 0.000661,
+     "en": "IBM Granite"
+    },
+    {
+     "c": "XLNet",
+     "a": [],
+     "s": 0.000661,
+     "en": "XLNet"
+    },
+    {
+     "c": "YaLM",
+     "a": [
+      "yalm 100b",
+      "ialm",
+      "ialm 100b"
+     ],
+     "s": 0.000496,
+     "en": "YaLM 100B"
+    },
+    {
+     "c": "Doubao",
+     "a": [],
+     "s": 0.000496,
+     "en": "Doubao"
+    },
+    {
+     "c": "Orca",
+     "a": [],
+     "s": 0.000496,
+     "en": "Orca"
+    },
+    {
+     "c": "Jurassic",
+     "a": [
+      "jurassic-1",
+      "jurassic 2"
+     ],
+     "s": 0.000496,
+     "en": "Jurassic"
+    },
+    {
+     "c": "StarCoder",
+     "a": [],
+     "s": 0.000496,
+     "en": "StarCoder"
+    },
+    {
+     "c": "Megatron-Turing NLG",
+     "a": [
+      "megatron"
+     ],
+     "s": 0.000413,
+     "en": "Megatron-Turing NLG"
+    },
+    {
+     "c": "GPT-NeoX",
+     "a": [
+      "gptneox"
+     ],
+     "s": 0.000413,
+     "en": "GPT-NeoX"
+    },
+    {
+     "c": "Nemotron",
+     "a": [],
+     "s": 0.000413,
+     "en": "Nemotron"
+    },
+    {
+     "c": "OLMo",
+     "a": [],
+     "s": 0.000413,
+     "en": "OLMo"
+    },
+    {
+     "c": "Pangu",
+     "a": [
+      "pangu-alpha"
+     ],
+     "s": 0.000413,
+     "en": "Pangu"
+    },
+    {
+     "c": "Hunyuan",
+     "a": [
+      "huniuan"
+     ],
+     "s": 0.000413,
+     "en": "Hunyuan"
+    },
+    {
+     "c": "Saiga",
+     "a": [
+      "сайга"
+     ],
+     "s": 0.000413,
+     "en": "Saiga"
+    },
+    {
+     "c": "MPT",
+     "a": [],
+     "s": 0.000413,
+     "en": "MPT"
+    },
+    {
+     "c": "Yi",
+     "a": [],
+     "s": 0.000413,
+     "en": "Yi"
+    }
+   ],
+   "reject": [
+    "dall-e",
+    "midjourney",
+    "stable diffusion",
+    "whisper",
+    "openai",
+    "google",
+    "anthropic",
+    "meta",
+    "perplexity",
+    "алиса",
+    "siri",
+    "alexa",
+    "transformer"
+   ],
+   "golden": {
+    "c": "BLOOM",
+    "why": "в ней 176 миллиардов параметров, она пишет на 46 естественных и 13 языках программирования и обучена на французском суперкомпьютере Jean Zay"
+   },
+   "judgeHint": "Засчитывать большие языковые модели и их семейства или версии (GPT-4, Claude, Llama 3), а также чат-ботов, которые по сути ими являются (ChatGPT, GigaChat). Модели для картинок и речи, компании и голосовые помощники не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "dall-e": "это модель для картинок",
+    "midjourney": "это модель для картинок",
+    "stable diffusion": "это модель для картинок",
+    "whisper": "это модель распознавания речи",
+    "openai": "это компания, а не модель",
+    "google": "это компания, а не модель",
+    "anthropic": "это компания, а не модель",
+    "meta": "это компания, а не модель",
+    "perplexity": "это сервис поиска, а не модель",
+    "алиса": "это голосовой помощник, а не сама модель",
+    "siri": "это голосовой помощник",
+    "alexa": "это голосовой помощник",
+    "transformer": "это архитектура, а не конкретная модель"
+   },
+   "en": {
+    "text": "Name a large language model",
+    "note": "A model family or a named version, not just a company",
+    "hint": "Count large language models and their families or versions (GPT-4, Claude, Llama 3), and chatbots that are essentially one (ChatGPT, GigaChat). Image and speech models, companies and voice assistants do not count. Russian and English names count the same.",
+    "golden": "it has 176 billion parameters, writes in 46 natural and 13 programming languages, and was trained on the Jean Zay supercomputer in France",
+    "rejectWhy": {
+     "dall-e": "an image model",
+     "midjourney": "an image model",
+     "stable diffusion": "an image model",
+     "whisper": "a speech recognition model",
+     "openai": "a company, not a model",
+     "google": "a company, not a model",
+     "anthropic": "a company, not a model",
+     "meta": "a company, not a model",
+     "perplexity": "a search service, not a model",
+     "siri": "a voice assistant",
+     "alexa": "a voice assistant",
+     "transformer": "an architecture, not a particular model"
+    }
+   }
+  },
+  {
+   "id": "i2r3",
+   "text": "Назовите алгоритм сортировки",
+   "note": "Шуточные алгоритмы тоже считаются",
+   "strip": [
+    "алгоритм",
+    "сортировка",
+    "sort",
+    "sorting",
+    "algorithm",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Сортировка пузырьком",
+     "a": [
+      "пузырьком",
+      "пузырёк",
+      "bubble",
+      "bubble sort",
+      "пузырьковая",
+      "sortirovka puzyrkom"
+     ],
+     "s": 0.2,
+     "en": "Bubble sort"
+    },
+    {
+     "c": "Быстрая сортировка",
+     "a": [
+      "quicksort",
+      "quick sort",
+      "qsort",
+      "сортировка хоара",
+      "хоара",
+      "быстрая",
+      "bystraya sortirovka",
+      "bystraia sortirovka"
+     ],
+     "s": 0.16,
+     "en": "Quicksort"
+    },
+    {
+     "c": "Сортировка слиянием",
+     "a": [
+      "merge sort",
+      "mergesort",
+      "слиянием",
+      "merge",
+      "sortirovka sliyaniyem",
+      "sortirovka sliianiem"
+     ],
+     "s": 0.1,
+     "en": "Merge sort"
+    },
+    {
+     "c": "Сортировка вставками",
+     "a": [
+      "insertion sort",
+      "вставками",
+      "вставки",
+      "insertion",
+      "sortirovka vstavkami"
+     ],
+     "s": 0.08,
+     "en": "Insertion sort"
+    },
+    {
+     "c": "Сортировка выбором",
+     "a": [
+      "selection sort",
+      "выбором",
+      "selection",
+      "sortirovka vyborom"
+     ],
+     "s": 0.07,
+     "en": "Selection sort"
+    },
+    {
+     "c": "Пирамидальная сортировка",
+     "a": [
+      "heap sort",
+      "heapsort",
+      "кучей",
+      "сортировка кучей",
+      "heap",
+      "piramidalnaya sortirovka",
+      "piramidalnaia sortirovka"
+     ],
+     "s": 0.07,
+     "en": "Heapsort"
+    },
+    {
+     "c": "Сортировка подсчётом",
+     "a": [
+      "counting sort",
+      "подсчётом",
+      "counting",
+      "sortirovka podschyotom",
+      "sortirovka podschetom"
+     ],
+     "s": 0.03,
+     "en": "Counting sort"
+    },
+    {
+     "c": "Поразрядная сортировка",
+     "a": [
+      "radix sort",
+      "radix",
+      "цифровая сортировка",
+      "porazryadnaya sortirovka",
+      "porazriadnaia sortirovka"
+     ],
+     "s": 0.025,
+     "en": "Radix sort"
+    },
+    {
+     "c": "Сортировка Шелла",
+     "a": [
+      "shell sort",
+      "shellsort",
+      "шелла",
+      "sortirovka shella"
+     ],
+     "s": 0.02,
+     "en": "Shellsort"
+    },
+    {
+     "c": "Богосорт",
+     "a": [
+      "bogosort",
+      "bogo sort",
+      "обезьянья сортировка",
+      "monkey sort",
+      "stupid sort",
+      "permutation sort"
+     ],
+     "s": 0.02,
+     "en": "Bogosort"
+    },
+    {
+     "c": "Карманная сортировка",
+     "a": [
+      "bucket sort",
+      "корзинная сортировка",
+      "bucket",
+      "karmannaya sortirovka",
+      "karmannaia sortirovka"
+     ],
+     "s": 0.015,
+     "en": "Bucket sort"
+    },
+    {
+     "c": "Шейкерная сортировка",
+     "a": [
+      "cocktail sort",
+      "cocktail shaker sort",
+      "коктейльная сортировка",
+      "шейкер",
+      "sheykernaya sortirovka",
+      "sheykernaia sortirovka"
+     ],
+     "s": 0.01,
+     "en": "Cocktail shaker sort"
+    },
+    {
+     "c": "Сортировка сном",
+     "a": [
+      "sleep sort",
+      "sleepsort",
+      "sortirovka snom"
+     ],
+     "s": 0.008,
+     "en": "Sleep sort"
+    },
+    {
+     "c": "Сортировка расчёской",
+     "a": [
+      "comb sort",
+      "расчёской",
+      "sortirovka raschyoskoy",
+      "sortirovka rascheskoy"
+     ],
+     "s": 0.006,
+     "en": "Comb sort"
+    },
+    {
+     "c": "Топологическая сортировка",
+     "a": [
+      "topological sort",
+      "топологическая",
+      "topological",
+      "topologicheskaya sortirovka",
+      "topologicheskaia sortirovka"
+     ],
+     "s": 0.005,
+     "en": "Topological sort"
+    },
+    {
+     "c": "Гномья сортировка",
+     "a": [
+      "gnome sort",
+      "gnomya sortirovka",
+      "gnomia sortirovka"
+     ],
+     "s": 0.004,
+     "en": "Gnome sort"
+    },
+    {
+     "c": "Сортировка деревом",
+     "a": [
+      "tree sort",
+      "treesort",
+      "sortirovka derevom"
+     ],
+     "s": 0.004,
+     "en": "Tree sort"
+    },
+    {
+     "c": "Сортировка Сталина",
+     "a": [
+      "stalin sort",
+      "sortirovka stalina"
+     ],
+     "s": 0.002,
+     "en": "Stalin sort"
+    },
+    {
+     "c": "Introsort",
+     "a": [
+      "интросорт",
+      "introspective sort"
+     ],
+     "s": 0.002,
+     "en": "Introsort"
+    },
+    {
+     "c": "Stooge sort",
+     "a": [
+      "сортировка по-тупому",
+      "stooge"
+     ],
+     "s": 0.002,
+     "en": "Stooge sort"
+    },
+    {
+     "c": "Timsort",
+     "a": [
+      "тимсорт",
+      "tim sort"
+     ],
+     "s": 0.0025,
+     "en": "Timsort"
+    },
+    {
+     "c": "Битоническая сортировка",
+     "a": [
+      "bitonic sort",
+      "bitonic",
+      "bitonicheskaya sortirovka",
+      "bitonicheskaia sortirovka"
+     ],
+     "s": 0.0015,
+     "en": "Bitonic sort"
+    },
+    {
+     "c": "Блинная сортировка",
+     "a": [
+      "pancake sort",
+      "pancake sorting",
+      "blinnaya sortirovka",
+      "blinnaia sortirovka"
+     ],
+     "s": 0.001,
+     "en": "Pancake sorting"
+    },
+    {
+     "c": "Cycle sort",
+     "a": [
+      "циклическая сортировка"
+     ],
+     "s": 0.001,
+     "en": "Cycle sort"
+    },
+    {
+     "c": "Pigeonhole sort",
+     "a": [],
+     "s": 0.001,
+     "en": "Pigeonhole sort"
+    },
+    {
+     "c": "Smoothsort",
+     "a": [],
+     "s": 0.0008,
+     "en": "Smoothsort"
+    },
+    {
+     "c": "Patience sort",
+     "a": [
+      "patience sorting"
+     ],
+     "s": 0.0008,
+     "en": "Patience sort"
+    },
+    {
+     "c": "Tournament sort",
+     "a": [],
+     "s": 0.0008,
+     "en": "Tournament sort"
+    },
+    {
+     "c": "Чёт-нечет сортировка",
+     "a": [
+      "odd-even sort",
+      "чёт нечет",
+      "chyot-nechet sortirovka",
+      "chet-nechet sortirovka"
+     ],
+     "s": 0.0008,
+     "en": "Odd-even sort"
+    },
+    {
+     "c": "Binary insertion sort",
+     "a": [
+      "binariy insertion sort",
+      "binaryy insertion sort"
+     ],
+     "s": 0.0006,
+     "en": "Binary insertion sort"
+    },
+    {
+     "c": "Slowsort",
+     "a": [],
+     "s": 0.0005,
+     "en": "Slowsort"
+    },
+    {
+     "c": "Bead sort",
+     "a": [
+      "бусинная сортировка",
+      "gravity sort"
+     ],
+     "s": 0.0005,
+     "en": "Bead sort"
+    },
+    {
+     "c": "Strand sort",
+     "a": [],
+     "s": 0.0005,
+     "en": "Strand sort"
+    },
+    {
+     "c": "Library sort",
+     "a": [
+      "gapped insertion sort",
+      "librariy sort",
+      "libraryy sort"
+     ],
+     "s": 0.0004,
+     "en": "Library sort"
+    },
+    {
+     "c": "Block sort",
+     "a": [
+      "wikisort"
+     ],
+     "s": 0.0004,
+     "en": "Block sort"
+    },
+    {
+     "c": "Quantum bogosort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Quantum bogosort"
+    },
+    {
+     "c": "Spreadsort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Spreadsort"
+    },
+    {
+     "c": "Flashsort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Flashsort"
+    },
+    {
+     "c": "American flag sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "American flag sort"
+    },
+    {
+     "c": "Merge insertion sort",
+     "a": [
+      "ford-johnson"
+     ],
+     "s": 0.0003,
+     "en": "Merge-insertion sort"
+    },
+    {
+     "c": "Dual-pivot quicksort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Dual-pivot quicksort"
+    },
+    {
+     "c": "Samplesort",
+     "a": [
+      "sample sort"
+     ],
+     "s": 0.0003,
+     "en": "Samplesort"
+    },
+    {
+     "c": "Burstsort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Burstsort"
+    },
+    {
+     "c": "Cubesort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Cubesort"
+    },
+    {
+     "c": "Postman sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Postman sort"
+    },
+    {
+     "c": "Proxmap sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Proxmap sort"
+    },
+    {
+     "c": "Cartesian tree sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Cartesian tree sort"
+    },
+    {
+     "c": "Weak-heap sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Weak-heap sort"
+    },
+    {
+     "c": "Shearsort",
+     "a": [
+      "shear sort"
+     ],
+     "s": 0.0003,
+     "en": "Shearsort"
+    },
+    {
+     "c": "Interpolation sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Interpolation sort"
+    },
+    {
+     "c": "Exchange sort",
+     "a": [],
+     "s": 0.0008,
+     "en": "Exchange sort"
+    },
+    {
+     "c": "Bozosort",
+     "a": [
+      "bozo sort"
+     ],
+     "s": 0.0008,
+     "en": "Bozosort"
+    },
+    {
+     "c": "Bogobogosort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Bogobogosort"
+    },
+    {
+     "c": "Natural merge sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Natural merge sort"
+    },
+    {
+     "c": "Odd-even merge sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Odd-even merge sort"
+    },
+    {
+     "c": "I Can't Believe It Can Sort",
+     "a": [
+      "icant believe it can sort"
+     ],
+     "s": 0.0003,
+     "en": "I Can't Believe It Can Sort"
+    },
+    {
+     "c": "pdqsort",
+     "a": [
+      "pattern-defeating quicksort"
+     ],
+     "s": 0.0005,
+     "en": "pdqsort"
+    },
+    {
+     "c": "Ska sort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Ska sort"
+    },
+    {
+     "c": "Funnelsort",
+     "a": [],
+     "s": 0.0003,
+     "en": "Funnelsort"
+    },
+    {
+     "c": "Heapsort с Флойдом",
+     "a": [
+      "floyd's heapsort",
+      "floyd heapsort",
+      "heapsort s floydom"
+     ],
+     "s": 0.0003,
+     "en": "Floyd's heapsort"
+    }
+   ],
+   "reject": [
+    "бинарный поиск",
+    "двоичный поиск",
+    "binary search",
+    "dijkstra",
+    "дейкстра",
+    "bfs",
+    "dfs",
+    "order by"
+   ],
+   "golden": {
+    "c": "Timsort",
+    "why": "его написал Тим Питерс в 2002 году для Python; позже его взяли и другие языки и платформы"
+   },
+   "judgeHint": "Засчитывать алгоритмы сортировки: классические (быстрая, слиянием), экзотические (блинная, битоническая) и шуточные (богосорт, сортировка сном). Алгоритмы поиска и обхода графов не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "бинарный поиск": "это поиск, а не сортировка",
+    "двоичный поиск": "это поиск, а не сортировка",
+    "binary search": "это поиск, а не сортировка",
+    "dijkstra": "это поиск кратчайшего пути, а не сортировка",
+    "дейкстра": "это поиск кратчайшего пути, а не сортировка",
+    "bfs": "это обход графа, а не сортировка",
+    "dfs": "это обход графа, а не сортировка",
+    "order by": "это оператор SQL, а не алгоритм"
+   },
+   "en": {
+    "text": "Name a sorting algorithm",
+    "note": "Joke algorithms count too",
+    "hint": "Count sorting algorithms: classic (quicksort, merge sort), exotic (pancake, bitonic) and joke ones (bogosort, sleep sort). Search algorithms and graph traversals do not count. Russian and English names count the same.",
+    "golden": "Tim Peters wrote it in 2002 for Python",
+    "rejectWhy": {
+     "binary search": "a search, not a sort",
+     "dijkstra": "a shortest-path algorithm, not a sort",
+     "bfs": "a graph traversal, not a sort",
+     "dfs": "a graph traversal, not a sort",
+     "order by": "an SQL clause, not an algorithm"
+    }
+   }
+  },
+  {
+   "id": "i2r4",
+   "text": "Назовите фильм или сериал о программистах, хакерах или искусственном интеллекте",
+   "note": "Где это главная тема, а не одна сцена",
+   "strip": [
+    "фильм",
+    "сериал",
+    "film",
+    "movie",
+    "series",
+    "tv series",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Матрица",
+     "a": [
+      "the matrix",
+      "matrix",
+      "матрица 1999",
+      "matritsa"
+     ],
+     "s": 0.175,
+     "en": "The Matrix"
+    },
+    {
+     "c": "Социальная сеть",
+     "a": [
+      "the social network",
+      "social network",
+      "sotsialnaya set",
+      "sotsialnaia set"
+     ],
+     "s": 0.0701,
+     "en": "The Social Network"
+    },
+    {
+     "c": "Мистер Робот",
+     "a": [
+      "mr robot",
+      "mister robot"
+     ],
+     "s": 0.0701,
+     "en": "Mr. Robot"
+    },
+    {
+     "c": "Хакеры",
+     "a": [
+      "hackers",
+      "khakery",
+      "hakery",
+      "khakeriy",
+      "khakeryy"
+     ],
+     "s": 0.0614,
+     "en": "Hackers"
+    },
+    {
+     "c": "Кремниевая долина",
+     "a": [
+      "silicon valley",
+      "kremniyevaya dolina",
+      "kremnievaia dolina"
+     ],
+     "s": 0.0614,
+     "en": "Silicon Valley"
+    },
+    {
+     "c": "Терминатор",
+     "a": [
+      "terminator",
+      "the terminator"
+     ],
+     "s": 0.0614,
+     "en": "The Terminator"
+    },
+    {
+     "c": "Из машины",
+     "a": [
+      "ex machina",
+      "экс махина",
+      "iz mashiny",
+      "iz mashiniy",
+      "iz mashinyy"
+     ],
+     "s": 0.0438,
+     "en": "Ex Machina"
+    },
+    {
+     "c": "Она",
+     "a": [
+      "her",
+      "ona"
+     ],
+     "s": 0.0351,
+     "en": "Her"
+    },
+    {
+     "c": "Военные игры",
+     "a": [
+      "wargames",
+      "war games",
+      "voyennyye igry",
+      "voennye igry",
+      "voyennyye igriy",
+      "voyennyye igryy"
+     ],
+     "s": 0.0307,
+     "en": "WarGames"
+    },
+    {
+     "c": "Я, робот",
+     "a": [
+      "i robot",
+      "ya, robot",
+      "ia, robot"
+     ],
+     "s": 0.0263,
+     "en": "I, Robot"
+    },
+    {
+     "c": "Трон",
+     "a": [
+      "tron",
+      "трон наследие",
+      "tron legacy"
+     ],
+     "s": 0.0263,
+     "en": "Tron"
+    },
+    {
+     "c": "Игра в имитацию",
+     "a": [
+      "the imitation game",
+      "imitation game",
+      "igra v imitatsiyu",
+      "igra v imitatsiiu"
+     ],
+     "s": 0.0263,
+     "en": "The Imitation Game"
+    },
+    {
+     "c": "Бегущий по лезвию",
+     "a": [
+      "blade runner",
+      "begushchy po lezviyu",
+      "beguschy po lezviiu",
+      "begushchiy po lezviyu",
+      "begushchyy po lezviyu"
+     ],
+     "s": 0.0263,
+     "en": "Blade Runner"
+    },
+    {
+     "c": "Космическая одиссея 2001",
+     "a": [
+      "2001 космическая одиссея",
+      "2001 a space odyssey",
+      "2001",
+      "hal 9000",
+      "kosmicheskaya odisseya 2001",
+      "kosmicheskaia odisseia 2001"
+     ],
+     "s": 0.0175,
+     "en": "2001: A Space Odyssey"
+    },
+    {
+     "c": "Искусственный разум",
+     "a": [
+      "a.i. artificial intelligence",
+      "a.i.",
+      "iskusstvenny razum",
+      "iskusstvenniy razum",
+      "iskusstvennyy razum"
+     ],
+     "s": 0.0175,
+     "en": "A.I. Artificial Intelligence"
+    },
+    {
+     "c": "Компьютерщики",
+     "a": [
+      "the it crowd",
+      "it crowd",
+      "айтишники",
+      "ит крауд",
+      "kompyutershchiki",
+      "kompiuterschiki"
+     ],
+     "s": 0.0175,
+     "en": "The IT Crowd"
+    },
+    {
+     "c": "Мир Дикого Запада",
+     "a": [
+      "westworld",
+      "mir dikogo zapada"
+     ],
+     "s": 0.0131,
+     "en": "Westworld"
+    },
+    {
+     "c": "Остановись и гори",
+     "a": [
+      "halt and catch fire",
+      "ostanovis i gori"
+     ],
+     "s": 0.0105,
+     "en": "Halt and Catch Fire"
+    },
+    {
+     "c": "Призрак в доспехах",
+     "a": [
+      "ghost in the shell",
+      "prizrak v dospekhakh",
+      "prizrak v dospehah"
+     ],
+     "s": 0.00877,
+     "en": "Ghost in the Shell"
+    },
+    {
+     "c": "Робот по имени Чаппи",
+     "a": [
+      "chappie",
+      "чаппи",
+      "robot po imeni chappi"
+     ],
+     "s": 0.00877,
+     "en": "Chappie"
+    },
+    {
+     "c": "Двухсотлетний человек",
+     "a": [
+      "bicentennial man",
+      "dvukhsotletny chelovek",
+      "dvuhsotletny chelovek",
+      "dvukhsotletniy chelovek",
+      "dvukhsotletnyy chelovek"
+     ],
+     "s": 0.00877,
+     "en": "Bicentennial Man"
+    },
+    {
+     "c": "Лучше, чем люди",
+     "a": [
+      "better than us",
+      "luchshe, chem lyudi",
+      "luchshe, chem liudi"
+     ],
+     "s": 0.00877,
+     "en": "Better Than Us"
+    },
+    {
+     "c": "Пираты Силиконовой долины",
+     "a": [
+      "pirates of silicon valley",
+      "piraty silikonovoy doliny",
+      "piratiy silikonovoy doliniy",
+      "piratyy silikonovoy dolinyy"
+     ],
+     "s": 0.00701,
+     "en": "Pirates of Silicon Valley"
+    },
+    {
+     "c": "Джобс",
+     "a": [
+      "jobs",
+      "стив джобс",
+      "steve jobs",
+      "dzhobs"
+     ],
+     "s": 0.00701,
+     "en": "Jobs"
+    },
+    {
+     "c": "Превосходство",
+     "a": [
+      "transcendence",
+      "prevoskhodstvo",
+      "prevoshodstvo"
+     ],
+     "s": 0.00614,
+     "en": "Transcendence"
+    },
+    {
+     "c": "Сноуден",
+     "a": [
+      "snowden",
+      "snouden"
+     ],
+     "s": 0.00526,
+     "en": "Snowden"
+    },
+    {
+     "c": "Митчеллы против машин",
+     "a": [
+      "the mitchells vs the machines",
+      "mitchells vs the machines",
+      "mitchelly protiv mashin",
+      "mitchelliy protiv mashin",
+      "mitchellyy protiv mashin"
+     ],
+     "s": 0.00526,
+     "en": "The Mitchells vs. the Machines"
+    },
+    {
+     "c": "Главный герой",
+     "a": [
+      "free guy",
+      "glavny geroy",
+      "glavniy geroy",
+      "glavnyy geroy"
+     ],
+     "s": 0.00438,
+     "en": "Free Guy"
+    },
+    {
+     "c": "Подозреваемые",
+     "a": [
+      "person of interest",
+      "podozrevayemyye",
+      "podozrevaemye"
+     ],
+     "s": 0.00701,
+     "en": "Person of Interest"
+    },
+    {
+     "c": "Devs",
+     "a": [
+      "девс"
+     ],
+     "s": 0.00438,
+     "en": "Devs"
+    },
+    {
+     "c": "Рыба-меч",
+     "a": [
+      "swordfish",
+      "ryba-mech"
+     ],
+     "s": 0.00351,
+     "en": "Swordfish"
+    },
+    {
+     "c": "Сеть",
+     "a": [
+      "the net",
+      "set"
+     ],
+     "s": 0.00351,
+     "en": "The Net"
+    },
+    {
+     "c": "Газонокосильщик",
+     "a": [
+      "the lawnmower man",
+      "lawnmower man",
+      "gazonokosilshchik",
+      "gazonokosilschik"
+     ],
+     "s": 0.00351,
+     "en": "The Lawnmower Man"
+    },
+    {
+     "c": "M3GAN",
+     "a": [
+      "меган",
+      "megan"
+     ],
+     "s": 0.00351,
+     "en": "M3GAN"
+    },
+    {
+     "c": "Сфера",
+     "a": [
+      "the circle",
+      "sfera"
+     ],
+     "s": 0.00351,
+     "en": "The Circle"
+    },
+    {
+     "c": "Кроссовки",
+     "a": [
+      "sneakers",
+      "krossovki"
+     ],
+     "s": 0.00263,
+     "en": "Sneakers"
+    },
+    {
+     "c": "Джонни-мнемоник",
+     "a": [
+      "johnny mnemonic",
+      "dzhonni-mnemonik"
+     ],
+     "s": 0.00263,
+     "en": "Johnny Mnemonic"
+    },
+    {
+     "c": "Глаз орла",
+     "a": [
+      "eagle eye",
+      "glaz orla",
+      "eagle ee"
+     ],
+     "s": 0.00263,
+     "en": "Eagle Eye"
+    },
+    {
+     "c": "Короткое замыкание",
+     "a": [
+      "short circuit",
+      "korotkoye zamykaniye",
+      "korotkoe zamykanie"
+     ],
+     "s": 0.00263,
+     "en": "Short Circuit"
+    },
+    {
+     "c": "Кто я",
+     "a": [
+      "who am i",
+      "who am i kein system ist sicher",
+      "kto ya",
+      "kto ia"
+     ],
+     "s": 0.00263,
+     "en": "Who Am I"
+    },
+    {
+     "c": "Кибер",
+     "a": [
+      "blackhat",
+      "kiber",
+      "blachat"
+     ],
+     "s": 0.00263,
+     "en": "Blackhat"
+    },
+    {
+     "c": "AlphaGo",
+     "a": [
+      "альфаго",
+      "альфа го"
+     ],
+     "s": 0.00263,
+     "en": "AlphaGo"
+    },
+    {
+     "c": "Люди",
+     "a": [
+      "humans",
+      "lyudi",
+      "liudi"
+     ],
+     "s": 0.00263,
+     "en": "Humans"
+    },
+    {
+     "c": "Автоматы",
+     "a": [
+      "automata",
+      "avtomaty",
+      "avtomatiy",
+      "avtomatyy"
+     ],
+     "s": 0.00175,
+     "en": "Automata"
+    },
+    {
+     "c": "Антитраст",
+     "a": [
+      "antitrust",
+      "antitrast"
+     ],
+     "s": 0.00175,
+     "en": "Antitrust"
+    },
+    {
+     "c": "Колосс: проект Форбина",
+     "a": [
+      "colossus the forbin project",
+      "colossus",
+      "koloss: proyekt forbina",
+      "koloss: proekt forbina"
+     ],
+     "s": 0.00131,
+     "en": "Colossus: The Forbin Project"
+    },
+    {
+     "c": "Ох уж эта наука",
+     "a": [
+      "weird science",
+      "okh uzh eta nauka",
+      "oh uzh eta nauka"
+     ],
+     "s": 0.000877,
+     "en": "Weird Science"
+    },
+    {
+     "c": "Zero Days",
+     "a": [
+      "зеро дэйз",
+      "нулевые дни"
+     ],
+     "s": 0.000877,
+     "en": "Zero Days"
+    },
+    {
+     "c": "Pantheon",
+     "a": [
+      "пантеон"
+     ],
+     "s": 0.000877,
+     "en": "Pantheon"
+    },
+    {
+     "c": "Upgrade",
+     "a": [
+      "апгрейд"
+     ],
+     "s": 0.000877,
+     "en": "Upgrade"
+    },
+    {
+     "c": "Serial Experiments Lain",
+     "a": [
+      "lain",
+      "лэйн"
+     ],
+     "s": 0.000701,
+     "en": "Serial Experiments Lain"
+    },
+    {
+     "c": "Lo and Behold",
+     "a": [
+      "lo and behold, reveries of the connected world"
+     ],
+     "s": 0.000351,
+     "en": "Lo and Behold, Reveries of the Connected World"
+    },
+    {
+     "c": "Algorithm",
+     "a": [
+      "алгоритм"
+     ],
+     "s": 0.000438,
+     "en": "Algorithm"
+    },
+    {
+     "c": "The Great Hack",
+     "a": [
+      "великий хак"
+     ],
+     "s": 0.000438,
+     "en": "The Great Hack"
+    },
+    {
+     "c": "Code 2600",
+     "a": [],
+     "s": 0.000263,
+     "en": "Code 2600"
+    },
+    {
+     "c": "Revolution OS",
+     "a": [],
+     "s": 0.000351,
+     "en": "Revolution OS"
+    },
+    {
+     "c": "Триумф ботаников",
+     "a": [
+      "triumph of the nerds",
+      "triumf botanikov"
+     ],
+     "s": 0.000351,
+     "en": "Triumph of the Nerds"
+    },
+    {
+     "c": "Интернет-мальчик",
+     "a": [
+      "the internet's own boy",
+      "internets own boy",
+      "internet-malchik"
+     ],
+     "s": 0.000701,
+     "en": "The Internet's Own Boy"
+    },
+    {
+     "c": "Мы - легион",
+     "a": [
+      "we are legion",
+      "we are legion the story of the hacktivists",
+      "my - legion",
+      "miy - legion",
+      "myy - legion"
+     ],
+     "s": 0.000438,
+     "en": "We Are Legion"
+    },
+    {
+     "c": "Computer Chess",
+     "a": [
+      "компьютерные шахматы"
+     ],
+     "s": 0.000351,
+     "en": "Computer Chess"
+    },
+    {
+     "c": "Пятая власть",
+     "a": [
+      "the fifth estate",
+      "fifth estate",
+      "pyataya vlast",
+      "piataia vlast"
+     ],
+     "s": 0.00263,
+     "en": "The Fifth Estate"
+    },
+    {
+     "c": "Семя демона",
+     "a": [
+      "demon seed",
+      "semya demona",
+      "semia demona"
+     ],
+     "s": 0.000351,
+     "en": "Demon Seed"
+    },
+    {
+     "c": "Start-Up",
+     "a": [
+      "стартап"
+     ],
+     "s": 0.000877,
+     "en": "Start-Up"
+    },
+    {
+     "c": "Пи",
+     "a": [
+      "pi",
+      "π"
+     ],
+     "s": 0.00263,
+     "en": "Pi"
+    }
+   ],
+   "reject": [
+    "чёрное зеркало",
+    "черное зеркало",
+    "black mirror",
+    "star wars",
+    "звёздные войны",
+    "interstellar"
+   ],
+   "golden": {
+    "c": "Колосс: проект Форбина",
+    "why": "фильм 1970 года: американская оборонная система Colossus обретает разум; он снят по роману Деннис Фельтем Джонс 1966 года"
+   },
+   "judgeHint": "Засчитывать фильмы, сериалы и документальные фильмы, где программисты, хакеры или ИИ являются главной темой (Матрица, Мистер Робот, Из машины). Антологии о технологиях и фильмы, где ИИ лишь одна из линий, не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "чёрное зеркало": "антология о технологиях, а не фильм или сериал про программистов, хакеров или ИИ",
+    "черное зеркало": "антология о технологиях, а не фильм или сериал про программистов, хакеров или ИИ",
+    "black mirror": "антология о технологиях, а не фильм или сериал про программистов, хакеров или ИИ",
+    "star wars": "ИИ там лишь одна из линий, а не главная тема",
+    "звёздные войны": "ИИ там лишь одна из линий, а не главная тема",
+    "interstellar": "ИИ там лишь одна из линий, а не главная тема"
+   },
+   "en": {
+    "text": "Name a film or TV series about programmers, hackers or AI",
+    "note": "Where it is a main theme, not one scene",
+    "hint": "Count films, series and documentaries where programmers, hackers or AI are the main theme (The Matrix, Mr. Robot, Ex Machina). Tech anthologies and films where AI is only a side thread do not count. Russian and English names count the same.",
+    "golden": "a 1970 American film in which an advanced defense system named Colossus becomes sentient; it is based on a 1966 novel by Dennis Feltham Jones",
+    "rejectWhy": {
+     "black mirror": "a tech anthology, not a film or series about programmers, hackers or AI",
+     "star wars": "AI is a side thread, not the main theme",
+     "interstellar": "AI is a side thread, not the main theme"
+    }
+   }
+  },
+  {
+   "id": "i2r5",
+   "text": "Назовите распределение вероятностей",
+   "note": "Как нормальное распределение",
+   "strip": [
+    "распределение",
+    "distribution",
+    "закон",
+    "the",
+    "law"
+   ],
+   "answers": [
+    {
+     "c": "Нормальное",
+     "a": [
+      "normal",
+      "гауссово",
+      "гаусса",
+      "gaussian",
+      "normal distribution",
+      "колоколообразное",
+      "кривая гаусса",
+      "normal (gaussian)",
+      "normalnoye",
+      "normalnoe"
+     ],
+     "s": 0.262,
+     "en": "Normal (Gaussian)"
+    },
+    {
+     "c": "Равномерное",
+     "a": [
+      "uniform",
+      "uniform distribution",
+      "ravnomernoye",
+      "ravnomernoe"
+     ],
+     "s": 0.131,
+     "en": "Uniform"
+    },
+    {
+     "c": "Пуассона",
+     "a": [
+      "poisson",
+      "распределение пуассона",
+      "poisson distribution",
+      "puassona"
+     ],
+     "s": 0.0936,
+     "en": "Poisson"
+    },
+    {
+     "c": "Биномиальное",
+     "a": [
+      "binomial",
+      "binomial distribution",
+      "binomialnoye",
+      "binomialnoe"
+     ],
+     "s": 0.0936,
+     "en": "Binomial"
+    },
+    {
+     "c": "Экспоненциальное",
+     "a": [
+      "exponential",
+      "показательное",
+      "exponential distribution",
+      "eksponentsialnoye",
+      "eksponentsialnoe"
+     ],
+     "s": 0.0655,
+     "en": "Exponential"
+    },
+    {
+     "c": "Бернулли",
+     "a": [
+      "bernoulli",
+      "распределение бернулли",
+      "bernoulli distribution",
+      "bernulli"
+     ],
+     "s": 0.0468,
+     "en": "Bernoulli"
+    },
+    {
+     "c": "Стьюдента",
+     "a": [
+      "student",
+      "t-распределение",
+      "student t",
+      "students t",
+      "t distribution",
+      "styudenta",
+      "stiudenta"
+     ],
+     "s": 0.0374,
+     "en": "Student's t"
+    },
+    {
+     "c": "Хи-квадрат",
+     "a": [
+      "chi-squared",
+      "пирсона",
+      "распределение пирсона",
+      "chi square",
+      "khi-kvadrat",
+      "hi-kvadrat"
+     ],
+     "s": 0.0328,
+     "en": "Chi-squared"
+    },
+    {
+     "c": "Бета",
+     "a": [
+      "beta",
+      "бета-распределение",
+      "beta distribution"
+     ],
+     "s": 0.0234,
+     "en": "Beta"
+    },
+    {
+     "c": "Гамма",
+     "a": [
+      "gamma",
+      "гамма-распределение",
+      "gamma distribution"
+     ],
+     "s": 0.0234,
+     "en": "Gamma"
+    },
+    {
+     "c": "Геометрическое",
+     "a": [
+      "geometric",
+      "geometric distribution",
+      "geometricheskoye",
+      "geometricheskoe"
+     ],
+     "s": 0.014,
+     "en": "Geometric"
+    },
+    {
+     "c": "Логнормальное",
+     "a": [
+      "log-normal",
+      "lognormal",
+      "lognormalnoye",
+      "lognormalnoe"
+     ],
+     "s": 0.014,
+     "en": "Log-normal"
+    },
+    {
+     "c": "Вейбулла",
+     "a": [
+      "weibull",
+      "распределение вейбулла",
+      "weibull distribution",
+      "veybulla"
+     ],
+     "s": 0.0112,
+     "en": "Weibull"
+    },
+    {
+     "c": "Парето",
+     "a": [
+      "pareto",
+      "распределение парето",
+      "pareto distribution"
+     ],
+     "s": 0.00936,
+     "en": "Pareto"
+    },
+    {
+     "c": "Мультиномиальное",
+     "a": [
+      "multinomial",
+      "multinomial distribution",
+      "multinomialnoye",
+      "multinomialnoe"
+     ],
+     "s": 0.00562,
+     "en": "Multinomial"
+    },
+    {
+     "c": "Гипергеометрическое",
+     "a": [
+      "hypergeometric",
+      "hypergeometric distribution",
+      "gipergeometricheskoye",
+      "gipergeometricheskoe"
+     ],
+     "s": 0.00562,
+     "en": "Hypergeometric"
+    },
+    {
+     "c": "Лапласа",
+     "a": [
+      "laplace",
+      "распределение лапласа",
+      "laplace distribution",
+      "laplasa"
+     ],
+     "s": 0.00562,
+     "en": "Laplace"
+    },
+    {
+     "c": "Фишера",
+     "a": [
+      "фишера-снедекора",
+      "f-распределение",
+      "f distribution",
+      "snedecor",
+      "f-distribution (fisher-snedecor)",
+      "fishera"
+     ],
+     "s": 0.00562,
+     "en": "F-distribution (Fisher-Snedecor)"
+    },
+    {
+     "c": "Коши",
+     "a": [
+      "cauchy",
+      "распределение коши",
+      "cauchy distribution",
+      "koshi"
+     ],
+     "s": 0.00187,
+     "en": "Cauchy"
+    },
+    {
+     "c": "Дирихле",
+     "a": [
+      "dirichlet",
+      "dirichlet distribution",
+      "dirikhle",
+      "dirihle"
+     ],
+     "s": 0.00374,
+     "en": "Dirichlet"
+    },
+    {
+     "c": "Логистическое",
+     "a": [
+      "logistic",
+      "logistic distribution",
+      "logisticheskoye",
+      "logisticheskoe"
+     ],
+     "s": 0.00374,
+     "en": "Logistic"
+    },
+    {
+     "c": "Отрицательное биномиальное",
+     "a": [
+      "negative binomial",
+      "otritsatelnoye binomialnoye",
+      "otritsatelnoe binomialnoe"
+     ],
+     "s": 0.00374,
+     "en": "Negative binomial"
+    },
+    {
+     "c": "Треугольное",
+     "a": [
+      "triangular",
+      "triangular distribution",
+      "treugolnoye",
+      "treugolnoe"
+     ],
+     "s": 0.00374,
+     "en": "Triangular"
+    },
+    {
+     "c": "Ципфа",
+     "a": [
+      "zipf",
+      "закон ципфа",
+      "zipf's law",
+      "zipf distribution",
+      "tsipfa"
+     ],
+     "s": 0.00281,
+     "en": "Zipf"
+    },
+    {
+     "c": "Бенфорда",
+     "a": [
+      "benford",
+      "закон бенфорда",
+      "benford's law",
+      "benforda"
+     ],
+     "s": 0.00281,
+     "en": "Benford"
+    },
+    {
+     "c": "Многомерное нормальное",
+     "a": [
+      "multivariate normal",
+      "multivariate gaussian",
+      "mnogomernoye normalnoye",
+      "mnogomernoe normalnoe"
+     ],
+     "s": 0.00281,
+     "en": "Multivariate normal"
+    },
+    {
+     "c": "Эрланга",
+     "a": [
+      "erlang",
+      "erlang distribution",
+      "erlanga"
+     ],
+     "s": 0.00187,
+     "en": "Erlang"
+    },
+    {
+     "c": "Рэлея",
+     "a": [
+      "rayleigh",
+      "релея",
+      "rayleigh distribution",
+      "releya",
+      "releia"
+     ],
+     "s": 0.00187,
+     "en": "Rayleigh"
+    },
+    {
+     "c": "Максвелла",
+     "a": [
+      "maxwell-boltzmann",
+      "максвелла-больцмана",
+      "maxwell",
+      "maksvella"
+     ],
+     "s": 0.00187,
+     "en": "Maxwell-Boltzmann"
+    },
+    {
+     "c": "Категориальное",
+     "a": [
+      "categorical",
+      "categorical distribution",
+      "kategorialnoye",
+      "kategorialnoe"
+     ],
+     "s": 0.00187,
+     "en": "Categorical"
+    },
+    {
+     "c": "Гумбеля",
+     "a": [
+      "gumbel",
+      "gumbel distribution",
+      "gumbelya",
+      "gumbelia"
+     ],
+     "s": 0.000936,
+     "en": "Gumbel"
+    },
+    {
+     "c": "Обратное гамма",
+     "a": [
+      "inverse gamma",
+      "obratnoye gamma",
+      "obratnoe gamma"
+     ],
+     "s": 0.000562,
+     "en": "Inverse gamma"
+    },
+    {
+     "c": "Леви",
+     "a": [
+      "levy",
+      "lévy",
+      "levi"
+     ],
+     "s": 0.000562,
+     "en": "Lévy"
+    },
+    {
+     "c": "Вишарта",
+     "a": [
+      "wishart",
+      "wishart distribution",
+      "visharta"
+     ],
+     "s": 0.000468,
+     "en": "Wishart"
+    },
+    {
+     "c": "Мизеса",
+     "a": [
+      "von mises",
+      "фон мизеса",
+      "von mises distribution",
+      "mizesa"
+     ],
+     "s": 0.000374,
+     "en": "Von Mises"
+    },
+    {
+     "c": "Обратное гауссово",
+     "a": [
+      "inverse gaussian",
+      "wald",
+      "вальда",
+      "obratnoye gaussovo",
+      "obratnoe gaussovo"
+     ],
+     "s": 0.000374,
+     "en": "Inverse Gaussian"
+    },
+    {
+     "c": "Гомпертца",
+     "a": [
+      "gompertz",
+      "gomperttsa"
+     ],
+     "s": 0.000374,
+     "en": "Gompertz"
+    },
+    {
+     "c": "Скеллама",
+     "a": [
+      "skellam",
+      "skellama"
+     ],
+     "s": 0.000281,
+     "en": "Skellam"
+    },
+    {
+     "c": "Радемахера",
+     "a": [
+      "rademacher",
+      "rademakhera",
+      "rademahera"
+     ],
+     "s": 0.000281,
+     "en": "Rademacher"
+    },
+    {
+     "c": "Твиди",
+     "a": [
+      "tweedie",
+      "tvidi"
+     ],
+     "s": 0.000281,
+     "en": "Tweedie"
+    },
+    {
+     "c": "Бёрра",
+     "a": [
+      "burr",
+      "burr distribution",
+      "byorra",
+      "berra"
+     ],
+     "s": 0.000281,
+     "en": "Burr"
+    },
+    {
+     "c": "Кумарасвами",
+     "a": [
+      "kumaraswamy",
+      "kumarasvami"
+     ],
+     "s": 0.000281,
+     "en": "Kumaraswamy"
+    },
+    {
+     "c": "Ирвина-Холла",
+     "a": [
+      "irwin-hall",
+      "irvina-kholla",
+      "irvina-holla"
+     ],
+     "s": 0.000281,
+     "en": "Irwin-Hall"
+    },
+    {
+     "c": "Бейтса",
+     "a": [
+      "bates",
+      "beytsa"
+     ],
+     "s": 0.000281,
+     "en": "Bates"
+    },
+    {
+     "c": "Дискретное равномерное",
+     "a": [
+      "discrete uniform",
+      "diskretnoye ravnomernoye",
+      "diskretnoe ravnomernoe"
+     ],
+     "s": 0.00281,
+     "en": "Discrete uniform"
+    },
+    {
+     "c": "Полунормальное",
+     "a": [
+      "half-normal",
+      "polunormalnoye",
+      "polunormalnoe"
+     ],
+     "s": 0.000749,
+     "en": "Half-normal"
+    },
+    {
+     "c": "Нецентральное хи-квадрат",
+     "a": [
+      "noncentral chi-squared",
+      "netsentralnoye khi-kvadrat",
+      "netsentralnoe hi-kvadrat"
+     ],
+     "s": 0.000281,
+     "en": "Noncentral chi-squared"
+    },
+    {
+     "c": "Фреше",
+     "a": [
+      "frechet",
+      "fréchet",
+      "freshe"
+     ],
+     "s": 0.000468,
+     "en": "Fréchet"
+    },
+    {
+     "c": "Райса",
+     "a": [
+      "rice",
+      "rice distribution",
+      "raysa"
+     ],
+     "s": 0.000374,
+     "en": "Rice"
+    },
+    {
+     "c": "Накагами",
+     "a": [
+      "nakagami"
+     ],
+     "s": 0.000281,
+     "en": "Nakagami"
+    },
+    {
+     "c": "Бета-биномиальное",
+     "a": [
+      "beta-binomial",
+      "beta-binomialnoye",
+      "beta-binomialnoe"
+     ],
+     "s": 0.000374,
+     "en": "Beta-binomial"
+    },
+    {
+     "c": "Логарифмическое",
+     "a": [
+      "logarithmic",
+      "log-series",
+      "logarithmic (log-series)",
+      "logarifmicheskoye",
+      "logarifmicheskoe"
+     ],
+     "s": 0.000374,
+     "en": "Logarithmic (log-series)"
+    },
+    {
+     "c": "Дзета",
+     "a": [
+      "zeta",
+      "zeta distribution",
+      "dzeta"
+     ],
+     "s": 0.000374,
+     "en": "Zeta"
+    },
+    {
+     "c": "Больцмана",
+     "a": [
+      "boltzmann",
+      "gibbs",
+      "распределение гиббса",
+      "boltzmann (gibbs)",
+      "boltsmana"
+     ],
+     "s": 0.000936,
+     "en": "Boltzmann (Gibbs)"
+    },
+    {
+     "c": "Фойгта",
+     "a": [
+      "voigt",
+      "foygta"
+     ],
+     "s": 0.000281,
+     "en": "Voigt"
+    },
+    {
+     "c": "Вигнера полукруговое",
+     "a": [
+      "wigner semicircle",
+      "полукруг вигнера",
+      "vignera polukrugovoye",
+      "vignera polukrugovoe"
+     ],
+     "s": 0.000281,
+     "en": "Wigner semicircle"
+    },
+    {
+     "c": "Арксинуса",
+     "a": [
+      "arcsine",
+      "arcsine distribution",
+      "arksinusa"
+     ],
+     "s": 0.000374,
+     "en": "Arcsine"
+    },
+    {
+     "c": "Колмогорова",
+     "a": [
+      "kolmogorov",
+      "kolmogorov distribution",
+      "kolmogorova"
+     ],
+     "s": 0.000374,
+     "en": "Kolmogorov"
+    },
+    {
+     "c": "Трейси-Видома",
+     "a": [
+      "tracy-widom",
+      "treysi-vidoma"
+     ],
+     "s": 0.000281,
+     "en": "Tracy-Widom"
+    },
+    {
+     "c": "Логит-нормальное",
+     "a": [
+      "logit-normal",
+      "logit-normalnoye",
+      "logit-normalnoe"
+     ],
+     "s": 0.000281,
+     "en": "Logit-normal"
+    },
+    {
+     "c": "Конвея-Максвелла-Пуассона",
+     "a": [
+      "conway-maxwell-poisson",
+      "com-poisson",
+      "konveya-maksvella-puassona",
+      "konveia-maksvella-puassona"
+     ],
+     "s": 0.000281,
+     "en": "Conway-Maxwell-Poisson"
+    },
+    {
+     "c": "Тьюки лямбда",
+     "a": [
+      "tukey lambda",
+      "tyuki lyambda",
+      "tiuki liambda"
+     ],
+     "s": 0.000281,
+     "en": "Tukey lambda"
+    },
+    {
+     "c": "Хотеллинга T-квадрат",
+     "a": [
+      "hotelling t-squared",
+      "hotelling",
+      "hotelling's t-squared",
+      "khotellinga t-kvadrat",
+      "hotellinga t-kvadrat"
+     ],
+     "s": 0.000281,
+     "en": "Hotelling's T-squared"
+    },
+    {
+     "c": "Бета-штрих",
+     "a": [
+      "beta prime",
+      "beta-shtrikh",
+      "beta-shtrih"
+     ],
+     "s": 0.000281,
+     "en": "Beta prime"
+    },
+    {
+     "c": "Усечённое нормальное",
+     "a": [
+      "truncated normal",
+      "truncated normal distribution",
+      "usechyonnoye normalnoye",
+      "usechennoe normalnoe"
+     ],
+     "s": 0.000468,
+     "en": "Truncated normal"
+    },
+    {
+     "c": "Хи-распределение",
+     "a": [
+      "chi distribution",
+      "chi",
+      "khi-raspredeleniye",
+      "hi-raspredelenie"
+     ],
+     "s": 0.000374,
+     "en": "Chi"
+    }
+   ],
+   "reject": [
+    "закон больших чисел",
+    "law of large numbers",
+    "центральная предельная теорема",
+    "central limit theorem",
+    "теорема байеса",
+    "bayes theorem",
+    "среднее",
+    "дисперсия",
+    "mean",
+    "variance"
+   ],
+   "golden": {
+    "c": "Коши",
+    "why": "у него не определены ни среднее, ни дисперсия; а среднее по выборке из него распределено точно так же, как одно наблюдение"
+   },
+   "judgeHint": "Засчитывать распределения вероятностей, дискретные и непрерывные, по названию (Пуассона, Вейбулла, хи-квадрат); слово «распределение» можно не добавлять. Теоремы (центральная предельная, закон больших чисел) и числовые характеристики (среднее, дисперсия) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "закон больших чисел": "это теорема, а не распределение",
+    "law of large numbers": "это теорема, а не распределение",
+    "центральная предельная теорема": "это теорема, а не распределение",
+    "central limit theorem": "это теорема, а не распределение",
+    "теорема байеса": "это теорема, а не распределение",
+    "bayes theorem": "это теорема, а не распределение",
+    "среднее": "это число, а не распределение",
+    "дисперсия": "это характеристика, а не распределение"
+   },
+   "en": {
+    "text": "Name a probability distribution",
+    "note": "Like the normal distribution",
+    "hint": "Count probability distributions, discrete and continuous, by name (Poisson, Weibull, chi-squared); the word 'distribution' may be omitted. Theorems (central limit theorem, law of large numbers) and numerical characteristics (mean, variance) do not count. Russian and English names count the same.",
+    "golden": "it has no defined mean or variance, and the mean of a sample from it is distributed exactly like a single observation",
+    "rejectWhy": {
+     "law of large numbers": "a theorem, not a distribution",
+     "central limit theorem": "a theorem, not a distribution",
+     "bayes theorem": "a theorem, not a distribution",
+     "mean": "a number, not a distribution",
+     "variance": "a characteristic, not a distribution"
+    }
+   }
+  },
+  {
+   "id": "i2r6",
+   "text": "Назовите основателя IT-компании",
+   "note": "Основателя или сооснователя; хватит фамилии",
+   "strip": [
+    "основатель",
+    "founder",
+    "co-founder",
+    "cofounder",
+    "создатель",
+    "the"
+   ],
+   "answers": [
+    {
+     "c": "Билл Гейтс",
+     "a": [
+      "гейтс",
+      "gates",
+      "bill gates",
+      "bill geyts"
+     ],
+     "s": 0.203,
+     "en": "Bill Gates"
+    },
+    {
+     "c": "Стив Джобс",
+     "a": [
+      "джобс",
+      "jobs",
+      "steve jobs",
+      "stiv dzhobs"
+     ],
+     "s": 0.0973,
+     "en": "Steve Jobs"
+    },
+    {
+     "c": "Марк Цукерберг",
+     "a": [
+      "цукерберг",
+      "zuckerberg",
+      "цукер",
+      "mark zuckerberg",
+      "mark tsukerberg"
+     ],
+     "s": 0.0811,
+     "en": "Mark Zuckerberg"
+    },
+    {
+     "c": "Илон Маск",
+     "a": [
+      "маск",
+      "musk",
+      "elon musk",
+      "ilon mask"
+     ],
+     "s": 0.073,
+     "en": "Elon Musk"
+    },
+    {
+     "c": "Джефф Безос",
+     "a": [
+      "безос",
+      "bezos",
+      "jeff bezos",
+      "dzheff bezos"
+     ],
+     "s": 0.0568,
+     "en": "Jeff Bezos"
+    },
+    {
+     "c": "Ларри Пейдж",
+     "a": [
+      "пейдж",
+      "page",
+      "larry page",
+      "larri peydzh"
+     ],
+     "s": 0.0406,
+     "en": "Larry Page"
+    },
+    {
+     "c": "Сергей Брин",
+     "a": [
+      "брин",
+      "brin",
+      "sergey brin"
+     ],
+     "s": 0.0406,
+     "en": "Sergey Brin"
+    },
+    {
+     "c": "Павел Дуров",
+     "a": [
+      "дуров",
+      "durov",
+      "pavel durov"
+     ],
+     "s": 0.0406,
+     "en": "Pavel Durov"
+    },
+    {
+     "c": "Стив Возняк",
+     "a": [
+      "возняк",
+      "wozniak",
+      "steve wozniak",
+      "stiv voznyak",
+      "stiv vozniak"
+     ],
+     "s": 0.0324,
+     "en": "Steve Wozniak"
+    },
+    {
+     "c": "Евгений Касперский",
+     "a": [
+      "касперский",
+      "kaspersky",
+      "eugene kaspersky",
+      "yevgeny kaspersky",
+      "evgeny kaspersky",
+      "yevgeniy kasperskiy",
+      "yevgenyy kasperskyy"
+     ],
+     "s": 0.0324,
+     "en": "Eugene Kaspersky"
+    },
+    {
+     "c": "Аркадий Волож",
+     "a": [
+      "волож",
+      "volozh",
+      "arkady volozh",
+      "arkadiy volozh",
+      "arkadyy volozh"
+     ],
+     "s": 0.0203,
+     "en": "Arkady Volozh"
+    },
+    {
+     "c": "Ларри Эллисон",
+     "a": [
+      "эллисон",
+      "ellison",
+      "larry ellison",
+      "larri ellison"
+     ],
+     "s": 0.0122,
+     "en": "Larry Ellison"
+    },
+    {
+     "c": "Джек Ма",
+     "a": [
+      "ма юнь",
+      "jack ma",
+      "dzhek ma"
+     ],
+     "s": 0.00973,
+     "en": "Jack Ma"
+    },
+    {
+     "c": "Майкл Делл",
+     "a": [
+      "делл",
+      "dell",
+      "michael dell",
+      "maykl dell"
+     ],
+     "s": 0.00973,
+     "en": "Michael Dell"
+    },
+    {
+     "c": "Пол Аллен",
+     "a": [
+      "аллен",
+      "paul allen",
+      "allen",
+      "pol allen"
+     ],
+     "s": 0.00973,
+     "en": "Paul Allen"
+    },
+    {
+     "c": "Сэм Альтман",
+     "a": [
+      "альтман",
+      "altman",
+      "sam altman",
+      "sem altman"
+     ],
+     "s": 0.00973,
+     "en": "Sam Altman"
+    },
+    {
+     "c": "Дженсен Хуанг",
+     "a": [
+      "хуанг",
+      "huang",
+      "jensen huang",
+      "dzhensen khuang",
+      "dzhensen huang"
+     ],
+     "s": 0.00973,
+     "en": "Jensen Huang"
+    },
+    {
+     "c": "Гордон Мур",
+     "a": [
+      "мур",
+      "moore",
+      "gordon moore",
+      "gordon mur"
+     ],
+     "s": 0.00811,
+     "en": "Gordon Moore"
+    },
+    {
+     "c": "Джек Дорси",
+     "a": [
+      "дорси",
+      "dorsey",
+      "jack dorsey",
+      "dzhek dorsi"
+     ],
+     "s": 0.00649,
+     "en": "Jack Dorsey"
+    },
+    {
+     "c": "Роберт Нойс",
+     "a": [
+      "нойс",
+      "noyce",
+      "robert noyce",
+      "robert noys"
+     ],
+     "s": 0.00487,
+     "en": "Robert Noyce"
+    },
+    {
+     "c": "Рид Хастингс",
+     "a": [
+      "хастингс",
+      "hastings",
+      "reed hastings",
+      "rid khastings",
+      "rid hastings"
+     ],
+     "s": 0.00487,
+     "en": "Reed Hastings"
+    },
+    {
+     "c": "Питер Тиль",
+     "a": [
+      "тиль",
+      "thiel",
+      "peter thiel",
+      "piter til"
+     ],
+     "s": 0.00487,
+     "en": "Peter Thiel"
+    },
+    {
+     "c": "Илья Сегалович",
+     "a": [
+      "сегалович",
+      "segalovich",
+      "ilya segalovich",
+      "ilia segalovich"
+     ],
+     "s": 0.00487,
+     "en": "Ilya Segalovich"
+    },
+    {
+     "c": "Дмитрий Гришин",
+     "a": [
+      "гришин",
+      "grishin",
+      "dmitry grishin",
+      "dmitriy grishin",
+      "dmitryy grishin"
+     ],
+     "s": 0.00487,
+     "en": "Dmitry Grishin"
+    },
+    {
+     "c": "Наталья Касперская",
+     "a": [
+      "касперская",
+      "natalya kaspersky",
+      "natalya kasperskaya",
+      "natalia kasperskaia",
+      "natalia kaspersky"
+     ],
+     "s": 0.00487,
+     "en": "Natalya Kaspersky"
+    },
+    {
+     "c": "Гейб Ньюэлл",
+     "a": [
+      "ньюэлл",
+      "гейб",
+      "newell",
+      "gabe newell",
+      "geyb nyuell",
+      "geyb niuell"
+     ],
+     "s": 0.00406,
+     "en": "Gabe Newell"
+    },
+    {
+     "c": "Маркус Перссон",
+     "a": [
+      "нотч",
+      "notch",
+      "перссон",
+      "persson",
+      "markus persson (notch)",
+      "markus persson"
+     ],
+     "s": 0.00406,
+     "en": "Markus Persson (Notch)"
+    },
+    {
+     "c": "Эван Уильямс",
+     "a": [
+      "уильямс",
+      "evan williams",
+      "evan uilyams",
+      "evan uiliams"
+     ],
+     "s": 0.00324,
+     "en": "Evan Williams"
+    },
+    {
+     "c": "Брайан Чески",
+     "a": [
+      "чески",
+      "chesky",
+      "brian chesky",
+      "brayan cheski",
+      "braian cheski"
+     ],
+     "s": 0.00324,
+     "en": "Brian Chesky"
+    },
+    {
+     "c": "Джимми Уэйлс",
+     "a": [
+      "уэйлс",
+      "wales",
+      "jimmy wales",
+      "dzhimmi ueyls"
+     ],
+     "s": 0.00324,
+     "en": "Jimmy Wales"
+    },
+    {
+     "c": "Дарио Амодеи",
+     "a": [
+      "амодеи",
+      "amodei",
+      "dario amodei"
+     ],
+     "s": 0.00324,
+     "en": "Dario Amodei"
+    },
+    {
+     "c": "Ма Хуатэн",
+     "a": [
+      "pony ma",
+      "pony ma (ma huateng)",
+      "ma huateng",
+      "ma khuaten",
+      "ma huaten"
+     ],
+     "s": 0.00324,
+     "en": "Pony Ma (Ma Huateng)"
+    },
+    {
+     "c": "Лэй Цзюнь",
+     "a": [
+      "lei jun",
+      "ley tszyun",
+      "ley tsziun"
+     ],
+     "s": 0.00324,
+     "en": "Lei Jun"
+    },
+    {
+     "c": "Жэнь Чжэнфэй",
+     "a": [
+      "ren zhengfei",
+      "zhen chzhenfey"
+     ],
+     "s": 0.00324,
+     "en": "Ren Zhengfei"
+    },
+    {
+     "c": "Дэниел Эк",
+     "a": [
+      "эк",
+      "ek",
+      "daniel ek",
+      "deniyel ek",
+      "deniel ek"
+     ],
+     "s": 0.00324,
+     "en": "Daniel Ek"
+    },
+    {
+     "c": "Масаёси Сон",
+     "a": [
+      "сон",
+      "son",
+      "masayoshi son",
+      "masayosi son",
+      "masaesi son",
+      "masaeshi son"
+     ],
+     "s": 0.00324,
+     "en": "Masayoshi Son"
+    },
+    {
+     "c": "Джон Кармак",
+     "a": [
+      "кармак",
+      "carmack",
+      "john carmack",
+      "dzhon karmak"
+     ],
+     "s": 0.00324,
+     "en": "John Carmack"
+    },
+    {
+     "c": "Тревис Каланик",
+     "a": [
+      "каланик",
+      "kalanick",
+      "travis kalanick",
+      "trevis kalanik"
+     ],
+     "s": 0.00243,
+     "en": "Travis Kalanick"
+    },
+    {
+     "c": "Эндрю Гроув",
+     "a": [
+      "гроув",
+      "grove",
+      "andy grove",
+      "endryu grouv",
+      "endriu grouv"
+     ],
+     "s": 0.00243,
+     "en": "Andy Grove"
+    },
+    {
+     "c": "Дастин Московиц",
+     "a": [
+      "московиц",
+      "moskovitz",
+      "dustin moskovitz",
+      "dastin moskovits"
+     ],
+     "s": 0.00243,
+     "en": "Dustin Moskovitz"
+    },
+    {
+     "c": "Эдуардо Саверин",
+     "a": [
+      "саверин",
+      "saverin",
+      "eduardo saverin"
+     ],
+     "s": 0.00243,
+     "en": "Eduardo Saverin"
+    },
+    {
+     "c": "Шон Паркер",
+     "a": [
+      "паркер",
+      "parker",
+      "sean parker",
+      "shon parker"
+     ],
+     "s": 0.00243,
+     "en": "Sean Parker"
+    },
+    {
+     "c": "Макс Левчин",
+     "a": [
+      "левчин",
+      "levchin",
+      "max levchin",
+      "maks levchin"
+     ],
+     "s": 0.00243,
+     "en": "Max Levchin"
+    },
+    {
+     "c": "Рид Хоффман",
+     "a": [
+      "хоффман",
+      "hoffman",
+      "reid hoffman",
+      "rid khoffman",
+      "rid hoffman"
+     ],
+     "s": 0.00243,
+     "en": "Reid Hoffman"
+    },
+    {
+     "c": "Эван Шпигель",
+     "a": [
+      "шпигель",
+      "spiegel",
+      "evan spiegel",
+      "evan shpigel"
+     ],
+     "s": 0.00243,
+     "en": "Evan Spiegel"
+    },
+    {
+     "c": "Кевин Систром",
+     "a": [
+      "систром",
+      "systrom",
+      "kevin systrom",
+      "kevin sistrom"
+     ],
+     "s": 0.00243,
+     "en": "Kevin Systrom"
+    },
+    {
+     "c": "Брайан Эктон",
+     "a": [
+      "эктон",
+      "acton",
+      "brian acton",
+      "brayan ekton",
+      "braian ekton"
+     ],
+     "s": 0.00243,
+     "en": "Brian Acton"
+    },
+    {
+     "c": "Ян Кум",
+     "a": [
+      "кум",
+      "koum",
+      "jan koum",
+      "yan kum",
+      "ian kum"
+     ],
+     "s": 0.00243,
+     "en": "Jan Koum"
+    },
+    {
+     "c": "Марк Андриссен",
+     "a": [
+      "андриссен",
+      "andreessen",
+      "marc andreessen",
+      "mark andrissen"
+     ],
+     "s": 0.00243,
+     "en": "Marc Andreessen"
+    },
+    {
+     "c": "Илья Суцкевер",
+     "a": [
+      "суцкевер",
+      "sutskever",
+      "ilya sutskever",
+      "ilia sutskever"
+     ],
+     "s": 0.00243,
+     "en": "Ilya Sutskever"
+    },
+    {
+     "c": "Сергей Белоусов",
+     "a": [
+      "белоусов",
+      "belousov",
+      "serguei beloussov",
+      "beloussov",
+      "sergey belousov"
+     ],
+     "s": 0.00243,
+     "en": "Serguei Beloussov"
+    },
+    {
+     "c": "Тим Суини",
+     "a": [
+      "свини",
+      "sweeney",
+      "tim sweeney",
+      "tim suini"
+     ],
+     "s": 0.00243,
+     "en": "Tim Sweeney"
+    },
+    {
+     "c": "Билл Хьюлетт",
+     "a": [
+      "хьюлетт",
+      "hewlett",
+      "bill hewlett",
+      "bill khyulett",
+      "bill hiulett"
+     ],
+     "s": 0.00243,
+     "en": "Bill Hewlett"
+    },
+    {
+     "c": "Дэвид Паккард",
+     "a": [
+      "паккард",
+      "packard",
+      "david packard",
+      "devid pakkard"
+     ],
+     "s": 0.00243,
+     "en": "David Packard"
+    },
+    {
+     "c": "Нолан Бушнелл",
+     "a": [
+      "бушнелл",
+      "bushnell",
+      "nolan bushnell"
+     ],
+     "s": 0.00162,
+     "en": "Nolan Bushnell"
+    },
+    {
+     "c": "Грег Брокман",
+     "a": [
+      "брокман",
+      "brockman",
+      "greg brockman",
+      "greg brokman"
+     ],
+     "s": 0.00162,
+     "en": "Greg Brockman"
+    },
+    {
+     "c": "Демис Хассабис",
+     "a": [
+      "хассабис",
+      "hassabis",
+      "demis hassabis",
+      "demis khassabis"
+     ],
+     "s": 0.00162,
+     "en": "Demis Hassabis"
+    },
+    {
+     "c": "Стив Чен",
+     "a": [
+      "чен",
+      "chen",
+      "steve chen",
+      "stiv chen"
+     ],
+     "s": 0.00162,
+     "en": "Steve Chen"
+    },
+    {
+     "c": "Чад Херли",
+     "a": [
+      "херли",
+      "hurley",
+      "chad hurley",
+      "chad kherli",
+      "chad herli"
+     ],
+     "s": 0.00162,
+     "en": "Chad Hurley"
+    },
+    {
+     "c": "Джаведд Карим",
+     "a": [
+      "карим",
+      "karim",
+      "jawed karim",
+      "dzhavedd karim"
+     ],
+     "s": 0.00162,
+     "en": "Jawed Karim"
+    },
+    {
+     "c": "Майк Кригер",
+     "a": [
+      "кригер",
+      "krieger",
+      "mike krieger",
+      "mayk kriger"
+     ],
+     "s": 0.00162,
+     "en": "Mike Krieger"
+    },
+    {
+     "c": "Джерри Янг",
+     "a": [
+      "янг",
+      "yang",
+      "jerry yang",
+      "dzherri yang",
+      "dzherri iang",
+      "jerry iang"
+     ],
+     "s": 0.00162,
+     "en": "Jerry Yang"
+    },
+    {
+     "c": "Пьер Омидьяр",
+     "a": [
+      "омидьяр",
+      "omidyar",
+      "pierre omidyar",
+      "pyer omidyar",
+      "per omidiar",
+      "pierre omidiar"
+     ],
+     "s": 0.00162,
+     "en": "Pierre Omidyar"
+    },
+    {
+     "c": "Давид Ян",
+     "a": [
+      "david yang",
+      "абби давид ян",
+      "david yan (abbyy)",
+      "david yan",
+      "david ian"
+     ],
+     "s": 0.00162,
+     "en": "David Yan (ABBYY)"
+    },
+    {
+     "c": "Джон Ромеро",
+     "a": [
+      "ромеро",
+      "romero",
+      "john romero",
+      "dzhon romero"
+     ],
+     "s": 0.00162,
+     "en": "John Romero"
+    },
+    {
+     "c": "Никлас Зеннстрём",
+     "a": [
+      "зеннстрём",
+      "zennstrom",
+      "niklas zennström",
+      "niklas zennstryom",
+      "niklas zennstrem"
+     ],
+     "s": 0.00162,
+     "en": "Niklas Zennström"
+    },
+    {
+     "c": "Джим Кларк",
+     "a": [
+      "кларк",
+      "clark",
+      "jim clark",
+      "dzhim klark"
+     ],
+     "s": 0.000811,
+     "en": "Jim Clark"
+    },
+    {
+     "c": "Стив Кейс",
+     "a": [
+      "кейс",
+      "case",
+      "steve case",
+      "stiv keys"
+     ],
+     "s": 0.000811,
+     "en": "Steve Case"
+    },
+    {
+     "c": "Тони Фаделл",
+     "a": [
+      "фаделл",
+      "fadell",
+      "tony fadell",
+      "toni fadell"
+     ],
+     "s": 0.000811,
+     "en": "Tony Fadell"
+    },
+    {
+     "c": "Янус Фриис",
+     "a": [
+      "фриис",
+      "friis",
+      "janus friis",
+      "yanus friis",
+      "ianus friis"
+     ],
+     "s": 0.000649,
+     "en": "Janus Friis"
+    },
+    {
+     "c": "Крис Хьюз",
+     "a": [
+      "хьюз",
+      "hughes",
+      "chris hughes",
+      "kris khyuz",
+      "kris hiuz"
+     ],
+     "s": 0.000649,
+     "en": "Chris Hughes"
+    },
+    {
+     "c": "Дэвид Фило",
+     "a": [
+      "фило",
+      "filo",
+      "david filo",
+      "devid filo"
+     ],
+     "s": 0.000649,
+     "en": "David Filo"
+    },
+    {
+     "c": "Крейг Ньюмарк",
+     "a": [
+      "ньюмарк",
+      "newmark",
+      "craig newmark",
+      "kreyg nyumark",
+      "kreyg niumark"
+     ],
+     "s": 0.000649,
+     "en": "Craig Newmark"
+    },
+    {
+     "c": "Бобби Мерфи",
+     "a": [
+      "мерфи",
+      "murphy",
+      "bobby murphy",
+      "bobbi merfi"
+     ],
+     "s": 0.000811,
+     "en": "Bobby Murphy"
+    },
+    {
+     "c": "Майк Харрингтон",
+     "a": [
+      "харрингтон",
+      "mike harrington",
+      "mayk kharrington",
+      "mayk harrington"
+     ],
+     "s": 0.000406,
+     "en": "Mike Harrington"
+    }
+   ],
+   "reject": [
+    "тим кук",
+    "tim cook",
+    "сатья наделла",
+    "satya nadella",
+    "наделла",
+    "nadella",
+    "сундар пичаи",
+    "sundar pichai",
+    "пичаи",
+    "pichai",
+    "стив баллмер",
+    "баллмер",
+    "линус торвальдс",
+    "торвальдс",
+    "linus torvalds",
+    "torvalds",
+    "тим бернерс-ли",
+    "tim berners-lee",
+    "steve ballmer",
+    "ballmer"
+   ],
+   "golden": {
+    "c": "Нолан Бушнелл",
+    "why": "основал Atari и сеть Chuck E. Cheese: первый Pizza Time Theatre открылся в Сан-Хосе в 1977 году, чтобы продавать игры Atari"
+   },
+   "judgeHint": "Засчитывать основателей и сооснователей IT-компаний (технологических, игровых, интернет-сервисов, производителей железа); хватит фамилии. Руководителей, которые компанию не основали (Тим Кук, Сатья Наделла), и создателей проектов без компании (Линус Торвальдс) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "тим кук": "возглавил Apple, но не основал её",
+    "tim cook": "возглавил Apple, но не основал её",
+    "сатья наделла": "возглавил Microsoft, но не основал её",
+    "satya nadella": "возглавил Microsoft, но не основал её",
+    "наделла": "возглавил Microsoft, но не основал её",
+    "nadella": "возглавил Microsoft, но не основал её",
+    "сундар пичаи": "возглавил Google, но не основал её",
+    "sundar pichai": "возглавил Google, но не основал её",
+    "пичаи": "возглавил Google, но не основал её",
+    "pichai": "возглавил Google, но не основал её",
+    "стив баллмер": "возглавил Microsoft, но не основал её",
+    "баллмер": "возглавил Microsoft, но не основал её",
+    "линус торвальдс": "создал Linux, но компании не основал",
+    "торвальдс": "создал Linux, но компании не основал",
+    "linus torvalds": "создал Linux, но компании не основал",
+    "torvalds": "создал Linux, но компании не основал",
+    "тим бернерс-ли": "создал веб, но компанию не основал",
+    "tim berners-lee": "создал веб, но компанию не основал"
+   },
+   "en": {
+    "text": "Name a founder of a tech company",
+    "note": "Founder or co-founder; surname is enough",
+    "hint": "Count founders and co-founders of tech companies (software, games, internet services, hardware); a surname is enough. Executives who did not found the company (Tim Cook, Satya Nadella) and creators of projects without a company (Linus Torvalds) do not count. Russian and English names count the same.",
+    "golden": "he founded Atari and the Chuck E. Cheese chain: the first Pizza Time Theatre opened in San Jose in 1977 to sell Atari's arcade games",
+    "rejectWhy": {
+     "tim cook": "ran Apple but did not found it",
+     "satya nadella": "ran Microsoft but did not found it",
+     "nadella": "ran Microsoft but did not found it",
+     "sundar pichai": "ran Google but did not found it",
+     "pichai": "ran Google but did not found it",
+     "steve ballmer": "ran Microsoft but did not found it",
+     "ballmer": "ran Microsoft but did not found it",
+     "linus torvalds": "created Linux but did not found a company",
+     "torvalds": "created Linux but did not found a company",
+     "tim berners-lee": "created the web but did not found a company"
+    }
+   }
+  },
+  {
+   "id": "i2r7",
+   "text": "Назовите код ответа HTTP",
+   "note": "Число, как 404",
+   "strip": [
+    "код",
+    "ошибка",
+    "http",
+    "error",
+    "code",
+    "status",
+    "статус"
+   ],
+   "answers": [
+    {
+     "c": "404",
+     "a": [
+      "404 not found",
+      "not found",
+      "ошибка 404"
+     ],
+     "s": 0.293,
+     "en": "404 Not Found"
+    },
+    {
+     "c": "200",
+     "a": [
+      "200 ok",
+      "ok",
+      "ок"
+     ],
+     "s": 0.117,
+     "en": "200 OK"
+    },
+    {
+     "c": "500",
+     "a": [
+      "500 internal server error",
+      "internal server error"
+     ],
+     "s": 0.078,
+     "en": "500 Internal Server Error"
+    },
+    {
+     "c": "403",
+     "a": [
+      "403 forbidden",
+      "forbidden"
+     ],
+     "s": 0.0683,
+     "en": "403 Forbidden"
+    },
+    {
+     "c": "401",
+     "a": [
+      "401 unauthorized",
+      "unauthorized"
+     ],
+     "s": 0.0488,
+     "en": "401 Unauthorized"
+    },
+    {
+     "c": "301",
+     "a": [
+      "301 moved permanently",
+      "moved permanently"
+     ],
+     "s": 0.039,
+     "en": "301 Moved Permanently"
+    },
+    {
+     "c": "503",
+     "a": [
+      "503 service unavailable",
+      "service unavailable"
+     ],
+     "s": 0.039,
+     "en": "503 Service Unavailable"
+    },
+    {
+     "c": "418",
+     "a": [
+      "418 im a teapot",
+      "i'm a teapot",
+      "я чайник"
+     ],
+     "s": 0.039,
+     "en": "418 I'm a teapot"
+    },
+    {
+     "c": "302",
+     "a": [
+      "302 found",
+      "302 redirect",
+      "moved temporarily",
+      "redirect"
+     ],
+     "s": 0.0293,
+     "en": "302 Found"
+    },
+    {
+     "c": "502",
+     "a": [
+      "502 bad gateway",
+      "bad gateway"
+     ],
+     "s": 0.0293,
+     "en": "502 Bad Gateway"
+    },
+    {
+     "c": "400",
+     "a": [
+      "400 bad request",
+      "bad request"
+     ],
+     "s": 0.0293,
+     "en": "400 Bad Request"
+    },
+    {
+     "c": "504",
+     "a": [
+      "504 gateway timeout",
+      "gateway timeout"
+     ],
+     "s": 0.0117,
+     "en": "504 Gateway Timeout"
+    },
+    {
+     "c": "201",
+     "a": [
+      "201 created",
+      "created"
+     ],
+     "s": 0.0117,
+     "en": "201 Created"
+    },
+    {
+     "c": "304",
+     "a": [
+      "304 not modified",
+      "not modified"
+     ],
+     "s": 0.00976,
+     "en": "304 Not Modified"
+    },
+    {
+     "c": "204",
+     "a": [
+      "204 no content",
+      "no content"
+     ],
+     "s": 0.0078,
+     "en": "204 No Content"
+    },
+    {
+     "c": "429",
+     "a": [
+      "429 too many requests",
+      "too many requests"
+     ],
+     "s": 0.0078,
+     "en": "429 Too Many Requests"
+    },
+    {
+     "c": "405",
+     "a": [
+      "405 method not allowed",
+      "method not allowed"
+     ],
+     "s": 0.00585,
+     "en": "405 Method Not Allowed"
+    },
+    {
+     "c": "100",
+     "a": [
+      "100 continue",
+      "continue"
+     ],
+     "s": 0.00488,
+     "en": "100 Continue"
+    },
+    {
+     "c": "307",
+     "a": [
+      "307 temporary redirect",
+      "temporary redirect"
+     ],
+     "s": 0.0039,
+     "en": "307 Temporary Redirect"
+    },
+    {
+     "c": "408",
+     "a": [
+      "408 request timeout",
+      "request timeout"
+     ],
+     "s": 0.0039,
+     "en": "408 Request Timeout"
+    },
+    {
+     "c": "422",
+     "a": [
+      "422 unprocessable entity",
+      "unprocessable entity"
+     ],
+     "s": 0.0039,
+     "en": "422 Unprocessable Entity"
+    },
+    {
+     "c": "308",
+     "a": [
+      "308 permanent redirect",
+      "permanent redirect"
+     ],
+     "s": 0.00293,
+     "en": "308 Permanent Redirect"
+    },
+    {
+     "c": "409",
+     "a": [
+      "409 conflict",
+      "conflict"
+     ],
+     "s": 0.00293,
+     "en": "409 Conflict"
+    },
+    {
+     "c": "410",
+     "a": [
+      "410 gone",
+      "gone"
+     ],
+     "s": 0.00293,
+     "en": "410 Gone"
+    },
+    {
+     "c": "402",
+     "a": [
+      "402 payment required",
+      "payment required"
+     ],
+     "s": 0.00293,
+     "en": "402 Payment Required"
+    },
+    {
+     "c": "501",
+     "a": [
+      "501 not implemented",
+      "not implemented"
+     ],
+     "s": 0.00293,
+     "en": "501 Not Implemented"
+    },
+    {
+     "c": "202",
+     "a": [
+      "202 accepted",
+      "accepted"
+     ],
+     "s": 0.00293,
+     "en": "202 Accepted"
+    },
+    {
+     "c": "101",
+     "a": [
+      "101 switching protocols",
+      "switching protocols"
+     ],
+     "s": 0.00195,
+     "en": "101 Switching Protocols"
+    },
+    {
+     "c": "206",
+     "a": [
+      "206 partial content",
+      "partial content"
+     ],
+     "s": 0.00195,
+     "en": "206 Partial Content"
+    },
+    {
+     "c": "300",
+     "a": [
+      "300 multiple choices",
+      "multiple choices"
+     ],
+     "s": 0.00195,
+     "en": "300 Multiple Choices"
+    },
+    {
+     "c": "303",
+     "a": [
+      "303 see other",
+      "see other"
+     ],
+     "s": 0.00195,
+     "en": "303 See Other"
+    },
+    {
+     "c": "505",
+     "a": [
+      "505 http version not supported",
+      "http version not supported"
+     ],
+     "s": 0.00195,
+     "en": "505 HTTP Version Not Supported"
+    },
+    {
+     "c": "451",
+     "a": [
+      "451 unavailable for legal reasons",
+      "unavailable for legal reasons"
+     ],
+     "s": 0.00195,
+     "en": "451 Unavailable For Legal Reasons"
+    },
+    {
+     "c": "406",
+     "a": [
+      "406 not acceptable",
+      "not acceptable"
+     ],
+     "s": 0.000976,
+     "en": "406 Not Acceptable"
+    },
+    {
+     "c": "407",
+     "a": [
+      "407 proxy authentication required",
+      "proxy authentication required"
+     ],
+     "s": 0.000976,
+     "en": "407 Proxy Authentication Required"
+    },
+    {
+     "c": "413",
+     "a": [
+      "413 payload too large",
+      "payload too large",
+      "request entity too large"
+     ],
+     "s": 0.000976,
+     "en": "413 Payload Too Large"
+    },
+    {
+     "c": "414",
+     "a": [
+      "414 uri too long",
+      "uri too long"
+     ],
+     "s": 0.000976,
+     "en": "414 URI Too Long"
+    },
+    {
+     "c": "415",
+     "a": [
+      "415 unsupported media type",
+      "unsupported media type"
+     ],
+     "s": 0.000976,
+     "en": "415 Unsupported Media Type"
+    },
+    {
+     "c": "520",
+     "a": [
+      "520 web server returned an unknown error",
+      "520 web server returned an unknown error (cloudflare)"
+     ],
+     "s": 0.000976,
+     "en": "520 Web Server Returned an Unknown Error (Cloudflare)"
+    },
+    {
+     "c": "411",
+     "a": [
+      "411 length required",
+      "length required"
+     ],
+     "s": 0.00078,
+     "en": "411 Length Required"
+    },
+    {
+     "c": "412",
+     "a": [
+      "412 precondition failed",
+      "precondition failed"
+     ],
+     "s": 0.00078,
+     "en": "412 Precondition Failed"
+    },
+    {
+     "c": "416",
+     "a": [
+      "416 range not satisfiable",
+      "range not satisfiable"
+     ],
+     "s": 0.000585,
+     "en": "416 Range Not Satisfiable"
+    },
+    {
+     "c": "417",
+     "a": [
+      "417 expectation failed",
+      "expectation failed"
+     ],
+     "s": 0.000585,
+     "en": "417 Expectation Failed"
+    },
+    {
+     "c": "428",
+     "a": [
+      "428 precondition required",
+      "precondition required"
+     ],
+     "s": 0.000585,
+     "en": "428 Precondition Required"
+    },
+    {
+     "c": "431",
+     "a": [
+      "431 request header fields too large"
+     ],
+     "s": 0.000585,
+     "en": "431 Request Header Fields Too Large"
+    },
+    {
+     "c": "499",
+     "a": [
+      "499 client closed request",
+      "client closed request",
+      "499 client closed request (nginx)"
+     ],
+     "s": 0.000585,
+     "en": "499 Client Closed Request (nginx)"
+    },
+    {
+     "c": "102",
+     "a": [
+      "102 processing",
+      "processing"
+     ],
+     "s": 0.000585,
+     "en": "102 Processing"
+    },
+    {
+     "c": "203",
+     "a": [
+      "203 non-authoritative information",
+      "non-authoritative information"
+     ],
+     "s": 0.000585,
+     "en": "203 Non-Authoritative Information"
+    },
+    {
+     "c": "205",
+     "a": [
+      "205 reset content",
+      "reset content"
+     ],
+     "s": 0.000585,
+     "en": "205 Reset Content"
+    },
+    {
+     "c": "522",
+     "a": [
+      "522 connection timed out",
+      "522 connection timed out (cloudflare)"
+     ],
+     "s": 0.000585,
+     "en": "522 Connection Timed Out (Cloudflare)"
+    },
+    {
+     "c": "524",
+     "a": [
+      "524 a timeout occurred",
+      "524 a timeout occurred (cloudflare)"
+     ],
+     "s": 0.000585,
+     "en": "524 A Timeout Occurred (Cloudflare)"
+    },
+    {
+     "c": "103",
+     "a": [
+      "103 early hints",
+      "early hints"
+     ],
+     "s": 0.000488,
+     "en": "103 Early Hints"
+    },
+    {
+     "c": "521",
+     "a": [
+      "521 web server is down",
+      "521 web server is down (cloudflare)"
+     ],
+     "s": 0.000488,
+     "en": "521 Web Server Is Down (Cloudflare)"
+    },
+    {
+     "c": "421",
+     "a": [
+      "421 misdirected request",
+      "misdirected request"
+     ],
+     "s": 0.00039,
+     "en": "421 Misdirected Request"
+    },
+    {
+     "c": "423",
+     "a": [
+      "423 locked",
+      "locked"
+     ],
+     "s": 0.00039,
+     "en": "423 Locked"
+    },
+    {
+     "c": "426",
+     "a": [
+      "426 upgrade required",
+      "upgrade required"
+     ],
+     "s": 0.00039,
+     "en": "426 Upgrade Required"
+    },
+    {
+     "c": "507",
+     "a": [
+      "507 insufficient storage",
+      "insufficient storage"
+     ],
+     "s": 0.00039,
+     "en": "507 Insufficient Storage"
+    },
+    {
+     "c": "508",
+     "a": [
+      "508 loop detected",
+      "loop detected"
+     ],
+     "s": 0.00039,
+     "en": "508 Loop Detected"
+    },
+    {
+     "c": "511",
+     "a": [
+      "511 network authentication required"
+     ],
+     "s": 0.00039,
+     "en": "511 Network Authentication Required"
+    },
+    {
+     "c": "207",
+     "a": [
+      "207 multi-status",
+      "multi status"
+     ],
+     "s": 0.00039,
+     "en": "207 Multi-Status"
+    },
+    {
+     "c": "305",
+     "a": [
+      "305 use proxy",
+      "use proxy"
+     ],
+     "s": 0.00039,
+     "en": "305 Use Proxy"
+    },
+    {
+     "c": "226",
+     "a": [
+      "226 im used",
+      "im used"
+     ],
+     "s": 0.00039,
+     "en": "226 IM Used"
+    },
+    {
+     "c": "208",
+     "a": [
+      "208 already reported",
+      "already reported"
+     ],
+     "s": 0.000293,
+     "en": "208 Already Reported"
+    },
+    {
+     "c": "424",
+     "a": [
+      "424 failed dependency",
+      "failed dependency"
+     ],
+     "s": 0.000293,
+     "en": "424 Failed Dependency"
+    },
+    {
+     "c": "425",
+     "a": [
+      "425 too early",
+      "too early"
+     ],
+     "s": 0.000293,
+     "en": "425 Too Early"
+    },
+    {
+     "c": "506",
+     "a": [
+      "506 variant also negotiates"
+     ],
+     "s": 0.000293,
+     "en": "506 Variant Also Negotiates"
+    },
+    {
+     "c": "510",
+     "a": [
+      "510 not extended",
+      "not extended"
+     ],
+     "s": 0.000293,
+     "en": "510 Not Extended"
+    },
+    {
+     "c": "525",
+     "a": [
+      "525 ssl handshake failed",
+      "525 ssl handshake failed (cloudflare)"
+     ],
+     "s": 0.000293,
+     "en": "525 SSL Handshake Failed (Cloudflare)"
+    },
+    {
+     "c": "526",
+     "a": [
+      "526 invalid ssl certificate",
+      "526 invalid ssl certificate (cloudflare)"
+     ],
+     "s": 0.000293,
+     "en": "526 Invalid SSL Certificate (Cloudflare)"
+    }
+   ],
+   "reject": [
+    "http",
+    "ошибка",
+    "timeout",
+    "err_connection_refused",
+    "dns error",
+    "bsod",
+    "error"
+   ],
+   "golden": {
+    "c": "451",
+    "why": "это «Недоступно по юридическим причинам»: число выбрали в отсылку к роману «451 градус по Фаренгейту»"
+   },
+   "judgeHint": "Засчитывать числовые коды ответа HTTP: стандартные (404, 301), шуточные (418) и нестандартные, которые реально встречаются (499 в nginx, 520 в Cloudflare). Можно написать число, название или оба. Ошибки браузера и сети (ERR_CONNECTION_REFUSED) не засчитывать. Названия по-русски и по-английски засчитываются одинаково.",
+   "rejectWhy": {
+    "http": "нужно назвать число, а не сам протокол",
+    "ошибка": "нужно назвать число кода",
+    "timeout": "нужно число кода, а не слово",
+    "err_connection_refused": "это ошибка браузера, а не код ответа HTTP",
+    "dns error": "это ошибка DNS, а не код ответа HTTP",
+    "bsod": "это синий экран Windows, а не код ответа HTTP"
+   },
+   "en": {
+    "text": "Name an HTTP status code",
+    "note": "The number, like 404",
+    "hint": "Count numeric HTTP status codes: standard (404, 301), joke (418) and non-standard ones that really occur (499 in nginx, 520 in Cloudflare). The number, the name or both are fine. Browser and network errors (ERR_CONNECTION_REFUSED) do not count. Russian and English names count the same.",
+    "golden": "it is 'Unavailable For Legal Reasons', and the number was chosen as a reference to the novel Fahrenheit 451",
+    "rejectWhy": {
+     "http": "name the number, not the protocol",
+     "error": "name the code number",
+     "timeout": "name the code number, not a word",
+     "err_connection_refused": "a browser error, not an HTTP status code",
+     "dns error": "a DNS error, not an HTTP status code",
+     "bsod": "a Windows blue screen, not an HTTP status code"
+    }
+   }
+  }
+ ],
+ "common": []
+}
