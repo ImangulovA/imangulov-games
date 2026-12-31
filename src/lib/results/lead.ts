@@ -9,9 +9,6 @@ export const TOP_CROWN = "👑";
 /** Places up to this share of the table (10%) get the place and the crown. */
 const TOP_TENTH = 0.1;
 
-/** Places up to this share of the table (50%) get «top N%»; lower places get praise only. */
-const TOP_HALF = 0.5;
-
 /** Places up to this one get «топ-3» on a share picture (owner's rule, 2026-12-31). */
 const PICTURE_PODIUM = 3;
 
@@ -149,34 +146,29 @@ export function leadCup(leading: boolean, topTenth = false): string {
 }
 
 /**
- * The end-screen words for the player's place in the table of the day. A long table makes a plain place look
- * sad, so only the top 10% see «N-й из M»; the top 50% see «топ N%»; the rest get praise. The caller adds the
- * link to the table after the words.
+ * The end-screen words for the player's place in the table of the day, in the same steps as the share picture
+ * (owner's rule, 2026-12-31): the leader «Пока вы лидируете»; places 2 and 3 «Вы в топ-3»; then «Вы в топ-10%»,
+ * «топ-25%» or «топ-50%»; everyone else «Отличная работа!». The caller adds the link to the table after the words.
  *
  * @param place - The player's place; null place = a day given up.
  * @param english - Whether the game speaks English.
- * @param ordinal - English ordinal of a place, such as `2nd`.
  * @returns The line.
  */
-export function placeLine(
-  place: Readonly<Place>,
-  english: boolean,
-  ordinal: (place: number) => string,
-): string {
+export function placeLine(place: Readonly<Place>, english: boolean): string {
   if (place.place === null) {
     return `${english ? "Players" : "Игроков"}: ${String(place.players)}`;
   }
-  if (place.place === 1) {
+  const rank = pictureRank(standingOf(place));
+  if (rank === null) {
     return english ? "You're in the lead so far" : "Пока вы лидируете";
   }
-  if (place.place / place.players <= TOP_TENTH) {
-    return english
-      ? `You placed ${ordinal(place.place)} of ${String(place.players)}`
-      : `Вы — ${String(place.place)}-й из ${String(place.players)}`;
+  const { tier } = rank;
+  if (tier.kind === "podium") {
+    return english ? "You're in the top 3" : "Вы в топ-3";
   }
-  if (place.place / place.players <= TOP_HALF) {
-    const percent = String(topPercent(place.place, place.players));
+  if (tier.kind === "percent") {
+    const percent = String(tier.percent);
     return english ? `You're in the top ${percent}%` : `Вы в топ-${percent}%`;
   }
-  return english ? "Great job" : "Отличная работа";
+  return english ? "Great job!" : "Отличная работа!";
 }

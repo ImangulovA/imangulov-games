@@ -116,7 +116,7 @@ export function EndPanel(props: EndPanelProps): ReactElement {
         ) : null}
         {place === null ? null : (
           <p className="pb-body">
-            {placeLine(place, false, String)}.{" "}
+            {placeLine(place, false)}.{" "}
             <Link
               className="kr-link"
               to="/kotoryb/results"

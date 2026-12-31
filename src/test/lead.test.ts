@@ -15,8 +15,6 @@ import {
 import { withRank } from "@/lib/share-image/common";
 import type { ShareCard } from "@/lib/share-image/types";
 
-const ordinal = (place: number): string => `${String(place)}th`;
-
 describe("lead in the table of the day", () => {
   it("counts only first place as leading", () => {
     expect(isLeading({ place: 1, players: 4 })).toBe(true);
@@ -40,18 +38,20 @@ describe("lead in the table of the day", () => {
   });
 
   it("says the place in the top 10%, the percent in the top 50% and praise below", () => {
-    expect(placeLine({ place: 1, players: 5 }, false, ordinal)).toBe("Пока вы лидируете");
-    expect(placeLine({ place: 3, players: 40 }, false, ordinal)).toBe("Вы — 3-й из 40");
-    expect(placeLine({ place: 10, players: 100 }, false, ordinal)).toBe("Вы — 10-й из 100");
-    expect(placeLine({ place: 11, players: 100 }, false, ordinal)).toBe("Вы в топ-11%");
-    expect(placeLine({ place: 50, players: 100 }, false, ordinal)).toBe("Вы в топ-50%");
-    expect(placeLine({ place: 51, players: 100 }, false, ordinal)).toBe("Отличная работа");
-    expect(placeLine({ place: 3, players: 5 }, false, ordinal)).toBe("Отличная работа");
-    expect(placeLine({ place: null, players: 5 }, false, ordinal)).toBe("Игроков: 5");
-    expect(placeLine({ place: 1, players: 5 }, true, ordinal)).toBe("You're in the lead so far");
-    expect(placeLine({ place: 2, players: 40 }, true, ordinal)).toBe("You placed 2th of 40");
-    expect(placeLine({ place: 20, players: 100 }, true, ordinal)).toBe("You're in the top 20%");
-    expect(placeLine({ place: 90, players: 100 }, true, ordinal)).toBe("Great job");
+    // Same steps as the picture: 3/40 -> top 3; 4/40 = 10% -> top 10%; 11/100 -> top 25%; 50/100 -> top 50%.
+    expect(placeLine({ place: 1, players: 5 }, false)).toBe("Пока вы лидируете");
+    expect(placeLine({ place: 3, players: 40 }, false)).toBe("Вы в топ-3");
+    expect(placeLine({ place: 3, players: 5 }, false)).toBe("Вы в топ-3");
+    expect(placeLine({ place: 4, players: 40 }, false)).toBe("Вы в топ-10%");
+    expect(placeLine({ place: 10, players: 100 }, false)).toBe("Вы в топ-10%");
+    expect(placeLine({ place: 11, players: 100 }, false)).toBe("Вы в топ-25%");
+    expect(placeLine({ place: 50, players: 100 }, false)).toBe("Вы в топ-50%");
+    expect(placeLine({ place: 51, players: 100 }, false)).toBe("Отличная работа!");
+    expect(placeLine({ place: null, players: 5 }, false)).toBe("Игроков: 5");
+    expect(placeLine({ place: 1, players: 5 }, true)).toBe("You're in the lead so far");
+    expect(placeLine({ place: 2, players: 40 }, true)).toBe("You're in the top 3");
+    expect(placeLine({ place: 20, players: 100 }, true)).toBe("You're in the top 25%");
+    expect(placeLine({ place: 90, players: 100 }, true)).toBe("Great job!");
   });
 
   it("puts time, score and the cup into the board games' share text", () => {

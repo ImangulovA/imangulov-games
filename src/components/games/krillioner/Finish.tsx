@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
 import { DayNav } from "@/components/games/DayNav";
-import { ordinal } from "@/components/games/DayReport";
 import { ShareButton } from "@/components/games/ShareButton";
 import { ShareImage } from "@/components/games/ShareImage";
 import { Button } from "@/design-system/reading-room/Button";
@@ -174,7 +173,7 @@ function TablePlace(props: {
     dayIndex,
     tableResultOf(mode, state.answers, archive),
   );
-  const text = place === null ? null : placeLine(place, lang === "en", ordinal);
+  const text = place === null ? null : placeLine(place, lang === "en");
   return (
     <p className="kr-streak">
       {text}

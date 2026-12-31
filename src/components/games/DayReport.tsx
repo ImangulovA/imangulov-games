@@ -11,26 +11,6 @@ import type { ResultsGame } from "@/lib/results/games";
 
 import type { ResultsRoute } from "./GameResults";
 
-const ORDINAL_TEENS = new Set([11, 12, 13]);
-const HUNDRED = 100;
-const TEN = 10;
-const SUFFIXES = new Map([
-  [1, "st"],
-  [2, "nd"],
-  [3, "rd"],
-]);
-
-/**
- * English ordinal, as the original anagram's `ordEn`.
- *
- * @param place - Place.
- * @returns Text such as `2nd`.
- */
-export function ordinal(place: number): string {
-  const suffix = ORDINAL_TEENS.has(place % HUNDRED) ? "th" : (SUFFIXES.get(place % TEN) ?? "th");
-  return `${String(place)}${suffix}`;
-}
-
 /** Props of {@link DayReport}. */
 export interface DayReportProps {
   spec: ResultsGame;
@@ -60,7 +40,7 @@ export function DayReport(props: DayReportProps): ReactElement {
   const record = readLegacyDay(spec.legacyId, day);
   const place = useDayPlace(spec.legacyId, day, dayResultOf(spec, record));
   const penaltyMs = dayPenaltyMs(spec, record);
-  const placeText = place === null ? null : placeLine(place, english, ordinal);
+  const placeText = place === null ? null : placeLine(place, english);
   return (
     <>
       {elapsedMs > 0 ? (
