@@ -42,6 +42,13 @@ export const NOTES_SINCE = "2026-12-14";
 export const NEWS: ReadonlyArray<NewsItem> = [
   {
     date: "2026-12-31",
+    games: [],
+    id: "logic-difficulty-mix",
+    text: "С 1 января логические паззлы не бывают все сложными в один день: из пяти (Akari, Troix, Нурикаби, Звёздная битва, Какуро) каждый день один сложный, один лёгкий, остальные средние. Какуро и Звёздная битва больше не бывают сложными: их большие поля были слишком тяжёлыми.",
+    en: "From 1 January the logic puzzles are no longer all hard on the same day: of the five (Akari, Troix, Nurikabe, Star Battle, Kakuro), each day one is hard, one is easy and the rest are medium. Kakuro and Star Battle are never hard any more: their big boards were too tough.",
+  },
+  {
+    date: "2026-12-31",
     games: ["krillioner-it"],
     id: "krillioner-it-one-letter",
     text: "Однобуквенные ответы из списка, например языки C и R, теперь засчитываются; раньше игра называла их слишком короткими.",
