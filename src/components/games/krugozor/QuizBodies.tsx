@@ -29,6 +29,19 @@ export const ZOOM = [3.2, 2, 1.35];
 export const PIXELS = [10, 20, 40];
 /** The step at which the picture is shown whole. */
 export const OPEN = 3;
+
+/**
+ * The step at which one picture is shown whole: after its own steps, or at OPEN.
+ * A picture with its own steps is shown whole before the answer and can still be guessed.
+ *
+ * @param item - The item with the picture.
+ * @param mode - The reveal mode of the quiz.
+ * @returns The first step that shows the picture whole.
+ */
+function openStep(item: QuizItem, mode: "zoom" | "pixel" | "full"): number {
+  return mode === "zoom" && item.steps !== undefined ? item.steps.length : OPEN;
+}
+
 const PERCENT = 100;
 /** How long after a right answer the page still follows the phone keyboard closing. */
 const KEYBOARD_CLOSE_MS = 1000;
@@ -307,7 +320,21 @@ function PairLeft(props: { quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>; i
 }
 
 /**
- * A «reveal» picture at one step: zoomed in or pixelated until OPEN, then whole.
+ * The step a player sees before the answer: one more per wrong guess.
+ * Without own steps the picture stays hidden (the last step) until the answer; with them it opens.
+ *
+ * @param item - The item with the picture.
+ * @param mode - The reveal mode of the quiz.
+ * @param misses - How many wrong guesses the player has made.
+ * @returns The step to draw.
+ */
+function revealLevel(item: QuizItem, mode: "zoom" | "pixel" | "full", misses: number): number {
+  const open = openStep(item, mode);
+  return Math.min(misses, open === OPEN ? OPEN - 1 : open);
+}
+
+/**
+ * A «reveal» picture at one step: zoomed in or pixelated until its open step, then whole.
  * The studio shows every step of it, so what is reviewed is what players see.
  *
  * @param props - The item with the picture, the mode, the step and the label.
@@ -318,11 +345,15 @@ export function RevealImage(props: {
   mode: "zoom" | "pixel" | "full";
   level: number;
   label: string;
+  /** The credit can name the answer, so it waits for it; by default it shows with the whole picture. */
+  answered?: boolean;
 }): ReactElement | null {
   const { item, mode, level, label } = props;
   const canvas = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
-  const open = level >= OPEN;
+  const open = level >= openStep(item, mode);
+  const answered = props.answered ?? open;
+  const zoom = (mode === "zoom" ? item.steps : undefined) ?? ZOOM;
   const source = item.img ?? "";
 
   useEffect(() => {
@@ -366,12 +397,12 @@ export function RevealImage(props: {
             }}
             style={cssVars({
               "--kr-focus": open ? "50% 50%" : focus,
-              "--kr-zoom": mode === "zoom" && !open ? String(ZOOM[level] ?? 1) : "1",
+              "--kr-zoom": mode === "zoom" && !open ? String(zoom[level] ?? 1) : "1",
             })}
           />
         )}
       </div>
-      {open && item.credit !== undefined ? (
+      {answered && item.credit !== undefined ? (
         <figcaption className="pb-caption pb-muted">
           {item.link === undefined ? (
             item.credit
@@ -473,7 +504,8 @@ export function ItemsBody(props: BodyProps<"input" | "reveal">): ReactElement {
               <RevealImage
                 item={item}
                 mode={quiz.mode}
-                level={solved || !playable ? OPEN : Math.min(wrong.length, 2)}
+                level={solved || !playable ? OPEN : revealLevel(item, quiz.mode, wrong.length)}
+                answered={solved || !playable}
                 label={`Картинка ${String(index + 1)}`}
               />
             ) : null}

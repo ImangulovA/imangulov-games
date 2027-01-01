@@ -25,6 +25,8 @@ const itemSchema = z.object({
   img: z.string().optional(),
   link: z.string().optional(),
   q: z.string(),
+  /** Zoom factors shown before the whole picture, in place of ZOOM (zoom mode only). */
+  steps: z.array(z.number().positive()).nonempty().optional(),
 });
 
 const puzzleSchema = z.discriminatedUnion("engine", [

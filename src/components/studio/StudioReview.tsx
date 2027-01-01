@@ -169,9 +169,10 @@ function RevealSteps(props: {
   image: string;
   mode: RevealMode;
   focus?: readonly [number, number] | undefined;
+  steps?: readonly number[] | undefined;
   no: string;
 }): ReactElement {
-  const { image, mode, focus, no } = props;
+  const { image, mode, focus, steps, no } = props;
   const item: QuizItem =
     focus === undefined
       ? { a: "", img: image, q: "" }
@@ -202,8 +203,25 @@ function RevealSteps(props: {
         ))}
       </ol>
       {mode === "zoom" ? <span className="st-note">фокус {where}</span> : null}
+      {mode === "zoom" && steps !== undefined ? (
+        <span className="st-note">в игре: {gameSteps(steps)}, после первой ошибки целиком</span>
+      ) : null}
     </div>
   );
+}
+
+/**
+ * The steps a picture shows in the game, as the studio numbers them.
+ *
+ * @param steps - The picture's own zoom factors.
+ * @returns For example «шаг 2».
+ */
+function gameSteps(steps: readonly number[]): string {
+  return steps
+    .map((each) =>
+      ZOOM.includes(each) ? `шаг ${String(ZOOM.indexOf(each) + 1)}` : `×${String(each)}`,
+    )
+    .join(", ");
 }
 
 function ReviewRow(props: {
@@ -216,6 +234,7 @@ function ReviewRow(props: {
   image?: string | undefined;
   reveal?: RevealMode | undefined;
   focus?: readonly [number, number] | undefined;
+  steps?: readonly number[] | undefined;
   reserve?: boolean;
 }): ReactElement {
   const { store, rowKey } = props;
@@ -235,7 +254,13 @@ function ReviewRow(props: {
       <td className="st-no">{props.no}</td>
       <td className="st-task">
         {props.image !== undefined && props.reveal !== undefined ? (
-          <RevealSteps image={props.image} mode={props.reveal} focus={props.focus} no={props.no} />
+          <RevealSteps
+            image={props.image}
+            mode={props.reveal}
+            focus={props.focus}
+            steps={props.steps}
+            no={props.no}
+          />
         ) : props.image === undefined ? null : (
           <a href={props.image} target="_blank" rel="noreferrer">
             <img className="st-thumb" src={props.image} alt={props.task} loading="lazy" />
@@ -330,6 +355,7 @@ function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle })
                 image={each.image}
                 reveal={revealMode(puzzle)}
                 focus={each.focus}
+                steps={each.steps}
                 note={each.note}
               />
             ))}
