@@ -56,6 +56,8 @@ export const CANDIDATE_DAY = -1;
 
 const rowSchema = z.object({
   answer: z.string(),
+  /** Where a «reveal» picture is zoomed in, as shares of width and height. */
+  focus: z.tuple([z.number(), z.number()]).optional(),
   image: z.string().optional(),
   no: z.string(),
   note: z.string().optional(),

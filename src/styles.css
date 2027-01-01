@@ -5263,6 +5263,26 @@ html[data-theme="dark"] .kr-krill-stage {
   border-radius: var(--pb-r-tile-s);
   object-fit: cover;
 }
+/* Studio: every step of a «reveal» picture, drawn by the game's own .kr-reveal. */
+.st-steps {
+  --kr-picture: 100%;
+  min-width: 440px;
+  margin-bottom: var(--pb-space-1);
+}
+.st-steps__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pb-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-steps__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-1);
+  min-width: 0;
+}
 .st-cell-mark {
   width: 1%;
   white-space: nowrap;

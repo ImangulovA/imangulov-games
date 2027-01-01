@@ -3,7 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 
 import { Loader } from "@/components/games/Loader";
+import { OPEN, PIXELS, RevealImage, ZOOM } from "@/components/games/krugozor/QuizBodies";
 import { useAccount } from "@/hooks/use-account";
+import type { QuizItem } from "@/lib/games/krugozor";
 import {
   CANDIDATE_DAY,
   KIND_LABEL,
@@ -144,6 +146,66 @@ function SaveMark(props: { state: SaveState | undefined }): ReactElement {
   );
 }
 
+type RevealMode = "zoom" | "pixel";
+
+/** Default focus of a «zoom» picture, as in the game. */
+const DEFAULT_FOCUS = "50% 40%";
+const PERCENT = 100;
+
+function revealMode(puzzle: ReviewPuzzle): RevealMode | undefined {
+  if (puzzle.engine !== "reveal") {
+    return undefined;
+  }
+  return puzzle.mode === "zoom" || puzzle.mode === "pixel" ? puzzle.mode : undefined;
+}
+
+/**
+ * Every step a player can see of one «reveal» picture, drawn by the game's own component.
+ *
+ * @param props - The picture, the mode, its focus and its row number.
+ * @returns A strip of the hidden steps and the whole picture.
+ */
+function RevealSteps(props: {
+  image: string;
+  mode: RevealMode;
+  focus?: readonly [number, number] | undefined;
+  no: string;
+}): ReactElement {
+  const { image, mode, focus, no } = props;
+  const item: QuizItem =
+    focus === undefined
+      ? { a: "", img: image, q: "" }
+      : { a: "", focus: [focus[0], focus[1]], img: image, q: "" };
+  const hidden =
+    mode === "zoom"
+      ? ZOOM.map((each) => `×${String(each)}`)
+      : PIXELS.map((each) => `${String(each)} px`);
+  const where =
+    focus === undefined
+      ? `${DEFAULT_FOCUS} (по умолчанию)`
+      : `${String(focus[0] * PERCENT)}% ${String(focus[1] * PERCENT)}%`;
+  return (
+    <div className="st-steps">
+      <ol className="st-steps__list">
+        {[...hidden, "целиком"].map((label, level) => (
+          <li key={label} className="st-steps__step">
+            <RevealImage
+              item={item}
+              mode={mode}
+              level={Math.min(level, OPEN)}
+              label={`Картинка ${no}, шаг ${String(level + 1)}`}
+            />
+            <span className="st-note">
+              {level < OPEN ? `шаг ${String(level + 1)}: ${label}` : label}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {mode === "zoom" ? <span className="st-note">фокус {where}</span> : null}
+    </div>
+  );
+}
+
 function ReviewRow(props: {
   store: Store;
   rowKey: RowKey;
@@ -152,6 +214,8 @@ function ReviewRow(props: {
   answer: string;
   note?: string | undefined;
   image?: string | undefined;
+  reveal?: RevealMode | undefined;
+  focus?: readonly [number, number] | undefined;
   reserve?: boolean;
 }): ReactElement {
   const { store, rowKey } = props;
@@ -170,7 +234,9 @@ function ReviewRow(props: {
     <tr className={className}>
       <td className="st-no">{props.no}</td>
       <td className="st-task">
-        {props.image === undefined ? null : (
+        {props.image !== undefined && props.reveal !== undefined ? (
+          <RevealSteps image={props.image} mode={props.reveal} focus={props.focus} no={props.no} />
+        ) : props.image === undefined ? null : (
           <a href={props.image} target="_blank" rel="noreferrer">
             <img className="st-thumb" src={props.image} alt={props.task} loading="lazy" />
           </a>
@@ -262,6 +328,8 @@ function PuzzleBlock(props: { store: Store; day: number; puzzle: ReviewPuzzle })
                 task={each.task}
                 answer={each.answer}
                 image={each.image}
+                reveal={revealMode(puzzle)}
+                focus={each.focus}
                 note={each.note}
               />
             ))}

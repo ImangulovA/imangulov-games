@@ -23,9 +23,12 @@ import {
 import { cardExtra, extrasSource } from "@/lib/games/krugozor-extras";
 import type { Quiz, QuizItem, QuizState, Verdict } from "@/lib/games/krugozor";
 
-const ZOOM = [3.2, 2, 1.35];
-const PIXELS = [10, 20, 40];
-const OPEN = 3;
+/** How much each hidden step of a «zoom» picture is enlarged. */
+export const ZOOM = [3.2, 2, 1.35];
+/** How many pixels wide each hidden step of a «pixel» picture is. */
+export const PIXELS = [10, 20, 40];
+/** The step at which the picture is shown whole. */
+export const OPEN = 3;
 const PERCENT = 100;
 /** How long after a right answer the page still follows the phone keyboard closing. */
 const KEYBOARD_CLOSE_MS = 1000;
@@ -303,7 +306,14 @@ function PairLeft(props: { quiz: Readonly<Extract<Quiz, { engine: "pairs" }>>; i
   );
 }
 
-function RevealImage(props: {
+/**
+ * A «reveal» picture at one step: zoomed in or pixelated until OPEN, then whole.
+ * The studio shows every step of it, so what is reviewed is what players see.
+ *
+ * @param props - The item with the picture, the mode, the step and the label.
+ * @returns The picture, or null when it fails to load.
+ */
+export function RevealImage(props: {
   item: QuizItem;
   mode: "zoom" | "pixel" | "full";
   level: number;
